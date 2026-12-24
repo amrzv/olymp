@@ -1,0 +1,35 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "Позначимо $a=\\sqrt{2008}$, $b=\\sqrt{2009}$; тоді $0<a<b$. Нехай $A=\\sqrt{2008+b}+\\sqrt{2009+a}$ — перше число, $B=\\sqrt{2008+a}+\\sqrt{2009+b}$ — друге число. Обидва числа додатні, тому достатньо порівняти їхні квадрати: $$A^2=4017+a+b+2\\sqrt{(2008+b)(2009+a)},$$ $$B^2=4017+a+b+2\\sqrt{(2008+a)(2009+b)}.$$ Ці вирази відрізняються лише добутками під коренем. Розкриємо дужки: $$(2008+b)(2009+a)=2008\\cdot 2009+2008a+2009b+ab,$$ $$(2008+a)(2009+b)=2008\\cdot 2009+2008b+2009a+ab.$$ Різниця першого і другого добутків дорівнює $$2008a+2009b-2008b-2009a=b-a=\\sqrt{2009}-\\sqrt{2008}>0.$$ Отже, $A^2>B^2$, а оскільки $A,B>0$, то $A>B$, тобто перше число більше за друге.",
+      "answer": "Перше число більше: $\\sqrt{2008+\\sqrt{2009}}+\\sqrt{2009+\\sqrt{2008}}>\\sqrt{2008+\\sqrt{2008}}+\\sqrt{2009+\\sqrt{2009}}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the first number is greater. The student's added inequality only spells out this claim, with the first expression on the larger side, and it is a true inequality by concavity of the square root."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "The function $f$ is defined on all of $\\mathbb{R}$, so $3\\pi$ is a period exactly when $f(x+3\\pi)=f(x)$ for all real $x$.\n\nNecessity. Put $x=0$. Since $f(0)=0$, we need\n$$f(3\\pi)=\\cos(3\\pi n)\\cdot\\sin\\frac{3\\cdot 2009\\,\\pi}{n^2}=0.$$\nBut $\\cos(3\\pi n)=(-1)^n\\neq 0$, so $\\sin\\frac{6027\\pi}{n^2}=0$, which means $\\frac{6027}{n^2}$ is an integer. Because $6027=3\\cdot 7^2\\cdot 41$, the only perfect squares dividing it are $1$ and $7^2$. Hence $n=1$ or $n=7$.\n\nSufficiency. We check both values.\n\nFor $n=1$: $f(x)=\\cos x\\,\\sin 2009x$, and\n$$f(x+3\\pi)=\\cos(x+3\\pi)\\,\\sin(2009x+6027\\pi)=(-\\cos x)(-\\sin 2009x)=f(x).$$\n\nFor $n=7$: $\\frac{2009}{49}=41$, so $f(x)=\\cos 7x\\,\\sin 41x$, and\n$$f(x+3\\pi)=\\cos(7x+21\\pi)\\,\\sin(41x+123\\pi)=(-\\cos 7x)(-\\sin 41x)=f(x).$$\n\nBoth values satisfy the condition, so the required values are exactly $n=1$ and $n=7$.",
+      "answer": "$n \\in \\{1, 7\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same set {1, 7} for n; the only difference is the separator used (semicolon versus comma)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "Number the rows and columns $1,\\ldots,2009$; the central cell is $(1005,1005)$. The king's distance between two cells is the larger of the row difference and the column difference. Let $d\\ge 1$ be the distance from the centre to the nearest cell containing 1.\n\n**Upper bound.** The cells at distance at most $d-1$ from the centre form a central square $K$ of size $(2d-1)\\times(2d-1)$, and $K$ contains no 1. Each of the $2d-1$ rows meeting $K$ contains a 1, which must lie in one of the $2009-(2d-1)=2010-2d$ columns that do not meet $K$. These 1s lie in different columns, since each column contains exactly one 1. Hence $2d-1\\le 2010-2d$, i.e. $4d\\le 2011$, so $d\\le 502$.\n\n**Example with $d=502$.** In cell $(i,j)$ write the number from $\\{1,\\ldots,2009\\}$ congruent to $i+j-1004$ modulo $2009$. Within a fixed row (or column) the other index runs over all residues modulo $2009$, so every number appears exactly once and the filling is correct.\n\nThe 1s are in the cells with $i+j\\equiv 1005 \\pmod{2009}$. Since $2\\le i+j\\le 4018$, this means $i+j=1005$ or $i+j=3014$. Put $i=1005+x$, $j=1005+y$, so the distance to the centre is $\\max(|x|,|y|)$.\n\n- If $i+j=1005$, then $x+y=-1005$, so $\\max(|x|,|y|)\\ge 1005/2>502$.\n- If $i+j=3014$, then $x+y=1004$, so $\\max(|x|,|y|)\\ge 502$, with equality at the cell $(1507,1507)$.\n\nThus the nearest 1 is at distance exactly $502$, and the maximum possible value is $502$.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same integer, 502, so they are mathematically equivalent."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "The absolute difference of any four-digit number and its reverse is always divisible by 9, as both numbers have the same sum of digits and are therefore congruent modulo 9. This difference is at most 8999 and thus has at most 4 digits in its decimal representation. The only integer in this range whose decimal representation contains 4 or more digits equal to 5 is 5555, but 5555 is not divisible by 9. Hence it is impossible for the absolute difference to contain 4 or more digits 5. Three digits 5 are attainable, since |6401-1046|=5355 and the decimal representation of 5355 contains exactly three digits 5. Therefore the maximum is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the maximum is three digits 5 (illustrated by 6621-1266=5355), so its mathematical result is the number 3, which matches the student's answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "Let \\(a=x+1\\) and \\(b=x-1\\). The left-hand side is the partial geometric sum \\(\\sum_{k=0}^{5}a^{5-k}b^{k}=\\frac{a^{6}-b^{6}}{a-b}\\). Since \\(a-b=2\\), the equation is equivalent to \\((x+1)^{6}-(x-1)^{6}=0\\). Expanding yields \\(12x^{5}+40x^{3}+12x=4x(3x^{4}+10x^{2}+3)=0\\), so the original left-hand side equals \\(2x(3x^{4}+10x^{2}+3)\\). Thus either \\(x=0\\) or \\(3x^{4}+10x^{2}+3=0\\). The substitution \\(u=x^{2}\\) produces the quadratic \\(3u^{2}+10u+3=0\\) whose roots are \\(u=-3\\) and \\(u=-1/3\\), both negative. Hence there are no further real solutions, and the only real root is \\(x=0\\).",
+      "answer": "x=0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x equals 0; the only difference is LaTeX versus plain-text formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "Interpret the letters as elements of \\(\\mathbb{Z}/3\\mathbb{Z}\\) via \\(A\\equiv 0\\), \\(B\\equiv 1\\), \\(V\\equiv 2\\). Each allowed operation adds \\(1\\) (modulo \\(3\\)) to the values in a pair of edge-adjacent cells.\n\nColour the cells of the board in the usual chessboard fashion (black if the sum of coordinates is even, white otherwise). Every operation affects exactly one black cell and one white cell, so the difference\n\\[\nD=\\bigl(\\text{sum of values on black cells}\\bigr)-\\bigl(\\text{sum of values on white cells}\\bigr)\n\\]\nis invariant modulo \\(3\\).\n\nThere are two possible initial chessboard placements of \\(A\\) and \\(B\\). In both cases a direct computation of the invariant on the initial configuration and on the target configuration (the placement with \\(A\\) and \\(B\\) interchanged) shows that the two values of \\(D\\) coincide if and only if \\(mn\\equiv 0\\pmod{3}\\). Consequently the target is unreachable whenever \\(3\\nmid mn\\).\n\nConversely, suppose \\(3\\mid mn\\). Then at least one of \\(m,n\\) is divisible by \\(3\\). If \\(3\\mid n\\), process each row independently by horizontal operations only. The required additions along a row alternate between \\(1\\) and \\(2\\). Partition the row into consecutive triples. Each triple requires either the additions \\((1,2,1)\\) or the additions \\((2,1,2)\\). The first pattern is realized by performing the operation once on each of the two edges inside the triple; the second pattern is realized by performing the operation twice on each of those edges. (Edges lying between distinct triples are never used.) The same construction, applied to columns with vertical operations, works whenever \\(3\\mid m\\). In all cases the net addition to every cell is exactly the amount needed to interchange \\(A\\) and \\(B\\).\n\nThus the target configuration is reachable if and only if \\(3\\mid mn\\).",
+      "answer": "3\\mid mn",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The notation $mn\\vdots 3$ means that $mn$ is divisible by 3, which is identical in meaning to $3\\mid mn$."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "Нехай \\(b\\) — кількість хлопчиків, \\(g\\) — кількість дівчаток. За умовою \\(g=3b\\), тому загальна кількість дітей \\(n=4b\\). Нехай \\(d\\) — кількість сусідніх пар різної статі, \\(s\\) — кількість сусідніх пар однієї статі. Тоді \\(s+d=n\\) і \\(s=2d\\), звідки \\(d=n/3\\). Отже, \\(4b\\) ділиться на 3, а оскільки 4 і 3 взаємно прості, \\(b\\) ділиться на 3: \\(b=3k\\) для деякого натурального \\(k\\). Тоді \\(n=12k\\) і \\(d=4k\\).\n\nУ круговому розміщенні кількість змін статі \\(d\\) парна: \\(d=2c\\), де \\(c\\) — кількість груп хлопчиків (і водночас кількість груп дівчаток). Отже, \\(c=2k\\). Потрібно розбити \\(3k\\) хлопчиків на \\(2k\\) непорожніх груп і \\(9k\\) дівчаток на \\(2k\\) непорожніх груп. Обидва розбиття можливі для кожного \\(k\\ge 1\\) (надлишок хлопчиків дорівнює \\(k\\ge 0\\), надлишок дівчаток дорівнює \\(7k\\ge 0\\)). Найменше значення досягається при \\(k=1\\), тобто \\(n=12\\) (наприклад, групи хлопчиків розмірів 1 і 2 та групи дівчаток розмірів 4 і 5). Для менших додатних \\(n\\), кратних 4, умова \\(d=n/3\\) не виконується. Таким чином, мінімальна кількість дітей дорівнює 12.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer denotes twelve children, while the student answer is the bare number 12. The missing unit/object is a substantive distinction that the grading criteria require to agree, not merely a language or formatting difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "Let the numbers be n, n+1, ..., n+15 with n a positive integer. Their sum is S = 16n + 120 and their product is P = 16! \\binom{n+15}{16}.\n\nAny 16 consecutive integers are congruent to 0,1,...,15 modulo 16 (in some order), so S \\equiv 120 \\equiv 8 \\pmod{16}. The same integers include a multiple of 16, so P \\equiv 0 \\pmod{16}. Thus P ≢ S \\pmod{16}. Since 16 divides 10000, it follows that P ≢ S \\pmod{10000} for every n. The last four digits can therefore never coincide.\n\nOn the other hand, v_5(16!) = 3 and v_2(16!) \\ge 3, so 1000 divides 16! and hence P \\equiv 0 \\pmod{1000} for every n. The condition P \\equiv S \\pmod{1000} therefore reduces to S \\equiv 0 \\pmod{1000}, i.e.,\n16n + 120 \\equiv 0 \\pmod{1000}.\nDividing by gcd(16,1000) = 8 yields the equivalent congruence 2n \\equiv -15 \\pmod{125}. Multiplying by the inverse of 2 modulo 125 gives n \\equiv 55 \\pmod{125}. For every such n (e.g., n = 55) one has S \\equiv 0 \\pmod{1000}, so the last three digits of P and of S are both 000 and therefore coincide.\n\n(Explicitly, the sixteen numbers from 55 to 70 sum to 1000, while their product is divisible by 1000.)",
+      "answer": "1. так; 2. ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm the first item and deny the second. The reference's extra words (\"могло\"/\"не могло\") merely paraphrase the same yes/no conclusions and do not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "Each programmer may be assigned a vector in \\{0,1\\}^k whose i-th coordinate records the team to which the programmer is assigned in round i. For every pair of programmers to be separated at least once, these vectors must be pairwise distinct. For the teams in each round to have equal size, each coordinate must contain exactly 1005 zeros and 1005 ones.\n\nSince 2^{10}=1024<2010, at least 11 coordinates are required. To show that 11 suffice, begin with the full space V=\\{0,1\\}^{11} (of cardinality 2048) and delete a set T of 38 vectors constructed as follows. The 1024 pairs \\{x,\\bar x\\} (where \\bar x is the coordinate-wise complement of x) partition V. Select any 19 of these pairs and let T be their union. The complement S=V\\setminus T then consists of exactly 2010 distinct vectors. In each complementary pair precisely one vector has a 1 in any fixed coordinate, so T contains exactly 19 ones in that coordinate. Consequently S contains exactly 1024-19=1005 ones (and likewise 1005 zeros) in every coordinate.\n\nAssigning the vectors of S to the 2010 programmers therefore realises the required schedule in 11 rounds, which is optimal.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same numerical result 11. The Ukrainian word for rounds in the reference is descriptive context, not a conflicting unit or value, so the meanings agree."
+      }
+    }
+  ]
+}

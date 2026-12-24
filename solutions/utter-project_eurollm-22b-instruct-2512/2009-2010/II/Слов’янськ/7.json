@@ -1,0 +1,35 @@
+{
+  "model": "utter-project_eurollm-22b-instruct-2512",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#1",
+      "solution": "{\n  \"solution\": \"Let's denote the initial price of the skis as \\( P \\). After a summer reduction of 10%, the new price becomes \\( 0.9P \\). In winter, this price is raised by 10%, so we have: \\[ (0.9P) \\times 1.1 = 0.99P \\] This means that after both changes, the final price of the skis is 99% of the original price. Therefore, the difference in percentage points between this winter's price and last winter's price is: \\[ (0.99 - 0.85) = 0.14 \\] or a change of \\( +14\\% \\).\",\n  \"final_answer\": \"The final answer is +14%.\"\n}",
+      "answer": "+14%",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer '+14%' means the price increased by 14%, while the reference answer states it decreased by 1%. The signs are opposite and do not match."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#4",
+      "solution": "{\n  \"solution\": \"Дано рівняння 7a - bc = 105, де a, b, c прості числа. Для знаходження всіх трійок простих чисел a, b, с спочатку розглянемо можливі значення a та b. Оскільки 105 ділиться на 3 і 5, то обидва множники повинні бути рівними цім числам (оскільки інші прості числа не дадуть розв'язку). Також число c може бути тільки одним з цих чисел, оскільки 7a - bc = 105 означає, що коли ми помножимо на спільний дільник множників a і b, то отримаємо розв'язок. Таким чином, отримуємо дві трійки: (3, 5, 2) та (5, 3, 7).\",\n  \"final_answer\": \"$\\\\left\\{\\\\left(3,\\\\,5,\\\\,2\\\\right),\\\\left(5,\\\\,3,\\\\right)\\\\left(7\\\\right)$$\\\\, \\\\left(5,\\\\,3\\\\right),\\\\,$$\\\\left(2,\\\\right)$ $\\\\}$\"\n}",
+      "answer": "$\\left\\{\\left(3,\\\\,5,\\\\,2\\right),\\\\left(5,\\\\,3,\\\\right)\\\\left(7\\\\right)\\right\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer consists of two ordered triples: (17;7;2) and (17;2;7). The student's answer presents a set containing three elements: (3,5,2), (5,3), and (7). These do not match in terms of the number or nature of the solutions."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#5",
+      "solution": "Для шестизначного числа, яке ділиться на 8, ми повинні знати властивості дільників і умови ділення чисел на 8. Щоб число було кратним 8, його остання цифра повинна бути парною (0, 2, 4, 6 або 8). Також слід пам'ятати, що сума цифр не впливає безпосередньо на кратність числа 8.\n\nЩоб знайти найменшу і найбільшу суму цифр для шестизначного числа, яке ділиться на 8, ми повинні скласти всі можливі комбінації останньої цифри (останніх двох цифр) з іншими п'ятьма цифрами. Оскільки остання цифра повинна бути парною, найменша сума цифр буде досягнута, коли остання цифра дорівнює 2.\n\nОтже, найменше число виглядає так: 100023 (сума цифр: 6). Найменшу суму цифр можна знайти, змінивши перші п'ять цифр на найменші можливі числа. У цьому випадку ми отримуємо наступне число: 100024 (сума цифр: 7).\n\nЩо стосується найбільшої суми цифр, то це буде досягнуто, коли остання цифра дорівнює 8. В такому випадку найменше з таких чисел виглядає так: 999993 (сума цифр: 45). Найбільшу суму цифр можна знайти, змінивши перші п'ять цифр на найбільші можливі числа.\n\nОтже, найменша і найбільша суми цифр для шестизначного числа, яке ділиться на 8, будуть мати наступні значення: ​\n\n1) Найменша сума цифр: \\frac{6}{9} (це число буде виглядати так: 100023).\n2) Найбільша сума цифр: \\frac{45}{87} (це число буде виглядати так: 999993).",
+      "answer": "Найменша сума цифр: \\frac{6}{9}, Найбільша сума цифр: \\frac{45}{87}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    }
+  ]
+}

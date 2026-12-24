@@ -1,0 +1,35 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#1",
+      "solution": "Для найбільш чітливого підходу до рішення, ви знайдете найбільше числа, що задовільно задовольняє умові: 1) число просто, 2) цифри знаходяться в зворотно порядку, а також просто, 3) добуток цифр це простим. Обратимете ви, що найбільші просте числа з рівномірних частями залежить від кількості цифр, коли кількість цифр менше 9. Видалите цифри, що не знаходяться у зворотно порядку, та намазуєте добуток цифрів до простого числа, коли може бути. Найбільший таблично виходить чисел, якими заповніть кількість цифр, що вважається рахунком доступної чисельності, та потім відсортуйте їх у зворотно порядку.",
+      "answer": "1009",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The numbers are not equal; thus the mathematical results cannot be considered equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#3",
+      "solution": "Це потрібне відомі числові значення. Для визначення, що числа від 1 до 2009 піднесли до квадрату, можна використовувати дві підігнання, які мають рівність у 100. Використовуючи рівності у 100, ви можете згадувати, що таке числа можуть бути квадрати 1^2, 9^2, 4^2, 5^2, 6^2, 7^2 та 8^2. Оскільки 100 = 10^2, це підігнення також називають підвірсникою відповідності відносно квадратів від 1 до 9. Ось це не включає ціки трьох значень, які виходять з цієї підвірсії: 1, 64, 81 та 100. Найбільше число відповідно квадрату з цих значеннями, що піднімаєся до 2009, це 144^2, де 144 = 12.",
+      "answer": "[1, 64, 81, 100, 144]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer does not provide a mathematical expression or set that the student's list of numbers can be compared to. The equivalence cannot be determined without additional context."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#4",
+      "solution": "Коли вонось одиничне квадрат в 7 \times 7 клітинку виділено, то до кількості одиничних квадратів, які міститься в клітинці, є 49. У чотири сторони одиничного квадрата є 7. Тобто, кількість одиничних квадратів, які помітніть гравець, становить 49 / 4 = 12,25, якщо це було цілоцелого число, то гравець, який зафігурує в першому шагану, переможує.",
+      "answer": "Гравець, який починає чи тут наступний шаг",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is in Ukrainian and states 'Someone who starts the next step,' while the student's answer seems to be a fragment of a sentence possibly related to programming or mathematics about someone starting at some point. The two answers do not denote the same mathematical result."
+      }
+    }
+  ]
+}

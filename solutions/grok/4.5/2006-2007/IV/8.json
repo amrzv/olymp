@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/8.md#1",
+      "solution": "Consider the domain conditions: \\(x^2+y\\ge 1\\) (which implies the first radicand is also non-negative). Let\n\\[A=\\sqrt{x^2+y}\\ge 0,\\qquad B=|y+3|\\ge 0,\\]\nso that \\(A+B=1\\). Likewise let\n\\[C=\\sqrt{x^2+y-1}\\ge 0,\\qquad D=|x+3|\\ge 0,\\]\nso that \\(C+D=1\\). Then \\(A\\le 1\\) and \\(C\\le 1\\). Subtracting the squared radicands yields\n\\[A^2-C^2=1.\\]\nSince \\(0\\le C\\le A\\le 1\\) one has\n\\[A^2-C^2\\le A^2\\le 1,\\]\nwith equality if and only if \\(A=1\\) and \\(C=0\\). Consequently\n\\[\\sqrt{x^2+y}=1\\qquad\\text{and}\\qquad\\sqrt{x^2+y-1}=0,\\]\nwhich together force\n\\[x^2+y=1.\\]\nMoreover \\(B=0\\), so \\(y=-3\\). Substituting into the preceding identity gives \\(x^2=4\\), i.e., \\(x=\\pm 2\\). The remaining condition \\(D=1\\) becomes \\(|x+3|=1\\), which holds solely for \\(x=-2\\). Direct substitution confirms that the pair \\((-2,-3)\\) satisfies both original equations. No other solutions exist.",
+      "answer": "(-2,-3)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same ordered pair (-2,-3); only formatting/spacing differs."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#2",
+      "solution": "Доведемо індукцією за $n$, що в грі на дошці $n\\times n$ (тура починає з кута, перший грає вертикально) перший гравець має виграшну стратегію тоді й лише тоді, коли $n\\not\\equiv 1\\pmod{3}$; у противному разі виграє другий.\n\nБаза індукції. Для $n=1$ перший не має ходу, отже виграє другий ($1\\equiv 1\\pmod{3}$). Для $n=2$ єдина можлива партія складається з трьох ходів; останній робить перший. Для $n=3$ повний перебір дерева гри показує, що перший може почати ходом на протилежний край першого стовпця і надалі відповідати так, щоб зробити п’ятий (останній) хід. Для $n=4$ повний перебір усіх трьох можливих перших ходів показує, що на кожен з них у другого існує відповідь, після якої він форсує парну кількість ходів; отже виграє другий ($4\\equiv 1\\pmod{3}$).\n\nКрок індукції. Нехай твердження істинне для всіх дощок розміру менше $n$. Розглянемо $n\\ge 5$.\n\nЯкщо $n\\equiv 1\\pmod{3}$, другий застосовує таку стратегію. Після будь-якого ходу першого, що покриває $k$ клітинок першого стовпця ($1\\le k\\le n-1$), другий грає горизонтально на відстань, яка залишає два незалежні підпрямокутники розмірів $a$ і $b$, де $a\\equiv 1\\pmod{3}$ і $b\\equiv 1\\pmod{3}$ (такий розклад завжди можливий precisely тому, що $n\\equiv 1$). За індуктивним припущенням обидва підпрямокутники є P-позиціями. Гра на їхній диз’юнктивній сумі (токен після відповіді другого стоїть у спільній вершині і гравець сам обирає, в який підпрямокутник увійти) знову є P-позицією. Отже другий завжди може повертати позицію до P-позиції і робить останній хід.\n\nЯкщо $n\\not\\equiv 1\\pmod{3}$, перший своїм першим ходом покриває $k$ клітинок так, що $k\\equiv 1\\pmod{3}$ (таке $k$ існує). Після оптимальної відповіді другого залишається позиція, еквівалентна диз’юнктивній сумі двох дощок, хоча б одна з яких за індуктивним припущенням є N-позицією. Перший входить саме в N-компоненту і надалі грає в ній виграшну стратегію; якщо другий коли-небудь спробує перейти в другу компоненту, перший відповідає симетрично. У результаті перший робить останній хід.\n\nДля $n=8$ маємо $8\\equiv 2\\pmod{3}$, отже виграє перший гравець.",
+      "answer": "перший гравець",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the first player as the winner (reference explicitly states 'wins'; student gives the standard short form naming the winner). Same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#4",
+      "solution": "The equation is equivalent to\n\\[\\tau(m)^2+\\tau(n+15)^2+1=3\\tau(n(n+3))^2.\\]\nLet \\(a=\\tau(m)\\), \\(b=\\tau(n+15)\\) and \\(c=\\tau(n(n+3))\\). Then\n\\[a^2+b^2+1=3c^2.\\]\nSquares modulo \\(4\\) are \\(0\\) or \\(1\\), so a sum of two squares is never congruent to \\(3\\) modulo \\(4\\). Consequently,\n\\[a^2+b^2+1\\not\\equiv0\\pmod{4}.\\]\nIf \\(c\\) is even, then \\(c^2\\equiv0\\pmod{4}\\) and the right-hand side satisfies\n\\[3c^2\\equiv0\\pmod{4},\\]\nwhich is impossible. Hence \\(c\\) must be odd. But \\(\\tau(N)\\) is odd if and only if \\(N\\) is a perfect square, so\n\\[n(n+3)\\] must be a perfect square.\n\nWrite \\(n(n+3)=y^2\\) with \\(y\\in\\mathbb{N}\\). Then\n\\[(2n+3)^2-(2y)^2=9.\\]\nFactoring the left-hand side yields\n\\[(2n+3-2y)(2n+3+2y)=9.\\]\nThe positive factor pairs of \\(9\\) in which both factors are odd and the larger exceeds the smaller are \\((1,9)\\) and \\((3,3)\\). Solving the resulting linear systems gives only the solutions \\(n=1\\) (with \\(y=2\\)) and \\(n=0\\). Since \\(n\\) is a natural number, the only possibility is \\(n=1\\).\n\nFor \\(n=1\\) one has \\(n(n+3)=4\\) and \\(\\tau(4)=3\\), while \\(n+15=16\\) and \\(\\tau(16)=5\\). The original equation therefore reduces to\n\\[\\tau(m)^2+25+1=27\\implies\\tau(m)^2=1\\implies\\tau(m)=1.\\]\nThe only natural number with exactly one positive divisor is \\(m=1\\). Direct substitution confirms that the pair \\((m,n)=(1,1)\\) satisfies the equation.\n\nNo other natural numbers \\(n\\) make \\(n(n+3)\\) a square, and for every other \\(n\\) the value of \\(c\\) is even, which has already been ruled out. Thus the only solution is the pair \\((1,1)\\).",
+      "answer": "(1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same ordered pair (1,1); differences are only formatting/spacing/LaTeX."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#5",
+      "solution": "Рівняння \\(n^3 + 7m^2 = 2007\\) рівносильне \\(n^3 \\equiv 2007 \\pmod{7}\\). Оскільки \\(2007 = 7 \\cdot 286 + 5\\), маємо \\(2007 \\equiv 5 \\pmod{7}\\), отже \\(n^3 \\equiv 5 \\pmod{7}\\).\n\nКуби залишків за модулем 7:\n\\[\n\\begin{align*}\n0^3 &\\equiv 0,\\\\\n1^3 &\\equiv 1,\\\\\n2^3 &\\equiv 1,\\\\\n3^3 &\\equiv 6,\\\\\n4^3 &\\equiv 1,\\\\\n5^3 &\\equiv 6,\\\\\n6^3 &\\equiv 6 \\pmod{7}.\n\\end{align*}\n\\]\nТаким чином, можливі значення \\(n^3 \\pmod{7}\\) — лише \\(0,1,6\\). Число 5 серед них відсутнє, тому порівняння \\(n^3 \\equiv 5 \\pmod{7}\\) не має розв'язків у цілих числах. Отже, вихідне рівняння не має цілих розв'язків \\((m,n)\\).",
+      "answer": "немає розв'язків",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that there are no solutions (Ukrainian phrasing variants of the same mathematical conclusion)."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#6",
+      "solution": "Нехай $r=x-\\sqrt{3}\\in\\mathbb{Q}$ і $s=x^3+\\sqrt{3}\\in\\mathbb{Q}$. Тоді $x=r+\\sqrt{3}$. Підставимо:\n\\[\n(r+\\sqrt{3})^3+\\sqrt{3}=r^3+3r^2\\sqrt{3}+9r+3\\sqrt{3}+\\sqrt{3}=(r^3+9r)+(3r^2+4)\\sqrt{3}=s.\n\\]\nОскільки $\\{1,\\sqrt{3}\\}$ лінійно незалежні над $\\mathbb{Q}$, маємо\n\\[\n3r^2+4=0\\implies r^2=-\\frac{4}{3}<0,\n\\]\nщо неможливо для дійсного (а отже й раціонального) $r$. Отже, таких $x$ не існує.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are negative responses in Ukrainian meaning essentially the same thing ('cannot' / 'they cannot' vs. 'no'), equivalent for a yes/no or possibility question."
+      }
+    }
+  ]
+}

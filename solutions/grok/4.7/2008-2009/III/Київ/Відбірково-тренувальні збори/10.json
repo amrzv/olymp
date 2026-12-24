@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.2",
+      "solution": "The relation \\(a_n=[a_{n-1},a_{n-2}]/(a_{n-1},a_{n-2})\\) is equivalent, on passing to the \\(p\\)-adic valuation \\(e_n=v_p(a_n)\\), to the recurrence \\(e_n=|e_{n-1}-e_{n-2}|\\) (with each \\(e_n\\) a non-negative integer). The value of the invariant \\(\\gcd(e_k,e_{k+1})\\) is independent of \\(k\\), and every such sequence eventually reaches 0 and thereafter is periodic of period 3 with values in \\(\\{0,g\\}\\).\n\nIf a prime \\(p\\) divides neither 560 nor 1600, then \\(e_{560}=e_{1600}=0\\). The presence of a zero forces the tail of the sequence to be of the form \\(0,a,a,0,a,a,\\dots\\). The congruence \\(1600\\equiv1\\pmod{3}\\) (while \\(560\\equiv2\\pmod{3}\\)) then forces \\(a=0\\), so \\(e_n=0\\) for all \\(n\\ge560\\). Consequently the only primes that can divide \\(a_{2007}\\) are 2, 5 and 7.\n\nFor each of these primes the pair \\((e_{560},e_{561})=( \\alpha,m)\\) determines the whole future sequence. Writing \\(N=1040=3\\cdot346+2\\) and examining the effect of 346 iterations of the map \\(x\\mapsto|x-2\\alpha|\\) shows that the condition \\(e_{1040}=\\beta\\) admits exactly one solution \\(m\\):\n- \\(p=2\\) (\\(\\alpha=4\\), \\(\\beta=6\\)): \\(m=2778\\),\n- \\(p=5\\) (\\(\\alpha=1\\), \\(\\beta=2\\)): \\(m=695\\),\n- \\(p=7\\) (\\(\\alpha=1\\), \\(\\beta=0\\)): every admissible \\(m\\) (all of which are odd and at most 693).\n\nIn every case the sequence has already entered its eventual 3-cycle by index 1447, and the phase of that cycle is uniquely determined. The resulting exponents are\n\\[v_2(a_{2007})=2,\\qquad v_5(a_{2007})=1,\\qquad v_7(a_{2007})=1.\\]\nHence the only possible value is \\(2^2\\cdot5\\cdot7=140\\). (The same value is obtained for every admissible choice of the exponent of 7, and direct construction of a pair \\((a_{560},a_{561})\\) realises it.)",
+      "answer": "140",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference equates a_{2007} to 140, and the student gives exactly that value; they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.3",
+      "solution": "Let \\(\\gamma = \\max_{1 \\leq k \\leq 2009} \\frac{\\lfloor k \\sqrt{2} \\rfloor}{k}\\). Then \\(\\gamma < \\sqrt{2}\\) and \\(\\gamma = \\frac{\\lfloor j \\sqrt{2} \\rfloor}{j}\\) for some integer \\(j \\leq 2009\\). Let \\(\\frac{n}{m}\\) be \\(\\gamma\\) written in lowest terms. Then \\(\\gcd(n,m)=1\\) and \\(m \\leq j \\leq 2009\\). For every \\(k=1,\\ldots,2009\\), \\(\\frac{\\lfloor k \\sqrt{2} \\rfloor}{k} \\leq \\gamma\\), so \\(\\lfloor k \\sqrt{2} \\rfloor \\leq \\frac{n k}{m}\\), while \\(\\frac{n k}{m} < k \\sqrt{2} < \\lfloor k \\sqrt{2} \\rfloor + 1\\). Hence \\(\\left\\lfloor \\frac{n k}{m} \\right\\rfloor = \\lfloor k \\sqrt{2} \\rfloor\\). Therefore such a pair exists.",
+      "answer": "Так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm the same positive conclusion (existence). The student's shorter \"Так\" is an equivalent paraphrase of the reference \"Так, існує.\", with no substantive mathematical difference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.4",
+      "solution": "Such fillings exist precisely when n=3 and m>=3. For existence, when n=3 and m>=3 fill all cells of the first and third rows with 2 and all cells of the second row with -3. Then every 2x2 sums to -2 which is negative, and every 3x3 sums to 3 which is positive. For non-existence, if n>=4 then m>=4 and a 4x4 subgrid exists. In a line of four cells, both the windows of length 2 and the windows of length 3 cover the positions 1,2,3,4 exactly 1,2,2,1 times respectively. Thus in the 4x4 grid each cell is contained in the same number of 2x2 subgrids as of 3x3 subgrids. It follows that the sum of all the 2x2 sums equals the sum of all the 3x3 sums. This cannot occur if all 2x2 sums are negative and all 3x3 sums are positive. Therefore such a filling is impossible for n>=4, and the only possible pairs are those with n=3, m>=3.",
+      "answer": "\\{(3, m) \\mid m \\geq 3\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same set of ordered pairs: every pair whose first component is 3 and whose second component m satisfies m\\ge3. The Ukrainian phrasing and the set-builder notation are equivalent descriptions of that set."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#3.2",
+      "solution": "Let \\(t=\\dfrac{a-1}{a+1}\\), \\(s=\\dfrac{b-1}{b+1}\\) and \\(r=\\dfrac{c-1}{c+1}\\). Since \\(a,b,c\\ge 0\\), it follows that \\(t,s,r\\in[-1,1)\\). Solving for the original variables yields\n\\[\na=\\dfrac{1+t}{1-t},\n\\]\nand a direct computation gives\n\\[\n\\dfrac{1+a^2}{1+a}=\\dfrac{1+t^2}{1-t}.\n\\]\nThe analogous identities hold for the pairs \\((b,s)\\) and \\((c,r)\\). Consequently,\n\\[\n\\dfrac{(1+a^2)(1+b^2)(1+c^2)}{(1+a)(1+b)(1+c)}=\\prod\\dfrac{1+t^2}{1-t}.\n\\]\nLikewise,\n\\[\nabc=\\prod\\dfrac{1+t}{1-t},\n\\]\nso\n\\[\n\\dfrac{1+abc}{2}=\\dfrac{\\prod(1-t)+\\prod(1+t)}{2\\prod(1-t)}.\n\\]\nThe desired inequality is therefore equivalent (upon multiplication through by the positive quantity \\(\\prod(1-t)\\)) to\n\\[\n\\prod(1+t^2)\\ge\\dfrac{\\prod(1-t)+\\prod(1+t)}{2}.\n\\]\nThe right-hand side simplifies by cancellation of all odd-degree terms:\n\\[\n\\prod(1-t)+\\prod(1+t)=2+2(ts+tr+sr).\n\\]\nHence the inequality reduces to\n\\[\n(1+t^2)(1+s^2)(1+r^2)\\ge 1+ts+tr+sr,\n\\]\nor equivalently\n\\[\nt^2+s^2+r^2-ts-tr-sr+t^2s^2+s^2r^2+r^2t^2+t^2s^2r^2\\ge 0.\n\\]\nThe identity\n\\[\nt^2+s^2+r^2-ts-tr-sr=\\dfrac12\\bigl((t-s)^2+(t-r)^2+(s-r)^2\\bigr)\n\\]\ntogether with the non-negativity of the remaining terms shows that the left-hand side is a sum of squares (in particular, non-negative). Equality holds if and only if \\(t=s=r\\) and \\(ts=sr=rt=0\\), which forces \\(t=s=r=0\\). The latter condition is equivalent to \\(a=b=c=1\\).\n\n(The algebraic identity just established is valid for all real \\(t,s,r\\), and the fractional-linear change of variables is a bijection from \\([0,\\infty)\\) onto \\([-1,1)\\), so there are no further restrictions or exceptional cases.)",
+      "answer": "a=b=c=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same condition a=b=c=1 (the reference states that equality holds precisely then; the student states that condition directly). Language and phrasing differences do not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#4.1",
+      "solution": "The expression equals 1329+279m. This is always congruent to 6 modulo 9, since 279 is divisible by 9 and 1329=9*147+6. But no perfect power n^k with k>=2 can be congruent to 6 modulo 9. If 3 divides n then 9 divides n^k, so the power is congruent to 0 modulo 9. If 3 does not divide n then 3 does not divide n^k, yet every integer congruent to 6 modulo 9 is divisible by 3. This contradiction shows that the expression is never a k-th power for any k>=2, so no such natural number k exists.",
+      "answer": "no such k exists",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that k equals 3, whereas the student states that no such k exists. These are contradictory mathematical claims."
+      }
+    }
+  ]
+}

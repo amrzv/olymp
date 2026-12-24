@@ -1,0 +1,45 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "15% від 240 = 0,15·240 = 36. Число, 75% якого дорівнює 27: x = 27 : 0,75 = 36. Отже, обидва числа дорівнюють 36, тобто жодне не більше за інше.\n",
+      "answer": "15% від 240 більше: 36 > 36? Ні — вони рівні: 36 = 36",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says both numbers are equal. The student's answer concludes they are equal (36 = 36), after correcting an initial comparison. The final conclusion matches the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "Let the book have x pages. After day 1 the remainder is x-(0.2x+16)=0.8x-16. On day 2 he reads 0.3(0.8x-16)+20=0.24x+15.2, so the remainder is 0.56x-31.2. On day 3 he reads 0.75 of this remainder plus the last 30 pages, which finishes the book. Hence 0.25(0.56x-31.2)=30, so 0.56x-31.2=120 and x=151.2/0.56=270. Check: day 1 he reads 54+16=70, leaving 200. Day 2 he reads 60+20=80, leaving 120. Day 3 he reads 90+30=120, leaving 0.",
+      "answer": "270",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is 270 pages (\"270 сторінок\"), and the student's answer is 270. The numerical value is the same, and the omitted unit \"pages\" is clear from context, so they are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "Відстань 143 м = 14300 см. Кроки збігаються в точках, які кратні і 65, і g (довжині кроку дівчинки), тобто кратні L = НСК(65, g). Збігів 20, тож 14300/L = 20, звідси L = 715 см = 65·11. Отже, g ділить 715 = 5·11·13, а 11 ділить g. Тоді g ∈ {11, 55, 143, 715} см. Реалістична довжина кроку лише 55 см (11 см замало, 143 см забагато). Перевірка: НСК(65, 55) = 715, 14300/715 = 20.",
+      "answer": "55 см",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer gives two possible values, 11 cm or 55 cm. The student gave only 55 cm and omitted 11 cm, so the answer is incomplete and not equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "Pages 1–9 use 9 digits. Pages 10–99 use 90·2 = 180 digits. Pages 100–999 use 900·3 = 2700 digits. Together, pages 1–999 use 9 + 180 + 2700 = 2889 digits. The remaining 3389 − 2889 = 500 digits go to four-digit page numbers, and 500/4 = 125 pages. So the last page is 999 + 125 = 1124.\n\nCheck: 2889 + 125·4 = 2889 + 500 = 3389, so the number of pages is 1124, not 1263.\n\nCorrection: the final answer is 1124.}",
+      "answer": "1263",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 1124 pages, while the student's answer is 1263. These are different numbers, so they are not equivalent."
+      }
+    }
+  ]
+}

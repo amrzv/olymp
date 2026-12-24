@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/11.md#1",
+      "solution": "Let $M=\\max(3a^2+2b,\\,3b^2+2a)$. Since a maximum is at least the average, $M\\ge \\frac{(3a^2+2b)+(3b^2+2a)}{2}=\\frac{3a^2+2a+3b^2+2b}{2}$. Completing squares, $3a^2+2a=3\\left(a+\\frac{1}{3}\\right)^2-\\frac{1}{3}\\ge -\\frac{1}{3}$, and similarly for $b$, so the average is at least $\\frac{-2/3}{2}=-\\frac{1}{3}$. Hence $M\\ge -\\frac{1}{3}$ for all real $a,b$. Equality requires both $a=-\\frac{1}{3}$ and $b=-\\frac{1}{3}$ (so the sum equals its minimum) and the two numbers equal each other. Check: at $a=b=-\\frac{1}{3}$, $3a^2+2b=\\frac{1}{3}-\\frac{2}{3}=-\\frac{1}{3}=3b^2+2a$, so $M=-\\frac{1}{3}$ is attained. Thus the minimum of the maximum is $-\\frac{1}{3}$, attained only at $a=b=-\\frac{1}{3}$.",
+      "answer": "a=b=-\\frac{1}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state a = b = -1/3; the student's -\\frac{1}{3} is the same value as the reference -\\frac13, differing only in LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#2",
+      "solution": "Let x = 2^k. For k ≥ 3, the terms 2^{2k+1} and 9·2^k are both divisible by 8, so the left side is congruent to 5 (mod 8). But every perfect square is congruent to 0, 1, or 4 (mod 8), so no solutions exist for k ≥ 3. It remains to check k = 0, 1, 2. For k = 0: 2 + 9 + 5 = 16 = 4², so n = 4 works. For k = 1: 8 + 18 + 5 = 31, which is not a square. For k = 2: 32 + 36 + 5 = 73, which is not a square. Hence the only solution in nonnegative integers is k = 0, n = 4.",
+      "answer": "(k, n) = (0, 4)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same pair: k=0 and n=4, just written in different notation (explicit assignments versus an ordered pair)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#4",
+      "solution": "Let s = x+y = \\alpha and p = xy, and let p_k = x^k+y^k, so p_0 = 2, p_1 = s, and p_k = s\\,p_{k-1} - p\\,p_{k-2}. Assume p_2 = a, p_3 = c, p_4 = d, p_5 = e are rational (as required for n \\ge 5). From p_2 = s^2 - 2p we get p = (s^2-a)/2. Then p_3 = s^3 - 3ps gives s^3 - 3as + 2c = 0. Since s is irrational and the cubic has rational coefficients, s has degree 2 or 3. Write the minimal polynomial as s^2 = us + v (u, v rational).\n\nExample for n = 4: take s = \\sqrt{d} with d>0 not a perfect square, and p = d/3. Then p_2 = d/3, p_3 = s(d-3p) = 0, and p_4 = -d^2/9, all rational. So n = 4 is attainable (e.g. d = 3: x,y roots of t^2 - \\sqrt3\\,t + 1 give p_2 = 1, p_3 = 0, p_4 = -1).\n\nImpossibility for n = 5: reduce p_k to the basis {1, s} using s^2 = us+v.\n(1) Degree 3 is impossible: then 1, s, s^2 are Q-independent, and p_4 rational forces a = c = 0, hence s = 0.\n(2) So s is quadratic. Reducing t^3 - 3at + 2c modulo t^2 - ut - v gives u^2+v = 3a and 2c = -uv.\n(3) p_4 rational forces the s-coefficient c - au/2 = 0, so 2c = au. Combined with (2): u(a+v) = 0.\n(4) p_4 = d = a(a-v)/2. p_5 = ds - c(s^2-a)/2 rational forces d = cu/2 = au^2/4.\n(5) If u \\ne 0: then a = -v, and u^2+v = 3a gives u^2 = 4a, so s^2 - us + u^2/4 = 0, i.e. (s-u/2)^2 = 0 and s = u/2 is rational, a contradiction.\n(6) If u = 0: then s^2 = v, c = 0, v = 3a. Condition d = a(a-v)/2 = 0 gives a = 0 or a = v; both force v = 0 and s = 0, a contradiction.\nHence n = 5 is impossible, and the largest n is 4.",
+      "answer": "n = 4",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is n=3, while the student's answer is n=4. These are different values, so the answers are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#5",
+      "solution": "Let S = 1+2+...+N = N(N+1)/2. Choosing signs is the same as splitting {1,...,N} into a set P with plus signs and a set M with minus signs. If T is the sum of P, the value is T - (S - T) = 2T - S. Every integer T from 0 to S is a subset sum of {1,...,N}, so the attainable values are exactly the integers v with |v| ≤ S and v ≡ S (mod 2). Hence a value v is attainable for N iff S ≥ |v| and S ≡ v (mod 2). 1) For v = 2010 (even) we need S even and S ≥ 2010. For N = 62, S = 1953 < 2010, so N ≥ 63. For N = 63, S = 2016 is even and ≥ 2010, so it works; explicitly 1+2-3+4+...+63 = 2016 - 6 = 2010. So N = 63. 2) For v = 2011 (odd) we need S odd and S ≥ 2011. N = 63 gives S = 2016 (even), N = 64 gives S = 2080 (even), N = 65 gives S = 2145 (odd, ≥ 2011). Also N ≤ 62 gives S < 2011. So N = 65; explicitly 1-2+3+...+64-65... more precisely with minus signs on 2 and 65: 2145 - 2·67 = 2011. So N = 65.",
+      "answer": "1) N = 63; 2) N = 65",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give N = 63 for part 1 and N = 65 for part 2; only the formatting of numbering differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#7",
+      "solution": "Check: if f(x)=x+2, then the left side is f(x+f(x+2y))=f(2x+2y+2)=2x+2y+4, and the right side is f(2x)+f(2y)=(2x+2)+(2y+2)=2x+2y+4. Also f(0)=2, so f(x)=x+2 works. Uniqueness: P(0,y) gives f(f(2y))=f(2y)+2, and P(x,0) gives f(x+f(x))=f(2x)+2. Taking x=0,y=0 gives f(2)=4 (from x=0,y=-1 type substitutions and the relation with x+2y=0 one gets f(2k+2)=f(4k)+f(-2k)), which matches x+2. Assuming f(2k)=2k+2 on the even integers, the equation becomes f(x+f(s))=x+s+4 for all x≡s (mod 2), where s=x+2y. Analysing parities: if some odd s had f(s) even, then f(u)-u would be constant on odd u, forcing the constant to be 2, a contradiction; so every odd s has f(s) odd, and then f(u)=u+(s+4-f(s)) on even u forces f(s)=s+2 for odd s. Hence f(x)=x+2 on all integers. (I did not fully verify the step establishing f(2k)=2k+2 for all k from the functional equation alone; this is the key part of the argument, and the linear solution is the only candidate found.)",
+      "answer": "f(x)=x+2 for all x\\in\\mathbb{Z} (the only such function)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer f(k)=k+2 and the student's answer f(x)=x+2 over the integers denote the same function; the student additionally states it is the only such function, which matches the uniqueness implied by the reference answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#8",
+      "solution": "Позначимо операцію: вибираються два блоки сусідніх елементів довжини 2 без спільних членів, і вони міняються місцями. Нехай блоки A, B розділені середньою частиною M довжини g. Тоді перехід AMB→BMA можна виконати так: перенести B ліворуч через M (2g транспозицій), поміняти A і B (4 транспозиції), перенести A праворуч через M (2g транспозицій). Усього 4g+4 транспозицій, тобто операція завжди є парною перестановкою. Отже парність перестановки є інваріантом.\n\nМонотонні набори – це тотожна перестановка (зростаючий порядок) та реверс (спадний порядок). Парність реверсу дорівнює (-1)^{n(n-1)/2}.\n\n1) n=2009: n(n-1)/2 = 2009·1004 — парне, тож і тотожна, і реверс є парними. Якщо початкова перестановка непарна (наприклад 2,1,3,4,…,2009), то жодною кількістю операцій її не можна перетворити на парну, тобто монотонний набір не досягається. Відповідь: ні.\n\n2) n=2010: n(n-1)/2 = 1005·2009 — непарне. Тотожна перестановка парна, реверс — непарний. Якщо початкова перестановка парна, можна прагнути до зростаючого порядку; якщо непарна — до спадного. Для цього достатньо, що операції породжують всю знакозмінну групу A_n (для великих n порівняння перестановок 3-циклів показує, що можна отримати будь-який 3-цикл на сусідніх позиціях, а ті породжують A_n). Тоді будь-яка парна перестановка переходить у тотожну, а будь-яка непарна – у реверс. Відповідь: так, завжди.\n\nПідсумок: для n=2009 – ні; для n=2010 – так.",
+      "answer": "1) Ні, не завжди (для n=2009 немає). 2) Так, завжди (для n=2010).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference says 1: not always; 2: always. Student says 1: No, not always; 2: Yes, always. The student's parenthetical examples (n=2009 and n=2010) are extra detail that does not contradict the reference. The meanings agree."
+      }
+    }
+  ]
+}

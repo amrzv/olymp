@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/8.md#1",
+      "solution": "The expressions under the square roots are nonnegative and the second radicand is at least as large as the first, so the domain requires \\(x^2+y\\ge 1\\). Each square root is nonnegative, so the equations force \\(|x+3|\\le 1\\) and \\(|y+3|\\le 1\\). In particular the first equation yields \\(x^2+y=(1-|y+3|)^2\\le 1\\). Combined with the domain restriction one obtains \\(x^2+y=1\\), hence \\(|y+3|=0\\) (so \\(y=-3\\)) and \\(|x+3|=1\\). Substituting \\(y=-3\\) into \\(x^2+y=1\\) gives \\(x^2=4\\). The only value satisfying both \\(x^2=4\\) and \\(|x+3|=1\\) is \\(x=-2\\). Direct substitution confirms that the pair \\((-2,-3)\\) satisfies both original equations and lies in the domain. Thus it is the unique real solution.",
+      "answer": "(-2,-3)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same ordered pair (-2,-3); spacing and LaTeX formatting do not change the mathematical value."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#2",
+      "solution": "The first player has a winning strategy on the n\times n board for every n≥2 (in particular for n=8). This is established by induction on n, the base cases n=2,3,4 being verified by exhaustive examination of the game tree: in each case the first player begins by travelling the whole of the first file to (n,1) and thereafter answers every horizontal move of the second player by a vertical move that lands on a square whose two horizontal neighbours are already forbidden (or forces a short sequence of such landings). All branches terminate with the second player to move and with both horizontal directions blocked.\n\nFor the inductive step the same opening move to (n,1) is used. Whatever column k the second player then chooses, the first player’s reply reduces the position, after at most one further exchange, to an analogous game on a strictly smaller board (or to an immediate terminal position) in which the inductive hypothesis guarantees that the player about to move loses. Consequently the first player wins on the 8\times8 board.",
+      "answer": "перший гравець",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference asserts that the first player wins, whereas the student answer only names the first player and does not state the same result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#4",
+      "solution": "Let a=\\tau(m), b=\\tau(n+15) and c=\\tau(n(n+3)), so that a^2+b^2+1=3c^2. Squares modulo 4 are 0 or 1, hence the left-hand side is congruent to 1, 2 or 3 (but never 0) modulo 4. If c were even then the right-hand side would be congruent to 0 modulo 4, a contradiction. Thus c is odd, so n(n+3) is a perfect square. The equation n(n+3)=k^2 is equivalent to (2n+3)^2-4k^2=9. The factor pairs of 9 yield only the positive solution n=1. Substituting this value gives \\tau(m)^2+25+1=27, so \\tau(m)=1 and therefore m=1. The pair (1,1) satisfies the original equation and is the unique solution.",
+      "answer": "(1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the ordered pair (1,1); spacing and LaTeX delimiters do not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#5",
+      "solution": "The equation implies n^3 \\equiv 2007 \\pmod{7}. Since 2007 = 7\\cdot 286 + 5, we have 2007 \\equiv 5 \\pmod{7}. However, the only cubic residues modulo 7 are 0, 1 and 6: this follows by direct evaluation of k^3 \\pmod{7} for k = 0,1,\\dots,6. Thus n^3 \\not\\equiv 5 \\pmod{7} for every integer n, so the equation has no integer solutions (m,n).",
+      "answer": "no such pairs exist",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that the equation has no solutions, whereas the student states that no such pairs exist. These are distinct claims (one about equation solutions, one about pairs) and do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#6",
+      "solution": "Suppose there exists a real number $x$ such that both $a=x-\\sqrt{3}$ and $b=x^3+\\sqrt{3}$ are rational. Then $x=a+\\sqrt{3}$. Expanding the cube yields\n\\[\nx^3=(a+\\sqrt{3})^3=a^3+9a+(3a^2+3)\\sqrt{3},\n\\]\nso\n\\[\nb=x^3+\\sqrt{3}=a^3+9a+(3a^2+4)\\sqrt{3}.\n\\]\nThe right-hand side is of the form $p+q\\sqrt{3}$ with rational coefficients $p=a^3+9a$ and $q=3a^2+4$. Since $q\\ge4>0$, it follows that $q\\ne0$. But a number of the form $p+q\\sqrt{3}$ with $p,q\\in\\mathbb{Q}$ and $q\\ne0$ is irrational, contradicting the assumption that $b$ is rational. Hence no such real $x$ exists.",
+      "answer": "No",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "\"не можуть\" means \"they cannot\"/\"cannot\", while \"No\" means \"no\" (Ukrainian \"ні\"). These are not the same statement or mathematical result."
+      }
+    }
+  ]
+}

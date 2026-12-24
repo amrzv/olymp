@@ -1,0 +1,45 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "Domain: the square root is defined when $2-x-x^2\\ge 0 \\iff (x+2)(x-1)\\le 0 \\iff x\\in[-2,1]$.\n\nOn this domain, the product equals zero exactly when at least one of its factors is zero.\n\n1) $\\sqrt{2-x-x^2}=0 \\iff (x+2)(x-1)=0$, so $x=-2$ or $x=1$.\n\n2) $\\cos x=0 \\iff x=\\dfrac{\\pi}{2}+\\pi k,\\ k\\in\\mathbb{Z}$. Only the values lying in $[-2,1]$ are admissible:\n• for $k\\ge 0$: $x\\ge\\dfrac{\\pi}{2}>1$, not admissible;\n• for $k=-1$: $x=-\\dfrac{\\pi}{2}\\approx -1.57\\in[-2,1]$, admissible;\n• for $k\\le -2$: $x\\le -\\dfrac{3\\pi}{2}<-2$, not admissible.\n\nHence the equation has exactly three roots: $-2,\\ -\\dfrac{\\pi}{2},\\ 1$.",
+      "answer": "$x\\in\\left\\{-2;\\ -\\dfrac{\\pi}{2};\\ 1\\right\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same solution set {-2, -π/2, 1}. The student's \"x ∈\" prefix is only a notational difference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "Both sides are non-negative, so squaring gives an equivalent inequality:\n\n$$(x^2-3x-3)^2>(x^2+7x-13)^2 .$$\n\nApply the difference of squares:\n\n$$\\big((x^2-3x-3)-(x^2+7x-13)\\big)\\big((x^2-3x-3)+(x^2+7x-13)\\big)>0,$$\n\n$$(10-10x)(2x^2+4x-16)>0,$$\n\n$$-20(x-1)(x-2)(x+4)>0 \\iff (x+4)(x-1)(x-2)<0 .$$\n\nBy the method of intervals,\n\n$$x\\in(-\\infty,-4)\\cup(1,2).$$\n\nThe interval $(1,2)$ contains no integers. The largest integer in $(-\\infty,-4)$ is $-5$, since $x=-4$ is excluded by the strict inequality.\n\nCheck for $x=-5$: $|25+15-3|=37$ and $|25-35-13|=23$, and $37>23$.",
+      "answer": "$-5$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is x = -5, and the student gives the value -5. Both denote the same single solution."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "Let $k=\\dfrac{y}{x}$, where $x\\ne 0$, so $y=kx$. Substituting into the equation gives\n\n$$(k^2+1)x^2-2(k+5)x+1=0.$$\n\nA value $k$ is attainable exactly when this quadratic in $x$ has a real root. Any such root is automatically nonzero, because the constant term equals $1$.\n\nSo we need\n\n$$\\frac D4=(k+5)^2-(k^2+1)=10k+24\\ge 0,$$\n\nthat is, $k\\ge -\\dfrac{12}{5}$.\n\nThe bound is attained. For $k=-\\dfrac{12}{5}$ the quadratic has the double root $x=\\dfrac{k+5}{k^2+1}=\\dfrac{5}{13}$, which gives $y=-\\dfrac{12}{13}$. This pair satisfies the original equation.\n\nHence the smallest value of $\\dfrac yx$ is $-\\dfrac{12}{5}$.\n\nGeometrically, the equation describes the circle $(x-5)^2+(y-1)^2=25$, and the line $y=-\\dfrac{12}{5}x$ is a tangent to it through the origin.",
+      "answer": "$-\\dfrac{12}{5}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "-12/5 equals -2.4 exactly, so the two answers denote the same value."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "Позначимо $S_1=S_{BEC}$, $S_2=S_{AED}$.\n\nТрикутники $ABE$ і $CBE$ мають спільну висоту з вершини $B$, а трикутники $ADE$ і $CDE$ мають спільну висоту з вершини $D$. Тому\n$$\\frac{S_{ABE}}{S_1}=\\frac{AE}{EC}=\\frac{S_2}{S_{DCE}},$$\nзвідки $S_1S_2=S_{ABE}\\cdot S_{DCE}=1$.\n\nЗа нерівністю між середнім арифметичним і середнім геометричним $S_1+S_2\\ge 2\\sqrt{S_1S_2}=2$. Отже,\n$$S_{ABCD}=S_{ABE}+S_{DCE}+S_1+S_2\\ge 1+1+2=4.$$\n\nЗа умовою $S_{ABCD}\\le 4$. Тому $S_{ABCD}=4$ і в нерівності досягається рівність, тобто $S_1=S_2=1$.\n\nТоді:\n- з $S_{ABE}=S_{CBE}=1$ випливає $AE=EC$ (спільна висота з вершини $B$);\n- з $S_{ABE}=S_{ADE}=1$ випливає $BE=ED$ (спільна висота з вершини $A$).\n\nОтже, діагоналі чотирикутника точкою перетину діляться навпіл, тому $ABCD$ є паралелограмом. Звідси $BC=AD=3$.\n\nТакий чотирикутник існує: наприклад, прямокутник зі сторонами $AD=3$ і $AB=\\frac{4}{3}$.",
+      "answer": "$BC=3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that BC = 3, so they are identical."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#1",
+      "solution": "To find the distance between the two trees, we need to determine the common multiples of the father's and son's step lengths. Let $L$ be the distance between the trees in centimeters.\n\n1.  The father's step length is $d_f = 70$ cm, and the son's step length is $d_s = 56$ cm. \n    Since they are measuring the distance by taking steps from the same tree, $L$ must be a common multiple of 70 and 56.\n\n2.  First, we find the least common multiple (LCM) of 70 and 56.\n    - Prime factorization of 70: $70 = 2 \times 5 \times 7$.\n    - Prime factorization of 56: $56 = 2^3 \times 7$.\n    - $\text{LCM}(70, 56) = 2^3 \times 5 \times 7 = 8 \times 35 = 280$.\n    So, the first coincidence of their footprints occurs at 280 cm from the starting tree.\n\n3.  The footprints coincide at every common multiple of 70 and 56. These points are:\n    $280, 560, 840, 1120, 1400, 1680, 1960, 2240, 2520, 2800, \text{...}$\n\n4.  The problem states that their footprints coincided 10 times. Since they started from the same tree, the first coincidence is at the first common multiple (280 cm). Therefore, the 10th coincidence occurs at the 10th common multiple:\n    $L = 280 \times 10 = 2800$\n\n5.  We verify that $L = 2800$ cm is a multiple of both step lengths:\n    - Father's steps: $2800 / 70 = 40$.\n    - Son's steps: $2800 / 56 = 50$.\n    Both are integers, so $L = 2800$ cm is a valid distance.\n\n6.  The distance between the trees is 2800 cm.",
+      "answer": "2800",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The numerical values 2520 and 2800 are not equal."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#2",
+      "solution": "Let $M_1 = 600$ g be the initial mass of the liquid and $C_1 = 40% = 0.4$ be the initial concentration of salt. The mass of the salt $m$ in the liquid can be calculated as: $m = M_1 \times C_1 = 600 \times 0.4 = 240$ g.\n\nLet $x$ be the mass of water to be added in grams. The final mass of the solution $M_2$ will be $M_1 + x = 600 + x$. The final concentration $C_2$ of salt is given as $12% = 0.12$.\n\nThe mass of salt $m$ remains constant because only water is added. Therefore, the final mass of the solution can be calculated from the salt mass and the final concentration:\n$M_2 = \frac{m}{C_2} = \frac{240}{0.12} = \frac{24000}{12} = 2000$ g.\n\nNow, we can find the mass of water added by subtracting the initial mass from the final mass:\n$x = M_2 - M_1 = 2000 - 600 = 1400$ g.\n\nAlternatively, we can set up the equation directly based on the constant salt mass:\n$600 \times 0.4 = (600 + x) \times 0.12$\n$240 = 72 + 0.12x$\n$168 = 0.12x$\n$x = \frac{168}{0.12} = \frac{16800}{12} = 1400$\n\nThus, 1400 g of water must be added.",
+      "answer": "1400",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '1400' provides the correct numerical value corresponding to the reference answer '1400 грамів води'. In the context of math olympiads, the units and the object are often implied by the problem statement, and the numerical magnitude is the primary focus for equivalence."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#4",
+      "solution": "Let $a_n$ be the number on the board after $n$ minutes. We are given the initial number $a_0 = 23$. The rule for the sequence is $a_{n+1} = P(a_n) + 12$, where $P(a_n)$ is the product of the digits of $a_n$. Let's calculate the first few terms of the sequence:\n\n1. After 1 minute ($a_1$):\n   $P(a_0) = P(23) = 2 \times 3 = 6$.\n   $a_1 = 6 + 12 = 18$.\n\n2. After 2 minutes ($a_2$):\n   $P(a_1) = P(18) = 1 \times 8 = 8$.\n   $a_2 = 8 + 12 = 20$.\n\n3. After 3 minutes ($a_3$):\n   $P(a_2) = P(20) = 2 \times 0 = 0$.\n   $a_3 = 0 + 12 = 12$.\n\n4. After 4 minutes ($a_4$):\n   $P(a_3) = P(12) = 1 \times 2 = 2$.\n   $a_4 = 2 + 12 = 14$.\n\n5. After 5 minutes ($a_5$):\n   $P(a_4) = P(14) = 1 \times 4 = 4$.\n   $a_5 = 4 + 12 = 16$.\n\n6. After 6 minutes ($a_6$):\n   $P(a_5) = P(16) = 1 \times 6 = 6$.\n   $a_6 = 6 + 12 = 18$.\n\nWe observe that $a_1 = 18$ and $a_6 = 18$. Since each term depends only on the previous one, the sequence becomes periodic from $a_1$ with a period of 5. The sequence values are $18, 20, 12, 14, 16, \text{repeating every 5 minutes}$.\n\nWe need to find the value after one hour, which is 60 minutes ($a_{60}$). \nSince the period is 5 and the cycle starts at $a_1$, we can find $a_{60}$ by considering the position in the cycle:\n$a_n = a_{n \text{ mod } 5}$ is not quite right because the sequence starts at $n=1$. \nFor $n \neq 0$, $a_n = a_{1 + (n-1 \text{ mod } 5)}$.\nFor $n = 60$:\n$a_{60} = a_{1 + (60-1 \text{ mod } 5)} = a_{1 + (59 \text{ mod } 5)} = a_{1+4} = a_5$.\n\nAlternatively, notice that for any $k$, $a_{5k}$ will be the same as $a_5$:\n$a_5 = 16$\n$a_{10} = 16$\n$a_{15} = 16$\n...\n$a_{60} = 16$.\n\nTherefore, after 60 minutes, the number on the board will be 16.",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are identical (16)."
+      }
+    }
+  ]
+}

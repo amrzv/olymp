@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/9.md#1",
+      "solution": "The equation \\(x^2+(y-4)^2=1\\) describes the circle of radius \\(1\\) centered at \\((0,4)\\). This circle lies entirely in the half-plane \\(y\\ge 3>0\\), so \\(|y|=y\\) at every point of the circle. The expression therefore simplifies to \\(|x|+y\\).\n\nParametrize the circle by \\(x=\\cos\\theta\\), \\(y=4+\\sin\\theta\\). Then\n\\[|x|+y=|\\cos\\theta|+\\sin\\theta+4.\\]\nThe continuous function \\(g(\\theta)=|\\cos\\theta|+\\sin\\theta\\) attains its maximum value \\(\\sqrt{2}\\) (at \\(\\theta=\\pi/4\\) and \\(\\theta=3\\pi/4\\)) and its minimum value \\(-1\\) (at \\(\\theta=3\\pi/2\\)). Consequently\n\\[|x|+y\\in[3,4+\\sqrt{2}].\\]\nBoth endpoints are realized: the value \\(3\\) occurs at the point \\((0,3)\\) and the value \\(4+\\sqrt{2}\\) occurs at the points \\((\\pm\\sqrt{2}/2,4+\\sqrt{2}/2)\\).\n\n(The same range is obtained by writing \\(|x|=\\sqrt{1-(y-4)^2}\\) for \\(y\\in[3,5]\\) and examining the resulting elementary function of one variable: it increases from \\(3\\) to \\(4+\\sqrt{2}\\) and then decreases to \\(5\\).)",
+      "answer": "3,\\ 4+\\sqrt{2}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two values in corresponding order: 3 as the minimum of |x|+|y| and 4+\\sqrt{2} as the maximum. The student's unlabeled pair is the same mathematical result as the explicitly labeled min/max."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#2",
+      "solution": "Нехай $x=a^2$, $y=b^2$, $z=c^2$ і $S=x+y+z$. Тоді нова трійка квадратів однозначно визначається формулами $x'=2S-3x$, $y'=2S-3y$, $z'=2S-3z$. Зокрема, нова сума дорівнює $S'=3S$. Початкова сума дорівнює $9+19+22=50$, отже після $k$ кроків сума квадратів дорівнює $50\\cdot 3^k$.\n\nДля першої цільової трійки сума квадратів дорівнює $12\\cdot 3^{2007}=4\\cdot 3^{2008}$. Рівняння $50\\cdot 3^k=4\\cdot 3^{2008}$ не має розв'язку в невід'ємних цілих $k$, тому першу трійку одержати неможливо.\n\nДля другої цільової трійки сума квадратів дорівнює $50\\cdot 3^{2008}$, отже вона може виникнути лише після рівно $2008$ кроків. Середнє значення квадратів після $k$ кроків дорівнює $50\\cdot 3^{k-1}$. Відхилення від середнього перетворюються за правилом $d\\mapsto -3d$ (як множина). Початкові відхилення — це $\\{-23/3,7/3,16/3\\}$. Після $2008$ кроків (парне число) відхилення дорівнюють $3^{2007}\\cdot\\{-23,7,16\\}$. Для цільової трійки відхилення дорівнюють $3^{2007}\\cdot\\{-38,-11,49\\}$. Множини не збігаються, тому другу трійку одержати неможливо.\n\nОтже, жодна з двох трійок не досяжна.",
+      "answer": "1. ні; 2. ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers mean no for each of the two parts: the reference says it is not possible in both items, and the student writes no for 1 and no for 2."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#5",
+      "solution": "Let \\(p(n)=n^3+2009n^2+27n\\). Since \\(2009=2000+9\\), it follows that\n\\[p(n)\\equiv n^3+9n^2+27n\\pmod{1000}\\]\nfor every integer \\(n\\). The last digit of \\(p(n)\\) is \\(3\\) if and only if \\(n\\equiv7\\pmod{10}\\). Substituting \\(n=10t+7\\) therefore yields\n\\begin{align*}\n(7+10t)^3+9(7+10t)^2+27(7+10t)\n&=973+3000t+3000t^2+1000t^3\\\\\n&\\equiv973\\pmod{1000}.\n\\end{align*}\nHence every such value of \\(p(n)\\) ends with the three digits \\(973\\). In particular, the hundreds digit is \\(9\\) and the tens digit is \\(7\\).",
+      "answer": "9, 7",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference is the single integer 97; student listed two separate values 9 and 7, which are not the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#6",
+      "solution": "For natural numbers \\(a>b\\geq 1\\) one has \\(0<a-b<a+b\\), so \\(0<\\frac{a-b}{a+b}<1\\). Thus the value cannot be a natural number. If \\(a<b\\) the value is negative, hence not a natural number. If \\(a=b\\) the value is \\(0\\), which is not a natural number. Consequently no new number can ever be written. The board therefore contains only the original finite collection of \\(n\\) natural numbers, which cannot be all of \\(\\mathbb{N}\\). Hence no such finite \\(n\\) exists.",
+      "answer": "no solution",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives two possible solution sets {1,2} or {1,3}, while the student claims there is no solution. These denote different mathematical results."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#8",
+      "solution": "Each column (resp. row) of a painted square is a vector in \\{0,1\\}^4, of which there are exactly \\(2^4=16\\) possible values. Consequently at most 16 squares can be painted, since already the first columns of any two squares must be distinct.\n\nThe bound is attained by the following explicit family of 16 colourings. Identify colours with elements of \\(\\mathbb{F}_2\\). For every vector \\(x=(x_1,x_2,x_3,x_4)\\in\\mathbb{F}_2^4\\) form the square whose successive rows are the cyclic shifts of \\(x\\):\n\\[\n\\begin{pmatrix}\nx_1&x_2&x_3&x_4\\\\\nx_2&x_3&x_4&x_1\\\\\nx_3&x_4&x_1&x_2\\\\\nx_4&x_1&x_2&x_3\n\\end{pmatrix}.\n\\]\nThere are precisely 16 such squares. For each fixed row index \\(i\\) the map sending \\(x\\) to the \\(i\\)-th row is a cyclic shift, hence a bijection of \\(\\mathbb{F}_2^4\\); thus all 16 possible row-vectors appear. The same holds for columns: the successive columns of the square belonging to \\(x\\) are likewise the cyclic shifts of \\(x\\), so each column position likewise realises all 16 possible vectors. In particular any two distinct squares differ in every corresponding row and in every corresponding column.\n\nHence the maximum is exactly 16.",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 16 and denote the same mathematical result."
+      }
+    }
+  ]
+}

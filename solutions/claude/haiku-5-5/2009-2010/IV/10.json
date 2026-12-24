@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "Substituting the points gives $4a-2b+c=1$ and $4a+2b+c=9$. Subtracting yields $b=2$, and then $c=5-4a$. The parabola has no common points with the x-axis exactly when its discriminant is negative: $b^2-4ac=4-4a(5-4a)<0$, i.e. $16a^2-20a+4<0$, which factors as $4(4a-1)(a-1)<0$. Hence $\\frac14<a<1$ (so $a\\neq0$). The abscissa of the vertex is $x_0=-\\frac{b}{2a}=-\\frac1a$. For $a\\in(\\frac14,1)$ we have $\\frac1a\\in(1,4)$, so $x_0\\in(-4,-1)$, and every value in this interval is attained as $a$ ranges over $(\\frac14,1)$.",
+      "answer": "$x_0\\in(-4,-1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer gives the open interval (-4,-1), and the student's answer x_0 in (-4,-1) denotes the same interval; the notation x_0 is just a variable naming choice, so the meaning is identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Позначимо $s=x+y$, $p=xy$, $a=x^2+y^2$, $b=x^3+y^3$, $c=x^4+y^4$, де $a,b,c\\in\\mathbb{Q}$. Маємо: $s^2=a+2p$, $b=s^3-3sp$, $c=a^2-2p^2$, тому $p^2=\\frac{a^2-c}{2}=:r\\in\\mathbb{Q}$.\n\nЗ $s^3=s(a+2p)$ отримуємо $b=s(a+2p)-3sp=s(a-p)$. Піднесемо до квадрата і врахуємо $s^2=a+2p$:\n$(a+2p)(a-p)^2=b^2$.\nРаховуючи лівий бік з $p^2=r$: $(a+2p)(a-p)^2=a^3-3ar+2rp$. Отже $2rp=b^2-a^3+3ar\\in\\mathbb{Q}$.\n\nЯкщо $r\\ne0$, то $p\\in\\mathbb{Q}$. Якщо $r=0$, то $p=0\\in\\mathbb{Q}$. У будь-якому разі $p$ раціональне.\n\nТепер $s^2=a+2p\\in\\mathbb{Q}$ та $s(a-p)=b\\in\\mathbb{Q}$. Якщо $a-p\\ne0$, то $s=\\frac{b}{a-p}\\in\\mathbb{Q}$.\n\nЗалишився випадок $a=p$. Тоді $c=a^2-2p^2=-a^2$. Оскільки $c=x^4+y^4\\ge0$, маємо $a^2\\le0$, тобто $a=0$. Але $a=x^2+y^2=0$ означає $x=y=0$, і тоді $s=0\\in\\mathbb{Q}$.\n\nУ всіх випадках $x+y$ раціональне.",
+      "answer": "Так, число $x+y$ обов'язково раціональне.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the number must be rational (\"Число обов’язково раціональне\"). The student says \"Так, число x+y обов'язково раціональне\", meaning yes, the number is necessarily rational. The affirmative and the rationality conclusion agree; the extra mention of x+y is just naming the number in question."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "Write Andriy's card 2m-1 as index m and Lesya's card 2k as index k, with n=1005. Then 2m-1 > 2k exactly when m > k, so each pair scores for Andriy iff m > k. Lesya's row is a cyclic shift of 1,2,...,n, say b_j = ((j+s-1) mod n)+1 for some shift s in {0,...,n-1}. Andriy places indices a_j, a permutation of 1..n. Let W(s) be his score for shift s. Upper bound: for a fixed position j, as s runs over 0..n-1, b_j runs over all of 1..n once, so the number of shifts where a_j wins is a_j-1. Summing over j gives sum_s W(s) = sum_j (a_j-1) = n(n-1)/2, so min_s W(s) <= average = (n-1)/2 = 502. Lower bound: Andriy places the cards in decreasing order, a_j = n+1-j (i.e., 2009, 2007, ..., 3, 1). For shift s, let c = n-s. For j <= c, b_j = j+s and the win condition n+1-j > j+s gives 2j <= c, so there are floor(c/2) wins. For j > c, b_j = j+s-n and the win condition gives 2j <= n+c, so there are floor((n+c)/2)-c = floor(s/2) wins. Total W(s) = floor((n-s)/2)+floor(s/2) = (n-1)/2 = 502 for every s, since n is odd. Hence Andriy can guarantee exactly 502 points, and no arrangement guarantees more.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states Andriy can score 502 points, and the student's answer is simply 502. The numerical value is the same; the reference only adds context in Ukrainian, which does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "The domain is 0 ≤ x ≤ 2. Let f(x)=sin(π√x/4)+cos(π√(2−x)/4). On [0,2], the argument π√x/4 lies in [0, π√2/4] ⊂ [0, π/2), where sin is strictly increasing, and √x is strictly increasing, so sin(π√x/4) is strictly increasing in x. The argument π√(2−x)/4 lies in [0, π/2) and decreases as x increases; since cos is strictly decreasing on [0, π/2], cos(π√(2−x)/4) is strictly increasing in x. Hence f is strictly increasing on [0,2], so the equation f(x)=√2 has at most one root. Since f(1)=sin(π/4)+cos(π/4)=√2/2+√2/2=√2, x=1 is the unique solution.",
+      "answer": "x=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer x=1 and the student's answer x=1 are identical in meaning, differing only in spacing."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "Let n = 2010. For a set of numbers, the product over a k-subset S is divisible by the product over its complement T exactly when, for every prime p, the sum of the p-exponents over S is at least the sum over T.\n\nConstruction for k = 1006: let P be the product of 2010 distinct primes q_1,...,q_{2010}, and take the numbers a_i = P/q_i. These are distinct. For prime q_j, the exponent in a_i is 0 when i = j and 1 otherwise. For any prime not among the q_j, all exponents are 0. Take a 1006-subset S and its complement T of size 1004. If the zero-exponent number lies in S, the exponent sum over S is 1005 and over T is 1004, so 1005 ≥ 1004. If it lies in T, the sum over S is 1006 and over T is at most 1003, so 1006 ≥ 1003. Hence the condition holds for k = 1006.\n\nLower bound: suppose k ≤ 1005 works. Then n ≥ 2k. For a prime p with exponents e_1,...,e_n, if S and U are disjoint k-sets, then S lies in the complement of U, so the sum over S is at least the sum over the complement of S, which contains U. Hence sum(S) ≥ sum(U) for every pair of disjoint k-sets. Fix two indices i ≠ j and choose disjoint sets R, R' of size k−1, both avoiding i and j (possible since n ≥ 2k). Then {i}∪R and {j}∪R' are disjoint, and so are {i}∪R' and {j}∪R. Applying the inequality in both directions gives e_i + ΣR = e_j + ΣR' and e_i + ΣR' = e_j + ΣR. Subtracting yields e_i = e_j. So every prime has equal exponents across all numbers, which forces all numbers to be equal, contradicting distinctness. Therefore k ≥ 1006, and the smallest value is k = 1006.",
+      "answer": "k = 1006",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same value k = 1006; only the formatting differs (with or without the 'k =' prefix)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "Let $d_i=|x_i-x_{i+1}|$ (indices cyclic, $x_{n+1}=x_1$). Each $d_i$ is a positive integer since the $x_i$ are distinct, and the expression is $\\sum d_i^2$. Let $T=\\sum d_i$. A closed walk on the integers has $T$ even, and $T\\ge 2(\\max x_i-\\min x_i)\\ge 2(n-1)$, because $n$ distinct integers span at least $n-1$. Case $T=2n-2$: then $\\max-\\min=n-1$, so the values are exactly $1,\\dots,n$, and the $d_i\\ge1$ sum to $2n-2$. The sum of squares is minimized when the $d_i$ take only the values $1$ and $2$ (by convexity, values differing by at least 2 can be balanced). This gives $a$ twos and $b$ ones with $a+b=n$, $2a+b=2n-2$, so $a=n-2$, $b=2$, and the sum of squares is $4(n-2)+2=4n-6$. Case $T\\ge 2n$: by Cauchy–Schwarz, $\\sum d_i^2\\ge T^2/n\\ge 4n>4n-6$. So $\\sum d_i^2\\ge 4n-6$ always. Equality is attained by arranging $1,\\dots,n$ as the odd numbers in increasing order followed by the even numbers in decreasing order (e.g. $1,3,5,4,2$ for $n=5$), where all steps are $2$ except the two steps $1\\to2$ and $n-1\\to n$ (each of size 1 in the cycle), giving $4(n-2)+2=4n-6$. Checks: $n=2$ gives $2$, $n=3$ gives $6$ (for $1,2,3$), $n=4$ gives $10$ (for $1,2,4,3$).",
+      "answer": "$4n-6$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are identical expressions, 4n-6."
+      }
+    }
+  ]
+}

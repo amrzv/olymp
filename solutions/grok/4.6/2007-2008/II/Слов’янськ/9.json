@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "Розглянемо рівняння \\(x^2+3|x-1|-7=0\\) за двома випадками.\n\nЯкщо \\(x\\ge 1\\), то \\(|x-1|=x-1\\) і рівняння набуває вигляду \\(x^2+3x-10=0\\). Корені: \\(x=2\\) та \\(x=-5\\). Умову \\(x\\ge 1\\) задовольняє лише \\(x=2\\).\n\nЯкщо \\(x<1\\), то \\(|x-1|=1-x\\) і рівняння набуває вигляду \\(x^2-3x-4=0\\). Корені: \\(x=4\\) та \\(x=-1\\). Умову \\(x<1\\) задовольняє лише \\(x=-1\\).\n\nОбидва знайдені корені задовольняють вихідне рівняння. Їхня сума дорівнює \\(2+(-1)=1\\).",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical numeric value 1."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "The left-hand side is defined for all \\(x\\neq 0\\) and simplifies identically to \\(x+3\\). Thus the inequality is equivalent to\n\\[x+3<\\sqrt{18}+\\sqrt{2}\\,x,\\qquad x\\neq 0.\\]\nSince \\(\\sqrt{18}=3\\sqrt{2}\\), this rearranges to\n\\[(x+3)(1-\\sqrt{2})<0.\\]\nThe factor \\(1-\\sqrt{2}\\) is negative, so the product is negative if and only if \\(x+3>0\\), i.e., \\(x>-3\\). Intersecting with the domain \\(x\\neq 0\\) yields the solution set \\((-3,0)\\cup(0,+\\infty)\\).\n(The endpoint \\(x=-3\\) produces equality and is therefore excluded.)",
+      "answer": "(-3,0)\\cup(0,+\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same set of real numbers: all x in (-3,0) union (0,+infty). The reference writes this as membership of x; the student writes the set itself. That is a notational difference only, not a difference in mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Let \\(AB=c\\), \\(AC=b\\), \\(BC=a\\), and let \\(\\angle BAC=\\alpha\\), \\(\\angle ABC=\\beta\\), \\(\\angle ACB=\\gamma\\). The given condition \\(AC=2AB\\) means \\(b=2c\\). Let \\(AE\\) be the bisector of \\(\\angle BAC\\), with \\(E\\) on \\(BC\\).\n\nIn \\(\\triangle AEC\\) the sides \\(AE=EC\\) are equal, so the angles opposite them are equal: \\(\\gamma=\\alpha/2\\). The angle sum in \\(\\triangle ABC\\) then yields \\(\\beta=180^\\circ-(3/2)\\alpha\\).\n\nThe law of sines in \\(\\triangle ABC\\) gives\n\\[\n\\frac{c}{\\sin\\gamma}=\\frac{b}{\\sin\\beta}\\implies\\sin\\beta=2\\sin\\gamma.\n\\]\nSubstituting the expressions already obtained for \\(\\beta\\) and \\(\\gamma\\) produces\n\\[\n\\sin(3\\theta)=2\\sin\\theta,\n\\]\nwhere \\(\\theta=\\alpha/2\\). The triple-angle formula then simplifies to\n\\[\n\\sin\\theta(1-4\\sin^2\\theta)=0.\n\\]\nHence \\(\\sin\\theta=1/2\\). Since \\(0^\\circ<\\theta<60^\\circ\\), it follows that \\(\\theta=30^\\circ\\), so \\(\\alpha=60^\\circ\\), \\(\\gamma=30^\\circ\\) and \\(\\beta=90^\\circ\\).\n\nThese angles are consistent with the original side-length hypothesis (a \\(30^\\circ\\)-\\(60^\\circ\\)-\\(90^\\circ\\) triangle satisfies \\(AC=2AB\\)) and with \\(AE=EC\\) (the two base angles of \\(\\triangle AEC\\) are both \\(30^\\circ\\)).",
+      "answer": "\\angle BAC=60^\\circ,\\ \\angle ABC=90^\\circ,\\ \\angle ACB=30^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "In triangle ABC, angle A is angle BAC, angle B is angle ABC, and angle C is angle ACB, so the two answers name the same three vertex angles with the same measures."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Нехай у вершинах трикутника записано числа \\(a\\), \\(b\\), \\(c\\). Після одночасної заміни кожного числа на суму двох сусідніх отримуємо нові числа \\(b+c\\), \\(a+c\\), \\(a+b\\). Їхня сума дорівнює\n\\[\n(b+c)+(a+c)+(a+b)=2(a+b+c).\n\\]\nОтже, на кожному кроці сума трьох чисел подвоюється.\n\nПочаткова сума дорівнює \\(1+2+3=6\\). Після \\(k\\) операцій сума становить \\(6\\cdot 2^k\\). Рівняння\n\\[\n6\\cdot 2^k=3000000\n\\]\nрівносильне \\(2^k=500000=2^5\\cdot 5^6\\), яке не має розв'язку в цілих невід'ємних \\(k\\). Тому така сума неможлива.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the Ukrainian word for \"No\", differing only in capitalization and a trailing period."
+      }
+    }
+  ]
+}

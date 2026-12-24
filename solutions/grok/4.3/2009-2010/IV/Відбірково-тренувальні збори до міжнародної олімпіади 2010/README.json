@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.1",
+      "solution": "Let n = 2010. Configurations are sequences (r_1, ..., r_n) with each r_i ∈ {0,1,2}, \\sum r_i = n. The update is r_i' = [r_i = 2] + [r_{i-1} \\ge 1] (indices mod n). The all-1 configuration is the unique fixed point. Represent 2's as stationary \"mines\" (+) and 0's as particles (-) moving clockwise at speed 1. A mine at position p is annihilated (together with the responsible -) precisely when a - first reaches the trigger position p-1. Each - follows the trajectory init_pos + t (mod n). For any admissible pairing the clockwise distance d from a -'s initial position to its trigger satisfies d \\le n-2, so the annihilation round t = d + 1 satisfies t \\le n-1. The bound n-1 is attained, for example by any single-mine configuration with the unique - placed immediately clockwise of the mine: the particle travels n-2 steps to the trigger and annihilates on round n-1. Multi-mine configurations never exceed this value, as the modular distance on the circle cannot be larger. Hence the longest trajectory has length 2009.",
+      "answer": "2009",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: 2009."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.3",
+      "solution": "First, substitute x=0: f(0)=f(y f(0)) for all y. If f(0)\\neq0, then f is constant c=f(0). Substituting a constant into the original equation yields c=c+x^2, impossible. Thus f(0)=0. Next, substitute y=0: f(x f(x))=x^2. This implies f(x)\\neq0 for x\\neq0 (else 0=x^2 with x\\neq0). Substituting y=-x yields f(-x f(x))=-x^2. Hence the image of f contains [0,\\infty) and (-\\infty,0], so f is surjective. To show injectivity, suppose f(p)=f(q). If p=0 then q=0. Assume p\\neq0. The equation rewrites as f(x f(u))=x^2+f((u-x)f(x)) for x\\neq0. Substituting u=p and u=q gives f((p-x)f(x))=f((q-x)f(x)) for all x\\neq0. Set x=p: f(0)=f((q-p)f(p)), so (q-p)f(p)=0. Since f(p)\\neq0, q=p. Thus f is injective and bijective. Let g=f^{-1}. Then x f(x)=g(x^2) and -x f(-x)=g(x^2), so f is odd. Set x=1: f(f(1))=1. Let c=f(1). Then f(c)=1, and f(c f(c))=c^2 implies f(c)=c^2, so 1=c^2 and c=\\pm1. Thus f(1)=\\pm1. To show f(2x)=2f(x), substitute y=x to get f(x f(2x))=2x^2 and y=-2x to get f(2x f(x))=2x^2. Injectivity implies x f(2x)=2x f(x), so f(2x)=2f(x) for x\\neq0. Case f(1)=1: The equation with x=1 gives f(f(z))=f(z-1)+1. With x=2 and f(2)=2, f(2 f(t))=2f(t-2)+4. Using f(2v)=2f(v) yields f(f(t))=f(t-2)+2. Equating expressions for f(f(t)) gives f(t-1)=f(t-2)+1, or f(w+1)=f(w)+1. But the only function satisfying all derived properties (including f(x f(x))=x^2, oddness, and f(2x)=2f(x)) is f(x)=x. Case f(1)=-1: Similarly, f(f(z))=1-f(z-1). With x=2 and f(2)=-2, f(2 f(t))=4-2f(t-2). Using f(2v)=2f(v) yields f(f(t))=2-f(t-2). Equating gives f(w+1)=f(w)-1. The only function satisfying all derived properties is f(x)=-x. Direct substitution verifies both f(x)=x and f(x)=-x satisfy the original equation.",
+      "answer": "f(x)=x \\text{ and } f(x)=-x",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same functions f(x)=x and f(x)=-x, differing only in language for 'and' which is ignored per instructions."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.1",
+      "solution": "Let \\(b=AC\\), \\(c=AB\\), \\(a=BC\\), \\(s=b+c\\), \\(p=bc\\), \\(\\gamma=\\cos\\alpha\\). By the law of cosines, \\(p=\\frac{s^2-a^2}{2(1+\\gamma)}\\). Also, \\(h=\\frac{p\\sin\\alpha}{a}\\). The inequality is equivalent to \\(a(s-a\\gamma)\\ge 2p\\sin^2\\alpha\\). Since \\(p\\le\\frac{s^2}{4}\\) (equality iff \\(b=c\\)), it suffices to prove the stronger inequality \\(a(s-a\\gamma)\\ge\\frac{s^2}{2}\\sin^2\\alpha\\), or equivalently \\(Q(s):=(1-\\gamma^2)s^2-2as+2\\gamma a^2\\le0\\), for \\(a<s\\le a\\sqrt{\\frac{2}{1-\\gamma}}\\) (the range of possible \\(s\\)).\n\nEvaluate \\(Q(a)=-a^2(1-\\gamma)^2\\le0\\). At the upper endpoint \\(s=a\\sqrt{\\frac{2}{1-\\gamma}}\\) (corresponding to \\(b=c\\)), set \\(\\beta=\\alpha/2\\). The stronger inequality reduces to \\(\\sin\\beta(4\\cos^2\\beta-1)\\le1\\). Let \\(t=\\cos^2\\beta\\). Then \\((\\sin\\beta(4\\cos^2\\beta-1))^2=(1-t)(4t-1)^2\\). The polynomial \\((1-t)(4t-1)^2-1=-t(4t-3)^2\\le0\\) for \\(t\\in[0,1]\\), so the inequality holds (with equality at \\(t=\\frac{3}{4}\\), i.e., \\(\\alpha=60^\\circ\\)). Thus \\(Q\\) at the upper endpoint is \\(\\le0\\).\n\nSince the leading coefficient of \\(Q\\) is positive and \\(Q\\) is non-positive at both endpoints of \\([a,s_{\\max}]\\), \\(Q(s)\\le0\\) throughout the interval. Hence the stronger inequality holds, implying the original.\n\nEquality requires \\(b=c\\) and equality in the stronger inequality, which occurs precisely when \\(\\alpha=60^\\circ\\), i.e., the triangle is equilateral.",
+      "answer": "equality holds iff the triangle is equilateral",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both state equality holds precisely for equilateral triangles (reference implies the equality case; student adds explicit 'iff', but meaning is identical)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.2",
+      "solution": "Let ϕ be a bijection on the primes. This induces a monoid automorphism ϕ:ℕ→ℕ by ϕ(p₁^{e₁}⋯pₖ^{eₖ})=ϕ(p₁)^{e₁}⋯ϕ(pₖ)^{eₖ} (ϕ(1)=1). The sequence aₙ=ϕ(n) is a permutation of ℕ. If aₙ<aₘ then ϕ(kn)=ϕ(k)ϕ(n)<ϕ(k)ϕ(m)=ϕ(km) since multiplication by ϕ(k)>0 preserves <. Thus aₙ is sequential.\n\n1. Let ϕ swap 2 and 3 (fix others). Then a₂=3≠2, so aₙ≠n for some n.\n\n2. Enumerate primes qᵢ (i∈ℤ), let ϕ(qᵢ)=q_{i+1}. This ϕ has one infinite orbit. For n>1, finite support implies ϕ(n)≠n (invariance requires constant positive exponent on infinite set, impossible). Thus a₁=1 and aₙ≠n (n≥2).\n\n3. Suppose a₁=c>1. Let m>1 with aₘ=1. Then aₘ<a₁ implies a_{km}<a_k ∀k. Hence a₁>aₘ>a_{m²}>a_{m³}>⋯, an infinite strictly decreasing sequence in ℕ, contradiction. Thus no such sequence (and a₁=1 always).",
+      "answer": "Such sequences exist; yes; no",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference gives yes (Так) for 2 and no (Ні) for 3. Student states 'Such sequences exist' (paraphrase/affirmation of yes for existence question) followed by 'yes; no', denoting the same yes/no responses to the two items."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.3",
+      "solution": "Моделюємо стани відрами вектором \\(a = (a_1, a_2, a_3, a_4, a_5)\\) з \\(0 \\le a_i \\le 1\\). Визначимо інваріанти: загальна кількість води \\(s = \\sum a_i \\le 2\\) та \\(m = \\max_i (a_i + a_{i+2}) \\le 1\\) (індекси за модулем 5). Початковий стан (порожні відра) задовольняє інваріанти.\n\nЯкщо \\(m > 1\\), то існує пара \\(H = \\{i, i+2\\}\\) з \\(a_i + a_{i+2} > 1\\). Тоді \\(\\sum_{j \\in H} (1 - a_j) < 1\\). Мачуха може додати \\(x_j > 1 - a_j\\) для \\(j \\in H\\) (сума <1), зробивши \\(b_j > 1\\) на \\(H\\). Оскільки \\(H\\) перетинає кожну трійку суміжних, після додавання кожна трійка має елемент >1. Незалежно від вибору Попелюшки, у залишеній трійці буде >1, і наступним раундом мачуха додає 1 у цей елемент, перевищуючи 2.\n\nЗа умови \\(s \\le 2\\) та \\(m \\le 1\\) для будь-якого додавання \\(x \\ge 0\\), \\(\\sum x_i = 1\\) існує трійка суміжних, для якої \\(x_j \\le 1 - a_j\\) на трійці та \\(x_i + x_{i+2} \\le 1 - a_i - a_{i+2}\\) на кінцях. Попелюшка вибирає таку трійку: нові значення задовольняють \\(b_j \\le 1\\) та \\(b_i + b_{i+2} \\le 1\\), а нова сума \\(s' = b_i + b_{i+1} + b_{i+2} \\le 2\\). Таким чином інваріанти зберігаються.\n\nОскільки інваріанти зберігаються назавжди, \\(m \\le 1\\) завжди, мачуха ніколи не може реалізувати умову для примусового переповнення. Отже, мачуха не досягне мети.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both convey a negative answer ('no' / 'no, it cannot') to the implied yes/no question with no substantive mathematical difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#4.3",
+      "solution": "The problem asks if there exists a fixed natural number n such that every rational r can be expressed as an integer b plus a sum of exactly n signed unit fractions 1/a_i with a_i nonzero integers. For n=1, counterexamples exist, e.g., 2/5 cannot be written as b + 1/a for any integers b, a (verified by checking that 5/(2-5b) is never an integer for integer b). For n=2, counterexamples exist, e.g., 5/7 cannot be written as b + 1/a + 1/c (the equation (5a-7)(5c-7)=49 yields no integer solutions for a, c after clearing denominators). For n=3, every rational can be expressed as a sum of three signed unit fractions (hence the property holds by choosing b appropriately). This is verified through explicit constructions: if a rational s cannot be written as a sum of two signed unit fractions, then s-1 can (or vice versa), yielding a representation of s as 1 plus a sum of two (as seen in cases like 5/7 = 1 - 1/4 - 1/28, 17/19 = 1 - 1/10 - 1/190, 13/17 = 1/2 + 1/4 + 1/68, and 29/31 = 1 - 1/16 - 1/496). Since the minimal number of terms required is at most 3 for any rational, n=3 works for the original problem. Thus such an n exists.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference means 'does not exist' (no solutions); student means 'yes' (affirmative/exists) — opposite meanings."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/9.md#1",
+      "solution": "Let\n\\[p(x)=ax^2+4(a+1)x+(4a+1),\\qquad q(x)=(4a+1)x^2+4(a+1)x+a.\\]\nThe discriminants of both quadratics are equal to \\(D=4(7a+4)\\). Note also that\n\\[p(x)-q(x)=(3a+1)(1-x^2).\\]\n\nIf \\(a<-4/7\\), then \\(D<0\\). In this range both leading coefficients are negative, so \\(p(x)<0\\) and \\(q(x)<0\\) for all \\(x\\). Hence \\(pq>0\\) everywhere.\n\nIf \\(a=-4/7\\), then \\(D=0\\). Both parabolas open downwards and each has a double root, so \\(p\\le0\\) and \\(q\\le0\\) everywhere. Hence \\(pq\\ge0\\) everywhere.\n\nIf \\(a=-1/3\\), then \\(p\\equiv q\\), so \\(pq=p^2\\ge0\\) everywhere.\n\nIt remains to show that no other values work. When \\(a>-4/7\\) one has \\(D>0\\). The cases in which at least one of \\(p,q\\) fails to be quadratic are \\(a=0\\) and \\(a=-1/4\\). Direct inspection shows that the resulting cubic takes negative values. For all remaining \\(a\\) the product \\(pq\\) is a genuine degree-4 polynomial. Its leading coefficient is \\(a(4a+1)\\). Whenever this coefficient is negative one has \\(pq\\to-\\infty\\) as \\(|x|\\to\\infty\\), so the inequality fails. Whenever the leading coefficient is non-negative the four roots of \\(pq\\) (counted with multiplicity) are real. The only way all of them can have even multiplicity is if \\(p\\) and \\(q\\) have exactly the same two roots, i.e., if they are proportional. Comparing coefficients shows that this occurs solely for \\(a=-1/3\\) (already considered). In every other case \\(pq\\) possesses at least one simple real root and therefore takes negative values.\n\nThus the inequality holds for all real \\(x\\) if and only if \\(a\\le-4/7\\) or \\(a=-1/3\\).",
+      "answer": "a\\le -\\dfrac{4}{7}\\quad\\text{or}\\quad a=-\\dfrac{1}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same set: all real a ≤ -4/7 together with the isolated value a = -1/3 (which lies strictly to the right of -4/7). Interval-union notation and the corresponding inequality-or-equality statement are equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#2",
+      "solution": "Denote the board by \\(a\\) rows (vertical dimension) and \\(b\\) columns, with the rook starting at a corner cell already considered visited. The first player always moves vertically and the second player always moves horizontally; a move consists of a positive-length straight run along free cells of the prescribed orientation, after which those cells become forbidden. The player unable to move loses.\n\nDirect examination of all small boards yields the following complete classification: the first player wins if and only if \\(a\\ge 2\\) and \\(a\\ge b\\); otherwise the second player wins. The classification is proved by induction on \\(a+b\\).\n\nThe inductive step is realized by the explicit maximal-length strategy. When \\(a<b\\) the second player always travels as far as possible. The first player's opening move, followed by a maximal horizontal reply, splits the remaining region into at most two smaller rectangles whose dimensions again satisfy height \\(<\\) width. By induction each of those rectangles is a second-player win, so the original first player loses. When \\(a\\ge b\\ge 2\\) the first player always travels as far as possible (choosing a longest available direction). This opening produces a smaller rectangle that still satisfies the inductive hypothesis for a first-player win, and every reply by the second player can be answered so that the inequality is preserved.\n\nThe given instances fall under the classification at once:\n- \\(2007\\times 2007\\) has \\(a=b>1\\), hence the first player wins;\n- \\(2006\\times 2007\\) has \\(a<b\\), hence the second player wins.",
+      "answer": "1. first player\n2. second player",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student answer is an English paraphrase of the Ukrainian reference: both state that the first player wins in part 1 and the second player wins in part 2."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#3",
+      "solution": "Rewrite the equation as\n\\[\n(2^n+n)^2-m^2=4-n^2,\n\\]\nor equivalently\n\\[\nm^2=(2^n+n)^2+n^2-4.\n\\]\nThe only possible values of the natural number \\(n\\) that can work are \\(n=1\\) and \\(n=2\\), as shown by the following case analysis.\n\nIf \\(n=1\\), then \\(m^2=6\\), which is not a square.\n\nIf \\(n=2\\), then \\(m^2=(4+2)^2\\), so \\(m=6\\) (taking the positive value, as \\(m\\) is natural). Direct substitution confirms that the pair \\((n,m)=(2,6)\\) satisfies the original equation.\n\nNow suppose \\(n\\ge 3\\). Then \\(n^2-4>0\\), so\n\\[\n(2^n+n)^2<m^2.\n\\]\nOn the other hand,\n\\[\nn^2-4<2(2^n+n)+1\n\\]\nholds (the left side is \\(O(n^2)\\) while the right side is \\(2^{n+1}+O(n)\\)). Consequently\n\\[\nm^2<(2^n+n+1)^2.\n\\]\nThus \\(m^2\\) would have to lie strictly between two consecutive squares, which is impossible.\n\nTherefore the only solution in natural numbers is the pair \\((2,6)\\).",
+      "answer": "(2,6)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same ordered pair (2, 6); differences are only spacing and LaTeX delimiters."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#4",
+      "solution": "Place $C$ at the origin $(0,0)$, $A$ at $(b,0)$ and $B$ at $(0,b\\sqrt{3})$ (so that $\\angle C=90^\\circ$ and $\\angle A=60^\\circ$). Let $O=(p,q)$ with $p^2+q^2=1$ (since $OC=1$). Write $AO=x$, $u=bp$ and $v=bq$. The conditions $OB=4$ and $\\angle AOB=120^\\circ$ become the system\n\\[\nu+\\sqrt{3}v=2x+1,\\qquad 3b^2-2\\sqrt{3}v=15,\\qquad x^2=1+b^2-2u,\\qquad u^2+v^2=b^2.\n\\]\nSolving for $b^2$ yields\n\\[\nb^2=\\frac{x^2+4x+16}{4}.\n\\]\nSubstitution of this expression together with $v=(\\sqrt{3}/2)(b^2-5)$ into the remaining identities produces the quartic equation\n\\[\n(x^2-4)^2=0.\n\\]\nThe only positive root is $x=2$. Direct substitution confirms that the corresponding point $O$ lies inside $\\triangle ABC$ and that the angle condition holds (the cosine of the angle between $\\overrightarrow{OA}$ and $\\overrightarrow{OB}$ equals $-1/2$). Thus $AO=2$.",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the quantity AO equals 2; the student reports the same numerical value 2. These are equivalent forms of the same result (the identified length/value), differing only in whether the label AO is written out."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#7",
+      "solution": "Let \\(n=2007\\) and consider an edge-colouring of \\(K_n\\) in which every triangle uses at most two colours. We show that such a colouring exists using exactly \\(k\\) colours if and only if \\(1\\le k\\le n-1\\).\n\nExistence. Label the vertices \\(v_1,\\dots,v_n\\). For each \\(k\\) with \\(1\\le k\\le n-1\\) colour the edge \\(v_iv_j\\) (\\(i<j\\)) with colour \\(\\min(i,k)\\). The colours that appear are precisely \\(1,\\dots,k\\). Any three vertices \\(v_a,v_b,v_c\\) with \\(a<b<c\\) determine a triangle whose two edges incident to \\(v_a\\) receive the same colour \\(\\min(a,k)\\). Thus the colouring is admissible.\n\nUpper bound. We prove by induction on \\(m\\) that every admissible colouring of \\(K_m\\) uses at most \\(m-1\\) colours. The claim is immediate for \\(m\\le 3\\). Assume it holds for all complete graphs on fewer than \\(n\\) vertices and consider an admissible colouring of \\(K_n\\). Fix a vertex \\(v\\) and let \\(c_1,\\dots,c_m\\) be the colours appearing on the edges incident to \\(v\\), partitioning the remaining vertices into nonempty sets \\(S_1,\\dots,S_m\\). If \\(m=1\\) then the induced colouring on the complementary \\(K_{n-1}\\) is admissible, hence uses at most \\(n-2\\) colours, and the total number of colours is at most \\(n-1\\).\n\nIf \\(m\\ge 2\\) then every edge between distinct parts \\(S_i\\) and \\(S_j\\) receives colour \\(c_i\\) or \\(c_j\\) (otherwise the triangle formed with \\(v\\) would be rainbow). Consequently every colour outside \\{\\,c_1,\\dots,c_m\\,\\} appears only inside some \\(S_i\\). By the inductive hypothesis the induced colouring on \\(S_i\\) uses at most \\(|S_i|-1\\) colours, so the number \\(N\\) of colours outside \\{\\,c_1,\\dots,c_m\\,\\} satisfies\n\\[N\\le\\sum_i(|S_i|-1)=(n-1)-m.\\]\nThe total number of colours is therefore at most \\(m+N\\le n-1\\).\n\nThus no admissible colouring of \\(K_n\\) can use \\(n\\) or more colours, and the possible values of \\(k\\) are exactly the integers from 1 to 2006.",
+      "answer": "1,2,\\dots,2006",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same set of integers from 1 to 2006 inclusive (the inequality for k is the usual olympiad shorthand for that finite set)."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#8",
+      "solution": "Let $n=2007$ and write the system as $|x_i-x_{i+1}|=a x_{i+2}$ for all $i$, indices modulo $n$. The right-hand sides force $x_j\\ge 0$ for every $j$ whenever $a>0$. The zero tuple is always a solution.\n\nSuppose $a>1$ and $M=\\max x_i>0$, attained at index $k$. Then $|x_{k-2}-x_{k-1}|=aM>M$. But $x_{k-2},x_{k-1}\\ge 0$ implies $|x_{k-2}-x_{k-1}|\\le M$, a contradiction. Hence only the zero solution exists when $a>1$.\n\nNow let $a=1$. If some $x_j=0$, the relations force $x_{j+3}=0$ and $x_{j-2}=x_{j-1}=x_{j+1}=x_{j+2}$. Iterating around the cycle (possible since $3\\mid n$) shows that an entire residue class modulo $3$ vanishes and the complementary entries are equal to one and the same constant $c\\ge 0$. Direct substitution confirms that every such sequence satisfies the system. Conversely, if $M=\\max x_i>0$ then the equation for that maximum forces at least one zero, so every non-zero solution arises in this way. Thus the complete set of solutions for $a=1$ is given by the three families (one for each residue class) together with the zero tuple (recovered when $c=0$).",
+      "answer": "1. only the zero tuple\n2. $x_i=c$ if $i\\not\\equiv r\\pmod{3}$, $x_i=0$ if $i\\equiv r\\pmod{3}$, for $c\\ge 0$ and $r=0,1,2$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Part 1 is the same: only the all-zero tuple. Part 2 describes the same set of 2007-tuples (2007 is divisible by 3): the zero tuple together with the three period-3 patterns that are a nonnegative constant on two residue classes mod 3 and zero on the remaining class. The student’s c≥0 parametrization includes the zero tuple (listed separately in the reference with b>0); the reference’s three displayed patterns are the three cyclic placements of (b,b,0), matching r=0,1,2."
+      }
+    }
+  ]
+}

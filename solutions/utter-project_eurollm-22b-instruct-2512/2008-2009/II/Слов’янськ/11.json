@@ -1,0 +1,15 @@
+{
+  "model": "utter-project_eurollm-22b-instruct-2512",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/11.md#1",
+      "solution": "{\"solution\": \"Функція має вигляд $f(x) = \\frac{ax + b}{cx + d}$. З умови дано, що $f(0) = 1$, $f(1) = 0$ та $f(2) = 3$.\n\nВикористовуючи умову $f(0) = 1$:\n$$1 = \\frac{b}{d} \\Rightarrow b = d. $$\n\nВикористовуючи умову $f(1) = 0$:\n$$\\begin{align*}\\frac{a + b}{c + d} &= 0 \\\\ a + b &= 0\\end{align*}$$\nОскільки $b = d$, то $d - c = 0$. Тоді $d = c$.\n\nВикористовуючи умову $f(2) = 3$:\n$$3 = \\frac{2a + b}{2c + d} = \\frac{2a + b}{4c + c} = \\frac{2a + b}{5c}. $$\nОскільки $b = d$ і $d = c$, то:\n$$\\begin{align*}\\frac{2a + c}{5c} &= 3 \\\\ 2a + c &= 15\\end{align*}$$.\nЗ умови $a + b = 0$:\n$$a + c = -15. $$\nВирішуючи систему рівнянь:\n$$\\begin{cases}-b = 4\\\\-15+c=3\\end{cases}\\Rightarrow a=-19, b=19, d=c=15.$$.\nТоді функція має вигляд $f(x) = \\frac{-19x + 19}{15x + 15}$.\n\nТепер знаходимо $f(3)$:\n$$\\begin{align*}f(3) &= \\frac{-19 \\cdot 3 + 19}{15 \\cdot 3 + 15} \\\\ &= \\frac{-57 + 19}{45 + 15} \\\\ &= \\frac{-38}{60} = -\\frac{19}{30}\\end{align*}$$.\", \"final_answer\": \"$f(3) = -\\dfrac{19}{30}$\"}",
+      "answer": "$f(3) = -\\dfrac{19}{30}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    }
+  ]
+}

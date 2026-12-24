@@ -1,0 +1,65 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/11.md#1",
+      "solution": "Let $M=\\max(3a^2+2b,\\;3b^2+2a)$.\n\n**Lower bound.** The maximum of two numbers is at least their average, so\n$$M\\ge \\frac{(3a^2+2b)+(3b^2+2a)}{2}=\\frac{(3a^2+2a)+(3b^2+2b)}{2}.$$\nCompleting the square gives $3a^2+2a=3\\left(a+\\tfrac13\\right)^2-\\tfrac13$, and similarly for $b$. Hence\n$$M\\ge \\frac{3\\left(a+\\tfrac13\\right)^2+3\\left(b+\\tfrac13\\right)^2-\\tfrac23}{2}\\ge -\\frac13.$$\n\n**When equality holds.** Equality in the last step requires $a+\\tfrac13=0$ and $b+\\tfrac13=0$, so $a=b=-\\tfrac13$. At this point\n$$3a^2+2b=3\\cdot\\tfrac19-\\tfrac23=-\\tfrac13,$$\nand by symmetry $3b^2+2a=-\\tfrac13$ as well. So $M=-\\tfrac13$, and the bound is attained.\n\n**Uniqueness.** For any other pair $(a,b)$ the average is strictly greater than $-\\tfrac13$, so $M>-\\tfrac13$. Therefore the minimum is attained only at $a=b=-\\tfrac13$, and the minimum value of $M$ is $-\\tfrac13$.",
+      "answer": "$a=b=-\\frac{1}{3}$; the smallest value of the maximum is $-\\frac{1}{3}$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer a=b=-1/3 is the same as the reference answer a=b=-1/3. The added statement about the minimal maximum value being -1/3 cannot be checked without the problem statement, and it does not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#2",
+      "solution": "Let $f(k)=2^{2k+1}+9\\cdot 2^k+5$.\n\n**Case $k\\ge 3$.** Here $2k+1\\ge 7$, so $8\\mid 2^{2k+1}$. Also $8\\mid 2^k$, so $8\\mid 9\\cdot 2^k$. Hence $n^2=f(k)\\equiv 5 \\pmod 8$.\n\nThe square of an even number is $0$ or $4 \\pmod 8$, and the square of an odd number is $1 \\pmod 8$. So squares are only $0,1,4 \\pmod 8$, and $f(k)\\equiv 5$ is impossible. There are no solutions with $k\\ge 3$.\n\n**Remaining cases $k=0,1,2$:**\n- $k=0$: $f(0)=2+9+5=16=4^2$, which gives $n=4$.\n- $k=1$: $f(1)=8+18+5=31$, which lies strictly between $25$ and $36$, so it is not a square.\n- $k=2$: $f(2)=32+36+5=73$, which lies strictly between $64$ and $81$, so it is not a square.\n\nSince $n\\ge 0$, the only solution is $k=0$, $n=4$.",
+      "answer": "$(k,n)=(0,4)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's (k,n)=(0,4) gives the same values as the reference, k=0 and n=4; only the notation differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#4",
+      "solution": "Here $x,y$ are taken to be real numbers, as is standard in school olympiads.\n\nLet $s=x+y=\\alpha$, $p=xy$ and $S_k=x^k+y^k$. Then\n$$S_2=s^2-2p,\\qquad S_3=s(s^2-3p),\\qquad S_4=S_2^2-2p^2.$$\n\n**1) $n=3$ is attainable.** Take $s=\\sqrt3-1$ and $p=1-\\sqrt3$.\n- Since $s^2-4p=(4-2\\sqrt3)-4+4\\sqrt3=2\\sqrt3>0$, the numbers $x,y=\\frac{\\sqrt3-1\\pm\\sqrt{2\\sqrt3}}{2}$ are real.\n- Their sum $x+y=\\sqrt3-1$ is irrational.\n- $S_2=(4-2\\sqrt3)-2(1-\\sqrt3)=2$.\n- $S_3=(\\sqrt3-1)\\big((4-2\\sqrt3)-3(1-\\sqrt3)\\big)=(\\sqrt3-1)(\\sqrt3+1)=2$.\n\nSo $S_2$ and $S_3$ are rational.\n\n**2) $n\\ge 4$ is impossible.** Suppose $S_2=a$, $S_3=b$ and $S_4=c$ are all rational.\n- From $S_4$: $p^2=\\frac{a^2-c}{2}=:q\\in\\mathbb Q$.\n- From $S_2$: $s^2=a+2p$, so $s^2-3p=a-p$, and $S_3$ gives $s(a-p)=b$.\n- Squaring the last equation: $(a+2p)(a-p)^2=b^2$, which expands to $a^3-3ap^2+2p^3=b^2$, i.e. $a^3-3aq+2pq=b^2$.\n- If $q\\ne0$, then $p=\\frac{b^2-a^3+3aq}{2q}\\in\\mathbb Q$. If $q=0$, then $p=0$. In both cases $p\\in\\mathbb Q$, hence $s^2=a+2p\\in\\mathbb Q$.\n\nNow consider two cases.\n- If $p\\ne a$, then $s=\\frac{b}{a-p}\\in\\mathbb Q$, a contradiction.\n- If $p=a$, then $s^2=3a\\ge0$ and $(x-y)^2=s^2-4p=-a\\ge0$. Hence $a=0$ and $s=0\\in\\mathbb Q$, again a contradiction.\n\nTherefore $S_2,S_3,S_4$ cannot all be rational when $x+y$ is irrational, so $n\\le3$.\n\nThe largest possible value is $n=3$.\n\n(Remark: if non-real $x,y$ were allowed, $x,y=e^{\\pm i\\pi/6}$ gives $x+y=\\sqrt3$, $S_2=1$, $S_3=0$, $S_4=-1$. Then $S_5=-\\sqrt3$ is irrational, so the maximum would be $4$. For real numbers the answer is $3$.)",
+      "answer": "n = 3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give n = 3; the only difference is formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#5",
+      "solution": "Let $S(N)=1+2+\\dots+N=\\frac{N(N+1)}{2}$. The number 1 always enters with a plus sign. Any expression $1\\pm2\\pm\\dots\\pm N$ has two basic properties.\n\n(a) Its value is at most $S(N)$.\n\n(b) Its value has the same parity as $S(N)$. Changing the sign in front of $k$ changes the value by $2k$, so the parity never changes. Hence the value equals $S(N)-2m$, where $m$ is the sum of the numbers taken with a minus sign.\n\nThe relevant sums are $S(62)=1953$, $S(63)=2016$, $S(64)=2080$ and $S(65)=2145$.\n\n1) Target 2010. By (a) we need $S(N)\\ge 2010$, so $N\\ge 63$. For $N=63$ we need $2016-2m=2010$, i.e. $m=3$. So we put a minus in front of 3:\n$1+2-3+4+5+\\dots+63=2016-6=2010$.\nThus the smallest $N$ is $63$.\n\n2) Target 2011. By (a) we again need $N\\ge 63$. By (b), $N=63$ and $N=64$ are impossible: $S(63)=2016$ and $S(64)=2080$ are even, while 2011 is odd. For $N=65$, $S(65)=2145$ is odd, and we need $2145-2m=2011$, i.e. $m=67=2+65$. So we put minuses in front of 2 and 65:\n$1-2+3+4+\\dots+64-65=2145-134=2011$.\nThus the smallest $N$ is $65$.",
+      "answer": "1) $N=63$; 2) $N=65$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give N=63 for part 1 and N=65 for part 2; the only differences are in formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#7",
+      "solution": "**Step 1 (special substitutions).** Put $x=0$: since $f(0)=2$, we get $f(f(2y))=f(2y)+2$ for all $y$.\\n\\nPut $x=-2y$: then $x+2y=0$ and $f(0)=2$, so $f(2-2y)=f(-4y)+f(2y)$ for all $y$. With $y=0$ this gives $f(2)=2f(0)=4$.\\n\\n**Step 2 (non-negative even arguments).** We show $f(2k)=2k+2$ for $k\\ge 0$ by induction. The case $k=0$ is given. If $f(2k)=2k+2$, then by Step 1 $f(2k+2)=f(f(2k))=f(2k)+2=2k+4$.\n\n**Step 3 (negative even arguments).** In $f(2-2y)=f(-4y)+f(2y)$ put $y=-m$ with $m\\ge 0$. Then $f(2+2m)=f(4m)+f(-2m)$. By Step 2 the left side is $2m+4$ and $f(4m)=4m+2$, so $f(-2m)=2-2m$. Hence $f(2k)=2k+2$ for every $k\\in\\mathbb Z$.\n\n**Step 4 (reduced equation).** The right-hand side of the original equation now equals $(2x+2)+(2y+2)=2x+2y+4$. Write $z=x+2y$; as $y$ varies, $z$ takes every value with the parity of $x$. Therefore $f(x+f(z))=x+z+4$ for all integers $x,z$ of the same parity.\n\n**Step 5 (odd arguments).** Let $z$ be odd.\n- Suppose $f(z)$ is even. Take $x=z-f(z)$, which is odd. Then $f(z)=z-f(z)+z+4$, so $f(z)=z+2$. But $z+2$ is odd, a contradiction.\n- Hence $f(z)$ is odd. Take $x=z$. Then $z+f(z)$ is even, so by Step 3 $f(z+f(z))=z+f(z)+2$. The reduced equation gives $f(z+f(z))=2z+4$. Comparing, $f(z)=z+2$.\n\nTherefore $f(x)=x+2$ for all $x\\in\\mathbb Z$.\n\n**Check.** $f(0)=2$. Also $f(x+f(x+2y))=f(2x+2y+2)=2x+2y+4$, and $f(2x)+f(2y)=(2x+2)+(2y+2)=2x+2y+4$. So the function satisfies both conditions.",
+      "answer": "$f(x)=x+2$ for all $x\\in\\mathbb{Z}$ (the only solution)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same function, f(n) = n + 2. Using x instead of k is only a change of variable name, and the student's domain statement (all integers) agrees with the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#8",
+      "solution": "**Invariant.** Swapping the pairs $(a_i,a_{i+1})$ and $(a_j,a_{j+1})$ involves four distinct places. It is the composition of two transpositions: $a_i\\leftrightarrow a_j$ and $a_{i+1}\\leftrightarrow a_{j+1}$. Each transposition changes the parity of the number of inversions. Hence every operation preserves the parity of the number of inversions.\n\n**1) $n=2009$.** The increasing row has $0$ inversions. The decreasing row has $\\binom{2009}{2}=2009\\cdot 1004$ inversions. Both numbers are even. The row $2,1,3,4,\\dots,2009$ has exactly one inversion, so it can never become monotone. Answer: not always.\n\n**2) $n=2010$.**\n\n(a) On five consecutive places: $abcde\\to adebc\\to ebadc$. First swap the pairs at places 2-3 and 4-5, then the pairs at places 1-2 and 3-4. The elements at places 1, 3, 5 are cycled; the others stay.\n\n(b) $abcde\\to decab\\to bedac\\to acdbe$. First swap the pairs at places 1-2 and 4-5, then apply (a), then swap the pairs at 1-2 and 4-5 again. The middle triple $bcd$ becomes $cdb$. So three consecutive elements at places $k,k+1,k+2$ with $2\\le k\\le n-3$ can be cyclically shifted, and everything else stays fixed.\n\n(c) Places $1,2,3$ (needs $n\\ge 6$): $abcdef\\to decabf\\to deabcf\\to bcadef$. Swap the pairs at 1-2 and 4-5, shift places 3,4,5 by (b), then swap the pairs at 1-2 and 4-5 again. Places $n-2,n-1,n$ are handled symmetrically.\n\nDoing a shift twice gives the opposite shift. So any three consecutive elements can be changed by $xyz\\to yzx$ or by $xyz\\to zxy$.\n\n(d) **Sorting.** Suppose $1,\\dots,m-1$ already stand at places $1,\\dots,m-1$, where $m\\le n-2$, and $m$ is at place $p\\ge m$.\n- If $p\\ge m+2$, apply $xym\\to mxy$ at places $p-2,p-1,p$. This moves $m$ two places left.\n- If $p=m+1$, apply $xmy\\to myx$ at places $m,m+1,m+2$.\n\nPlaces $<m$ are never touched. Thus we can place $1,\\dots,n-2$, and the last two places hold $n-1,n$ in some order. Relabelling $v\\mapsto n+1-v$, we can equally place $n,n-1,\\dots,3$ at the first $n-2$ places.\n\n(e) **Parity finish.**\n- If the initial row has an even number of inversions, sort toward increasing order. The row $1,\\dots,n-2,n,n-1$ has $1$ inversion, which is impossible by the invariant. So we obtain $1,2,\\dots,2010$.\n- If the number of inversions is odd, sort toward decreasing order. Since $\\binom{2010}{2}=1005\\cdot 2009$ is odd, the row $2010,\\dots,3,1,2$ has an even number $\\binom{2010}{2}-1$ of inversions, which is impossible. So we obtain $2010,2009,\\dots,1$.\n\nAnswer: always possible.",
+      "answer": "1) $n=2009$: No, not always. 2) $n=2010$: Yes, always.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says part 1 is \"не завжди\" (not always) and part 2 is \"завжди\" (always). The student answers \"No, not always\" for part 1 and \"Yes, always\" for part 2, which is the same result for both parts."
+      }
+    }
+  ]
+}

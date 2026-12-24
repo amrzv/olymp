@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Let the common point be P. Set A=(0,0), B=(1,0), and write ∠A=2α, where 0<α<90°. Since P lies on the internal angle bisector, write P=(t cos α,t sin α). The perpendicular bisector of AB is x=1/2, so t cos α=1/2. A unit vector along AC is (cos 2α,sin 2α). Since BP is perpendicular to AC, (P−B)·(cos 2α,sin 2α)=0, which gives t cos α=cos 2α. Thus cos 2α=1/2. As 0<2α<180°, we obtain 2α=60°.",
+      "answer": "\\(60^\\circ\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give an angle measure of 60°; the student omits the label A, but the value is mathematically the same."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "О 9:00 хвилинна стрілка відстає від годинної на 270°. Хвилинна стрілка рухається зі швидкістю 6° за хвилину, а годинна — 0,5° за хвилину, тому швидкість зближення дорівнює 5,5° за хвилину. Отже, час до зустрічі: \\(270/5{,}5=540/11=49\\frac{1}{11}\\) хвилини.",
+      "answer": "\\(49\\frac{1}{11}\\) хвилини",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same time interval: 49 1/11 minutes."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "Since \\(2-x-x^2=(x+2)(1-x)\\), the square root is defined exactly on \\([-2,1]\\). On this interval the product is zero if either factor vanishes. The square root vanishes at \\(x=-2\\) and \\(x=1\\). The zeros of \\(\\cos x\\) are \\(x=\\frac{\\pi}{2}+k\\pi\\), \\(k\\in\\mathbb Z\\), and only \\(-\\frac{\\pi}{2}\\) lies in \\([-2,1]\\).",
+      "answer": "\\left\\{-2,-\\frac{\\pi}{2},1\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both sets contain exactly −2, −π/2, and 1. Using commas instead of semicolons does not change the set."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "Both sides are nonnegative, so squaring preserves the inequality. Factoring the difference of squares gives \\((10-10x)(2x^2+4x-16)=20(1-x)(x+4)(x-2)>0\\). This product is negative for \\(x>2\\) and changes sign at each simple root \\(-4,1,2\\), so it is positive exactly on \\((-\\infty,-4)\\cup(1,2)\\). The second interval contains no integer, and the largest integer in the first is \\(-5\\).",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give -5 as the value of x."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "Let \\(t=y/x\\), where \\(x\\ne 0\\). Substituting \\(y=tx\\) gives \\((1+t^2)x^2-2(5+t)x+1=0\\). Since this quadratic has a real root, its discriminant is nonnegative, so \\((5+t)^2-(1+t^2)=24+10t\\ge 0\\). Hence \\(t\\ge -\\frac{12}{5}\\). At \\(t=-\\frac{12}{5}\\), the quadratic has the double root \\(x=\\frac{5}{13}\\), giving \\(y=-\\frac{12}{13}\\). Thus the bound is attained.",
+      "answer": "-\\frac{12}{5}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "-12/5 equals -2.4 exactly."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "Let \\([XYZ]\\) denote the area of triangle \\(XYZ\\), and set \\(t=CE/AE>0\\). Comparing triangles with bases on \\(AC\\) and the same altitude gives \\([BCE]=t[ABE]=t\\) and \\([DAE]=[DCE]/t=1/t\\). Thus the quadrilateral has area \\(2+t+1/t\\ge 4\\), with equality only when \\(t=1\\). The given upper bound forces equality, so \\(AE=EC\\) and \\([DAE]=[ABE]=1\\). These last two triangles have the same altitude from \\(A\\) to \\(BD\\), so their bases satisfy \\(DE=BE\\). Hence the diagonals bisect each other, making \\(ABCD\\) a parallelogram. Therefore \\(BC=AD=3\\).",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 3 as the value of BC."
+      }
+    }
+  ]
+}

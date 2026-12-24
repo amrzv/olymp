@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/9.md#1",
+      "solution": "The domain is $|x|\\le1$, $|y|\\le1$. Let $a=\\sqrt{1-x^2}$ and $b=\\sqrt{1-y^2}$, so $a,b\\in[0,1]$. Then $2-x^2-y^2=(1-x^2)+(1-y^2)=a^2+b^2$, and the equation becomes $a+b=a^2+b^2$, i.e. $a(1-a)+b(1-b)=0$. Since $a,b\\in[0,1]$, both terms are nonnegative, so each must be zero. Hence $a\\in\\{0,1\\}$ and $b\\in\\{0,1\\}$. Now $a=0$ gives $x=\\pm1$ and $a=1$ gives $x=0$; similarly for $y$. So $x\\in\\{-1,0,1\\}$ and $y\\in\\{-1,0,1\\}$ independently, which gives 9 points. All of them satisfy the equation, for example $(0,0)$: $1+1=2$, and $(1,0)$: $0+1=1$.",
+      "answer": "The set consists of 9 points $(x,y)$ with $x,y\\in\\{-1,0,1\\}$, i.e. the vertices, midpoints of sides and center of the square $[-1,1]^2$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's set of 9 points (x,y) with x,y in {-1,0,1} is exactly the reference's nine points. The extra description (vertices, side midpoints and center of the square [-1,1]^2) is also correct: 4 vertices, 4 midpoints, 1 center."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#2",
+      "solution": "Let there be b boys and g girls. Each boy gives g candies and each girl gives b candies, so 2bg candies are given in total. Each boy received g candies and ate 2 of them, so g ≥ 2. Each girl received b candies and ate 3 of them, so b ≥ 3. The children ate 2b + 3g candies, which is a quarter of the total, so 2b + 3g = bg/2. This gives 4b + 6g = bg, which rearranges to (b−6)(g−4) = 24.\n\nIf both factors were negative, then b−6 ≥ −3 and g−4 ≥ −2, so the product would be at most 6 < 24. That is impossible, so both factors are positive divisors of 24.\n\nThen b + g = 10 + d + 24/d with d = b−6. This is largest when d = 1 or d = 24, giving 10 + 25 = 35.\n\nCheck with b = 30, g = 5: the total is 2·150 = 300 candies. The children ate 60 + 15 = 75, which is exactly a quarter of 300. Here b ≥ 3 and g ≥ 2 hold, so the case is valid.\n\nThe maximum number of children is 35.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 35, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#4",
+      "solution": "Part 1. Case xt ≤ 0: then xt ≤ 0 < 1/3. Case xt > 0: x and t have the same sign. If x, t > 0, then all four numbers are positive (x ≤ y ≤ z ≤ t). If x, t < 0, then all four numbers are negative. Replacing (x,y,z,t) by (-t,-z,-y,-x) keeps the ordering and the condition, and also keeps xt. So we may assume 0 < x ≤ y ≤ z ≤ t. Then xy ≥ x², xz ≥ x², yz ≥ x² > 0, and yt ≥ xt, zt ≥ xt. Hence 1 = (xy+xz+yz) + (xt+yt+zt) ≥ 3x² + 3xt > 3xt, so xt < 1/3.\n\nPart 2. By part 1, C = 1/3 works. To show that no smaller C works, take y = z = x = ε > 0 and t such that 3ε² + 3εt = 1, i.e. t = (1-3ε²)/(3ε). For small ε we have t > ε, so the ordering holds. Then xt = 1/3 - ε², which tends to 1/3 as ε → 0. So xt can be arbitrarily close to 1/3, and the smallest C is 1/3.",
+      "answer": "C=\\frac{1}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give C = 1/3. The \"2.\" in the reference is only a problem number, so the two are equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#5",
+      "solution": "Нехай спільне значення дорівнює t. Тоді a-b = 1/c-1/b = (b-c)/(bc), b-c = 1/a-1/c = (c-a)/(ca), c-a = 1/b-1/a = (a-b)/(ab). Перемножимо ці рівності: (a-b)(b-c)(c-a) = (a-b)(b-c)(c-a)/(abc)^2. Оскільки числа попарно різні, добуток (a-b)(b-c)(c-a) не дорівнює нулю, тому (abc)^2=1, тобто abc=±1.\n\nОбидва значення досяжні.\nabc=-1: a=2, b=-1, c=1/2. Тоді 2-1=1, -1+2=1, 1/2+1/2=1, і abc=-1.\nabc=1: a=-2, b=1, c=-1/2. Тоді -2+1=-1, 1-2=-1, -1/2-1/2=-1, і abc=1.",
+      "answer": "abc=1 або abc=-1, тобто abc\\in\\{-1,1\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is ±1, i.e. the set {1,-1}. The student says abc = 1 or abc = -1, i.e. abc ∈ {-1,1}. The reference does not name the quantity, but the student's abc is presumably that quantity, and the possible values agree. The student's answer matches the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#6",
+      "solution": "Rewrite the equation as m^2-9=2p^2+p=p(2p+1), so (m-3)(m+3)=p(2p+1). Since 2p^2+p+9>9, we have m>3. The prime p divides (m-3)(m+3), so it divides one of the factors.\n\nCase 1: m-3=kp with k≥1. Then m+3=kp+6, and kp(kp+6)=p(2p+1). Dividing by p gives k(kp+6)=2p+1, so p(k^2-2)=1-6k. For k=1 this gives -p=-5, so p=5 and m=8. For k≥2 the left side is positive and the right side is negative, which is impossible.\n\nCase 2: m+3=kp with k≥1. Then m-3=kp-6, and kp(kp-6)=p(2p+1). Dividing by p gives k(kp-6)=2p+1, so p(k^2-2)=6k+1. For k=1 the left side is negative and the right side positive, so there is no solution. For k≥2 we get p=(6k+1)/(k^2-2). Checking k=2,3,4,5,6 gives 13/2, 19/7, 25/14, 31/23, 37/34, none of which is an integer. For k≥7 we have k^2-2>6k+1, so p<1, which is impossible.\n\nHence the only solution is p=5, m=8. Check: 2·25+5+9=64=8^2.",
+      "answer": "p=5,\\ m=8",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer gives p=5 and m=8, which are the same values as the reference answer; only the formatting differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#7",
+      "solution": "Розмістимо першим ходом Варі рамку 2009×2011, тобто n=2009, n+2=2011. Вона займає всі 2009 рядків і стовпці 1–2011, тобто лише її межу. Після цього вільні клітини розпадаються на дві частини.\n\n1) Внутрішня частина: рядки 2–2008 і стовпці 2–2010, тобто прямокутник 2007×2009.\n\n2) Права частина: рядки 1–2009 і стовпці 2012–4018, тобто прямокутник 2009×2007.\n\nМіж цими частинами лежить стовпець 2011, який зафарбований, тому вони не мають спільних клітин. Кожна наступна рамка складається з клітин, що утворюють зв'язний (за сторонами) контур, а тому цілком лежить в одній з цих двох частин.\n\nОбидві частини — прямокутники, що переходять один в одного поворотом на 90°. Цей поворот задає бієкцію між їхніми клітинами. Набір дозволених рамок (n×n, n×(n+2) в обох орієнтаціях, а також 1×1, 2×2, 1×3, 2×4) при повороті на 90° переходить сам у себе.\n\nСтратегія Варі: на кожен хід Тані, зроблений в одній частині, Варя відповідає повернутою рамкою в іншій частині. Така рамка допустима. Вона є рамкою дозволеного типу. Вона лежить у другій частині, де за індукцією зафарбовані клітини є образами зафарбованих клітин першої частини, тому вона не перетинається з попередніми рамками.\n\nОтже, Варя завжди має хід у відповідь, а гра скінченна. Тому останню рамку зафарбує Варя.",
+      "answer": "Варя (перша гравчиня) може забезпечити собі виграш.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say Varya wins. The student's wording, that she can guarantee a win, means she wins with correct play, which matches the reference. The added \"first player\" label is a parenthetical detail and does not change the conclusion."
+      }
+    }
+  ]
+}

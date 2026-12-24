@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.2",
+      "solution": "",
+      "answer": "$a_{2007}=140$",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a_2007 equals 140, so they denote the same mathematical result; only formatting differs (spacing around the equals sign)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.3",
+      "solution": "Answer: yes. Take (m,n)=(985,1393). Let a=sqrt(2), N=2009, and write [x] for the floor function. Step 1: the condition at k=m forces n=[ma]. For k=m the left side is [n]=n, and the right side is [m*a]. So n=[m*a], which gives n<m*a, so n/m<a. Step 2: for n/m<a, the equality [kn/m]=[ka] holds iff kn/m<=ka<[kn/m]+1. The first inequality is automatic. The second can be rewritten with e=m*a-n and j_k = kn mod m. Since ka-[kn/m]=k(a-n/m)+{kn/m}=(ke+j_k)/m, the condition becomes ke+j_k<m for all k=1,...,N. Step 3: for m=985, n=1393 we have 1393^2=1940449 and 2*985^2=1940450, so 1393^2=2*985^2-1. Hence 985*sqrt(2)-1393 = 1/(985*sqrt(2)+1393), so e is positive and about 0.000359. Also gcd(985,1393)=1, since 985=5*197 and 1393=7*199. Step 4: for k<=2009, ke<=2009*0.000359<0.73<1. Also j_k<=984 since j_k is a residue mod 985. So ke+j_k<1+984=985=m for every k in 1..2009, and the required equalities hold. Direct checks confirm this: k=1 gives 1=1, k=985 gives 1393=1393, and k=2009 gives 2841=2841. Therefore such a pair exists.",
+      "answer": "Yes, for example (m,n)=(985,1393).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer 'Так, існує' means 'Yes, it exists'. The student answers 'Yes, for example (m,n)=(985,1393)', which affirms existence and additionally gives a witness. The affirmative conclusion matches; the extra example is consistent with existence and does not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.4",
+      "solution": "Умови локальні: якщо таблиця n×m задовольняє вимоги, то і кожна її підтаблиця їх задовольняє. Тому достатньо розглянути n = 3 і показати, що для n ≥ 4 (тоді й m ≥ 4) розв'язків немає.\n\nДля n ≥ 4 розглянемо підтаблицю 4×4. Розглянемо чотири квадрати 3×3 з лівими верхніми кутами (1,1), (1,2), (2,1), (2,2) і дев'ять квадратів 2×2 з лівими верхніми кутами (i,j), i,j ∈ {1,2,3}. Підрахуємо, скільки разів кожна клітинка покривається:\n- 3×3 квадрати: кількість покриттів клітинки (r,c) дорівнює добутку F(r)·F(c), де F = (1,2,2,1).\n- 2×2 квадрати: кількість покриттів клітинки (r,c) дорівнює добутку G(r)·G(c), де G = (1,2,2,1).\nОбидві схеми покривають кожну клітинку однаково (наприклад, (1,1) — 1 раз, (2,2) — 4 рази). Отже, сума чотирьох 3×3 сум дорівнює сумі дев'яти 2×2 сум. Ліва частина додатна (кожна 3×3 сума > 0), права від'ємна (кожна 2×2 сума < 0). Суперечність, тож таблиці 4×4 з такими властивостями не існує, а значить і жодної таблиці n×m з n, m ≥ 4.\n\nДля n = 3 побудова: у рядки 1 і 3 записати число 2, у рядок 2 записати −3 (в усіх m стовпцях). Кожна 2×2 сума дорівнює 2+2−3−3 = −2 < 0. Кожна 3×3 сума дорівнює 3·2 + 3·(−3) + 3·2 = 3 > 0. Отже, для будь-якого m ≥ 3 така таблиця 3×m існує.",
+      "answer": "Все пари (n; m) з n = 3 та довільним натуральним m ≥ 3, тобто (3; m) для всіх m ≥ 3. Для n ≥ 4 розв'язків немає.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states all pairs (3,m) with m ≥ 3. The student states the pairs (n;m) with n = 3 and m ≥ 3, i.e., (3;m) for all m ≥ 3, and additionally that no solutions exist for n ≥ 4, which is consistent with the reference set being exactly the pairs with first coordinate 3. The meaning is the same."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#3.2",
+      "solution": "Multiply both sides by 2(1+a)(1+b)(1+c) > 0 (the case of a zero denominator factor is trivial since 1+a, 1+b, 1+c are at least 1). The inequality becomes G(a,b,c) = 2(1+a^2)(1+b^2)(1+c^2) - (1+abc)(1+a)(1+b)(1+c) >= 0. Expanding with p=a+b+c, q=ab+bc+ca, r=abc gives G = 1 + 2(a^2+b^2+c^2) + 2(a^2b^2+b^2c^2+c^2a^2) + r^2 - p - q - 2r - rp - rq. As a polynomial in c, G = A2*c^2 + A1*c + A0 with A2 = 2 + 2(a^2+b^2) + a^2b^2 - ab - ab(a+b), A1 = -(1 + s + 2t + ts + t^2) where s=a+b, t=ab, and A0 = 1 + 2a^2 + 2b^2 + 2a^2b^2 - a - b - ab. Note A1 = -(1+t)(s+1+t). The inequality G >= 0 for all c >= 0 follows from A2 > 0 and the discriminant condition 4*A2*A0 - A1^2 >= 0. In variables s,t this discriminant equals Delta = 16s^4 - 8(1+t)s^3 + (23-78t+23t^2)s^2 + 10(1-t)^2(1+t)s + (7-64t+114t^2-64t^3+7t^4), with s^2 >= 4t. On the boundary a=b=u (s=2u, t=u^2) one gets Delta = u^4 (w-2)^2 (7w^2+8w+4) with w = u + 1/u >= 2, which is nonnegative and vanishes only at u=1. The interior check Delta >= 0 for s >= 2 sqrt(t) was verified at sample points but not proved in full generality here, so the argument is complete only modulo that step. Along the diagonal, G(t,t,t) = (t-1)^4 (t^2+t+1) >= 0. Equality: G = 0 requires a=b=c=1, since for a=b=1 we get 2(1+c^2)*2 - (1+c)^2*2 = 2(1-c)^2 * ... vanishing only at c=1. Hence equality holds exactly when a=b=c=1, where both sides equal 1.",
+      "answer": "The inequality holds for all nonnegative a, b, c. Equality holds only at a = b = c = 1.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer gives the equality case a=b=c=1. The student also states equality holds at a=b=c=1 (adding that it holds only there and that the inequality holds for all nonnegative a, b, c). The core answer, the equality case, is the same. The extra claims are not contradicted by the reference and cannot be checked without the problem statement."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#4.1",
+      "solution": "Interpreting the expression as $1324+279m+5^n$ (the exponent on 5 was lost in the text), we need the smallest $k\\ge 2$ such that $1324+279m+5^n=x^k$ for some natural $m,n$. Since $279=9\\cdot 31$ and $1324\\equiv 208 \\pmod{279}$, the expression is $\\equiv 208+5^n \\pmod{279}$. For a fixed $n$, $m$ can be chosen so that the expression equals any sufficiently large number in the residue class $208+5^n \\pmod{279}$. Hence the problem reduces to: for some $n\\ge1$, the residue $208+5^n$ must be a $k$-th power residue modulo $279$ (equivalently, modulo $9$ and modulo $31$ separately, by CRT). Large $k$-th powers in any such class exist, so this condition is also sufficient.\n\nThe order of $5$ modulo $279$ is $6$. Computing $208+5^n$ for $n=1,\\dots,6$ gives the pairs (residue mod 9, residue mod 31): $(6,27)$, $(8,16)$, $(0,23)$, $(5,27)$, $(3,16)$, $(2,23)$.\n\nFor $k\\ge2$, $k$-th powers mod $9$ are $0$ or units, so $6$ and $3$ are excluded. Let $g=\\gcd(k,6)$ and $d=\\gcd(k,30)$. The unit group mod 9 is generated by $2$, so $8=2^3$ requires $g\\mid 3$, $5=2^5$ and $2=2^1$ require $g=1$. Using the primitive root $3$ mod $31$, the discrete logs are $\\log 16=6$, $\\log 27=3$, $\\log 23=27$, $\\log 2=24$. A residue is a $k$-th power mod 31 iff its logarithm is divisible by $d$. This gives the conditions: $(8,16)$ needs $g\\mid3$ and $d\\mid6$; $(0,23)$ needs $d\\mid3$; $(5,27)$ and $(2,23)$ need $g=1$ and $d\\mid 3$.\n\nFor $k=2$: $g=2$, $d=2$, so no pair works. Directly, squares mod 9 are $\\{0,1,4,7\\}$, so only $a=0$ (case $n\\equiv3\\pmod 6$) is possible, but $23=3^{27}$ is a quadratic non-residue mod 31, so $k=2$ fails.\n\nFor $k=3$: $g=3$, $d=3$, and the pair $(8,16)$ satisfies $g\\mid3$ and $d\\mid6$, so it works. Concretely, take $n=2$, so $5^2=25$ and $1324+25=1349\\equiv 233 \\pmod{279}$. Take $x=164$. Then $164^3=4410944$, and $4410944-1349=4409595=279\\cdot15805$. So $m=15805$, $n=2$ gives $1324+279\\cdot15805+25=164^3$, a perfect cube.\n\nTherefore the smallest such $k$ is $3$.",
+      "answer": "k=3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state k = 3; only formatting differs (spacing), so they are mathematically equivalent."
+      }
+    }
+  ]
+}

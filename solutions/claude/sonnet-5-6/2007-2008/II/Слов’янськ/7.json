@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "Кожна наступна відсоткова зміна обчислюється від нової ціни.\n\n1) Після подорожчання на 5%: 1,5 · 1,05 = 1,575 (грн).\n\n2) Після подорожчання ще на 6%: 1,575 · 1,06 = 1,6695 (грн).\n\n3) Після здешевлення на 11%: 1,6695 · 0,89 = 1,485855 (грн).\n\nОтже, нова ціна менша за початкову на 1,5 − 1,485855 = 0,014145 (грн).\n\nЧому ціна не повернулася до початкової, хоча 5% + 6% = 11%? Два подорожчання разом дають 1,05 · 1,06 = 1,113, тобто +11,3% від початкової ціни (0,1695 грн). Знижка 11% рахується вже від більшої ціни 1,6695 грн і становить 0,183645 грн, тобто перевищує сумарне подорожчання.",
+      "answer": "Так, ціна змінилася: вона знизилася на 0,014145 грн (≈ 1 коп.) і становить 1,485855 грн (≈ 1,49 грн).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the price changed and that it decreased. The student also gives the size of the decrease (0.014145 UAH) and the new price (1.485855 UAH). These are consistent with each other (an original price of 1.50 UAH) and do not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "Числа, які при діленні на 8 дають остачу 3, мають вигляд $n=8k+3$, де $k$ — ціле невід'ємне число.\n\nЧисло $n$ є тризначним, коли $100 \\le 8k+3 \\le 999$, тобто $97 \\le 8k \\le 996$. Оскільки $97:8=12{,}125$, а $996:8=124{,}5$, то для цілих $k$ маємо $13 \\le k \\le 124$.\n\nКожному такому $k$ відповідає рівно одне число, тому шуканих чисел $124-13+1=112$.\n\nПеревірка: найменше з них $107=8\\cdot 13+3$, найбільше $995=8\\cdot 124+3$, і $\\frac{995-107}{8}+1=112$.",
+      "answer": "112",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 112."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Числа учнів, які вивчають дві мови (8, 10 і 5), включають і тих трьох, хто вивчає всі три мови.\n\n**Рівно дві мови:**\n- лише англійську та німецьку: $8-3=5$;\n- лише англійську та французьку: $10-3=7$;\n- лише німецьку та французьку: $5-3=2$.\n\n**Лише одна мова** (від усіх, хто вивчає мову, віднімаємо тих, хто вивчає ще якусь):\n- лише англійську: $28-5-7-3=13$;\n- лише німецьку: $30-5-2-3=20$;\n- лише французьку: $42-7-2-3=30$.\n\n**Жодної мови.** Хоча б одну мову вивчають\n$$13+20+30+5+7+2+3=80$$\nучнів.\n\nПеревірка за формулою включень-виключень:\n$$28+30+42-8-10-5+3=80.$$\n\nОтже, жодної мови не вивчають $100-80=20$ учнів.",
+      "answer": "Лише англійську — 13 учнів; лише французьку — 30 учнів; лише німецьку — 20 учнів; не вивчають жодної мови — 20 учнів.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same values: 13 students study only English, 20 only German, 30 only French, and 20 study no language. Only the order of listing differs."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "Let $x$ be the number of problems solved correctly and $y$ the number solved incorrectly. Then $8x-5y=13$, where $x,y\\ge 0$ are integers and $x+y\\le 20$. Reducing modulo $5$ gives $3x\\equiv 3 \\pmod 5$, so $x\\equiv 1 \\pmod 5$. Write $x=1+5k$ with integer $k$. Then $y=\\dfrac{8x-13}{5}=8k-1$. The condition $y\\ge 0$ gives $k\\ge 1$, and $x+y=13k\\le 20$ gives $k\\le 1$. Hence $k=1$, so $x=6$ and $y=7$. Check: $6\\cdot 8-7\\cdot 5=48-35=13$. Therefore the student attempted $x+y=13$ problems ($6$ solved correctly and $7$ incorrectly).",
+      "answer": "13",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the student attempted 13 problems, of which 6 were solved correctly and 7 incorrectly. The student's answer of 13 matches the headline quantity, the total number of attempted problems. The 6 and 7 split appears to be supporting detail that adds up to 13. The problem statement is not available, so this assumes the question asked for the number of attempted problems, not the breakdown."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "Rewrite the equation:\n$$ax=a+x+1 \\iff (a-1)x=a+1.$$\n\n**Case $a=1$.** The equation becomes $0\\cdot x=2$, so it has no roots.\n\n**Case $a\\ne 1$.** The only root is\n$$x=\\frac{a+1}{a-1}=1+\\frac{2}{a-1}.$$\n\nAn even root must be an integer, so $a-1$ must divide $2$. Since $a$ is natural and $a\\ne1$, we have $a-1>0$. Hence $a-1\\in\\{1,2\\}$, that is, $a\\in\\{2,3\\}$.\n\n- For $a=2$ we get $x=3$, which is odd.\n- For $a=3$ we get $x=2$, which is even.\n\nTherefore the equation has an even root only when $a=3$, and that root is $x=2$.",
+      "answer": "$a=3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a = 3; they are identical up to spacing and formatting."
+      }
+    }
+  ]
+}

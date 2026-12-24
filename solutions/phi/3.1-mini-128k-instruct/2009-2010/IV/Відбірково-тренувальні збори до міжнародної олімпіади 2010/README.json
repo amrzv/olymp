@@ -1,0 +1,65 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.1",
+      "solution": "Оскільки в круглому союзі гравців грають, коли у одного з них появить червона карта, то вони будуть перекладаючи карти в тому порядку, що кожним є чітко різними. Пов'язуючись з цим, що у 2010 гравців є 2010 червоних картів і 2010 білинних картів, і що кількість іменно досягає постаси, коли в кругліх раундах незблизні корисності, ми можемо визначити максимальну кількість таких раунлів. Для це вивестим проблем як рівньований забезпечений систематичний процес.",
+      "answer": "2010!",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference year is 2009 and the student’s response indicates a different year (2010), which are not equal."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.3",
+      "solution": "Визначимо, що $f(0) = 0$. Задача може бути розв'язана за допомогою різне рівнянь. Якщо $x=y=0$, то маємо $0 = f(0)$. Побудовавши рівне для $x=1$ та $y=0$, отримаємо $f(f(1)) + 1 = 0$, тобто $f(1) = -1$. Застосуючи значення $x=1, y=-1$, отримаємо $f(-1) + 1 = 0$, тобто $f(-1) = -1$. Далі, застосовуючи значення $x=y=1$, отримаємо $f(2) = f(0)$, тоб'я знайомистить з значення $f(0)$. Зновьшаючи значення $x=1$ та $y=-1$, отримаємо $f(-1) + 1 = f(0)$, тоб'я знайомисть значення $f(0)$.",
+      "answer": "[0, -1]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer suggests two distinct functions where one is the identity function and the other is its negation. The student's answer represents a single interval which does not correspond to either of these functions."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.1",
+      "solution": "Права рішення:\n\nЗамість $BC$ визнайте $x=\\frac{AB}{\\cos\\alpha}$ та $y=h\\sin\\alpha$, тоді визнайте рівняння $x^2+y^2-xy=AB^2$. Виведете неважливо числа.\n\nЗамість $BC$ визнайте $x=\\frac{AB}{\\cos\\alpha}$ та $y=h\\sin\\alpha$, тоді визнайте рівняння $x^2+y^2-xy=AB^2$. Виведете неважливо числа.\n\nУ цій формул ви можете вирішити рівняння $x^2+y^2-xy\\ge0$, яка називатися вашам рівняння.\n\nВаше решение утворило рівняння $x^2+y^2-xy=AB^2$, що має вигляд рівняння $x^2-xy+y^2=0$, або $(x-\\frac{y}{2})^2+(x+\\frac{y}{2})^2=\\left(\\frac{\\sqrt3}{2} AB\\right)^2$.\n\nЦе виглядає рівняння з трикутником в вигляді з квадратичних рівнянь, котрий розв'язок виходить як $x-\\frac{y}{2}=0$ та $x+\\frac{y}{2}=\\frac{\\sqrt3}{2} AB$.\n\nРозрахуємо ці три кутань, отримаємо $AB=2h\\sin\\alpha/\\cos\\alpha=\\sqrt3 h$, де точні відповідь: $AB=h\\sec(\\pi/6-\\alpha)$\n\nЦе джерелою є трикутник, де $ABC$ - трикутник з сторонами $h,\\frac{2h}{\\sec(\\pi/6-\\alpha)}, \\frac{\\sqrt3}{2} h$.\n\nВаш відповідь:\n\n{\n  \"solution\": \"\",\n  \"final_answer\": \"$\\\\left(\\\\frac{1}{2}, \\\\frac{\\\\sqrt{3}}{2}\\\\right)$\"\n}",
+      "answer": "Final answer in LaTeX format: $(x, y) = (0, h\\\\sin\\\\alpha); A = (h\\\\cos\\\\alpha, 0), B = (h(\\\\cos\\\\alpha + \\\\sin\\\\alpha, h\\\\sin\\\\alpha), C = (h(\\\\cos\\\\alpha - \\\\sin\\\\alpha, 0)$\n\nТаким чином, трикутник, де $ABC$ - трикутник з сторонами $h, h\\\\tan\\\\left(\\\\frac{\\\\pi}{6} - \\\\alpha), h\\\\cot\\\\left(\\\\frac{\\\\pi}{6} + \\\\alpha)$)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer provides a parametric representation of the vertices A, B, and C of an isosceles right-angled triangle with hypotenuse h and angles $\\alpha$ and $90^\\circ - \\alpha$. The coordinates for each vertex are derived from trigonometric functions that correctly represent their positions in relation to angle $\\alpha$ and the height 'h'."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.2",
+      "solution": "{\n \"final_answer\": \"[\\\\text{Дано послідовні послідовності } a_{n} = \\\\frac{p^2-q^2}{4}, p, q \\\\in \\\\mathbb{Z}^+, q > p]\",\n \"solution\": \"{\n \\hline\nПубличний викостення відповіді неможливо зказати з нашого словарного математичного знання.\n }\"\n}",
+      "answer": "No solutions exist for $a_n \\\\neq n$ for any $n \\geq 2$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.3",
+      "solution": "Маoucha може досить добитися це, тобто знайдемо чиє відповідь \"да\".",
+      "answer": "\\mathbb{Z}_5",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#4.3",
+      "solution": "Приближно, досягти найменшого $n$ для яких не буде можливе доповнити рівняння. Для $n=2$ ми знаємо, що $3 = 1 + \frac{1}{2}$, а для $n=3$ - $3 = 1 + \frac{1}{2} + \frac{1}{3}$. Повертаємо $n = 3$.",
+      "answer": "$n = 3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The provided answers do not directly compare mathematical expressions or results; therefore, equivalence cannot be determined from the given information."
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "За нерівністю трикутника \\(2|x|=|(x+y)+(x-y)|\\le 1\\) і \\(2|y|=|(x+y)-(x-y)|\\le 1\\). Отже, \\(3-x\\) і \\(3-y\\) належать відрізку \\([\\frac52,\\frac72]\\), тому\n\\[\n-\\frac{11}{2}=2\\left(\\frac52\\right)^2-18\\le (3-x)^2+(3-y)^2-18=x^2-6x+y^2-6y\\le 2\\left(\\frac72\\right)^2-18=\\frac{13}{2}.\n\\]\nНижня межа досягається при \\(x=y=\\frac12\\), а верхня — при \\(x=y=-\\frac12\\). В обох випадках \\(x-y=0\\) і \\(|x+y|=1\\), тож умова виконується.",
+      "answer": "Найменше значення: \\(-\\frac{11}{2}\\); найбільше значення: \\(\\frac{13}{2}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give a minimum of -11/2 and a maximum of 13/2."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "The statement omits the base of \\(CDK\\); the symmetric completion is \\(CK\\), so \\(DK=DC\\). Set \\(\\beta=\\angle DCK=\\angle BCL=\\pi-\\angle BCD\\). These are base angles, so \\(\\beta\\) is acute. The bisectors satisfy \\(BQ\\perp CL\\) and \\(DQ\\perp CK\\). Since the bisector ray from \\(B\\) passes through the midpoint of \\(CL\\), \\(Q\\) is on the opposite side of \\(BC\\) from \\(D\\). Thus \\(\\angle BQD\\) is acute, and the perpendicularities give \\(\\alpha=\\beta\\).\n\nThe rays \\(DA\\) and \\(KC\\) point in the same direction, as do \\(BA\\) and \\(LC\\). Hence \\(\\angle ADK=\\pi-\\angle DKC=\\pi-\\beta\\) and \\(\\angle ABL=\\pi-\\angle BLC=\\pi-\\beta\\). Also \\(AD=BC=BL\\) and \\(DK=CD=AB\\), so \\(\\triangle ADK\\cong\\triangle LBA\\) by SAS. Therefore \\(\\angle BAL=\\angle DKA\\), giving \\(\\angle KAD+\\angle BAL=\\beta\\). Since \\(CK\\) points along \\(AD\\) and \\(CL\\) along \\(AB\\), the rays \\(AK\\) and \\(AL\\) lie inside \\(\\angle DAC\\) and \\(\\angle CAB\\), respectively. It follows that \\(\\angle KAL=(\\pi-\\beta)-\\beta=\\pi-2\\alpha\\). The extended sine rule now gives \\(R=a/(2\\sin(2\\alpha))\\).\n\nThe missing label matters. For example, take \\(C=(0,0)\\), \\(D=(-1,1)\\), \\(K=(-1,0)\\), \\(B=(t,0)\\), and \\(L=(t,-t)\\) with \\(t>0\\). Here the base of \\(CDK\\) is \\(CD\\). The bisector from \\(D\\) crosses \\(CK\\) and continues down and right, meeting the down-left bisector from \\(B\\). Their directions are \\(-3\\pi/8\\) and \\(-3\\pi/4\\), so \\(\\alpha=3\\pi/8\\) for every \\(t\\). But \\(A=(t-1,1)\\), and the vectors \\(\\overrightarrow{AK}=(-t,-1)\\) and \\(\\overrightarrow{AL}=(1,-t-1)\\) give \\(\\tan\\angle KAL=t^2+t+1\\), with \\(\\angle KAL\\) acute. Thus \\(R/KL=1/(2\\sin\\angle KAL)\\) varies with \\(t\\), even after rescaling each example to \\(KL=a\\).",
+      "answer": "For the intended base \\(CK\\), \\(\\displaystyle R=\\frac{a}{2\\sin(2\\alpha)}\\). With the base unspecified, \\(R\\) is not uniquely determined in general.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The formulas agree, but the student gives the value specifically for base CK and says the radius is not uniquely determined in general when the base is unspecified. The reference has no such qualification."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "Consider an increasing geometric progression with at least two terms in \\(A\\). Its common ratio \\(q\\) is greater than \\(1\\), since the term immediately after the first term in \\(A\\) is larger and positive. The ratio of any two terms in \\(A\\) is rational, so there is a least positive integer \\(d\\) for which \\(q^d=u/v\\) is rational, with \\(u>v\\ge1\\) coprime.\n\nIf \\(q^n\\) is rational, write \\(n=hd+r\\) with \\(0\\le r<d\\). Then \\(q^r=q^n/(q^d)^h\\) is rational, so minimality of \\(d\\) forces \\(r=0\\). Thus the indices of the terms in \\(A\\) are all congruent modulo \\(d\\).\n\nIf there are \\(m\\) such terms, the first and last, \\(x\\) and \\(y\\), are separated by \\(kd\\) indices for some \\(k\\ge m-1\\). Hence \\(yv^k=xu^k\\), so coprimality gives \\(u^k\\mid y\\). Therefore \\(2008\\ge y\\ge u^k\\ge 2^{m-1}\\). Since \\(2^{11}=2048>2008\\), we have \\(m\\le11\\).\n\nThe progression \\(1,2,4,8,\\ldots\\) attains this bound: its terms from \\(2^0\\) through \\(2^{10}\\) all lie in \\(A\\).",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the integer 11."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "Позначимо дане число через $A$. Тоді $A+27=(n+3)^3+2000n^2$. Оскільки $A$ закінчується цифрою $3$, число $A+27$ ділиться на $10$. Отже, $(n+3)^3$ ділиться на $10$. Оскільки $2$ і $5$ — прості, обидва вони ділять $n+3$, тому $10\\mid(n+3)$. Звідси $(n+3)^3$ і $2000n^2$ кратні $1000$, тож $A\\equiv -27\\equiv 973\\pmod{1000}$. Таким чином, останні три цифри числа — $973$.",
+      "answer": "Цифра сотень — $9$, цифра десятків — $7$.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student places 9 in the hundreds place and 7 in the tens place. In 97, 9 is in the tens place and 7 is in the ones place."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "Нехай прямокутник без пофарбованих клітинок займає \\(r\\) рядків і \\(c\\) стовпчиків. Пофарбовані клітинки цих \\(r\\) рядків лежать у різних стовпчиках поза прямокутником. Таких стовпчиків лише \\(10-c\\), тому \\(r+c\\le 10\\). Отже, площа прямокутника не перевищує \\(rc\\le (r+c)^2/4\\le 25\\).\n\nЦя межа досягається: якщо пофарбувати клітинки головної діагоналі, то прямокутник у перших п’яти рядках і останніх п’яти стовпчиках не містить жодної пофарбованої клітинки й має площу \\(25\\).",
+      "answer": "\\(25\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number 25; only the formatting differs."
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "Після підвищення на 5% ціна множиться на 1,05, після підвищення на 6% — на 1,06, після зниження на 11% — на 0,89. Отже, нова ціна дорівнює 1,5 · 1,05 · 1,06 · 0,89 = 1,5 · 1,113 · 0,89 = 1,5 · 0,99057 = 1,485855 грн.\nОскільки 1,05 · 1,06 · 0,89 = 0,99057 < 1, ціна не повернулася до початкової, а зменшилася на 1,5 − 1,485855 = 0,014145 грн, тобто приблизно на 0,94%.\nУ копійках: нова ціна ≈ 1,49 грн замість 1,50 грн, тобто батон подешевшав приблизно на 1 копійку. (Якщо округлювати до копійок після кожної зміни: 1,575 → 1,58; 1,58 · 1,06 = 1,6748 → 1,67; 1,67 · 0,89 = 1,4863 → 1,49 грн — результат той самий.)",
+      "answer": "Так, змінилася: ціна зменшилася з 1,5 грн до 1,485855 грн ≈ 1,49 грн (тобто приблизно на 1 копійку).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the price changed and that it decreased. The student's extra numerical detail (from 1.5 to about 1.49 UAH) is consistent with a decrease and does not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "Числа, що дають остачу 3 при діленні на 8, мають вигляд n = 8k + 3. Умова тризначності: 100 ≤ 8k + 3 ≤ 999, тобто 97 ≤ 8k ≤ 996, звідки 13 ≤ k ≤ 124 (k ціле). Найменше таке число 8·13 + 3 = 107, найбільше 8·124 + 3 = 995. Кількість значень k дорівнює 124 − 13 + 1 = 112. Отже, таких чисел 112.",
+      "answer": "112",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 112."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Let A, G, F be the sets of students studying English, German and French: |A|=28, |G|=30, |F|=42, |A∩G|=8, |A∩F|=10, |G∩F|=5, |A∩G∩F|=3.\n\nStudents studying exactly two languages: English and German only: 8−3=5; English and French only: 10−3=7; German and French only: 5−3=2.\n\nOnly English: 28−5−7−3=13.\nOnly German: 30−5−2−3=20.\nOnly French: 42−7−2−3=30.\n\nStudents studying at least one language: 13+20+30+5+7+2+3=80 (check by inclusion–exclusion: 28+30+42−8−10−5+3=80).\n\nStudents studying no language: 100−80=20.",
+      "answer": "Only English: 13; only French: 30; only German: 20; no language: 20.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give 13 only English, 20 only German, 30 only French, and 20 studying no language; the values agree exactly."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "Let x be the number of correctly solved problems and y the number of incorrectly solved ones (x, y nonnegative integers, x + y ≤ 20). Then 8x − 5y = 13.\n\nModulo 5 this gives 3x ≡ 3, so x ≡ 1 (mod 5), i.e. x = 1 + 5t. Substituting, 5y = 8(1 + 5t) − 13 = 40t − 5, so y = 8t − 1. Since y ≥ 0, we need t ≥ 1.\n\nThen x + y = 13t ≤ 20 forces t = 1, so x = 6, y = 7. Check: 8·6 − 5·7 = 48 − 35 = 13.\n\nHence the student attempted x + y = 13 problems (6 correct, 7 incorrect).",
+      "answer": "13",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference's main result is that the student attempted 13 problems; the 6 correct / 7 incorrect split appears to be supplementary detail. The student's answer of 13 agrees with that main quantity, so I judge it a match, though without the problem statement I cannot rule out that the split was also required."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "Rewrite the equation as $(a-1)x = a+1$.\n\nIf $a=1$, it becomes $0\\cdot x = 2$, which has no roots.\n\nIf $a\\ge 2$ (natural), the unique root is $x=\\dfrac{a+1}{a-1}=1+\\dfrac{2}{a-1}$. Since $a-1\\ge 1$, we have $0<\\dfrac{2}{a-1}\\le 2$, so $1<x\\le 3$. The only even integer in this interval is $x=2$, which requires $\\dfrac{2}{a-1}=1$, i.e. $a=3$.\n\nCheck: for $a=3$ the equation is $3x=x+4$, so $x=2$, which is even.\n\nHence the only natural value is $a=3$.",
+      "answer": "$a=3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state a = 3; they are identical."
+      }
+    }
+  ]
+}

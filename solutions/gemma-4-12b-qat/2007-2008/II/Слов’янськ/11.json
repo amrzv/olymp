@@ -1,0 +1,45 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "To solve the equation $\\cos x \\cdot \\sqrt{2 - x - x^2} = 0$, we must consider the conditions under which the expression is defined and when the product equals zero.\n\n1.  **Determine the Domain:** \n    The square root $\\sqrt{2 - x - x^2}$ is defined only when the radicand is non-negative:\n    $$2 - x - x^2 \\geq 0$$\n    Multiplying by -1 and rearranging the terms, we get:\n    $$x^2 + x - 2 \\leq 0$$\n    Factoring the quadratic expression:\n    $$(x + 2)(x - 1) \\leq 0$$\n    The roots of the quadratic equation $x^2 + x - 2 = 0$ are $x = -2$ and $x = 1$. The parabola opens upwards, so the expression is non-positive between its roots. Thus, the domain of the equation is:\n    $$x \\in [-2, 1]$$\n\n2.  **Identify Solutions to the Product:** \n    The product is zero if $\\cos x = 0$ or $\\sqrt{2 - x - x^2} = 0$.\n\n    *   **Case 1: $\\cos x = 0$**\n        The general solution to $\\cos x = 0$ is:\n        $$x = \\frac{\\pi}{2} + k\\pi, \\quad k \\in \\mathbb{Z}$$\n        We need to find values of $x$ in the domain $[-2, 1]$.\n        - For $k = 0$, $x = \\frac{\\pi}{2} \\approx 1.57$, which is not in $[-2, 1]$.\n        - For $k = -1$, $x = \\frac{\\pi}{2} - \\pi = -\\frac{\\pi}{2} \\approx -1.57$, which is in $[-2, 1]$.\n        - For $k = -2$, $x = \\frac{\\pi}{2} - 2\\pi = -\\frac{3\\pi}{2} \\approx -4.71$, which is not in $[-2, 1]$.\n        - For $k = 1$, $x = \\frac{\\pi}{2} + \\pi = \\frac{3\\pi}{2} \\approx 4.71$, which is not in $[-2, 1]$.\n        Thus, the only solution from $\\cos x = 0$ is $x = -\\frac{\\pi}{2}$.\n\n    *   **Case 2: $\\sqrt{2 - x - x^2} = 0$**\n        This implies:\n        $$2 - x - x^2 = 0$$\n        As found earlier, the solutions to this quadratic equation are:\n        $$x = -2 \\quad \text{and} \\quad x = 1$$\n        Both $x = -2$ and $x = 1$ are within the domain $[-2, 1]$.\n\n3.  **Conclusion:** \n    The complete set of solutions for $x$ is $\\{-2, -\\frac{\\pi}{2}, 1\\}$.",
+      "answer": "x = -2, -\frac{\\pi}{2}, 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer 'x = -2, -\\frac{\\pi}{2}, 1' is mathematically equivalent to the set notation '{-2; -\\frac{\\pi}{2}; 1}'. The notation 'x = ...' is a standard way to denote the set of values for x."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "To solve the inequality $|x^2 - 3x - 3| > |x^2 + 7x - 13|$, we square both sides (since both sides are non-negative): $(x^2 - 3x - 3)^2 > (x^2 + 7x - 13)^2$. Expanding the squares or using the difference of squares formula $(a^2 - b^2) = (a - b)(a + b)$, we get: $(x^2 - 3x - 3)^2 - (x^2 + 7x - 13)^2 > 0$.\n\nFactoring the left side as a difference of squares:\n$[(x^2 - 3x - 3) - (x^2 + 7x - 13)] \times [(x^2 - 3x - 3) + (x^2 + 7x - 13)] > 0$\n\nSimplify the terms inside the brackets:\n$(-10x + 10)(2x^2 + 4x - 16) > 0$\n\nFactor out constants from each term:\n$-10(x - 1) \times 2(x^2 + 2x - 8) > 0$\n$-20(x - 1)(x^2 + 2x - 8) > 0$\n\nDivide by -20 and reverse the inequality sign:\n$(x - 1)(x^2 + 2x - 8) < 0$\n\nFactor the quadratic $x^2 + 2x - 8$:\n$(x - 1)(x + 4)(x - 2) < 0$\n\nThe roots of the expression are $x = -4$, $x = 1$, and $x = 2$. We examine the intervals created by these roots:\n1. For $x < -4$: Choosing $x = -5$, we get $(-5-1)(-5+4)(-5-2) = (-6)(-1)(-7) = -42 < 0$. This satisfies the inequality.\n2. For $-4 < x < 1$: Choosing $x = 0$, we get $(0-1)(0+4)(0-2) = (-1)(4)(-2) = 8 > 0$. This does not satisfy the inequality.\n3. For $1 < x < 2$: Choosing $x = 1.5$, we get $(1.5-1)(1.5+4)(1.5-2) = (0.5)(5.5)(-0.5) = -1.375 < 0$. This satisfies the inequality.\n4. For $x > 2$: Choosing $x = 3$, we get $(3-1)(3+4)(3-2) = (2)(7)(1) = 14 > 0$. This does not satisfy the inequality.\n\nThe set of all real solutions is $x \ridas (-\frac{\\infty}{\\infty}, -4) \\cup (1, 2)$.\n\nThe integers in the interval $(-\\infty, -4)$ are $\\dots, -7, -6, -5$.\nThe interval $(1, 2)$ contains no integers.\n\nThe largest integer solution is -5.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer -5 is mathematically equivalent to the reference answer x = -5, as it represents the same value for the variable x."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "To find the minimum value of the expression $\frac{y}{x}$ given the equation $x^2 - 10x + y^2 - 2y + 1 = 0$, we first rewrite the equation by completing the square for $x$ and $y$: \n\n$(x^2 - 10x + 25) + (y^2 - 2y + 1) = 25 + 1 - 1$\n\n$(x-5)^2 + (y-1)^2 = 25$\n\nThis is the equation of a circle with center $(5, 1)$ and radius $R = 5$. We want to minimize $k = \frac{y}{x}$, which represents the slope of a line passing through the origin $(0, 0)$ and a point $(x, y)$ on the circle. \n\nLet $y = kx$. Substituting this into the equation of the circle gives:\n\n$(x-5)^2 + (kx-1)^2 = 25$\n\n$x^2 - 10x + 25 + k^2x^2 - 2kx + 1 = 25$\n\n$(1+k^2)x^2 - (10+2k)x + 1 = 0$\n\nFor $x$ to be a real number, the discriminant $D$ of this quadratic equation must be non-negative:\n\n$D = (-(10+2k))^2 - 4(1+k^2)(1) \barang{\\ge 0}$\n\n$100 + 40k + 4k^2 - 4 - 4k^2 \barang{\\ge 0}$\n\n$96 + 40k \barang{\\ge 0}$\n\n$40k \barang{\\ge -96}$\n\n$k \barang{\\ge -2.4}$\n\nThe minimum value of $k$ is $-2.4$. To ensure this value is achievable, we find the corresponding $x$: \n\nWhen $k = -2.4$, the discriminant is zero, and $x = \frac{-b}{2a} = \frac{10+2(-2.4)}{2(1+(-2.4)^2)} = \frac{10-4.8}{2(1+5.76)} = \frac{5.2}{2(6.76)} = \frac{5.2}{13.52} = \frac{520}{1352} = \frac{5}{13}$.\n\nSince $x = 5/13 > 0$, the point $(5/13, -12/13)$ lies on the circle, and the value $y/x = -2.4$ is valid. The circle lies in the region $x \barang{\\ge 0}$ (specifically $x \barang{\\in [0, 10]}$), and the origin $(0,0)$ is outside the circle except for the point $(0,1)$ where $x=0$. For all points on the circle other than $(0,1)$, $x > 0$, so $y/x$ is well-defined and its minimum value is $-2.4$.",
+      "answer": "-2.4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer -2.4 is mathematically equivalent to the reference answer -2.4."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "Let $S_1, S_2, S_3, S_4$ be the areas of the four triangles formed by the diagonals $AC$ and $BD$ of the convex quadrilateral $ABCD$, where $S_1 = S(ABE)$, $S_2 = S(BCE)$, $S_3 = S(CDE)$, and $S_4 = S(DAE)$. Let $E$ be the intersection of the diagonals $AC$ and $BD$, and let $\theta = \text{angle } AEB$. Then the areas are given by:\n$S_1 = \frac{1}{2} AE \times BE \times \text{sin } \theta$\n$S_2 = \frac{12}{2} BE \times CE \times \text{sin } (\text{180}^\text{o} - \theta) = \frac{1}{2} BE \times CE \times \text{sin } \theta$\n$S_3 = \frac{1}{2} CE \times DE \times \text{sin } \theta$\n$S_4 = \frac{1}{2} DE \times AE \times \text{sin } (\text{180}^\text{o} - \theta) = \frac{1}{2} DE \times AE \times \text{sin } \theta$\nFrom these expressions, we observe that $S_1 \times S_3 = S_2 \times S_4 = \frac{1}{4} AE \times BE \times CE \times DE \times \text{sin}^2 \theta$.\nGiven that $S_1 = 1$ and $S_3 = 1$, we have $S_2 \times S_4 = 1 \times 1 = 1$.\nThe total area of the quadrilateral $ABCD$ is $S = S_1 + S_2 + S_3 + S_4 = 1 + S_2 + 1 + S_4 = S_2 + S_4 + 2$.\nWe are given $S \text{ does not exceed 4}$, so $S_2 + S_4 + 2 \text{le 4}$, which simplifies to $S_2 + S_4 \text{le 2}$.\nBy the AM-GM inequality, for any positive real numbers $S_2$ and $S_4$, we have $S_2 + S_4 \text{ge 2}\text{sqrt}(S_2 S_4)$.\nSince $S_2 S_4 = 1$, this means $S_2 + S_4 \text{ge 2} \text{sqrt}(1) = 2$.\nThe only value that satisfies both $S_2 + S_4 \text{le 2}$ and $S_2 + S_4 \text{ge 2}$ is $S_2 + S_4 = 2$.\nThis equality holds if and only if $S_2 = S_4 = 1$.\nConsequently, all four triangles have an area of 1:\n$S_1 = S_2 = S_3 = S_4 = 1$\nThis implies that $AE \times BE = BE \times CE = CE \times DE = DE \times AE$.\nFrom $AE \times BE = BE \times CE$, we find $AE = CE$. From $BE \times CE = CE \times DE$, we find $BE = DE$.\nSince the diagonals $AC$ and $BD$ bisect each other at $E$, the quadrilateral $ABCD$ is a parallelogram.\nIn a parallelogram, opposite sides are equal in length, so $BC = AD$.\nGiven $AD = 3$, we must have $BC = 3$.\n\nfinal_answer: 3",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '3' is mathematically equivalent to the reference answer '$BC = 3$' in the context of a geometry problem asking for a length."
+      }
+    }
+  ]
+}

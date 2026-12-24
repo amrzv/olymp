@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "Let \\(n=2008\\) and set\n\\[A=\\sqrt{n+\\sqrt{n+1}}+\\sqrt{n+1+\\sqrt{n}},\\qquad B=\\sqrt{n+\\sqrt{n}}+\\sqrt{n+1+\\sqrt{n+1}}.\\]\nBoth quantities are positive, so it suffices to compare their squares. Expanding yields\n\\[A^2-B^2=2\\bigl(\\sqrt{P}-\\sqrt{Q}\\bigr),\\]\nwhere\n\\[P=(n+\\sqrt{n+1})(n+1+\\sqrt{n}),\\qquad Q=(n+\\sqrt{n})(n+1+\\sqrt{n+1}).\\]\nDirect expansion shows that the difference of the products simplifies to\n\\[P-Q=\\sqrt{n+1}-\\sqrt{n}>0.\\]\nHence \\(P>Q\\), so \\(A^2>B^2\\) and therefore \\(A>B\\).",
+      "answer": "\\(\\sqrt{2008+\\sqrt{2009}}+\\sqrt{2009+\\sqrt{2008}}>\\sqrt{2008+\\sqrt{2008}}+\\sqrt{2009+\\sqrt{2009}}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that the first number is larger. The student instead asserts a concrete inequality between two specific radical expressions. These do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "The number \\(3\\pi\\) is a period of \\(f\\) if and only if \\(f(x+3\\pi)=f(x)\\) for all real \\(x\\). Expanding the left-hand side yields\n\\[\nf(x+3\\pi)=(-1)^n\\cos(nx)\\sin(\\omega x+\\varphi),\n\\]\nwhere \\(\\omega=2009/n^2\\) and \\(\\varphi=3\\cdot2009\\pi/n^2\\). The identity \\(f(x+3\\pi)=f(x)\\) is therefore equivalent to\n\\[\n\\cos(nx)\\bigl[(-1)^n\\sin(\\omega x+\\varphi)-\\sin(\\omega x)\\bigr]=0\\qquad\\forall x.\n\\]\nEvaluating at \\(x=0\\) forces \\(\\sin\\varphi=0\\), so \\(\\varphi=m\\pi\\) for some positive integer \\(m\\). Consequently \\(n^2\\) must divide \\(3\\cdot2009=3\\cdot7^2\\cdot41\\). The only squares dividing this integer are \\(1\\) and \\(49\\), hence the only possible values are \\(n=1\\) (with \\(m=6027\\)) and \\(n=7\\) (with \\(m=123\\)).\n\nFor each of these values one has \\(\\sin(\\omega x+\\varphi)=(-1)^m\\sin(\\omega x)\\), and the functional equation reduces to\n\\[\n\\bigl[(-1)^{n+m}-1\\bigr]\\cos(nx)\\sin(\\omega x)=0\\qquad\\forall x.\n\\]\nIn both cases \\(n\\) and \\(m\\) are odd, so the coefficient vanishes and the identity holds for all \\(x\\). For every other natural number one has \\(\\sin\\varphi\\ne0\\), and already \\(f(3\\pi)\\ne f(0)\\). Thus the only such natural numbers are \\(1\\) and \\(7\\).",
+      "answer": "1,7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same solution set {1,7} for n; the student's comma-separated list is equivalent to the reference set membership."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "Let $n=2009$ and let the center cell be at position $(c,c)$ where $c=1005$. The positions of the entries equal to $1$ form a permutation $\\sigma$ of $\\{1,\\dots,n\\}$. The distance in question is the Chebyshev distance, so the goal is to maximize $d$ such that there exists a permutation satisfying $\\max(|i-c|,|\\sigma(i)-c|)\\ge d$ for every row $i$.\n\nSuch a permutation exists for $d=502$. The $1003$ rows $i$ with $|i-c|\\le 501$ are the only rows that constrain the image of $\\sigma$; each must be sent to one of the $1006$ columns $j$ satisfying $|j-c|\\ge 502$. These $1003$ rows may therefore be injected into those columns, after which the remaining $n-1003$ rows (all of which automatically satisfy the distance lower bound) may be assigned the remaining columns arbitrarily. The resulting permutation extends to a Latin square (e.g., via a suitable cyclic construction on $\\mathbb{Z}/n\\mathbb{Z}$).\n\nThe value $d=503$ is impossible. The $1005$ rows $i$ with $|i-c|\\le 502$ would each have to be sent to one of the only $1004$ columns $j$ satisfying $|j-c|\\ge 503$, which violates the pigeonhole principle. Consequently every permutation has at least one entry of $1$ at distance at most $502$ from the center.\n\nThus the largest attainable distance is exactly $502$.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 502 and therefore denote the same mathematical result."
+      }
+    }
+  ]
+}

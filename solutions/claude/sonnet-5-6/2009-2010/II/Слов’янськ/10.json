@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "**Domain:** $x\\ne 0$.\n\nOn the domain, $\\left|\\frac{x-5}{x}\\right|\\ge 0$, and it equals zero only when $x=5$. So there are two cases.\n\n**1) $x=5$.** The left-hand side equals $0$, so the inequality $0\\le 0$ holds. Hence $x=5$ is a solution, even though $x^2-x-12=8>0$ there.\n\n**2) $x\\ne 5$, $x\\ne 0$.** The absolute value is strictly positive, so we can divide by it without changing the inequality sign:\n$$x^2-x-12\\le 0 \\iff (x-4)(x+3)\\le 0 \\iff -3\\le x\\le 4.$$\nExcluding $x=0$, we get $x\\in[-3;0)\\cup(0;4]$.\n\nCombining both cases gives\n$$x\\in[-3;0)\\cup(0;4]\\cup\\{5\\}.$$",
+      "answer": "$x\\in[-3;0)\\cup(0;4]\\cup\\{5\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set, [-3;0) ∪ (0;4] ∪ {5}, with identical endpoints and inclusions."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "The discriminant is $D=a^2-4(a-1)=(a-2)^2\\ge 0$, so the equation has real roots $x_1,x_2$ for every real $a$ (they are $1$ and $a-1$; a double root is counted twice).\n\nBy Vieta's formulas, $x_1+x_2=a$ and $x_1x_2=a-1$. Therefore\n$$x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2=a^2-2(a-1)=a^2-2a+2=(a-1)^2+1\\ge 1.$$\n\nEquality holds exactly when $a=1$. The equation is then $x^2-x=0$, with roots $0$ and $1$, and the smallest sum of their squares is $1$.",
+      "answer": "$a=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state a = 1, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "Нехай $N$ — кількість книжок. При зв’язуванні по 5, по 6 і по 7 залишається одна книга, тому $N-1$ ділиться на 5, 6 і 7. Ці числа попарно взаємно прості, отже $N-1$ ділиться на $5\\cdot 6\\cdot 7=210$, тобто $N=210k+1$, де $k\\ge 0$ — ціле.\n\nКрім того, $N$ ділиться на 11. Оскільки $210=11\\cdot 19+1$, то $N=210k+1\\equiv k+1 \\pmod{11}$. Тому $k\\equiv 10 \\pmod{11}$, тобто $k=11m+10$, де $m\\ge 0$ — ціле. Отже,\n$$N=210(11m+10)+1=2310m+2101.$$\n\nУмову $N\\le 5000$ задовольняють лише $m=0$ та $m=1$, тобто $N=2101$ або $N=4411$.\n\nПеревірка: $2101=210\\cdot 10+1=11\\cdot 191$ і $4411=210\\cdot 21+1=11\\cdot 401$.\n\nОбидва числа задовольняють усі умови, тому за даними задачі кількість книжок визначається не однозначно: їх може бути 2101 або 4411.",
+      "answer": "2101 або 4411 книжок",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set of possible values, 2101 or 4411 books. The only difference is wording (\"або ж\" vs \"або\")."
+      }
+    }
+  ]
+}

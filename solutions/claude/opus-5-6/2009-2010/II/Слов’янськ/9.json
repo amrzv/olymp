@@ -1,0 +1,45 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Виділимо повні квадрати під коренями:\n\n$11+6\\sqrt2 = 9+2\\cdot 3\\cdot\\sqrt2+2=(3+\\sqrt2)^2$,\n\n$11-6\\sqrt2 = 9-2\\cdot 3\\cdot\\sqrt2+2=(3-\\sqrt2)^2$.\n\nОскільки $3+\\sqrt2>0$ і $3-\\sqrt2>0$ (бо $9>2$), маємо\n\n$\\sqrt{11+6\\sqrt2}=|3+\\sqrt2|=3+\\sqrt2$, $\\quad\\sqrt{11-6\\sqrt2}=|3-\\sqrt2|=3-\\sqrt2$.\n\nОтже, сума дорівнює $(3+\\sqrt2)+(3-\\sqrt2)=6$.\n\nПеревірка: якщо $S$ — шукана сума, то $S>0$ і $S^2=22+2\\sqrt{11^2-(6\\sqrt2)^2}=22+2\\sqrt{121-72}=22+2\\cdot 7=36$, звідки $S=6$.",
+      "answer": "$6$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 6; the only difference is LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "Розглянемо два випадки.\n\n1) $a=1$. Рівняння набуває вигляду $0\\cdot x=0$, тому його задовольняє будь-яке $x$, зокрема будь-яке ціле. Отже, $a=1$ підходить.\n\n2) $a\\neq 1$. Поділимо обидві частини на $(a-1)^2\\neq 0$:\n$$x=\\frac{a+4}{a-1}=1+\\frac{5}{a-1}.$$\nОскільки $a$ ціле, число $x$ є цілим тоді й лише тоді, коли $a-1$ є дільником числа $5$, тобто $a-1\\in\\{-5,-1,1,5\\}$. Звідси $a\\in\\{-4,0,2,6\\}$.\n\nПеревірка:\n- $a=-4$: $25x=0$, $x=0$;\n- $a=0$: $x=-4$;\n- $a=2$: $x=6$;\n- $a=6$: $25x=50$, $x=2$.\n\nОб'єднуючи обидва випадки, отримуємо $a\\in\\{-4,0,1,2,6\\}$.",
+      "answer": "$a\\in\\{-4,\\,0,\\,1,\\,2,\\,6\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set of values {-4, 0, 1, 2, 6}; the student only adds the variable name a and set notation, which is a formatting difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "Віднімемо й додамо $x^2$ та згрупуємо доданки:\n\n$$x^5+x+1=(x^5-x^2)+(x^2+x+1)=x^2(x^3-1)+(x^2+x+1).$$\n\nОскільки $x^3-1=(x-1)(x^2+x+1)$, маємо\n\n$$x^5+x+1=x^2(x-1)(x^2+x+1)+(x^2+x+1)=(x^2+x+1)\\bigl(x^2(x-1)+1\\bigr)=(x^2+x+1)(x^3-x^2+1).$$\n\nПеревірка: $(x^2+x+1)(x^3-x^2+1)=x^5-x^4+x^2+x^4-x^3+x+x^3-x^2+1=x^5+x+1.$\n\nПокажемо, що далі розкласти на множники з раціональними коефіцієнтами не можна. Квадратний тричлен $x^2+x+1$ має дискримінант $-3<0$, тому не має дійсних коренів. Многочлен $x^3-x^2+1$ третього степеня, тож якби він розкладався, то мав би раціональний корінь. Такими коренями можуть бути лише $\\pm1$, але при $x=1$ його значення дорівнює $1$, а при $x=-1$ дорівнює $-1$. Отже, обидва множники незвідні над $\\mathbb{Q}$.",
+      "answer": "$(x^2+x+1)(x^3-x^2+1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical factorization (x^2+x+1)(x^3-x^2+1); the only difference is a trailing period."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Let $\\angle CAB=\\angle CBA=\\alpha$ (the base angles, since $AC=BC$). Let $D$ be the midpoint of $BA_1$; it lies on side $BC$. Since $C_1$ is the midpoint of $AB$, the segment $C_1D$ is a midline of triangle $ABA_1$. Hence $C_1D\\parallel AA_1$ and $C_1D=\\tfrac12 AA_1=CC_1$. So triangle $CC_1D$ is isosceles with $\\angle C_1CD=\\angle C_1DC$. We now express both angles through $\\alpha$. (1) The median $CC_1$ to the base is also an altitude, so $\\angle C_1CD=\\angle C_1CB=90^\\circ-\\alpha$. (2) Since $C_1D\\parallel AA_1$, we have $\\angle DC_1B=\\angle A_1AB=\\tfrac{\\alpha}{2}$. The angle $C_1DC$ is an exterior angle of triangle $C_1DB$, so $\\angle C_1DC=\\tfrac{\\alpha}{2}+\\alpha=\\tfrac{3\\alpha}{2}$. Therefore $90^\\circ-\\alpha=\\tfrac{3\\alpha}{2}$, which gives $\\alpha=36^\\circ$ and $\\angle ACB=180^\\circ-2\\alpha=108^\\circ$. Conversely, for $\\alpha=36^\\circ$ both angles equal $54^\\circ$, so $C_1D=CC_1$ and $AA_1=2C_1D=2CC_1$. The condition is therefore satisfied, and the answer is $108^\\circ$.",
+      "answer": "$108^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same angle measure of 108 degrees; the reference merely names the angle ACB explicitly."
+      }
+    }
+  ]
+}

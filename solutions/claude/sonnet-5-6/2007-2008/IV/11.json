@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/11.md#1",
+      "solution": "Позначимо $a=\\frac12$, $b=\\sin\\alpha$, $c=\\cos 3\\alpha$, $f(x)=|x-a|+|x-b|$.\n\n**Необхідність.** Оскільки $f(a+b-x)=f(x)$, то разом із коренем $x_0$ коренем є й число $a+b-x_0$. Тому єдиним коренем може бути лише число, для якого $x_0=a+b-x_0$, тобто $x_0=\\frac{a+b}{2}$. Тоді $c=f\\left(\\frac{a+b}{2}\\right)=|a-b|$.\n\nАле рівність $f(x)=|a-b|$ виконується для кожного $x$ з відрізка з кінцями $a$ і $b$. Тому для єдиності цей відрізок має вироджуватися в точку: $a=b$. Тоді $c=|a-b|=0$.\n\n**Достатність.** Якщо $a=b=\\frac12$ і $c=0$, то рівняння набуває вигляду $2\\left|x-\\frac12\\right|=0$ і має єдиний корінь $x=\\frac12$.\n\nОтже, необхідно і достатньо, щоб\n$$\\sin\\alpha=\\frac12,\\qquad \\cos 3\\alpha=0.$$\n\nЗ першої умови $\\alpha=(-1)^k\\frac{\\pi}{6}+\\pi k$, $k\\in\\mathbb{Z}$. Для таких $\\alpha$ маємо $\\cos^2\\alpha=1-\\frac14=\\frac34$, тому\n$$\\cos 3\\alpha=\\cos\\alpha\\,(4\\cos^2\\alpha-3)=0.$$\nОтже, друга умова виконується для всіх знайдених $\\alpha$.",
+      "answer": "$\\alpha=(-1)^k\\dfrac{\\pi}{6}+\\pi k,\\ k\\in\\mathbb{Z}$; єдиний розв’язок $x=\\dfrac12$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the same parameter set α = (-1)^n π/6 + πn, n ∈ ℤ (the index name k instead of n is immaterial), and the same solution x = 1/2 for those values."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#2",
+      "solution": "**Symmetry.** Replace $x$ by $-2-x$ in the equation. On the left side,\n$$f\\big(f(y)+2+(-2-x)\\big)=f\\big(f(y)-x\\big),\\qquad f\\big(f(y)-(-2-x)\\big)=f\\big(f(y)+2+x\\big).$$\nThe two terms simply swap places, so the left side does not change. The right side becomes $yf(y)(-2-x+1)=-yf(y)(x+1)$.\n\nHence, for all real $x,y$,\n$$yf(y)(x+1)=-yf(y)(x+1),$$\nso $yf(y)(x+1)=0$. Taking $x=0$ gives $yf(y)=0$. Therefore $f(y)=0$ for every $y\\ne 0$.\n\n**Finding $f(0)$.** Substitute $x=0$, $y=1$ into the original equation. Since $f(1)=0$, we get\n$$f(2)+f(0)=1\\cdot f(1)\\cdot 1=0.$$\nSince $2\\ne 0$, we have $f(2)=0$, and therefore $f(0)=0$.\n\nThus $f(x)=0$ for all real $x$.\n\n**Check.** For $f\\equiv 0$ both sides of the equation equal $0$. So this function is a solution, and it is the only one.",
+      "answer": "$f(x)=0$ for all $x\\in\\mathbb{R}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the only solution is the identically zero function; the student's explicit \"for all real x\" matches the implied meaning of f(x) = 0 in the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#4",
+      "solution": "Since $[a^2,b^2]=[a,b]^2$ and $(a^2,b^2)=(a,b)^2$, the equation is\n$$[a,b]^2+[b,c]^2+[c,a]^2=\\big((a,b)\\,(b,c)\\,(c,a)\\big)^2.$$\n\n**Finding a solution.** Put $a=d\\alpha,\\ b=d\\beta,\\ c=d\\gamma$, where $\\alpha,\\beta,\\gamma$ are pairwise coprime. Then all three pairwise gcd's equal $d$, and $[a,b]=d\\alpha\\beta$ (similarly for the other two). The equation becomes\n$$\\alpha^2\\beta^2+\\beta^2\\gamma^2+\\gamma^2\\alpha^2=d^4.$$\nFor $\\beta=3,\\ \\gamma=5$ this reads $34\\alpha^2+225=d^4$, which holds for $\\alpha=8,\\ d=7$. This gives the solution $(a,b,c)=(56,21,35)$.\n\n**Infinitely many solutions.** Let $n$ be any natural number not divisible by $5$, and take\n$$a=56n,\\qquad b=21n,\\qquad c=35.$$\nThen\n$$(a,b)=7n,\\quad (b,c)=7,\\quad (c,a)=7,$$\n$$[a,b]=168n,\\quad [b,c]=105n,\\quad [c,a]=280n.$$\nThe left-hand side equals\n$$n^2(168^2+105^2+280^2)=n^2(28224+11025+78400)=117649\\,n^2=7^6n^2.$$\nThe right-hand side equals\n$$(a,b)^2(b,c)^2(c,a)^2=(7n\\cdot 7\\cdot 7)^2=7^6n^2.$$\nThe two sides coincide, so every such triple is a solution. Hence the equation has infinitely many solutions in natural numbers.",
+      "answer": "Infinitely many solutions",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is Ukrainian for \"There are infinitely many solutions,\" which means the same as the student's \"Infinitely many solutions.\""
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#5",
+      "solution": "Meaning of the question: we need the largest k such that k consecutive terms of some increasing arithmetic progression are all terms of $\\{f_n\\}$. (If the terms of $\\{f_n\\}$ could be scattered anywhere in the progression, there would be no maximum, since 1, 2, 3, … contains all of them.)\n\nThree is attainable. The numbers $f_1,f_2,f_3=1,2,3$ are consecutive terms of the progression with difference 1. More generally, $f_{n-2}, f_n, f_{n+1}$ work for every $n\\ge 3$, because both differences equal $f_{n-1}$.\n\nFour is impossible. Suppose $a<b<c<d$ are consecutive terms of a progression with difference $r>0$, and all of them belong to $\\{f_n\\}$. Let $c=f_m$. Since $c=a+2r\\ge 3$, we have $m\\ge 3$. Since $r=c-b<c$, we get\n$$f_m=c<d=c+r<2f_m<f_m+f_{m+1}=f_{m+2}.$$\nThe sequence is strictly increasing, so $d=f_{m+1}$. Then\n$$r=d-c=f_{m+1}-f_m=f_{m-1},\\quad b=c-r=f_m-f_{m-1}=f_{m-2},\\quad a=b-r=f_{m-2}-f_{m-1}<0.$$\nThis is impossible, because all terms $f_n$ are positive.\n\nAny run of more than three such terms would contain a run of four, so the maximum is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 3."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#6",
+      "solution": "Розглянемо граф, у якому міста є вершинами, а рейси — ребрами. Він зв'язний і регулярний: степінь кожної вершини дорівнює $k$. Треба знайти, яку найменшу кількість ребер може вистачити видалити, щоб порушити зв'язність, якщо мережу можна обирати. Оскільки спочатку мережа зв'язна, потрібно закрити щонайменше один рейс.\n\n**1) $n=2008$.** Побудуємо мережу з $k=3$, для якої достатньо закрити один рейс.\n\nГрупа I (5 міст $a,b,c,d,e$): рейси $ac, ad, bc, bd, cd, ea, eb$. Міста $a,b,c,d$ мають по 3 рейси, а місто $e$ має 2.\n\nГрупа II (2003 міста $v_1,\\dots,v_{2002},w$): беремо цикл $v_1v_2\\dots v_{2002}v_1$ та «діаметри» $v_iv_{i+1001}$, $i=1,\\dots,1001$. Потім рейс $v_1v_2$ замінюємо на два рейси $v_1w$ і $wv_2$. Кожне місто $v_i$ має 3 рейси, а місто $w$ має 2. Група зв'язна.\n\nДодамо рейс $ew$. Отримали зв'язну мережу з $5+2003=2008$ міст, у якій з кожного міста виходить рівно 3 рейси. Закриття одного рейсу $ew$ роз'єднує групи I та II. Отже, відповідь: **1**.\n\n**2) $n=2007$.** Сума степенів $2007k$ дорівнює подвоєній кількості рейсів, тому вона парна. Отже, $k$ парне.\n\nПрипустимо, що після закриття одного рейсу $AB$ мережа стала незв'язною. Тоді $A$ і $B$ лежать у різних компонентах (інакше існував би інший шлях з $A$ в $B$, яким можна замінити закритий рейс, і зв'язність збереглася б). Нехай у компоненті міста $A$ є $m$ міст. У ній місто $A$ має степінь $k-1$, а всі інші міста — степінь $k$. Тоді сума степенів дорівнює $mk-1$, тобто непарна, що неможливо. Отже, треба закрити щонайменше 2 рейси.\n\nДвох достатньо: сполучимо всі 2007 міст по колу ($k=2$). Закриття будь-яких двох рейсів розриває цикл на дві незв'язані частини. Отже, відповідь: **2**.",
+      "answer": "1) для $n=2008$: 1 рейс;  2) для $n=2007$: 2 рейси.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives 1 for part 1 and 2 for part 2, matching the reference values in the same order. The added labels (n=2008, n=2007) and the unit \"рейс/рейси\" (flights) are only context and do not change the values."
+      }
+    }
+  ]
+}

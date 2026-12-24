@@ -1,0 +1,45 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "Произведение равно нулю тогда и только тогда, когда один из множителей равен нулю на области определения.\n\nОбласть определения подкоренного выражения:\n$$2-x-x^{2}\\\\ge 0\\iff x^{2}+x-2\\le 0\\iff (x+2)(x-1)\\le 0\\iff -2\\le x\\le 1.$$\\n\nНа этом отрезке\n$$\\sqrt{2-x-x^{2}}=0\\iff 2-x-x^{2}=0\\iff x=-2\\;\\text{или}\\\\;x=1,$$\nи тогда произведение равно нулю независимо от $\\cos x$.\n\n$\\cos x=0$ на $\\mathbb R$ при\n$$x=\\frac{\\pi}{2}+k\\pi,\\qquad k\\in\\mathbb Z.$$\nПересечение с областью $[-2,1]$:\n$$\\frac{\\pi}{2}+k\\pi\\in[-2,1]\\iff k=-1,$$\\nпоскольку $\\frac{\\pi}{2}\\approx1.57>1$, $-\\frac{\\pi}{2}\\approx-1.57\\in[-2,1]$, а остальные значения выходят за пределы отрезка.\n\n$\\cos\\!\bigl(-\\tfrac{\\pi}{2}\\bigr)=0$ и $2+\\tfrac{\\pi}{2}-\\tfrac{\\pi^{2}}{4}>0$, поэтому $-\\pi/2$ принадлежит области определения.\n\nСледовательно, в вещественных числах\n$$x=-2,\\;x=-\tfrac{\\pi}{2},\\;x=1,$$\\nпричём $x=-\tfrac{\\pi}{2}$ есть единственное решение $\\cos x=0$, лежащее в $[-2,1]$.",
+      "answer": "$x\\in\\{-2,\n-\\dfrac{\\pi}{2},\n1\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same set of three values -2, -π/2 and 1. The reference gives the set { -2; -π/2; 1 } and the student states x ∈ { -2, -π/2, 1 }, which is the same solution set; the semicolon/comma separator and the notation x∈ are purely stylistic."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "Нехай $A=x^{2}-3x-3$, $B=x^{2}+7x-13$.  $|A|>|B|� A^{2}>B^{2}� A^{2}-B^{2}>0$.\n\n$A-B = -10x+10 = 10(1-x)$,\n$A+B = 2x^{2}+4x-16 = 2(x+4)(x-2)$.\n\n$(A-B)(A+B)>0� 20(1-x)(x+4)(x-2)>0� (1-x)(x+4)(x-2)>0$.\n\nКорені $x=-4,\t1,\t2$.  Знак добутку додатній на $(-\fz,-4)∘(1,2)$.\n\nОтже $x<-4$ або $1<x<2$.  Цілі числа з цього проміжку: $x\bele -5$; інтервал $(1,2)$ цілих чисел не містить.  Найбільше ціле з множини розв'язків $-5$.\n",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states the solution is x = -5 and the student gives the value -5. Both denote the same mathematical result, the solution -5, differing only by the explicit variable notation."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "x^2-10x+y^2-2y+1=0\\iff (x-5)^2-25+(y-1)^2=0\\iff (x-5)^2+(y-1)^2=25,\\text{тобто }C(5,1),\\;R=5.\n\nНехай $t=y/x\\;(x\\ne0)$. Тоді $y=tx$ і\n\\[(x-5)^2+(tx-1)^2=25\\iff (1+t^2)x^2-(10+2t)x+1=0.\\]\nРеальне $x$ існує тоді і лише тоді, коли\n\\[\\Delta=(10+2t)^2-4(1+t^2)\\ge0\\iff 100+40t+4t^2-4-4t^2\\ge0\\iff96+40t\\ge0.\\]\nОтже $t\\ge -96/40=-12/5$. Рівність досягається при $\\Delta=0$, тобто при\n\\[x_0=\\frac{10+2t}{2(1+t^2)}\\Big|_{t=-12/5}=\\frac{65}{169}>0,\\qquad y_0=t x_0=-\\frac{156}{169},\\]\n$(x_0-5)^2+(y_0-1)^2=25$, і це дотична до кола з початку координат.\nМінімальне значення досягається і дорівнює $-12/5$.",
+      "answer": "$-\\dfrac{12}{5}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "-2.4 equals -12/5 since 12/5 = 2.4. The two expressions denote the same real number, differing only in notation."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "Нехай $AE=a,\\;EC=c,\\;BE=b,\tfrac{ED}{}=d$, $\theta=\tangle AEB=\tangle CED$. Тогда\n$$[ABE]=\tfrac12ab\\sin\theta=1,\\\tfrac12cd\\sin\theta=1\tag{1}$$ значит $ab=cd=p=2/\\sin\\theta$.\n\n$[BCE]=\tfrac12bc\\sin\theta,\\;[DAE]=\tfrac12ad\\sin\\theta$. Положим\n$r=ad,\\;q=bc$. Тогда $q=p^{2}/r$, $[BCE]=\\dfrac p r$, $[DAE]=\\dfrac12r\\sin\\theta$.\n\nИз $AD^{2}=a^{2}+d^{2}+2ad\\cos\\theta$ и $BC^{2}=b^{2}+c^{2}+2bc\\cos\\theta$ с $b=p/a,\t c=p/d$ получаем\n$$BC^{2}=\\frac{p^{2}}{r^{2}}\bigl(a^{2}+d^{2}+2ad\\cos\\theta\bigr)=\\frac{p^{2}}{r^{2}}AD^{2},$$ откуда\n$$\\frac{BC}{AD}=\\frac p r .\\tag{2}$$ \n\nСледовательно\n$$[BCE]=\\frac p r =\\frac{BC}{AD},\\qquad [DAE]=\\frac12r\\sin\\theta.$$ \n\nИз (1) $p\\sin\\theta=2$, значит\n$$[BCE]=\\frac p r=\\frac1t,\\qquad t:=[DAE]=\\frac12r\\sin\\theta,$$ \nтак что $[BCE]\\cdot[DAE]=1$ и $[BCE]=BC/AD$. \n\nПлощадь четырёхугольника\n$$S=[ABE]+[CDE]+[BCE]+[DAE]=2+[BCE]+[DAE]\\le 4,$$ откуда $[BCE]+[DAE]\\le2$. Но $[BCE]=1/[DAE]$, поэтому при $t>0$\n$$t+\\frac1t\\le2.$$ \nПо AM–GM $t+1/t\\ge2$, равенство достигается при $t=1$. Значит\n$$[DAE]=[BCE]=1,\\qquad S=4,$$ и из (2)\n$$BC=AD\\,[BCE]=3\\cdot1=3.$$\nТо есть единственный возможный четырёхугольник — с равными площадями всех четырёх треугольников, и тогда $BC=AD$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states BC = 3 and the student gives the value 3. In the context of finding BC this is the same mathematical result: the length/value of BC is 3."
+      }
+    }
+  ]
+}

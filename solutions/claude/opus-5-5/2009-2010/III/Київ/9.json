@@ -1,0 +1,85 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.1",
+      "solution": "Domain: the expressions require $x\\neq 0$ and $y\\neq 0$. On this domain $\\frac{x}{|x|}=\\operatorname{sgn}x\\in\\{\\pm1\\}$ and $\\frac{|y|}{y}=\\operatorname{sgn}y\\in\\{\\pm1\\}$. Consider the four quadrants.\n\n1) $x>0,\\ y>0$: the equation becomes $1+1=2y$, so $y=1$. This is consistent with $y>0$. We get the ray $y=1,\\ x>0$.\n\n2) $x>0,\\ y<0$: the equation becomes $1-1=2y$, so $y=0$. This contradicts $y<0$, so there are no points.\n\n3) $x<0,\\ y>0$: the equation becomes $-1+1=2y$, so $y=0$. This contradicts $y>0$, so there are no points.\n\n4) $x<0,\\ y<0$: the equation becomes $-1-1=2y$, so $y=-1$. This is consistent with $y<0$. We get the ray $y=-1,\\ x<0$.\n\nCheck: for $(x,1)$ with $x>0$, the left side is $1+1=2$, which equals $2\\cdot1$. For $(x,-1)$ with $x<0$, the left side is $-1-1=-2$, which equals $2\\cdot(-1)$.\n\nTherefore the graph is the union of two open rays: the line $y=1$ to the right of the $Oy$ axis, and the line $y=-1$ to the left of the $Oy$ axis. The endpoints $(0,1)$ and $(0,-1)$ are punctured, since $x=0$ is not in the domain. This set coincides with the graph of $y=\\frac{x}{|x|}$.",
+      "answer": "$\\{(x,1)\\mid x>0\\}\\cup\\{(x,-1)\\mid x<0\\}$: two open horizontal rays, which together form the graph of $y=\\frac{x}{|x|}$. The points $(0,1)$ and $(0,-1)$ are excluded.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference describes two open rays: y = -1 for x < 0 and y = 1 for x > 0. The student gives the same set, {(x,1) | x>0} ∪ {(x,-1) | x<0}, so the two answers denote the same result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.2",
+      "solution": "Шар з номером $k$ ($k=0,1,\\dots,5$) — це рамка прямокутника $(2010-2k)\\times(11-2k)$. Отримуємо прямокутники $2010\\times11$, $2008\\times9$, $2006\\times7$, $2004\\times5$, $2002\\times3$, $2000\\times1$. Останній шар — це просто ряд із $2000$ клітин.\n\nКількість клітин у шарі $k$ дорівнює різниці площ сусідніх прямокутників (для останнього шару — його площі):\n- шар 0 (жовтий): $2010\\cdot11-2008\\cdot9=22110-18072=4038$;\n- шар 1 (блакитний): $2008\\cdot9-2006\\cdot7=18072-14042=4030$;\n- шар 2 (жовтий): $2006\\cdot7-2004\\cdot5=14042-10020=4022$;\n- шар 3 (блакитний): $2004\\cdot5-2002\\cdot3=10020-6006=4014$;\n- шар 4 (жовтий): $2002\\cdot3-2000\\cdot1=6006-2000=4006$;\n- шар 5 (блакитний): $2000$.\n\nЖовтих клітин: $4038+4022+4006=12066$.\n\nБлакитних клітин: $4030+4014+2000=10044$.\n\nПеревірка: $12066+10044=22110=2010\\cdot11$.",
+      "answer": "Жовтих клітин: 12066; блакитних клітин: 10044.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same counts: 12066 yellow and 10044 blue. The student's answer only adds the word for 'cells', which does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.3",
+      "solution": "The function is defined only for $x \\ge 0$ and $1-x \\ge 0$, i.e. for $0 \\le x \\le 1$.\n\nSet $a=\\sqrt{x}$ and $b=\\sqrt{1-x}$. Then $a,b\\in[0,1]$, $a^2+b^2=1$, and $y=a^{2009}+b^{2010}$.\n\n**Upper bound.** For $t\\in[0,1]$ and $n\\ge 2$ we have $t^n\\le t^2$, with equality only when $t\\in\\{0,1\\}$. Hence\n$$y=a^{2009}+b^{2010}\\le a^2+b^2=1.$$\n\n**Lower bound.** $a$ and $b$ cannot both be $0$, because $a^2+b^2=1$. So $y>0$.\n\nTherefore $0<y\\le 1$, and the only possible integer value is $y=1$.\n\n**When $y=1$.** Equality in the upper bound requires $a^{2009}=a^2$ and $b^{2010}=b^2$. This means $a,b\\in\\{0,1\\}$. Combined with $a^2+b^2=1$, we get $(a,b)=(0,1)$ or $(1,0)$, that is, $x=0$ or $x=1$.\n\n**Check.**\n- $x=0$: $y=0+1^{2010}=1$.\n- $x=1$: $y=1^{2009}+0=1$.\n\nFor $0<x<1$ we have $0<a<1$, so $a^{2009}<a^2$ and hence $0<y<1$; $y$ is not an integer there.\n\nThus $y$ is an integer only for $x=0$ and $x=1$, where $y=1$.",
+      "answer": "x = 0 \\text{ or } x = 1 \\text{ (in both cases } y = 1\\text{)}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer gives x = 0 and x = 1, and the student gives the same two values of x. The student's extra remark that y = 1 in both cases does not change the answer about x and does not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.6",
+      "solution": "Let the angles at $A,B,C$ be $\\alpha,\\beta,\\gamma$, and let $R$ be the circumradius. The triangle is acute, so $O$ lies inside it. Hence ray $AO$ meets segment $BC$ at $D$, and $O$ lies between $A$ and $D$.\\n\\n1. Triangle $OBC$ is isosceles with central angle $\\angle BOC=2\\alpha$. So $\\angle OBD=\\angle OBC=90^\\circ-\\alpha$.\\n\\n2. Since $OD=BD$, we get $\\angle BOD=\\angle OBD=90^\\circ-\\alpha$, and therefore $\\angle ODB=2\\alpha$.\\n\\n3. Because $A,O,D$ are collinear, $\\angle BOD=180^\\circ-\\angle AOB=180^\\circ-2\\gamma$. Hence $90^\\circ-\\alpha=180^\\circ-2\\gamma$, which gives $2\\gamma=90^\\circ+\\alpha$.\\n\\n4. Apply the law of sines in triangle $OBD$ with $OB=R$:\\n$BD=\\dfrac{R\\sin(90^\\circ-\\alpha)}{\\sin 2\\alpha}=\\dfrac{R}{2\\sin\\alpha}$.\\nAlso $BC=2R\\sin\\alpha$. The condition $BD=\\tfrac13 BC$ becomes $\\dfrac{R}{2\\sin\\alpha}=\\dfrac{2R\\sin\\alpha}{3}$. So $\\sin^2\\alpha=\\tfrac34$, and since $\\alpha$ is acute, $\\alpha=60^\\circ$.\\n\\n5. From step 3, $\\gamma=\\tfrac{90^\\circ+60^\\circ}{2}=75^\\circ$, and then $\\beta=180^\\circ-60^\\circ-75^\\circ=45^\\circ$.\\n\\nCheck: take $R=1$, $A=(0,1)$, $B=(-\\tfrac12,-\\tfrac{\\sqrt3}{2})$, $C=(1,0)$. These give $\\angle A=60^\\circ$, $\\angle B=45^\\circ$, $\\angle C=75^\\circ$. Line $AO$ is $x=0$, which meets $BC$ at $D=(0,-\\tfrac{\\sqrt3}{3})$. Then $OD=BD=\\tfrac{\\sqrt3}{3}$ and $BC=\\sqrt3$, so $OD=BD=\\tfrac13 BC$, as required.",
+      "answer": "$\\angle A=60^\\circ,\\ \\angle B=45^\\circ,\\ \\angle C=75^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "In both answers the angles are A=60°, B=45° and C=75°, with the same angle assigned to each vertex, so they state the same result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.7",
+      "solution": "Let $d = n - 2010 \\ge 1$. By the Euclidean algorithm, $\\gcd(n+k,\\,2010+k) = \\gcd\\big((n+k)-(2010+k),\\,2010+k\\big) = \\gcd(d,\\,2010+k)$. So the condition is: $\\gcd(d, 2010+k) = 1$ for every $k = 1, 2, \\ldots, d$.\n\nThe numbers $2010+k$ for $k = 1, \\ldots, d$ are the $d$ consecutive integers $2011, 2012, \\ldots, 2010+d$. Any $d$ consecutive integers contain a multiple of $d$. For the $k$ that gives this multiple, $\\gcd(d, 2010+k) = d$. The condition then forces $d = 1$, i.e. $n = 2011$.\n\nCheck: for $n = 2011$ the only value is $k = 1$, and $\\gcd(2012, 2011) = 1$, so the condition holds.\n\nTherefore the only such number is $n = 2011$.",
+      "answer": "$n = 2011$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer n = 2011 states the same value as the reference answer 2011; the variable label is only notation."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.1",
+      "solution": "Нехай на дошці числа $n, n+1, \\dots, n+15$, де $n \\ge 1$. Сума дорівнює $S = 16n + 120 = 8(2n+15)$. Добуток позначимо $P$. Серед будь-яких 16 послідовних чисел є не менше трьох кратних 5. Також є 8 парних, з них 4 кратні 4, 2 кратні 8 і щонайменше одне кратне 16. Отже, $2^{15}\\cdot 5^3 \\mid P$ (як і має бути, бо $16! \\mid P$). Зокрема, $1000 \\mid P$ і $16 \\mid P$. 1) Добуток завжди закінчується на 000, тому потрібно, щоб $1000 \\mid S = 8(2n+15)$, тобто $125 \\mid 2n+15$. Беремо $2n+15 = 125$, тобто $n = 55$. Для чисел $55, 56, \\dots, 70$ маємо $S = 16\\cdot 55 + 120 = 1000$. Добуток ділиться на $1000$: він навіть містить множники $55, 60, 65, 70$, тобто ділиться на $5^4$, і закінчується на 0000. Отже, три останні цифри в обох дорівнюють 000, тобто так могло статися. 2) Припустимо, що чотири останні цифри збіглися. Тоді $P \\equiv S \\pmod{10^4}$. Оскільки $16 \\mid 10^4$, звідси $P \\equiv S \\pmod{16}$. Але $P \\equiv 0 \\pmod{16}$, тоді як $S = 16(n+7) + 8 \\equiv 8 \\pmod{16}$. Маємо суперечність. Якщо ж сума має менше чотирьох цифр, то збіг чотирьох останніх цифр тим більше неможливий: при доповненні нулями отримуємо ту саму конгруенцію. Отже, так статися не могло.",
+      "answer": "1) Так, могло; 2) Ні, не могло.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answers match the reference on both parts: part 1 is \"yes, it could\" and part 2 is \"no, it could not\". The only differences are in formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.2",
+      "solution": "Позначимо $f(n)=3n+13$. Друге правило дозволяє замінити повний квадрат $k^2$ на $k$.\n\n1) Наведемо ланцюжок дозволених ходів:\n- $\\sqrt{256}=16$;\n- $3\\cdot16+13=61$;\n- $3\\cdot61+13=196$;\n- $\\sqrt{196}=14$;\n- $3\\cdot14+13=55$.\n\nОтже, з числа 256 Олеся може отримати 55.\n\n2) Розглянемо остачі за модулем 4.\n- Маємо $55\\equiv 3 \\pmod 4$.\n- Якщо $n\\equiv 2 \\pmod 4$, то $f(n)\\equiv 6+13=19\\equiv 3 \\pmod 4$.\n- Якщо $n\\equiv 3 \\pmod 4$, то $f(n)\\equiv 9+13=22\\equiv 2 \\pmod 4$.\n\nОтже, множина чисел з остачами 2 або 3 за модулем 4 замкнена відносно першого правила. Повні квадрати мають остачу 0 або 1 за модулем 4, тому жодне число з остачею 2 чи 3 не є квадратом.\n\nЗа індукцією всі числа на дошці мають остачу 2 або 3 за модулем 4. Справді, початкове число 55 має остачу 3. Перше правило зберігає цю властивість. Друге правило ніколи не можна застосувати, бо на дошці немає повних квадратів.\n\nОскільки $256\\equiv 0 \\pmod 4$, отримати 256 з 55 неможливо.",
+      "answer": "1) Так, може: $256 \\to 16 \\to 61 \\to 196 \\to 14 \\to 55$. 2) Ні, не може.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says (1) possible, (2) not possible. The student answers (1) yes, it can, and gives an example sequence, and (2) no, it cannot. Both parts agree with the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.3",
+      "solution": "Denote the angles of the triangle by $A, B=30^\\circ, C$. The triangle is acute, so $H$ lies inside it and\n$$\\angle BAH=\\angle BCH=90^\\circ-B=60^\\circ,\\quad \\angle AHB=180^\\circ-C,\\quad \\angle BHC=180^\\circ-A.$$\nAlso $A,C<90^\\circ$ and $A+C=150^\\circ$, so $A,C>60^\\circ$.\n\n**Step 1: $B,O_1,H,C$ are concyclic.** Since $O_1$ is the incenter of $ABH$,\n$$\\angle BO_1H=90^\\circ+\\tfrac12\\angle BAH=120^\\circ.$$\nThe line $BH$ separates $A$ (hence $O_1$, which lies inside $ABH$) from $C$. Moreover $\\angle BO_1H+\\angle BCH=120^\\circ+60^\\circ=180^\\circ$. Hence $B,C,H,O_1$ lie on one circle, with $C$ and $O_1$ on opposite arcs cut off by $BH$. Then $C$ and $H$ lie on the same side of the chord $BO_1$, so\n$$\\angle BCO_1=\\angle BHO_1=\\tfrac12\\angle BHA=90^\\circ-\\tfrac C2.$$\n\n**Step 2: $B,O_2,H,A$ are concyclic.** In the same way, $\\angle BO_2H=90^\\circ+\\tfrac12\\angle BCH=120^\\circ$ and $\\angle BAH=60^\\circ$. So $B,A,H,O_2$ are concyclic and\n$$\\angle BAO_2=\\angle BHO_2=\\tfrac12\\angle BHC=90^\\circ-\\tfrac A2.$$\n\n**Step 3: the angle between the lines.** The points $O_1,O_2$ lie inside triangle $ABC$. Therefore\n$$\\angle O_2AC=A-\\left(90^\\circ-\\tfrac A2\\right)=\\tfrac{3A}{2}-90^\\circ>0,$$\n$$\\angle O_1CA=\\tfrac{3C}{2}-90^\\circ>0.$$\nTheir sum is $\\tfrac32(A+C)-180^\\circ=225^\\circ-180^\\circ=45^\\circ$. So the rays $AO_2$ and $CO_1$ meet at a point $P$ on the same side of $AC$ as $B$, and\n$$\\angle APC=180^\\circ-45^\\circ=135^\\circ.$$\nThe angle between the lines $AO_2$ and $CO_1$ is therefore $180^\\circ-135^\\circ=45^\\circ$.\n\n**Check.** For $A=80^\\circ$, $C=70^\\circ$, a coordinate computation gives directions of $80^\\circ$ and $125^\\circ$ for $AO_2$ and $CO_1$, a difference of $45^\\circ$.",
+      "answer": "$45^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same value, 45°; the only difference is a trailing period."
+      }
+    }
+  ]
+}

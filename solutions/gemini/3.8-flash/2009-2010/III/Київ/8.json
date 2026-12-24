@@ -1,0 +1,75 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.2",
+      "solution": "Нехай $X$ — кількість очок, що випала у Олесі, а $Y$ — кількість очок, що випала у Андрія. Кожна з величин незалежно набуває значень від $1$ до $6$ з однаковою ймовірністю, тому загальна кількість рівноможливих наслідків кидання двох кубиків дорівнює $6 \\times 6 = 36$.\n\nПодії $X > Y$, $X < Y$ та $X = Y$ утворюють повну групу несумісних подій, тому\n$$P(X > Y) + P(X < Y) + P(X = Y) = 1.$$\nВ силу симетрії кубиків $P(X > Y) = P(X < Y)$.\n\nРівна кількість очок випадає у випадках $(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6)$, тобто таких наслідків $6$, і їхня ймовірність становить $P(X = Y) = \\frac{6}{36} = \\frac{1}{6}$.\n\nЗвідси:\n$$2P(X > Y) = 1 - \\frac{1}{6} = \\frac{5}{6} \\implies P(X > Y) = \\frac{5}{12}.$$",
+      "answer": "\\frac{5}{12}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is identical to the reference answer, differing only by the omission of the dollar signs (LaTeX math mode delimiters)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.3",
+      "solution": "Кількість елементів у множині $\\{n, n+1, \\ldots, n^2\\}$ дорівнює $n^2 - n + 1$.\n\n1. При $n = 1$ множина складається з одного числа: $\\{1\\}$.\n2. При $n = 2$ множина складається з трьох чисел: $\\{2, 3, 4\\}$.\nВ обох випадках вибрати 4 попарно різних числа неможливо, оскільки в множині менше ніж 4 елементи.\n\n3. Для кожного $n \\ge 3$ виберемо такі чотири числа:\n$$a = n, \\quad c = n + 1, \\quad d = 2n, \\quad b = 2n + 2 = 2(n + 1).$$\n\nПеревіримо умови:\n- Рівність добутків: $ab = n \\cdot 2(n + 1) = 2n(n + 1)$ та $cd = (n + 1) \\cdot 2n = 2n(n + 1)$, отже, $ab = cd$.\n- Належність множині та попарна відмінність: оскільки $n \\ge 3$, маємо\n$$n < n + 1 < 2n < 2n + 2 \\le n^2,$$\nоскільки $2n - (n + 1) = n - 1 \\ge 2 > 0$ та $n^2 - (2n + 2) = (n - 1)^2 - 3 \\ge (3 - 1)^2 - 3 = 1 > 0$.\nТаким чином, числа $a, c, d, b$ є попарно різними та належать множині $\\{n, n+1, \\ldots, n^2\\}$.\n\nОтже, шуканими є всі натуральні числа $n \\ge 3$.",
+      "answer": "n \\ge 3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer translates to 'For all n >= 3', which is mathematically equivalent to the student's answer 'n >= 3'."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.4",
+      "solution": "Нехай $R$ — радіус описаного кола гострокутного трикутника $ABC$, а $a = BC$. Оскільки трикутник $ABC$ гострокутний, його центр описаного кола $O$ лежить усередині трикутника, а отже, точка $O$ лежить на відрізку $AD$ між точками $A$ і $D$.\n\nНехай $M$ — середина сторони $BC$. Оскільки $OB = OC = R$, відрізок $OM$ є медіаною і висотою рівнобедреного трикутника $BOC$, тобто $OM \\perp BC$.\n\nЗа умовою $BD = \\frac{1}{3}a$, а $BM = \\frac{1}{2}a$. Оскільки $\\frac{1}{3} < \\frac{1}{2}$, точка $D$ лежить між $B$ і $M$, звідки\n\\[\nMD = BM - BD = \\frac{1}{2}a - \\frac{1}{3}a = \\frac{1}{6}a.\n\\]\nУ прямокутному трикутнику $OMD$ ($\text{кутом } \\angle OMD = 90^\\circ$):\n\\[\n\\cos \\angle ODM = \\frac{MD}{OD} = \\frac{a/6}{a/3} = \\frac{1}{2},\n\\]\nтому $\\angle ODM = 60^\\circ$.\n\nЗа теоремою Піфагора для $\\triangle OMD$:\n\\[\nOM = \\sqrt{OD^2 - MD^2} = \\sqrt{\\left(\\frac{a}{3}\\right)^2 - \\left(\\frac{a}{6}\\right)^2} = \\frac{a}{2\\sqrt{3}}.\n\\]\nОскільки $\\triangle ABC$ гострокутний, центральний кут $\\angle BOC = 2\\angle A$, а $OM$ є його бісектрисою, звідки $\\angle BOM = \\angle A$. У прямокутному трикутнику $OBM$ маємо $OM = R \\cos A$ та $a = 2BM = 2R \\sin A$. Підставляючи це у вираз для $OM$, отримуємо:\n\\[\nR \\cos A = \\frac{2R \\sin A}{2\\sqrt{3}} = \\frac{R \\sin A}{\\sqrt{3}} \\implies \\tan A = \\sqrt{3}.\n\\]\nОскільки $\\angle A < 90^\\circ$, маємо $\\angle A = 60^\\circ$.\n\nОскільки точка $D$ лежить між $B$ і $M$, промінь $DM$ збігається з променем $DC$, а промінь $DO$ збігається з $DA$. Звідси $\\angle ADC = \\angle ODM = 60^\\circ$, а суміжний кут $\\angle ADB = 180^\\circ - 60^\\circ = 120^\\circ$.\n\nЗ трикутника $ABD$ знаходимо:\n\\[\n\\angle BAD = 180^\\circ - \\angle B - \\angle ADB = 180^\\circ - \\angle B - 120^\\circ = 60^\\circ - \\angle B.\n\\]\nЗ іншого боку, в рівнобедреному трикутнику $AOB$ ($OA = OB = R$) кут $\\angle AOB = 2\\angle C$, тому\n\\[\n\\angle OAB = \\frac{180^\\circ - 2\\angle C}{2} = 90^\\circ - \\angle C.\n\\]\nОскільки промінь $AD$ збігається з променем $AO$, $\\angle BAD = \\angle OAB = 90^\\circ - \\angle C$. Прирівнюючи два вирази для $\\angle BAD$, маємо:\n\\[\n60^\\circ - \\angle B = 90^\\circ - \\angle C \\implies \\angle C - \\angle B = 30^\\circ.\n\\]\nВраховуючи, що $\\angle B + \\angle C = 180^\\circ - \\angle A = 120^\\circ$, отримуємо систему:\n\\[\n\\begin{cases}\n\\angle C + \\angle B = 120^\\circ, \\\\\n\\angle C - \\angle B = 30^\\circ,\n\\end{cases}\n\\]\nзвідки $\\angle C = 75^\\circ$ та $\\angle B = 45^\\circ$.",
+      "answer": "\\angle A = 60^\\circ, \\angle B = 45^\\circ, \\angle C = 75^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers define the angles of triangle ABC identically: \\angle A = \\angle BAC = 60^\\circ, \\angle B = \\angle ABC = 45^\\circ, and \\angle C = \\angle ACB = 75^\\circ."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.7",
+      "solution": "1. Для $k = 2$ задане рівняння має вигляд:\n\\[ a_1 + a_2 = 2010 \\left( \\frac{1}{a_1} + \\frac{1}{a_2} \\right) = \\frac{2010(a_1 + a_2)}{a_1 a_2}. \\]\nОскільки $a_1, a_2 > 1$, маємо $a_1 + a_2 > 0$. Поділивши обидві частини на $a_1 + a_2$, отримуємо:\n\\[ a_1 a_2 = 2010. \\]\nОскільки $2010 = 2 \\cdot 1005$, можна обрати $a_1 = 2$, $a_2 = 1005$. Ці числа є попарно різними натуральними числами, більшими від 1. Отже, для $k = 2$ такі числа існують.\n\n2. Для $k = 12$ помітимо, що якщо множина чисел $\\{a_1, a_2, \\ldots, a_k\\}$ розбивається на пари $\\{x_j, y_j\\}$ такі, що $x_j y_j = 2010$, то для кожної такої пари виконується:\n\\[ 2010 \\left( \\frac{1}{x_j} + \\frac{1}{y_j} \\right) = \\frac{2010}{x_j} + \\frac{2010}{y_j} = y_j + x_j. \\]\nДодавши ці рівності для всіх пар, отримаємо:\n\\[ 2010 \\sum_{i=1}^k \\frac{1}{a_i} = \\sum_{i=1}^k a_i. \\]\nЧисло $2010 = 2 \\cdot 3 \\cdot 5 \\cdot 67$ має $2^4 = 16$ дільників, тобто існує 8 пар дільників з добутком 2010. Виключивши пару $\\{1, 2010\\}$ (оскільки всі числа мають бути строго більшими за 1), маємо 7 пар чисел, більших від 1:\n\\[ \\{2, 1005\\}, \\{3, 670\\}, \\{5, 402\\}, \\{6, 335\\}, \\{10, 201\\}, \\{15, 134\\}, \\{30, 67\\}. \\]\nОбравши будь-які 6 пар із цих 7 (наприклад, перші шість), дістанемо 12 попарно різних натуральних чисел, більших від 1, що задовольняють умову. Отже, для $k = 12$ такі числа також існують.",
+      "answer": "1. Так; 2. Так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer specifies explicit mathematical objects (a pair of divisors for part 1, and a specific list of numbers for part 2), whereas the student only answered 'Yes' to both parts."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.1",
+      "solution": "Нехай $N$ — загальна кількість учасників олімпіади, а $S$ — кількість шкіл у районі. Оскільки кожна школа делегувала рівно трьох учнів, маємо $N = 3S$, тобто $N$ ділиться на $3$.\n\nУсі учасники вишикувані в шеренгу та пронумеровані послідовно зліва направо від $1$ до $N$. Оскільки перед Андрієм стоїть стільки ж учасників, скільки й після нього, він стоїть точно посередині шеренги. Це означає, що загальна кількість учасників $N$ є непарною, а номер Андрія дорівнює:\n$$A = \\frac{N + 1}{2}, \\quad \\text{звідки} \\quad N = 2A - 1.$$\n\nЗа умовою, обидва інші представники ліцею стоять за ним (тобто мають більші номери). Оскільки Богдан має 19-й номер, а Олеся — 28-й, то:\n$$A < 19.$$\nКрім того, оскільки в Олесі номер 28, загальна кількість учасників має бути не меншою за 28:\n$$N \\ge 28.$$\n\nЗ нерівності $A < 19$ для цілого числа $A$ маємо $A \\le 18$, звідки:\n$$N = 2A - 1 \\le 2 \\cdot 18 - 1 = 35.$$\n\nОтже, $28 \\le N \\le 35$. Серед чисел цього проміжку непарними є $29, 31, 33, 35$. Серед них тільки число $33$ ділиться націло на $3$.\n\nТаким чином, $N = 33$ (при цьому номер Андрія $A = 17$, що задовольняє всі умови), а кількість шкіл у районі дорівнює:\n$$S = \\frac{33}{3} = 11.$$",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical integers: 11."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.2",
+      "solution": "1. **Так, Олеся може одержати число 55, починаючи з 256.**\nПослідовність дій:\n- Початкове число: $256$.\n- Оскільки $256 = 16^2$ — точний квадрат, за другим правилом записуємо $\\sqrt{256} = 16$.\n- За першим правилом із числа $16$ отримуємо $3 \\cdot 16 + 13 = 61$.\n- За першим правилом із числа $61$ отримуємо $3 \\cdot 61 + 13 = 196$.\n- Оскільки $196 = 14^2$ — точний квадрат, за другим правилом записуємо $\\sqrt{196} = 14$.\n- За першим правилом із числа $14$ отримуємо $3 \\cdot 14 + 13 = 55$.\n\n2. **Ні, Олеся не може одержати число 256, починаючи з 55.**\nРозглянемо вираз $2n + 13$ для кожного числа $n$, записаного на дошці:\n- Для початкового числа $n = 55$: $2 \\cdot 55 + 13 = 123 = 3 \\cdot 41 \\equiv 0 \\pmod{41}$.\n- Якщо на дошці є число $n$, для якого $2n + 13$ ділиться на $41$, і до нього застосувати перше правило, то для нового числа $n' = 3n + 13$ маємо:\n$$2n' + 13 = 2(3n + 13) + 13 = 6n + 39 = 3(2n + 13) \\equiv 0 \\pmod{41}.$$\n- Припустимо, що на дошці з'явилося число, яке є повним квадратом, тобто $n = m^2$ для деякого $m \\in \\mathbb{N}$. Тоді:\n$$2m^2 + 13 \\equiv 0 \\pmod{41} \\implies 4m^2 + 26 \\equiv 0 \\pmod{41} \\implies (2m)^2 \\equiv -26 \\equiv 15 \\pmod{41}.$$\nПеревіримо за допомогою символу Лежандра, чи є $15$ квадратичним лишком за модулем $41$:\n$$\\left(\\frac{15}{41}\\right) = \\left(\\frac{3}{41}\\right)\\left(\\frac{5}{41}\\right) = \\left(\\frac{41}{3}\\right)\\left(\\frac{41}{5}\\right) = \\left(\\frac{2}{3}\\right)\\left(\\frac{1}{5}\\right) = (-1) \\cdot 1 = -1.$$\nОтже, число $15$ є квадратичним нелишком за модулем $41$, і рівняння $(2m)^2 \\equiv 15 \\pmod{41}$ не має розв'язків у цілих числах. Це означає, що жодне число на дошці ніколи не може бути повним квадратом.\n\nТаким чином, друге правило Олеся використати взагалі не зможе, і єдине, що вона може робити — це послідовно застосовувати перше правило: $a_0 = 55$, $a_1 = 3 \\cdot 55 + 13 = 178$, $a_2 = 3 \\cdot 178 + 13 = 547 > 256$. Оскільки послідовність строго зростає, число $256$ ніколи не буде отримане.",
+      "answer": "1. Так; 2. Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "In Ukrainian, for questions asking if something is possible ('Чи можна...?'), the responses 'можна' (possible) and 'так' (yes), as well as 'не можна' (not possible) and 'ні' (no), are semantically and mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.3",
+      "solution": "Let $R$ be the circumradius of $\\triangle ABC$. Since $\\angle B = 30^\\circ$, we have $A + C = 150^\\circ$, so $\\frac{A+C}{2} = 75^\\circ$.\n\nIn $\\triangle ABH$, the altitude from $A$ yields $\\angle BAH = 90^\\circ - B = 60^\\circ$. Since $O_1$ is the incenter of $\\triangle ABH$, $AO_1$ bisects $\\angle BAH$, so $\\angle BAO_1 = 30^\\circ$. In addition, $\\angle ABH = 90^\\circ - A$, so $\\angle ABO_1 = \\frac{90^\\circ - A}{2} = 45^\\circ - \\frac{A}{2}$. In $\\triangle ABO_1$, the third angle is:\n\\[\n\\angle AO_1 B = 180^\\circ - 30^\\circ - \\left(45^\\circ - \\frac{A}{2}\\right) = 105^\\circ + \\frac{A}{2} = 180^\\circ - \\frac{C}{2}.\n\\]\nApplying the Law of Sines in $\\triangle ABO_1$ with $AB = 2R\\sin C = 4R\\sin\\frac{C}{2}\\cos\\frac{C}{2}$:\n\\[\nBO_1 = AB \\cdot \\frac{\\sin 30^\\circ}{\\sin(180^\\circ - C/2)} = 4R\\sin\\frac{C}{2}\\cos\\frac{C}{2} \\cdot \\frac{1/2}{\\sin(C/2)} = 2R\\cos\\frac{C}{2}.\n\\]\nBy symmetry, in $\\triangle CBH$, we find that $\\angle CBO_2 = 45^\\circ - \\frac{C}{2}$ and $BO_2 = 2R\\cos\\frac{A}{2}$.\n\nNow consider $\\triangle ABO_2$. We have:\n\\[\n\\angle ABO_2 = \\angle B - \\angle CBO_2 = 30^\\circ - \\left(45^\\circ - \\frac{C}{2}\\right) = \\frac{C}{2} - 15^\\circ = 60^\\circ - \\frac{A}{2}.\n\\]\nLet $\\theta_1 = \\angle BAO_2$. By the cotangent relation in $\\triangle ABO_2$:\n\\[\n\\cot \\theta_1 = \\frac{AB - BO_2 \\cos(\\angle ABO_2)}{BO_2 \\sin(\\angle ABO_2)} = \\frac{2R\\sin C - 2R\\cos\\frac{A}{2}\\cos\\left(60^\\circ - \\frac{A}{2}\\right)}{2R\\cos\\frac{A}{2}\\sin\\left(60^\\circ - \\frac{A}{2}\\right)}.\n\\]\nUsing $\\sin C = \\cos(60^\\circ - A)$ and product-to-sum identities, the numerator simplifies to $\\sin\\left(60^\\circ - \\frac{A}{2}\\right)\\sin\\frac{A}{2}$, which gives:\n\\[\n\\cot \\theta_1 = \\frac{\\sin\\left(60^\\circ - \\frac{A}{2}\\right)\\sin\\frac{A}{2}}{\\cos\\frac{A}{2}\\sin\\left(60^\\circ - \\frac{A}{2}\\right)} = \\tan\\frac{A}{2} \\implies \\angle BAO_2 = 90^\\circ - \\frac{A}{2}.\n\\]\nAnalogously, $\\angle BCO_1 = 90^\\circ - \\frac{C}{2}$.\n\nUsing directed angles of lines with respect to $AB$:\n\\[\n\\angle(AO_2, AB) = -\\left(90^\\circ - \\frac{A}{2}\\right),\n\\]\n\\[\n\\angle(CO_1, AB) = \\angle(CO_1, CB) + \\angle(CB, AB) = \\left(90^\\circ - \\frac{C}{2}\\right) + 30^\\circ = 120^\\circ - \\frac{C}{2}.\n\\]\nThus, the angle between the lines $AO_2$ and $CO_1$ is:\n\\[\n\\angle(CO_1, AB) - \\angle(AO_2, AB) = 120^\\circ - \\frac{C}{2} + 90^\\circ - \\frac{A}{2} = 210^\\circ - \\frac{A+C}{2} = 210^\\circ - 75^\\circ = 135^\\circ.\n\\]\nThe acute angle between the two lines is therefore $180^\\circ - 135^\\circ = 45^\\circ$.",
+      "answer": "45^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same angle of 45 degrees, differing only by formatting."
+      }
+    }
+  ]
+}

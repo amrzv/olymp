@@ -1,0 +1,55 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/11.md#1",
+      "solution": "Позначимо $b=\\sin\\alpha$, $c=\\cos 3\\alpha$, $f(x)=\\left|x-\\frac12\\right|+|x-b|$. Розглянемо два випадки.\n\n1) Нехай $b\\neq\\frac12$. За нерівністю трикутника $f(x)\\ge\\left|b-\\frac12\\right|$, причому рівність досягається в усіх точках відрізка з кінцями $\\frac12$ і $b$ та лише в них. Тому:\n- якщо $c<\\left|b-\\frac12\\right|$, розв’язків немає;\n- якщо $c=\\left|b-\\frac12\\right|$, розв’язками є всі точки цього відрізка, тобто їх безліч;\n- якщо $c>\\left|b-\\frac12\\right|$, розв’язків рівно два: $x=\\frac12\\left(\\frac12+b\\pm c\\right)$, по одному з кожного боку від відрізка.\n\nОтже, при $\\sin\\alpha\\neq\\frac12$ єдиного розв’язку бути не може.\n\n2) Нехай $b=\\sin\\alpha=\\frac12$, тобто $\\alpha=(-1)^k\\frac{\\pi}{6}+\\pi k$, $k\\in\\mathbb{Z}$. Тоді\n$$\\cos3\\alpha=4\\cos^3\\alpha-3\\cos\\alpha=\\cos\\alpha\\,(1-4\\sin^2\\alpha)=0,$$\nі рівняння набуває вигляду $2\\left|x-\\frac12\\right|=0$. Воно має єдиний розв’язок $x=\\frac12$.\n\nОтже, рівняння має єдиний розв’язок тоді й лише тоді, коли $\\alpha=(-1)^k\\frac{\\pi}{6}+\\pi k$, $k\\in\\mathbb{Z}$, і цей розв’язок $x=\\frac12$.",
+      "answer": "$\\alpha=(-1)^k\\frac{\\pi}{6}+\\pi k,\\ k\\in\\mathbb{Z}$; єдиний розв’язок $x=\\frac{1}{2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same parameter values α = (-1)^n·π/6 + πn for integer n (only the index letter differs, k versus n) and the same solution x = 1/2. The student's wording 'єдиний розв’язок' (unique solution) is consistent with the reference, which lists only x = 1/2."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#2",
+      "solution": "The key observation is that the left-hand side is symmetric under $x\\mapsto -2-x$, while the right-hand side changes sign.\n\n**Step 1.** Replace $x$ by $-2-x$ in the given equation. The left-hand side becomes $f(f(y)-x)+f(f(y)+2+x)$, which is the same as before. The right-hand side becomes $yf(y)(-1-x)=-yf(y)(x+1)$. Hence, for all real $x,y$,\n$$yf(y)(x+1)=-yf(y)(x+1),\\quad\\text{so}\\quad yf(y)(x+1)=0.$$\nTaking $x=0$ gives $yf(y)=0$ for all $y$, so $f(y)=0$ for every $y\\neq 0$.\n\n**Step 2.** It remains to find $f(0)$. Put $x=0$, $y=1$ in the original equation. Since $f(1)=0$, we get\n$$f(2)+f(0)=1\\cdot f(1)\\cdot 1=0.$$\nBy Step 1, $f(2)=0$, so $f(0)=0$.\n\nThus $f(x)=0$ for all real $x$.\n\n**Check.** For $f\\equiv 0$ both sides of the equation equal $0$ for all $x,y$, so this function satisfies the condition. It is therefore the only solution.",
+      "answer": "$f(x)=0$ for all $x\\in\\mathbb{R}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the function is identically zero; the student's 'for all real x' merely makes explicit the domain implied in the reference answer."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#4",
+      "solution": "",
+      "answer": "Нескінченно багато",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says there are infinitely many solutions, and the student's answer says 'infinitely many', which conveys the same result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#5",
+      "solution": "Interpretation: we seek the largest $m$ for which some $m$ consecutive terms of an increasing arithmetic progression are all terms of $\\{f_n\\}$. (If other numbers were allowed in between, the progression $1,2,3,\\dots$ would contain every $f_n$, and no maximum would exist.)\n\nThree terms are possible. The numbers $1,2,3$ are $f_1,f_2,f_3$ and form a progression with difference $1$. More generally, $f_n,\\ f_{n+2},\\ f_{n+3}$ works for every $n$, since $f_{n+2}-f_n=f_{n+1}=f_{n+3}-f_{n+2}$; for example, $2,5,8$.\n\nFour terms are impossible. The sequence is positive and strictly increasing, because $f_2>f_1>0$ and $f_{n+2}-f_{n+1}=f_n>0$. Suppose $a<b<c<d$ are four consecutive terms of an arithmetic progression, all belonging to $\\{f_n\\}$. Let $d=f_l$; then $l\\ge 4$, as three smaller terms of the sequence exist. Since $c<d$, we have $c\\le f_{l-1}$, and since $b<c$, we have $b\\le f_{l-2}$. Hence $$d-c\\ \\ge\\ f_l-f_{l-1}=f_{l-2}\\ \\ge\\ b\\ >\\ b-a,$$ where the last inequality uses $a>0$. But in an arithmetic progression $d-c=b-a$, a contradiction. More than four terms are then impossible as well, since they would include four consecutive ones.\n\nTherefore the largest possible number is $3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same integer, 3, so they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#6",
+      "solution": "Model the cities as vertices and the flights (рейси) as edges of a simple graph $G$. The government requires $G$ to be connected and $d$-regular for some $d$. We need the smallest number of edges, over all such $G$, whose removal makes $G$ disconnected.\n\nPart 1: $n=2008$. Since $G$ is connected, at least one edge must be removed. We show that one edge is enough for a suitable network. For $k\\ge 2$ take the cycle $v_1v_2\\dots v_{2k}$ and add the diagonals $v_iv_{i+k}$ for $1\\le i\\le k$. This is a connected simple graph with all degrees equal to $3$. Replace the edge $v_1v_2$ by the path $v_1uv_2$ through a new vertex $u$. The resulting graph $H_k$ is connected and has $2k+1$ vertices; $u$ has degree $2$ and all other vertices have degree $3$. Take $H_{501}$ and $H_{502}$, which together have $1003+1005=2008$ vertices, and join their two vertices of degree $2$ by an edge $e$. We get a connected $3$-regular graph on $2008$ vertices, and removing $e$ alone disconnects it. Hence the minimum is $1$.\n\nPart 2: $n=2007$. The sum of all degrees is $2007d=2|E|$, so $d$ is even. Suppose that removing a single edge $AB$ disconnects $G$. Then $A$ and $B$ lie in different components after the removal, since otherwise $AB$ could be replaced by a path from $A$ to $B$ and the graph would still be connected. In the component containing $A$, the vertex $A$ has degree $d-1$, which is odd, and every other vertex has degree $d$, which is even. So the sum of degrees in this component is odd. But this sum equals twice the number of edges of the component, a contradiction. Therefore at least $2$ edges must be removed.\n\nTwo edges are enough for the cycle on $2007$ vertices: it is connected, every vertex has degree $2$, and removing any two edges splits it into two separate parts. Hence the minimum is $2$.",
+      "answer": "1) for $n=2008$: $1$; 2) for $n=2007$: $2$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 1 for part 1 and 2 for part 2. The student's version only adds labels stating which value of n each part refers to, which does not conflict with the reference."
+      }
+    }
+  ]
+}

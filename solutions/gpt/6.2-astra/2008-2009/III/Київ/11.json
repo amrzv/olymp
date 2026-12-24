@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "For \\(t\\ge 0\\), rationalization gives \\(f(t)=\\sqrt{2009+t}-\\sqrt{2008+t}=\\frac{1}{\\sqrt{2009+t}+\\sqrt{2008+t}}\\). The denominator is positive and strictly increasing, so \\(f\\) is strictly decreasing. The first number minus the second equals \\(f(\\sqrt{2008})-f(\\sqrt{2009})\\), which is positive because \\(\\sqrt{2008}<\\sqrt{2009}\\).",
+      "answer": "\\sqrt{2008+\\sqrt{2009}}+\\sqrt{2009+\\sqrt{2008}}>\\sqrt{2008+\\sqrt{2008}}+\\sqrt{2009+\\sqrt{2009}}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“Перше число більше” means “the first number is greater,” which is exactly what the student’s inequality states."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "If \\(3\\pi\\) is a period, then \\(0=f(0)=f(3\\pi)=(-1)^n\\sin(6027\\pi/n^2)\\). Thus \\(n^2\\mid 6027=3\\cdot 7^2\\cdot 41\\), so \\(n=1\\) or \\(n=7\\).\n\nConversely, for either value, both \\(3n\\) and \\(6027/n^2\\) are odd integers. Replacing \\(x\\) by \\(x+3\\pi\\) therefore shifts each trigonometric argument by an odd multiple of \\(\\pi\\). Both factors change sign, leaving their product unchanged.",
+      "answer": "\\(\\{1,7\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the same possible values of n: 1 and 7."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "The central \\(1005\\) rows contain \\(1005\\) ones in distinct columns. Since only \\(1004\\) columns lie outside the central \\(1005\\) columns, at least one of these ones lies in the central \\(1005\\times1005\\) square. Every cell of this square is within \\(502\\) king moves of the center, giving the upper bound.\n\nTo attain it, set \\(a_{ij}=1+((j-i-1004)\\bmod 2009)\\), taking least nonnegative residues. In each row and each column the residue runs through all values from \\(0\\) to \\(2008\\), so the filling is valid. At any cell containing \\(1\\), we have \\(j-i=1004\\) or \\(j-i=-1005\\). At the center, \\(j-i=0\\), and a king move changes this difference by at most \\(2\\). Thus reaching any one requires at least \\(502\\) moves, as desired.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 502."
+      }
+    }
+  ]
+}

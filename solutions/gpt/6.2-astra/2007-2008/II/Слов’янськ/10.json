@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "If \\(k=1\\), the equation reduces to \\(5x+8=0\\), which has exactly one root. If \\(k\\ne1\\), the equation is quadratic and has exactly one real root if and only if its discriminant is zero. Since \\(D=(k+4)^2-4(k-1)(k+7)=(2-k)(3k+22)\\), this occurs precisely when \\(k=2\\) or \\(k=-\\frac{22}{3}\\).",
+      "answer": "\\left\\{-\\frac{22}{3},\\,1,\\,2\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference includes 2m where the student lists 2. These are equal only if m = 1, a condition not given."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "Let \\(t=x^2-x\\). The square root is real exactly when \\(t\\ge0\\). If \\(t=0\\), the product is zero; if \\(t>0\\), then \\((t-2)\\sqrt t\\ge0\\) exactly when \\(t\\ge2\\). The case \\(t=0\\) gives \\(x(x-1)=0\\), so \\(x=0\\) or \\(x=1\\). The case \\(t\\ge2\\) is equivalent to \\((x+1)(x-2)\\ge0\\), so \\(x\\le-1\\) or \\(x\\ge2\\).",
+      "answer": "(-\\infty,-1]\\cup\\{0,1\\}\\cup[2,\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference set contains 1/2 because 1/2 ≤ 1, but the student's set does not contain 1/2."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "The equations give \\((x-1)^2+(y-1)^2+(z-1)^2=(x^2+y^2+z^2)-2(x+y+z)+3=3-6+3=0\\). Each square is nonnegative, so each must vanish. Thus \\(x=y=z=1\\), and this triple satisfies both equations.",
+      "answer": "\\((x,y,z)=(1,1,1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ordered triple (1,1,1) states exactly that x = 1, y = 1, and z = 1."
+      }
+    }
+  ]
+}

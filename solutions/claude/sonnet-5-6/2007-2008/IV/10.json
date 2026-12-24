@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "**Спрощення умови.** Маємо\n$$(|x+y|+|x-y|)^2=2x^2+2y^2+2|x^2-y^2|=4\\max(x^2,y^2),$$\nтому $|x+y|+|x-y|=2\\max(|x|,|y|)$. Отже, умова рівносильна $\\max(|x|,|y|)=\\frac12$. Це межа квадрата з вершинами $\\left(\\pm\\frac12;\\pm\\frac12\\right)$. Зокрема, $|x|\\le\\frac12$ і $|y|\\le\\frac12$.\n\n**Оцінка.** Запишемо вираз у вигляді $f(x)+f(y)$, де $f(t)=t^2-6t=(t-3)^2-9$. На відрізку $\\left[-\\frac12;\\frac12\\right]$ функція $f$ спадає, тому\n$$-\\frac{11}{4}=f\\left(\\tfrac12\\right)\\le f(t)\\le f\\left(-\\tfrac12\\right)=\\frac{13}{4}.$$\n\nЗастосувавши це до $t=x$ і $t=y$ та додавши нерівності, отримаємо\n$$-\\frac{11}{2}\\le x^2-6x+y^2-6y\\le\\frac{13}{2}.$$\n\n**Досяжність.** Найменше значення досягається при $x=y=\\frac12$, найбільше — при $x=y=-\\frac12$. Обидві пари задовольняють умову $|x+y|+|x-y|=1$.",
+      "answer": "Найменше значення: $-\\dfrac{11}{2}$; найбільше значення: $\\dfrac{13}{2}$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is in Ukrainian and states that the minimum value is -11/2 and the maximum value is 13/2. These match the reference minimum and maximum exactly, each assigned to the correct role."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "В умові пропущено назву основи трикутника $CDK$. За аналогією з трикутником $CBL$ вважаємо, що це $CK$. Отже, $DC=DK$ і $BC=BL$.\n\n1) Кути паралелограма. Кут $DCK$ є кутом при основі рівнобедреного трикутника, тому він гострий, а отже $\\angle BCD>90^\\circ$. Нехай $\\beta=180^\\circ-\\angle BCD$. Тоді $\\beta=\\angle ABC=\\angle ADC=\\angle DCK=\\angle BCL$.\n\n2) Точка $Q$. Бісектриса кута при вершині рівнобедреного трикутника є його висотою. Тому $BQ\\perp CL$, тобто $BQ\\perp CD$, а $DQ\\perp CK$, тобто $DQ\\perp BC$. Отже, $Q$ — ортоцентр тупокутного трикутника $BCD$. Звідси $\\angle BQD=180^\\circ-\\angle BCD=\\beta$, тобто $\\beta=\\alpha$.\n\n3) Рівність $AK=AL$. Маємо $\\angle CBL=\\angle CDK=180^\\circ-2\\alpha$. Тому\n$$\\angle ABL=\\angle ABC+\\angle CBL=180^\\circ-\\alpha,\\qquad \\angle ADK=\\angle ADC+\\angle CDK=180^\\circ-\\alpha.$$\nОтже, обидва ці кути дорівнюють $\\angle BCD$. Крім того, $AB=CD=DK$ і $BL=BC=AD$. За двома сторонами та кутом між ними $\\triangle ABL=\\triangle DCB=\\triangle KDA$. Тому $AL=BD=AK$.\n\n4) Відрізок $KL$. З рівнобедрених трикутників $CK=2CD\\cos\\alpha$ і $CL=2BC\\cos\\alpha$. Кути $KCL$ і $BCD$ вертикальні. Тому $\\triangle CKL\\sim\\triangle CDB$ з коефіцієнтом $2\\cos\\alpha$, отже $KL=2BD\\cos\\alpha$.\n\n5) Радіус. У рівнобедреному трикутнику $AKL$ $(AK=AL=BD)$ маємо\n$$\\cos\\angle AKL=\\frac{KL/2}{AK}=\\cos\\alpha.$$\nОтже, $\\angle AKL=\\angle ALK=\\alpha$ і $\\angle KAL=180^\\circ-2\\alpha$. За теоремою синусів\n$$R=\\frac{KL}{2\\sin\\angle KAL}=\\frac{a}{2\\sin 2\\alpha}.$$",
+      "answer": "$R=\\dfrac{a}{2\\sin 2\\alpha}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the same expression a/(2 sin 2α). The student's \"R=\" only labels the quantity (a radius) and does not change the result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "**Example.** The increasing progression $1,2,4,\\dots,2^{10}=1024$ (ratio $2$) has $11$ elements in $A$, since the next term is $2048>2008$. So $M\\ge 11$.\n\n**Upper bound.** The common elements need not be consecutive terms, and the ratio $q$ need not be an integer or even rational. We must cover all these cases.\n\nSuppose an increasing geometric progression contains the numbers $a_0<a_1<\\dots<a_{m-1}$ from $A$, where $m\\ge 2$. An increasing progression with positive terms has $q>1$. Hence $a_i=a_0q^{k_i}$ with integers $0=k_0<k_1<\\dots<k_{m-1}$.\n\nLet $d=\\gcd(k_1,\\dots,k_{m-1})$. By Bézout's identity, $d=\\sum x_ik_i$ for some $x_i\\in\\mathbb Z$. Therefore $r=q^d=\\prod (a_i/a_0)^{x_i}$ is a rational number, and $r>1$. Write $r=u/v$ in lowest terms. Then $u>v\\ge 1$, so $u\\ge 2$.\n\nThe numbers $t_i=k_i/d$ are integers with $0=t_0<t_1<\\dots<t_{m-1}=T$, so $T\\ge m-1$. We have $a_i=a_0r^{t_i}$, and in particular $a_{m-1}=a_0u^T/v^T$. This is an integer and $\\gcd(u,v)=1$, so $v^T\\mid a_0$. Consequently,\n\n$$a_{m-1}=\\frac{a_0}{v^T}\\cdot u^T\\ge u^T\\ge 2^{m-1}.$$\n\nSince $a_{m-1}\\le 2008<2^{11}$, we get $m-1\\le 10$, that is, $m\\le 11$.\n\nTogether with the example, this gives $M=11$.",
+      "answer": "$M=11$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer M = 11 gives the value 11, which matches the reference answer 11. The label M is only a name for the requested quantity."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "Позначимо $N=n^3+2009n^2+27n$ і виділимо повний куб:\n$$N=(n^3+9n^2+27n+27)+2000n^2-27=(n+3)^3+2000n^2-27.$$\nЗа умовою $N\\equiv 3 \\pmod{10}$, а $2000n^2$ ділиться на $10$. Тому\n$$(n+3)^3\\equiv 3+27=30\\equiv 0 \\pmod{10}.$$\nОтже, $(n+3)^3$ ділиться на $2$ і на $5$. Оскільки $2$ і $5$ прості, то $n+3$ ділиться на $2$ і на $5$, тобто на $10$.\n\nТоді $(n+3)^3$ ділиться на $1000$. Число $2000n^2$ також ділиться на $1000$. Звідси\n$$N\\equiv -27\\equiv 973 \\pmod{1000}.$$\nОтже, число $N$ закінчується на $973$: цифра сотень дорівнює $9$, а цифра десятків дорівнює $7$.\n\nТакі $n$ справді існують: наприклад, при $n=7$ маємо $N=98973$.",
+      "answer": "Цифра сотень — $9$, цифра десятків — $7$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student states that the hundreds digit is 9 and the tens digit is 7. Read in order, these give 97, which matches the reference. This assumes, as the student's phrasing suggests, that the question asks for these two digits and the reference writes them together as \"97\"."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "**Upper bound.** Suppose a rectangle with no coloured cell occupies $a$ rows and $b$ columns. Each of these $a$ rows has exactly one coloured cell, and it must lie in one of the other $10-b$ columns. These $a$ cells are all in different columns, since each column has only one coloured cell. So $a\\le 10-b$, that is, $a+b\\le 10$.\n\nHence, by the AM–GM inequality, the area satisfies\n$$ab\\le\\left(\\frac{a+b}{2}\\right)^2\\le 25.$$\n\n**The bound is attained.** Write cells as (row, column). Colour the cells $(i,\\,i+5)$ for $i=1,\\dots,5$ and the cells $(i,\\,i-5)$ for $i=6,\\dots,10$. Every row and every column then contains exactly one coloured cell.\n\nThe $5\\times 5$ square formed by rows $1$–$5$ and columns $1$–$5$ contains no coloured cell. So for this colouring the largest empty rectangle has area exactly $25$.\n\nTherefore the greatest possible value of the area is $25$.",
+      "answer": "$25$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 25; the only difference is LaTeX math formatting."
+      }
+    }
+  ]
+}

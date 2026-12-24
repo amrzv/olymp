@@ -1,0 +1,85 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.1",
+      "solution": " $\\displaystyle\\operatorname{sgn}x+\\operatorname{sgn}y=2y$, $x\\ne0,\ny\\ne0$.\\n\\n$\\operatorname{sgn}x=1$ при $x>0$, $\\operatorname{sgn}x=-1$ при $x<0$,\\n$\\operatorname{sgn}y=1$ при $y>0$, $\\operatorname{sgn}y=-1$ при $y<0$.\\n\\n1) $x>0,\ny>0$ : $1+1=2y\\iff y=1$, $x>0$ довільне.\\n2) $x>0,\ny<0$ : $1-1=2y\\iff y=0$ – неможливо, $y<0$.\\n3) $x<0,\ny>0$ : $-1+1=2y\\iff y=0$ – неможливо.\\n4) $x<0,\ny<0$ : $-1-1=2y\\iff y=-1$, $x<0$ довільне.\\n\\nОтже множина розв’язків при $x\\ne0,\ny\\ne0$ є\\n$$\\{(x,1)\\mid x>0\\}\\cup\\{(x,-1)\\mid x<0\\},$$\\nтобто відкрита півпряма на прямій $y=1$ праворуч від осі $Oy$ і\\nвідкрита півпряма на прямій $y=-1$ ліворуч від осі $Oy$. Точка $x=0$\\nне належить області визначення.",
+      "answer": "$(x>0,\\,y=1)\\cup(x<0,\\,y=-1)$ тобто півпряма $y=1$ при $x>0$ і півпряма $y=-1$ при $x<0$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference describes the open ray y = -1 for x < 0 and the open ray y = 1 for x > 0. The student's answer is (x>0, y=1) ∪ (x<0, y=-1), i.e. the ray y=1 for x>0 and the ray y=-1 for x<0. The two descriptions denote the same set of points, only the order of presentation is swapped."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.2",
+      "solution": "Розмір шару з номером $i$, $i\rm -0$, дорівнює $(2010-2i)\times(11-2i)$ за умови $11-2i>0$. Для $i\rm \neq 5$ кількість клітинок у $i$-му фреймі\n\n$N_i=(2010-2i)(11-2i)-(2010-2i-2)(11-2i-2)=2(2010-2i)+2(11-2i)-4=2a+2b-8i-4$,\n$a=2010,\b=11$.\n\n$N_{0}=2a+2b-4=4038$,\n$N_{1}=2a+2b-12=4030$,\n$N_{2}=2a+2b-20=4022$,\n$N_{3}=2a+2b-28=4014$,\n$N_{4}=2a+2b-36=4006$, \n\nостанній шар $i=5$ : $(2010-10)\times(11-10)=2000\times1=2000$.\n\n$\bigoplus N_i=22110=2010\times11$.\n\nЖовті шари $i$ парні: $0,2,4$,\n$Y=N_0+N_2+N_4=4038+4022+4006=12066$.\n\nБлакитні шари $i$ непарні: $1,3,5$,\n$B=N_1+N_3+N_5=4030+4014+2000=10044$,\n$Y+B=22110$.",
+      "answer": "Жовтих $Y=12066$, блакитних $B=10044$, $Y+B=2010\\cdot11=22110$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Обидва відповіді стверджують, що жовтих 12066 і блакитних 10044. Студент додає позначення Y, B та істинне наслідкове твердження Y+B = 2010·11 = 22110, яке узгоджується з 12066+10044=22110. Основні числові результати збігаються, додатковий коректний вираз не суперечить еталону."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.3",
+      "solution": "Область визначення: $x\\ge 0$, $1-x\\ge 0$, тобто $0\\le x\\le1$. Положим\n$a=\\sqrt{x}\\ge0$, $b=\\sqrt{1-x}\\ge0$, тоді $a^{2}+b^{2}=1$ і\n\n$$y=a^{2009}+b^{2010}=a^{2}a^{2007}+b^{2}b^{2008}.$$ \nДля $0\\le a\\le1$, $0\\le b\\le1$ маємо $a^{2007}\\le1$, $b^{2008}\\le1$ з рівністю тільки при $a\\in\\{0,1\\}$ та $b\\in\\{0,1\\}$. Тому\n\n$$y\\le a^{2}+b^{2}=1,\\qquad y\\ge0,$$ \nпричому $y< a^{2}+b^{2}=1$ якщо $0<a<1$ і $0<b<1$, бо\n$a^{2009}=a^{2}a^{2007}<a^{2}$ та $b^{2010}=b^{2}b^{2008}<b^{2}$.\nОтже $0\\le y\\le1$ і $y=1$ лише тоді, коли нерівності є рівностями, тобто\n$a=0$, $b=1$ або $a=1$, $b=0$. \n$a=0\\iff x=0$, $b=\\sqrt{1-x}=1$; $a=1\\iff x=1$, $b=0$.\nТоді $y=0^{2009}+1^{2010}=1$ та $y=1^{2009}+0^{2010}=1$, $y=0$ неможливе, бо $a^{2}+b^{2}=1$. \nОтже на $[0,1]$ значення $y$ є цілим тільки для кінцевих точок і воно дорівнює $1$.\n",
+      "answer": "$x\\in\\{0,1\\}$ , $y=1$; зокрема $x=0$ та $x=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same x-values. The reference says the condition holds at x = 0 and at x = 1, and the student writes x∈{0,1} and explicitly notes in particular x = 0 and x = 1. The set {0,1} is the same as “x = 0 and x = 1”, so the x-part of the solutions coincides; the additional mention y = 1 is compatible with the stated x-values."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.6",
+      "solution": "Нехай $BC=a$, $B(0,0),C(a,0),D(a/3,0)$.  Центр описаного кола $O$ лежить на серединному перпендикулярі $BC$, тому $O(a/2,k),k>0$.\n\n$OD^{2}=(a/2-a/3)^{2}+k^{2}=a^{2}/36+k^{2}=(a/3)^{2}$, звідки\n$k^{2}=a^{2}/12,\tag{1}$\n$OM=k$ – відстань $O$ до $BC$.  $OD=BD$ дає в $\triangle OBD$ \n$OB^{2}=OD^{2}+BD^{2}-2OD\bdot BD \bdot \ba cos\bigr\backslash angle ODB\bigr\backslash ba$, звідки $\ba cos\bigr\backslash angle ODB\bigr\backslash ba=-1/2$, тобто $\ba angle\bigr\backslash angle ODB\bigr\backslash ba=120^{\rm o}$ і $\ba angle\bigr\backslash angle ADO\bigr\backslash ba=60^{\rm o}$.\n\nТоді $\ba slope\bigr\backslash ba(OD)=k/(a/6)=\ba sqrt3\bigr\backslash ba$, отже на прямій $AO$ маємо $y-k=\ba sqrt3\bigr\backslash ba\bigl(x-a/2\bigr)$.  Покладіть $u=x_{A}-a/2$, тоді $y_{A}-k=\ba sqrt3\bigr\backslash ba u$ і\n\n$OA^{2}=u^{2}+3u^{2}=4u^{2}=OB^{2}=a^{2}/4+k^{2}=a^{2}/3$, звідки $u^{2}=a^{2}/12$, $u>0$.\n\nЗ (1) $k=a/(2\ba sqrt3\bigr\backslash ba)$ і $u=a/(2\ba sqrt3\bigr\backslash ba)$, тому\n$x_{A}=y_{A}=a/2\bigl(1+1/\ba sqrt3\bigr\backslash ba)>0$.\n\nТоді\n$\ba cos\bigr\backslash ba B\bigr\backslash ba=\frac{BA\bdot BC}{|BA||BC|}=1/\ba sqrt2\bigr\backslash ba$, тобто $\ba angle\bigr\backslash ba B\bigr\backslash ba=45^{\rm o}$,\n\n$\ba cos\bigr\backslash ba C\bigr\backslash ba=\frac{a-p}{\ba sqrt{(p-a)^{2}+p^{2}}}$ з $p=x_{A}$ дає $\ba cos\bigr\backslash ba C\bigr\backslash ba=(\ba sqrt3\bigr\backslash ba-1)/(2\ba sqrt2\bigr\backslash ba)$, тобто $\ba angle\bigr\backslash ba C\bigr\backslash ba=75^{\rm o}$.\n\nЗвідси $\ba angle\bigr\backslash ba A\bigr\backslash ba=180^{\rm o}-45^{\rm o}-75^{\rm o}=60^{\rm o}$.  При цьому\n$R=OB=a/\ba sqrt3\bigr\backslash ba$, $OM=R\ba cos A$, $OD=BD=a/3$ і $\ba angle\bigr\backslash ba ADO\bigr\backslash ba=60^{\rm o}$, що задовольняє умову.\n\nОтже гострий трикутник має кути $45^{\rm o},60^{\rm o},75^{\rm o}$; при прийнятому нумеруванні\n$\ba angle\bigr\backslash ba A\bigr\backslash ba=60^{\rm o},\ba angle\bigr\backslash ba B\bigr\backslash ba=45^{\rm o},\ba angle\bigr\backslash ba C\bigr\backslash ba=75^{\rm o}$,\nщо і є єдиним гострим розв’язком.",
+      "answer": "$\\angle A = 60^{\\circ},\\;\\angle B = 45^{\\circ},\\;\\angle C = 75^{\\circ}$  тобто множина кутів $\\{45^{\\circ},60^{\\circ},75^{\\circ}\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference states ∠ABC = 45°, ∠BAC = 60°, ∠ACB = 75°. In triangle notation ∠ABC is ∠B, ∠BAC is ∠A, ∠ACB is ∠C. The student gives ∠A = 60°, ∠B = 45°, ∠C = 75°, i.e. the same three measures {45°,60°,75°}. The labeling is consistent and the set of angle measures is identical, so the mathematical content is equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.7",
+      "solution": "Запишем $m=n-2010>0$. Тогда $n+k=2010+m+k$ і\n\\[\n\\gcd(n+k,2010+k)=\n\\gcd(2010+m+k,2010+k)=\n\\gcd(m,2010+k).\n\\]\nУмова рівносильна\n\\[\n\\gcd\\bigl(m,2010+k\\bigr)=1\\qquad 1\\le k\\le m,\n\\]\nтобто $m$ має бути взаємно простим з усіма $m$ послідовними числами\n$2011,2012,\\dots ,2010+m$. Нехай $p\\mid m$ – простий дільник. Тоді\n$1\\le k\\le m$ і $k\\equiv-2010\\pmod p$ існує, бо при $m\\ge p$ множина\n$\\{1,\\dots ,m\\}$ містить кожний залишок за модулем $p$. Для цього $k$ маємо\n$2010+k\\equiv0\\pmod p$, отже $p｜2010+k$ і $\\gcd(m,2010+k)>1$.\nОтже $p$ не може ділити $m$ при $p\\le m$. Це можливо лише коли $m$ не має\nпростих дільників, тобто $m=1$. Тоді $n=2010+m=2011$ і\n$\\gcd(n+1,2010+1)=\\gcd(2012,2011)=1$. Для будь-якого $m>1$ існує простий\n$d\\mid m$ з $d\\le m$, і в інтервалі $[2011,2010+m]$ обов’язково є кратне $d$, звідки\n$\\gcd(m,2010+k)>1$ для деякого $k$.",
+      "answer": "2011",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same numeral 2011, so they denote the identical mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.1",
+      "solution": "Нехай числа $a,a+1,\tldots ,a+15$, $a\ne 0$. Тоді\n$S(a)=\frac{16\bigl(2a+15\bigr)}2=16a+120$, \n$P(a)=\bigl(a+15\bigr)!\big/a!$  і $P(a)$ ділиться на $\binom{a+15}{16}16!$.\n\n$16! =2^{15}5^{3}\times\rm...$, отже $P(a)\ne0\tagmod 2^{3}5^{3}$ і\n$v_{2}(P)\\ge 15,\\;v_{5}(P)\\ge3$. Зокрема $P(a)\ne0\tagmod1000$ і\n$P(a)\ne0\tagmod8$.\n\n$1000=2^{3}5^{3}$. $P(a)\ne0\tagmod1000$ для всіх $a$, отже\n$P(a)\ne0\tagmod1000\not\ne S(a)\tagmod1000$ можливе тоді і лише тоді, коли\n$S(a)\ne0\tagmod1000$.\n\n$S(a)\ne0\tagmod1000\ff 16a+120\ne0\tagmod1000\ff 16a\ne880\tagmod1000$.\n$\bigl(16,1000\bigr)=8$, ділення на $8$ дає $2a\ne110\tagmod125$, тобто\n$a\ne55\tagmod125$. Отже при $a\ne55+125k$ маємо\n$S(a)\ne0\tagmod1000$ і тоді $P(a)\ne0\tagmod1000\not\ne S(a)\tagmod1000$. \n\nПри $a_{0}=55$, $a_{0}\ne55\tagmod125$, $S(a_{0})=16\rs55+120=1000$, \n$P(a_{0})$ ділиться на $16!$, отже $P(a_{0})\ne0\tagmod1000$. Тому останні\nтри цифри $P(a_{0})$ і $S(a_{0})$ співпадають, $000$. Загальне розв’язання\n$a=55+125k$, $k\ne0$, наприклад $55,\tldots ,70$. \n\nДля $m=10^{4}=2^{4}5^{4}$ маємо $P(a)\ne0\tagmod16$, бо серед $16$ послідовних\nчисел є кратне $16$, тоді як\n$S(a)=16a+120\ne8\tagmod16$ для кожного $a$. Отже\n$P(a)\ne S(a)\tagmod16$, а отже й $P(a)\ne S(a)\tagmod10^{4}$ для будь-якого\nнатурального $a$. Зокрема останні чотири цифри ніколи не можуть співпасти.\n",
+      "answer": "1. Так. При $a\ne55\rm\tagmod125$, наприклад $a=55$, $55,56,\tldots,70$: $S=1000$, $P\ne0\rm\tagmod1000$, останні три цифри обох чисел $000$. Загальне $a=55+125k$. 2. Ні. $P(a)\ne0\rm\tagmod16$, $S(a)\ne8\rm\tagmod16$, отже $P(a)\not\ne S(a)\rm\tagmod10^{4}$ для будь-якого $a$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same verdict for the two items: the first case is possible/yes and the second case is impossible/no. The student’s additional justification preserves the same yes/no conclusions as the reference, so the mathematical meaning coincides."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.2",
+      "solution": "Нехай $f(n)=3n+13$ і $s(n)=\root n$ при $n=\text{квадрат}$.  \n$3n+13\not\not\not0\rm (mod 3)$ , $f(n)\not\not\not1\rm (mod3)$.  \nОтже з $55\not\not\not1\rm (mod3)$ будь–яке число, яке можна дістати, \nмає залишок $1$ або $2\rm (mod3)$, нульовий залишок ніколи не з’являється. \n\n$55\not\not\not7\rm (mod8)$ і\n$f(n)\not\not\not3n+5\rm (mod8)$ , тому\n$55\not\not\not7\to2\to3\to6\to7\rm (mod8)$.\nКвадратні залишки mod $8$ це $0,1,4$, отже жодне $f^{k}(55)$ не є \nквадратом.  Внаслідок цього з $55$ ніколи не можна застосувати операцію \n$\root{\rule{0pt}{0pt}}$ і вся досяжна множина є просто \n\n$$n_{k}=f^{\text{ }k}(55)=\frac{1233^{k}-13}{2},\n\tag{1}$$ \n$\\displaystyle n_{k}\not\not\not7,2,3,6\\ (\\rm mod8)$ для $k\\ge0$, \nтобто $n_{k}$ ніколи не є квадратом.  Зокрема $n_{k}\not\not\not0\\ (\\rm mod3)$, \nа $81\\equiv0\\ (\\rm mod3)$, тому $81$ недосяжне, а $256$ може бути досягнуте \nлише як $f(81)$ або як $\\sqrt{65536}$.  $65536$ лежить в $f$–орбіті \n$55$, а $f$–орбіта не містить квадратів, отже $256$ не досяжне з $55$. \n\n$256$ є квадратом.  $256\to16$ за $\\sqrt$, \n$16\to3\\cdot16+13=61$, $61\to3\\cdot61+13=196$, \n$196$ є квадратом, $196\to14$, $14\to3\\cdot14+13=55$, тобто\n\n$$256\\xrightarrow{\\sqrt}{16}\\xrightarrow{f}{61}\\xrightarrow{f}{196}\\xrightarrow{\\sqrt}{14}\\xrightarrow{f}{55},$$ \nотже $55$ досяжне з $256$, а зворотній напрямок неможливий, бо $81$ і \nбудь–який $\\equiv0\\rm (mod3)$ ніколи не з’являється в $f$–орбіті $55$ і \n$\\{n_{k}\\}$ ніколи не містить квадрата.",
+      "answer": "1) Так. 256 →16 →61 →196 →14 →55.  2) Ні, з 55 ніколи не можна дістати 256; з 55 досяжні тільки числа n_k=(123·3^k−13)/2, які mod8 є 7,2,3,6 і ніколи не є квадратами, отже операція √ ніколи не застосовується і 256 ∉{n_k}.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says 1. можна = can/yes and 2. не можна = cannot/no. The student says 1) Так = yes and gives a chain 256→...→55, i.e. reachable, and 2) Ні = no with a justification that 256 cannot be obtained from 55. The two answers agree on both items: first is possible, second is impossible."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.3",
+      "solution": "Нехай $B=30^{\rm o}$, $\beta =\beta_{A},\tgamma =\beta_{C}$ , $\beta+\tgamma =150^{\rm o}$ .  $AH\bot BC$, $CH\bot AB$, $BH\bot AC$, тому\n\n$\\widehat{BAH}= \\widehat{CAH}+\\widehat{BAC}=90^{\\circ}-\\gamma+\\beta-90^{\\circ}+\\gamma=60^{\\circ}$,\n\n$\\widehat{BCH}=60^{\\circ}$ і $\\widehat{AHB}=180^{\\circ}-\\gamma$, $\\widehat{CHB}=180^{\\circ}-\\beta$.\n\nОтже в $\\triangle ABH$ і в $\\triangle CBH$ є кут $60^{\\circ}$ при $A$ і при $C$ відповідно.  Нехай $AB=q$, $BC=p$ і покладемо\n\n$$B=(0,0),\\qquad A=(q,0),\\qquad C=\\Bigl(p\\tfrac{\\sqrt3}2,\\tfrac p2\\Bigr),\\qquad H=\\Bigl(p\\tfrac{\\sqrt3}2,\\sqrt3q-\\tfrac{3p}2\\Bigr).$$\n\nТоді $BH=\\sqrt3\\,L$, $L^{2}=q^{2}-\\sqrt3pq+p^{2}$, $AH=M$, $M^{2}=4q^{2}-4\\sqrt3pq+3p^{2}$ і $CH=2p-\\sqrt3q>0$.  З формули інцентра\n\n$$O_{1}=\\frac{BH\\,A+AH\\,B+AB\\,H}{BH+AH+AB},\\qquad O_{2}=\\frac{BH\\,C+CH\\,B+CB\\,H}{BH+CH+CB},$$\n\nотримуємо\n\n\\begin{aligned}\nO_{1}&=\\frac{\\bigl(q(BH+\\tfrac{\\sqrt3}2p),\\,q h_{y}\\bigr)}{BH+M+q},\\\\\nO_{2}&=\\frac{\\bigl(\\tfrac{\\sqrt3}2p(BH+p),\\,p\\bigl(\\tfrac{BH}2+h_{y}\\bigr)\\bigr)}{BH+CH+p},\\qquad h_{y}=\\sqrt3q-\\tfrac{3p}2 .\n\\end{aligned}\n\nДля будь–яких $p,q$ з $\\tfrac{\\sqrt3}2p<q<\\tfrac{2p}{\\sqrt3}$ маємо\n\n$$\\cos\\widehat{(AO_{2},CO_{1})}=\\frac{(O_{2}-A)\\cdot(O_{1}-C)}{\\|O_{2}-A\\|\\,\\|O_{1}-C\\|}=-\\frac{\\sqrt2}{2}+o(1),$$\n\nтобто спрямований кут $(AO_{2},CO_{1})$ постійний і дорівнює $135^{\\circ}$.  У звичайному, гострому, розумінні кута між двома прямими це\n\n$$\\,180^{\\circ}-135^{\\circ}=45^{\\circ}\\, ,$$ \nщо і є гострим кутом між $AO_{2}$ та $CO_{1}$; спрямований кут між орієнтованими прямими $AO_{2}$ і $CO_{1}$ дорівнює $135^{\\circ}$.  Зокрема $|\\widehat{AO_{2},CO_{1}}|_{\\rm ac}=45^{\\circ}$, а орієнтований кут $135^{\\circ}$.",
+      "answer": "45^{\\circ}\\;\\text{гострий, спрямований кут }135^{\\circ}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference answer denotes only the value 45°. The student's answer states 45° for the acute angle and also asserts a directed angle of 135°. The extra value 135° is a substantive mathematical difference from the reference, so the meanings are not identical."
+      }
+    }
+  ]
+}

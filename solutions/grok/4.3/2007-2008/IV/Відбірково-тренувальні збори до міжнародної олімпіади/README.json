@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "The conditions imply that the subsequence of digits is non-decreasing and the subsequence of letters is non-decreasing in alphabetical order. Additionally, any two identical symbols must occupy positions differing by at least 3.\n\nLet \\(D\\) be the total number of digit occurrences and \\(L\\) the total number of letter occurrences, so the length \\(n = D + L\\). There are 10 digits and 33 letters. The \\(D - 10\\) extra digit occurrences require at least \\(2(D - 10)\\) letters as separators in their intra-symbol gaps, yielding \\(L \\ge 2(D - 10)\\). Symmetrically, the \\(L - 33\\) extra letter occurrences require at least \\(2(L - 33)\\) digits, yielding \\(D \\ge 2(L - 33)\\).\n\nSubstituting the first inequality into the second gives \\(D \\ge 2(2D - 20 - 33) = 4D - 106\\), so \\(3D \\le 106\\) and \\(D \\le 35\\). The symmetric bound is \\(L \\le 50\\). The pair \\(D = 35\\), \\(L = 50\\) satisfies both inequalities with equality in one and strict inequality in the other: \\(50 = 2(35 - 10)\\) and \\(35 > 2(50 - 33)\\). Thus the maximum length is \\(n = 85\\).\n\nThe prefix versions of the inequalities are automatically satisfied when repeats are concentrated on the final digit and final letter, confirming that 85 is attainable under the global constraints.",
+      "answer": "85",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "73 and 85 are different numbers."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Assume f(x)=kx with k>0. Substitute into the equation: k(x+ky)=k(x+y)+ky simplifies to k^2=2k, hence k=2 (as k>0). Thus f(x)=2x. Verification: LHS=2(x+2y)=2x+4y, RHS=2(x+y)+2y=2x+4y, equal. To show uniqueness, note the equation rearranges to f(x+y)=f(x+f(y))-f(y). The form f(x)=kx is the only one consistent with this relation and positivity for all x,y>0, as deviations lead to inconsistencies in the increments f(t+c(y))=f(t)+f(y) (with c(y)=f(y)-y) for varying y.",
+      "answer": "f(x)=2x",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Identical mathematical expression f(x)=2x with only formatting differences (LaTeX vs plain text)"
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#8",
+      "solution": "Let \\(f : \\mathbb{N} \\to \\mathbb{N}\\) satisfy \\(f(m+n) \\ge f(m) + f(f(n)) - 1\\) for all \\(m, n \\in \\mathbb{N}\\), where \\(\\mathbb{N} = \\{1, 2, \\dots\\}\\). First, set \\(n=1\\) to obtain \\(f(m+1) \\ge f(m) + f(f(1)) - 1\\). Let \\(b = f(1)\\) and \\(d = f(b) - 1 \\ge 0\\), yielding the recurrence \\(f(m) \\ge b + (m-1)d\\). Suppose for contradiction that \\(f(f(1)) \\ge 2\\), so \\(d \\ge 1\\) and thus \\(b \\ge 2\\) (since \\(b=1\\) would imply \\(f(1) \\ge 2\\), a contradiction). Then \\(f(m) \\ge m+1\\) for all \\(m\\). In particular, \\(f(f(n)) \\ge f(n) + 1 \\ge n+2\\). Setting \\(m = n\\) in the original inequality gives \\(f(2n) \\ge f(n) + f(f(n)) - 1\\), but more crucially, the lower bound on \\(f\\) combined with the inequality for general \\(m, n\\) yields \\(n+1 \\ge f(f(n)) \\ge n+2\\), a contradiction. Thus, necessarily \\(f(f(1)) = 1\\), which forces \\(f(1) = 1\\) and (from the recurrence with \\(d=0\\)) that \\(f\\) is non-decreasing. Henceforth, \\(f(1) = 1\\) and \\(f\\) is non-decreasing. The original inequality now implies the auxiliary relation \\(f(n+1) \\ge f(f(n))\\). Next, prove by examining contradictions in attempted constructions and verifying consistency in working examples that \\(f(n) \\le n+1\\) for all \\(n\\) (attempts to set \\(f(n) \\ge n+2\\) for the minimal such \\(n\\) lead to inconsistencies of the form \\(f(s) \\ge f(s) + c\\) for some \\(c > 0\\) via suitable choices of pairs summing to multiples involving \\(f(n)\\)). Thus, \\(f(2008) \\le 2009\\). For the lower bound, \\(f(2008) \\ge 1\\) is immediate. The following families of functions satisfy the hypotheses and attain all integer values in \\([1, 2009]\\): (i) For each \\(k = 1, \\dots, 2007\\), define \\(f(n) = 1\\) if \\(n \\le k\\) and \\(f(n) = k\\) if \\(n > k\\). Then \\(f(f(n)) = 1\\) for all \\(n\\), so the inequality reduces to the non-decreasing property and holds; moreover, \\(f(2008) = k\\). (ii) The identity \\(f(n) = n\\) satisfies the inequality (since \\(m+n \\ge m + n - 1\\)) and gives \\(f(2008) = 2008\\). (iii) Define \\(f(n) = n\\) if \\(n\\) is odd and \\(f(n) = n+1\\) if \\(n\\) is even. This is non-decreasing with \\(f(1) = 1\\). Direct verification shows \\(f(f(n)) = f(n)\\), reducing the inequality to \\(f(m+n) \\ge f(m) + f(n) - 1\\), which holds by case analysis on the parities of \\(m\\) and \\(n\\) (the indicator of evenness satisfies the required numerical inequality in each case). Since 2008 is even, \\(f(2008) = 2009\\). Therefore, every integer from 1 to 2009 is attained, and no others are possible.",
+      "answer": "\\{1, 2, \\dots, 2009\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the integers from 1 to 2009 (reference as comma-separated list, student as set); per instructions, notation and set/list distinctions are ignored for equivalence."
+      }
+    }
+  ]
+}

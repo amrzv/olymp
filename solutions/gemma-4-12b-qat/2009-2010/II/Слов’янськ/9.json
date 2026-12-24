@@ -1,0 +1,45 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "To compute the value of the expression $X = \\sqrt{11+6\\sqrt{2}} + \\sqrt{11-6\\sqrt{2}}$, we can use two different methods.\n\nMethod 1: Squaring the expression.\nLet $X = \\sqrt{11+6\\sqrt{2}} + \\sqrt{11-6\\sqrt{2}}$. Square both sides of the equation:\n$$X^2 = (\\sqrt{11+6\\sqrt{2}} + \\sqrt{11-6\\sqrt{2}})^2$$\n$$X^2 = (11+6\\sqrt{2}) + (11-6\\sqrt{2}) + 2\\sqrt{(11+6\\sqrt{2})(11-6\\sqrt{2})}$$\nSimplify the terms inside the expression:\n$$X^2 = 11 + 11 + 6\\sqrt{2} - 6\\sqrt{2} + 2\\sqrt{11^2 - (6\\sqrt{2})^2}$$\n$$X^2 = 22 + 2\\sqrt{121 - 36(2)}$$\n$$X^2 = 22 + 2\\sqrt{121 - 72}$$\n$$X^2 = 22 + 2\\sqrt{49}$$\n$$X^2 = 22 + 2(7)$$\n$$X^2 = 22 + 14 = 36$$.\nSince $X$ is a sum of two positive square roots, $X$ must be positive. Therefore,\n$$X = \\sqrt{36} = 6$$.\n\nMethod 2: Simplifying each nested radical individually.\nWe look for values $a$ and $b$ such that $\\sqrt{11 \\pm 6\\sqrt{2}} = \\sqrt{a} \\pm \\sqrt{b}$. Squaring both sides gives $a + b \\pm 2\\sqrt{ab} = 11 \\pm 6\\sqrt{2}$. This implies $a + b = 11$ and $2\\sqrt{ab} = 6\\sqrt{2}$, which means $\\sqrt{ab} = 3\\sqrt{2}$, or $ab = 18$.\nWe need two numbers that sum to 11 and multiply to 18. These numbers are 9 and 2.\nThus, $\\sqrt{11+6\\sqrt{2}} = \\sqrt{9} + \\sqrt{2} = 3 + \\sqrt{2}$ and $\\sqrt{11-6\\sqrt{2}} = \\sqrt{9} - \\sqrt{2} = 3 - \\sqrt{2}$.\nSumming these results:\n$$X = (3 + \\sqrt{2}) + (3 - \\sqrt{2}) = 6$$.\n\nIn both cases, the result is the same.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer and the reference answer are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "The given equation is $x(a-1)^2 = (a+4)(a-1)$. We are looking for integer values of $a$ such that there exists at least one integer solution $x$. \n\nRearranging the equation, we have: \n$x(a-1)^2 - (a+4)(a-1) = 0$\n$(a-1) [x(a-1) - (a+4)] = 0$\n\nThis equation holds if either $a-1 = 0$ or $x(a-1) - (a+4) = 0$.\n\nCase 1: $a-1 = 0$. \nIf $a = 1$, the equation becomes $x(1-1)^2 = (1+4)(1-1)$, which simplifies to $0 = 0$. This is true for any integer $x$. Therefore, $a = 1$ is a valid solution.\n\nCase 2: $x(a-1) - (a+4) = 0$ with $a \neq 1$. \nFor $x$ to be an integer, we can solve for $x$: \n$x(a-1) = a+4$\n$x = \frac{a+4}{a-1}$\nWe can rewrite the numerator as $a+4 = (a-1) + 5$. Substituting this into the expression for $x$, we get:\n$x = \frac{(a-1) + 5}{a-1} = 1 + \frac{5}{a-1}$\nFor $x$ to be an integer, $a-1$ must be a divisor of 5. The divisors of 5 are $1, -1, 5, -5$.\nSetting $a-1$ equal to each divisor, we find the corresponding values of $a$: \n1) $a-1 = 1 \rightarrow a = 2$\n2) $a-1 = -1 \rightarrow a = 0$\n3) $a-1 = 5 \rightarrow a = 6$\n4) $a-1 = -5 \rightarrow a = -4$\n\nCombining the results from both cases, the integer values of $a$ for which the equation has integer solutions are $1, 2, 0, 6, -4$. Ordering them from smallest to largest, we get $-4, 0, 1, 2, 6$.",
+      "answer": "-4, 0, 1, 2, 6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer contains the same set of numbers as the reference answer, with the only difference being the separator used (commas instead of semicolons)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "To factorize the polynomial $P(x) = x^5 + x + 1$, we can try to identify its factors by grouping terms or by testing small-degree polynomials. We observe that we can rewrite the expression as follows:\n\n$$x^5 + x + 1 = x^5 + x^4 + x^3 - x^4 - x^3 - x^2 + x^2 + x + 1$$\n\nNow, we can group the terms:\n\n$$x^5 + x^4 + x^3 = x^3(x^2 + x + 1)$$n\n$$-x^4 - x^3 - x^2 = -x^2(x^2 + x + 1)$$n\n$$x^2 + x + 1 = 1(x^2 + x + 1)$$\n\nCombining these, we get:\n\n$$x^5 + x + 1 = x^3(x^2 + x + 1) - x^2(x^2 + x + 1) + 1(x^2 + x + 1)$$n\n\nFactoring out the common term $(x^2 + x + 1)$, we have:\n\n$$x^5 + x + 1 = (x^2 + x + 1)(x^3 - x^2 + 1)$$\n\nTo check if these factors are irreducible over the integers:\n1. For $x^2 + x + 1$, the discriminant is $D = 1^2 - 4(1)(1) = -3$. Since $D < 0$, the polynomial is irreducible over the real numbers (and thus over the integers).\n2. For $x^3 - x^2 + 1$, we test for rational roots using the Rational Root Theorem. The possible rational roots are $\\pm 1$. Substituting these into the polynomial:\n   - For $x = 1$: $1^3 - 1^2 + 1 = 1 \\neq 0$.\n   - For $x = -1$: $(-1)^3 - (-1)^2 + 1 = -1 - 1 + 1 = -1 \\neq 0$.\nSince there are no rational roots and the polynomial is of degree 3, $x^3 - x^2 + 1$ is irreducible over the integers.\n\nThus, the factorization is complete.",
+      "answer": "(x^2+x+1)(x^3-x^2+1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is identical to the reference answer, differing only in the use of LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Let $AC = BC = a$ be the sides of the isosceles triangle $ABC$. Let $\\alpha = \\angle CAB = \\angle CBA$ be the base angles of the triangle. Then the vertex angle $\\angle ACB = 180^\bullet - 2\\alpha$. \n\nIn the isosceles triangle $ABC$, the median $CC_1$ to the base $AB$ is also the altitude to $AB$. Let $h = CC_1$. From the right triangle $ACC_1$, we have:\n$h = a \\sin \\alpha$\n$AC = a = \\frac{h}{\\sin \\alpha}$\n$C_1A = C_1B = a \\cos \\alpha$\nThe length of the base $AB$ is $c = 2a \\cos \\alpha = \\frac{2h}{\\tan \\alpha}$.\n\nThe formula for the length of the angle bisector $AA_1$ of $\\angle A$ is given by:\n$AA_1 = \\frac{2bc \\cos(A/2)}{b+c}$\nwhere $b = AC = a$ and $c = AB = 2a \\cos \\alpha$. The angle $A = \\alpha$.\nSubstituting these values into the formula:\n$AA_1 = \\frac{2 \\cdot a \\cdot 2a \\cos \\alpha \\cdot \\cos(\\alpha/2)}{a + 2a \\cos \\alpha} = \\frac{4a \\cos \\alpha \\cos(\\alpha/2)}{1 + 2 \\cos \\alpha}$\n\nWe are given that $AA_1 = 2CC_1$. Substituting the expressions for $AA_1$ and $CC_1$:\n$\\frac{4a \\cos \\alpha \\cos(\\alpha/2)}{1 + 2 \\cos \\alpha} = 2(a \\sin \\alpha)$\nDividing both sides by $2a$ (since $a \\neq 0$):\n$\\frac{2 \\cos \\alpha \\cos(\\alpha/2)}{1 + 2 \\cos \\alpha} = \\sin \\alpha$\n$2 \\cos \\alpha \\cos(\\alpha/2) = \\sin \\alpha + 2 \\sin \\alpha \\cos \\alpha$\n$2 \\cos \\alpha \\cos(\\alpha/2) = \\sin \\alpha + \\sin(2\\alpha)$\nUsing the identity $\\sin \\alpha = 2 \\sin(\\alpha/2) \\cos(\\alpha/2)$:\n$2 \\cos \\alpha \\cos(\\alpha/2) = 2 \\sin(\\alpha/2) \\cos(\\alpha/2) + 2 \\sin \\alpha \\cos \\alpha$\nDividing by $2 \\cos(\\alpha/2)$ (since $\\alpha/2 \\neq 90^\\circ$):\n$\\cos \\alpha = \\sin(\\alpha/2) + \\sin \\alpha \\frac{\\cos \\alpha}{\\cos(\\alpha/2)}$\n$\\cos \\alpha = \\sin(\\alpha/2) + 2 \\sin(\\alpha/2) \\cos \\alpha \\frac{\\cos \\alpha}{\\cos(\\alpha/2)}$ (This doesn't seem to simplify well, let's go back.)\n\nFrom $2 \\cos \\alpha \\cos(\\alpha/2) = \\sin \\alpha (1 + 2 \\cos \\alpha)$:\n$\\cos \\alpha \\cos(\\alpha/2) = \\sin(\\alpha/2) \\cos(\\alpha/2) + 2 \\sin(\\alpha/2) \\cos(\\alpha/2) \frac{\\cos \\alpha}{1}$\n$\\cos \\alpha \\cos(\\alpha/2) - 2 \\sin(\\alpha/2) \\cos(\\alpha/2) \\cos \\alpha = \\sin(\\alpha/2) \\cos(\\alpha/2)$\n$\\cos \\alpha (1 - 2 \\sin(\\alpha/2)) = \\sin(\\alpha/2)$\nLet $x = \\sin(\\alpha/2)$. Using $\\cos \\alpha = 1 - 2x^2$:\n$(1 - 2x^2)(1 - 2x) = x$\n$1 - 2x - 2x^2 + 4x^3 = x$\n$4x^3 - 2x^2 - 3x + 1 = 0$\nOne root is $x = 1$ (which implies $\\alpha = 180^\\circ$, impossible). Factoring out $(x-1)$: \n$(x-1)(4x^2 + 2x - 1) = 0$\nThe valid root for $0 < x < \\frac{\\sqrt{2}}{2}$ is $x = \\frac{-2 + \\sqrt{20}}{8} = \\frac{\\sqrt{5}-1}{4}$.\nThis means $\\sin(\\alpha/2) = \\frac{\\sqrt{5}-1}{4}$, so $\\alpha/2 = 18^\\circ$, which gives $\\alpha = 36^\\circ$.\nThe angle $\\angle ACB = 180^\\circ - 2\\alpha = 180^\\circ - 72^\\circ = 108^\\circ$.\n",
+      "answer": "108^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer provides the numerical measure of the angle requested in the reference answer. Both are mathematically equivalent in the context of a geometry problem."
+      }
+    }
+  ]
+}

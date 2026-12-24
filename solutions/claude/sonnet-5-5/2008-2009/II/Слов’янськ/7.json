@@ -1,0 +1,45 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#1",
+      "solution": "Vertices of rectangle MBAK go in order M, B, A, K. MB is vertical (x=-2) with length |6-3|=3. BA is horizontal (y=6) with length |6-(-2)|=8, so angle B is right. Then K = M + (A - B) = (-2+8; 3+0) = (6;3). Check: AK is vertical x=6, KM is horizontal y=3, so MBAK is a rectangle. Area = MB·BA = 3·8 = 24.",
+      "answer": "K(6;3), S=24",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives K = (6;3) and area S = 24, which are the same values as the reference answer (K = (6;3), S_{MBAK} = 24 square units). The notation is shorter, but the meaning is identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#2",
+      "solution": "Припускаємо, що білка біжить від дупла до горіха без ноші, а назад — з горіхом, по тому самому шляху. Нехай відстань до горіха дорівнює d м, а весь час t = 20 хв = 1200 с. Тоді d/5 + d/3 = 1200, звідки 8d/15 = 1200 і d = 2250 м. Загальна відстань, яку пробігає білка, дорівнює 2d = 4500 м.",
+      "answer": "4500 м (тобто 2250 м до горіха і 2250 м назад)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's final answer is 4500 m, identical to the reference. The parenthetical (2250 m there and 2250 m back) is consistent with the total and does not change the result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#3",
+      "solution": "Нехай E, G, F — множини учнів, що вивчають англійську, німецьку, французьку. Дано |E|=28, |G|=30, |F|=42, |E∩G|=8, |E∩F|=10, |G∩F|=5, |E∩G∩F|=3.\n\nТільки дві мови (без третьої): E і G: 8−3=5; E і F: 10−3=7; G і F: 5−3=2.\n\nЛише англійську: 28−5−7−3=13.\nЛише німецьку: 30−5−2−3=20.\nЛише французьку: 42−7−2−3=30.\n\nУсього вивчають хоча б одну мову: 13+20+30+5+7+2+3=80 (перевірка за формулою включень-виключень: 28+30+42−8−10−5+3=80).\n\nНе вивчають жодної: 100−80=20.",
+      "answer": "Лише англійську: 13; лише німецьку: 20; лише французьку: 30; жодної мови не вивчають: 20 учнів.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer gives the same four values as the reference: 13 study only English, 20 only German, 30 only French, and 20 study no language. Only the wording differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#5",
+      "solution": "Програє той, хто бере останній олівець. Тому позиція з 1 олівцем програшна для того, хто ходить: він мусить взяти останній. Позиції з 2, 3, 4 олівцями виграшні: беремо 1, 2, 3 відповідно і залишаємо 1. Позиція з 5 олівцями програшна, бо будь-який хід (1–3) залишає 4, 3 або 2 олівці, тобто виграшну позицію для суперника. Узагалі програшні позиції — ті, де кількість олівців n ≡ 1 (mod 4): 1, 5, 9, 13, 17. Із такої позиції будь-який хід дає n ≢ 1 (mod 4), а з n ≢ 1 (mod 4) можна взяти (n−1) mod 4 ∈ {1,2,3} олівців і повернути до n ≡ 1 (mod 4).\n\nМаємо 18 ≡ 2 (mod 4), тож перший бере 1 олівець, залишається 17 ≡ 1 (mod 4). Далі, якщо суперник бере k олівців (k = 1, 2, 3), перший бере 4−k. Після кожної пари ходів залишається 13, 9, 5, 1 олівець. Коли залишається 1, ходить другий і мусить взяти останній олівець, тобто програє. Перший виграє.",
+      "answer": "Перший бере 1 олівець, а далі щоразу доповнює хід суперника до 4 (залишаючи кількість олівців, що дає остачу 1 при діленні на 4: 13, 9, 5, 1). Тоді суперник змушений узяти останній олівець.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same strategy: the first player takes 1 pencil first, then always complements the opponent's move to 4 (opponent 1 → 3, 2 → 2, 3 → 1). The student's remark about leaving 13, 9, 5, 1 pencils is consistent with this and just describes the invariant (remainder 1 mod 4), so the answers are equivalent."
+      }
+    }
+  ]
+}

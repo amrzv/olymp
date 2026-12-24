@@ -1,0 +1,55 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "Reading note: the printed last term $+(-2)^n$ contradicts the sign pattern for every $n$. I treated it as a typo for $-(-2)^n$, which continues the pattern. Read literally as $(-2)^n$, the equation would give $n=4020$ instead.\n\nThe signs alternate as $-2^0,+2^1,-2^2,+2^3,\\dots$, so the term with exponent $k$ is $(-1)^{k+1}2^k=-(-2)^k$. Hence\n$$L=-\\sum_{k=0}^{n}(-2)^k=-\\frac{1-(-2)^{n+1}}{1-(-2)}=\\frac{(-2)^{n+1}-1}{3}.$$\n\nThe right side is a geometric sum:\n$$R=\\sum_{k=0}^{2010}4^k=\\frac{4^{2011}-1}{3}.$$\n\nSo $L=R$ holds exactly when $(-2)^{n+1}=4^{2011}=2^{4022}$. This requires $n+1$ to be even and $2^{n+1}=2^{4022}$, which gives the unique value $n=4021$.\n\nCheck by pairing: $-2^{2j}+2^{2j+1}=2^{2j}=4^j$.\n- For $n=2m+1$ (odd), $L=4^0+4^1+\\dots+4^m$. This equals $R$ only for $m=2010$, i.e. $n=4021$.\n- For $n=2m$ (even), $L=\\frac{4^m-1}{3}-4^m<0<R$, so there is no solution.",
+      "answer": "$n=4021$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state n = 4021; they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "Пофарбовані шари — це концентричні оболонки. Шар із зовнішньою стороною n складається з усіх кубиків куба $n\\times n\\times n$, крім внутрішнього куба $(n-2)\\times(n-2)\\times(n-2)$. Тому в ньому $n^3-(n-2)^3$ кубиків.\n\nЗовнішні сторони шарів дорівнюють $11, 9, 7, 5, 3$, а в самому центрі залишається один кубик $1\\times1\\times1$. Кольори чергуються: Ж, Б, Ж, Б, Ж, Б.\n\nКількість кубиків у шарах:\n- $11^3-9^3=1331-729=602$ — жовтий;\n- $9^3-7^3=729-343=386$ — блакитний;\n- $7^3-5^3=343-125=218$ — жовтий;\n- $5^3-3^3=125-27=98$ — блакитний;\n- $3^3-1^3=27-1=26$ — жовтий;\n- $1^3=1$ — центральний кубик, блакитний.\n\nЖовтих: $602+218+26=846$.\nБлакитних: $386+98+1=485$.\n\nПеревірка: $846+485=1331=11^3$.",
+      "answer": "Жовтих кубиків: 846; блакитних кубиків: 485.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 485 blue and 846 yellow cubes; only the order of presentation differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "**All variables are positive.** If $x=0$, the first equation becomes $1=0$. Likewise $y=0$ contradicts the second equation and $z=0$ contradicts the third. Hence $x,y,z>0$.\n\n**Rewriting the system.** Each equation can be solved for a square:\n$$x^2=(xy)^2-xy+1,\\quad y^2=(yz)^2-yz+1,\\quad z^2=(zx)^2-zx+1.$$\nPut $a=xy$, $b=yz$, $c=zx$, all positive. Then $abc=(xyz)^2=x^2y^2z^2$.\n\nMultiplying the three equations gives\n$$abc=(a^2-a+1)(b^2-b+1)(c^2-c+1).$$\n\n**Comparing the factors.** For every $t>0$,\n$$t^2-t+1-t=(t-1)^2\\ge 0,$$\nso $t^2-t+1\\ge t>0$, with equality only when $t=1$.\n\nThe right-hand side is a product of three positive factors, each at least the corresponding factor $a$, $b$, $c$ on the left. Therefore\n$$(a^2-a+1)(b^2-b+1)(c^2-c+1)\\ge abc,$$\nwith equality exactly when $a=b=c=1$. Equality does hold, so $a=b=c=1$.\n\n**Recovering $x,y,z$.** From $x^2=a^2-a+1=1$ and similarly for $y$ and $z$, we get $x^2=y^2=z^2=1$. Since the variables are positive, $x=y=z=1$.\n\n**Check.** Substituting $x=y=z=1$ into each equation gives $1+1=1+1$, which is true.\n\nThe only non-negative solution is $(1,1,1)$.",
+      "answer": "$(x,y,z)=(1,1,1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the single solution x=1, y=1, z=1; only the notation differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "Give every programmer a binary word of length k, where k is the number of rounds. In each round label one team 0 and the other 1; the i-th letter is the team the programmer was in during round i. Two programmers were in different teams in some round exactly when their words differ. So the requirement is that all 2010 words are distinct.\n\nLower bound. There are only 2^k binary words of length k, so we need 2^k \\ge 2010. Since 2^{10}=1024<2010, this forces k \\ge 11.\n\nConstruction with 11 rounds (2^{11}=2048 \\ge 2010).\n1. Split all 2048 binary words of length 11 into 1024 complementary pairs \\{v,\\bar v\\}, where \\bar v is v with every bit flipped.\n2. Choose any 1005 of these pairs, for example v = binary representation of j and \\bar v for j=0,1,\\dots,1004. This gives 2010 distinct words; give one to each programmer.\n3. In round i, put the programmers whose i-th bit is 0 into one team and the rest into the other.\n\nEach complementary pair has exactly one word with bit 0 and one with bit 1 in every position. Hence each team in every round has exactly 1005 members, so the equal-size condition holds. Any two programmers have different words, so they differ in some position i and were in different teams in round i.\n\nTherefore the minimum number of rounds is 11.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer \"11 раундів\" means \"11 rounds\". The student answered 11, which is the same value."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "Here both $m,n>1$. (If $m=1$ were allowed, every pair $(1,n)$ would work trivially, because $n-1\\mid n^3-1$.)\\n\\nLet $d=mn-1\\ge 3$. Since $mn\\equiv 1 \\pmod d$, we have $m(n^3-1)=(mn)n^2-m\\equiv n^2-m \\pmod d$. Hence $d\\mid n^2-m$.\\n\\n1) Case $m>n^2$. Then $0<m-n^2<m<mn-1$, because $mn-1-m=m(n-1)-1\\ge 1$. So $d\\mid m-n^2$ is impossible.\\n\\n2) Case $m=n^2$. Then $mn-1=n^3-1$, which divides $n^3-1$. This gives $(m,n)=(k^2,k)$ with $k\\ge2$.\\n\\n3) Case $m<n^2$. Write $n^2-m=k(mn-1)$ with $k\\in\\mathbb N$. Then $n^2+k=m(kn+1)$, so $kn+1\\mid n^2+k$. Therefore $kn+1\\mid k(n^2+k)-n(kn+1)=k^2-n$.\\n- If $k^2<n$: $0<n-k^2<n<kn+1$, a contradiction.\\n- If $k^2>n$: $k^2-n\\ge kn+1$, so $k^2>kn$, i.e. $k\\ge n+1$. Then $(kn+1)-(n^2+k)=(n-1)(k-n-1)\\ge 0$, so $m=\\frac{n^2+k}{kn+1}\\le 1$. This contradicts $m>1$.\\n- If $k^2=n$: $m=\\frac{k^4+k}{k^3+1}=k$, giving $(m,n)=(k,k^2)$ with $k\\ge 2$.\\n\\nVerification: for $(k,k^2)$, $mn-1=k^3-1$ divides $n^3-1=k^6-1=(k^3-1)(k^3+1)$. For $(k^2,k)$, $mn-1=k^3-1=n^3-1$.\\n\\nSmall cases agree. For $n=4$ one gets $m\\in\\{2,16\\}$, and for $n=9$ one gets $m\\in\\{3,81\\}$ (excluding $m=1$).\\n\\nAnswer: $(m,n)=(k,k^2)$ or $(k^2,k)$, with $k\\ge 2$.",
+      "answer": "$(m,n)=(k,\\,k^2)$ and $(m,n)=(k^2,\\,k)$ for every integer $k\\ge 2$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the pairs (k, k^2) and (k^2, k) for natural numbers k > 1, which is the same as integers k ≥ 2. Only the language differs."
+      }
+    }
+  ]
+}

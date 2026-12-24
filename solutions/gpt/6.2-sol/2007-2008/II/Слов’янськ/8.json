@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Let \\(P\\) be the common point, and reflect \\(B\\) across the bisector of \\(\\angle A\\) to obtain \\(B'\\) on ray \\(AC\\). Then \\(AB'=AB\\) and \\(PB'=PB=PA\\). Hence the perpendicular bisector of \\(AB'\\) passes through \\(P\\) and is perpendicular to \\(AC\\), so it coincides with the altitude line from \\(B\\). Thus \\(BA=BB'\\), making \\(ABB'\\) equilateral. Since \\(B'\\) lies on ray \\(AC\\), we get \\(\\angle BAC=\\angle BAB'=60^\\circ\\). This value is attained in an equilateral triangle, where the three lines are medians.",
+      "answer": "\\(60^\\circ\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the same angle measure of 60°; the student leaves the label ∠A implicit."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "О 9:00 кут від хвилинної стрілки до годинної в напрямку їхнього руху дорівнює \\(270^\\circ\\). За хвилину хвилинна стрілка повертається на \\(6^\\circ\\), а годинна — на \\(0{,}5^\\circ\\). Отже, відставання зменшується на \\(5{,}5^\\circ\\) за хвилину й уперше стане нульовим через \\(\\frac{270}{5{,}5}=\\frac{540}{11}\\) хв.",
+      "answer": "\\(\\frac{540}{11}\\) хв",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "49 + 1/11 = 540/11, and both answers give the time in minutes."
+      }
+    }
+  ]
+}

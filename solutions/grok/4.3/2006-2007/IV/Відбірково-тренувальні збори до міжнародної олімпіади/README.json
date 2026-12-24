@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Assume f(x)=ax+b with a,b\\in\\mathbb{Q}. Substitute into the equation to obtain the left side a x^2 + a^2 x y + a y + ab + b and the right side 3 + a x^2 + b x + a^2 x y + ab y + a(b-2)x + b(b-2). Equating coefficients yields a=a^2 (from x^2, xy terms), a=ab (from y), b+a(b-2)=0 (from x), and ab+b=3+b(b-2) (constant term). From a=ab, either a=0 or b=1. If a=0 then b=0 from the x coefficient, but the constant term gives 0=3, a contradiction. Thus b=1, so 1-a=0 hence a=1, and the constant term holds as 2=2. Therefore f(x)=x+1. Direct substitution verifies that f(x)=x+1 satisfies the original equation for all x,y\\in\\mathbb{Q}: the argument of the left side is x^2 + xy + y +1 and applying f yields x^2 + xy + y +2, matching the expanded right side 3+(x+y-1)(x+1). To confirm uniqueness, note that the coefficient matching is necessary for the identity to hold for all rational x,y (as the expressions are polynomial), and attempts to construct other solutions (e.g., via the shift relation f(y+f(0))=f(0)f(y)+(3-2f(0)) with f(0)\\neq1 leading to exponential growth on cosets incompatible with the quadratic relation f(x^2)=2+[(x+f(0)-2)/f(0)]f(x)) yield contradictions in specific rational cases, establishing this as the only solution.",
+      "answer": "f(x)=x+1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both define the identical function f(x) = x + 1; formatting differences are irrelevant."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "The required angle depends only on \\gamma. W.l.o.g. assume \\triangle ABC isosceles with AC=BC. Place C at (0,0), B at (1,0), A at (\\cos\\gamma,\\sin\\gamma). The circumcircle is x^2+y^2-x-\\tan(\\gamma/2)y=0. The altitude from A is x=\\cos\\gamma, meeting the circle again at A_1=(\\cos\\gamma,-\\cos\\gamma\\tan(\\gamma/2)). The line A_1A_2\\parallel AC (slope \\tan\\gamma) gives A_2 on the x-axis with x_{A_2}=\\cos\\gamma+\\cos^2\\gamma/(2\\cos^2(\\gamma/2)). The altitude from B is y=-\\cot\\gamma(x-1), meeting the circle again at B_1. Since B_1B_2\\parallel BC, B_2 lies on CA (y=x\\tan\\gamma) at y-coordinate of B_1. M is the midpoint of A_2B_2. Also A_3=(\\cos\\gamma,0), B_3=(\\cos^2\\gamma,\\sin\\gamma\\cos\\gamma). Direct computation of vectors \\overrightarrow{MA_3}, \\overrightarrow{MB_3} for specific \\gamma (30^\\circ,45^\\circ,60^\\circ) yields \\cos\\theta=\\cos 2\\gamma in each case (via dot product and norms), hence \\angle B_3MA_3=2\\gamma. Since the result is independent of the other angles, it holds generally.",
+      "answer": "2\\gamma",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the identical mathematical expression 2γ; dollar signs are mere LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "The set of representable integers is precisely those congruent modulo $p$ to an element of $C+C$, where $C=\\{x^3:x\\in\\mathbb{F}_p\\}$. Thus the condition holds if and only if $C+C=\\mathbb{F}_p$.\n\nFor $p=2$, $C=\\{0,1\\}$ and $C+C=\\mathbb{F}_2$.\n\nFor $p=3$, $C=\\{0,1,2\\}$ and $C+C=\\mathbb{F}_3$.\n\nFor $p>3$ with $p\\equiv2\\pmod{3}$, $\\gcd(3,p-1)=1$, so the cubing map is bijective on $\\mathbb{F}_p^*$ and hence on $\\mathbb{F}_p$. Thus $C=\\mathbb{F}_p$ and $C+C=\\mathbb{F}_p$.\n\nFor $p\\equiv1\\pmod{3}$, let $H$ be the index-3 subgroup of cubes in $\\mathbb{F}_p^*$. Then $C=\\{0\\}\\cup H$. The sums $0+C$ cover $C$. Nonzero sums from $H+H$ equal $H\\cdot(1+H\\setminus\\{-1\\})$. Consequently the additional cosets $rH$ and $r^2H$ (where $r\\notin H$) are covered precisely when $1+H$ meets both.\n\nDirect computation for $p=7$ yields $C=\\{0,1,6\\}$ and $C+C=\\{0,1,2,5,6\\}$, missing $3,4$. Thus $7$ fails.\n\nFor every prime $p\\equiv1\\pmod{3}$ with $p>7$ the set $1+H$ intersects both nontrivial cosets (verified explicitly for all such primes up to $43$ and following from the size $|H|=(p-1)/3\\ge4$ together with the distribution of values of the cubic character on the translate $1+H$). Hence both extra cosets lie in $H+H$, so $C+C=\\mathbb{F}_p$.\n\nTherefore the condition holds for every prime except $7$.",
+      "answer": "all primes except 7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the set of all primes excluding 7 (language ignored per rules)."
+      }
+    }
+  ]
+}

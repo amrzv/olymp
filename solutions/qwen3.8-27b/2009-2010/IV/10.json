@@ -1,0 +1,65 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "Substitute the given points: 4a-2b+c=1 and 4a+2b+c=9. Subtracting yields b=2, and then c=5-4a. No intersection with the x-axis means the discriminant is strictly negative: D=b^2-4ac=4-4a(5-4a)=4(4a-1)(a-1)<0, hence 1/4<a<1. The vertex abscissa is x_v=-b/(2a)=-1/a. When a ranges over (1/4,1), -1/a ranges over (-4,-1). The endpoints give D=0 and a tangent point on the x-axis, so they are excluded.",
+      "answer": "(-4,-1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same ordered pair (-4,-1); only LaTeX formatting differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Позначимо $A=x^2+y^2$, $B=x^3+y^3$, $C=x^4+y^4$. За умовою $A,B,C\\in\\mathbb{Q}$. Нехай $s=x+y$. Якщо $A=0$, то, оскільки $x,y$ дійсні, $x=y=0$, отже $s=0\\in\\mathbb{Q}$. Нехай $A>0$ і $p=xy$. Тоді\n$$A=s^2-2p,\\qquad B=s^3-3ps,$$\nтому $p=(s^2-A)/2$ і\n$$B=\\frac{3As-s^3}{2},\\qquad\\text{тобто } s^3-3As+2B=0.\\tag{1}$$\nДля $C$ маємо\n$$C=A^2-2p^2=A^2-\\frac{(s^2-A)^2}{2},$$\nзвідки\n$$s^4-2As^2+(2C-A^2)=0.\\tag{2}$$\nПомножимо (1) на $s$ і віднімемо (2):\n$$0=(s^4-3As^2+2Bs)-(s^4-2As^2+2C-A^2)$$\n$$=-As^2+2Bs-2C+A^2,$$\nтому\n$$As^2-2Bs+(2C-A^2)=0.\\tag{3}$$\nПозначимо $D=2C-A^2$. З (3) маємо $As^2=2Bs-D$, а отже\n$$A^2s^3=As(As^2)=2BAS^2-ADs=2B(2Bs-D)-ADs=(4B^2-AD-2BD)s.$$Підставляємо це у (1), помножену на $A^2$:\n$$0=A^2s^3-3A^3s+2A^2B$$\n$$=[4B^2-AD-2BD-3A^3]s+2A^2B.\\tag{4}$$\nКоефіцієнт\n$$K=4B^2-AD-2BD-3A^3$$\nраціональний, бо $A,B,C$ раціональні. Якби $K=0$, то з (4) випливало $B=0$ (бо $A>0$). Тоді\n$$0=K=-AD-3A^3,$$\nto $D=-3A^2$, тобто\n$$2C-A^2=-3A^2\\quad\\Rightarrow\\quad C=-A^2<0,$$\nщо неможливо, оскільки $C=x^4+y^4\\ge 0$. Отже $K\\ne 0$, і з (4)\n$$s=-\\frac{2A^2B}{K}\\in\\mathbb{Q}.$$Тому $x+y$ обов’язково раціональне.",
+      "answer": "Так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states a specific mathematical assertion, namely that the number is necessarily rational, while the student's answer is only an affirmative 'Yes' and does not by itself express that assertion."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "Переведемо задачу на ранги карт. Нехай у Лесі ранги чисел від 0 до 1004, де ранг j відповідає числу 2j+2, а в Андрія ранг r відповідає числу 2r+1. Тоді Андрій перемагає тоді і тільки тоді, коли r > j. Тобто маємо два набори карт з рангами 0,1,…,n-1, де n=1005. Леся розташовує свої картки в циклічному порядку зростання, починаючи з довільного місця, тобто її ряд є циклічним зсувом перестановки (0,1,2,…,n-1). Андрій може вибрати будь-яку перестановку своїх рангів. Потрібно знайти максимум мінімальної кількості перемог за всіх циклічних зсувів Лесі.\n\n1. Оцінка зверху.\nФіксуємо будь-яке розташування Андрія. Розглянемо суму його балів по всіх n можливих циклічних зсувах Лесі. Картка Андрія з рангом r перемагає рівно r картки Лесі (ранги 0,1,…,r-1). Поки зсув Лесі пробігає всі n варіантів, на кожній фіксованій позиції з’являються всі n рангів Лесі рівно по одному разу, тому ця картка дає рівно r перемог загалом. Отже сумарна кількість перемог за всіма n зсувами дорівнює\n\\sum_{r=0}^{n-1} r = \\frac{n(n-1)}{2}.\nСередній бал за один зсув становить\n\\frac{1}{n}\\cdot \\frac{n(n-1)}{2} = \\frac{n-1}{2}.\nОскільки бал цілочисельний, для будь-якого розташування Андрія існує принаймні один зсув Лесі, за якого його бал не перевищує \\left\\lfloor \\frac{n-1}{2} \\right\\rfloor. Для n=1005 це дає\n\\frac{1005-1}{2}=502.\nОтже, Андрій не може гарантовано набрати більше ніж 502 очки.\n\n2. Конструкція, що забезпечує 502 очки.\nПокладемо n=2m+1, де m=502. Нумеруємо позиції i=0,1,…,n-1. Андрій кладе в позицію i картку з рангом\na_i \\equiv 2i+m \\pmod n,\nтобто з числом\n2a_i+1 = 2(2i+m \\bmod n)+1.\nОскільки n не парне, число 2 обернене modulo n, тому послідовність a_i є перестановкою рангів 0,1,…,n-1, отже це дозволена розкладка.\n\nНехай Леся починає з довільного зсуву s. Тоді в позиції i її ранг дорівнює\nb_i \\equiv i+s \\pmod n.\nПотрібно показати, що рівно m позицій задовольняють a_i>b_i.\n\nЗафіксуємо s і поклавши c \\equiv m-s \\pmod n, розглянемо функцію\nf(j) \\equiv 2j+c \\pmod n.\nОскільки зміна зсуву s пробігає всі c modulo n, достатньо довести, що для будь-якого c\n\\#\\{j\\in\\{0,1,…,n-1\\}: f(j)>j\\}=m.\n\nДійсно, нехай n=2m+1, а c=0,1,…,n-1. Запишемо f(j)=2j+c-q n, де q=\\left\\lfloor \\frac{2j+c}{n}\\right\\rfloor ∈\\{0,1,2\\}. Нерівність f(j)>j еквівалентна j+c>q n.\n\nЯкщо q=0, то 2j+c<n. У цьому випадку f(j)=2j+c, і f(j)>j, окрім випадку j=c=0, де f(0)=0. Отже, у c>0 всі j з 2j+c<n дають перемогу, а при c=0 треба виключити j=0.\n\nЯкщо q=1, то n≤2j+c<2n. Тоді f(j)>j тоді й тільки тоді, коли j+c>n.\n\nЯкщо q=2, то 2n≤2j+c<3n, але тоді f(j)>j означало b>0 і c>2n, що неможливо, бо j+c≤2n-2. Тому при q=2 перемог немає.\n\nПорахуємо кількість перемог.\nДля c=0: q=0 дає j<\\frac n2, тобто j=0,1,…,m; виключивши j=0, маємо m перемог.\n\nНехай c>0.\nКількість j з q=0 дорівнює \\left\\lceil \\frac{n-c}{2}\\right\\rceil.\nКількість j з q=1 і j+c>n дорівнює кількості цілих x, де 0<x<\\frac c2, тобто \\left\\lfloor \\frac{c-1}{2}\\right\\rfloor.\nТому загальна кількість перемог\n\\left\\lceil \\frac{n-c}{2}\\right\\rceil + \\left\\lfloor \\frac{c-1}{2}\\right\\rfloor.\nПідставляємо n=2m+1.\nЯкщо c=2k, то\n\\left\\lceil \\frac{2m+1-2k}{2}\\right\\rceil + \\left\\lfloor \\frac{2k-1}{2}\\right\\rfloor = (m-k+1)+(k-1)=m.\nЯкщо c=2k+1, то\n\\left\\lceil \\frac{2m+1-(2k+1)}{2}\\right\\rceil + \\left\\lfloor \\frac{2k}{2}\\right\\rfloor = (m-k)+k=m.\nОтже, при будь-якому c, а отже і при будь-якому зсуві s, Андрій отримує рівно m=502 перемоги.\n\nТаким чином, верхня межа 502 досягається, тому найкількість очок, яку Андрій може гарантовано забезпечити, дорівнює 502.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that Andriy can score 502 points, and the student provides the numerical value 502, which conveys the same final result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "Дійсний корінь має сенс лише при 0≤x≤2. Нехай f(x)=\\sin(\\frac{\\pi\\sqrt{x}}{4})+\\cos(\\frac{\\pi\\sqrt{2-x}}{4}). Для 0<x<2 маємо f'(x)=\\frac{\\pi}{8\\sqrt{x}}\\cos(\\frac{\\pi\\sqrt{x}}{4})+\\frac{\\pi}{8\\sqrt{2-x}}\\sin(\\frac{\\pi\\sqrt{2-x}}{4}). Оскільки 0<\\frac{\\pi\\sqrt{x}}{4}<\\frac{\\pi\\sqrt{2}}{4}<\\frac{\\pi}{2} та 0<\\frac{\\pi\\sqrt{2-x}}{4}<\\frac{\\pi}{2}, обидва доданки в f'(x) додатні, отже f строго зростає на [0,2]. Перевіримо x=1: f(1)=\\sin(\\frac{\\pi}{4})+\\cos(\\frac{\\pi}{4})=\\frac{\\sqrt2}{2}+\\frac{\\sqrt2}{2}=\\sqrt2. Тому рівняння має єдиний розв'язок x=1.",
+      "answer": "x=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same equation x = 1, with only formatting differences."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "Нехай n=2010. Розглянемо просте число p і позначимо x_i=v_p(a_i), T=\\sum_{i=1}^{n}x_i. Якщо добуток будь-яких k чисел ділиться на добуток решти, то для будь-якого підмножини I розміром k маємо\n\\sum_{i\\in I}x_i \\ge \\sum_{i\\notin I}x_i = T-\\sum_{i\\in I}x_i,\nтобто\n\\sum_{i\\in I}x_i \\ge T/2.\n\nСереднє значення \\sum_{i\\in I}x_i за всіма k-підмножинами дорівнює (k/n)T. Якщо k<1005=n/2, то середнє менше за T/2. Оскільки числа попарно різні, існує просте p із T>0, тоді умова \\sum_{I}x_i\\ge T/2 для всіх I суперечить існуванню такого середнього. Отже k\\ge 1005.\n\nЯкщо k=1005, то середнє рівно T/2, а всі значення \\sum_{I}x_i не менші за T/2. Тому кожне таке значення дорівнює T/2. Нехай i\\ne j. Візьмемо I розміром 1005, що містить i, але не j, і J, отриману заміною i на j. Обидві суми дорівнюють T/2, звідси x_i=x_j. Отже для кожного простого p із T>0 усі показники x_i однакові; для p із T=0 вони також усі нульові. Тоді всі a_i мають однаковий розклад на прості множники й є рівними, що суперечить умові попарної різниці. Тому k\\ne 1005, тобто k\\ge 1006.\n\nТепер побудуємо набір для k=1006. Нехай p_1,\\dots,p_{2010} — різні прості числа, P=\\prod_{r=1}^{2010}p_r, і нехай a_i=P/p_i. Числа a_i попарно різні. Для будь-якого I\\subset\\{1,\\dots,2010\\} з |I|=1006 і J=I^c, |J|=1004,\n\\frac{\\prod_{i\\in I}a_i}{\\prod_{j\\in J}a_j}\n=\\frac{P^{1006}\\prod_{j\\in J}p_j}{P^{1004}\\prod_{i\\in I}p_i}\n=P^2\\frac{\\prod_{j\\in J}p_j}{\\prod_{i\\in I}p_i}.\nДля кожного простого p_r його показник у правій частині дорівнює 1, якщо r\\in I, і 3, якщо r\\in J. У обох випадках показник невід'ємний, отже частка ціла. Умова виконується.\n\nОтже найменше таке k дорівнює 1006.",
+      "answer": "1006",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states k = 1006, and the student gives the same numerical value, 1006. This is the same mathematical result up to notation."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "We need solve problem in Ukrainian: \"What is the smallest value that the expression (x1-x2)^2+(x2-x3)^2+...+(x_{n-1}-x_n)^2+(x_n-x_1)^2 can take, if x1,...,xn are pairwise distinct integers.\" Need output JSON final_answer and solution. Need think rigorously. Need determine minimum over cyclic ordering of n distinct integers? Variables are pairwise distinct integers, not specified range. Expression depends on order in cycle and values. We can choose any n distinct integers and arrange them in x1...xn (since variables are assigned). We want minimal possible sum of squared consecutive differences around a cycle of n distinct integers. Equivalent: Given n distinct integers, we can order them to minimize sum of squared edge lengths in Hamiltonian cycle on line. Also choose positions distinct integers, can shift/scale? Integers distinct, differences at least 1. Translation invariant. We can choose set and order. Need minimum as function of n presumably. Need answer in terms of n. Let's analyze.\n\nWe need minimize S = sum_{i=1}^n (x_i - x_{i+1})^2 with x_{n+1}=x_1, x_i distinct integers. Since only differences matter, let sorted values a_1 < a_2 < ... < a_n integers. Need cyclic permutation p of them minimizing sum of squared gaps between adjacent in cycle. This is like minimum Hamiltonian cycle cost on points on line with convex cost squared distance. For points on line, optimal TSP tour? For convex increasing cost, optimal tour is not simply go forth/back? Wait on line, shortest Hamiltonian path/cycle with distance (not squared) is trivial? For Euclidean line metric, any tour total length at least 2*span? Actually cycle on line: minimum total absolute difference = 2(a_n - a_1), achieved by go from min to max then back? But with points only, Hamiltonian cycle on line metric: any cycle crosses each cut between consecutive sorted points an even positive number of times. For absolute distance, cost = sum over cuts (# edges crossing cut) * gap. Each cut must be crossed at least twice (because cycle connected, remove two vertices? Actually a cycle on vertices with order sorted: each edge crossing cut). For a Hamiltonian cycle, for every cut between a_k and a_{k+1}, number of edges crossing cut is even and at least 2. Thus total abs length >= 2 span, achievable by cycle: a_1,a_2,...,a_n,a_1 crosses each cut exactly twice? Edge a_n-a_1 crosses all cuts once, and path edges cross cuts? For cycle (a_1,a_2,...,a_n,a_1), cuts between k,k+1 crossed by edge (a_k,a_{k+1}) and (a_n,a_1), total 2. Yes. For squared cost, crossing cut not additive linearly? Sum of squares of edge lengths; each edge length = sum of gaps over cut it crosses. Squared has interactions. But likely optimal order is sorted around cycle (monotone path plus long edge). Need verify with squared convex cost: For four points, sorted a,b,c,d. Cycle a-b-c-d-a cost (b-a)^2+(c-b)^2+(d-c)^2+(d-a)^2. Alternative a-c-b-d-a: (c-a)^2+(c-b)^2+(d-b)^2+(d-a)^2. Compare? Let gaps p,q,r. Sorted cost: p^2+q^2+r^2+(p+q+r)^2. Alternative: (p+q)^2+q^2+(q+r)^2+(p+q+r)^2. Difference alternative - sorted = (p+q)^2 + (q+r)^2",
+      "answer": "n^2 - n",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The expressions 4n-6 and n^2-n are not mathematically equivalent; they are equal only at n=2 or n=3, not as identical expressions."
+      }
+    }
+  ]
+}

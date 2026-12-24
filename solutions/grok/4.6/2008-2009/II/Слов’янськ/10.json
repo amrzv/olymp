@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#3",
+      "solution": "From the given equations, expand\n\\[\n(x-1)^2+(y-1)^2+(z-1)^2=x^2+y^2+z^2-2(x+y+z)+3=3-2\\cdot3+3=0.\n\\]\nThe sum of squares of real numbers vanishes if and only if each square vanishes, hence\n\\[x-1=y-1=z-1=0,\\]\ni.e., the unique real solution is \\(x=y=z=1\\).",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the unique triple of values x=1, y=1, z=1; they differ only in notation (separate equations versus a coordinate tuple)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#4",
+      "solution": "Let \\(P(x)=x^2+px+q\\) with discriminant \\(D=p^2-4q>0\\). The equation under consideration is\n\\[P(x)+P(x+\\sqrt{D})=0.\\]\nExpanding the left-hand side yields the quadratic\n\\[2x^2+2(p+\\sqrt{D})x+(2q+D+p\\sqrt{D}).\\]\nSubstituting \\(q=(p^2-D)/4\\) into the constant term produces\n\\[2q+D+p\\sqrt{D}=\\frac{(p+\\sqrt{D})^2}{2}.\\]\nThus the equation may be rewritten as\n\\[2x^2+2(p+\\sqrt{D})x+\\frac{(p+\\sqrt{D})^2}{2}=0.\\]\nMultiplying through by 2 gives the equivalent equation\n\\[4x^2+4(p+\\sqrt{D})x+(p+\\sqrt{D})^2=0,\\]\nwhich is precisely\n\\[\\bigl(2x+p+\\sqrt{D}\\bigr)^2=0.\\]\nThis identity has a unique real solution\n\\[x=-\\frac{p+\\sqrt{D}}{2}\\]\n(of multiplicity two). Consequently the original equation always possesses exactly one real root.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states there is a unique root given by the expression x=-(p+sqrt(p^2-4q))/2, while the student answered the number 1. These denote different mathematical results."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#5",
+      "solution": "Кожен рядок таблиці строго зростає, тому елементи третього стовпчика $c_1<c_2<c_3<c_4<c_5$ (після впорядкування) задовольняють необхідну умову: для кожного $k=1,\\dots,5$ усі $2k$ чисел, що стоять ліворуч від найменших $k$ середніх елементів, менші за $c_k$. Серед чисел $1,\\dots,c_k-1$ рівно $k-1$ уже зайняті меншими середніми, отже\n\\[\nc_k-1-(k-1)\\ge 2k\\qquad\\Leftrightarrow\\qquad c_k\\ge 3k.\n\\]\nЗвідси\n\\[\nc_1+c_2+c_3+c_4+c_5\\ge 3+6+9+12+15=45.\n\\]\nРівність досягається на множині $\\{3,6,9,12,15\\}$. Для неї ліві позиції можна заповнити парами $(1,2)$, $(4,5)$, $(7,8)$, $(10,11)$, $(13,14)$, а праві — числами $16,\\dots,25$ (усі вони більші за $15$). Отримана таблиця\n\\[\n\\begin{array}{ccccc}\n1&2&3&16&17\\\\\n4&5&6&18&19\\\\\n7&8&9&20&21\\\\\n10&11&12&22&23\\\\\n13&14&15&24&25\n\\end{array}\n\\]\nвикористовує кожне число від $1$ до $25$ рівно один раз і має строго зростаючі рядки. Таким чином мінімальна сума дорівнює $45$.",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical number 45."
+      }
+    }
+  ]
+}

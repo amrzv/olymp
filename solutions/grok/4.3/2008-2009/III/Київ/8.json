@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#1",
+      "solution": "A three-digit number ABC has prime digit product A·B·C only if two digits are 1 and the third is a prime digit d ∈ {2,3,5,7}. The possible numbers are therefore 11d, 1d1 and d11. Checking primality of each number and its reverse yields the valid triples (113,311), (131), (151) and (311,113). Among these the largest number is 311 (prime, reverse 113 prime, digit product 3 prime).",
+      "answer": "311",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical (311)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#3",
+      "solution": "The concatenated number N satisfies N ≡ ∑_{k=1}^{2009} k² (mod 9), since 10 ≡ 1 (mod 9) and the sum of all digits in the squares equals ∑ k² (mod 9). Now, ∑ k² (mod 9) is computed by noting that squares modulo 9 repeat every 9 terms with sum 24 ≡ 6 (mod 9). There are 223 full cycles up to 2007 (223 ≡ 7 (mod 9), so 223 × 6 ≡ 42 ≡ 6 (mod 9)), plus 2008 ≡ 1 (sq ≡ 1) and 2009 ≡ 2 (sq ≡ 4), adding 5, for total ≡ 11 ≡ 2 (mod 9). Quadratic residues modulo 9 are 0,1,4,7; 2 is impossible. Thus N cannot be a square for any ordering.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both indicate a negative response ('cannot'/'no') to a possibility question."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#4",
+      "solution": "Розглянемо стратегію другого гравця, що використовує центральну симетрію (обертання на 180° навколо центру квадрата). Усі 112 одиничних відрізків розбиваються на 56 пар {e, rot(e)}, де rot — обертання, причому e ≠ rot(e) для всіх e. Другий гравець завжди відповідає на хід першого гравця e ходом rot(e), якщо це можливо; якщо ж на його ході існує клітинка з трьома зафарбованими сторонами, він зафарбовує четверту і перемагає.\n\nПісля кожного ходу другого гравця зафарбована множина ребер інваріантна відносно rot, отже кількість зафарбованих ребер у кожній клітинці дорівнює кількості у її образі. Зокрема, перед ходом першого гравця (після відповіді другого) жодна клітинка не може мати рівно три зафарбовані сторони: інакше другий гравець уже завершив би таку клітинку на попередньому ході. Тому перший гравець не може завершити клітинку (поставити четверте ребро).\n\nЯкщо хід першого гравця переводить якусь клітинку S у стан із трьома зафарбованими сторонами, то за симетрією клітинка rot(S) також переходить у стан із трьома сторонами. Тоді другий гравець завершує одну з цих клітинок і перемагає. Якщо ж хід не створює загрози, другий гравець відповідає rot(e) і зберігає симетрію.\n\nТаким чином, перший гравець ніколи не може завершити клітинку на своєму ході, а будь-яке створення загрози дозволяє другому гравцю негайно перемогти. Гра триває доти, доки не вичерпаються безпечні ходи; перший гравець буде змушений створити загрозу, після чого другий завершує клітинку. Отже, за правильної гри другий гравець перемагає.",
+      "answer": "другий гравець",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the second mover/player in a game context."
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/9.md#1",
+      "solution": "Compare terms with indices of the same parity. For even indices: $a_{2k+2}-a_{2k}=\\frac1{2k+1}-\\frac1{2k+2}>0$, so $a_2<a_4<\\ldots<a_{2010}$. For odd indices: $a_{2k+1}-a_{2k-1}=-\\frac1{2k}+\\frac1{2k+1}<0$, so $a_1>a_3>\\ldots>a_{2009}$. Also $a_{2010}=a_{2009}-\\frac1{2010}<a_{2009}$, so the largest even-indexed term is smaller than the smallest odd-indexed term.\n\nHence the increasing order is\n$$a_2<a_4<\\ldots<a_{2010}<a_{2009}<a_{2007}<\\ldots<a_3<a_1.$$\nThe first 1005 places are occupied by $a_2,a_4,\\ldots,a_{2010}$, with $a_{2m}$ in place $m$. So place 1000 holds $a_{2000}$.\n\nPlaces $1006,\\ldots,2010$ are occupied by $a_{2009},a_{2007},\\ldots,a_1$: place $1005+k$ holds $a_{2011-2k}$ (check: $k=1$ gives $a_{2009}$, $k=1005$ gives $a_1$). For place 2000 we have $k=995$, which gives $a_{2011-1990}=a_{21}$.\n\nAnswer: 1) $a_{2000}=1-\\frac12+\\frac13-\\ldots-\\frac1{2000}$; 2) $a_{21}=1-\\frac12+\\frac13-\\ldots+\\frac1{21}$.",
+      "answer": "1) $a_{2000}=1-\\frac12+\\frac13-\\frac14+\\ldots+\\frac1{1999}-\\frac1{2000}$; 2) $a_{21}=1-\\frac12+\\frac13-\\ldots-\\frac1{20}+\\frac1{21}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student names the same two terms as the reference, a_{2000} and a_{21}; the added explicit alternating-sum expressions only spell out those terms and do not change the answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#2",
+      "solution": "The answer is no; here is a counterexample.\n\nTake $P(x)=-2x-1$, $Q(x)=x^2$, $R(x)=(2x+1)^2$. Both $Q$ and $R$ are polynomials taking only non-negative values.\n\nFor every $x\\ge 0$: $\\sqrt{Q(x)}=|x|=x$, $\\sqrt{R(x)}=|2x+1|=2x+1$, so $Q(x)+\\sqrt{R(x)}=x^2+2x+1=(x+1)^2$ and $\\sqrt{Q(x)+\\sqrt{R(x)}}=x+1$. Hence\n$$P(x)+\\sqrt{Q(x)}+\\sqrt{Q(x)+\\sqrt{R(x)}}=-2x-1+x+(x+1)=0.$$\nSo every $x\\ge 0$ is a root, and the equation has infinitely many roots.\n\nFor $x=-1$: $P(-1)=1$, $\\sqrt{Q(-1)}=1$, $\\sqrt{R(-1)}=1$, so the left-hand side equals $1+1+\\sqrt{2}\\ne 0$. Thus $x=-1$ is not a root.\n\n(An even simpler example: $P(x)=-2x$, $Q(x)=x^2$, $R(x)=0$; the equation becomes $-2x+2|x|=0$, which holds exactly for $x\\ge 0$.)\n\nTherefore it does not follow that every real number is a root.",
+      "answer": "Ні, не випливає (No, it does not follow).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says 'Not necessarily' and the student says 'No, it does not follow'; both give the same negative answer to whether the conclusion must hold."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#5",
+      "solution": "Нехай опуклий багатокутник має n вершин. Кожен його внутрішній кут менший за 180° і є цілим числом градусів, тому не перевищує 179°. Сума внутрішніх кутів дорівнює 180°(n−2), отже\n180(n−2) ≤ 179n, звідки n ≤ 360.\n(Еквівалентно: кожен зовнішній кут не менший за 1°, а сума зовнішніх кутів дорівнює 360°.)\n\nПриклад: правильний 360-кутник має всі кути по 180°·358/360 = 179°, тобто цілі. Отже, максимальна кількість вершин дорівнює 360.",
+      "answer": "360",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 360."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#6",
+      "solution": "By the angle bisector theorem, $\\frac{AB}{AC}=\\frac{BL}{LC}=\\frac12$. Put $AB=c$, $AC=2c$.\n\nSince $AD$ bisects angle $A$, $D$ is the midpoint of arc $BC$ not containing $A$, so $DB=DC$.\n\nLet $N$ be the foot of the perpendicular from $D$ to line $AB$. Because $D$ lies on the bisector of angle $A$, the right triangles $ADN$ and $ADM$ are congruent (common hypotenuse, equal acute angles), so $DN=DM$ and $AN=AM$. Then the right triangles $DNB$ and $DMC$ are congruent (hypotenuses $DB=DC$, legs $DN=DM$), hence $BN=CM$.\n\nPosition of the feet: $ABDC$ is cyclic, so $\\angle ABD+\\angle ACD=180^\\circ$. Also $\\angle ABD=\\angle B+\\frac{\\angle A}{2}$ and $\\angle ACD=\\angle C+\\frac{\\angle A}{2}$, and $AC>AB$ gives $\\angle B>\\angle C$. Therefore $\\angle ACD<90^\\circ<\\angle ABD$, so $M$ lies inside segment $AC$ and $N$ lies on the extension of $AB$ beyond $B$.\n\nThus $AM=AC-CM$ and $AN=AB+BN=AB+CM$. From $AM=AN$ we get $CM=\\frac{AC-AB}{2}=\\frac{c}{2}$ and $AM=\\frac{AC+AB}{2}=\\frac{3c}{2}$.\n\nHence $\\frac{AM}{MC}=3$.\n\nCheck: for $AB=2$, $AC=BC=4$ (an acute triangle) with $A=(0,0)$, $C=(4,0)$, one finds $D=(3,\\tfrac{3\\sqrt{15}}{5})$, so $M=(3,0)$, $AM=3$, $MC=1$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives the ratio AM/MC = 3 and the student's answer is 3, the same value."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#7",
+      "solution": "Place the centres of the unit cubes at the lattice points $(x,y,z)$ with $x,y,z\\in\\{1,\\dots,n\\}$.\n\n**Counting the interesting lines.** A line through at least two centres has a primitive integer direction vector $(a,b,c)$, and the lattice points on it are $P+t(a,b,c)$, $t\\in\\mathbb Z$. Since the cube is convex, those lying in the cube correspond to consecutive values of $t$. If there are exactly $n$ of them, the first and the last differ by $(n-1)(a,b,c)$, while each coordinate can change by at most $n-1$. Hence $a,b,c\\in\\{-1,0,1\\}$, and every coordinate with a nonzero direction component runs through all values $1,\\dots,n$. Conversely, every such line contains exactly $n$ centres. So the interesting lines are:\n\n1. lines parallel to an edge: $3n^2$;\n2. diagonals of the $n\\times n$ layers parallel to the faces: $3\\cdot n\\cdot 2=6n$;\n3. space diagonals of the cube: $4$.\n\nThe total is $N=3n^2+6n+4=3(n+1)^2+1$. (Check: for $n=2$ this gives $28=\\binom{8}{2}$.)\n\n**$N$ is not a power of 2.**\n\n- If $n$ is odd, then $n+1$ is even, so $N$ is odd and $N>1$; it is not a power of $2$.\n- If $n$ is even, then $n+1$ is odd, so $(n+1)^2\\equiv 1\\pmod 8$ and $N\\equiv 4\\pmod 8$. Thus $N$ is divisible by $4$ but not by $8$, and $N>4$; it is not a power of $2$.\n\nTherefore no value $n>1$ makes the number of interesting lines a power of $2$.",
+      "answer": "No, such $n$ does not exist: the number of interesting lines is $3(n+1)^2+1$, which is never a power of $2$ for $n>1$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the desired cube does not exist; the student says no such n (cube size) exists. Both state non-existence, so the meaning is the same."
+      }
+    }
+  ]
+}

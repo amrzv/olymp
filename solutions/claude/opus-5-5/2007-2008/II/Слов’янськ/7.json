@@ -1,0 +1,55 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "Each percentage change multiplies the current price by a factor.\n\n1) After the 5% increase: $1.5\\cdot1.05=1.575$ UAH.\n\n2) After the 6% increase: $1.575\\cdot1.06=1.6695$ UAH. The total increase so far is $0.1695$ UAH.\n\n3) After the 11% decrease: $1.6695\\cdot0.89=1.6695-0.183645=1.485855$ UAH.\n\nThe 11% decrease is taken from the larger price $1.6695$ UAH. So it removes $0.183645$ UAH, which is more than the $0.1695$ UAH that was added.\n\nOverall the price was multiplied by $1.05\\cdot1.06\\cdot0.89=0.99057$, so it fell by $0.943\\%$.\n\nIn hryvnias: $1.5-1.485855=0.014145\\approx0.014$ UAH, which is about 1.4 kopecks.\n\nRounded to kopecks, the price went from $1.50$ UAH to about $1.49$ UAH. The result is the same if the price is rounded to kopecks after each step: $1.575\\to1.58$, then $1.6748\\to1.67$, then $1.4863\\to1.49$.\n\nTherefore the price did change: the loaf became cheaper.",
+      "answer": "Yes, the price changed: it decreased. The new price is $1.5\\cdot1.05\\cdot1.06\\cdot0.89=1.485855\\approx1.49$ UAH, about $0.014$ UAH (≈1.4 kopecks, ≈0.94%) less than before.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer says the price changed and decreased. The student's answer says the same, that it changed and decreased, and its extra numeric detail is consistent with a decrease."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "Numbers that leave remainder 3 when divided by 8 have the form $n = 8k + 3$, where $k$ is a non-negative integer. We need $100 \\le 8k + 3 \\le 999$.\n\nFrom $8k \\ge 97$ we get $k \\ge 13$, since $k$ is an integer.\n\nFrom $8k \\le 996$ we get $k \\le 124$.\n\nSo $k = 13, 14, \\dots, 124$, which gives $124 - 13 + 1 = 112$ values.\n\nThe smallest such number is $8\\cdot 13 + 3 = 107$ and the largest is $8\\cdot 124 + 3 = 995$.\n\nTherefore there are 112 such numbers.",
+      "answer": "112",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 112, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Позначимо через A, N, F множини учнів, які вивчають англійську, німецьку та французьку мову. Тоді |A|=28, |N|=30, |F|=42, |A∩N|=8, |A∩F|=10, |N∩F|=5, |A∩N∩F|=3. Числа для пар мов включають і тих 3 учнів, які вивчають усі три мови.\n\nРівно дві мови вивчають:\n- англійську й німецьку (без французької): 8−3=5;\n- англійську й французьку (без німецької): 10−3=7;\n- німецьку й французьку (без англійської): 5−3=2.\n\nЛише одну мову вивчають:\n- лише англійську: 28−5−7−3=13;\n- лише німецьку: 30−5−2−3=20;\n- лише французьку: 42−7−2−3=30.\n\nХоча б одну мову вивчають 13+20+30+5+7+2+3=80 учнів. Це збігається з формулою включень-виключень: 28+30+42−8−10−5+3=80.\n\nОтже, жодної мови не вивчають 100−80=20 учнів.",
+      "answer": "Лише англійську — 13, лише німецьку — 20, лише французьку — 30; жодної мови не вивчають 20 учнів.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same counts: 13 study only English, 20 only German, 30 only French, and 20 study no language."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "Let x be the number of problems solved correctly and y the number solved incorrectly. Problems that were not attempted give 0 points, so the score gives 8x - 5y = 13. The attempted problems satisfy x + y \\le 20, with x, y \\ge 0 integers.\n\nReduce the score equation modulo 5. Since 8 \\equiv 3 and 13 \\equiv 3 \\pmod 5, we get 3x \\equiv 3 \\pmod 5, so x \\equiv 1 \\pmod 5. Then y = \\frac{8x - 13}{5}.\n\n- If x = 1, then y = -1, which is impossible.\n- If x = 6, then y = 7, giving x + y = 13 \\le 20. This works.\n- If x \\ge 11, then y \\ge 15 and x + y \\ge 26 > 20, which is impossible.\n\nSo the only solution is x = 6, y = 7. Check: 6\\cdot 8 - 7\\cdot 5 = 48 - 35 = 13.\n\nThe student attempted 6 + 7 = 13 problems and did not attempt the other 7.",
+      "answer": "13",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference's main result is that the student attempted 13 problems; the 6 correct and 7 incorrect split appears to be supporting detail. The student's answer of 13 matches that count. This judgment assumes the question asked only for the number of attempted problems, since the problem statement was not provided."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "Rewrite the equation as $ax-x=a+1$, that is, $(a-1)x=a+1$.\n\nCase $a=1$: the equation becomes $0\\cdot x=2$. It has no roots.\n\nCase $a\\ge 2$: the equation has the unique root\n$$x=\\frac{a+1}{a-1}=1+\\frac{2}{a-1}.$$\nAn even root must be an integer. So $a-1$ must divide $2$, which gives $a-1\\in\\{1,2\\}$.\n\n- If $a=2$, then $x=3$, which is odd.\n- If $a=3$, then $x=2$, which is even. Check: $3\\cdot 2=6=3+2+1$.\n\nIf $0$ were counted as a natural number, $a=0$ would give $x=-1$, which is odd, so the answer is unchanged.\n\nTherefore the equation has an even root only for $a=3$, and that root is $x=2$.",
+      "answer": "$a=3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state a = 3; the only difference is spacing, so they are identical in meaning."
+      }
+    }
+  ]
+}

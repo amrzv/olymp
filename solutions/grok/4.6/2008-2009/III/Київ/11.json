@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "Let \\(a=2008\\) and \\(b=2009\\). Denote\n\\[A=\\sqrt{a+\\sqrt{b}}+\\sqrt{b+\\sqrt{a}},\\qquad B=\\sqrt{a+\\sqrt{a}}+\\sqrt{b+\\sqrt{b}}.\\]\nSquaring yields\n\\[A^2=a+b+\\sqrt{a}+\\sqrt{b}+2\\sqrt{C},\\qquad B^2=a+b+\\sqrt{a}+\\sqrt{b}+2\\sqrt{D},\\]\nwhere\n\\[C=ab+a\\sqrt{a}+b\\sqrt{b}+\\sqrt{ab},\\qquad D=ab+a\\sqrt{b}+b\\sqrt{a}+\\sqrt{ab}.\\]\nThus \\(A^2-B^2\\) has the same sign as \\(C-D\\). Direct computation gives\n\\[C-D=(a-b)(\\sqrt{a}-\\sqrt{b}).\\]\nSince \\(a<b\\), both factors are negative, so \\(C-D>0\\). Therefore \\(C>D\\), hence \\(A^2>B^2\\), and since \\(A,B>0\\) it follows that \\(A>B\\).",
+      "answer": "\\sqrt{2008+\\sqrt{2009}}+\\sqrt{2009+\\sqrt{2008}}>\\sqrt{2008+\\sqrt{2008}}+\\sqrt{2009+\\sqrt{2009}}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian reference means “the first number is greater.” The student wrote the corresponding inequality with the two given nested-radical expressions, which is the same comparison result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "Let \\(k=2009/n^2\\) and \\(f(x)=\\cos(nx)\\sin(kx)\\). The equality \\(f(x+3\\pi)=f(x)\\) for all real \\(x\\) is equivalent to\n\\[\\cos(nx+3n\\pi)\\sin(kx+\\beta)=\\cos(nx)\\sin(kx),\\]\nwhere \\(\\beta=3\\pi k=3\\pi\\cdot2009/n^2\\). Since \\(n\\in\\mathbb{N}\\),\n\\[\\cos(nx+3n\\pi)=(-1)^{3n}\\cos(nx)=(-1)^n\\cos(nx).\\]\nThus\n\\[\\cos(nx)\\bigl[(-1)^n\\sin(kx+\\beta)-\\sin(kx)\\bigr]=0\\]\nfor all \\(x\\). The zeros of \\(\\cos(nx)\\) are isolated, so the expression in brackets vanishes identically. Equivalently,\n\\[(-1)^n\\sin(\\theta+\\beta)=\\sin\\theta\\qquad\\text{for all }\\theta\\in\\mathbb{R}.\\]\n\nIf \\(n\\) is even then \\(\\sin(\\theta+\\beta)=\\sin\\theta\\) for all \\(\\theta\\), hence \\(\\beta=2\\pi m\\) for some \\(m\\in\\mathbb{Z}\\). This yields the relation \\(3\\cdot2009=2mn^2\\). The left-hand side is odd while the right-hand side is even, a contradiction. Consequently there are no even solutions.\n\nIf \\(n\\) is odd then \\(\\sin(\\theta+\\beta)=-\\sin\\theta\\) for all \\(\\theta\\), hence \\(\\beta=(2m+1)\\pi\\) for some \\(m\\in\\mathbb{Z}\\). This yields\n\\[\\frac{3\\cdot2009}{n^2}=2m+1,\\]\nso \\(n^2\\) divides \\(3\\cdot2009=3\\cdot7^2\\cdot41\\) and the quotient is a positive odd integer. Writing \\(n=3^a7^b41^c\\) one obtains the exponent conditions \\(2a\\le1\\), \\(2b\\le2\\), \\(2c\\le1\\), whence \\(a=c=0\\) and \\(b\\in\\{0,1\\}\\). Thus \\(n=1\\) or \\(n=7\\). Both values are odd and both quotients (\\(6027\\) and \\(123\\)) are odd, as required.\n\nTherefore the only natural numbers \\(n\\) with the stated property are \\(1\\) and \\(7\\).",
+      "answer": "1, 7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same result: n equals 1 or 7. The reference writes this as membership in the set {1; 7}; the student lists the same two values. Formatting and set-vs-list notation differences are ignored."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "A correct filling is a Latin square of order \\(n=2009\\). Thus the cells containing the symbol 1 occupy a permutation: exactly one in each row and exactly one in each column.\n\nIndex the cells by coordinates \\((x,y)\\) with \\(1\\le x,y\\le 2009\\). The unique central cell is \\((1005,1005)\\). The Chebyshev distance from the centre to a cell \\((x,y)\\) is \\(\\max(|x-1005|,|y-1005|)\\). The goal is therefore to realise a permutation whose support lies entirely outside the open square of Chebyshev radius \\(d\\), i.e., to avoid all cells satisfying \\(\\max(|x-1005|,|y-1005|)\\le d-1\\). That forbidden region consists of a central block of \\(2d-1\\) consecutive rows and the same number of consecutive columns.\n\nThe \\(2d-1\\) central rows may then place their 1’s only in the complementary \\(n-(2d-1)\\) outer columns. A necessary condition is therefore\n\\[\n2d-1\\le 2009-(2d-1)\\qquad\\Leftrightarrow\\qquad 4d\\le 2011\\qquad\\Leftrightarrow\\qquad d\\le 502.\n\\]\nThe bound is attained: for \\(d=502\\) one has \\(1003\\le 1006\\). Choose any injection from the 1003 central rows into the 1006 outer columns and complete the remaining \\(1006\\times 1006\\) permutation arbitrarily on the unused rows and columns. All of those remaining cells lie at Chebyshev distance at least 502 from the centre, so the constructed permutation realises minimum distance exactly 502.\n\nAny such permutation of 1’s extends to a Latin square (permute the columns of any fixed Latin square of order 2009 so that its 1’s occupy the desired positions). Hence the maximal possible distance is 502.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 502."
+      }
+    }
+  ]
+}

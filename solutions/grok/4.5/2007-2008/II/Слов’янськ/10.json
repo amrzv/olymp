@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "The equation \\((k-1)x^2+(k+4)x+k+7=0\\) has a unique root in the following cases.\n\nCase 1: the equation is linear, i.e., the leading coefficient vanishes:\n\\[k-1=0\\quad\\Leftrightarrow\\quad k=1.\\]\nSubstituting \\(k=1\\) yields the linear equation\n\\[5x+8=0\\quad\\Leftrightarrow\\quad x=-\\frac{8}{5},\\]\nwhich possesses exactly one root. (Note that the coefficient of \\(x\\) does not vanish simultaneously, so the equation does not degenerate into an identity or a contradiction.)\n\nCase 2: the equation is genuinely quadratic (\\(k\\neq1\\)) and has a double root, i.e., its discriminant is zero. Compute\n\\[\nD=(k+4)^2-4(k-1)(k+7)=-3k^2-16k+44.\n\\]\nThe equation \\(D=0\\) is equivalent to\n\\[3k^2+16k-44=0.\\]\nIts roots are\n\\[\nk=\\frac{-16\\pm28}{6},\\qquad\\text{i.e.}\\qquad k=2\\quad\\text{and}\\quad k=-\\frac{22}{3}.\n\\]\nNeither of these values equals 1, so both are admissible and each produces a quadratic equation with a unique (double) root.\n\nNo other values of \\(k\\) are possible: when the leading coefficient and the linear coefficient vanish simultaneously the constant term is nonzero, but this never occurs for the given family of equations. Consequently the equation has a unique root precisely for\n\\[k=1,\\quad k=2,\\quad k=-\\frac{22}{3}.\\]",
+      "answer": "k=1,\\ k=2,\\ k=-\\dfrac{22}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference lists values k=1, 2m, -22/3; student lists k=1, 2, -22/3. The middle terms 2m and 2 are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "Domain requires \\(x^2-x\\ge0\\), i.e., \\(x\\le0\\) or \\(x\\ge1\\). Let \\(t=\\sqrt{x^2-x}\\ge0\\). The inequality becomes \\((x^2-x-2)t\\ge0\\). Factor \\(x^2-x-2=(x-2)(x+1)\\). Since \\(t\\ge0\\), the product is nonnegative precisely when \\(t=0\\) or \\((x-2)(x+1)\\ge0\\).\n\n\\(t=0\\) at the domain points \\(x=0\\) and \\(x=1\\). The quadratic is nonnegative on \\((-\\infty,-1]\\cup[2,+\\infty)\\). Intersecting this set with the domain yields \\((-\\infty,-1]\\cup[2,+\\infty)\\). Adjoining the zeros of \\(t\\) produces the solution set\n\\[(-\\infty,-1]\\cup\\{0\\}\\cup\\{1\\}\\cup[2,+\\infty).\\]\n\nVerification on the complementary intervals of the domain confirms that the product is strictly negative there.",
+      "answer": "(-\\infty,-1]\\cup\\{0\\}\\cup\\{1\\}\\cup[2,+\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference set is all reals ≤ 1 or ≥ 2. The student set is only ≤ -1, plus the isolated points 0 and 1, plus ≥ 2. These differ on open intervals such as (-1,0) and (0,1)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "From the identity\n\\[(x+y+z)^2=x^2+y^2+z^2+2(xy+yz+zx)\\]\nwe obtain\n\\[9=3+2(xy+yz+zx)\\implies xy+yz+zx=3.\\]\nConsequently\n\\[x^2+y^2+z^2-xy-yz-zx=0.\\]\nThe left-hand side may be rewritten as\n\\[\\frac12\\bigl((x-y)^2+(y-z)^2+(z-x)^2\\bigr)=0.\\]\nHence\n\\[(x-y)^2+(y-z)^2+(z-x)^2=0,\\]\nwhich forces \\(x=y=z\\). Substituting into the first equation yields \\(3x=3\\), so \\(x=1\\). Thus the only real solution is\n\\[(x,y,z)=(1,1,1).\\]",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same unique solution values x=1, y=1, z=1; the tuple notation is equivalent to the listed equations."
+      }
+    }
+  ]
+}

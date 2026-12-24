@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/11.md#1",
+      "solution": "We look for real solutions. The triple $(0,0,0)$ satisfies the system for every $a$, so the solution is unique exactly when there are no other solutions.\n\n**Reduction.** The first equation gives $y=-(x+z)$. Then $xy+yz=y(x+z)=-(x+z)^2$, so the second equation becomes $-(x+z)^2+axz=0$, that is,\n$$x^2+(2-a)xz+z^2=0.$$\nCompleting the square gives\n$$\\left(x+\\frac{2-a}{2}z\\right)^2+\\frac{a(4-a)}{4}z^2=0.$$\n\n**Case $0<a<4$.** Here $\\frac{a(4-a)}{4}>0$. Both nonnegative terms must vanish, so $z=0$, then $x=0$, and hence $y=0$. The solution is unique.\n\n**Case $a\\le 0$ or $a\\ge 4$.** The equation $t^2+(2-a)t+1=0$ has discriminant $(2-a)^2-4=a(a-4)\\ge 0$, so it has a real root $t$. Then\n$$(x,y,z)=(kt,\\,-k(t+1),\\,k)$$\nsatisfies the system for every real $k$, so there are infinitely many solutions.\n\nTherefore the system has a unique solution exactly when $0<a<4$.",
+      "answer": "$0<a<4$, тобто $a\\in(0;4)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the open interval 0 < a < 4. The student's notation (0;4) is the same interval as (0,4), written with a semicolon separator, and \"тобто\" just means \"that is\"."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#2",
+      "solution": "Множина $M$ складається з усіх натуральних дільників числа $48$, тому відповідність $x\\mapsto 48/x$ є бієкцією $M$ на себе. Отже, кожній чотириелементній підмножині $A=\\{a,b,c,d\\}$ відповідає чотириелементна підмножина $A'=\\{48/a,\\,48/b,\\,48/c,\\,48/d\\}$, причому $(A')'=A$. Якщо $P(X)$ позначає добуток елементів $X$, то $P(A)\\cdot P(A')=48^4=2304^2$.\n\n**Порівняння.** Нехай $P(A)<2009$. Тоді $P(A')=\\dfrac{2304^2}{P(A)}>\\dfrac{2304^2}{2009}>2304>2009$. Отже, $A\\mapsto A'$ є ін’єкцією множини підмножин з добутком, меншим за $2009$, у множину підмножин з добутком, більшим за $2009$.\n\nЦя відповідність не є сюр’єкцією: для $A_0=\\{1,4,12,48\\}$ маємо $A_0'=A_0$ і $P(A_0)=2304>2009$. Тому $A_0$ не є образом жодної підмножини з добутком, меншим за $2009$. Отже, підмножин з добутком, більшим за $2009$, строго більше. (Добуток, рівний $2009=7^2\\cdot 41$, неможливий.)\n\n**Точні кількості.** Кожен добуток має вигляд $2^s3^t$, де $t\\le 4$. Єдине таке число в проміжку $[2009;2304)$ — це $2048=2^{11}$. Але воно не досягається, бо при $t=0$ добуток не перевищує $2\\cdot4\\cdot8\\cdot16=1024$. Тому підмножин з $P<2009$ стільки ж, скільки з $P<2304$, а за симетрією $A\\leftrightarrow A'$ стільки ж і з $P>2304$.\n\nПорахуємо підмножини з $P=2304=2^8\\cdot 3^2$. Вони складаються з двох чисел $2^i,2^j$ та двох чисел $3\\cdot2^k,\\,3\\cdot2^l$, де $i\\ne j$, $k\\ne l$ належать $\\{0,1,2,3,4\\}$ та $i+j+k+l=8$. Суми двох різних чисел з цього набору, рівні $1,2,3,4,5,6,7$, трапляються відповідно $1,1,2,2,2,1,1$ разів. Тому таких підмножин $1+1+4+4+4+1+1=16$.\n\nУсього підмножин $C_{10}^4=210$. Отже, з $P<2009$ їх $\\dfrac{210-16}{2}=97$, а з $P>2009$ їх $210-97=113$.",
+      "answer": "Більше тих підмножин, добуток елементів яких більший за $2009$ ($113$ проти $97$).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both state that the sets (subsets) whose element product is greater than 2009 are more numerous. The student's additional counts (113 versus 97) are consistent with this conclusion and do not contradict the reference, which gives no counts."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#4",
+      "solution": "**Idea.** Since $x^2+y^2+z^2=2t^2$, the condition reads $2P(t)+2P(q)=P(2t^2)$, where $q=xy+yz+zx$. So two admissible triples with the same $t$ must give equal values of $P(q)$. Note also that\n$$q=\\frac{(x+y+z)^2-(x^2+y^2+z^2)}{2}=\\frac{(x+y+z)^2}{2}-t^2 .$$\n\nLet $k\\ge 1$ be an integer, $m=3k$, and $t=m^2+m+1$.\n\n**Family A:** $(x,y,z)=(m^2,\\;1,\\;(m+1)^2)$.\n\n- We have $m^4+1+(m+1)^4=2(m^2+m+1)^2=2t^2$.\n- The numbers are pairwise distinct, since $1<m^2<t<(m+1)^2$.\n- The gcd is $1$, since $y=1$.\n- Here $x+y+z=2t$, so $q_A=t^2$.\n\n**Family B:** $(x,y,z)=(m^2-1,\\;2m+1,\\;m^2+2m)$.\n\n- Here $z=x+y$, so $x^2+y^2+z^2=2(x^2+xy+y^2)=2(m^2+m+1)^2=2t^2$.\n- The numbers are pairwise distinct: $y<x<t<z$ for $m\\ge 3$.\n- A common divisor $d$ of $x,y,z,t$ divides $z-t=m-1$ and $t-x=m+2$, so $d\\mid 3$. But $m-1=3k-1$ is not divisible by $3$, so $d=1$.\n- Here $x+y+z=2z$, so $q_B=2z^2-t^2$.\n\nTherefore\n$$q_B-q_A=2(z^2-t^2)>0 .$$\n\n**Conclusion.** Both quadruples are admissible and have the same $t$, so\n$$2P(t)+2P(q_A)=P(2t^2)=2P(t)+2P(q_B).$$\nHence $P(q_A)=P(q_B)$ for every $k\\ge1$.\n\nSuppose $P$ is not constant. Then $P'$ has only finitely many roots, so $P$ is strictly monotonic on some ray $[M,\\infty)$. For large $k$ we have $M<q_A=t^2<q_B$, hence $P(q_A)\\ne P(q_B)$, a contradiction.\n\nSo $P\\equiv c$ is constant. The condition gives $2c+2c=c$, hence $c=0$.\n\nThe polynomial $P\\equiv 0$ satisfies the condition, so it is the only solution.",
+      "answer": "$P(x)\\equiv 0$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer has three solutions: P(x) = x, P(x) = 0 and P(x) = -2. The student gives only P(x) ≡ 0, omitting the other two, so the solution sets differ."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#5",
+      "solution": "We solve the system over the real numbers.\n\nLet $f(t)=2t^3+t-2$. This function is strictly increasing on $\\mathbb{R}$, and the system reads\n$$x^3=f(y),\\qquad y^3=f(z),\\qquad z^3=f(x).$$\n\n**All unknowns are equal.** Suppose $x>y$. Then $x^3>y^3$, that is, $f(y)>f(z)$, so $y>z$. Then $y^3>z^3$, that is, $f(z)>f(x)$, so $z>x$. This gives $x>y>z>x$, which is a contradiction.\n\nThe case $x<y$ is impossible in the same way, with all inequalities reversed. Hence $x=y$. Then $f(y)=x^3=y^3=f(z)$, and since $f$ is strictly increasing, $y=z$.\n\n**Finding the common value.** Let $x=y=z=t$. Then\n$$t^3=2t^3+t-2 \\iff t^3+t-2=0 \\iff (t-1)(t^2+t+2)=0.$$\n\nSince $t^2+t+2=\\left(t+\\frac12\\right)^2+\\frac74>0$, the only real root is $t=1$.\n\n**Check.** For $x=y=z=1$ each equation becomes $1=2+1-2$, which is true.",
+      "answer": "$(x,y,z)=(1,1,1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the single solution x = 1, y = 1, z = 1; only the notation differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#6",
+      "solution": "Let $k=|m|$. It runs over all non-negative integers, so the condition says that for all $n\\in\\mathbb{Z}$ and all $k\\ge 0$\n$$f(nk)+f(n(k+2))=2f(n(k+1)).$$\n\n**Necessity.** For $n=1$ we get $f(k+2)-f(k+1)=f(k+1)-f(k)$ for all $k\\ge 0$. So the consecutive differences are constant. With $c=f(0)$ and $a=f(1)-f(0)$ this gives $f(k)=c+ak$ for all $k\\ge 0$.\n\nFor $n=-1$ the sequence $g(k)=f(-k)$, $k\\ge 0$, satisfies $g(k+2)-g(k+1)=g(k+1)-g(k)$. Hence $f(-k)=c+k\\,(f(-1)-c)$. With $b=c-f(-1)$ this means $f(x)=c+bx$ for all $x\\le 0$.\n\nThus $f$ is linear on the non-negative integers and linear on the non-positive integers, with possibly different slopes $a$ and $b$.\n\n**Sufficiency.** Take any $a,b,c\\in\\mathbb{Z}$ and define $f$ as above (both formulas give $c$ at $0$). If $n\\ge 0$, the arguments $n|m|,\\ n(|m|+1),\\ n(|m|+2)$ are all non-negative, so on them $f(t)=c+st$ with $s=a$. If $n<0$, they are all non-positive, so the same holds with $s=b$. In both cases\n$$f(n|m|)+f(n(|m|+2))=2c+sn(2|m|+2)=2\\bigl(c+sn(|m|+1)\\bigr)=2f(n(|m|+1)).$$\n\nTherefore these functions, and only these, satisfy the condition.",
+      "answer": "$f(x)=\\begin{cases}ax+c, & x\\ge 0,\\\\ bx+c, & x<0,\\end{cases}$ where $a,b,c\\in\\mathbb{Z}$ are arbitrary constants.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same family: a linear function with one integer slope on the positive integers, another independent integer slope on the negative integers, and a common integer intercept. Only the names of the constants and the variable differ. The student assigns x = 0 to the first branch, giving f(0) equal to the common intercept. This agrees with both reference formulas at 0; the reference's cases do not explicitly list 0, which is treated here as a minor omission in the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#8",
+      "solution": "Мовою графів: шукаємо найменшу кількість вершин $n$ зв'язного графа (без петель і кратних ребер), у якому степінь кожної вершини не менший за $m$ і немає шляху, що проходить через кожну вершину рівно один раз.\n\nПриклад для $n=2m+2$. Поділимо міста на групу $A$ з $m$ міст і групу $B$ з $m+2$ міст. Кожне місто з $A$ з'єднаємо з кожним містом з $B$, а всередині груп доріг не проводимо (граф $K_{m,m+2}$). Цей граф зв'язний, степені вершин з $A$ дорівнюють $m+2$, а вершин з $B$ дорівнюють $m$. У будь-якому маршруті міста груп $A$ і $B$ чергуються, тому міст з $B$ у ньому не більше, ніж міст з $A$ плюс одне, тобто не більше $m+1<m+2$. Отже, відвідати всі міста по одному разу неможливо.\n\nОцінка: при $n\\le 2m+1$ потрібний маршрут завжди існує. Розглянемо найдовший простий шлях $v_1v_2\\ldots v_k$ і припустимо, що $k<n$. Тоді $k\\le 2m$. Усі сусіди вершин $v_1$ та $v_k$ лежать на цьому шляху, бо інакше його можна було б подовжити. Розглянемо множини індексів\n$$S=\\{i\\in\\{1,\\ldots,k-1\\}:\\ v_1 \\text{ суміжна з } v_{i+1}\\},$$\n$$T=\\{i\\in\\{1,\\ldots,k-1\\}:\\ v_k \\text{ суміжна з } v_i\\}.$$\nМаємо $|S|=\\deg v_1\\ge m$ і $|T|=\\deg v_k\\ge m$, тому $|S|+|T|\\ge 2m>k-1$. Отже, існує $i\\in S\\cap T$. Тоді\n$$v_1v_2\\ldots v_i\\,v_kv_{k-1}\\ldots v_{i+1}\\,v_1$$\nє циклом, який проходить через усі $k$ вершин шляху.\n\nОскільки $k<n$ і граф зв'язний, деяка вершина $u$ поза цим циклом суміжна з деякою вершиною $v_j$ циклу. Почавши з $u$, перейшовши у $v_j$ і далі обійшовши весь цикл, отримаємо простий шлях з $k+1$ вершини. Це суперечить тому, що ми взяли найдовший шлях. Отже, $k=n$, і король зміг би відвідати всі міста.\n\nТаким чином, найменша можлива кількість міст дорівнює $2m+2$.",
+      "answer": "$2m+2$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same expression, 2m+2."
+      }
+    }
+  ]
+}

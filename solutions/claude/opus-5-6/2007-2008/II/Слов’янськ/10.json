@@ -1,0 +1,35 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "Розглянемо два випадки залежно від того, чи дорівнює нулю коефіцієнт при $x^2$.\n\n**Випадок 1: $k=1$.** Рівняння стає лінійним: $5x+8=0$. Воно має єдиний корінь $x=-\\frac{8}{5}$, отже $k=1$ підходить.\n\n**Випадок 2: $k\\neq 1$.** Рівняння квадратне, тому воно має єдиний корінь тоді й лише тоді, коли дискримінант дорівнює нулю:\n$$D=(k+4)^2-4(k-1)(k+7)=k^2+8k+16-4k^2-24k+28=-3k^2-16k+44=0,$$\nтобто $3k^2+16k-44=0$. Дискримінант цього рівняння дорівнює $256+528=784=28^2$, тому\n$$k=\\frac{-16\\pm 28}{6},\\quad k=2 \\ \\text{або}\\ k=-\\frac{22}{3}.$$\nОбидва значення відмінні від $1$.\n\n**Перевірка.**\n- При $k=2$: $x^2+6x+9=(x+3)^2=0$, єдиний корінь $x=-3$.\n- При $k=-\\frac{22}{3}$: $-\\frac{25}{3}x^2-\\frac{10}{3}x-\\frac{1}{3}=0$, тобто $(5x+1)^2=0$, єдиний корінь $x=-\\frac{1}{5}$.\n\nОтже, рівняння має єдиний корінь при $k=-\\frac{22}{3}$, $k=1$ та $k=2$.",
+      "answer": "$k\\in\\left\\{-\\frac{22}{3},\\,1,\\,2\\right\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the values 1 and -22/3. The reference's third entry, '2m', contains an undefined symbol m with no stated domain, so it is most plausibly a typo for 2. Under that reading, both answers denote the same set {-22/3, 1, 2}, and ordering does not matter."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "Domain: the root requires $x^2-x=x(x-1)\\ge 0$, i.e. $x\\le 0$ or $x\\ge 1$.\n\nCase 1: $x^2-x=0$, i.e. $x=0$ or $x=1$. The left-hand side equals $0$, so the inequality $0\\ge 0$ holds and both points are solutions.\n\nCase 2: $x^2-x>0$. The root is positive, so dividing by it gives the equivalent inequality $x^2-x-2\\ge 0$, i.e. $(x+1)(x-2)\\ge 0$, hence $x\\le -1$ or $x\\ge 2$. For all these $x$ we have $x^2-x\\ge 2>0$, so the condition of this case is satisfied automatically.\n\nCombining the two cases gives $x\\in(-\\infty,-1]\\cup\\{0\\}\\cup\\{1\\}\\cup[2,+\\infty)$.",
+      "answer": "$x\\in(-\\infty,-1]\\cup\\{0\\}\\cup\\{1\\}\\cup[2,+\\infty)$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference set is all reals x ≤ 1 or x ≥ 2, while the student's set is x ≤ -1, x = 0, x = 1, or x ≥ 2. The student's set omits the intervals (-1,0) and (0,1); for example, x = 0.5 is in the reference set but not in the student's, so the answers are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "We solve over the real numbers, as is standard for such a problem. Combine the two equations to form a sum of squares: $$(x-1)^2+(y-1)^2+(z-1)^2=(x^2+y^2+z^2)-2(x+y+z)+3=3-2\\cdot 3+3=0.$$ Squares of real numbers are non-negative, so their sum is zero only if each square is zero. Hence $x-1=y-1=z-1=0$, that is, $x=y=z=1$. Check: $1+1+1=3$ and $1^2+1^2+1^2=3$, so both equations hold. Therefore $(1,1,1)$ is the unique real solution.",
+      "answer": "$(x, y, z) = (1, 1, 1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same single solution x = 1, y = 1, z = 1; the student's ordered triple notation is only a formatting difference."
+      }
+    }
+  ]
+}

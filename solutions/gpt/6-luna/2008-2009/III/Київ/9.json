@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#1",
+      "solution": "The denominators require x,y,x+y\\ne0. The first equation gives 9xy=2(x+y)^2, so (2x-y)(x-2y)=0. Thus x=2y or x=y/2. Let u=y^2>0. If x=2y, squaring the second equation gives (2y-1/y)^2=3-y^2, hence 5u^2-7u+1=0. Its roots are u_\\pm=(7\\pm\\sqrt{29})/10, both in (0,3), with u_-<1/2<u_+. The unsquared left side is (2u-1)/y, so it is nonnegative only for y=-\\sqrt{u_-} or y=\\sqrt{u_+}, respectively. If x=y/2, squaring instead gives 5u^2-28u+64=0, whose discriminant is 784-1280<0, so this case yields no real solutions. The retained values satisfy the original equations.",
+      "answer": "\\left\\{\\left(2\\sqrt{\\frac{7+\\sqrt{29}}{10}},\\sqrt{\\frac{7+\\sqrt{29}}{10}}\\right),\\left(-2\\sqrt{\\frac{7-\\sqrt{29}}{10}},-\\sqrt{\\frac{7-\\sqrt{29}}{10}}\\right)\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student gives approximately (2.226, 1.113) and (-0.804, -0.402), which are not the reference pairs (2, 1) and (-2, -1)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#2",
+      "solution": "Оскільки \\(5120=2^{10}\\cdot5\\), серед цифр обов’язково є цифра \\(5\\), а кожна інша цифра має бути однією з \\(1,2,4,8\\). Цифри \\(1,2,4,8\\) дають не більш як \\(2^3\\) кожна, тому для множника \\(2^{10}\\) потрібно щонайменше чотири такі цифри. Отже, шукане число має не менш як п’ять цифр. Для чотирьох цифр-степенів двійки показники мають у сумі дати 10; можливі лише набори \\(3,3,3,1\\) і \\(3,3,2,2\\). Упорядкувавши цифри за зростанням, отримуємо відповідно \\(25888\\) і \\(44588\\). Менше з них — \\(25888\\), і його цифри справді мають добуток \\(5120\\).",
+      "answer": "25888",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 25888."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#5",
+      "solution": "Work over \\(\\mathbb F_2\\), and view the cells as vertices of the grid graph \\(G\\). A walk’s flip vector records, modulo 2, how many times each cell is entered. The target vector is \\(\\mathbf 1_W\\), where \\(W\\) is the set of initially white cells.\n\nDefine a directed graph \\(H\\) whose states are oriented edges \\((u,v)\\) of \\(G\\), with an arc \\((u,v)\\to(v,w)\\) whenever \\(w\\ne u\\). Give this arc weight \\(e_w\\), the unit vector of cell \\(w\\). Paths in \\(H\\) are precisely legal continuations of the piece’s walk, and their weights record the flips made.\n\nThe graph \\(H\\) is strongly connected. Indeed, deleting any one vertex from the square grid leaves it connected. For an arc \\((u,v)\\to(v,w)\\), a path from \\(w\\) to \\(u\\) in \\(G-v\\) closes it into a directed cycle of \\(H\\); hence the endpoints of every arc are mutually reachable. Also, the underlying undirected graph of \\(H\\) is connected: from any state \\((u,v)\\), choose a neighbor \\(w\\ne u\\) of \\(v\\), then follow a path from \\(w\\) to a fixed degree-3 vertex \\(r\\) in \\(G-v\\). This reaches a state entering \\(r\\). All states incident to \\(r\\) are connected, since \\((a,r)\\) is adjacent to \\((r,b)\\) whenever \\(a\\ne b\\), and \\(\\deg r\\ge3\\). Thus all states of \\(H\\) lie in one strongly connected component.\n\nFix a state \\(x\\), and let \\(L\\) be the set of weights of closed walks in \\(H\\) based at \\(x\\). Concatenation makes \\(L\\) a vector subspace. Since \\(G\\) is bipartite, every such closed walk has even length, so \\(L\\) consists of even-weight vectors. Moreover, every simple cycle \\(C\\) of \\(G\\) has its vertex-indicator vector in \\(L\\): orient it as a directed cycle \\(D\\) in \\(H\\), and choose paths \\(P:x\\to y\\) and \\(Q:y\\to x\\), where \\(y\\) is a state of \\(D\\). The weights of the closed walks \\(PQ\\) and \\(PDQ\\) add to the indicator of \\(C\\).\n\nThe cycle-indicator vectors span all even-weight vectors. To see this, let \\(f_{i,j}\\in\\mathbb F_2\\) be orthogonal to every cycle-indicator vector. The unit-square equations, together with the perimeter equations for every \\(2\\times3\\) and \\(3\\times2\\) rectangle, give \\(f_{i,j+1}=f_{i+1,j+1}\\) and \\(f_{i+1,j}=f_{i+1,j+1}\\), respectively. Thus every interior column is constant vertically and every interior row is constant horizontally. Their intersections force the same value on all non-corner cells; the unit-square equations then force that value at the corners too. Hence the orthogonal complement of the cycle span consists exactly of constant vectors. Since every grid cycle has even length, the cycle span is therefore the entire even-weight subspace. It follows that \\(L\\) is exactly that subspace.\n\nNow make two legal moves from the lower-left corner, say right and then up, arriving at cells \\(a,b\\). Their flip vector is \\(q_0=e_a+e_b\\), and the current state is \\(x=(a,b)\\). There are \\((2009^2-1)/2=2{,}018{,}040\\) initially white cells, an even number. Therefore \\(\\mathbf 1_W+q_0\\) has even weight and belongs to \\(L\\). Append a closed walk in \\(H\\) based at \\(x\\) with that weight. The full walk’s flip vector is \\(q_0+(\\mathbf 1_W+q_0)=\\mathbf 1_W\\). Thus every initially white cell is flipped an odd number of times and every initially black cell an even number of times, so all cells end black. By the definition of \\(H\\), no move immediately reverses the preceding move.",
+      "answer": "Yes.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "«Можна» means “It is possible” or “Yes,” so the answers are equivalent."
+      }
+    }
+  ]
+}

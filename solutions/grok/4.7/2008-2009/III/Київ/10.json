@@ -1,0 +1,25 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#2",
+      "solution": "Розглянемо показники степенів довільного простого числа у канонічних розкладах даних натуральних чисел (для різних простих міркування незалежні). Нехай ці показники дорівнюють \\(\\alpha,\\beta,\\gamma,\\delta\\) (відповідно \\(\\alpha,\\beta,\\gamma,\\delta,\\varepsilon\\)) за модулем 3.\n\n1. Умови задачі еквівалентні системі порівнянь \\(\\alpha+\\beta\\equiv\\beta+\\gamma\\equiv\\gamma+\\delta\\equiv\\delta+\\alpha\\equiv0\\pmod3\\). Вона зводиться до \\(\\beta\\equiv-\\alpha\\), \\(\\gamma\\equiv\\alpha\\), \\(\\delta\\equiv-\\alpha\\) (останнє порівняння виконується автоматично). Отже, можна взяти \\(\\alpha\\equiv1\\pmod3\\), і тоді жоден із показників не ділиться на 3. Контрприклад: \\(a=c=p\\), \\(b=d=p^2\\) для простого \\(p\\). Таким чином, відповідь негативна.\n\n2. Аналогічна система \\(\\alpha+\\beta\\equiv\\beta+\\gamma\\equiv\\gamma+\\delta\\equiv\\delta+\\varepsilon\\equiv\\varepsilon+\\alpha\\equiv0\\pmod3\\) дає \\(\\beta\\equiv-\\alpha\\), \\(\\gamma\\equiv\\alpha\\), \\(\\delta\\equiv-\\alpha\\), \\(\\varepsilon\\equiv\\alpha\\), після чого останнє порівняння перетворюється на \\(2\\alpha\\equiv0\\pmod3\\). Оскільки 2 обернене до себе за модулем 3, маємо \\(\\alpha\\equiv0\\pmod3\\), а тоді й усі інші показники порівнянні з 0 за модулем 3. Отже, кожне з чисел є кубом, і відповідь позитивна.",
+      "answer": "1. Ні. 2. Так.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give a negative response to part 1 and an affirmative response to part 2. The reference’s added phrases (“not necessarily” / “necessarily”) are equivalent elaborations of those yes/no judgments, not a different mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#3",
+      "solution": "A position (set of colored edges) is safe if every unit square has at most two sides colored. From a safe position it is impossible to complete a unit square in one move. Moreover, any move that produces a unit square with exactly three sides colored allows the opponent to win at once by coloring the fourth side. Consequently both players, playing optimally, will make only safe moves for as long as such moves exist. The player first unable to move safely is forced to create a three-sided square and therefore loses, because the opponent immediately completes that square. Equivalently, the player who makes the last safe move wins.\n\nThe second player wins by the following strategy based on the 180-degree rotation about the center of the board (which exists and pairs every unit edge with a distinct image, since 2009 is odd). Whenever the first player has just colored an edge e and the position remains safe, the second player colors the image edge rot(e). This reply is always legal and safe. Indeed, suppose P is a symmetric safe set, e is a safe addition, and e'=rot(e). If P union {e,e'} failed to be safe, some unit square S would contain e' and exactly two edges of P union {e}. The case in which S does not contain e produces, after rotation, a square that already had three edges after the addition of e alone, a contradiction. The case in which S contains both e and e' forces S to be the central square (distinct unit squares share at most one edge) and forces that square to have had an odd number of edges in the symmetric set P, which is likewise impossible. Thus the reply preserves safety and symmetry.\n\nThe second player can therefore answer every safe move of the first player. The first player is the one eventually left without a safe move, creates a three-sided square, and loses when the second player completes it. (If the first player ever creates a three-sided square earlier, the second player wins at once by the same completion.) Hence the second player wins.",
+      "answer": "the one who goes second",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian phrase means \"the one who goes/moves second,\" which is the same result as the English answer."
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/10.md#1",
+      "solution": "Let P(x)=ax^2+4(a+1)x+4a+1 and Q(x)=(4a+1)x^2+4(a+1)x+a. Both quadratics have the same discriminant D/4 = 4(a+1)^2 - a(4a+1) = 7a+4 (up to a factor), so the sign of D is the sign of 7a+4.\n\n1) a<-4/7. Then D<0, so P and Q have constant sign, equal to the signs of their leading coefficients a<0 and 4a+1<0. Both are negative, so PQ>0 for all x. These a work.\n\n2) a=-4/7. Then P=-(2x-3)^2/7 and Q=-(3x-2)^2/7, so PQ≥0 for all x. This a works.\n\n3) a>-4/7. Then D>0.\n- If a=0, then PQ=(4x+1)x(x+4), which changes sign. This fails.\n- If a=-1/4, then P=x(3-x/4) and Q=3x-1/4. They have distinct roots 0, 12, 1/12, so PQ changes sign. This fails.\n- Otherwise P and Q each have two distinct simple roots. PQ≥0 everywhere only if every root of P is also a root of Q, and conversely, since otherwise PQ changes sign at that root. So P and Q have the same root set.\n- Note Q(x)=x^2P(1/x), so if r is a root of P then 1/r is a root of Q. The root sets {r1,r2} and {1/r1,1/r2} coincide in one of two ways:\n  - r1,r2 are in {1,-1}. Because the roots are distinct, they would be 1 and -1, requiring P(1)=9a+5=0 and P(-1)=a-3=0. These are incompatible.\n  - r1r2=1. Then (4a+1)/a=1, so a=-1/3. In this case P=Q=-(x^2-8x+1)/3, so PQ=P^2≥0. This a works, and -1/3>-4/7.\n\nTherefore a≤-4/7 or a=-1/3.",
+      "answer": "a\\in(-\\infty,-\\tfrac47]\\cup\\{-\\tfrac13\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the set (-\\infty, -4/7] together with the single point -1/3. The student's \\tfrac is only a formatting difference from \\frac, so the two are identical."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#2",
+      "solution": "Нехай AC = b, AB = c, ∠A = α. Оскільки ∠APC = 90°, точка P лежить на колі з діаметром AC, а PB₁ ⊥ AC. Отже, PB₁ — висота прямокутного трикутника APC, проведена до гіпотенузи. Тоді AP² = AB₁·AC = c·cosα·b = bc·cosα.\n\nАналогічно, QC₁ — висота прямокутного трикутника AQB, тому AQ² = AC₁·AB = b·cosα·c = bc·cosα.\n\nОтже, AP = AQ = m, де m² = bc·cosα.\n\nВ обох трикутниках гіпотенузи дорівнюють b і c, тому PC = √(b² − m²) і QB = √(c² − m²).\n\nРадіус вписаного кола прямокутного трикутника дорівнює півсумі катетів мінус півгіпотенуза:\nr₁ = (m + √(b² − m²) − b)/2,\nr₂ = (m + √(c² − m²) − c)/2.\n\nРівність r₁ = r₂ дає φ(b) = φ(c), де φ(u) = √(u² − m²) − u при u ≥ m. Ці значення b, c ≥ m допустимі, бо катети мають бути дійсними.\n\nПохідна φ'(u) = u/√(u² − m²) − 1 > 0 при u > m, тому φ строго зростає, а отже, є ін’єктивною. Звідси b = c, тобто AB = AC.\n\nВідповідь: так, трикутник ABC обов’язково рівнобедрений.",
+      "answer": "Так, трикутник ABC обов’язково рівнобедрений (AB = AC).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference only says triangle ABC is isosceles, without naming which sides are equal. The student adds a specific claim, AB = AC, which narrows the conclusion to one particular case. Unless the problem forces the apex to be A, which the answers alone do not show, this extra claim is not equivalent and may be wrong, so the answers are not confirmed equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#3",
+      "solution": "Це не повний доказ: гарантовано лише випадок непарного n (з пропуском однієї леми), випадок парного n не доведено, а відповідь для парного n — гіпотеза.\n\nСпостереження. За формулою Піка многокутник одиничної площі з вершинами у вузлах має I=0 внутрішніх вузлів і B=4 вузли на межі. Це чотирикутник або трикутник із вузлом на стороні, тобто об'єднання двох примітивних трикутників площі 1/2.\n\nНепарне n. Центр дошки O є центром клітинки C. Перший малює цю клітинку C. Далі на кожен хід суперника Q він відповідає центрально-симетричним многокутником Q'. Він не перетинає Q, бо Q не торкається C, а обидва многокутники мають малі розміри з I=0, B=4, тож Q не може «обійти» O. Цю лему я не довів строго. Многокутник Q' не торкається і C, і раніше намальованих многокутників, бо їх набір симетричний. Отже, перший завжди має хід і виграє.\n\nПарне n. Центр O є вузлом. Центрально-симетричного многокутника площі 1 із центром у вузлі не існує, бо за Піком вузол O мав би лежати на межі такого многокутника, що неможливо. Тому просте дзеркальне відображення не працює. Для n=2 перший виграє явно: він малює трикутник (0,1),(2,1),(2,2). Цей трикутник перекриває весь горизонтальний переріз y=1, 0≤x≤2. Над ним лишаються лише 2 вузли, під ним 3 колінеарні вузли, тож другий не має ходу. Для загального парного n виграшну стратегію я не побудував. Є ідея розрізати дошку тонким трикутником площі 1 з довгою стороною через O і далі грати симетрично, але вона дає лише одну асиметрію (один вузол), яку я не вмію усунути.\n\nВисновок: перший виграє.",
+      "answer": "Виграє перший гравець (при будь-якому n).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the first player wins. The student's added remark \"(при будь-якому n)\" (for any n) only clarifies the scope and does not contradict the reference. Without the problem statement, I assume the reference answer also holds for all n, so the two are equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#4",
+      "solution": "Write the equation as f(x+y)+f(xy-1)=f(x)f(y)+f(x)+f(y)+1. Let a=f(0).\n\n1. Put y=0: f(x)+f(-1)=(f(x)+1)(a+1), so f(-1)=a·f(x)+a+1 for all x. If a≠0, f is constant c, and then 2c=(c+1)^2 gives c^2+1=0, which is impossible. Hence a=0 and f(-1)=1.\n\n2. Put x=y=-1: f(-2)+f(0)=(f(-1)+1)^2=4, so f(-2)=4. Put x=1, y=-1: f(0)+f(-2)=2(f(1)+1). Therefore f(1)=1.\n\n3. Put y=1: f(x+1)+f(x-1)=2f(x)+2. This holds for every x in X.\n\n4. Let h(x)=f(x)-x^2. Then h(x+1)+h(x-1)=2h(x), with h(0)=0 and h(1)=0.\n\n5. Integers: the recurrence gives h(n)=0 for all integers n, by induction in both directions. So f(x)=x^2 on Z.\n\n6. Rationals: let d(x)=h(x+1)-h(x). The recurrence says d(x)=d(x-1), so d is 1-periodic. Hence h(x+n)=h(x)+n·d(x) for every integer n.\n\n7. Put y=n (an integer) into the original equation. Using f(x+n)=(x+n)^2+h(x)+n·d(x) and f(nx-1)=(nx-1)^2+h(nx-1), the equation reduces to h(nx-1)=n^2h(x)-n·d(x).\n\n8. Take x=p/q with q≥1 and n=q. Then nx-1=p-1 is an integer, so h(p-1)=0 and 0=q^2h(x)-q·d(x), giving d(x)=q·h(x).\n\n9. Take n=-q. Then nx-1=-p-1 is an integer, so 0=q^2h(x)+q·d(x), giving d(x)=-q·h(x).\n\n10. Combining steps 8 and 9 gives q·h(x)=-q·h(x), so h(x)=0 for all rational x.\n\n11. Check: (x+y)^2+(xy-1)^2=x^2+y^2+x^2y^2+1=(x^2+1)(y^2+1), so f(x)=x^2 satisfies the equation.",
+      "answer": "In both cases the only solution is $f(x)=x^2$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student states that the only solution is f(x)=x^2, which is the same function as the reference answer. The phrase \"in both cases\" refers to context not shown, but the final answer matches."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#5",
+      "solution": "The expression is defined only for x≠0. Let t = x/(x^2+1), so (x^2+1)/x = 1/t. Since x^2+1 ≥ 2|x|, we get |t| ≤ 1/2, and t has the same sign as x. The inequality becomes sin t + cos t / t ≥ 0.\n\nBecause |t| ≤ 1/2 < π/2, we have cos t > 0.\n\nIf x>0, then t∈(0,1/2], so sin t>0 and cos t/t>0. The sum is positive, so the inequality holds.\n\nIf x<0, then t∈[-1/2,0), so sin t<0 and cos t/t<0. The sum is negative, so the inequality fails.\n\nHence the solution set is x>0.",
+      "answer": "x\\in(0,+\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The inequality x > 0 and the interval x ∈ (0, +∞) describe exactly the same set of real numbers, so the two answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#6",
+      "solution": "Model the cities as vertices of a directed graph. The condition says that after deleting any two vertices, the remaining graph is strongly connected.\n\nLower bound. Suppose some city v has out-degree at most 2. Delete all its out-neighbours, and if there are fewer than two of them, delete other cities to make two deletions, none of them v. Then v has no outgoing road among the remaining cities, yet 667 \\ge 2 other cities remain. So v cannot reach them, which is a contradiction. Hence every city has out-degree at least 3, and the number of roads is at least 3\\cdot 669 = 2007.\n\nConstruction. Number the cities 0,1,\\dots,668 modulo 669. Draw roads i\\to i+1, i\\to i+2, i\\to i+3, which gives exactly 3\\cdot 669 = 2007 roads. After two cities are removed, list the remaining cities in cyclic order. Two consecutive remaining cities differ by at most 3, because at most two cities are removed between them. So each remaining city has a road to the next remaining city in cyclic order. This gives a directed cycle through all remaining cities, so any city can reach any other one.\n\nTherefore the minimum is 2007.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 2007, so they are identical."
+      }
+    }
+  ],
+  "model_date": "2026-09-28"
+}

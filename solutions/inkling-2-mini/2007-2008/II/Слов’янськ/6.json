@@ -1,0 +1,35 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#1",
+      "solution": "Let the father take p steps and the son q steps to reach the second tree. Then 70p=56q=D, so p=4k and q=5k for some positive integer k; hence D=280k cm. Their footprints coincide exactly at multiples of lcm(70,56)=280 cm. Up to the far tree there are k such positions (including the far tree, excluding the common start), so k=10 and D=2800 cm = 28 m.",
+      "answer": "28 м",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "2520 cm equals 25.2 m (2520/100), whereas the student's answer is 28 m; these differ by 2.8 m, so they are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#2",
+      "solution": "У початковому розчині солі 0,4·600=240 г. Після додавання x г води маса розчину дорівнює 600+x, а кількість солі не змінюється. За умовою 240/(600+x)=0,12. Тоді 600+x=2000, тому x=1400.",
+      "answer": "1400 г води",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 1400 grams of water; \"грамів\" and abbreviation \"г\" denote the same unit, and \"води\" denotes water in both cases. Only formatting/language differs."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#4",
+      "solution": "Define f(n) as the product of digits of n plus 12. Starting from 23: 23 -> 18 -> 20 -> 12 -> 14 -> 16 -> 18. Thus for t>=1 the sequence has period 5: residues (t-1) mod 5 give 18,20,12,14,16 respectively. At t=60, (60-1) mod 5 = 4, so the number is 16.",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 16, so they denote the identical result."
+      }
+    }
+  ]
+}

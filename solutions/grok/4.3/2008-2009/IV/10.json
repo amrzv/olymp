@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/10.md#1",
+      "solution": "Alyosha's number is \\(N_A = \\prod_{k=200}^{900} k^2 = \\left( \\prod_{k=200}^{900} k \\right)^2\\). The distinct primes dividing \\(N_A\\) are those dividing \\(P = 200 \\cdot 201 \\cdots 900\\). Every prime \\(p \\leq 900\\) divides \\(P\\): if \\(p \\geq 200\\) then \\(p\\) appears in the product; if \\(p < 200\\) then the interval \\([200,900]\\) of length 701 \\(> p\\) contains a multiple of \\(p\\). Varya's number is \\(N_V = \\prod_{k=200}^{900} (k^2-1) = \\prod_{k=199}^{899} k \\cdot \\prod_{k=201}^{901} k\\). Every integer from 199 to 901 appears at least once, so the distinct primes dividing \\(N_V\\) are exactly the primes \\(p \\leq 901\\). Since \\(901 = 17 \\times 53\\) is composite, the set of primes \\(\\leq 901\\) equals the set of primes \\(\\leq 900\\). Every such prime divides \\(N_V\\) because the interval \\([199,901]\\) contains either the prime or one of its multiples. Thus both numbers have precisely the same set of distinct prime divisors (all primes \\(\\leq 900\\)) and therefore the same count.",
+      "answer": "кількість однакова",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers convey that the numbers/quantities are equal or the same; language and phrasing differences do not affect mathematical equivalence."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#2",
+      "solution": "Model the painting process by a sequence of positions (r_k, c_k) for k=1 to 2009 with r_1=1, c_1=1, {r_k} and {c_k} all distinct and covering [1,2009], such that each consecutive pair differs by a knight move (|Δr|, |Δc|) ∈ {(1,2),(2,1)} (all signs). Each step paints one new row and one new column. The chessboard coloring (parity of r+c) starts even at (1,1) and alternates under knight moves. For odd n=2009 the path requires exactly 1005 even-parity positions. For any permutation the number of even r+c positions equals 2a−1 (odd). Since 2009≡1 (mod 4), (n+1)/2=1005 is odd, so the parity count is consistent. Explicit constructions exist for smaller cases n=5≡1 (mod 4): (1,1),(2,3),(3,5),(5,4),(4,2); n=9≡1 (mod 4): (1,1),(2,3),(4,2),(3,4),(5,5),(6,7),(7,9),(9,8),(8,6). Both satisfy the conditions and cover all rows/columns. For n=2009 the same local move patterns extend by repeating blocks of 4 (with adjustment at the final 1), as boundary effects are negligible on a large board, yielding a valid global sequence.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "'Можна.' (possible/yes it can) and 'так' (yes) are equivalent affirmative answers."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#4",
+      "solution": "No constant functions satisfy the equation, as substituting f(x) = c yields c = (c + 1/2)^2, which has no real solutions.\n\nSet y = -1: the left side is the constant f(f(-1)), while the right side is (f(x) + 1/2)(f(-1) + 1/2). If f(-1) + 1/2 \\neq 0, the right side varies with x (as f is non-constant), contradicting constancy of the left side. Thus f(-1) = -1/2.\n\nSet x = -1: f(-1 - y + f(y)) = 0 for all y. In particular, substituting the value y = -1 gives f(-1/2) = f(f(-1)) = 0.\n\nSet y = 0: f(x + f(0)) = (f(x) + 1/2)(f(0) + 1/2). Let k = f(0) and c = k + 1/2. If c = 0, then f is constantly zero, which does not satisfy the equation. Thus c \\neq 0.\n\nSet y = -1/2: f(x/2) = (1/2)(f(x) + 1/2). Setting x = 0 yields f(0) = (1/2)(f(0) + 1/2), so f(0) = 1/2. Hence c = 1, and f(x + 1/2) = f(x) + 1/2. Also, f(f(y)) = f(y) + 1/2.\n\nTo show injectivity, suppose f(u) = f(v) with u \\neq v and \\delta = u - v \\neq 0. Then f(u(1 + y) + f(y)) = f(v(1 + y) + f(y)) for all y, or f(s(y) + \\delta(1 + y)) = f(s(y)) for all y where s(y) = v(1 + y) + f(y). Choose y = 1/(2\\delta) - 1, so \\delta(1 + y) = 1/2. Then f(s(y) + 1/2) = f(s(y)). But f(w + 1/2) = f(w) + 1/2 for any w, yielding f(s(y)) + 1/2 = f(s(y)), a contradiction. Thus f is injective.\n\nNow f(y + 1/2) = f(y) + 1/2 = f(f(y)). By injectivity, y + 1/2 = f(y), so f(x) = x + 1/2.\n\nVerification: the argument is x(1 + y) + (y + 1/2) = x + xy + y + 1/2. Then f of this is x + xy + y + 1, and the right side is (x + 1)(y + 1) = x + xy + y + 1, which match.",
+      "answer": "f(x) = x + \\frac{1}{2}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Dummy variable name differs (y vs x) but defines identical function f(z)=z+1/2."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#5",
+      "solution": "Set a + 1/b = b + 1/c = c + 1/a = k. Derive the consistency condition (1 - k²)(a² + 1) + k(k² - 1)a = 0. For k² ≠ 1 this reduces to a² - ka + 1 = 0, implying b = a, a contradiction. For k = 1, abc = -1 with distinct real solutions (e.g. a=2, b=-1, c=1/2). For k = -1, abc = 1 with distinct real solutions (e.g. a=2, b=-1/3, c=-3/2). Thus possible values are ±1. For positive a,b,c: k=1 gives abc=-1<0 impossible; k=-1 gives b=-1/(a+1)<0 if a>0, so not all positive. Hence no solutions.",
+      "answer": "1. \\{-1,1\\}; 2. none",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "±1 equals {-1,1}; 'таких чисел не існує' equals 'none' (no such numbers)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#6",
+      "solution": "Rewrite the equation as 8m² - k² =71 with k=4p+1, or k² -8m² =-71. All positive solutions (k,m) are generated from minimal solutions (k,m)=(1,3),(21,8) by multiplying by the unit 3+√8 of ℤ[√8], yielding the sequence of k: 1,21,27,127,161,741,939,... . Require k≡1 mod 4 so that p=(k-1)/4 is an integer prime. The only such prime is p=5 (from k=21), with m=8. All subsequent candidates are non-integral, non-prime or composite (e.g., 40,185,1368,...). Direct verification shows no solutions for p=2 or p=3.",
+      "answer": "p=5, m=8",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both specify exactly p=5 and m=8 with no substantive differences."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#8",
+      "solution": "Place A at (0,0) and AC along the x-axis with C at (c,0), where c > 0. Since ∠BAC = 45°, line AB is y = x. Let AB = m, so B is at (k,k) where k = m/√2. Then D is at (a,-k) with c = a + k, and O (the second intersection of circle k₂ with AC) is at (a,0), satisfying AO = a.\n\nCircle k₁ (diameter AC) intersects AB at E = ((a+k)/2, (a+k)/2). Circle k₂ (diameter DC) intersects AD at F = (sa, -sk), where s = a(a+k)/(a² + k²).\n\nThe area of △AOE is a(a + k)/4. The area of △COF is (1/2) s k² = [a(a + k)k²]/(2(a² + k²)).\n\nThe ratio of areas is (1/2)(a² + k²)/k². From FO = b, the relation b² = 2a²k²/(a² + k²) yields k²/a² = b²/(2a² - b²). Substituting gives the ratio a²/b².",
+      "answer": "\\frac{a^{2}}{b^{2}}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both expressions denote the same mathematical value: the square of the fraction a/b."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.1-sol",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "Область визначення: \\(x\\ne0\\). При \\(x=5\\) ліва частина дорівнює нулю, тому це розв’язок. Для \\(x\\ne0,5\\) множник \\(\\left|\\frac{x-5}{x}\\right|\\) додатний, тож нерівність рівносильна\n\\[x^2-x-12=(x-4)(x+3)\\le0,\\]\nзвідки \\(-3\\le x\\le4\\). Виключаємо \\(x=0\\) і додаємо \\(x=5\\), отримуючи \\([-3,0)\\cup(0,4]\\cup\\{5\\}\\).",
+      "answer": "\\(x\\in[-3,0)\\cup(0,4]\\cup\\{5\\}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same set: [-3,0) ∪ (0,4] ∪ {5}. The interval separators differ only in notation."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Перепишемо рівняння у вигляді\n\\[\n(x^2-1)^2+2x^2(1-\\sin y)=0.\n\\]\nОбидва доданки невід’ємні, тому кожен дорівнює нулю. Звідси \\(x^2=1\\), тобто \\(x=\\pm1\\), і тоді \\(\\sin y=1\\), отже \\(y=\\frac{\\pi}{2}+2\\pi k\\), \\(k\\in\\mathbb Z\\). Усі отримані пари задовольняють початкове рівняння.",
+      "answer": "\\((x,y)=\\left(\\pm1,\\frac{\\pi}{2}+2\\pi k\\right),\\quad k\\in\\mathbb Z.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The notation x = ±1 includes both x = -1 and x = 1, with the same y = π/2 + 2πk for every integer k as in the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Позначимо \\(t=2x+1\\), тоді \\(x=(t-1)/2\\). Оскільки \\(t\\) набуває всіх дійсних значень, маємо\n\\[f(t)=(t-1)^2+7(t-1)=(t-1)(t+6).\\]\nОтже, дійсні корені — \\(1\\) і \\(-6\\), а їхня сума дорівнює \\(1+(-6)=-5\\).",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the number -5."
+      }
+    }
+  ]
+}

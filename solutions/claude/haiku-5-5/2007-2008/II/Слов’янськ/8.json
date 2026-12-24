@@ -1,0 +1,25 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Let P be the common point of the bisector from A, the altitude from B, and the perpendicular bisector of AB. Since P lies on the perpendicular bisector of AB, PA = PB, so triangle APB is isosceles with base angles ∠PAB = ∠PBA = A/2. Since P lies on the altitude from B, the line BP is perpendicular to AC. Hence the angle between lines AB and BP, which is A/2 (as lines, up to supplement), must equal the angle between line AB and the line through B perpendicular to AC. Using directions: put AC along the x-axis, so the direction of AB is at angle A and the altitude from B has direction 90°. The angle between these lines is 90° − A, so 90° − A ≡ ±A/2 (mod 180°). The case 90° − A = A/2 gives A = 60°. The other cases give A = 180° or no solution, which are impossible. A = 90° is excluded separately, since then the altitude from B is line AB and the bisector meets it only at A.\n\nCheck: take A = (0,0), C on the positive x-axis, and B = (b/2, b√3/2). The altitude from B is x = b/2. The bisector of A is y = x/√3. The perpendicular bisector of AB is x + √3y = b. Both the altitude and the bisector meet the perpendicular bisector at (b/2, b/(2√3)). So the three lines are concurrent when A = 60°, and such a triangle exists for any suitable C.\n\nTherefore ∠A = 60°.",
+      "answer": "$\\angle A = 60^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer state that angle A equals 60 degrees, so they are identical in meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "Відлік часу ведемо від моменту 9:00. У цей момент годинна стрілка стоїть на куті 270° від позначки 12 (9·30°), а хвилинна — на 0°. Хвилинна стрілка рухається зі швидкістю 6° за хвилину, годинна — 0,5° за хвилину, тому відносна швидкість хвилинної стрілки відносно годинної дорівнює 5,5° за хвилину. Нехай t — кількість хвилин після 9:00. Хвилинна стрілка наздожене годинну, коли різниця їхніх кутів стане кратною 360°, тобто коли 6t = 270 + 0,5t + 360k для деякого цілого k ≥ 0. Звідси 5,5t = 270 + 360k, t = (270 + 360k)/5,5 = (540 + 720k)/11. Найменше додатне значення отримуємо при k = 0: t = 540/11 = 49 1/11 хв ≈ 49,09 хв. Перевірка: при t = 540/11 хвилинна стрілка стоїть на куті 6·540/11 = 3240/11 ≈ 294,5°, а годинна — на куті 270 + 270/11 = 3240/11 ≈ 294,5°, отже стрілки збігаються.",
+      "answer": "$49\\frac{1}{11}$ хвилини (тобто $\\frac{540}{11}$ хв), тобто о 9 годині 49 і $\\frac{1}{11}$ хвилини",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same value 49 1/11 minutes (the student also states 540/11 minutes, which equals 49 1/11). The reference says 'Через 49 1/11 хвилин' and the student gives 49 1/11 minutes with an equivalent clock-time restatement; the added clock time is consistent with the same quantity, so the meaning matches."
+      }
+    }
+  ]
+}

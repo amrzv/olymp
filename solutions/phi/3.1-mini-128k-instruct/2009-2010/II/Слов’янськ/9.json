@@ -1,0 +1,45 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "$\\sqrt{11^2-(6\\sqrt{2})^2} = \\sqrt{121 - 72} = \\sqrt{-49}$\n\nSince the square root of a negative number is not real, there is no solution in the set of real numbers.\n\nfinal_answer: \"There is no solution\"",
+      "answer": "$\\sqrt{11^2-(6\\sqrt{2})^2} = \\sqrt{121 - (6\\sqrt{2})^2} = \\sqrt{144 - 72} = \\sqrt{72} = 6\\sqrt{2}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "{\"solution\": \"Откріпну рівняння розв'язується, яким численно: $x(a-1)^2=(a+4)(a-1)=0\\\\Rightarrow a=1\\\\text{ або }a=-4.$\\n\" +\n\"Зазначення $a=1$ у випадку дає рівняння $x(0)^2=0\\\\Rightarrow x=0$, що має целі розв'язки $x=0$.\\n\" +\n\"Зазначення $a=-4$ у випадку дає рівняння $x(-3)^2=9\\\\Rightarrow x=\\pm 3$, що також мають цілі розв'язки.\\n\"}\n\"final_answer\": \"{0, \\\\pm 3}\"",
+      "answer": "\\[\n\\{0, \\\\pm 3\\}\n\\]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "{\n \"type\": \"object\",\n \"properties\": {\n   \"solution\": {\"description\": \"Full step-by-step solution.\", \"required\": [\"solution\"]},\n   \"final_answer\": {\"description\": \"The final answer only.\", \"required\": [\"final_answer\"]}\n },\n \"additionalProperties\": false,\n \"required\": [\"solution\", \"final_answer\"],\n \"solution\": \"Це це проблема читання, а не математична. Ви маєте знайти поліном $x^5+x+1$ в множених рівнях.\",\n \"final_answer\": \"неможливо зробити розклад істичний, тому неможливе дати попередньою відповідь.\"\n }",
+      "answer": "LaTeX format: $x^5 + x + 1$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Виконуємо фактичну геометрию. Визначимо, що $AB = AC = a$ і $A_1C_1 = b$, тоді $b = 2a$. Висновоagliмо числі $ACB$ у таблиці: \\[\n\\begin{array}{c|cc}\n & AC & AB \\\\ [AC^2 + BC^2 = ?] & A_1C_1 \\\\ [CC_1^2 = 4a^2]\n\\end{array}\\], \\Rightarrow a^2 + (ka)^2 = 4a^2, \\Rightarrow k^2 = 3.\\]\nОтже, $k = \\sqrt{3}$, тому у трьохкутник $ABC$ трикутність $= \\frac{\\sqrt{3}}{4}a^2$. Оскільки $k > 1$, то кут $ACB$ є острівю, де оточення квадратично.",
+      "answer": "Кут $ACB$ - острівю.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is given in degrees while the student's answer seems to be written in a non-mathematical format (кут, which means 'angle', but does not specify any value)."
+      }
+    }
+  ]
+}

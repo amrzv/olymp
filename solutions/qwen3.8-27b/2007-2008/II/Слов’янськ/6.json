@@ -1,0 +1,35 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#1",
+      "solution": "Спільний слід виникає тоді, коли пройдена відстань кратна одночасно 70 см і 56 см, тобто кратна НСК(70,56). Маємо 70=2·5·7, 56=2^3·7, отже НСК=2^3·5·7=280 см. Тому спільні сліди після вихідного дерева лежать на відстанях 280, 560, 840, ... см. За умовою таких збігань було рівно 10, тому відстань між деревами дорівнює 10·280=2800 см=28 м. Перевірка: батько робить 2800/70=40 кроків, син — 2800/56=50 кроків, а спільних слідів рівно 10.",
+      "answer": "28\\text{ м}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "2520 cm equals 25.2 m, not 28 m, so the numerical values and units do not match."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#2",
+      "solution": "У початковому розчині 600 г рідини, з яких 40% становить сіль. Отже, маса солі: 600 \\cdot 0{,}40 = 240 г. Нехая треба додати x грам води. Тоді маса кінцевого розчину буде 600+x, а маса солі залишиться 240 г. За умовою концентрація має бути 12%, тому \\frac{240}{600+x}=0{,}12. Звідси 240=0{,}12(600+x)=72+0{,}12x, тобто 0{,}12x=168 і x=1400. Отже, потрібно додати 1400 г води.",
+      "answer": "1400\\text{ г}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the same numerical quantity with the same unit, 1400 grams; the omitted word 'water' does not change the mathematical value."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#4",
+      "solution": "",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical numerical value 16."
+      }
+    }
+  ]
+}

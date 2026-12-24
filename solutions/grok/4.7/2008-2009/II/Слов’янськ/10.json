@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#3",
+      "solution": "Working over the real numbers, expand the sum of squared deviations from 1: (x-1)^2+(y-1)^2+(z-1)^2=x^2+y^2+z^2-2(x+y+z)+3=3-6+3=0. Each square is nonnegative, so each must vanish, which forces x=y=z=1. Direct substitution confirms that this triple satisfies both original equations, and the identity shows it is the only real solution.",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the only solution is x=1, y=1, z=1, expressed equivalently as a triple."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#4",
+      "solution": "Let \\(s=\\sqrt{D}>0\\). Then\n\\[P(x)+P(x+s)=2x^{2}+2(p+s)x+s^{2}+ps+2q.\\]\nSubstituting \\(q=(p^{2}-s^{2})/4\\) yields\n\\[s^{2}+ps+2q=(p+s)^{2}/2,\\]\nso\n\\[P(x)+P(x+s)=\\frac12(2x+p+s)^{2}.\\]\nThe equation \\(\\frac12(2x+p+\\sqrt{D})^{2}=0\\) therefore holds if and only if\n\\[x=-\\frac{p+\\sqrt{D}}{2}.\\]\nThis is always a single real number. Hence the original equation has exactly one real root.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives a unique root as the expression -(p+sqrt(p^2-4q))/2 in parameters p and q, while the student answer is the constant 1. These denote different mathematical results."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#5",
+      "solution": "Let the third-column entries (the row medians) be ordered so that \\(m_1\\le m_2\\le m_3\\le m_4\\le m_5\\). For each \\(k=1,\\dots,5\\) the \\(k\\) rows with the smallest medians each contain three entries at most \\(m_k\\). These \\(3k\\) entries are distinct and at most \\(m_k\\), so \\(m_k\\ge 3k\\). Hence the third-column sum is at least \\(3+6+9+12+15=45\\).\n\nThe bound is realized by the rows\n\\((1,2,3,16,17)\\),\n\\((4,5,6,18,19)\\),\n\\((7,8,9,20,21)\\),\n\\((10,11,12,22,23)\\),\n\\((13,14,15,24,25)\\).\nEach row is strictly increasing and the entries are a permutation of \\(\\{1,\\dots,25\\}\\), with third-column sum exactly 45. Thus the minimum is 45.",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 45 and therefore denote the same mathematical result."
+      }
+    }
+  ]
+}

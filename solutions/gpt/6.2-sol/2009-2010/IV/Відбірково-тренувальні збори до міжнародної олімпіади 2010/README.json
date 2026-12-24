@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.1",
+      "solution": "Number the players \\(0,\\ldots,2009\\) in the direction of passing, with indices taken modulo \\(2010\\). If \\(r_i(t)\\) is the number of red cards held by player \\(i\\) after \\(t\\) rounds, then\n\\[r_i(t+1)=\\mathbf{1}_{\\{r_i(t)=2\\}}+\\mathbf{1}_{\\{r_{i-1}(t)>0\\}},\\]\nsince the two terms count the red cards kept and received, respectively.\n\nThus a player with two red cards must have had two at every earlier time, and a player with no red cards must have received from a player who had none before the round. If a zero remained after round \\(2009\\), tracing it back one seat per round would visit all \\(2010\\) players. But since there are \\(2010\\) red cards in total, a zero at that time would imply that some player still had two reds. That player would have had two throughout, contradicting the zero found at their seat by the backward trace. Hence the game ends by round \\(2009\\).\n\nTo attain the bound, give player \\(0\\) two white cards, player \\(2009\\) two red cards, and everyone else one of each. By the recurrence, the unique zero moves one seat per round through players \\(1,\\ldots,2008\\), while player \\(2009\\) keeps two reds. In round \\(2009\\), player \\(2009\\) receives a white card and everyone ends with one card of each color.",
+      "answer": "2009 rounds",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the count 2009. The word “rounds” names what is being counted without changing the count."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.3",
+      "solution": "Let \\(P(x,y)\\) denote the given equation and put \\(c=f(0)\\). By \\(P(x,0)\\), \\(f(xf(x))=c+x^2\\), so \\(f(x)\\ne0\\) whenever \\(x\\ne0\\).\n\nSuppose \\(c\\ne0\\), so \\(f\\) has no zeros. If \\(f(t)<0\\), then taking \\(x=\\sqrt{-f(t)}\\) and \\(y=t/f(x)\\) in \\(P(x,y)\\) gives a zero of \\(f\\). Thus \\(f\\) is everywhere positive. Now \\(P(x,-x)\\) gives \\(f(cx)=f(-xf(x))+x^2>x^2\\), so \\(f(t)>t^2/c^2\\) for every \\(t\\). For \\(x\\ne0\\) we obtain \\(c+x^2=f(xf(x))>x^2f(x)^2/c^2>x^6/c^6\\), which is impossible for large \\(x\\). Hence \\(c=0\\).\n\nIf \\(f(a)=f(b)\\), comparing \\(P(a,b-a)\\) with \\(P(a,0)\\) gives \\(f((b-a)f(a))=0\\). Since the only zero of \\(f\\) is \\(0\\), we get \\(b=a\\) when \\(a\\ne0\\), and also when \\(a=0\\) because then \\(f(b)=0\\). Thus \\(f\\) is injective. The equality \\(f((-x)f(-x))=x^2=f(xf(x))\\) now implies that \\(f\\) is odd.\n\nEvery \\(t\\in\\mathbb R\\) is of the form \\(\\pm xf(x)\\): choose \\(x\\) with \\(x^2=|f(t)|\\) and use oddness and injectivity. Since \\(P(x/2,x/2)\\) gives \\(f(xf(x)/2)=x^2/2\\), oddness then yields \\(f(t/2)=f(t)/2\\) for every \\(t\\).\n\nAdding \\(P(u,v)\\) and \\(P(u,-v)\\) and using oddness gives\n\\[f(u f(v+u))-f(u f(v-u))=2u^2.\\]\nTaking \\(u=x/2\\) and \\(v=y+x/2\\), and using the halving identity, yields \\(f(xf(x+y))-f(xf(y))=x^2\\). Comparing this with \\(P(x,y)\\) and using injectivity gives \\(xf(y)=yf(x)\\). Thus \\(f(x)=kx\\), where \\(k=f(1)\\), and \\(P(1,0)\\) gives \\(k^2=1\\). Conversely, for either \\(k=1\\) or \\(k=-1\\), both sides of the original equation equal \\(x(x+y)\\).",
+      "answer": "\\(\\{x\\mapsto x,\\;x\\mapsto -x\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same two functions: the identity function and the function that maps x to −x."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.1",
+      "solution": "Нехай \\(C'\\) — відображення точки \\(C\\) відносно прямої, що проходить через \\(A\\) паралельно \\(BC\\). Тоді \\(AC'=AC\\), \\(CC'=2h\\) і \\(CC'\\perp BC\\). Позначимо \\(\\beta=\\angle CBC'\\). Із прямокутного трикутника \\(BCC'\\) та нерівності трикутника маємо\n\\[\nBC\\cos\\alpha+2h\\sin\\alpha\n=BC'\\cos(\\alpha-\\beta)\n\\le BC'\\le AB+AC'=AB+AC.\n\\]\nРівність вимагає, щоб \\(\\alpha=\\beta\\) і \\(A\\) лежала на відрізку \\(BC'\\). Пряма відбиття проходить через середину \\(CC'\\) паралельно \\(BC\\), тож у цьому разі \\(A\\) — середина \\(BC'\\). Отже, \\(AB=AC'=AC\\), а також \\(\\angle ABC=\\beta=\\alpha\\). Тому трикутник \\(ABC\\) рівносторонній.\n\nНавпаки, у рівносторонньому трикутнику зі стороною \\(a\\) маємо \\(\\alpha=60^\\circ\\) і \\(h=\\frac{\\sqrt3}{2}a\\), тож обидві частини нерівності дорівнюють \\(2a\\).",
+      "answer": "Так, рівність досягається тоді й лише тоді, коли \\(AB=BC=CA\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "AB=BC=CA means the triangle is equilateral. The reference states that an equilateral triangle attains equality, while the student’s “if and only if” additionally rules out equality for all other triangles."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.2",
+      "solution": "1–2. Занумеруємо всі прості числа індексами з \\(\\mathbb Z\\): \\((p_j)_{j\\in\\mathbb Z}\\). Для \\(n=\\prod_j p_j^{e_j}\\) покладемо \\(a_n=\\prod_j p_{j+1}^{e_j}\\). Ця відповідність бієктивна, бо обернена заміна переводить кожне \\(p_j\\) у \\(p_{j-1}\\). Крім того, \\(a_{kn}=a_k a_n\\), тому з \\(a_n<a_m\\) випливає \\(a_{kn}<a_{km}\\). Якщо \\(a_n=n\\), то за єдиністю розкладу на прості множники \\(e_j=e_{j-1}\\) для всіх \\(j\\). Оскільки лише скінченна кількість показників може бути ненульовою, усі вони нульові, тобто \\(n=1\\). Отже, цей приклад задовольняє вимоги обох пунктів.\n\n3. У довільній послідовній послідовності нехай \\(a_t=1\\). Якби \\(t\\ne1\\), то \\(a_t<a_1\\), а умова з \\(k=t\\) дала б \\(a_{t^2}<a_t=1\\), що неможливо. Отже, завжди \\(a_1=1\\).",
+      "answer": "1. Так.\n2. Так.\n3. Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Items 2 and 3 agree, but the student also answers “Yes” to item 1, which the reference does not address."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.3",
+      "solution": "Попелюшка підтримуватиме таку умову: відра можна пронумерувати по колу так, що відра 4 і 5 порожні, у відрі 2 не більше 1 л, а у відрах 1 і 3 разом не більше 1 л. Спочатку всі відра порожні, тож умова виконується.\n\nЗа цієї умови в кожному відрі не більше 1 л, тому наступне доливання не спричинить переливання. Нехай \\(x_i\\) — об’єм води в літрах у відрі \\(i\\) після доливання. Тоді \\(x_4,x_5\\le 1\\), а \\((x_1+x_4)+(x_3+x_5)\\le 2\\), бо до доливання в цих чотирьох відрах разом було не більше 1 л. Отже, принаймні одна з двох сум не перевищує 1.\n\nЯкщо \\(x_1+x_4\\le 1\\), Попелюшка спорожнює сусідні відра 2 і 3: у трійці \\((4,5,1)\\) середнє відро містить не більше 1 л, а крайні разом — теж не більше 1 л. Інакше \\(x_3+x_5\\le 1\\), і вона спорожнює сусідні відра 1 і 2, отримуючи ту саму умову для трійки \\((3,4,5)\\). Отже, після перенумерації умова зберігається, і переливання не станеться в жодному раунді.",
+      "answer": "Ні, не зможе.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers mean “No, they won't be able to.” The comma does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#4.3",
+      "solution": "Припустімо, що таке \\(n\\) існує. Візьмемо раціональні числа \\(r_k\\to\\sqrt{2}\\) і запишемо \\(r_k=b_k+\\sum_{i=1}^n\\frac{1}{a_{i,k}}\\). Оскільки \\(|b_k|\\le |r_k|+n\\), послідовність цілих чисел \\(b_k\\) обмежена, тож можна перейти до підпослідовності, на якій \\(b_k=b\\) є сталим.\n\nТепер для кожного \\(i=1,\\ldots,n\\) послідовно уточнюємо підпослідовність. Якщо якесь значення \\(a_{i,k}\\) повторюється нескінченно часто, залишаємо лише відповідні індекси. Інакше \\(|a_{i,k}|\\to\\infty\\), бо в кожному обмеженому проміжку є лише скінченно багато цілих чисел. Отже, на остаточній підпослідовності кожен доданок \\(\\frac{1}{a_{i,k}}\\) або сталий, або прямує до нуля. Переходячи до границі, дістаємо, що \\(\\sqrt{2}\\) є сумою цілого числа \\(b\\) та \\(n\\) раціональних чисел. Це суперечить ірраціональності \\(\\sqrt{2}\\).",
+      "answer": "Ні, такого натурального числа \\(n\\) не існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the sought object does not exist. The student explicitly identifies it as a natural number n."
+      }
+    }
+  ]
+}

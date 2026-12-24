@@ -1,0 +1,75 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#1.2",
+      "solution": "Let $g(n)=f(n)-2n$. If $f$ satisfies the equation, then $f(g(n))=2f(n)+n$, so $g(g(n))=f(g(n))-2g(n)=2f(n)+n-2f(n)+4n=5n$. Conversely, if $g:\\mathbb{Z}\\to\\mathbb{Z}$ satisfies $g(g(n))=5n$ for all $n$ and $f(n)=g(n)+2n$, then $f(f(n)-2n)=f(g(n))=g(g(n))+2g(n)=5n+2(f(n)-2n)=2f(n)+n$. So it suffices to construct $g$ with $g(g(n))=5n$.\n\nConstruction. Put $g(0)=0$. Every $n\\ne 0$ is uniquely written as $n=5^k m$ with $k\\ge 0$ and $5\\nmid m$. Define\n- if $m\\equiv 1$ or $3 \\pmod 5$: $g(5^k m)=5^k(m+1)$;\n- if $m\\equiv 2$ or $4 \\pmod 5$: $g(5^k m)=5^{k+1}(m-1)$.\n\nCheck. If $m\\equiv 1,3 \\pmod 5$, then $m+1\\equiv 2,4 \\pmod 5$, so $g(g(5^k m))=g(5^k(m+1))=5^{k+1}m=5n$. If $m\\equiv 2,4 \\pmod 5$, then $m-1\\equiv 1,3 \\pmod 5$, so $g(g(5^k m))=g(5^{k+1}(m-1))=5^{k+1}m=5n$. Also $g(g(0))=0$.\n\nHence $f(n)=g(n)+2n$ works. Explicitly: $f(0)=0$, and for $n=5^k m$ with $5\\nmid m$: $f(n)=5^k(3m+1)$ if $m\\equiv 1,3 \\pmod 5$, and $f(n)=5^k(7m-5)$ if $m\\equiv 2,4 \\pmod 5$.\n\nDirect verification: for $m\\equiv1,3$: $f(n)-2n=5^k(m+1)$ and $f(5^k(m+1))=5^k(7m+2)=2f(n)+n$. For $m\\equiv2,4$: $f(n)-2n=5^{k+1}(m-1)$ and $f(5^{k+1}(m-1))=5^{k+1}(3m-2)=5^k(15m-10)=2f(n)+n$. For $n=0$ both sides are $0$.\n\nTherefore such a function exists.",
+      "answer": "Так, існує (Yes, such a function exists)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that such a function exists (Yes). The reference's explicit function is given only as an illustrative example ('наприклад'), so the student's verdict agrees with the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.2",
+      "solution": "Let $s=x+y+z$ and $q=xy+yz+zx$. By AM-GM, $s\\ge 3\\sqrt[3]{xyz}\\ge 3$ and $q\\ge 3\\sqrt[3]{(xyz)^2}\\ge 3$; equality in either requires $x=y=z$ and $xyz=1$, i.e. $x=y=z=1$.\n\nLeft inequality. By the QM-AM (Cauchy) inequality, $$(1+x+y)^2+(1+y+z)^2+(1+z+x)^2\\ge \\frac{\\big((1+x+y)+(1+y+z)+(1+z+x)\\big)^2}{3}=\\frac{(3+2s)^2}{3}\\ge\\frac{9^2}{3}=27.$$ Equality requires $s=3$, i.e. $x=y=z=1$, and for these values equality indeed holds.\n\nRight inequality. Since $1+x+y=1+s-z$ and similarly for the other terms, $$\\sum (1+s-z)^2=3(1+s)^2-2(1+s)s+(x^2+y^2+z^2)=3+4s+s^2+(s^2-2q)=2s^2+4s+3-2q.$$ Hence $$3s^2-\\sum(1+x+y)^2=s^2-4s-3+2q\\ge s^2-4s+3=(s-1)(s-3)\\ge 0,$$ using $q\\ge 3$ and $s\\ge 3$. Equality requires $q=3$ and $s=3$, i.e. $x=y=z=1$; for these values both sides equal $27$.\n\nThus both inequalities are proved, and equality in each of them (and in both simultaneously) holds exactly when $x=y=z=1$.",
+      "answer": "Equality holds (in each of the two inequalities, and hence in both) if and only if $x=y=z=1$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that equality is attained exactly when x = y = z = 1; the student's answer is an English paraphrase of the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.3",
+      "solution": "Necessity. If $n=3k$, the table splits into $k^2$ disjoint $3\\times 3$ squares. Each has negative sum, so the total sum is negative, a contradiction. Hence $3\\nmid n$.\n\nSufficiency. Let $n=3k+r$ with $r\\in\\{1,2\\}$.\n\nIf $k=0$ (that is, $n=1,2$), there are no $3\\times 3$ squares at all; fill the table with ones, and the total is positive.\n\nIf $k\\ge 1$, write $-(2n+1)$ in every cell of rows $3,6,\\dots,3k$ and write $n$ in every cell of the other $n-k$ rows. Any $3\\times 3$ square occupies three consecutive rows, and exactly one of them has a number divisible by $3$ (it is one of $3,6,\\dots,3k$). So the sum in the square is $3\\bigl(n+n-(2n+1)\\bigr)=-3<0$.\n\nThe total sum is $n\\bigl[(n-k)\\,n-k(2n+1)\\bigr]=n\\bigl[n(n-3k)-k\\bigr]=n(nr-k)\\ge n(n-k)>0$.\n\nExample check for $n=4$: row 3 is filled with $-9$, the other rows with $4$; each $3\\times 3$ square has sum $-3$, and the total is $4\\cdot(12-9)=12>0$.\n\nTherefore the possible values are exactly the $n$ not divisible by $3$.",
+      "answer": "All positive integers $n$ not divisible by $3$, i.e. $n\\equiv 1$ or $2 \\pmod 3$ (for $n=1,2$ there are no $3\\times 3$ squares, so the condition holds vacuously; the non-degenerate values are $n=4,5,7,8,10,11,\\dots$).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the solution set is all n not divisible by 3; the student's extra remark about n=1,2 being vacuous cases does not change the set."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.4",
+      "solution": "Fix a prime $p$ and let $v_n=v_p(a_n)$. Since lcm takes the maximum and gcd the minimum of the exponents, $v_n=|v_{n-1}-v_{n-2}|$.\n\nFacts. (A) $v_{n+1}\\le\\max(v_n,v_{n-1})$, so $\\max(v_n,v_{n+1})$ is non-increasing. (B) $\\gcd(v_n,v_{n+1})=\\gcd(v_{n-1},v_n)$. (C) If $v_m=x$ and $v_{m+1}=y\\ge(2k+1)x$, then for $0\\le j\\le k$: $v_{m+3j}=x$, $v_{m+3j+1}=y-2jx$, $v_{m+3j+2}=y-(2j+1)x$ (immediate induction on $j$). (D) If $v_m=x\\ge1$ and $v_{m+3k+2}>x$, then $y=v_{m+1}\\ge(2k+1)x$. Indeed, suppose not. If $y<x$, then by (A) all later terms are $\\le x$. If $y\\ge x$, take the largest $j$ with $y\\ge(2j+1)x$; then $j<k$, and by (C) $t=v_{m+3j+2}=y-(2j+1)x\\in[0,2x)$, $v_{m+3j+3}=x$, $v_{m+3j+4}=|x-t|\\le x$, so by (A) all terms from index $m+3j+3$ on are $\\le x$, including $v_{m+3k+2}$. Contradiction in both cases.\n\nNow $560=2^4\\cdot5\\cdot7$, $1600=2^6\\cdot5^2$, and $1600=560+3\\cdot346+2$. Apply the facts with $m=560$, $k=346$.\n\n$p=2$: $x=4$, $v_{1600}=6>4$. By (D) and (C), $v_{1598}=4$, $v_{1600}=y-693\\cdot4=6$, $v_{1599}=y-692\\cdot4=10$. Then $v_{1601}=4$, $v_{1602}=2$, $v_{1603}=2$, $v_{1604}=0$, and $(2,2,0)$ repeats, so $v_{1602+3j}=2$. Since $2007=1602+3\\cdot135$, $v_{2007}=2$.\n\n$p=5$: $x=1$, $v_{1600}=2>1$. By (D) and (C), $v_{1599}=3$, $v_{1600}=2$, hence $v_{1601}=1$, $v_{1602}=1$, $v_{1603}=0$, and $(1,1,0)$ repeats, so $v_{2007}=v_{1602+3\\cdot135}=1$.\n\n$p=7$: $v_{1600}=0$, so with $c=v_{1601}$ the sequence continues $0,c,c,0,c,c,\\dots$. By (B), $c=\\gcd(v_{1600},v_{1601})=\\gcd(v_{560},v_{561})$, which divides $v_{560}=1$, so $c=1$ and $v_{2007}=v_{1602+3\\cdot135}=1$.\n\nOther primes: $v_{560}=0$, so from index 560 the sequence is $0,c,c,0,c,c,\\dots$, and $v_{1600}=v_{562+3\\cdot346}=c=0$. Hence $v_{2007}=0$.\n\nTherefore $a_{2007}=2^2\\cdot5\\cdot7=140$.\n\nExistence: take $a_{560}=560$, $a_{561}=2^{2778}\\cdot5^{695}\\cdot7$, define backwards $a_{n-1}=a_na_{n+1}$ for $n=560,\\dots,1$ (then $a_n\\mid a_{n-1}$, so $[a_n,a_{n-1}]/(a_n,a_{n-1})=a_{n-1}/a_n=a_{n+1}$), and forwards by the recurrence. By (C) the exponents of 2 and 5 at index 1600 are $2778-2772=6$ and $695-693=2$; for 7 the exponents run $1,1,0,1,1,0,\\dots$, giving $v_{1600}=v_{562+3\\cdot346}=0$. So $a_{1600}=1600$, and the value 140 is attained. It is the only possible value.",
+      "answer": "140",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer 140 matches the reference value a_{2007} = 140."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#3.2",
+      "solution": "Step 1 (one-variable lemma). For $x\\ge 0$,\n$$2(1+x^2)^3-(1+x)^3(1+x^3)=x^6-3x^5+3x^4-2x^3+3x^2-3x+1=(x-1)^4(x^2+x+1)\\ge 0,$$\nsince $2(1+x^2)^3=2+6x^2+6x^4+2x^6$ and $(1+x)^3(1+x^3)=1+3x+3x^2+2x^3+3x^4+3x^5+x^6$. Hence\n$$\\left(\\frac{1+x^2}{1+x}\\right)^3\\ge \\frac{1+x^3}{2},$$\nwith equality only for $x=1$.\n\nStep 2. Multiplying the lemma for $x=a,b,c$ (all sides are positive):\n$$\\left(\\frac{(1+a^2)(1+b^2)(1+c^2)}{(1+a)(1+b)(1+c)}\\right)^3\\ge \\frac{(1+a^3)(1+b^3)(1+c^3)}{8}.$$\n\nStep 3. By AM-GM, $a^3+b^3+c^3\\ge 3abc$ and $a^3b^3+b^3c^3+c^3a^3\\ge 3a^2b^2c^2$, so\n$$(1+a^3)(1+b^3)(1+c^3)=1+(a^3+b^3+c^3)+(a^3b^3+b^3c^3+c^3a^3)+a^3b^3c^3\\ge 1+3abc+3a^2b^2c^2+a^3b^3c^3=(1+abc)^3.$$\n\nCombining Steps 2 and 3,\n$$\\left(\\frac{(1+a^2)(1+b^2)(1+c^2)}{(1+a)(1+b)(1+c)}\\right)^3\\ge\\left(\\frac{1+abc}{2}\\right)^3,$$\nand taking cube roots of positive numbers gives the required inequality.\n\nEquality. Equality requires equality in the lemma for each variable, i.e. $a=b=c=1$. Conversely, for $a=b=c=1$ both sides equal $1$. Hence equality holds exactly when $a=b=c=1$.",
+      "answer": "The inequality holds for all $a,b,c\\ge 0$; equality is attained only when $a=b=c=1$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both state that equality is attained at a=b=c=1; the student's additional statement that the inequality holds is consistent with the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.2",
+      "solution": "Let $P(x,y)$ denote the given equation. $P(x,0)$ gives $f(x)f(f(x))=xf(x)$ (1). Then $P(x,f(x))$ gives $f(x+f(x))\\,f(0)=xf(x)-f(x)f(f(x))=0$ (2).\n\nCase A: $f(0)=0$. $P(x,-x)$ gives $0=x(f(x)+f(-x))$, so $f$ is odd. $P(0,y)$ gives $f(y)f(-y)=-yf(y)$, i.e. $f(y)(f(y)-y)=0$, so $f(y)\\in\\{0,y\\}$ for every $y$. Suppose there are $a\\ne 0$ with $f(a)=a$ and $b\\ne 0$ with $f(b)=0$. Then $P(a,b)$ gives $f(a+b)f(a-b)=a^2\\ne 0$, so $f(a+b)=a+b$, $f(a-b)=a-b$ and $a^2-b^2=a^2$, i.e. $b=0$, a contradiction. Hence $f\\equiv 0$ or $f(x)=x$ for all $x$.\n\nCase B: $f(0)=c\\ne 0$. By (2), $f(x+f(x))=0$ for all $x$; in particular $f(c)=0$. $P(x,-x)$ gives $c\\,f(x+f(x))=x(f(x)+f(-x))$, so $f(-x)=-f(x)$ for $x\\ne 0$; in particular $f(-c)=0$. $P(c,y)$ gives $f(c+y)f(-y)=-yf(y)$, so for $y\\ne 0$: $f(y)\\,(f(c+y)-y)=0$. Let $M=\\{x\\ne 0: f(x)\\ne 0\\}$. If $x\\in M$, then $f(x+c)=x\\ne 0$, and $x+c\\ne 0$ because $f(-c)=0$; so $x+c\\in M$. Also $-x\\in M$ by oddness. Hence $c-x\\in M$ and $x-c=-(c-x)\\in M$. Applying $f(c+y)=y$ to $y=x-c\\in M$ gives $f(x)=x-c$ for every $x\\in M$. Then for $x\\in M$ we have $f(-x)=-x-c$ and also $f(-x)=-f(x)=-x+c$, so $c=0$, a contradiction. Thus $M=\\emptyset$, i.e. $f(x)=0$ for $x\\ne 0$ and $f(0)=c$.\n\nVerification. $f(x)=x$: $(x+y)(x-y)=x^2-y^2$, true. For $f(x)=0$ $(x\\ne 0)$, $f(0)=c$: the right side is $0$ because $tf(t)=0$ for all $t$. If $c=0$ the left side is trivially $0$. If $c\\ne 0$, the left side is nonzero only when $x+y=0$ and $f(x)-y=0$, i.e. $f(x)=-x$; this fails for $x\\ne 0$ (it would mean $0=-x$) and for $x=0$ (it would mean $c=0$). So the left side is also $0$.\n\nAnswer: $f(x)=x$, or $f(x)=0$ for $x\\ne 0$ with $f(0)=c$ arbitrary (including $f\\equiv 0$).",
+      "answer": "$f(x)=x$ for all $x$; or $f(x)=0$ for all $x\\neq 0$ with $f(0)=c$, where $c\\in\\mathbb{R}$ is an arbitrary constant (in particular, $c=0$ gives $f\\equiv 0$).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give f(x)=x, or f(x)=0 for x≠0 with f(0) an arbitrary real constant. The student's constant c is the reference's a; the solution sets are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.3",
+      "solution": "Remark on the statement. As printed, the expression contains no $n$ although $n$ is mentioned, so the exponents were evidently lost; I solve the problem for the intended expression $N=1324+279^m+5^n$ (this is the reading the answer below refers to). Read literally, $1324+279m+5=3(443+93m)$ with $443+93m\\equiv 2\\pmod 3$ is divisible by 3 but not by 9, so it is never a $k$-th power with $k\\ge 2$ and no $k$ would exist at all.\n\nStep 1: $k=2$ is impossible. If $m$ is even, then modulo 4 we have $1324\\equiv 0$, $279^m\\equiv(-1)^m=1$, $5^n\\equiv 1$, so $N\\equiv 2\\pmod 4$, while squares are $\\equiv 0,1\\pmod 4$. If $m$ is odd, then modulo 5 we have $1324\\equiv -1$, $279^m\\equiv(-1)^m=-1$, $5^n\\equiv 0$, so $N\\equiv -2\\equiv 3\\pmod 5$, while squares are $\\equiv 0,1,4\\pmod 5$. Hence $N$ is never a perfect square.\n\nStep 2: $k=3$ is attained. For $m=1$, $n=3$: $N=1324+279+125=1728=12^3$.\n\nTherefore the smallest $k$ is $3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer 3 is the same value as the reference k = 3."
+      }
+    }
+  ]
+}

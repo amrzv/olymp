@@ -1,0 +1,25 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#2",
+      "solution": "Part 1. No, not necessarily. Take a=2, b=4, c=2, d=4. Then ab=8=2^3, bc=8=2^3, cd=8=2^3, da=8=2^3 are all cubes, but a=2 is not a cube of a natural number. So the four numbers need not all be cubes.\n\nPart 2. Yes, each of a, b, c, d, e must be a cube. Fix a prime p and let x_a, x_b, x_c, x_d, x_e be the exponents of p in a, b, c, d, e. Since each product of adjacent numbers in the cycle is a cube, the exponent of p in each product is divisible by 3:\nx_a+x_b ≡ 0, x_b+x_c ≡ 0, x_c+x_d ≡ 0, x_d+x_e ≡ 0, x_e+x_a ≡ 0 (mod 3).\nFrom the first two, x_c ≡ x_a. From the third, x_d ≡ -x_c ≡ -x_a. From the fourth, x_e ≡ -x_d ≡ x_a. The fifth gives x_e+x_a ≡ 2x_a ≡ 0 (mod 3), so x_a ≡ 0 (mod 3) because 2 is invertible mod 3. Then x_b ≡ -x_a ≡ 0, x_c ≡ 0, x_d ≡ 0, x_e ≡ 0 (mod 3) as well. So every prime exponent in each of a, b, c, d, e is divisible by 3, which means each of these numbers is a perfect cube of a natural number.\n\nThe odd length of the cycle is what makes this work: for an even cycle the system only gives x_a ≡ -x_a, which does not force x_a ≡ 0, as the counterexample in Part 1 shows.",
+      "answer": "1) Не обов’язково (контрприклад a=2, b=4, c=2, d=4). 2) Так, обов’язково кожне з чисел a, b, c, d, e є кубом натурального числа.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers agree on the yes/no verdicts: part 1 is 'not necessarily' in the reference and the student, and part 2 is 'yes, necessarily' in both. The student adds a counterexample for part 1 and a specific claim for part 2 (each number is a cube of a natural number), which the reference does not state. These extras do not contradict the reference's verdicts, so the final answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#3",
+      "solution": "Координати: квадрат [0,2009]x[0,2009], центр симетрії O=(1004.5,1004.5) є центром центральної клітинки. Відображення σ(P)=2O−P (поворот на 180° навколо O) переводить одиничні відрізки-сторони клітинок у такі ж відрізки і клітинки. Нерухомих відрізків немає: середина відрізка має одну цілу координату, а O має обидві півцілі, тому σ(s)≠s для кожного відрізка s. Нерухома клітинка є лише одна: центральна, σ(Z)=Z, при цьому її протилежні сторони переходять одна в одну.\n\nСпостереження 1. Хід називатимемо безпечним, якщо після нього жодна клітинка не має 3 зафарбовані сторони. Якщо гравець робить небезпечний хід, суперник одразу фарбує четверту сторону цієї клітинки й вигравав. Отже, при правильній грі гравці ходять безпечно, доки можуть. Хід, який одразу завершує клітинку (4 сторони), можливий лише тоді, коли вже є клітинка з 3 сторонами, тобто після небезпечного ходу, тому при безпечній грі перемога можлива лише через небезпечний хід суперника. Програє той, хто не має безпечного ходу.\n\nСтратегія другого гравця: на кожен хід s першого гравця відповідає хід σ(s). Покажемо індукцією, що перед ходом першого гравця позиція симетрична (σ переводить зафарбовані відрізки в зафарбовані), жодна клітинка не має 3 зафарбованих сторін, і що відповідь σ(s) є безпечною, якщо s безпечний.\n\nНехай s безпечний, σ(s) не зафарбований (бо s не зафарбований і позиція симетрична). Потрібно: кожна клітинка Z, суміжна з σ(s), після ходу s має не більше 1 зафарбованої сторони. Якщо Z суміжна з σ(s), то σ(Z) суміжна з s.\n\nВипадок 1: s не суміжний із Z. Тоді σ(Z) суміжна з s, безпечність s дає, що σ(Z) мала ≤1 зафарбовану сторону, а за симетрією так само і Z, отже Z має ≤1 зафарбовану сторону.\n\nВипадок 2: s суміжний із Z. Тоді s суміжний і з Z, і з σ(Z), а σ(s) суміжний із Z і з σ(Z). Якщо Z≠σ(Z), то Z і σ(Z) — два сусідні квадрати зі спільною стороною s, і також спільною стороною σ(s), але два різні сусідні квадрати мають рівно одну спільну сторону, тож σ(s)=s, суперечність. Отже Z — центральна клітинка. Її зафарбовані сторони симетричні відносно σ, тобто їх кількість парна. Безпечність s дає, що до ходу Z мала не більше 1 зафарбованої сторони, тобто 0. Після s вона має 1 сторону, отже після σ(s) має 2, що безпечно.\n\nТаким чином, відповідь σ(s) завжди безпечна, позиція знову симетрична, і другий гравець ніколи не робить небезпечного ходу. Тому перший гравець рано чи пізно змушений зробити небезпечний хід (або не має ходів, що неможливо, бо гра не закінчилась), і другий гравець одразу завершує клітинку та перемагає.\n\nПеревірка на малих випадках: для 1×1 другий гравець виграє (4-й хід), що узгоджується з твердженням.\n\nВідповідь: перемагає той, хто ходить другим.",
+      "answer": "Перемагає той, хто ходить другим.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the second player (the one who moves second) wins; the student's answer adds the word 'Перемагає' (wins), which is the same meaning as the reference's implicit claim."
+      }
+    }
+  ]
+}

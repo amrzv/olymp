@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "При \\(k=1\\) рівняння стає лінійним: \\(5x+8=0\\), тому має єдиний корінь. При \\(k\\ne 1\\) рівняння квадратне й має єдиний дійсний корінь тоді й лише тоді, коли його дискримінант дорівнює нулю. Оскільки \\(D=(k+4)^2-4(k-1)(k+7)=(2-k)(3k+22)\\), то \\(D=0\\) при \\(k=2\\) або \\(k=-\\frac{22}{3}\\). Обидва значення відмінні від \\(1\\).",
+      "answer": "\\(k\\in\\left\\{-\\frac{22}{3},\\,1,\\,2\\right\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Both answers include 1 and −22/3, but the reference lists 2m instead of 2. The sets coincide only if m = 1, which is not specified."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "Корінь визначений за умови $x^2-x\\ge 0$. Якщо $x^2-x=0$, то $x=0$ або $x=1$, і в обох випадках добуток дорівнює нулю. Якщо $x^2-x>0$, ділимо нерівність на додатний корінь і отримуємо $(x+1)(x-2)\\ge 0$, тобто $x\\le -1$ або $x\\ge 2$. Для всіх таких $x$ виконується $x^2-x\\ge 2>0$, тому обидва проміжки входять до множини розв’язків.",
+      "answer": "$(-\\infty,-1]\\cup\\{0,1\\}\\cup[2,\\infty)$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer omits the intervals (-1, 0) and (0, 1), both of which are included in the reference answer."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "За умовами системи \\((x-1)^2+(y-1)^2+(z-1)^2=(x^2+y^2+z^2)-2(x+y+z)+3=3-6+3=0\\). Оскільки квадрати дійсних чисел невід’ємні, кожен із цих квадратів дорівнює нулю. Отже, \\(x=y=z=1\\). Ця трійка задовольняє обидва рівняння.",
+      "answer": "\\((x,y,z)=(1,1,1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ordered triple (1, 1, 1) means x = 1, y = 1, and z = 1, exactly as in the reference."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/8.md#1",
+      "solution": "Natural numbers are positive integers \\(n,k\\geq 1\\). The equation is equivalent to \\(n^3=k!+2\\).\n\nCubes modulo \\(4\\) can only be congruent to \\(0\\), \\(1\\) or \\(3\\). In particular, no cube is congruent to \\(2\\pmod{4}\\).\n\nIf \\(k\\geq 4\\), then \\(k!\\) is divisible by \\(4\\), so\n\\[k!+2\\equiv 2\\pmod{4}.\\]\nThus \\(n^3\\equiv 2\\pmod{4}\\), which is impossible. It remains only to check the cases \\(k=1,2,3\\):\n\\begin{align*}\nk=1&:\\quad 1!+2=3,\\quad\\text{not a cube},\\\\\nk=2&:\\quad 2!+2=4,\\quad\\text{not a cube},\\\\\nk=3&:\\quad 3!+2=8=2^3.\n\\end{align*}\nHence the only solution in natural numbers is the pair \\((n,k)=(2,3)\\).",
+      "answer": "(n,k)=(2,3)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same values n=2 and k=3, differing only in notation (separate equations vs. ordered pair)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#2",
+      "solution": "The polygon is the cycle graph \\(C_{2009}\\).\n\n1. The condition forbids any two marked vertices from being adjacent, so the marked set is an independent set of \\(C_{2009}\\). For a cycle of odd order the independence number is \\(\\lfloor 2009/2\\rfloor=1004\\). (Explicitly: mark every other vertex and omit one vertex to close the cycle; any set of size 1005 forces at least one pair of consecutive vertices by the pigeon-hole principle.)\n\n2. The only triples in which every vertex is adjacent to at least one of the other two are the triples of three consecutive vertices of the cycle. Consequently the condition is equivalent to the absence of three consecutive marked vertices. On a cycle of length \\(n=3m+2\\) (here \\(m=669\\)) the maximum size of a set with no three consecutive vertices equals \\(2m+1=1339\\). This number is realised by the circular pattern consisting of \\(m\\) blocks of the form MMU followed by one block MU. The complementary count of unmarked vertices is only \\(m\\), which can create at most \\(m\\) gaps; each gap holds at most two marked vertices, so at most \\(2m=1338\\) marked vertices are possible, proving that 1339 is optimal.",
+      "answer": "1004; 1339",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same two values 1004 and 1339 in the same order; numbering and separators are purely formatting differences."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#3",
+      "solution": "Let $b$ be the number of boys and $g$ the number of girls in the class, where $b,g$ are positive integers. The boys give a total of $bg$ Belochka candies and the girls give a total of $bg$ Karavan candies, so $2bg$ candies are exchanged in all.\n\nEach boy receives $g$ candies and eats $2$ of them (hence $g\\ge 2$). Each girl receives $b$ candies and eats $3$ of them (hence $b\\ge 3$). The total number of candies eaten is therefore $2b+3g$. By the problem statement this equals one quarter of all exchanged candies:\n$$2b+3g=\\frac12 bg.$$\nClearing the denominator yields the Diophantine equation\n$$bg-4b-6g=0.$$\nAdding $24$ to both sides produces the equivalent equation\n$$(b-6)(g-4)=24.$$\nSet $d=b-6$ and $e=g-4$, so $de=24$ with the constraints $d\\ge-3$ and $e\\ge-2$ (coming from $b\\ge3$ and $g\\ge2$). The integer pairs $(d,e)$ of factors of $24$ that satisfy these inequalities are precisely\n$$(1,24),\\ (2,12),\\ (3,8),\\ (4,6),\\ (6,4),\\ (8,3),\\ (12,2),\\ (24,1).$$\nThe corresponding pairs $(b,g)$ are\n$$(7,28),\\ (8,16),\\ (9,12),\\ (10,10),\\ (12,8),\\ (14,7),\\ (18,6),\\ (30,5).$$\nThe possible class sizes $b+g$ are therefore $35,24,21,20,20,21,24,35$. The maximum value is $35$.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical number 35."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#7",
+      "solution": "The board admits a fixed-point-free involution given by 180-degree rotation about its centre. This involution maps the set of all admissible frames into itself. Moreover, no admissible frame is invariant under the involution: any rectangle whose border could be centred at the board centre would need one side of odd length and one side of even length, yet every admissible rectangle (an $n\\times n$ or an $n\\times(n+2)$) has sides of equal parity.\n\nConsequently the second player can adopt the following strategy. Whenever the first player paints a frame $F$, the second player paints its image under the involution. The image is always a legal frame; the absence of fixed frames together with the inductive preservation of rotational symmetry of the set of free cells guarantees that the image is still completely free. The second player can therefore answer every move.\n\nThe game ends only when no free cell remains (every singleton is an admissible frame). Because the second player always answers, she makes the last move and wins.\n\n(The same pairing argument shows that every completely filled board arising in play uses an even number of frames, confirming that the second player delivers the final frame.)",
+      "answer": "Таня",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference states that Varya wins (Перемагає Варя); student answers Tanya (Таня). These name different winners and are not equivalent."
+      }
+    }
+  ]
+}

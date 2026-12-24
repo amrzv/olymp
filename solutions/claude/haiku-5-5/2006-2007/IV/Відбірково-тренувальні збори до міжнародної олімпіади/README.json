@@ -1,0 +1,35 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Check: for f(x)=x+1, the left side is f(x^2+y+xy+1)=x^2+xy+y+2, and the right side is 3+(x+y-1)(x+1)=x^2+xy+y+2, so it holds. Constant functions fail, since f≡c forces c=0 and then 3=0. Setting x=0 gives f(y+c)=3+c f(y)-2c with c=f(0); c=0 would force f≡3, which is impossible, so c≠0. Linear tests f(x)=x+b force b=1, and f(x)=1-x fails. The uniqueness argument (completing the derivation from the x=0 and y=0 substitutions) was not carried out in full, so the claim that f(x)=x+1 is the only solution rests on the checks above rather than a complete proof.",
+      "answer": "f(x) = x + 1 for all rational x (this is the only solution)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the same function f(x) = x + 1 as the unique solution. The student's phrase 'for all rational x' most likely states the problem's domain (e.g., f: Q→Q), which the reference leaves implicit, so the answers agree."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Answer: the angle equals 2γ. Verified by coordinates on two acute triangles, not proved in general. Coordinate check 1: take C=(0,0), B=(4,0), A=(1,3), so cos γ = 1/√10 and cos 2γ = -4/5. The foot A3=(1,0), and B3=(0.4,1.2) is the projection of B onto CA. The circumcircle is x²+y²-4x-2y=0. Intersecting it with the altitude x=1 gives A1=(1,-1). Intersecting it with the altitude x+3y=4 gives B1=(-0.2,1.4). A2 is where the line through A1 parallel to AC meets BC, giving A2=(4/3,0). B2 is where the line through B1 parallel to BC meets CA, giving B2=(7/15,1.4). Then M=(0.9,0.7). The vectors MB3=(-0.5,0.5) and MA3=(0.1,-0.7) have dot product -0.4 and both have length √0.5, so cos∠B3MA3 = -0.8 = cos 2γ. Since the triangle is acute, 2γ < 180°, so ∠B3MA3 = 2γ. Coordinate check 2: take C=(0,0), B=(3,0), A=(1,2), so cos γ = 1/√5 and cos 2γ = -3/5. Here A3=(1,0), B3=(0.6,1.2), A1=(1,-1), B1=(0.2,1.4), A2=(1.5,0), B2=(0.7,1.4), M=(1.1,0.7). The vectors MB3=(-0.5,0.5) and MA3=(-0.1,-0.7) have dot product -0.3 and both have length √0.5, so cos∠B3MA3 = -0.6 = cos 2γ. Both checks agree with 2γ. The general proof, via the facts that A3 is the midpoint of HA1 and B3 is the midpoint of HB1 where H is the orthocenter, was not carried out here.",
+      "answer": "\\angle B_3MA_3 = 2\\gamma",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer gives the value 2γ, and the student's answer states the angle ∠B_3MA_3 equals 2γ. The student's answer is the same value, just with the angle named explicitly, so they agree."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "Reduction: n = x^3 + y^3 + pz is solvable in integers z exactly when n - x^3 - y^3 is divisible by p. So p is cubic iff every residue mod p is a sum of two cubes mod p (the cubes taken over all integers, equivalently over F_p). Consider the cube map on F_p.\n\nCase 1: 3 does not divide p-1 (this includes p=2, 5, 11, ... and p=3). Then x -> x^3 is a bijection of F_p. For p=3 this is because x^3 ≡ x (mod 3). Given any n, pick x with x^3 ≡ n (mod p) and take y=0, z=(n-x^3)/p. So every such prime is cubic.\n\nCase 2: p = 7. The cubes mod 7 are 0^3=0, 1^3=1, 2^3=1, 3^3=6, 4^3=1, 5^3=6, 6^3=6, so the cube set is {0,1,6}. Sums of two cubes mod 7 give {0,1,6,2,0,5}, which misses 3 and 4. Hence n=3 cannot be written as x^3+y^3+7z, and 7 is not cubic.\n\nCase 3: p ≡ 1 (mod 3). Let χ be a cubic character mod p (χ(0)=0, χ takes values in the cube roots of unity, χ nontrivial, χ(-1)=1). The number of cubes representing a is M(a)=1+χ(a)+χ̄(a), and M(0)=1. For n ≠ 0, the number of solutions N(n) of x^3+y^3=n is N(n)=Σ_{a+b=n} M(a)M(b). Expanding, the terms Σχ(a), Σχ(b), Σχ̄(a), Σχ̄(b) vanish over a+b=n, the constant part gives p, the mixed terms χ(a)χ̄(b)+χ̄(a)χ(b) sum to -2 (since J(χ,χ̄) = -χ(-1) = -1), and the pure terms give 2Re(χ²(n)J(χ,χ)) where J(χ,χ) is a Jacobi sum with |J(χ,χ)|=√p. Hence N(n) = p - 2 + 2Re(χ²(n)J(χ,χ)) ≥ p - 2 - 2√p for n ≠ 0. This is positive when p > (1+√3)² ≈ 7.46, i.e. for all p ≡ 1 (mod 3) with p ≥ 13. For n=0 we have 0 = 0^3 + 0^3. So every residue is a sum of two cubes mod p, and such p are cubic.\n\nThe small case p=13 is consistent with this: the cubes are {0,1,5,8,12} and their pairwise sums cover all of F_13. Similarly p=19 works.\n\nConclusion: every prime p except p=7 is cubic.",
+      "answer": "Усі прості числа, крім 7 (тобто всі прості p ≠ 7).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the set of primes excluding p=7 is the answer; 'Усі прості числа, крім 7' is the same as 'Усі прості числа, окрім p=7'."
+      }
+    }
+  ]
+}

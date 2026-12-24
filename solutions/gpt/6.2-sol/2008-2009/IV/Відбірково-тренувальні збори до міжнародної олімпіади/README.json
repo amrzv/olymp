@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Putting the summands over a common denominator gives the absolute value as \\(\\frac{|(a-b)(b-c)(c-a)|}{(a+b)(b+c)(c+a)}\\). This is symmetric, so assume \\(a\\le b\\le c\\). If \\(a=b\\), the expression is zero. Otherwise, both \\(\\frac{c-a}{c+a}\\) and \\(\\frac{c-b}{c+b}\\) increase with \\(c\\). Since \\(c<a+b\\), replacing \\(c\\) by \\(a+b\\) gives the strict upper bound\n\\[\n\\frac{ab(b-a)}{(a+b)(2a+b)(a+2b)}=\\frac{u(1-u^2)}{9-u^2}=:f(u),\\qquad u=\\frac{b-a}{b+a}\\in(0,1).\n\\]\nNow \\(f'(u)=\\frac{u^4-26u^2+9}{(9-u^2)^2}\\) changes sign from positive to negative at its unique zero in \\((0,1)\\), namely \\(u_0=\\sqrt{13-4\\sqrt{10}}=2\\sqrt{2}-\\sqrt{5}\\). Thus the maximum of \\(f\\) is \\(f(u_0)=\\frac{8\\sqrt{2}-5\\sqrt{5}}{3}\\).\n\nTo see that no smaller bound works, take \\(a=1-u_0\\), \\(b=1+u_0\\), and \\(c=2-\\varepsilon\\), where \\(0<\\varepsilon<1-u_0\\). These are sides of a triangle, and the expression tends to \\(f(u_0)\\) as \\(\\varepsilon\\to0^+\\).",
+      "answer": "\\(\\frac{8\\sqrt{2}-5\\sqrt{5}}{3}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives exactly the same value for k; omitting 'k =' does not change the answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#3",
+      "solution": "Якщо \\(|F|\\ge3\\) або в трійці дозволено повторення, то перетин будь-якої підродини з однієї, двох чи трьох множин непорожній. Розіб’ємо всі підмножини \\(S\\) на \\(2^{n-1}\\) пар доповнень \\(\\{X,S\\setminus X\\}\\). Оскільки будь-які дві множини з \\(F\\) перетинаються, кожна пара містить щонайбільше одну множину з \\(F\\). Тому в п. 1 немає пропущених пар, а в п. 2 пропущена рівно одна.\n\nПрипустімо, що загальний перетин порожній, і виберімо підродину \\(A_1,\\ldots,A_k\\) найменшої потужності з порожнім перетином. Тоді \\(k\\ge4\\). Для \\(i=2,3\\) покладемо \\(B_i=A_1\\cap A_i\\). Множина \\(B_i\\) не належить \\(F\\), бо інакше можна було б замінити \\(A_1,A_i\\) на \\(B_i\\) й отримати меншу підродину з порожнім перетином. Так само \\(S\\setminus B_i\\notin F\\), бо \\(A_1\\cap A_i\\cap(S\\setminus B_i)=\\varnothing\\).\n\nПри цьому \\(B_2\\ne B_3\\): якби вони збігалися, то \\(A_1\\cap A_2\\subseteq A_3\\) і множину \\(A_3\\) можна було б вилучити, не змінивши перетину. Крім того, \\(B_2\\cap B_3=A_1\\cap A_2\\cap A_3\\ne\\varnothing\\), тож \\(B_2\\) і \\(B_3\\) не є доповненнями одна одної. Отже, маємо дві різні пропущені пари, що неможливо в обох пунктах.\n\nЯкщо вимагаються три різні множини, то при \\(n=1\\) у п. 1 контрприкладом є \\(F=\\{\\varnothing\\}\\), а в п. 2 родина порожня й її перетин у межах \\(S\\) дорівнює \\(S\\). При \\(n=2\\), коли \\(S=\\{a,b\\}\\), контрприклади — \\(F=\\{\\{a\\},\\{b\\}\\}\\) для п. 1 і \\(F=\\{\\varnothing\\}\\) для п. 2.",
+      "answer": "Для \\(n\\ge3\\):\n1) \\(\\displaystyle\\bigcap_{A\\in F}A\\ne\\varnothing\\).\n2) Ні, перетин і далі гарантовано непорожній.\nЯкщо в трійці дозволено повторення, ці висновки справджуються для всіх \\(n\\ge1\\). Якщо ж трійка має складатися з різних множин, то при \\(n=1\\) непорожність гарантована лише в п. 2, а при \\(n=2\\) — у жодному пункті.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference says the answer does not change, without qualification. The student gives an exception: if the triple must contain distinct sets and n = 1, only part 2 guarantees a nonempty intersection."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Setting \\(y=x\\) gives \\(f(x^{n+1})=x^nf(x)\\). Conversely, adding this identity for \\(x\\) and \\(y\\) gives the original equation.\n\nFor \\(n\\ge 1\\), let \\(q=n+1\\) and \\(g(x)=f(x)/x\\). The identity becomes \\(g(x^q)=g(x)\\). The parametrizations \\(x=e^{q^t}\\) and \\(x=e^{-q^t}\\), with \\(t\\in\\mathbb R\\), cover \\((1,\\infty)\\) and \\((0,1)\\), respectively. In either parametrization, replacing \\(x\\) by \\(x^q\\) replaces \\(t\\) by \\(t+1\\). Thus \\(P_\\pm(t)=g(e^{\\pm q^t})\\) must be \\(1\\)-periodic, and any two such functions give the required invariance. Since \\(1^q=1\\), the value \\(f(1)\\) is unrestricted. If \\(n=0\\), the original equation is an identity for every \\(f\\).",
+      "answer": "For \\(n\\ge 1\\), all solutions are \\(f(x)=\\begin{cases}xP_+(\\log_{n+1}(\\ln x)),&x>1,\\\\ c,&x=1,\\\\ xP_-(\\log_{n+1}(-\\ln x)),&0<x<1,\\end{cases}\\) where \\(c\\in\\mathbb R\\) and \\(P_+,P_-:\\mathbb R\\to\\mathbb R\\) are arbitrary, independent \\(1\\)-periodic functions. If \\(n=0\\) is allowed, every \\(f:\\mathbb R^+\\to\\mathbb R\\) is a solution.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference requires f(x)=ax with a single real constant a, so f(1)=a. The student's family includes these solutions but also allows others, such as f(x)=0 for x≠1 and f(1)=1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "Let \\(n=(p-1)/2\\) and let \\(Q\\) be the set of nonzero squares in \\(\\mathbb F_p\\). Since \\(1,\\ldots,n\\) represent the nonzero residues up to sign, \\(A=1+Q\\).\n\nSuppose \\(A=B\\). Since \\(2\\in A\\), we cannot have \\(g\\equiv0\\pmod p\\). Thus \\(0\\notin B=A\\), so \\(-1\\) is a nonsquare. Also, \\(1\\notin A\\), so the order of \\(g\\) is greater than \\(n\\). It divides \\(2n=p-1\\), hence it is exactly \\(2n\\). In particular, \\(g\\) is a nonsquare, since every nonzero square has \\(n\\)-th power \\(1\\).\n\nNow \\(-1/g\\) is a square, being a quotient of two nonsquares. And \\(g-1\\in Q\\) because \\(g\\in A\\). Therefore \\(g^{-1}-1=(-1/g)(g-1)\\in Q\\), so \\(g^{-1}\\in A=B\\). Hence \\(g^{-1}=g^k\\) for some \\(1\\le k\\le n\\), which gives \\(2n\\mid k+1\\). Thus \\(2n\\le k+1\\le n+1\\), forcing \\(n=1\\). For \\(p=3\\), taking \\(g=2\\) gives \\(A=B=\\{2\\}\\).",
+      "answer": "\\(p=3\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that p equals 3."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#9",
+      "solution": "Умова строгого зростання означає, що нерівності в пункті 1 означення мають виконуватися для $x<y$.\n\n1. Кожне строго зростаюче відображення $h:\\mathbb N\\to\\mathbb N$ задовольняє $h(n)\\ge n$, бо $h(1)\\ge1$ і $h(n+1)\\ge h(n)+1$. Позначимо через $g^k$ $k$-ту ітерацію $g$. З умови за індукцією випливає $f(g^{2k}(x))<g^k(f(x))$ для всіх $k\\ge1$: крок індукції дає ланцюжок\n\\[f(g^{2k+2}(x))<g(f(g^{2k}(x)))<g^{k+1}(f(x)).\\]\nОскільки $f(n)\\ge n$, маємо $g^{2k}(x)<g^k(f(x))$, а зі строгого зростання $g^k$ випливає $g^k(x)<f(x)$. Якби $g(x)>x$ для деякого $x$, послідовність $g^k(x)$ була б строго зростаючою послідовністю натуральних чисел, обмеженою зверху числом $f(x)$. Отже, $g(x)=x$ для всіх $x$, але тоді початкова нерівність перетворюється на $f(x)<f(x)$.\n\n2. Запис $x=a-\\frac1b$ однозначний: ціле $a$ визначається умовою $x\\in[a-1,a)$, а при фіксованому $a$ значення $a-\\frac1b$ строго зростає з $b$. Покладемо\n\\[f(x)=x+1,\\qquad g\\left(a-\\frac1b\\right)=a-\\frac1{b+3^a}.\\]\nОбидві функції відображають $S$ у $S$. Функція $f$ строго зростає, а $g$ відображає кожний блок $S\\cap[a-1,a)$ у себе і строго зростає в ньому, тому строго зростає на всій множині $S$. Нарешті, для $x=a-\\frac1b$ маємо\n\\[f(g(g(x)))=a+1-\\frac1{b+2\\cdot3^a}<a+1-\\frac1{b+3^{a+1}}=g(f(x)),\\]\nоскільки $2\\cdot3^a<3^{a+1}$.",
+      "answer": "1. Не існує.\n2. Існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say “does not exist” for part 1 and “exists” for part 2. Only capitalization and punctuation differ."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#11",
+      "solution": "Відкриваймо клітинки в порядку спадання чисел. Назвімо рядок або стовпчик завершеним, щойно в ньому відкрито \\(m\\) клітинок. Зупинимося, коли вперше завершено \\(m\\) рядків або \\(m\\) стовпчиків. Нехай тоді завершено \\(r\\) рядків і \\(c\\) стовпчиків, причому \\(r=m\\) або \\(c=m\\).\n\nПорахуємо жовті позначки в завершених рядках і блакитні позначки в завершених стовпчиках. Їх разом \\(m(r+c)\\), і всі вони стоять у відкритих клітинках. Поза \\(rc\\) перетинами завершених рядків і стовпчиків кожна клітинка з врахованою позначкою дає лише одну позначку до підрахунку, але має обидва кольори: у незавершеному рядку чи стовпчику всі відкриті клітинки належать до \\(m\\) найбільших. На кожному з \\(rc\\) перетинів враховуємо не більш ніж одну позначку, якщо клітинка не має обох кольорів, і дві, якщо має. Тому для кількості \\(D\\) клітинок з обома кольорами маємо \\(m(r+c)\\le rc+D\\), звідки \\(D\\ge m(r+c)-rc=m^2\\).\n\nЩоб досягти цієї межі, заповнимо таблицю числами у спадному порядку: рядки згори вниз, у кожному рядку — зліва направо. Тоді жовтими будуть клітинки перших \\(m\\) стовпчиків, а блакитними — клітинки перших \\(m\\) рядків. Їхній перетин містить рівно \\(m^2\\) клітинок.",
+      "answer": "\\(m^2\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote m squared; only the LaTeX delimiters differ."
+      }
+    }
+  ]
+}

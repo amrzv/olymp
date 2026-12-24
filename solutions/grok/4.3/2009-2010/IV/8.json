@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/8.md#1",
+      "solution": "Let A(n) = n² - 10n + 23, B(n) = n² - 9n + 31, C(n) = n² - 12n + 46. For even n ≥ 2, C(n) is even and C(n) ≥ 14 > 2, hence composite. Thus only odd n are possible. For odd n, A(n) is even. The equation A(n) = 2 yields n² - 10n + 21 = 0, so (n - 3)(n - 7) = 0, hence n = 3 or n = 7. For all other odd n, A(n) is even and A(n) > 2, hence composite. Direct verification shows that for n = 3, A(3) = 2, B(3) = 13, C(3) = 19 (all prime) and for n = 7, A(7) = 2, B(7) = 17, C(7) = 11 (all prime).",
+      "answer": "3, 7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same solution values 3 and 7 (for n)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#2",
+      "solution": "Let \\(a_1, a_2, \\dots, a_n\\) be the sequence. Denote \\(s_i = a_i + a_{i+1} + a_{i+2} > 0\\) for \\(i = 1, \\dots, n-2\\) and \\(t_j = a_j + a_{j+1} + a_{j+2} + a_{j+3} + a_{j+4} < 0\\) for \\(j = 1, \\dots, n-4\\).\n\nTo determine when the system of inequalities is inconsistent, consider nonnegative coefficients \\(\\alpha_i\\) (not all zero) for the \\(s_i\\) and \\(\\beta_j\\) (not all zero) for the \\(t_j\\) such that the coverage functions are identical: for each position \\(k\\), \\(\\sum \\alpha_i\\) over \\(i\\) with \\(i \\leq k \\leq i+2\\) equals \\(\\sum \\beta_j\\) over \\(j\\) with \\(j \\leq k \\leq j+4\\). Then \\(\\sum \\alpha_i s_i - \\sum \\beta_j t_j = 0\\) identically, but the left side is strictly positive, a contradiction.\n\nFor \\(n=6\\), the resulting system of 6 equations in 6 variables has only the trivial solution, so no contradiction arises. An explicit sequence is \\(2, -3, 2, 2, -3.5, 2\\), which satisfies all four triple sums positive and both quintuple sums negative.\n\nFor \\(n \\geq 7\\), the system is underdetermined (\\(2n-6 > n\\) variables). Solving sequentially from the boundary conditions yields nontrivial nonnegative solutions for the coefficients (e.g., for \\(n=7,8,9\\) explicit positive values exist, such as all \\(\\alpha_i = \\beta_j = 1\\) for \\(n=7\\)). Thus the inequalities are inconsistent for all \\(n \\geq 7\\).\n\nHence the largest possible \\(n\\) is 6.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference 'n=6' and student '6' denote the same value/result for n."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#4",
+      "solution": "Розглянемо натуральні числа \\(n,k \\geq 1\\) і три випадки.\n\nВипадок \\(k \\geq n+1\\): Покажемо \\((n+1)^n < 2n^{n+1}\\). Маємо \\(2n^{n+1} - (n+1)^n = n^n \\bigl(2n - (1+1/n)^n\\bigr). Для \\(n=1\\) різниця дорівнює 0, але права частина рівняння більша за \\(2n^{n+1}\\) на \\(3n+1 > 0\\). Для \\(n \\geq 2\\) \\((1+1/n)^n < 3\\), тому \\(2n - (1+1/n)^n > 2n-3 > 0\\). Отже, права частина \\(> 2n^{n+1} > (n+1)^n\\), рівність неможлива.\n\nВипадок \\(k = n\\): Рівняння стає \\((n+1)^n - 2n^n = 3n+1\\). Для \\(n=1\\): 0 \\neq 4. Для \\(n=2\\): 1 \\neq 7. Для \\(n=3\\): 10 = 10, розв'язок \\((3,3)\\). Для \\(n \\geq 4\\): \\((1+1/n)^n \\geq (5/4)^4 = 625/256 > 2.4\\), отже ліва частина \\(\\geq n^n \\cdot 0.4 \\geq 4^4 \\cdot 0.4 = 102.4 > 13 = 3n+1\\), і розрив зростає, рівності немає.\n\nВипадок \\(k < n\\): Для \\(n=1\\) немає таких \\(k\\). Для \\(n=2\\), \\(k=1\\): 9 < 11. Для \\(n \\geq 3\\): \\((1+1/n)^n > 2\\), тому \\((n+1)^n > 2n^n\\). Далі \\(2n^n - 2n^{n-1} - 3n - 1 = 2n^{n-1}(n-1) - 3n - 1 \\geq 36 - 10 > 0\\) для \\(n=3\\) і значно більше для \\(n \\geq 4\\). Отже, \\((n+1)^n > 2n^{n-1} + 3n + 1 \\geq 2n^k + 3n + 1\\), рівності немає.\n\nЄдиний розв'язок: \\(n=3\\), \\(k=3\\).",
+      "answer": "\\{(3,3)\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the pair (n,k)=(3,3) as the solution."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#5",
+      "solution": "Моделюємо периметр трикутника як коло довжини 3 з координатою, що зростає в напрямку руху бігунів. Початкові позиції: Перший — 0, Другий — 2, Третій — 1. Позиції в момент t: Перший — v₁t (mod 3), Другий — 2 + v₂t (mod 3), Третій — 1 + v₃t (mod 3). Умови збігу: t(v₁ - v₂) ≡ 2 (mod 3) і t(v₁ - v₃) ≡ 1 (mod 3).\n\nДля (1): v₁=2008, v₂=2009, v₃=2010. Перше рівняння дає -t ≡ 2 (mod 3), тобто t ≡ 1 (mod 3). Друге дає -2t ≡ 1 (mod 3), тобто t ≡ 1 (mod 3). Отже, t=1 задовольняє обидва (позиції ≡1 (mod 3)). Бігуни зустрічаються, отже, так.\n\nДля (2): v₁, v₂, v₃ — різні натуральні числа. Якщо v₁ ≡ v₂ (mod 3), то ліворуч першого рівняння ≡0 (mod 3), праворуч 2 ≢ 0 (mod 3), суперечність. Наприклад, v₁=4, v₂=1, v₃=2 (різні натуральні). Зустріч не відбувається. Отже, не обов'язково.",
+      "answer": "1. так; 2. ні",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference denotes 'necessarily'/'not necessarily'; student denotes 'yes'/'no' — different meanings."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#6",
+      "solution": "The minimal length of the digit sequence is 5, as 4 digits cannot produce all 10 required distinct positive consecutive sums (at most 10 differences, but a Golomb ruler analysis and case analysis on total sum show it is impossible to cover exactly {1,…,10}). Thus the minimal n is the smallest 5-digit number whose digits d_1…d_5 (d_1≠0) satisfy the condition.\n\nPrefix enumeration beginning with the smallest possible digits shows that every sequence starting with 10… or 110… fails to produce all sums 1–10. The first successful sequence is 1,1,1,3,4. Its consecutive sums are:\n- length 1: 1,1,1,3,4\n- length 2: 2,2,4,7\n- length 3: 3,5,8\n- length 4: 6,9\n- length 5: 10.\nHence the set is exactly {1,…,10}.\n\nNo lexicographically smaller 5-digit sequence works, so the minimal n is 11134.",
+      "answer": "11134",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical (the integer 11134)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#7",
+      "solution": "Let d = (a, b) and write a = d m, b = d n where gcd(m, n) = 1. Then [a, b] = d m n. Substitute into the given equation:\na d + b (d m n) = a² + b²\n=> d² m + (d n)(d m n) = d² m² + d² n²\n=> d² m + d² m n² = d² (m² + n²).\nDivide by d² > 0:\nm(1 + n²) = m² + n²\n=> m² - m(1 + n²) + n² = 0.\nThe discriminant is (1 + n²)² - 4 n² = (n² - 1)², so\nm = [1 + n² ± (n² - 1)] / 2,\nyielding m = 1 or m = n². Since gcd(m, n) = 1, the case m = n² forces n = 1 (hence m = 1). Thus the only possibility is m = 1 (any n ≥ 1). Hence a = d, so a | b and gcd(a, b) = a.\nIt is a standard result that gcd(x^a - 1, x^b - 1) = x^{gcd(a, b)} - 1. Therefore\n(2010^a - 1, 2010^b - 1) = 2010^a - 1.",
+      "answer": "2010^a - 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both are the identical expression: 2010^a minus 1, differing only in LaTeX formatting vs plain text."
+      }
+    }
+  ]
+}

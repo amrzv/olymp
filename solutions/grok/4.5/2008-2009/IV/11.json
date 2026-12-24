@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/11.md#1",
+      "solution": "From the first equation, express $z=-x-y$. Substitute into the second equation to obtain\n$$yx+y(-x-y)+ax(-x-y)=0,$$\nwhich simplifies to\n$$y^2+axy+ax^2=0.$$\nThe zero triple $(x,y,z)=(0,0,0)$ always satisfies the system. To determine when it is the only real solution, set $t=y/x$ (for $x\\neq0$). The equation becomes the quadratic\n$$t^2+at+a=0$$\nwith discriminant $D=a(a-4)$. \n- If $D>0$ (i.e., $a\\notin[0,4]$), there exist two distinct real roots $t$, each giving a line of solutions through the origin.\n- If $D=0$ (i.e., $a=0$ or $a=4$), there is a repeated real root $t$, again giving a line of solutions.\n- If $D<0$ (i.e., $a\\in(0,4)$), there are no real $t$, so the only real solution of the quadratic is $x=y=0$, hence $z=0$.\nThus the original system admits the unique real solution $(0,0,0)$ precisely when $a\\in(0,4)$.",
+      "answer": "a\\in(0,4)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same condition that a belongs to the open interval (0,4); differences are only in LaTeX/formatting and spacing."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#2",
+      "solution": "Множина $M$ складається з усіх додатних дільників числа $48=2^4\\cdot3$. Усього чотирьохелементних підмножин $\\binom{10}{4}=210$. Жоден елемент $M$ не ділиться на $7$ чи $41$, тому добуток елементів жодної підмножини не дорівнює $2009=7^2\\cdot41$.\n\nРозіб’ємо $M=A\\cup B$, де\n$$A=\\{1,2,4,8,16\\},\\qquad B=\\{3,6,12,24,48\\}.$$\nОбидві множини мають однакові набори показників степеня двійки: $\\{0,1,2,3,4\\}$. Нехай $k=|S\\cap B|$ (тоді $|S\\cap A|=4-k$). Добуток елементів $S$ має вигляд $2^x3^k$, і нерівність $2^x3^k>2009$ рівносильна\n\\begin{align*}\nk=0&\\implies x\\ge11,\\\\\nk=1&\\implies x\\ge10,\\\\\nk=2&\\implies x\\ge8,\\\\\nk=3&\\implies x\\ge7,\\\\\nk=4&\\implies x\\ge5.\n\\end{align*}\nПозначимо через $f_r(s)$ кількість $r$-елементних підмножин $\\{0,1,2,3,4\\}$ із сумою $s$. Ці частоти легко обчислюються:\n\\begin{align*}\nf_1&: &&1\\ (\\text{для }0,1,2,3,4),\\\\\nf_2&: &&1,1,2,2,2,1,1\\ (\\text{для }1..7),\\\\\nf_3&: &&1,1,2,2,2,1,1\\ (\\text{для }3..9),\\\\\nf_4&: &&1\\ (\\text{для }6,7,8,9,10).\n\\end{align*}\nПідрахунок пар сум із потрібною нерівністю дає кількість підмножин із добутком $>2009$:\n\\begin{align*}\nk=0&: 0,\\\\\nk=1&: 13,\\\\\nk=2&: 58,\\\\\nk=3&: 37,\\\\\nk=4&: 5.\n\\end{align*}\nРазом $0+13+58+37+5=113$. Отже, підмножин із добутком $<2009$ рівно $210-113=97$. Більше підмножин, добуток елементів яких більший за $2009$.",
+      "answer": "більше підмножин із добутком $>2009$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that there are more (sub)sets whose elements have product greater than 2009. Minor wording differences (множин vs підмножин, phrasing) do not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#4",
+      "solution": "The given condition is equivalent to\n\\[2P(t)+2P(s)=P(2t^2),\\]\nwhere \\(s=xy+yz+zx\\), for every quadruple of pairwise distinct positive integers \\(x,y,z,t\\) satisfying \\(x^2+y^2+z^2=2t^2\\) and \\(\\gcd(x,y,z,t)=1\\).\n\nFirst observe that the zero polynomial satisfies the condition identically. It remains to prove that no other polynomial works.\n\nThe Diophantine equation \\(p^2-2q^2=-17\\) possesses infinitely many solutions. They are generated from the fundamental solution \\((p,q)=(9,7)\\) by repeated multiplication (in \\(\\mathbb{Z}[\\sqrt{2}]\\)) by the unit \\(3+2\\sqrt{2}\\). The corresponding pairs\n\\[(x_k,t_k)=(p_k,q_k)\\]\nyield the infinite family of quadruples\n\\[(x,y,z,t)=(x_k,1,4,t_k).\\]\nFor every sufficiently large index the four numbers are pairwise distinct positive integers with gcd 1, and the associated value of \\(s\\) satisfies\n\\[s_k=5x_k+4=O(t_k).\\]\n(The first few terms are already \\((t,s)=(7,49)\\), \\((11,79)\\), \\((63,449)\\), \\(\\dots\\).)\n\nSuppose \\(P\\) is a non-zero polynomial of degree \\(n\\ge 0\\) with leading coefficient \\(a\\ne 0\\). Along the sequence above one has the elementary bounds\n\\[|2P(t_k)+2P(s_k)|\\le C t_k^n\\]\nfor an absolute constant \\(C\\) (because \\(s_k\\le M t_k\\)). On the other hand\n\\[|P(2t_k^2)|\\sim |a|2^n t_k^{2n}.\\]\nIf \\(n\\ge 1\\) then the right-hand side grows strictly faster than the left-hand side, so the two sides cannot be equal for all large \\(k\\). If \\(n=0\\) then \\(P\\equiv c\\) and the original identity reduces to \\(4c=c\\), hence \\(c=0\\).\n\nConsequently the only real polynomial satisfying the given condition for every admissible quadruple is the zero polynomial.",
+      "answer": "P(x)=0",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference lists three polynomials P(x)=x, P(x)=0, and P(x)=-2. The student gives only P(x)=0, which is a proper subset and therefore not equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#5",
+      "solution": "Let $h(t)=t^3+t$. Adding the three equations of the system yields\n\\[x^3+y^3+z^3+x+y+z=6,\\]\nthat is,\n\\[h(x)+h(y)+h(z)=6.\\]\nThe function $h$ is strictly increasing on $\\mathbb{R}$ because $h'(t)=3t^2+1>0$, and $h(1)=2$.\n\nRewrite the equations as\n\\[z^3=2x^3+x-2,\\qquad y^3=2z^3+z-2,\\qquad x^3=2y^3+y-2.\\]\nThe auxiliary map $\\varphi(t)=2t^3+t-2$ satisfies $\\varphi(1)=1$ and $\\varphi'(t)=6t^2+1>0$, so $\\varphi$ is strictly increasing. Consequently:\n- if $x>1$, then $z=\\varphi(x)>1$, then $y=\\varphi(z)>1$, then $x=\\varphi(y)>1$;\n- if $x<1$, then likewise $y<1$ and $z<1$;\n- if $x=1$, then $z=1$ and $y=1$.\n\nThus any real solution must satisfy either $x=y=z=1$, or $x,y,z>1$, or $x,y,z<1$.\n\nIn the case $x,y,z>1$ one has $h(x),h(y),h(z)>2$, so $h(x)+h(y)+h(z)>6$, contradicting the earlier identity. The case $x,y,z<1$ likewise yields a sum strictly less than $6$, again a contradiction.\n\nThe only remaining possibility is $x=y=z=1$, which indeed satisfies the system. Therefore the unique real solution is $(x,y,z)=(1,1,1)$.",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same unique solution: x, y, and z are all equal to 1. The tuple notation is equivalent to the chained equalities."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#6",
+      "solution": "The functional equation asserts that\n\\[f(nk)+f(n(k+2))=2f(n(k+1))\\]\nfor every integer $n$ and every integer $k\\ge0$. Consequently, for each fixed $n$ the sequence\n\\[a_j:=f(nj),\\qquad j=0,1,2,\\dots\\]\nis an arithmetic progression.\n\nTaking $n=1$ shows that the restriction of $f$ to the non-negative integers is itself an arithmetic progression:\n\\[f(m)=a+bm\\qquad\\text{for all }m\\ge0,\\]\nwhere $a=f(0)\\in\\mathbb{Z}$ and $b=f(1)-a\\in\\mathbb{Z}$.\n\nTaking $n=-1$ shows that the restriction of $f$ to the non-positive integers is an arithmetic progression:\n\\[f(m)=a+cm\\qquad\\text{for all }m\\le0,\\]\nwhere $c=f(-1)-a\\in\\mathbb{Z}$.\n\nIt remains only to verify that every function of this piecewise-linear form satisfies the original equation. If $n\\ge0$, then all three arguments $n|m|$, $n(|m|+1)$ and $n(|m|+2)$ are non-negative, so the already-established arithmetic-progression property on $\\mathbb{Z}_{\\ge0}$ gives the required identity. If $n\\le0$, then all three arguments are non-positive and the arithmetic-progression property on $\\mathbb{Z}_{\\le0}$ likewise yields the identity. The case $n=0$ is trivial.\n\nThus the functions described above are precisely the solutions.",
+      "answer": "all $f:\\mathbb{Z}\\to\\mathbb{Z}$ of the form $f(x)=a+bx$ if $x\\ge0$, $f(x)=a+cx$ if $x\\le0$, where $a,b,c\\in\\mathbb{Z}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same family of functions f:Z->Z that are linear (affine) on the non-negative integers and on the non-positive integers, sharing a common value at 0, with integer coefficients. The parameters are merely renamed (student's a = reference's b; student's b = reference's a; student's c = reference's c), and the inclusion of 0 is consistent in both (f(0) equals the shared constant term). Notation and variable names differ but the mathematical meaning is identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#8",
+      "solution": "The problem concerns the minimal order $n$ of a connected undirected graph $G$ with minimum degree $\\delta(G)\\ge m\\ge 3$ that admits no Hamiltonian path.\n\nFirst, every graph on $n$ vertices with $\\delta\\ge(n-1)/2$ possesses a Hamiltonian path. To see this, form a new graph $G'$ by adding a single universal vertex $v$ adjacent to all vertices of $G$. Then $G'$ has $n+1$ vertices and\n\\[\n\\delta(G')\\ge\\frac{n-1}{2}+1=\\frac{n+1}{2}.\n\\]\nDirac’s theorem therefore supplies a Hamiltonian cycle in $G'$. Deleting $v$ yields a Hamiltonian path in $G$.\n\nConsequently, if $\\delta(G)\\ge m$ and $n\\le 2m+1$, one has\n\\[\n\\delta(G)\\ge m\\ge\\frac{n-1}{2},\n\\]\nso $G$ necessarily contains a Hamiltonian path. The bound $n=2m+2$ is therefore the smallest conceivable order of a counter-example.\n\nThe complete bipartite graph $K_{m,m+2}$ realises this order: it is connected, every vertex has degree at least $m$, and the unequal part sizes prevent the existence of a path that visits every vertex exactly once. Hence the minimal number of vertices is exactly $2m+2$.",
+      "answer": "2m+2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the expression 2m+2; LaTeX vs plain text and surrounding solution text do not change the mathematical result."
+      }
+    }
+  ]
+}

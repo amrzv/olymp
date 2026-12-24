@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/9.md#1",
+      "solution": "Denote the quadratic factors by\n\\[p(x)=ax^2+4(a+1)x+(4a+1),\\qquad q(x)=(4a+1)x^2+4(a+1)x+a.\\]\nThe goal is to determine all real $a$ such that $r(x):=p(x)q(x)\\ge0$ for every real $x$. The leading coefficient of the quartic $r$ is $A:=a(4a+1)$. If $A<0$, then $r(x)\\to-\\infty$ as $x\\to\\infty$, so the inequality fails. Thus it is necessary that $A\\ge0$, i.e.,\n\\[a\\le-\\frac14\\quad\\text{or}\\quad a\\ge0.\\]\n\nBoth quadratics have the same discriminant\n\\[\\Delta=4(7a+4).\\]\nConsequently the following exhaustive case analysis is possible.\n\n- If $a\\le-4/7$, then $A>0$, both leading coefficients are negative and $\\Delta\\le0$. Hence $p(x)\\le0$ and $q(x)\\le0$ for all $x$, which forces $r(x)\\ge0$ for all $x$.\n- If $a=-1/3$ (which satisfies $-4/7<a<-1/4$), then $p\\equiv q$. In this case\n  \\[r(x)=\\Bigl(-\\frac13(x^2-8x+1)\\Bigr)^2\\ge0\\]\n  for every $x$.\n- In every other subregion of $A\\ge0$ the inequality fails. Indeed:\n  - when $a>-4/7$ and $a\\ne-1/3$ one has $\\Delta>0$ and the two open-down (or two open-up) quadratics possess distinct pairs of roots; the symmetric difference of their negativity intervals is therefore non-empty and $r$ takes negative values there;\n  - when $A=0$ (i.e., at the endpoints $a=0$ and $a=-1/4$) at least one factor is linear and $r$ changes sign;\n  - when $a>0$ both quadratics open upwards with positive discriminants and distinct roots, so again $r$ is negative on a non-empty open set.\n\nThus $r(x)\\ge0$ holds for all real $x$ if and only if\n\\[a\\in\\Bigl(-\\infty,-\\frac47\\Bigr]\\cup\\Bigl\\{-\\frac13\\Bigr\\}.\\]",
+      "answer": "$a\\in\\left(-\\infty,-\\dfrac{4}{7}\\right]\\cup\\left\\{-\\dfrac{1}{3}\\right\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the identical set: a in (-infty, -4/7] union the singleton {-1/3}. Differences are only in LaTeX fraction commands (frac vs dfrac) and minor spacing, which do not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#2",
+      "solution": "Розглянемо гру на дошці $m\\times n$ ($m$ рядків, $n$ стовпців) у двох варіантах:\n- $P(m,n)$: тура стоїть на нижній лівій клітині (вже відвіданій), ходить вертикальний гравець (перший);\n- $E(m,n)$: усі клітини вільні, вертикальний гравець першим ходом в’їжджає у перший стовпець знизу на довільну висоту $1\\le\\ell\\le m$.\n\nТвердження. У грі $E(m,n)$ вертикальний гравець виграє тоді й лише тоді, коли $m\\ge n$. У грі $P(m,n)$ вертикальний гравець виграє тоді й лише тоді, коли $m\\ge n$ і $(m,n)\\ne(1,1)$.\n\nДоведення обох тверджень ведемо одночасно.\n\nСпочатку для всіх пар з $m<n$ доведемо, що виграє другий гравець (індукція за $m+n$). База безпосередньо перевіряється. Нехай твердження істинне для менших сум. У $E(m,n)$ перший гравець іде на висоту $\\ell$. Другий відповідає ходом до правого краю того ж ряду. Ряд стає повністю зайнятим і розділяє дошку на верхній прямокутник висоти $m-\\ell$ і нижній висоти $\\ell-1$. Наступний хід першого переводить гру precisely в $E(m-\\ell,n)$ або (після відбиття) в $E(\\ell-1,n-1)$. В обох підіграх висота строго менша за ширину і сума розмірів менша, тому за індукцією перший програє. Аналогічна відповідь «до правого краю» працює й у $P(m,n)$ (перший хід уже починається з висоти $\\ge2$). Отже, при $m<n$ другий виграє в обох іграх.\n\nТепер розглянемо $m\\ge n$. Спочатку $E(m,n)$. Перший забирає весь перший стовпець. Залишається прямокутник $m\\times(n-1)$. Після вертикального відбиття та транспонування позиція стає precisely грою $E(n-1,m)$, у якій ходить уже колишній другий. Оскільки $n-1<m$, за доведеним перший у цій грі програє, отже, вихідний перший виграє. (При $n=1$ другий одразу не може ходіти.)\n\nНарешті $P(m,n)$ при $m\\ge n\\ge2$. Перший знову забирає весь перший стовпець. Позиція, що виникла, ідентична позиції після першого ходу в $E(m,n)$. Тому вона зводиться до тієї ж $E(n-1,m)$ з $n-1<m$, де колишній другий ходить першим і програє. Таким чином, перший виграє. (Випадок $n=1$, $m>1$ очевидний: після будь-якого вертикального ходу горизонтальний гравець не може походити.)\n\nЗастосовуємо результат до умов задачі.\n1. $P(2007,2007)$: $m=n>1$, виграє перший.\n2. $P(2006,2007)$: $m<n$, виграє другий.",
+      "answer": "1. перший гравець\\n2. другий гравець",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same outcomes for the two cases: the first player wins in 1 and the second player wins in 2. The student's version simply omits the explicit verb \"перемагає\" (wins), which is implied and does not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#3",
+      "solution": "Rewrite the equation as\n\\[\nm^2-(2^n+n)^2=n^2-4.\n\\]\nLet \\(k=2^n+n\\). Then\n\\[\nm^2-k^2=(n-2)(n+2).\n\\]\nSince \\(n\\) and \\(m\\) are natural numbers, consider the possible values of \\(n\\).\n\nIf \\(n=1\\), then \\(k=3\\) and \\(m^2=k^2-3\\). The positive factor pairs of \\(3\\) yield no solution with the correct value of \\(k\\). Equivalently, \\((k-1)^2=4<6<9=k^2\\), so \\(6\\) lies strictly between two consecutive squares and cannot be a square.\n\nIf \\(n=2\\), then the right-hand side vanishes, so \\(m=k=6\\). Direct substitution confirms that the pair \\((n,m)=(2,6)\\) satisfies the original equation.\n\nIf \\(n\\ge 3\\), the right-hand side is positive, so \\(m>k\\). The smallest possible positive value of \\(m^2-k^2\\) is then\n\\[\n2k+1=2^{n+1}+2n+1.\n\\]\nBut\n\\[\n2^{n+1}+2n+1-(n^2-4)=2^{n+1}-n^2+2n+5>0\n\\]\nfor every natural number \\(n\\ge 3\\) (the inequality is immediate for \\(n=3\\) and the exponential dominates the quadratic for larger \\(n\\)). Consequently\n\\[\nk^2<k^2+(n^2-4)<(k+1)^2,\n\\]\nso \\(k^2+(n^2-4)\\) lies strictly between two consecutive squares and cannot itself be a square. Hence there are no solutions for \\(n\\ge 3\\).\n\n(The same conclusion follows from the factorisation: if \\(d=m-k\\ge 1\\), then\n\\[\nd\\bigl(2k+d\\bigr)=n^2-4,\n\\]\nbut the left-hand side is already at least \\(2k+1>n^2-4\\).)\n\nTherefore the only solution in natural numbers is the pair \\((n,m)=(2,6)\\).",
+      "answer": "(2,6)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same ordered pair (2, 6); differences are only in spacing and LaTeX formatting, which do not affect mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#4",
+      "solution": "Place $C$ at $(0,0)$, $A$ at $(0,a)$ and $B$ at $(a\\sqrt{3},0)$ (so that $\\angle C=90^\\circ$, $\\angle A=60^\\circ$ and $AB=2a$). Let $AO=d$ and write $O=(x,y)$. Then the given lengths yield the relations\n$$x^2+y^2=1,\\qquad(x-a\\sqrt{3})^2+y^2=16.$$\nThe law of cosines in $\\triangle AOB$ (with $\\angle AOB=120^\\circ$) gives\n$$(2a)^2=d^2+4^2-2\\cdot d\\cdot4\\cdot\\cos120^\\circ,$$\nwhich simplifies to\n$$a^2=\\frac{d^2+4d+16}{4}.$$\nSolving the two circle equations for the coordinates of $O$ produces\n$$x=\\frac{\\sqrt{3}(d^2+4d-4)}{8a},\\qquad y=\\frac{-3d^2+4d+20}{8a}.$$\nImposing $x^2+y^2=1$ and substituting the expression already obtained for $a^2$ leads to the quartic equation\n$$12d^4-96d^2+192=0.$$\nDividing by $12$ yields\n$$(d^2-4)^2=0,$$\nso $d=2$ (taking the positive root). The corresponding value $a=\\sqrt{7}$ places $O$ strictly inside $\\triangle ABC$, and a direct verification of the dot product of vectors $\\overrightarrow{OA}$ and $\\overrightarrow{OB}$ confirms that the angle at $O$ is indeed $120^\\circ$.\n\nThus $AO=2$.",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same numerical result 2 (length of AO); the reference merely labels it explicitly while the student gives the bare value, which is equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#7",
+      "solution": "The problem is equivalent to determining all positive integers $k$ for which the complete graph $K_n$ ($n=2007$) admits an edge-colouring with exactly $k$ colours and no rainbow triangle.\n\nAny $2$-edge-colouring of $K_n$ (and in particular any monochromatic colouring) is free of rainbow triangles, so every $k\\in\\{1,2\\}$ is attainable.\n\nAn explicit colouring with exactly $n-1$ colours and no rainbow triangle is obtained by labelling the vertices $1,\\dots,n$ and assigning to each edge $ij$ ($i<j$) the colour $i$. For any three vertices $a<b<c$ the edges receive colours $a$, $a$ and $b$, so at least two edges share a colour.\n\nIf an arbitrary edge-colouring with $m$ colours contains no rainbow triangle, then the colouring obtained by merging any collection of the colour classes into a single new colour still contains no rainbow triangle: a rainbow triangle in the merged colouring would already have been rainbow before the merger. Consequently every integer $k$ with $1\\le k\\le n-1$ is attainable by successive mergers starting from the $(n-1)$-colouring constructed above.\n\nIt remains only to show that more than $n-1$ colours are impossible. This follows by induction on $n$ from the structure theorem for rainbow-triangle-free colourings: any such colouring of $K_n$ that uses at least three colours arises by partitioning the vertex set into $m\\ge2$ blocks, colouring the complete multipartite graph between the blocks with at most two colours (each bipartite graph between a pair of blocks being monochromatic), and colouring the subgraphs induced by the blocks recursively. Writing $m(r)$ for the maximum number of colours possible on $K_r$, the inductive hypothesis $m(r)\\le r-1$ therefore yields\n\\[\nm(n)\\le t+\\sum(n_i-1)=t+n-m\\le n-1,\n\\]\nwhere $t\\le2$ is the number of colours used between blocks (with the sharper bound $t=1$ when $m=2$). Thus at most $n-1$ colours can appear, completing the proof that the possible values are precisely $k=1,2,\\dots,2006$.",
+      "answer": "1,2,\\dots,2006",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same set of values: all integers k from 1 to 2006 inclusive. The inequality 1 ≤ k ≤ 2006 is equivalent to the explicit listing 1,2,…,2006."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#8",
+      "solution": "Since $a\\ge 1>0$, the right-hand sides of the system force $x_i\\ge 0$ for all $i$. The system is cyclic of length $n=2007$.\n\nLet $M=\\max x_i$. If $x_k=M$, then $|x_{k-2}-x_{k-1}|=aM$. The left-hand side is at most $M$, so $aM\\le M$.\n\n1. If $a>1$ and $M>0$, then $aM>M$, a contradiction. Hence $M=0$, and the only solution is the zero tuple.\n\n2. Now let $a=1$. The zero tuple is still a solution. Suppose there exists a non-zero solution. Then $M>0$. The relation $|x_{k-2}-x_{k-1}|=M$ forces $\\{x_{k-2},x_{k-1}\\}=\\{0,M\\}$, so at least one coordinate vanishes. Let $x_j=0$. The equation $|x_{j-2}-x_{j-1}|=x_j$ yields $x_{j-2}=x_{j-1}=s$ for some $s\\ge 0$. If $s=0$, successive equations force the whole tuple to be zero. If $s>0$, the remaining equations uniquely determine the sequence:\n\\[x_j=0,\\quad x_{j+1}=s,\\quad x_{j+2}=s,\\quad x_{j+3}=0,\\quad x_{j+4}=s,\\dots.\\]\nThus the sequence is purely periodic of period $3$ with repeating block $(0,s,s)$ (up to rotation). Since $3$ divides $2007$, the sequence closes consistently on the cycle. Consequently every non-zero solution belongs to one of the three families\n\\[x_i=c\\quad(i\\not\\equiv k\\pmod{3}),\\qquad x_i=0\\quad(i\\equiv k\\pmod{3}),\\]\nwhere $c>0$ and $k\\in\\{0,1,2\\}$. (The value $c=0$ recovers the zero solution already listed.)\n\nNo other solutions exist: the presence of a zero forces two preceding equal entries, which in turn forces the period-$3$ pattern above, while the assumption that all coordinates are positive contradicts the existence of a maximum.",
+      "answer": "1. $(x_1,\\dots,x_{2007})=(0,\\dots,0)$\n2. $x_i=c$ if $i\\not\\equiv k\\pmod{3}$, $x_i=0$ if $i\\equiv k\\pmod{3}$, for some $c\\ge 0$ and $k\\in\\{0,1,2\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same solution set: the zero vector, together with the three families of vectors that are constantly equal to an arbitrary nonnegative constant except for zeros on one fixed residue class modulo 3. The reference lists the zero vector separately and takes the constant positive, while the student folds the zero vector into the same parametric description with c≥0; the resulting sets of tuples are identical. Indexing and the fact that 2007 is divisible by 3 make the three explicit patterns match the three congruence classes exactly."
+      }
+    }
+  ]
+}

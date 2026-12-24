@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/11.md#1",
+      "solution": "Розв’яжемо систему \\(x+y+4=0\\), \\(x-y+2=0\\). Додаючи рівняння, дістаємо \\(x=-3\\), а тоді \\(y=-1\\). При центральній симетрії відносно точки \\(C=(-3,-1)\\) точка \\((x,y)\\) переходить у \\((x',y')=(-6-x,-2-y)\\). При цьому \\(x'+y'+4=-(x+y+4)\\) і \\(x'-y'+2=-(x-y+2)\\), тож ліва частина заданого рівняння не змінюється. Отже, фігура симетрична відносно точки \\(C\\).",
+      "answer": "\\((-3,-1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same coordinates, (-3, -1)."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#2",
+      "solution": "",
+      "answer": "Перший гравець виграє при непарному \\(n\\), а другий — при парному \\(n\\).",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference says the first player wins without qualification, while the student's answer says the winner depends on whether n is odd or even."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#3",
+      "solution": "For every integer n≥2, P(n)-P(n-1)=n^{2008}; since both sides are polynomials, this identity holds for all x. Also P(1)=1, so the identity at x=1 gives P(0)=0, and at x=0 gives P(-1)=0.\n\nSet R(x)=P(x)+P(-x-1). Using the identity and the fact that 2008 is even,\nR(x)-R(x-1)=[P(x)-P(x-1)]+[P(-x-1)-P(-x)]=x^{2008}-(-x)^{2008}=0.\nThus R is constant, and R(0)=P(0)+P(-1)=0. Hence R is identically zero. At x=-1/2 this gives 2P(-1/2)=0.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the value is 0, matching the student's answer."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#4",
+      "solution": "Let P(x,y) denote the given identity, and set a=f(0). From P(0,y), f(ay)=a for every y. If a≠0, this makes f constant, and substituting a constant into P forces it to be 0, a contradiction. Thus f(0)=0.\n\nIf f(u)=0 for some u≠0, then P(u,y) gives 0=u f(y) for every y, so f≡0. Hence, in the remaining case, f(x)≠0 for every x≠0.\n\nLet S=f(ℝ). For each x≠0, the map y↦x+f(x)y is onto, so P gives S=f(x)+xS. In particular, the affine map A_x(z)=f(x)+xz maps S onto S. Since d=f(1)≠0, the case x=1 gives S=d+S. Thus translation by d preserves S. Conjugating this translation by A_x shows that translation by xd also preserves S. As x ranges over nonzero reals, so does xd; therefore S is invariant under every translation. Since 0∈S, it follows that S=ℝ.\n\nBy surjectivity, choose t with f(t)=-1. Applying P(t,t) gives 0=f(0)=t f(t)+f(t)=-t-1, hence t=-1 and f(-1)=-1. Now P(x,-1) yields\nf(x-f(x))=f(x)-x=-(x-f(x)).\nBecause f(0)=0 and the equation f(u)=-u has a unique solution, that solution is 0. Consequently x-f(x)=0 for every x, so f(x)=x.\n\nFinally, both f≡0 and f(x)=x satisfy the identity and have 0 as the unique solution of f(t)=-t.",
+      "answer": "\\(f(x)\\equiv 0\\) or \\(f(x)=x\\) for all \\(x\\in\\mathbb R\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the function is either identically zero or equals the identity function for every real x."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#6",
+      "solution": "Consider the directed graph of roads. If some city had at most two distinct outgoing neighbors, choose two cities containing all those neighbors (adding arbitrary cities if necessary) and hold the carnivals there. The remaining graph would contain that city but it could not travel to any other remaining city, a contradiction. Thus every city has at least three outgoing roads, so there are at least 3·669 = 2007 roads.\n\nFor a construction, label the cities modulo 669 and add roads i → i+1, i → i+2, and i → i+3 for every i. After any two cities are removed, consecutive remaining cities in cyclic order are at most three steps apart, so there is a road from each to the next. These roads form a directed cycle through all 667 remaining cities, making them mutually reachable. Hence 2007 roads suffice.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 2007."
+      }
+    }
+  ]
+}

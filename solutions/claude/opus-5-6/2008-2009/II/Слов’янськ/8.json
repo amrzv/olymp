@@ -1,0 +1,35 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#1",
+      "solution": "Let the whole path be $S$ km. After the first 1 km, $S-1$ km remain. The tourist then walks half of this, so the distance left to the end is $\\frac{S-1}{2}$ km.\n\nBy the condition, this distance equals one third of the whole path plus 1 km:\n$$\\frac{S-1}{2}=\\frac{S}{3}+1.$$\nMultiplying by 6 gives $3S-3=2S+6$, so $S=9$.\n\nCheck: the tourist walked $1+\\frac{8}{2}=5$ km, so $4$ km remain, and indeed $\\frac{9}{3}+1=4$ km. The equation is linear with a unique solution, so the whole path is $9$ km long.",
+      "answer": "$9$ km",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the length of the whole path is 9 km, and the student's answer is 9 km; the value and units are the same."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#2",
+      "solution": "Нехай $\\angle BAC=\\alpha$, $P$ — спільна точка трьох ліній, $H$ — основа висоти, проведеної з вершини $B$ до прямої $AC$.\n\n1) Точка $P$ лежить на серединному перпендикулярі до $AB$, тому $PA=PB$ і $P\\ne A$. Оскільки $P$ лежить на бісектрисі кута $A$, то $\\angle PAB=\\frac{\\alpha}{2}$, причому $P$ лежить по той самий бік від прямої $AB$, що й $C$. Трикутник $APB$ рівнобедрений, отже $\\angle PBA=\\angle PAB=\\frac{\\alpha}{2}<90^\\circ$.\n\n2) Покажемо, що кут $A$ гострий. Якби $\\alpha=90^\\circ$, то висота з $B$ лежала б на прямій $AB$, а точка $P$ на цій прямій не лежить — суперечність. Якби $\\alpha>90^\\circ$, то точка $H$ лежала б на продовженні $CA$ за точку $A$, тобто $H$ і $P$ були б по різні боки від прямої $AB$. Тоді $P$ лежала б на продовженні $HB$ за точку $B$ і $\\angle PBA=180^\\circ-\\angle ABH>90^\\circ$, що суперечить пункту 1.\n\n3) Отже, $\\alpha<90^\\circ$. Тоді $H$ лежить на промені $AC$, по той самий бік від $AB$, що й $P$, тому $P$ лежить на промені $BH$ і $\\angle ABH=\\angle ABP=\\frac{\\alpha}{2}$. У прямокутному трикутнику $ABH$ сума гострих кутів дорівнює $90^\\circ$: $\\alpha+\\frac{\\alpha}{2}=90^\\circ$, звідки $\\alpha=60^\\circ$.\n\nПеревірка: такий трикутник існує, наприклад рівносторонній, у якому всі три вказані лінії проходять через його центр. Отже, $\\angle A=60^\\circ$.",
+      "answer": "$60^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same angle measure of 60 degrees; the student only omits the label for angle A, which is a notational difference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#3",
+      "solution": "Since $|A|=5$ exactly when $A=5$ or $A=-5$, the equation $|2|x-1|-3|=5$ is equivalent to two cases.\n\nCase 1: $2|x-1|-3=5$. Then $2|x-1|=8$, so $|x-1|=4$. Hence $x-1=4$ or $x-1=-4$, which gives $x=5$ or $x=-3$.\n\nCase 2: $2|x-1|-3=-5$. Then $|x-1|=-1$, which is impossible because an absolute value is non-negative.\n\nCheck: for both $x=5$ and $x=-3$ we have $|x-1|=4$, and $|2\\cdot 4-3|=5$. So the equation has exactly two roots, $x=-3$ and $x=5$.",
+      "answer": "$x=-3,\\ x=5$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same solution set {-3, 5}; the only difference is the use of subscripts in the notation."
+      }
+    }
+  ]
+}

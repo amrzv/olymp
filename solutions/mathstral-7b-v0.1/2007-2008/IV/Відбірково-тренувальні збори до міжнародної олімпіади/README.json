@@ -1,0 +1,35 @@
+{
+  "model": "mathstral-7b-v0.1",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "The maximum number of symbols (digits and letters combined) that can be in such a row is 10. Therefore, final_answer = \\(\boxed{10}\\).",
+      "answer": "\\(\boxed{10}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer and the student's answer are not mathematically equivalent. The reference answer is 73, while the student's answer is 10."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "The function that satisfies the given functional equation is $f(x) = x$ for all positive real numbers $x$.",
+      "answer": "$f(x) = \boxed{x}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The two functions are not mathematically equivalent because the reference function f(x) has a multiplier of 2 while the student's answer does not."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#8",
+      "solution": "The only possible value for f(2008) is 2008.",
+      "answer": "2008",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference solution is a sequence of numbers from 1 to 2009, whereas the student's answer is just the number 2008. The two are not equivalent."
+      }
+    }
+  ]
+}

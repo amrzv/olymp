@@ -1,0 +1,65 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.1",
+      "solution": "Let $n=2010$. Number the players $0,1,\\dots,n-1$ so that player $i$ passes to player $i+1$ (indices mod $n$). Let $r_i$ be the number of red cards of player $i$. Call player $i$ rich if $r_i=2$, poor if $r_i=0$, and neutral if $r_i=1$. Since $\\sum r_i=n$, there are always equally many rich and poor players. The game ends exactly when nobody is rich or poor.\n\n**Dynamics.** Player $i$ gives away a white card iff he is poor. He receives a white card iff player $i-1$ is poor. Hence $r_i'=r_i-[r_i\\ge1]+[r_{i-1}\\ge1]$. Checking the cases gives:\n- A rich player stays rich unless player $i-1$ is poor; then he becomes neutral.\n- Player $i$ is poor after the round iff player $i-1$ was poor and player $i$ was not rich.\n- No new rich players appear.\n\nThink of each poor player as a \"hole\" and each rich player as a \"surplus\". Every hole moves one seat in the passing direction each round, and surpluses stay fixed. When a hole steps onto a surplus, both disappear and that player becomes neutral. No holes or surpluses are ever created, so holes keep their identity and move deterministically.\n\n**Upper bound.** Suppose some hole, starting at seat $h$, still exists after $n-1$ rounds. Then at time $t$ it was at seat $h+t$ for $t=1,\\dots,n-1$, so it visited every seat except $h$.\n\nAt time $n-1$ the numbers of holes and surpluses are equal, so some surplus exists at a seat $p$. It has existed since the start, so $p\\ne h$. Let $t_0\\equiv p-h \\pmod n$ with $1\\le t_0\\le n-1$. At round $t_0$ the hole stepped onto seat $p$ while the surplus was still there, so they annihilated. This is a contradiction. Hence the game always ends within $n-1=2009$ rounds.\n\n**Example.** Let player $0$ have two red cards and player $1$ (to his left) have two white cards; everyone else has one of each. The hole starts at seat $1$ and is at seat $1+t$ after $t$ rounds. The surplus at seat $0$ stays put. The hole reaches seat $0$ only after round $n-1$, so the game lasts exactly $2009$ rounds.\n\nTherefore the maximum number of rounds is $2009$.",
+      "answer": "2009",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference and the student's answer are 2009, so they are the same value."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.3",
+      "solution": "Let $P(x,y)$ denote the equation $f(xf(x+y))=f(yf(x))+x^2$.\\n\\n1. **$f(0)=0$.** $P(0,y)$ gives $f(0)=f(yf(0))$. If $f(0)\\neq 0$, then $yf(0)$ runs over all of $\\mathbb R$, so $f$ is constant. A constant $c$ would give $c=c+x^2$ for all $x$, which is impossible. Hence $f(0)=0$.\\n\\n2. **Two identities.** $P(x,0)$ gives $f(xf(x))=x^2$. $P(x,-x)$ gives $0=f(-xf(x))+x^2$, so $f(-xf(x))=-x^2$.\\n\\n3. **Only zero is $0$.** If $f(a)=0$, then $a^2=f(af(a))=f(0)=0$, so $a=0$.\\n\\n4. **Injectivity.** $P(x,z-x)$ reads $f(xf(z))=f((z-x)f(x))+x^2$. Suppose $f(a)=f(b)=c$ and take $x=b$, $z=a$:\\n$b^2=f(bf(b))=f(bf(a))=f((a-b)c)+b^2$.\\nSo $f((a-b)c)=0$, hence $(a-b)c=0$ by step 3. If $c=0$, step 3 gives $a=b=0$; otherwise $a=b$. Thus $f$ is injective.\\n\\n5. **Oddness.** Replacing $x$ by $-x$ in $f(-xf(x))=-x^2$ gives $f(xf(-x))=-x^2=f(-xf(x))$. By injectivity $xf(-x)=-xf(x)$, so $f(-x)=-f(x)$ for $x\\neq0$, and also at $0$.\\n\\n6. **$f(1)=\\pm1$.** Let $c=f(1)$. From step 2 with $x=1$, $f(c)=1$. From step 2 with $x=c$, $c^2=f(cf(c))=f(c)=1$. So $c=\\pm1$.\\n\\n7. **Reduction to $f(1)=1$.** If $f$ is a solution, so is $-f$. Indeed, by oddness $-f(-xf(x+y))=f(xf(x+y))$ and $-f(-yf(x))+x^2=f(yf(x))+x^2$. So we may assume $f(1)=1$, and then $f(-1)=-1$.\\n\\n8. **A shift relation.**\\n- $P(1,y)$ gives $f(f(y+1))=f(y)+1$, i.e. $f(f(t))=f(t-1)+1$.\\n- $P(-1,y)$ gives $-f(f(y-1))=f(-y)+1=-f(y)+1$, i.e. $f(f(t))=f(t+1)-1$.\\n\\nComparing the two, $f(t+1)=f(t-1)+2$, i.e. $f(t+2)=f(t)+2$ for all $t$. Hence $f(2)=2$ and $f(t+4)=f(t)+4$.\\n\\n9. **Conclusion.** $P(2,y)$ gives $f(2f(y+2))=f(2y)+4$. The left side equals $f(2f(y)+4)=f(2f(y))+4$. So $f(2f(y))=f(2y)$, and injectivity gives $f(y)=y$.\\n\\nTherefore $f(x)=x$, or (in the case $f(1)=-1$) $f(x)=-x$.\\n\\n**Check.**\\n- For $f(x)=x$: the left side is $x(x+y)=x^2+xy$, and the right side is $xy+x^2$.\\n- For $f(x)=-x$: the left side is $f(-x^2-xy)=x^2+xy$, and the right side is $f(-xy)+x^2=xy+x^2$.\\n\\nBoth functions satisfy the equation.",
+      "answer": "$f(x)=x$ for all $x\\in\\mathbb R$, and $f(x)=-x$ for all $x\\in\\mathbb R$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two functions, f(x)=x and f(x)=-x. The student's added domain specification over all real numbers is consistent with the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.1",
+      "solution": "Notation: $a=BC,\\ b=CA,\\ c=AB,\\ t=\\cos\\alpha\\in(-1,1),\\ s=b+c,\\ u=s/a$.\n\n1) Twice the area gives $ah=bc\\sin\\alpha$. Hence $2h\\sin\\alpha=\\frac{2bc(1-t^2)}{a}$, and the inequality is equivalent to $as\\ge a^2t+2bc(1-t^2)$.\n\n2) By the law of cosines, $a^2=s^2-2bc(1+t)$, so $2bc(1-t^2)=(1-t)(s^2-a^2)$. Substituting and dividing by $a^2$ gives $u\\ge t+(1-t)(u^2-1)$. This is equivalent to $f(u):=(1-t)u^2-u+2t-1\\le 0$.\n\n3) Range of $u$: the triangle inequality gives $u>1$. From $4bc\\le s^2$ we get $s^2-a^2=2bc(1+t)\\le\\frac{(1+t)s^2}{2}$. Thus $u\\le m:=\\sqrt{\\frac{2}{1-t}}$, where $m>1$, with equality iff $b=c$.\n\n4) Since $1-t>0$, $f$ is a convex quadratic.\n- At the left end, $f(1)=t-1<0$.\n- At the right end, $f(m)=2-m+2t-1=1+2t-m$.\n- If $1+2t\\le0$, then $f(m)<0$.\n- If $1+2t>0$, then $m^2-(1+2t)^2=\\frac{2-(1+2t)^2(1-t)}{1-t}=\\frac{4t^3-3t+1}{1-t}=\\frac{(t+1)(2t-1)^2}{1-t}\\ge0$. So $f(m)\\le0$, with equality iff $t=\\tfrac12$.\n\nFor $u\\in(1,m)$, write $u=\\lambda+(1-\\lambda)m$ with $0<\\lambda<1$. Convexity gives $f(u)\\le\\lambda f(1)+(1-\\lambda)f(m)\\le\\lambda(t-1)<0$. Hence $f(u)\\le0$ for every triangle, which proves $AB+AC\\ge BC\\cos\\alpha+2h\\sin\\alpha$.\n\n5) Equality case: $f(u)=0$ forces $u=m$, i.e. $b=c$. It also forces $f(m)=0$, i.e. $\\cos\\alpha=\\tfrac12$, so $\\alpha=60^\\circ$. Therefore the triangle is equilateral.\n\nConversely, take an equilateral triangle of side $1$. Then $AB+AC=2$ and $BC\\cos60^\\circ+2h\\sin60^\\circ=\\tfrac12+2\\cdot\\tfrac{\\sqrt3}{2}\\cdot\\tfrac{\\sqrt3}{2}=2$. So equality holds exactly for equilateral triangles.",
+      "answer": "The inequality holds for every triangle. Yes, such triangles exist: equality holds if and only if $ABC$ is equilateral.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer says equality is attained for an equilateral triangle. The student's answer says the same — equality holds exactly when the triangle is equilateral — so the two answers agree in meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.2",
+      "solution": "**Key lemma.** Let $f:\\mathbb N\\to\\mathbb N$ be a bijection with $f(xy)=f(x)f(y)$ for all $x,y$. Then $a_n=f(n)$ is consecutive. Indeed, if $a_n<a_m$, then $a_{kn}=a_ka_n<a_ka_m=a_{km}$.\n\nSuch bijections come from any permutation $\\sigma$ of the set of primes: put $f\\big(\\prod p^{e_p}\\big)=\\prod \\sigma(p)^{e_p}$. By unique factorization, $f$ is completely multiplicative and bijective; its inverse is built from $\\sigma^{-1}$. The exponent of a prime $q$ in $f(n)$ is $e_{\\sigma^{-1}(q)}$. Hence $f(n)=n$ if and only if $e_{\\sigma(p)}=e_p$ for every prime $p$.\n\n**1.** Let $\\sigma$ swap $2$ and $3$ and fix all other primes. This gives $a_{2^{\\alpha}3^{\\beta}m}=2^{\\beta}3^{\\alpha}m$ for $\\gcd(m,6)=1$. By the lemma it is consecutive, and $a_2=3\\ne 2$, so it differs from $a_n=n$. For instance, $a_2=3>a_3=2$, and indeed $a_4=9>a_6=6$.\n\n**2. Yes.** Let $p_1<p_2<\\dots$ be the primes. Define $\\sigma(p_1)=p_2$, $\\sigma(p_{2i})=p_{2i+2}$ and $\\sigma(p_{2i+1})=p_{2i-1}$ for $i\\ge1$.\n- This is a bijection of the primes.\n- All primes form one infinite orbit: $\\dots\\to p_5\\to p_3\\to p_1\\to p_2\\to p_4\\to p_6\\to\\dots$, i.e. $\\dots\\to17\\to11\\to5\\to2\\to3\\to7\\to13\\to\\dots$.\n\nTake the induced sequence $a_n=f(n)$. If $a_n=n$, then $e_{\\sigma(p)}=e_p$ for all $p$, so $e_p$ is the same for every prime. Only finitely many $e_p$ are nonzero, so all are $0$ and $n=1$. Hence $a_n\\ne n$ for all $n\\ge 2$.\n\n**3. No.** Every consecutive sequence has $a_1=1$. Suppose $a_1\\ne 1$, and let $a_p=1$; then $p\\ne 1$ and $a_p<a_1$. Apply the condition with $n=p$, $m=1$, $k=p$: it gives $a_{p^2}<a_p=1$, which is impossible for a natural number. So $n=1$ is always a fixed point, and no sequence with $a_n\\ne n$ for all $n\\ge 1$ exists. This also shows that part 2 is optimal.",
+      "answer": "1) For example, $a_{2^{\\alpha}3^{\\beta}m}=2^{\\beta}3^{\\alpha}m$ with $\\gcd(m,6)=1$ (swap the primes 2 and 3); 2) Yes; 3) No.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answers part 2 with \"Так\" (Yes) and part 3 with \"Ні\" (No). The student also answers part 2 \"Yes\" and part 3 \"No\", so both match. The student's extra example for part 1 has no reference counterpart to contradict."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.3",
+      "solution": "Пронумеруємо відра B_0,\\dots,B_4 по колу (індекси за модулем 5); b_k — вміст відра B_k. Вважаємо, що спочатку всі відра порожні. Покажемо, що Попелюшка може підтримувати на початку кожного раунду такий інваріант: існує k, для якого (1) b_{k+1}=b_{k+2}=0, тобто два сусідні відра порожні; (2) b_k+b_{k+3}\\le 1, тобто сумарний вміст двох відер поруч із цією парою не перевищує 1; (3) b_{k+4}\\le 1 для решти відра. На початку гри всі відра порожні, тож інваріант виконано. Нехай він виконано на початку раунду; після повороту можна вважати, що x_1=x_2=0, x_0+x_3\\le 1, x_4\\le 1. Тут x_i — вміст відер до доливання, y_i — після того, як мачуха розподілила 1 л. Зокрема всі x_i\\le 1. Оскільки долито лише 1 л, маємо y_i\\le x_i+1\\le 2, тож у цьому раунді переливу немає. Далі, y_0+y_1+y_2+y_3\\le x_0+x_1+x_2+x_3+1\\le 2. Отже, (y_0+y_2)+(y_1+y_3)\\le 2, і тому y_1+y_3\\le 1 або y_0+y_2\\le 1. Випадок 1: y_1+y_3\\le 1. Попелюшка виливає воду з B_4 і B_0. Тоді ці відра порожні, їхні сусіди B_3 і B_1 разом містять не більше 1 л, а для решти відра B_2 маємо y_2\\le x_2+1=1. Отже, інваріант виконано з k=3. Випадок 2: y_0+y_2\\le 1. Попелюшка виливає воду з B_3 і B_4. Їхні сусіди B_2 і B_0 разом містять не більше 1 л, а y_1\\le x_1+1=1. Отже, інваріант виконано з k=2. За індукцією інваріант зберігається в усіх раундах. Тому після кожного доливання мачухи в кожному відрі не більше 2 л, і вода ніколи не переллється через край. Мачуха не може досягти свого наміру.",
+      "answer": "Ні, мачуха не зможе: Попелюшка завжди може запобігти переливанню.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say \"No, she cannot.\" The student adds that the stepmother cannot win because Cinderella can always prevent an overflow, which is consistent with the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#4.3",
+      "solution": "",
+      "answer": "Ні, такого натурального $n$ не існує.",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that no such object exists. The student's \"no such natural n exists\" has the same meaning as the reference's \"does not exist\"."
+      }
+    }
+  ]
+}

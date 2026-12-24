@@ -1,0 +1,15 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/11.md#1",
+      "solution": "The function is of the form\n\\[f(x)=\\frac{ax+b}{cx+d}.\\]\nFrom \\(f(0)=1\\) it follows that \\(b/d=1\\). Since \\(f(0)\\) is defined and finite we have \\(d\\neq0\\), and therefore \\(b=d\\). In particular \\(b\\neq0\\) (otherwise \\(d=0\\) as well).\n\nFrom \\(f(1)=0\\) it follows that\n\\[a+b=0\\qquad\\Rightarrow\\qquad a=-b.\\]\n\nSubstitute the relations \\(a=-b\\) and \\(d=b\\) into the condition \\(f(2)=3\\):\n\\[\\frac{2a+b}{2c+d}=3\\qquad\\Rightarrow\\qquad\\frac{-2b+b}{2c+b}=3\\qquad\\Rightarrow\\qquad\\frac{-b}{2c+b}=3.\\]\nHence\n\\[-b=3(2c+b)\\qquad\\Rightarrow\\qquad -b=6c+3b\\qquad\\Rightarrow\\qquad -4b=6c\\qquad\\Rightarrow\\qquad c=-\\frac{2}{3}b.\\]\n\nNow compute\n\\[f(3)=\\frac{3a+b}{3c+d}=\\frac{3(-b)+b}{3\\bigl(-\\frac{2}{3}b\\bigr)+b}=\\frac{-2b}{-2b+b}=\\frac{-2b}{-b}=2.\\]\n(The denominator is nonzero because \\(b\\neq0\\).)\n\nThus \\(f(3)=2\\).",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same mathematical result: the value 2 (for f(3)). The reference states it as an equality while the student gives the bare value; these are equivalent forms of the same answer."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "Domain: 2-x-x^2\\ge0 \\iff (x+2)(x-1)\\le0 \\iff -2\\le x\\le1. The product is zero when either factor is zero. sqrt(2-x-x^2)=0 gives the endpoints x=-2 and x=1. cos x=0 in [-2,1] gives x=-pi/2 only (pi/2>1; other zeros are outside the interval). Thus the solution set is {-2,-pi/2,1}.",
+      "answer": "x\\in\\{-2,-\\frac{\\pi}{2},1\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same set of three values {-2, -pi/2, 1}; the student's \"x in\" notation and comma separators are just formatting differences."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "Let A=x^2-3x-3 and B=x^2+7x-13. Since both sides are nonnegative, |A|>|B| iff A^2>B^2. Thus (A-B)(A+B)>0. Now A-B=10(1-x) and A+B=2(x+4)(x-2), so 20(1-x)(x+4)(x-2)>0, equivalently (x-1)(x+4)(x-2)<0. The roots are -4,1,2; the product is negative on (-\\infty,-4)\\cup(1,2). Hence integer solutions are x\\le -5 (the interval (1,2) contains no integers), and the largest one is -5.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states x = -5 and the student gives -5, which denotes the same value for x."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "(x-5)^2+(y-1)^2=25. The circle lies in x\\ge0 and touches the y-axis only at (0,1), where y/x is undefined; hence admissible points have x>0. Let k=y/x. Substituting y=kx gives (1+k^2)x^2-(10+2k)x+1=0. Reality requires \\Delta=(10+2k)^2-4(1+k^2)=40k+96\\ge0, so k\\ge -12/5. Conversely, for every k\\ge -12/5 the roots are positive: their product is 1/(1+k^2)>0 and their sum is (10+2k)/(1+k^2)>0. Thus all such k occur. Equality at k=-12/5 gives x=5/13, y=-12/13. Hence the minimum value of y/x is -12/5.",
+      "answer": "-\\frac{12}{5}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "-\\frac{12}{5} = -(12/5) = -2.4, so the student's answer is mathematically equivalent to the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "Let x=AE, y=EC, u=BE, v=ED and \\theta=\\angle AEB. Then [ABE]=\\frac12 xu\\sin\\theta=1 and [DCE]=\\frac12 yv\\sin\\theta=1, so xu=yv. Also [BCE]=\\frac12 yu\\sin\\theta and [DAE]=\\frac12 xv\\sin\\theta. Hence S_{ABCD}=2+\\frac{\\sin\\theta}{2}(yu+xv). Put t=x/y>0 and m=xu=yv; since m\\sin\\theta=2, yu=m/t and xv=mt, so S_{ABCD}=2+t+1/t\\ge4. Because S_{ABCD}\\le4, equality holds, giving t=1. Thus x=y and u=v; the diagonals bisect each other, so ABCD is a parallelogram. Therefore BC=AD=3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same value 3 (the length BC); formatting differs only by including the variable name in the reference."
+      }
+    }
+  ]
+}

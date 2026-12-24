@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "The expression is undefined at \\( x=0 \\). Note that \\( \\left|\\frac{x-5}{x}\\right|\\ge0 \\) for all \\( x\\ne0 \\), and this factor equals zero if and only if \\( x=5 \\). Factor \\( x^2-x-12=(x-4)(x+3) \\), which is non-positive precisely on the interval \\( [-3,4] \\). The product of a nonnegative quantity and \\( B \\) is nonpositive (where defined) if and only if \\( B\\le0 \\) or the absolute-value factor vanishes. Intersecting \\( B\\le0 \\) with the domain \\( x\\ne0 \\) and adjoining the root \\( x=5 \\) therefore yields the solution set \\( [-3,0)\\cup(0,4]\\cup\\{5\\} \\).",
+      "answer": "\\( x\\in[-3,0)\\cup(0,4]\\cup\\{5\\} \\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same set of real numbers: the half-open interval from -3 to 0, the half-open interval from 0 to 4, and the singleton {5}. Semicolons versus commas in interval notation are equivalent regional conventions and do not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Rewrite the equation as\n\\[x^4-2x^2\\sin y+1=0.\\]\nSet $z=x^2\\ge 0$. The resulting quadratic in $z$ has discriminant\n\\[4\\sin^2 y-4=-4\\cos^2 y\\le 0.\\]\nThe discriminant is nonnegative if and only if $\\cos y=0$, in which case it vanishes and $z=\\sin y$. Since $z\\ge 0$ we must have $\\sin y=1$ (the case $\\sin y=-1$ yields $z=-1<0$). Thus $y=\\pi/2+2\\pi k$ for $k\\in\\mathbb{Z}$ and $z=1$, so $x=\\pm 1$.\n\nDirect substitution confirms that these pairs satisfy the original equation. No other real solutions exist, because the discriminant is strictly negative whenever $\\cos y\\ne 0$.\n\n(The same conclusion follows from the inequalities $x^4+1\\ge 2x^2\\ge 2x^2\\sin y$, with equality if and only if $|x|=1$ and $\\sin y=1$.)",
+      "answer": "$x=\\pm 1,\\ y=\\dfrac{\\pi}{2}+2\\pi k,\\ k\\in\\mathbb{Z}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same solution set: x = 1 or x = -1, with y = \\pi/2 + 2\\pi k for all integers k. The student's \\pm notation is equivalent to the two separately labeled families in the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Let \\(t=2x+1\\). Then \\(x=(t-1)/2\\) and the given identity becomes\n\\[f(t)=4\\Bigl(\\frac{t-1}{2}\\Bigr)^2+14\\cdot\\frac{t-1}{2}=(t-1)^2+7(t-1)=(t-1)(t+6).\\]\nHence \\(f(x)=(x-1)(x+6)\\) for all real \\(x\\). The equation \\(f(x)=0\\) has the two real roots \\(x=1\\) and \\(x=-6\\), whose sum is \\(-5\\).\n\n(The same roots are obtained by solving \\(4x^2+14x=0\\) and substituting into \\(t=2x+1\\).)",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same number, negative five; the only difference is LaTeX versus plain text."
+      }
+    }
+  ]
+}

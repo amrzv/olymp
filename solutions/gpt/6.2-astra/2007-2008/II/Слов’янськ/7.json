@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "Кожну відсоткову зміну застосовуємо до поточної ціни, тому кінцева ціна дорівнює \\(1{,}5\\cdot1{,}05\\cdot1{,}06\\cdot0{,}89=1{,}485855\\) грн. Вона менша за початкову на \\(1{,}5-1{,}485855=0{,}014145\\) грн.",
+      "answer": "Так, ціна знизилася на \\(0{,}014145\\) грн і становить \\(1{,}485855\\) грн (до копійок — \\(1{,}49\\) грн).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the price decreased. The student adds the amount of the decrease and the resulting price without contradicting the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "Кожне шукане число має вигляд \\(8k+3\\), де \\(k\\) — ціле число. З умови \\(100\\le 8k+3\\le 999\\) маємо \\(97\\le 8k\\le 996\\), тобто \\(13\\le k\\le 124\\). Кожному такому \\(k\\) відповідає одне число, отже, їх \\(124-13+1=112\\).",
+      "answer": "112",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 112."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Для кожної мови від кількості учнів, які її вивчають, віднімаємо кількості тих, хто вивчає її в парі з кожною з двох інших. Додаємо назад 3, бо учнів, які вивчають усі три мови, відняли двічі. Отже, лише англійську вивчають \\(28-8-10+3=13\\) учнів, лише французьку — \\(42-10-5+3=30\\), лише німецьку — \\(30-8-5+3=20\\). За формулою включень і виключень хоча б одну мову вивчають \\(28+30+42-8-10-5+3=80\\) учнів, тому жодної мови не вивчають \\(100-80=20\\) учнів.",
+      "answer": "Лише англійську — 13 учнів; лише французьку — 30 учнів; лише німецьку — 20 учнів; жодної мови — 20 учнів.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 13 students for English only, 20 for German only, 30 for French only, and 20 for no language. Only the order differs."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "Let \\(n\\) be the number of problems attempted and \\(c\\) the number solved correctly. The score satisfies \\(8c-5(n-c)=13\\), so \\(5n=13(c-1)\\). Since 5 and 13 are coprime, \\(n\\) must be a multiple of 13. The student attempted at least one problem to earn a positive score and at most 20, so \\(n=13\\). This is feasible: 6 correct and 7 incorrect answers give \\(48-35=13\\) points.",
+      "answer": "13 problems",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Both answers give a total of 13 problems, but the student's answer omits the breakdown: 6 correct and 7 incorrect."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "Rewrite the equation as \\((a-1)(x-1)=2\\). If \\(x\\) is even, then \\(x-1\\) is an odd divisor of \\(2\\), so it equals \\(1\\) or \\(-1\\). The first case gives \\(a=3\\) with the even root \\(x=2\\); the second gives \\(a=-1\\), which is not natural.",
+      "answer": "\\(a=3\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a equals 3."
+      }
+    }
+  ]
+}

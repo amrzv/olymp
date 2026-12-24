@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/11.md#1",
+      "solution": "Обозначим s = sin α, c = cos 3α. Уравнение имеет вид |x − 1/2| + |x − s| = c. Функция f(x) = |x − 1/2| + |x − s| непрерывна, неотрицательна, и при |x| → ∞ стремится к +∞. Её минимум равен |1/2 − s| и достигается на всём отрезке между точками 1/2 и s (если s ≠ 1/2), либо только в точке x = 1/2 (если s = 1/2). Значит: при s ≠ 1/2 при c = |1/2 − s| решений бесконечно много (весь отрезок), при c > |1/2 − s| их два, при c < |1/2 − s| решений нет; единственное решение невозможно. Следовательно, единственность требует s = 1/2. Тогда уравнение принимает вид 2|x − 1/2| = c. При c > 0 решений два, при c < 0 решений нет, а при c = 0 получаем единственное решение x = 1/2. Итак, нужно одновременно sin α = 1/2 и cos 3α = 0. Из sin α = 1/2 получаем α = π/6 + 2πk или α = 5π/6 + 2πk, k ∈ ℤ. Для α = π/6 + 2πk имеем 3α = π/2 + 6πk, cos 3α = 0. Для α = 5π/6 + 2πk имеем 3α = 5π/2 + 6πk, cos 3α = 0. Оба семейства подходят. Для единственного решения x = 1/2 при этих α.",
+      "answer": "Единственный розв'язок існує при sin α = 1/2 і cos 3α = 0, тобто при α = π/6 + 2πk та α = 5π/6 + 2πk, k ∈ ℤ; при цьому єдиний розв'язок x = 1/2.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives α = (-1)^n π/6 + πn, which expands to α = π/6 + 2πk and α = 5π/6 + 2πk, the same set as the student's sin α = 1/2 solutions. Both answers give x = 1/2 as the unique solution, and the student's condition cos 3α = 0 holds exactly at these α values."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#2",
+      "solution": "Let P(x,y) denote the given equation and set a = f(y).\n\nStep 1: Put x = -1 in P(x,y). The right side becomes y f(y)·0 = 0, and the left side becomes 2f(f(y)+1). Hence f(f(y)+1) = 0 for all y, so z = f(y)+1 is a zero of f for every y.\n\nStep 2: Take any zero z of f and put y = z in P. Since f(z)=0, the equation reads f(2+x) + f(-x) = 0 for all x. With t = -x this is f(2-t) = -f(t) for all real t. (*)\n\nStep 3: Using (*), f(a+2+x) = -f(-a-x). Substituting into P(x,y) with a = f(y) gives f(a-x) - f(-a-x) = a y (x+1). Writing u = -x, this becomes\nf(u+a) - f(u-a) = a y (1-u) for all real u. (**)\n\nStep 4: Apply (**) with u = 0: f(a) - f(-a) = a y.\nApply (**) with u = 2: f(a+2) - f(2-a) = -a y.\nBy (*), f(a+2) = -f(-a) and f(2-a) = -f(a). So the left side of the second identity equals -f(-a) + f(a) = f(a) - f(-a) = a y by the first identity. Therefore a y = -a y, so a y = 0.\n\nStep 5: Since a = f(y), this shows y f(y) = 0 for every real y. Hence f(y) = 0 whenever y ≠ 0.\n\nStep 6: To get f(0), use (*) with t = 0: f(2) = -f(0). Since 2 ≠ 0, f(2) = 0, so f(0) = 0.\n\nThus f ≡ 0. Check: the left side is 0 and the right side is y·0·(x+1) = 0, so the zero function satisfies the equation.\n\nTherefore the only solution is the zero function.",
+      "answer": "f(x)=0 for all real x",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the only function is the zero function f(x)=0 for all real x; the student's phrasing 'f(x)=0 for all real x' is equivalent to the reference 'f(x)=0'."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#4",
+      "solution": "Нехай D = gcd(a,b,c), a = D a1, b = D b1, c = D c1, де gcd(a1,b1,c1)=1. Позначимо u = gcd(b1,c1), v = gcd(c1,a1), w = gcd(a1,b1); вони попарно взаємно прості. Тоді a1 = v w P, b1 = u w Q, c1 = u v R для деяких натуральних P, Q, R. Звідси gcd(a,b) = D w, lcm(a,b) = D uvw PQ, і аналогічно для інших пар. Оскільки (a²,b²) = (a,b)² і [a²,b²] = [a,b]², рівняння зводиться до D²(uvw)²(P²Q²+Q²R²+R²P²) = D⁶(uvw)², тобто P²Q²+Q²R²+R²P² = D⁴. Далі, gcd(a1,b1) = w·gcd(vP,uQ) = w, отже gcd(vP,uQ)=1, звідки gcd(P,Q)=1; аналогічно gcd(Q,R)=gcd(R,P)=1. Тоді добуток PQ·QR·RP = (PQR)² є квадратом, а PQ, QR, RP попарно взаємно прості, тож кожне з них є квадратом. Отже P, Q, R є квадратами: P=p², Q=q², R=r². Маємо (pq)⁴ + (qr)⁴ + (rp)⁴ = D⁴ у натуральних числах, що суперечить відомій теоремі Ферма про відсутність натуральних розв'язків рівняння x⁴+y⁴+z⁴=w⁴. Отже розв'язків немає.",
+      "answer": "Кількість розв'язків дорівнює 0. Рівняння не має розв'язків у натуральних числах.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference says there are infinitely many solutions, while the student says there are zero solutions (no solutions in natural numbers). These are contradictory conclusions about the number of solutions."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#5",
+      "solution": "Interpretation: we ask for the largest k such that k consecutive members f_n, f_{n+1}, ..., f_{n+k-1} of the sequence can themselves be consecutive terms of an increasing arithmetic progression. (If arbitrary terms of an AP were allowed, the answer would be unbounded, since the AP of all natural numbers contains every Fibonacci-type term.) The sequence is 1, 2, 3, 5, 8, 13, ... with f_n strictly increasing for n ≥ 2 and f_{n+2}=f_{n+1}+f_n.\n\nThree consecutive members f_n, f_{n+1}, f_{n+2} form an arithmetic progression iff f_{n+1}-f_n = f_{n+2}-f_{n+1} = f_n, i.e. f_{n+1} = 2f_n.\n\nFor n = 1: f_2 = 2 = 2f_1, so (1, 2, 3) is an arithmetic progression with difference 1, which is increasing. So k = 3 is attainable.\n\nFor n ≥ 2: f_{n+1} = f_n + f_{n-1} < 2f_n, because f_{n-1} < f_n (the sequence is strictly increasing from index 2 on: f_2=2 < f_3=3 < ..., and f_1=1<f_2). So no triple of consecutive members starting at n ≥ 2 is an arithmetic progression.\n\nHence the only consecutive triple of members forming an AP is (1, 2, 3). Four consecutive members would require both (f_n, f_{n+1}, f_{n+2}) and (f_{n+1}, f_{n+2}, f_{n+3}) to be APs. The first forces n = 1, and the second forces n+1 = 1, which is impossible. So at most 3 consecutive members can form consecutive terms of an increasing AP, and this is attained by 1, 2, 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the value 3, so they are mathematically identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#6",
+      "solution": "Model the country as a graph G: vertices are the n cities, edges are the flights (rule: at most one flight per pair). The government's conditions say G is connected and k-regular for some k. The company must close flights so that G becomes disconnected, and it wants the number of closures needed to achieve this to be as small as possible. So for each n we need the minimum, over all admissible graphs G, of the edge connectivity λ(G), i.e. the fewest edges whose removal disconnects G.\n\nCase n = 2008. Since G is connected, at least one edge must be removed to disconnect it, so the answer is at least 1. It is attained: take a cubic (3-regular) connected graph containing a bridge. Such a graph exists for even n: a side of m vertices with all degrees 3 except one vertex of degree 2 needs 3m−1 even, so m is odd. Take a 5-vertex side: K4 on {a,b,c,d} minus edge ab, plus a vertex e joined to a and b. Degrees are a,b,c,d = 3 and e = 2. Join e by a bridge to a second side of 2003 vertices, which also has all degrees 3 except one vertex of degree 2 (possible since 2003 is odd and at least 5). The result is a connected 3-regular graph on 2008 vertices with a bridge, so closing one flight disconnects it. Hence the minimum is 1.\n\nCase n = 2007. Here n·k must be even, so k is even, and every city has even degree. Suppose e = uv were a bridge. Removing it splits G into components; the component containing u has degree sum equal to (even sum) minus 1, which is odd. But a graph's degree sum is always even, contradiction. So G has no bridge and λ(G) ≥ 2. The cycle C_2007 is 2-regular and connected, and removing any two non-adjacent edges disconnects it, so λ = 2 is attained. Hence the minimum is 2.\n\nSummary: for n = 2008 the minimum is 1, and for n = 2007 the minimum is 2.",
+      "answer": "1) для n = 2008: 1 рейс; 2) для n = 2007: 2 рейси",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives answers 1 and 2 for items 1 and 2. The student gives 1 flight for item 1 (n = 2008) and 2 flights for item 2 (n = 2007). The numerical answers match item by item, and the student's added n-values are consistent with the problem's setup rather than contradicting the reference."
+      }
+    }
+  ]
+}

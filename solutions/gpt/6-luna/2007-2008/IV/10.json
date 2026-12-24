@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "Для будь-яких дійсних $x,y$ маємо $|x+y|+|x-y|=2\\max(|x|,|y|)$, отже умова рівносильна $\\max(|x|,|y|)=\\frac12$. Запишемо вираз як $g(x)+g(y)$, де $g(t)=t^2-6t$. На відрізку $[-\\frac12,\\frac12]$ функція $g$ строго спадає, бо $g'(t)=2t-6<0$. Тому $g(\\frac12)=-\\frac{11}{4}\\le g(t)\\le g(-\\frac12)=\\frac{13}{4}$, звідки вираз лежить між $-\\frac{11}{2}$ та $\\frac{13}{2}$. Нижня межа досягається при $(x,y)=(\\frac12,\\frac12)$, а верхня — при $(x,y)=(-\\frac12,-\\frac12)$; обидві пари задовольняють умову.",
+      "answer": "Найменше значення: $-\\frac{11}{2}$; найбільше значення: $\\frac{13}{2}$. ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the same minimum, \\(-\\frac{11}{2}\\), and maximum, \\(\\frac{13}{2}\\), as the reference. The Ukrainian labels mean “minimum value” and “maximum value.”"
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "The supplied wording does not specify the base of $\\triangle CDK$. I use the natural symmetric interpretation that its base is $CK$, so $CD=DK$. Let $x=BC$, $y=CD$, and $\\delta=\\angle BCL=\\angle DCK$. Put $c=\\cos\\delta$ and $s=\\sin\\delta$. By the cosine rule, $CL=2xc$ and $CK=2yc$, with $0<\\delta<\\frac{\\pi}{2}$.\n\nTake coordinates $C=(0,0)$, $B=(x,0)$, and $D=(-yc,ys)$. Then $A=(x-yc,ys)$, $K=(-2yc,0)$, and $L=(2xc^2,-2xcs)$. At $B$, the unit vectors toward $C$ and $L$ are $(-1,0)$ and $(2c^2-1,-2cs)$, so the internal bisector points in direction $(-s,-c)$. At $D$, the unit vectors toward $C$ and $K$ are $(c,-s)$ and $(-c,-s)$, so the internal bisector points vertically downward. Their intersection lies on both rays; hence $\\overrightarrow{QB}\\parallel(s,c)$ and $\\overrightarrow{QD}\\parallel(0,1)$. Therefore $\\cos\\angle BQD=c$, so $\\alpha=\\delta$.\n\nSet $S=x^2+y^2+2xyc$. Direct calculation gives\n\\[\nAK^2=(x+yc)^2+y^2s^2=S,\\qquad\nAL^2=[x(1-2c^2)-yc]^2+s^2(y+2xc)^2=S,\n\\]\nand\n\\[\nKL^2=4c^2\\bigl((y+xc)^2+x^2s^2\\bigr)=4c^2S.\n\\]\nThus $AK=AL=\\sqrt S$ and $a=KL=2c\\sqrt S$. If $\\varphi=\\angle KAL$, the isosceles triangle gives $\\sin(\\varphi/2)=a/(2\\sqrt S)=c=\\cos\\alpha$, so $\\sin\\varphi=\\sin(2\\alpha)$. The circumradius satisfies $a=2R\\sin\\varphi$, yielding the stated formula. If a different base of $\\triangle CDK$ was intended, the problem needs clarification.",
+      "answer": "As written, the base is unspecified. If the intended base is $CK$, then $R=\\frac{a}{2\\sin(2\\alpha)}$.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student gives the same formula only conditionally—if the intended base is CK—whereas the reference states the formula without that qualification. The answers therefore do not assert the same unconditional result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "Let the progression be \\(G_n=cr^n\\), and suppose it has \\(m\\ge2\\) terms in \\(A\\), at indices \\(n_1<\\cdots<n_m\\). Set \\(d=\\gcd(n_2-n_1,\\ldots,n_m-n_1)\\) and \\(K=(n_m-n_1)/d\\). Each \\(r^{n_j-n_1}=G_{n_j}/G_{n_1}\\) is rational, so Bézout's identity gives \\(r^d\\in\\mathbb Q\\). Moreover, \\((r^d)^K=G_{n_m}/G_{n_1}>1\\), so write \\(r^d=p/q>1\\) in lowest terms. Put \\(B=G_{n_1}\\). Since \\(B(p/q)^K=G_{n_m}\\) is an integer, \\(q^K\\mid B\\). Thus \\(G_{n_1+kd}=B(p/q)^k\\) is an integer for every \\(0\\le k\\le K\\); these terms lie between the endpoints, so all are in \\(A\\). Conversely, every term in \\(A\\) has index between \\(n_1\\) and \\(n_m\\), and its index is congruent to \\(n_1\\pmod d\\). Hence these are exactly the \\(K+1\\) common terms, so \\(m=K+1\\). Now \\(G_{n_m}=(B/q^K)p^K\\ge p^K\\ge2^K=2^{m-1}\\). As \\(G_{n_m}\\le2008<2^{11}\\), we get \\(m\\le11\\). The progression \\(1,2,4,\\ldots\\) has exactly 11 terms in \\(A\\), through \\(2^{10}=1024\\), so this bound is attained.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 11."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "За r=n mod 10 значення виразу за модулем 10 для r=0,1,…,9 дорівнюють відповідно 0,7,8,9,6,5,2,3,4,1. Отже, n=10k+7 для деякого цілого k. Підставляючи, дістаємо n³+2009n²+27n=1000k³+203000k²+283000k+98973≡973 (mod 1000). Тому останні три цифри числа — 973.",
+      "answer": "Цифра сотень — 9, цифра десятків — 7.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student specifies a hundreds digit of 9 and a tens digit of 7, which does not denote the number 97."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "Нехай порожній прямокутник містить $h$ рядків і $w$ стовпчиків. У кожному з цих $h$ рядків пофарбована клітинка має лежати поза прямокутником, а поза ним є лише $10-w$ стовпчиків. Тому $h\\le 10-w$, тобто $h+w\\le10$. Отже, його площа $hw\\le\\left(\\frac{h+w}{2}\\right)^2\\le25$.\n\nЦя межа досягається: у рядках $1,\\ldots,5$ пофарбуємо клітинки стовпчиків $6,\\ldots,10$ відповідно, а в рядках $6,\\ldots,10$ — клітинки стовпчиків $1,\\ldots,5$ відповідно. У кожному рядку й стовпчику буде рівно одна пофарбована клітинка, а верхній лівий квадрат $5\\times5$ буде порожнім. Тож найбільша можлива площа дорівнює $25$.",
+      "answer": "25",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 25."
+      }
+    }
+  ]
+}

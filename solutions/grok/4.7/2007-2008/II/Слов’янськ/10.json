@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "The equation is quadratic for \\(k\\neq 1\\) and linear for \\(k=1\\). When \\(k=1\\) it reduces to the linear equation \\(5x+8=0\\), which has the unique root \\(x=-8/5\\). When \\(k\\neq 1\\) the discriminant is \\(D=-3k^2-16k+44\\). Setting \\(D=0\\) yields the quadratic equation \\(3k^2+16k-44=0\\), whose roots are \\(k=2\\) and \\(k=-22/3\\). Both values satisfy \\(k\\neq 1\\), so each produces a double root and therefore exactly one distinct real solution. For all other \\(k\\) one has either two distinct real roots or none. Thus the original equation has a unique root precisely for these three values of \\(k\\).",
+      "answer": "-\\dfrac{22}{3},1,2",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference lists the values 1, 2m and -22/3, while the student lists -22/3, 1 and 2. The term 2m is not the same as the constant 2, so the results differ."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "The expression under the square root requires the domain condition \\(x^2-x\\ge0\\), i.e., \\(x\\in(-\\infty,0]\\cup[1,+\\infty)\\). On this domain the factor \\(\\sqrt{x^2-x}\\) is nonnegative, and it vanishes precisely at the endpoints \\(x=0\\) and \\(x=1\\). Consequently the product is nonnegative at these two points. At all other points of the domain the square root is positive, so the inequality reduces to \\(x^2-x-2\\ge0\\), whose solution set is \\((-\\infty,-1]\\cup[2,+\\infty)\\). Intersecting the latter set with the domain and adjoining the two roots of the square root yields exactly the solution set \\((-\\infty,-1]\\cup\\{0,1\\}\\cup[2,+\\infty)\\).",
+      "answer": "(-∞,-1]\\cup\\{0,1\\}\\cup[2,+\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference set is (-∞,1]∪[2,+∞), i.e. all reals except (1,2). The student set is (-∞,-1]∪{0,1}∪[2,+∞), which omits intervals such as (-1,0) and (0,1). These are not the same set."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "From the given equations, the identity\n\\[(x-1)^2+(y-1)^2+(z-1)^2=x^2+y^2+z^2-2(x+y+z)+3\\]\nyields\n\\[(x-1)^2+(y-1)^2+(z-1)^2=3-2\\cdot3+3=0.\\]\nEach square is nonnegative, so each must vanish: \\(x-1=y-1=z-1=0\\). Thus the only real solution is \\(x=y=z=1\\). (Direct substitution confirms that this triple satisfies both original equations.)",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same unique solution x=1, y=1, z=1; the tuple notation is equivalent to the separate equations."
+      }
+    }
+  ]
+}

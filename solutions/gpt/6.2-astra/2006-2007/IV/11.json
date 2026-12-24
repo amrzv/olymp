@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/11.md#1",
+      "solution": "Система \\(x+y+4=0,\\ x-y+2=0\\) має розв’язок \\(C=(-3,-1)\\). Перенесемо початок координат у точку \\(C\\), поклавши \\(u=x+3,\\ v=y+1\\). Тоді рівняння фігури набуває вигляду \\(9(u+v)^2+4(u-v)^2=36\\). При заміні \\((u,v)\\mapsto(-u,-v)\\) обидва вирази в дужках змінюють знак, тому їхні квадрати не змінюються. Отже, ця заміна переводить фігуру в себе, а оскільки вона є центральною симетрією відносно \\(C\\), то \\(C\\) — центр симетрії фігури.",
+      "answer": "\\((-3,-1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same ordered pair, (-3, -1), for the center of symmetry."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#2",
+      "solution": "Take the board to be \\([0,n]^2\\). The first player draws the quadrilateral \\(OACB\\), where \\(O=(0,0)\\), \\(A=(n,n-1)\\), \\(C=(1,1)\\), and \\(B=(n-1,n)\\). It is symmetric about \\(y=x\\). The triangles \\(OAC\\) and \\(OBC\\) lie on opposite sides of \\(OC\\), and each has area \\(\\tfrac12\\) by the determinant formula, so the move is legal.\n\nWithin the board, the lines \\(OA\\) and \\(OB\\) consist exactly of the drawn segments. Any later polygon is connected and avoids these segments, so it cannot cross either line. In the region strictly between them, \\(y>(1-1/n)x\\) and \\(x>(1-1/n)y\\). Hence \\(x-y<x/n\\le1\\) and \\(y-x<y/n\\le1\\). Every lattice point there therefore lies on \\(y=x\\), so no polygon of positive area can be drawn there. Thus every later move lies in one of the two outer regions, which are disjoint and exchanged by reflection about \\(y=x\\).\n\nThe first player now reflects each move of the second player. The reflected polygon avoids all earlier polygons by symmetry, and it avoids the latest polygon because it lies in the opposite region. Since each move uses previously unused grid vertices, the game is finite. The second player must therefore be the first unable to move.",
+      "answer": "The first player wins for every \\(n\\ge 1\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Both answers name the first player as the winner, but the student asserts this for every n ≥ 1. The reference gives no parameter or range, so the answers alone do not establish that their scopes agree."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#3",
+      "solution": "The identity \\(P(x)-P(x-1)=x^{2008}\\) holds for every integer \\(x\\ge 2\\), so it holds identically as a polynomial. Since \\(P(1)=1\\), substituting \\(x=1\\) and then \\(x=0\\) gives \\(P(0)=P(-1)=0\\).\n\nFor each positive integer \\(n\\), telescoping the identity at \\(-1,\\ldots,-n\\) gives \\[P(-1)-P(-n-1)=\\sum_{k=1}^n(-k)^{2008}=P(n).\\] Thus \\(P(-x-1)=-P(x)\\) for infinitely many \\(x\\), hence for all \\(x\\). At \\(x=-\\tfrac12\\), this yields \\(P(-\\tfrac12)=-P(-\\tfrac12)\\), so \\(P(-\\tfrac12)=0\\).",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's value of 0 equals the reference value of P_2008(-1/2)."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#4",
+      "solution": "Setting \\(y=0\\) gives \\(xf(0)=0\\) for every \\(x\\), so \\(f(0)=0\\). Thus \\(0\\) is the unique solution of \\(f(t)=-t\\).\n\nIf \\(f(a)=0\\) for some \\(a\\ne0\\), substituting \\(x=a\\) gives \\(af(y)=0\\) for every \\(y\\), hence \\(f\\equiv0\\). Otherwise, \\(0\\) is the only zero of \\(f\\). Setting \\(x=y=-1\\) then gives \\(f(-1-f(-1))=0\\), forcing \\(f(-1)=-1\\). Now setting \\(y=-1\\) yields \\(f(x-f(x))=f(x)-x=-(x-f(x))\\). By uniqueness, \\(x-f(x)=0\\) for every \\(x\\).\n\nFor \\(f\\equiv0\\), both sides of the functional equation are zero; for \\(f(x)=x\\), both equal \\(xy+x\\). In each case \\(f(t)=-t\\) holds only at \\(t=0\\).",
+      "answer": "\\(f(x)\\equiv 0\\quad\\text{or}\\quad f(x)=x\\quad(x\\in\\mathbb R).\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify exactly the same two functions on the real numbers: the zero function and the identity function."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#6",
+      "solution": "Each city must have roads leading to at least three distinct other cities. Otherwise, we could choose two carnival cities that include all its outgoing neighbors but not the city itself, leaving it unable to reach any other open city. Counting roads by their starting cities gives a lower bound of \\(669\\cdot 3=2007\\).\n\nTo attain this bound, arrange the cities in a circle and build a one-way road from each city to each of the next three cities clockwise. After any two cities close, the next open city clockwise from any open city is at most three positions ahead, so there is a direct road to it. These roads give a directed cycle through all 667 open cities, allowing travel from any one to any other.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers equal 2007."
+      }
+    }
+  ]
+}

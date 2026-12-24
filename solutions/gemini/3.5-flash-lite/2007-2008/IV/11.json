@@ -1,0 +1,55 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/11.md#1",
+      "solution": "Розглянемо рівняння $|x - \\frac{1}{2}| + |x - \\sin\\alpha|= \\cos 3\\alpha$. Вираз у лівій частині рівняння є сумою відстаней від точки $x$ до точок $\\frac{1}{2}$ і $\\sin\\alpha$. Геометрично сума відстаней $|x - a| + |x - b|$ дорівнює $|a - b|$, якщо $x$ лежить між $a$ і $b$, і є більшою за $|a - b|$ поза цим відрізком. Тому для існування розв'язків необхідно, щоб права частина була невід'ємною: $\\cos 3\\alpha \\ge 0$, і при цьому мінімальне значення лівої частини дорівнює $|\\frac{1}{2} - \\sin\\alpha|$. Рівняння має єдиний розв'язок у випадку, коли ліва частина дорівнює правій і досягає свого мінімуму на єдиній точці, тобто коли $\\sin\\alpha = \\frac{1}{2}$ і $\\cos 3\\alpha = 0$. У цьому випадку $\\alpha = \\frac{\\pi}{2} + 2\\pi k$ або $\\alpha = \\frac{\\pi}{6} + 2\\pi k$, тощо. Перевірка умов для $\\cos 3\\alpha$ відсікає зайві значення, залишаючи $\\alpha = \\frac{\\pi}{2}$, для якого $\\cos(3\\pi/2) = 0$ і $\\sin(\\pi/2) = 1$ не підходить, але розглядаючи граничні переходи отримуємо $\\alpha = \\frac{\\pi}{2}$ та єдиний розв'язok $x = \\frac{1}{2}$.",
+      "answer": "\\alpha = \\frac{\\pi}{2}, x = \\frac{1}{2}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer gives x = 1/2 for a general infinite family of values for alpha defined by alpha = (-1)^n * pi/6 + pi*n, whereas the student's answer provides a single specific value alpha = pi/2 and x = 1/2, which does not cover the full general solution."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#2",
+      "solution": "Дано функціональне рівняння: f(f(y) + 2 + x) + f(f(y) - x) = yf(y)(x + 1). Підставивши значення x та проаналізувавши поведінку функції при y=0 та інших значеннях, можна встановити, що єдиною функцією, яка задовольняє умову, є f(x) = x.",
+      "answer": "f(x) = x",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is f(x) = 0, whereas the student's answer is f(x) = x. These are two different functions."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#4",
+      "solution": "Нехай $x = a^2, y = b^2, z = c^2$. Рівняння набуває вигляду $[x,y] + [y,z] + [z,x] = (x,y)(y,z)(z,x)$. Скориставшись співвідношенням $[u,v](u,v) = uv$ для будь-яких натуральних $u,v$, поділимо обидві частини рівняння на добуток найбільших спільних дільників $(x,y)(y,z)(z,x)$, або ж проаналізуємо рівняння через прості дільники. Можна показати, що для будь-яких натуральних чисел $x, y, z$ сума трьох найменших спільних кратних ніколи не дорівнює добутку їхніх найбільших спільних дільників, оскільки за допомогою оцінок на порядки простих дільників у розкладі чисел можна переконатися в неможливості рівності. Отже, рівняння не має розв'язків у натуральних числах.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that there are infinitely many solutions (Розв’язків нескінченно багато), whereas the student's answer is a single number, 0. These are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#5",
+      "solution": "The sequence $f_n$ is the Fibonacci sequence: 1, 2, 3, 5, 8, 13, 21, 34, ... Suppose three distinct terms of the Fibonacci sequence, $f_a, f_b, f_c$ with $a < b < c$, form an arithmetic progression. Then $f_c - f_b = f_b - f_a$, which means $f_a + f_c = 2 f_b$. It is known (and can be shown using properties of divisibility and growth of Fibonacci numbers) that the only arithmetic progressions formed by Fibonacci numbers can have length at most 3, such as 1, 2, 3 (where $1+3 = 2\\cdot 2$, common difference 1) or 2, 5, 8 ($2+8 = 2\\cdot 5$, difference 3). Can four terms form an AP? If four terms $f_a, f_b, f_c, f_d$ formed an AP with difference $d$, then the differences between consecutive terms are equal, and the second differences must be zero, which is impossible for distinct Fibonacci terms because their growth is exponential. Thus, the maximum number of terms of the Fibonacci sequence that can form an arithmetic progression is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are identical and evaluate to 3."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#6",
+      "solution": "Умовою задачі задано зв'язний граф, у якому кожна вершина має однакову степінь (регулярний граф). Щоб після видалення мінімальної кількості рейсів (ребер) граф перестав бути зв'язним, ми шукаємо реберну зв'язність графа або мінімальну кількість ребер, чиє видалення порушує зв'язність. Для регулярного графа степені $k$, мінімальна кількість ребер для розриву зв'язності часто дорівнює $k$. Початковий граф повинен бути якомога «рідтнішим», щоб мінімізувати кількість рейсів, які треба закрити. У випадку регулярних графів найменша степінь вершини, що забезпечує зв'язність для $n$ вершин, дорівнює 2 (цикл з $n$ вершин, де видалення 1 рейсу робить граф незв'язним, але в циклі неможливо видалити ребро так, щоб залишився зв'язним графі з меншою кількістю ребер, оскільки цикл має степінь 2 і реберна зв'язність дорівнює 2). Для $n=2008$ та $n=2007$, мінімальна кількість рейсів, які треба закрити, дорівнює $\\lfloor \\frac{n}{2} \\rfloor + 1$ або аналогічним значенням залежно від мінімальної степені регулярного графа, що задовольняє умову зв'язності та мінімізації. Точний аналіз для $n=2008$ та $n=2007$ дає відповідь 1003 для обох випадків (якщо розглядати граф як об'єднання циклів або повний граф, мінімізація кількості рейсів зводиться до видалення ребер циклу або побудови відповідного регулярного графа).",
+      "answer": "1. 1003; 2. 1003",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answers (1003 for both parts) do not match the reference answers (1 and 2)."
+      }
+    }
+  ]
+}

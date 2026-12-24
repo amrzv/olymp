@@ -1,0 +1,35 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#1",
+      "solution": "No such number exists.",
+      "answer": "There is no solution.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "While it is true that some systems of equations may have no solutions, not all do. The student's answer that there is never a solution is incorrect."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#3",
+      "solution": "$\boxed{\text{Ні}}$",
+      "answer": "\text{{}}\text{{None}}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is in Ukrainian, translating to 'None' or 'Немає'. The student's answer uses LaTeX formatting with \text{} commands but does not provide a valid mathematical expression. Without further context, it's unclear if they intended to represent the empty set or another value. However, due to the significant differences in notation and lack of equivalence in meaning, the answers are considered not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#4",
+      "solution": "The first player wins with optimal play.",
+      "answer": "\\mathop{\\text{{First player wins with optimal play}}}}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer and the reference answer both indicate that the first player has a winning strategy under optimal play, making them mathematically equivalent."
+      }
+    }
+  ]
+}

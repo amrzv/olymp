@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/8.md#1",
+      "solution": "The third expression is \\((n-6)^2+10\\ge 10\\). If \\(n\\) were even, this would be an even integer greater than \\(2\\), hence not prime. Thus \\(n\\) is odd, so the first expression, \\((n-5)^2-2\\), is even. To be prime it must equal \\(2\\), giving \\((n-5)^2=4\\) and hence \\(n=3\\) or \\(n=7\\). The corresponding triples are \\((2,13,19)\\) and \\((2,17,11)\\), respectively, so both values work.",
+      "answer": "\\{3,7\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly 3 and 7 as the possible values of n."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#2",
+      "solution": "Suppose \\(n\\ge 7\\), and denote the first seven numbers by \\(a_1,\\ldots,a_7\\). Consider \\(T=\\sum_{i=0}^{4}\\sum_{j=0}^{2}a_{1+i+j}\\). Summing first over \\(j\\) expresses \\(T\\) as the sum of five positive consecutive-triple sums, so \\(T>0\\). Summing first over \\(i\\) expresses the same \\(T\\) as the sum of three negative consecutive-five sums, so \\(T<0\\). This contradiction gives \\(n\\le 6\\).\n\nThe bound is attained by \\((3,-5,3,3,-5,3)\\): every three consecutive terms sum to \\(1\\), and each of the two blocks of five sums to \\(-1\\).",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 6 as the value of n."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#4",
+      "solution": "For \\(n=1\\), the equation gives \\(2=6\\), so assume \\(n>1\\). By the binomial theorem, \\((1+n)^n\\equiv 1+n\\cdot n\\equiv 1\\pmod{n^2}\\). Hence \\(n^2\\mid 2n^k+3n\\), or equivalently \\(n\\mid 2n^{k-1}+3\\).\n\nIf \\(k=1\\), then \\(n\\mid 5\\), so \\(n=5\\); but \\(6^5\\ne 26\\). If \\(k\\ge 2\\), then \\(n\\mid 3\\), so \\(n=3\\). The original equation now reduces to \\(2\\cdot 3^k=4^3-10=54\\), which holds exactly when \\(k=3\\).",
+      "answer": "\\((n,k)=(3,3)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify that n = 3 and k = 3."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#5",
+      "solution": "Measure distance along the perimeter in the direction of motion, starting at the Third runner’s initial vertex. At time \\(t\\), the coordinates of the First, Second, and Third runners are respectively \\(2+v_1t,\\ 1+v_2t,\\ v_3t\\). Two coordinates represent the same point exactly when their difference is an integer multiple of the perimeter \\(3\\).\n\n1. At \\(t=1\\), all three coordinates equal \\(2010\\), so the runners meet.\n\n2. Take \\((v_1,v_2,v_3)=(1,2,4)\\). If the First and Second meet, their coordinate difference \\((1+2t)-(2+t)=t-1\\) must be a multiple of \\(3\\), so \\(t\\) is an integer. At any integer time, however, the Third and First runners’ coordinates differ by \\(4t-(2+t)=3t-2\\), which is not a multiple of \\(3\\). Thus all three never meet simultaneously.",
+      "answer": "1. Yes. 2. No.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "On whether each conclusion must hold, “Yes” affirms necessity in part 1 (“обов’язково”), and “No” denies necessity in part 2 (“не обов’язково”)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#6",
+      "solution": "A string of $k$ digits has $k(k+1)/2$ nonempty consecutive blocks, so at least four digits are needed. With four digits, the ten block sums would have to be exactly $1,\\ldots,10$, five of them odd. Each block sum is the difference of two of the five prefix sums (including the empty prefix). If $r$ prefix sums are even, exactly $r(5-r)$ blocks have odd sum. This can be $0$, $4$, or $6$, but not $5$. Thus four digits are impossible. Deleting a zero preserves every positive block sum, so a five-digit solution cannot contain a zero either.\n\nIn $11134$, the first four digits give all sums from $1$ to $6$. The block $34$ gives $7$, and adjoining preceding ones gives $8,9,10$.\n\nAny smaller five-digit candidate without zeros must begin with $111$. Write its last two digits as $a,b$. If $a=1$, blocks avoiding the last digit give only $1,\\ldots,4$, leaving six required values for just five suffixes. If $a=2$, the five suffixes must give $6,\\ldots,10$, but their sums are $b,b+2,b+3,b+4,b+5$, which are not consecutive. The only remaining case for a smaller candidate is $a=3$ and $b\\le 3$, when the total digit sum is at most $9$. Hence no smaller number works.",
+      "answer": "11134",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers equal 11134."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#7",
+      "solution": "Let \\(d=\\gcd(a,b)\\) and write \\(a=dx\\), \\(b=dy\\), where \\(\\gcd(x,y)=1\\). Then \\(\\operatorname{lcm}(a,b)=dxy\\). Substituting and dividing by \\(d^2\\) gives \\(x+xy^2=x^2+y^2\\), or \\((x-1)(y^2-x)=0\\). If \\(x=y^2\\), then \\(1=\\gcd(y^2,y)=y\\), so \\(x=1\\) in either case. Hence \\(a=d\\) and \\(b=ay\\). Thus \\(2010^a-1\\) divides \\((2010^a)^y-1=2010^b-1\\), so the required gcd is \\(2010^a-1\\).",
+      "answer": "2010^{a}-1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both expressions mean 2010 raised to the power a, minus 1. The braces around a do not change the exponent."
+      }
+    }
+  ]
+}

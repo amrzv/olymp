@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "The expression is defined for x ≠ 0. The factor |(x-5)/x| is nonnegative, and it equals 0 only at x = 5.\n\nCase 1: x = 5. The first factor is 0, so the product is 0 ≤ 0 and x = 5 is a solution.\n\nCase 2: x ≠ 5 and x ≠ 0. Then |(x-5)/x| > 0, so the inequality is equivalent to x^2 - x - 12 ≤ 0, i.e. (x-4)(x+3) ≤ 0, which gives -3 ≤ x ≤ 4. Excluding x = 0 leaves [-3,0) ∪ (0,4].\n\nCombining both cases: x ∈ [-3,0) ∪ (0,4] ∪ {5}.",
+      "answer": "x\\in[-3,0)\\cup(0,4]\\cup\\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set: [-3,0) ∪ (0,4] ∪ {5}. The only difference is the interval separator (semicolon vs comma), which is notation only."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "",
+      "answer": "Sum of squares = a² − 2(a−1) = a² − 2a + 2, minimized at a = 1.\n\n1",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's work shows the expression a² − 2a + 2 is minimized at a = 1, and the final answer given is 1, which matches the reference a = 1."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "Нехай N — кількість книжок. Умови N ≡ 1 (mod 5), (mod 6), (mod 7) дають N − 1 ділиться на НСК(5,6,7) = 210, тому N = 210k + 1. Також 11 | N. Оскільки 210 = 19·11 + 1, то 210 ≡ 1 (mod 11), тому N ≡ k + 1 (mod 11). Отже k ≡ 10 (mod 11), тобто k = 10 + 11t. Тоді N = 2101 + 2310t. Умова N ≤ 5000 дає t = 0 або t = 1, тобто N = 2101 або N = 4411. Перевірка: 2101 = 11·191 і 4411 = 11·401, обидва числа при діленні на 5, 6, 7 дають остачу 1. Наступне значення 6721 > 5000.",
+      "answer": "2101 або 4411",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two values, 2101 or 4411. The reference adds the unit 'книжок' (books) and uses 'або ж' instead of 'або', but both mean 'or', so the meaning is unchanged."
+      }
+    }
+  ]
+}

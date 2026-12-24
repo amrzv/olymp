@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/9.md#1",
+      "solution": "The partial sums satisfy s_{2m} < \\ln 2 < s_{2m+1} for all m, with the even-indexed sequence strictly increasing (s_2 < s_4 < \\dots < s_{2010}) and the odd-indexed sequence strictly decreasing (s_1 > s_3 > \\dots > s_{2009}). Consequently every even-indexed term is smaller than every odd-indexed term. There are exactly 1005 even indices, so the ordered list begins with s_2, s_4, \\dots, s_{2010} (positions 1 through 1005). The remaining 1005 positions are occupied by the odd-indexed terms in increasing order: s_{2009} < s_{2007} < \\dots < s_1. The 1000-th position therefore lies among the evens and equals s_{2\\cdot1000}=s_{2000}. The 2000-th position is the (2000-1005)=995-th odd term in the increasing sequence, whose index is 2009-2(995-1)=21, hence equals s_{21}.",
+      "answer": "a_{2000}, a_{21}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference lists a_{2000} and a_{21} as two items, while the student lists the same two terms in the same order; differences are only in formatting and numbering."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#2",
+      "solution": "Assume Q = T^{2} where T is a polynomial with T(x) ≥ 0 for all real x (e.g., T ≡ 1). Let P be any polynomial and set U = P^{2} + 2PT (a polynomial) and R = U^{2}. Then Q ≥ 0 and R ≥ 0 everywhere. The left-hand side of the equation equals zero precisely on the set S = {x ∈ ℝ | U(x) ≥ 0 and P(x) + T(x) ≤ 0}. For the concrete choice T ≡ 1 and P(x) = x we obtain U(x) = x(x + 2) and P + T = x + 1, so S = (-∞, -2]. This set is infinite, hence the equation has infinitely many roots. However S ⊊ ℝ (e.g., 0 ∉ S and direct substitution shows the left-hand side equals 2 at x = 0). Consequently the existence of infinitely many roots does not imply that every real number is a root.",
+      "answer": "no",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference 'Не обов’язково.' means 'Not necessarily' (negative to universal claim); student's 'no' denotes the same mathematical negation."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#5",
+      "solution": "Для опуклого n-кутника зовнішні кути α_i >0, α_i <180° і ∑α_i=360°. Якщо внутрішні кути — цілі градуси, то й α_i — цілі. Отже, α_i — цілі числа від 1 до 179, що сумуються до 360. Максимальне n досягається при всіх α_i=1: n=360 (сума=360). Для n=361 мінімальна сума=361>360, неможливо. Такий багатокутник існує (наприклад, правильний 360-кутник з внутрішніми кутами 179°).",
+      "answer": "360",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: 360."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#6",
+      "solution": "By the angle bisector theorem, \\frac{BL}{LC} = \\frac{AB}{AC} = \\frac{1}{2}. Place A at (0,0) and AC along the x-axis with C at (2,0). Let \\angle BAC = 2\\alpha, so AB lies at angle 2\\alpha from AC. Thus B = (\\cos 2\\alpha, \\sin 2\\alpha). The circumcircle of \\triangle ABC passes through the origin, so its equation is x^2 + y^2 + dx + ey = 0. Substituting C gives d = -2. Substituting B gives e = \\frac{2\\cos 2\\alpha - 1}{\\sin 2\\alpha}. The angle bisector is the line x = t\\cos\\alpha, y = t\\sin\\alpha. Substituting into the circle equation yields t = 0 (point A) or t = \\frac{3}{2\\cos\\alpha} (point D). Thus D = \\left(\\frac{3}{2}, \\frac{3}{2}\\tan\\alpha\\right). Since AC is the x-axis, the line through D perpendicular to AC is vertical, so M (the foot of the perpendicular) is at \\left(\\frac{3}{2}, 0\\right). Therefore AM = \\frac{3}{2} and MC = \\frac{1}{2}, and \\frac{AM}{MC} = 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Student's '3' matches the value of the ratio AM/MC stated in the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#7",
+      "solution": "Interesting lines pass through exactly n points of the grid [0,n-1]^3. Direction vectors have components in {-1,0,1} (nonzero). By cases: 3 axial directions give 3n² lines; 6 face-diagonal directions give 6n lines; 4 space-diagonal directions give 4 lines. Total: 3n² + 6n + 4. Set 3n² + 6n + 4 = 2^k. Rewrite as 3m² + 1 = 2^k with m = n + 1 ≥ 3. If k odd ≥ 3 then mod 8: LHS ≡ 4 (m odd, as m even contradicts mod 4), RHS ≡ 0, impossible. k=1 impossible. Thus k even, so x² - 3m² = 1 with x = 2^{k/2}. Pell solutions (x_r, y_r) from (2 + √3)^r have x=2 only for r=1 (m=1, n=0 invalid); later terms have odd factors. Hence no n > 1.",
+      "answer": "no such n exists",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both indicate non-existence of the sought object (cube or n), equivalent in meaning per guidelines."
+      }
+    }
+  ]
+}

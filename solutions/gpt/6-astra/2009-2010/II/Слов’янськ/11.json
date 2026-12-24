@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "Область визначення: \\(x\\ne0\\). Множник \\(\\left|\\frac{x-5}{x}\\right|\\) дорівнює нулю при \\(x=5\\), тому це значення задовольняє нерівність. Для решти допустимих значень цей множник додатний, отже нерівність рівносильна\n\\[x^2-x-12=(x-4)(x+3)\\le0,\\]\nзвідки \\(-3\\le x\\le4\\). Виключивши \\(x=0\\) та додавши \\(x=5\\), отримуємо \\([-3,0)\\cup(0,4]\\cup\\{5\\}\\).",
+      "answer": "\\(x\\in[-3,0)\\cup(0,4]\\cup\\{5\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the interval from -3 to 4 inclusive, excluding 0, together with the isolated value 5."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Перепишемо рівняння у вигляді\n\\[\n(x^2-1)^2+2x^2(1-\\sin y)=0.\n\\]\nОбидва доданки невід’ємні, оскільки \\(\\sin y\\le1\\). Тому кожен із них дорівнює нулю: \\(x^2=1\\), а отже, \\(\\sin y=1\\). Звідси \\(x=\\pm1\\) та \\(y=\\frac{\\pi}{2}+2\\pi k\\), де \\(k\\in\\mathbb Z\\). Усі ці пари задовольняють початкове рівняння.",
+      "answer": "\\((x,y)=\\left(\\pm1,\\frac{\\pi}{2}+2\\pi k\\right),\\quad k\\in\\mathbb Z.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's ±1 notation combines the two reference families: x = -1 or x = 1, with y = π/2 + 2πk for any integer k."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Покладемо \\(t=2x+1\\), тоді \\(x=\\frac{t-1}{2}\\), причому \\(t\\) набуває всіх дійсних значень. Маємо\n\\[\nf(t)=(t-1)^2+7(t-1)=t^2+5t-6=(t-1)(t+6).\n\\]\nОтже, корені рівняння — \\(1\\) та \\(-6\\), а їхня сума дорівнює \\(1+(-6)=-5\\).",
+      "answer": "\\(-5\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the number -5."
+      }
+    }
+  ]
+}

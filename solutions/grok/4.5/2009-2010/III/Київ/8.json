@@ -1,0 +1,75 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.2",
+      "solution": "A standard die has faces \\{1,2,3,4,5,6\\}, each equally likely. The sample space consists of the 36 ordered pairs \\((o,a)\\) of outcomes for Olesya and Andriy, all equally likely.\n\nThe favourable outcomes are the pairs with \\(o>a\\). Counting by Andriy's result:\n- \\(a=1\\): 5 values of \\(o\\),\n- \\(a=2\\): 4 values of \\(o\\),\n- \\(a=3\\): 3 values of \\(o\\),\n- \\(a=4\\): 2 values of \\(o\\),\n- \\(a=5\\): 1 value of \\(o\\),\n- \\(a=6\\): 0 values of \\(o\\).\n\nThus there are \\(5+4+3+2+1=15\\) favourable outcomes, so the probability is \\(\\dfrac{15}{36}=\\dfrac{5}{12}\\).\n\n(By symmetry the number of pairs with \\(o<a\\) is also 15, and there are 6 ties, confirming \\(15+15+6=36\\).)",
+      "answer": "\\dfrac{5}{12}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the fraction 5/12; the only difference is LaTeX fraction command (\\frac vs \\dfrac), which does not change mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.3",
+      "solution": "Множина \\(S=\\{n,n+1,\\dots,n^2\\}\\) містить \\(n^2-n+1\\) елементів. Для \\(n=1\\) маємо \\(|S|=1\\), для \\(n=2\\) маємо \\(|S|=3\\). У обох випадках неможливо вибрати чотири попарно різні елементи, тому для \\(n=1\\) і \\(n=2\\) потрібних чисел не існує.\n\nНехай тепер \\(n\\geq 3\\). Розглянемо четвірку\n\\[\na=n,\\quad b=2n+2,\\quad c=n+1,\\quad d=2n.\n\\]\nОчевидно, що всі чотири числа попарно різні (бо \\(n<n+1<2n<2n+2\\) при \\(n\\geq 2\\)). Перевіримо, що вони належать \\(S\\). Нерівності \\(n\\leq a,c,d\\) і \\(d=2n\\leq n^2\\) виконуються автоматично. Залишається перевірити \\(b=2n+2\\leq n^2\\), тобто\n\\[\nn^2-2n-2\\geq 0\\qquad\\Leftrightarrow\\qquad(n-1)^2\\geq 3.\n\\]\nОстання нерівність справджується для всіх цілих \\(n\\geq 3\\). Нарешті,\n\\[\nab=n(2n+2)=2n(n+1)=cd.\n\\]\nОтже, для кожного натурального \\(n\\geq 3\\) потрібна четвірка існує.\n\nТаким чином, шукані \\(n\\) — це всі натуральні числа, не менші за \\(3\\).",
+      "answer": "усі натуральні \\(n\\geq 3\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the result holds for all n ≥ 3. The student explicitly notes natural numbers, which is the standard domain for such n in olympiads and is implied by the reference; the meanings are identical across the language/formatting differences."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.4",
+      "solution": "Let $\\angle BAC=\\alpha$, $\\angle ABC=\\beta$, $\\angle ACB=\\gamma$, and let $R$ be the circumradius. Then $BC=a=2R\\sin\\alpha$. The given conditions yield $BD=OD=a/3=(2R\\sin\\alpha)/3$ and $DC=2a/3$. Since $O$ is the circumcenter of the acute triangle $ABC$, the points are collinear in the order $A$-$O$-$D$.\n\nThus $\\angle BOD=180^\\circ-\\angle AOB=180^\\circ-2\\gamma$. In $\\triangle OBC$ the base angles are each $90^\\circ-\\alpha$, so $\\angle OBD=90^\\circ-\\alpha$.\n\nIn $\\triangle BOD$ the sides $BD=OD$ force the opposite angles to be equal:\n$$\\angle BOD=\\angle OBD\\implies 180^\\circ-2\\gamma=90^\\circ-\\alpha\\implies 2\\gamma-\\alpha=90^\\circ.\\tag{1}$$\nThe remaining angle is then $\\angle BDO=2\\alpha$. The law of sines in $\\triangle BOD$ reads\n$$\\frac{BD}{\\sin(90^\\circ-\\alpha)}=\\frac{R}{\\sin 2\\alpha}.$$\nSubstituting the expression for $BD$ and simplifying produces\n$$\\frac{2\\sin\\alpha}{3\\cos\\alpha}=\\frac{1}{2\\sin\\alpha\\cos\\alpha}\\implies 4\\sin^2\\alpha=3.$$\nSince $\\alpha$ is acute one obtains $\\sin\\alpha=\\sqrt{3}/2$, hence $\\alpha=60^\\circ$. Equation (1) now gives $\\gamma=75^\\circ$, and therefore $\\beta=45^\\circ$.\n\n(The configuration is consistent: the same value of $OD$ is recovered by applying the law of sines in $\\triangle COD$. All three angles are acute, so $O$ lies inside the triangle.)",
+      "answer": "\\angle A=60^\\circ,\\ \\angle B=45^\\circ,\\ \\angle C=75^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assign the same angle measures to the same vertices of triangle ABC: A/BAC=60°, B/ABC=45°, C/ACB=75°. Language and notation differences are irrelevant."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.7",
+      "solution": "Рівність рівносильна тому, що $\\sum(a_i-2010/a_i)=0$.\n\n1. Для $k=2$ з рівності безпосередньо випливає $a_1 a_2=2010$. Число 2010 має пари різних дільників, більших за 1 (наприклад, $2$ і $1005$). Отже, такі числа існують.\n\n2. Якщо $d\\cdot(2010/d)=2010$ і $d\\neq 2010/d$, то пара $\\{d,2010/d\\}$ сама задовольняє потрібну рівність. Усі додатні дільники 2010, більші за 1, розбиваються на сім таких пар:\n$$\\{2,1005\\},\\{3,670\\},\\{5,402\\},\\{6,335\\},\\{10,201\\},\\{15,134\\},\\{30,67\\}.$$\nУсі 14 чисел у цих парах попарно різні. Будь-які шість із цих пар дають 12 різних натуральних чисел $>1$, для яких рівність виконується (вона виконується для кожної пари окремо, а отже і для їх об'єднання). Отже, такі числа існують.",
+      "answer": "1. так; 2. так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Student answered only 'yes; yes', while the reference gives a specific description of divisor pairs of 2010 and an explicit list of integers; these are not mathematically the same."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.1",
+      "solution": "Нехай у районі \\(n\\) шкіл. Тоді загальна кількість учасників олімпіади дорівнює \\(m = 3n\\).\n\nУчасників вишикували в одну лінію і пронумерували зліва направо числами від \\(1\\) до \\(m\\). Нехай Андрій стоїть на позиції \\(k\\). За умовою кількість учасників перед ним дорівнює кількості учасників після нього:\n\\[\nk-1 = m-k \\implies 2k = m+1 \\implies m = 2k-1.\n\\]\nОтже, \\(m\\) непарне, а тому \\(n\\) також непарне (оскільки \\(m = 3n\\)).\n\nНомери Богдана і Олесі дорівнюють \\(19\\) і \\(28\\) відповідно, і обидва стоять після Андрія, тому\n\\[\nk < 19 \\quad \\text{і} \\quad 28 \\le m.\n\\]\nЗ нерівності \\(28 \\le m = 3n\\) випливає \\(n \\ge 10\\). З нерівності \\(k < 19\\) і рівності \\(k = (m+1)/2\\) маємо\n\\[\n\\frac{3n+1}{2} < 19 \\implies 3n+1 < 38 \\implies 3n < 37 \\implies n \\le 12.\n\\]\nЄдине непарне ціле число \\(n\\), яке задовольняє \\(10 \\le n \\le 12\\), — це \\(n = 11\\).\n\nПеревірка: при \\(n = 11\\) маємо \\(m = 33\\), \\(k = 17\\). Справді, \\(17 < 19 < 28 \\le 33\\) і кількість учасників перед Андрієм дорівнює кількості після нього.\n\nОтже, у районі \\(11\\) шкіл.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 11."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.2",
+      "solution": "Позначимо $s(n)=2n+13$.\n\n1. Явна послідовність операцій:\n$$256\\xrightarrow{\\sqrt{\\phantom{a}}}16\\xrightarrow{3n+13}61\\xrightarrow{3n+13}196\\xrightarrow{\\sqrt{\\phantom{a}}}14\\xrightarrow{3n+13}55.$$\nОтже, з $256$ можна одержати $55$.\n\n2. Розглянемо множину\n$$S=\\{n\\in\\mathbb{N}\\mid s(n)\\equiv0\\pmod{41}\\}.$$\nЕквівалентно, $n\\equiv14\\pmod{41}$. Лінійна операція зберігає $S$: якщо $s(n)\\equiv0\\pmod{41}$, то\n$$s(3n+13)=3s(n)\\equiv0\\pmod{41}.$$\nДалі, жоден елемент $S$ не є повним квадратом. Справді, якщо $n=m^2\\in S$, то\n$$2m^2+13\\equiv0\\pmod{41}\\iff m^2\\equiv14\\pmod{41}.$$\nЛежандрів символ\n$$\\Bigl(\\frac{14}{41}\\Bigr)=\\Bigl(\\frac{2}{41}\\Bigr)\\Bigl(\\frac{7}{41}\\Bigr)=1\\cdot(-1)=-1$$\n(квадратична взаємність і $\\bigl(\\frac{2}{p}\\bigr)=1$ для $p\\equiv1\\pmod8$), отже $14$ не є квадратичним лишком за модулем $41$. Тому в $S$ неможливо застосувати добування кореня.\n\nЧисло $55\\in S$ (бо $s(55)=123=3\\cdot41$). Отже, усі числа, які можна одержати з $55$, лежать у $S$. Але $s(256)=525\\not\\equiv0\\pmod{41}$, тобто $256\\notin S$. Тому з $55$ неможливо одержати $256$.",
+      "answer": "1. так; 2. ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm the first item and deny the second: Ukrainian можна/не можна are equivalent in meaning to так/ні (yes/no or possible/not possible)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.3",
+      "solution": "Since \\(\\angle B=30^\\circ\\) is fixed and the triangle is acute-angled, the angle in question is independent of the remaining angles of \\(\\triangle ABC\\). It is therefore sufficient to compute the angle in the convenient special case in which \\(\\triangle ABC\\) is isosceles with \\(\\angle A=\\angle C=75^\\circ\\).\n\nPlace the triangle in the coordinate plane with \\(B\\) at the origin \\((0,0)\\), \\(A\\) at \\((1,0)\\) and \\(C\\) at \\((\\sqrt{3}/2,1/2)\\). The orthocenter is then\n\\[\nH=\\Bigl(\\frac{\\sqrt{3}}{2},\\sqrt{3}-\\frac{3}{2}\\Bigr).\n\\]\nThe axis of symmetry of the figure is the ray \\(BH\\), which makes an angle of \\(15^\\circ\\) with the positive \\(x\\)-axis.\n\nLet \\(O_1\\) be the incenter of \\(\\triangle ABH\\). The angle bisector of \\(\\angle ABH\\) makes an angle of \\(7.5^\\circ\\) with \\(AB\\), and the distance from \\(O_1\\) to \\(AB\\) equals the inradius \\(\\rho\\) of \\(\\triangle ABH\\). Consequently\n\\[\nO_1=(\\rho\\cot 7.5^\\circ,\\rho).\n\\]\n(The exact value of \\(\\rho\\) is not needed.) The point \\(O_2\\) is the reflection of \\(O_1\\) across the line at angle \\(15^\\circ\\). The reflection formulae yield\n\\[\nO_2_x=O_1_x\\cdot\\frac{\\sqrt{3}}{2}+O_1_y\\cdot\\frac12,\\qquad\nO_2_y=O_1_x\\cdot\\frac12-O_1_y\\cdot\\frac{\\sqrt{3}}{2}.\n\\]\nThe direction vector of the line \\(AO_2\\) is therefore\n\\[\n\\mathbf{u}=(O_2_x-1,O_2_y).\n\\]\nWriting the components of \\(\\mathbf{u}\\) over the common positive denominator \\(4S\\) (where \\(S\\) is the perimeter of \\(\\triangle ABH\\)) produces the numerators\n\\[\nN_x=-12-9\\sqrt{2}+6\\sqrt{3}+5\\sqrt{6},\\qquad\nN_y=-6+3\\sqrt{2}+4\\sqrt{3}-\\sqrt{6}.\n\\]\nHence the slope of \\(AO_2\\) is the ratio \\(N_y/N_x\\). Direct expansion shows that\n\\[\n\\tan 52.5^\\circ\\cdot N_x+N_y=0,\n\\]\nso\n\\[\n\\frac{N_y}{N_x}=-\\tan 52.5^\\circ.\n\\]\nConsequently the line \\(AO_2\\) makes an angle of \\(-52.5^\\circ\\) with the positive \\(x\\)-axis. The angle between this line and the axis of symmetry is therefore\n\\[\n15^\\circ-(-52.5^\\circ)=67.5^\\circ.\n\\]\nBy symmetry the line \\(CO_1\\) is the mirror image of \\(AO_2\\) across the same axis, and the angle between the two lines is\n\\[\n2\\times 67.5^\\circ=135^\\circ.\n\\]\nThe acute angle formed by a pair of lines is the supplement of the obtuse angle, hence equal to \\(45^\\circ\\).\n\nThe same constant value is obtained for every acute triangle with \\(\\angle B=30^\\circ\\).",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference specifies 45 degrees (with unit), while student gives bare number 45; units must agree and are not equivalent without the degree."
+      }
+    }
+  ]
+}

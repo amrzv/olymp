@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "The displayed pattern has term \\(-(-2)^k\\), but the printed last term is \\(+(-2)^n\\). Keeping that last term as written, the left side is\n\\[\n-\\sum_{k=0}^{n-1}(-2)^k+(-2)^n=\\frac{(-2)^n-1}{3}+(-2)^n=\\frac{4(-2)^n-1}{3}.\n\\]\nThe right side is \\((4^{2011}-1)/3\\), so equality is equivalent to \\((-2)^n=4^{2010}=2^{4020}\\). This holds exactly for \\(n=4020\\).\n\nIf the last term is instead meant to follow the pattern, the left side is \\(-\\sum_{k=0}^{n}(-2)^k=\\frac{(-2)^{n+1}-1}{3}\\). Equality then requires \\((-2)^{n+1}=4^{2011}=2^{4022}\\), which holds exactly for \\(n=4021\\).",
+      "answer": "\\(n=4020\\) as written; \\(n=4021\\) if the alternating pattern continues through the last term.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives n = 4021 unconditionally. The student gives n = 4020 as written and n = 4021 only if the alternating pattern continues through the last term."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "Removing the outer layer from a cube of side \\(n\\ge 3\\) leaves a cube of side \\(n-2\\), so the layer contains \\(n^3-(n-2)^3\\) unit cubes. The successive side lengths are \\(11,9,7,5,3,1\\). Since the colors alternate, the yellow layers correspond to side lengths \\(11,7,3\\) and contain \\((11^3-9^3)+(7^3-5^3)+(3^3-1^3)=846\\) unit cubes. The remaining \\(11^3-846=485\\) unit cubes are blue.",
+      "answer": "Yellow: \\(846\\); blue: \\(485\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 846 yellow cubes and 485 blue cubes."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "All three variables are positive: if one were zero, its corresponding equation would give \\(1=0\\). Subtracting \\(2xy\\) from both sides of the first equation yields \\((xy-1)^2=x(x-y)\\), so \\(x\\ge y\\). Cyclically, \\(y\\ge z\\) and \\(z\\ge x\\), hence \\(x=y=z=t\\). The equations then reduce to \\((t^2-1)^2=0\\), whose only nonnegative solution is \\(t=1\\). Thus \\((1,1,1)\\) satisfies the system and is its unique solution.",
+      "answer": "\\((x,y,z)=(1,1,1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ordered triple (1,1,1) means x = 1, y = 1, and z = 1, exactly as in the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "Label the teams 0 and 1 in each round. After \\(r\\) rounds, each programmer has a binary string of \\(r\\) team labels. Two programmers are separated in some round exactly when their strings differ. Thus all 2010 strings must be distinct, so \\(2^r\\ge 2010\\). Since \\(2^{10}=1024<2010\\), at least 11 rounds are needed.\n\nTo achieve 11 rounds, pair each 11-bit string with its bitwise complement. This gives 1024 disjoint pairs. Choose 1005 pairs and assign their 2010 strings to the programmers, one string per person. In round \\(i\\), divide the programmers according to their \\(i\\)-th bit. Each complementary pair contributes one member to each team, so both teams have 1005 members. Since all assigned strings are distinct, every two programmers are separated in at least one round.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says “11 rounds,” and the student gives the same count: 11."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "Let \\(d=mn-1\\). Since \\(mn\\equiv1\\pmod d\\), multiplying \\(n^3\\equiv1\\pmod d\\) by \\(m\\) and by \\(m^2\\) gives \\(n^2\\equiv m\\pmod d\\) and \\(n\\equiv m^2\\pmod d\\), respectively.\n\nSet \\(a=\\min(m,n)\\) and \\(b=\\max(m,n)\\). The congruences imply \\(d\\mid a^2-b\\). Since \\(b<ab-1=d\\) and \\(a^2\\le ab\\), we have \\(-d<a^2-b\\le ab-b<d\\). Thus \\(a^2-b=0\\).\n\nConversely, for either ordering of \\(t,t^2\\), we have \\(mn-1=t^3-1\\), while \\(n^3-1\\) is either \\(t^3-1\\) or \\(t^6-1=(t^3-1)(t^3+1)\\). Hence both orderings work.",
+      "answer": "\\((m,n)=(t,t^2)\\ \\text{or}\\ (t^2,t),\\qquad t\\in\\mathbb Z_{\\ge 2}.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Natural numbers k > 1 are exactly the integers t ≥ 2, and both answers include each such number paired with its square in both orders."
+      }
+    }
+  ]
+}

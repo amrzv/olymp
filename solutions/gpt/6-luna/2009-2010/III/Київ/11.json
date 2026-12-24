@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "The final summand as printed does not continue the preceding alternating pattern: the terms through exponent \\(n-1\\) are \\(-(-2)^k\\), whereas the endpoint is \\(+(-2)^n\\). Reading that endpoint literally, the preceding terms sum to\n\\[\n-\\sum_{k=0}^{n-1}(-2)^k=\\frac{(-2)^n-1}{3}.\n\\]\nThus the entire left side is \\(\\frac{4(-2)^n-1}{3}\\), while the right side is \\(\\frac{4^{2011}-1}{3}\\). Equality gives \\((-2)^n=4^{2010}=2^{4020}\\), so \\(n\\) is even and \\(n=4020\\).\n\nIf the intended expression is instead an alternating sum all the way through exponent \\(n\\), its last term should be \\(-(-2)^n\\). Then the left side is \\(\\frac{(-2)^{n+1}-1}{3}\\), giving \\((-2)^{n+1}=2^{4022}\\) and hence \\(n=4021\\).",
+      "answer": "As printed: \\(n=4020\\). If the last term is intended to continue the alternating pattern: \\(n=4021\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student gives n=4020 for the expression as printed and only gives n=4021 conditionally under a different interpretation. The reference states n=4021 unconditionally."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "Послідовні шари мають розміри кубів 11, 9, 7, 5, 3 і 1. Тому кількість жовтих кубиків дорівнює (11³−9³)+(7³−5³)+(3³−1³)=602+218+26=846. Блакитних кубиків: (9³−7³)+(5³−3³)+1³=386+98+1=485; останній доданок — центральний кубик.",
+      "answer": "Жовтих — 846, блакитних — 485.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 485 blue cubes and 846 yellow cubes; the order is simply reversed."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "If any of the variables were zero, the corresponding equation would give \\(1=0\\), so \\(x,y,z>0\\). By AM–GM, \\(x^2y^2+1\\ge 2xy\\). Using the first equation gives \\(x^2+xy\\ge 2xy\\), hence \\(x\\ge y\\). Applying the same argument to the next two equations yields \\(y\\ge z\\) and \\(z\\ge x\\). Thus \\(x=y=z=t\\). The first equation becomes \\(t^4+1=2t^2\\), or \\((t^2-1)^2=0\\); since \\(t>0\\), we get \\(t=1\\). This triple satisfies all three equations.",
+      "answer": "\\((1,1,1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify that x, y, and z are all equal to 1."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "Закодуймо кожного програміста бінарним словом довжини \\(r\\): координата вказує, у якій команді він був у відповідному раунді. Щоб кожна пара колись опинилася в різних командах, усі слова мають бути різними, тож \\(2^r\\ge 2010\\) і \\(r\\ge 11\\).\n\nДля \\(11\\) раундів візьмемо всі \\(2^{11}=2048\\) бінарних слів і вилучимо 19 пар взаємно доповняльних слів. У вилучених словах у кожній координаті буде рівно 19 одиниць, отже серед 2010 слів, що залишилися, у кожній координаті буде \\(1024-19=1005\\) одиниць і стільки ж нулів. Тому кожен раунд дає рівний поділ, а різні слова гарантують, що кожна пара програмістів хоча б раз буде в різних командах. Отже, мінімум досягається.",
+      "answer": "\\(11\\) раундів",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 11 rounds."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "Let \\(q=(n^3-1)/(mn-1)\\), a positive integer. Then \\(qmn=n^3+q-1\\), so \\(n\\mid q-1\\). Write \\(q=an+1\\); positivity of \\(q\\) gives \\(a\\ge0\\). Substitution and division by \\(n\\) yield\n\\[\nm(an+1)=n^2+a.\n\\]\nIf \\(a=0\\), this gives \\(m=n^2\\).\n\nSuppose \\(a\\ge1\\). Since \\(m>1\\),\n\\[\n0<n^2+a-(an+1)=(n-1)(n+1-a),\n\\]\nso \\(a\\le n\\). Put \\(D=an+1\\). The equation shows \\(D\\mid n^2+a\\), hence \\(D\\mid a(n^2+a)\\). As \\(an\\equiv-1\\pmod D\\), we have \\(an^2+a^2\\equiv a^2-n\\pmod D\\), and therefore \\(D\\mid a^2-n\\). But \\(|a^2-n|<an+1=D\\): if \\(n\\ge a^2\\), this follows from \\(n-a^2<n\\le an\\); if \\(a^2>n\\), it follows from \\(a^2-n<a^2\\le an\\). Thus \\(n=a^2\\), and the equation gives \\(m=a\\). Since \\(m>1\\), \\(a\\ge2\\).\n\nBoth families work: for \\(m=n^2\\), the divisor equals \\(n^3-1\\); for \\((m,n)=(a,a^2)\\), the quotient is \\(a^3+1\\).",
+      "answer": "\\(\\{(r^2,r):r\\in\\mathbb Z,\\ r\\ge2\\}\\cup\\{(r,r^2):r\\in\\mathbb Z,\\ r\\ge2\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the pairs (k,k²) and (k²,k) for every integer parameter at least 2, which is equivalent to the reference's natural k>1."
+      }
+    }
+  ]
+}

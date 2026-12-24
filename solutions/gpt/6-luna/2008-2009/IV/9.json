@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/9.md#1",
+      "solution": "Область визначення: \\(|x|,|y|\\le 1\\). Позначимо \\(u=\\sqrt{1-x^2}\\), \\(v=\\sqrt{1-y^2}\\), тоді \\(u,v\\in[0,1]\\), а рівність набуває вигляду \\(u+v=u^2+v^2\\). Отже, \\(u(1-u)+v(1-v)=0\\). Обидва доданки невід’ємні, тому \\(u,v\\in\\{0,1\\}\\). Звідси \\(x,y\\in\\{-1,0,1\\}\\), і всі такі пари задовольняють початкову рівність.",
+      "answer": "\\(\\{-1,0,1\\}\\times\\{-1,0,1\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Cartesian product \\(\\{-1,0,1\\}\\times\\{-1,0,1\\}\\) is exactly the set of the nine listed ordered pairs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#2",
+      "solution": "Let \\(b\\) and \\(g\\) be the numbers of boys and girls. There are \\(2bg\\) candies in all, and the children ate \\(2b+3g\\). Hence \\(2b+3g=\\frac14(2bg)\\), which gives \\((b-6)(g-4)=24\\). Since each boy ate 2 candies and each girl ate 3, we must have \\(g\\ge2\\) and \\(b\\ge3\\). If both factors were negative, their absolute values would be at most 3 and 2, so their product would be at most 6. Thus both are positive. Writing \\(x=b-6\\), \\(y=g-4\\), we have \\(xy=24\\) and \\(b+g=10+x+y\\). For positive integers with product 24, the largest sum is \\(1+24=25\\), attained by \\((x,y)=(1,24)\\) or \\((24,1)\\). These give feasible class sizes \\((b,g)=(7,28)\\) or \\((30,5)\\), so the maximum is 35 children.",
+      "answer": "35 дітей",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give a count of 35; “children” specifies what is being counted without changing the value."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#4",
+      "solution": "Let \\(S(a,b,c,d)=ab+ac+ad+bc+bd+cd\\). For \\(0<a\\le b\\le c\\le d\\), \\[S(a,b,c,d)-(3a^2+3ad)=(a+d)(b+c-2a)+(bc-a^2)\\ge0.\\] If \\(xt>0\\), then either all four variables are positive, in which case take \\((a,b,c,d)=(x,y,z,t)\\), or all are negative, in which case take \\((a,b,c,d)=(-t,-z,-y,-x)\\). In either case \\(S(a,b,c,d)=1\\) and \\(ad=xt\\). Thus \\(1\\ge3xt+3a^2\\), so \\(xt\\le\\frac13-a^2<\\frac13\\). If \\(xt\\le0\\), the desired inequality is immediate. Hence \\(xt<\\frac13\\) always. To see sharpness, for \\(0<\\varepsilon\\le1/\\sqrt6\\), set \\(x=y=z=\\varepsilon\\) and \\(t=\\frac1{3\\varepsilon}-\\varepsilon\\). Then \\(t\\ge\\varepsilon\\), the sum of pairwise products is \\(3\\varepsilon^2+3\\varepsilon t=1\\), and \\(xt=\\frac13-\\varepsilon^2\\to\\frac13\\) as \\(\\varepsilon\\to0^+\\). Therefore \\(\\frac13\\) works, and every smaller constant fails.",
+      "answer": "1. \\(xt<\\frac13\\). 2. \\(C_{\\min}=\\frac13\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states C = 1/3, while the student states C_min = 1/3, which specifies a minimum value and does not necessarily assert that C itself equals 1/3. The additional inequality does not resolve that distinction."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#5",
+      "solution": "Subtracting consecutive equalities gives\n\\[\na-b=\\frac{b-c}{bc},\\qquad b-c=\\frac{c-a}{ac},\\qquad c-a=\\frac{a-b}{ab}.\n\\]\nMultiplying these equations and using that the numbers are pairwise distinct, so the product of the differences is nonzero, yields\n\\[\n1=\\frac{1}{a^2b^2c^2},\n\\]\nso \\((abc)^2=1\\).\n\nBoth possibilities occur: \\((a,b,c)=(1,-\\tfrac12,-2)\\) gives product \\(1\\) and all three expressions equal \\(-1\\); \\((a,b,c)=(2,-1,\\tfrac12)\\) gives product \\(-1\\) and all three expressions equal \\(1\\).",
+      "answer": "\\(\\{-1,1\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the set of values −1 and 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#6",
+      "solution": "For p=2, the right-hand side is 19, and for p=3 it is 30, neither of which is a square. Now suppose p≥5. Since p²<2p²+p+9<4p², we have p<m<2p. Reducing the equation modulo p gives m²≡9 (mod p), so m≡±3 (mod p). The interval p<m<2p then forces m=p+3 or m=2p−3. Substituting m=p+3 gives p²−5p=0, hence p=5 and m=8. Substituting m=2p−3 gives 2p²−13p=0, which has no prime solution. The pair (5,8) satisfies the equation.",
+      "answer": "(p,m)=(5,8)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify p = 5 and m = 8."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#7",
+      "solution": "Нехай m=2009. Першим ходом Варя зафарбовує рамку прямокутника m×(m+2), розміщеного на всіх m рядках і в перших m+2 стовпцях поля. Незабарвленими залишаються внутрішність цієї рамки A розміру (m−2)×m та права смуга B розміру m×(m−2). Стовпець m+2 повністю зафарбований. Жодна рамка не може містити клітини одночасно з A і B: її прямокутник тоді охоплював би стовпець m+2, а клітина цього стовпця на верхньому краї рамки вже зафарбована (якщо висота дорівнює 1, зафарбована клітина належала б самій рамці). Отже кожен подальший хід цілком лежить в A або B. Прямокутники A і B переходять один в одного поворотом на 90°, який переводить дозволені рамки у дозволені рамки. Варя відповідає на кожен хід Тані в одній частині відповідною повернутою рамкою в іншій. На початку кожного ходу Тані незабарвлені клітини в A і B відповідають одна одній, тому відповідь Варі завжди легальна. Оскільки кожна вільна клітина допускає хід 1×1, гра скінченна, і останню рамку зафарбує Варя.",
+      "answer": "Варя",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify Варя (Varya) as the winner; the student omits the verb but gives the same result."
+      }
+    }
+  ]
+}

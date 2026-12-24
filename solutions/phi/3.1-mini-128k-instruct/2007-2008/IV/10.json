@@ -1,0 +1,55 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "Досліджуємо, що $z = x^2 - 6x + y^2 - 6y = (x-3)^2 - 9 + (y-3)^2 - 9$. При $x \\geq 3$ та $y \\geq 3$, $z$ може бути більше, а при $x < 3$ та $y < 3$, $z$ може бути менше. Найбільші числа $x$ та $y$ є $3$, такі чилить $z = (3-3)^2 - 9 + (3-3)^2 - 9 = 0$. Найменшкі числа $x$ та $y$ є $0$, такі чили $z = (0-3)^2 - 9 + (0-3)^2 - 9 = -18$.",
+      "answer": "-18",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference provides a range for the expression $x^2 - 6x + y^2 - 6y$, while the student's answer gives only one possible value. The expressions represent different mathematical statements."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "{\n \"solution\": \"$\\\\triangle CBL\\\\cong triangle CDA \\quad (SG)\\\\Rightarrow CL=CD=a, CA=AD$, такі аконечно значення.\",\n \"final_answer\": \"$r_{ALK} = \\\\frac{2ab}{3+4\\\\cos(\\\\alpha) + 2\\\\sin^2(\\\\alpha)}$\"\n}",
+      "answer": "$$r_{ALK} = \\\\frac{\\\\sqrt{7a^2(1-4\\\\cos^2(\\\\alpha))}}{9 - 8\\\\cos(\\\\alpha)}$$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "Колишній коефіцієнт спільних елементів для геометричного прогресу в множині $\\{1,2,\\ldots,n\\}$ має рівень $k$ - це кількість елементу $\\{a_0 < a_1 < \\cdots < a_k\\}$, де $a_i = i(i+1)/2$ для всіх $i=0,1,\\ldots,k-1$ і $a_{k}=\\lfloor n/2 \\rfloor$. Тому, колишній коефіцієнт спільних елементів для геометричного прогресу $\\{1,2,\\ldots,2008\\}$ може бути $\\{a_0 < a_1 < a_2 < \\cdots < a_{M}=\\lfloor 2008/2 \\rfloor = 1004\\}$, що дозволяє тому, що $M=1004$.",
+      "answer": "1004",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the integer '11', while the student provided an unrelated large number '1004'. These are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "Через запись рівняння $n^3 + 2009n^2 + 27n = k \\cdot 10$ (з якоїсь $k$ число закінчиться на 3), це вважається цей натуральний $n$. Використовуючи диференційну систему рівнянь, отримаємо $n(n^2 + 2009n + 27) = k \\cdot 10$. Згодаючи $k$ може бути 1 або 0, коли $n = -27$, то значення $n$ є натуральним. Згаданне $n$ може бути $n=3$, де потім сотень та десяткові числа $n = (3^2 + 2 \\cdot 3) / 10 = 9 + 6/10 = 9.6$ і $n = (-27)(-27^2 - 2 \\cdot 27) / 10 = 758$, де десятки = $75 + 8/10 = 75.8$.",
+      "answer": "9.6, 75.8",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference and student answers are not equal as the numbers provided by both parties are different."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "При цьому у 10 кліток дозволяє розмовити 10 стовпців, що з'являться з рівномірної мережі. У максимально вірогнутому розмірі тасінь буде маси відповідати 3x3, що має об'єм 27 клітин. Такий розмір вважається максимальним, оскільки дотримуючись відповідної законом накладено максимальне коливання на клітки.",
+      "answer": "27",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is '25', while the student's answer is '27'. These two values are not equal."
+      }
+    }
+  ]
+}

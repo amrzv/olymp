@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/9.md#1",
+      "solution": "The terms are the partial sums \\(a_n=\\sum_{k=1}^n(-1)^{k+1}/k\\) for \\(n=1,\\dots,2010\\). The even-indexed subsequence is strictly increasing and bounded above by \\(\\ln 2\\):\n\\[a_2<a_4<\\cdots<a_{2010}<\\ln 2.\\]\nThe odd-indexed subsequence is strictly decreasing and bounded below by \\(\\ln 2\\):\n\\[a_1>a_3>\\cdots>a_{2009}>\\ln 2.\\]\nConsequently every even term is smaller than every odd term. There are exactly 1005 even indices and 1005 odd indices in \\(\\{1,\\dots,2010\\}\\). Ordering the 2010 numbers increasingly therefore begins with the 1005 even terms in increasing order of index,\n\\[a_2,a_4,\\dots,a_{2010},\\]\nfollowed by the 1005 odd terms in decreasing order of index,\n\\[a_{2009},a_{2007},\\dots,a_1.\\]\nThe 1000-th place (still among the even terms) is therefore \\(a_{2000}\\).\nThe 2000-th place is the 995-th odd term in the second block, which is \\(a_{21}\\).",
+      "answer": "\\(a_{2000}\\), \\(a_{21}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two results a_{2000} and a_{21} in that order; numbering, punctuation, and math delimiters are only formatting differences."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#2",
+      "solution": "The nonnegativity hypotheses on the polynomials $Q$ and $R$ are satisfied by the choice $P(x)=x$, $Q(x)=0$, $R(x)=x^4$. For these polynomials the left-hand side of the given equation simplifies identically to\n$$x+|x|.$$\nThe equation $x+|x|=0$ holds for every $x\\le 0$ (infinitely many roots) but fails for every $x>0$. Consequently the existence of infinitely many roots does not force every real number to be a root.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are negative responses to a yes/no (or ‘must it hold?’) question: Ukrainian «Не обов’язково» means ‘not necessarily’ and «ні» means ‘no’. They therefore denote the same mathematical conclusion."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#5",
+      "solution": "Для опуклого \\(n\\)-кутника сума внутрішніх кутів дорівнює \\((n-2)\\cdot 180^\\circ\\). Кожен внутрішній кут є цілим числом градусів, строго більшим за \\(0^\\circ\\) і строго меншим за \\(180^\\circ\\), тобто належить множині \\{\\,1,2,\\dots,179\\,\\}.\n\nЗвідси випливає нерівність\n\\[\n(n-2)\\cdot 180\\le n\\cdot 179,\n\\]\nяка спрощується до \\(n\\le 360\\). Рівність досягається тоді й лише тоді, коли всі внутрішні кути дорівнюють \\(179^\\circ\\).\n\nТакий многокутник існує: регулярний \\(360\\)-кутник має всі зовнішні кути рівними \\(1^\\circ\\) (їх сума дорівнює \\(360^\\circ\\)) і всі внутрішні кути рівними \\(179^\\circ\\). Отже, максимальна кількість вершин дорівнює \\(360\\).",
+      "answer": "360",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical number 360."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#6",
+      "solution": "By the angle-bisector theorem, $\\frac{AB}{AC}=\\frac{BL}{LC}=\\frac12$. Set $AB=c$ and $AC=b$, so that $c=\\frac b2$. Place $A$ at the origin and $C$ at $(b,0)$, and let $B=(p,q)$ with $p^2+q^2=c^2$. The circumcircle of $\\triangle ABC$ then has equation $x^2+y^2-bx+ey=0$. The internal angle bisector at $A$ is the ray in the direction of the sum of the unit vectors along $\\overrightarrow{AB}$ and $\\overrightarrow{AC}$. Substituting its parametric equations into the circle equation shows that the second intersection point $D$ has $x$-coordinate $\\frac{b+c}{2}$.\n\nSince $AC$ lies on the $x$-axis, the line through $D$ perpendicular to $AC$ is vertical. It therefore meets $AC$ at the point $M=\\bigl(\\frac{b+c}{2},0\\bigr)$. Consequently\n\\[\nAM=\\frac{b+c}{2},\\qquad MC=\\frac{b-c}{2},\n\\]\nand\n\\[\n\\frac{AM}{MC}=\\frac{b+c}{b-c}=\\frac{1+\\frac12}{1-\\frac12}=3.\n\\]\n(The hypothesis that $\\triangle ABC$ is acute guarantees that $M$ lies on the segment $AC$, but the same ratio is obtained whenever $c<b$.)",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives the ratio AM/MC equal to 3; the student reports the same numerical value of that ratio."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#7",
+      "solution": "Центри одиничних кубиків утворюють ґратку \\(\\{1,\\dots,n\\}^3\\). Пряма, що містить рівно \\(n\\) точок цієї ґратки, має примітивний напрямний вектор з компонентами з множини \\(\\{-1,0,1\\}\\) (не всі нулі). Справді, якщо примітивний вектор має компоненту абсолютної величини принаймні \\(2\\), то навіть послідовні ґраткові точки на прямій різняться щонайменше на \\(2\\) в одній координаті, тож у кубі вміщується щонайбільше \\(\\lfloor(n-1)/2\\rfloor+1<n\\) точок.\n\nОтже, можливі лише 13 напрямів: 3 осьові, 6 діагоналей граней і 4 просторові діагоналі. Кількість прямих із рівно \\(n\\) точками в цих напрямах дорівнює відповідно \\(3n^2\\), \\(6n\\) і \\(4\\). Загальна кількість цікавих прямих є\n\\[3n^2+6n+4=3(n+1)^2+1.\\]\nПотрібно з’ясувати, чи існує ціле \\(n>1\\) таке, що \\(3m^2+1=2^k\\) для \\(m=n+1\\ge3\\).\n\nПорівняння за модулем \\(3\\) показує, що \\(k\\) має бути парним (бо \\(2^k\\equiv1\\pmod{3}\\) лише для парних \\(k\\)). Тоді \\(x=2^{k/2}\\) задовольняє рівняння Пелля \\(x^2-3m^2=1\\). Розв’язки \\((x_t,y_t)\\) цього рівняння породжуються фундаментальним розв’язком \\((2,1)\\) і задовольняють рекуренцію \\(x_{t+2}=4x_{t+1}-x_t\\) з \\(x_0=1\\), \\(x_1=2\\). Єдині степені двійки серед \\(x_t\\) — це \\(x_0=1\\) і \\(x_1=2\\) (для непарних \\(t\\ge1\\) маємо \\(x_t\\equiv2\\pmod{4}\\), а для парних \\(t>0\\) число \\(x_t\\) непарне і більше за \\(1\\)). Відповідні \\(m\\) дають лише \\(n\\le0\\).\n\nОтже, для жодного \\(n>1\\) кількість цікавих прямих не є степенем двійки.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that the sought cube does not exist. The student wrote only \"ні\" (no). Judged on the answers alone, that is not the same mathematical result or a translation/paraphrase of the reference."
+      }
+    }
+  ]
+}

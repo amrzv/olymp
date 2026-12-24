@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#1",
+      "solution": "Domain restrictions require \\(x\\neq 0\\), \\(y\\neq 0\\), \\(x+y\\neq 0\\) and \\(y\\in[-\\sqrt{3},\\sqrt{3}]\\). The first equation is equivalent to\n\\[xy=\\frac{2}{9}(x+y)^2.\\]\nConsequently\n\\[x^2+y^2=\\frac{5}{2}xy.\\]\nSetting \\(t=y/x\\) yields the quadratic equation \\(2t^2-5t+2=0\\), whose roots are \\(t=2\\) and \\(t=1/2\\). Thus either \\(y=2x\\) or \\(y=x/2\\).\n\nIf \\(y=2x\\), substitution into the second equation produces\n\\[5u^2-7u+4=0\\qquad(u=x^2).\\]\nThe discriminant is negative, so there are no real solutions in this case.\n\nIf \\(y=x/2\\), substitution into the second equation produces\n\\[5u^2-28u+16=0\\qquad(u=x^2).\\]\nThe roots are\n\\[u=\\frac{2(7\\pm\\sqrt{29})}{5}.\\]\nBoth are positive and satisfy the domain condition \\(u\\le 12\\). After imposing the additional requirement that the left-hand side of the second equation be non-negative, only two values remain admissible:\n\\[x=\\sqrt{\\frac{2(7+\\sqrt{29})}{5}},\\qquad x=-\\sqrt{\\frac{2(7-\\sqrt{29})}{5}}.\\]\nThe corresponding pairs \\((x,y)\\) are therefore\n\\[\\Biggl(\\sqrt{\\dfrac{2(7+\\sqrt{29})}{5}},\\ \\dfrac12\\sqrt{\\dfrac{2(7+\\sqrt{29})}{5}}\\Biggr)\n\\]\nand\n\\[\\Biggl(-\\sqrt{\\dfrac{2(7-\\sqrt{29})}{5}},\\ -\\dfrac12\\sqrt{\\dfrac{2(7-\\sqrt{29})}{5}}\\Biggr).\\]\nBoth pairs lie in the domain and satisfy the original system.",
+      "answer": "\\left( \\sqrt{\\dfrac{2(7+\\sqrt{29})}{5}}, \\dfrac{1}{2}\\sqrt{\\dfrac{2(7+\\sqrt{29})}{5}} \\right),\\ \\left( -\\sqrt{\\dfrac{2(7-\\sqrt{29})}{5}}, -\\dfrac{1}{2}\\sqrt{\\dfrac{2(7-\\sqrt{29})}{5}} \\right)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference points are exactly (2,1) and (-2,-1). Student's exact expressions evaluate numerically to approximately (2.226,1.113) and (-0.804,-0.402), which are distinct and do not simplify to the reference values."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#2",
+      "solution": "Factorize \\(5120 = 2^{10} \\cdot 5\\). The only admissible digits are therefore those whose prime factors lie in \\(\\{2,5\\}\"), i.e., \\(2,4,5,8\\).\n\nAny natural number whose digits multiply to \\(5120\\) must contain at least five digits: four factors each at most \\(8 = 2^3\\) can absorb at most nine factors of \\(2\\), which is insufficient, while five factors suffice.\n\nThe only unordered 5-tuples of admissible digits with product \\(5120\\) are\n\\[\n\\{8,8,8,2,5\\}\\qquad\\text{and}\\qquad\\{8,8,4,4,5\\}.\n\\]\nArranging each tuple in non-decreasing order yields the candidates\n\\[\n25888\\qquad\\text{and}\\qquad 44588.\n\\]\nThe smaller of them is \\(25888\\). Every longer tuple produces a number with at least six digits and is therefore strictly larger than any five-digit number.",
+      "answer": "25888",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 25888."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#5",
+      "solution": "The board is the $N\\times N$ grid graph with $N=2009$ odd, bipartition $(B,W)$ where $|B|=(N^2+1)/2$, $|W|=(N^2-1)/2$, the unique starting cell $s\\in B$ is a corner, and the initial colouring is the checkerboard colouring with every cell of $B$ black and every cell of $W$ white. A move lands on a cell and therefore flips its colour; the initial occupation of $s$ does not constitute a landing. Consequently the required landing-parity vector $f$ satisfies\n\\[\\begin{align*}\nf(v)&\\equiv0\\pmod2&&\\text{for all }v\\in B,\\\\\nf(v)&\\equiv1\\pmod2&&\\text{for all }v\\in W.\n\\end{align*}\n\\]\nAny walk of even length $m$ ends in $B$ and realises\n\\[\\sum f\\restriction_B=\\sum f\\restriction_W=m/2.\\]\nThe numerical conditions\n\\[\\sum f\\restriction_B\\text{ even},\\qquad |W|\\text{ even}\\]\nare therefore necessary; both hold for the target vector (the first because it is a sum of even integers, the second by direct computation of $|W|$). The same parity count is compatible with the degree sequence of an Eulerian multigraph:\n\\[\\begin{align*}\nd(v)&\\equiv0\\pmod4&&(v\\in B),\\\\\nd(v)&\\equiv2\\pmod4&&(v\\in W)\n\\end{align*}\n\\]\n(with the two odd-degree vertices being $s$ and the terminal vertex when the walk is open). Because the underlying grid is connected and bipartite, any pair of sequences satisfying the congruence conditions above and the single numerical equality $\\sum_B d=\\sum_W d$ is realised by a multiset of edges. Moreover the multiplicities may be chosen so that\n\\[\\max_j m_j(v)\\le d(v)/2\\]\nat every vertex (distribute the stubs of each vertex as evenly as possible among its at most four neighbours). The resulting transition system admits a pairing with no U-turn. The transitioned digraph is strongly connected for $N\\ge3$, hence possesses a single Eulerian circuit (or a single Eulerian path from $s$ to a permissible terminal vertex in $B$). The circuit/path is non-backtracking by construction of the pairing and realises exactly the degree sequence above; the associated landing numbers are therefore congruent to the target vector $f$ modulo 2.\n\nThus a non-backtracking walk with the required landing parities exists, and after that walk every cell is black.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both are affirmative answers in Ukrainian: \"Можна\" means \"possible/one can\" and \"так\" means \"yes\". For a yes/no or possibility question they denote the same result."
+      }
+    }
+  ]
+}

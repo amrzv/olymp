@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "Нехай число має запис \\(\\overline{abcd}\\), де \\(a,d\\ne0\\). Різниця між ним і числом зі зворотним порядком цифр дорівнює \\(999(a-d)+90(b-c)\\). Вона кратна 9, а її модуль не перевищує \\(999\\cdot8+90\\cdot9=8802\\), тому має не більш як чотири цифри. Єдине чотирицифрове число з чотирма цифрами 5 — \\(5555\\), яке не кратне 9. Отже, цифр 5 не може бути більш як три. Це число досягається: \\(6931-1396=5535\\), де є три цифри 5.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the maximum is three occurrences of the digit 5; the example 5355 contains three. The student's answer, 3, matches."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "Позначимо \\(a=x+1\\), \\(b=x-1\\). Оскільки \\(a-b=2\\), сума дорівнює \\(\\frac{a^6-b^6}{a-b}=\\frac{(x+1)^6-(x-1)^6}{2}=2x(3x^4+10x^2+3)\\). Для дійсного \\(x\\) маємо \\(3x^4+10x^2+3>0\\), отже рівняння виконується лише при \\(x=0\\).",
+      "answer": "\\(x=0\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x equals 0."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "Позначимо літери елементами \\(\\mathbb F_3\\): \\(A=0,\\ Б=1,\\ В=2\\). Кожен хід додає \\(1\\) до значень у двох суміжних клітинках. Нехай \\(C\\) — матриця, стовпці якої відповідають ребрам графа дошки й мають одиниці у двох кінцях відповідного ребра. Тоді можливі зміни дошки — це вектори з \\(\\operatorname{im} C\\); будь-які коефіцієнти з \\(\\mathbb F_3\\) можна реалізувати, повторивши хід по ребру 0, 1 або 2 рази.\n\nНехай \\(\\sigma\\) дорівнює \\(1\\) у клітинках з початковою літерою \\(A\\) і \\(-1\\) у клітинках з початковою літерою \\(Б\\). Для кожних суміжних клітинок значення \\(\\sigma\\) протилежні, тому \\(C^{T}\\sigma=0\\). Оскільки граф дошки зв’язний і двочастковий, з рівностей \\(y_u+y_v=0\\) на кожному ребрі випливає, що \\(\\ker C^{T}=\\langle\\sigma\\rangle\\). Отже, \\(\\operatorname{im}C=(\\ker C^{T})^{\\perp}=\\sigma^{\\perp}\\).\n\nПотрібна зміна значень саме \\(\\sigma\\): у клітинках з \\(A\\) вона дорівнює \\(1\\), а з \\(Б\\) — \\(-1\\). Тому дошку можна отримати тоді й лише тоді, коли \\(\\sigma\\cdot\\sigma=0\\) у \\(\\mathbb F_3\\). Але \\(\\sigma\\cdot\\sigma=mn\\), тож необхідна й достатня умова — \\(3\\mid mn\\), тобто один із розмірів дошки ділиться на 3.",
+      "answer": "\\(3\\mid m\\) або \\(3\\mid n\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Since 3 is prime, the product mn is divisible by 3 exactly when 3 divides m or 3 divides n."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "Нехай хлопчиків \\(b\\), тоді дівчаток \\(3b\\), а всього дітей \\(4b\\). Позначимо кількість пар різної статі через \\(M\\), а однієї статі — через \\(S\\). За умовою \\(S=2M\\), тому \\(4b=M+S=3M\\), звідки \\(M=4b/3\\). На круглому столі зміни статі при обході чергуються, отже \\(M\\) парне. Тому \\(4b/3\\) парне, що вимагає, аби \\(b\\) ділилося на \\(3\\). Найменше можливе \\(b=3\\), тобто всього \\(12\\) дітей. Це досяжно: розсадити по колу \\(BBGGGGBGGGGG\\). У такому порядку є \\(4\\) пар різної статі та \\(8\\) пар однієї статі.",
+      "answer": "12 дітей",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 12 children; the spelling difference does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "Нехай записані числа — n,n+1,…,n+15. Їхній добуток ділиться на 125, бо серед них є щонайменше три кратні 5, і на 8, бо є щонайменше три парні числа. Отже, добуток ділиться на 1000. Для n=55 сума дорівнює 55+⋯+70=1000, тому в обох результатах останні три цифри — 000.\n\nДля останніх чотирьох цифр збіг неможливий. Добуток ділиться на 16, оскільки серед 16 чисел є щонайменше чотири парні. Натомість сума дорівнює 16n+120≡8 (mod 16). Якби результати мали однакові останні чотири цифри, їхня різниця ділилася б на 10000, а отже, і на 16, що суперечить їхній різниці за модулем 16.",
+      "answer": "1. Так. 2. Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the first case could happen and the second case could not."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "Represent each programmer by a binary string whose entries record their teams in the respective rounds. Every pair must have different strings, so with \\(r\\) rounds we need \\(2^r\\ge 2010\\). Since \\(2^{10}<2010\\le 2^{11}\\), at least 11 rounds are necessary.\n\nFor 11 rounds, start with all 2048 binary strings of length 11 and remove 19 pairs of complementary strings. This removes 38 strings, leaving 2010 distinct strings. In each coordinate, every removed complementary pair contains one 0 and one 1, so the remaining strings have 1005 of each. Thus every round splits the programmers equally, and distinct strings ensure every pair is separated in some round.",
+      "answer": "11 rounds",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 11 rounds; they differ only in language."
+      }
+    }
+  ]
+}

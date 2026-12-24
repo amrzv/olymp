@@ -1,0 +1,85 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "Позначимо \\(u=\\frac1{x-y}\\), \\(v=\\frac1{y-z}\\), \\(w=\\frac1{z-x}\\). Тоді \\(u+v+w=\\frac32\\), а з \\((x-y)+(y-z)+(z-x)=0\\) маємо \\(uv+vw+wu=0\\). Отже,\n\\[\nu^2+v^2+w^2=(u+v+w)^2-2(uv+vw+wu)=\\frac94.\n\\]\nЦе значення досягається, наприклад, при \\((x,y,z)=(2,1,0)\\).",
+      "answer": "\\(\\frac94\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both expressions represent the same value, 9/4."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "У строго зростаючому числі перша цифра не може бути нулем, тож число визначається вибором 5 цифр із множини \\(\\{1,2,\\ldots,9\\}\\). Таких чисел \\(\\binom{9}{5}=126\\).\n\nУ неспадному числі з цифрами не більшими за 5 перша цифра також не може бути нулем, отже всі цифри належать \\(\\{1,2,3,4,5\\}\\). Кількість неспадних послідовностей із 5 цифр із цієї множини дорівнює кількості мультимножин розміру 5 із 5 елементів: \\(\\binom{5+5-1}{5}=\\binom{9}{5}=126\\). Отже, чисел в обох випадках порівну.",
+      "answer": "Їх порівну: по \\(126\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference says only that the quantities are equal; the student additionally claims that each quantity is 126, which is more specific and not stated by the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "Let \\(b=AC\\), \\(d=CM\\), and \\(\\gamma=\\angle ACB\\). In \\(\\triangle AMC\\), \\(\\angle ACM=\\gamma\\), so \\(\\angle AMC=150^\\circ-\\gamma\\). Since \\(MB\\) and \\(MC\\) are opposite rays, \\(\\angle BMA=\\gamma+30^\\circ\\). Thus the distance from \\(B\\) to line \\(AM\\) is \\(BH=BM\\sin\\angle BMA=b\\sin(\\gamma+30^\\circ)\\), giving \\(d/b=\\sin(\\gamma+30^\\circ)\\). By the sine rule in \\(\\triangle AMC\\),\n\\[\n\\frac d b=\\frac{\\sin30^\\circ}{\\sin(150^\\circ-\\gamma)}=\\frac{1}{2\\sin(\\gamma+30^\\circ)}.\n\\]\nHence \\(\\sin^2(\\gamma+30^\\circ)=\\tfrac12\\). Since \\(0<\\gamma+30^\\circ<180^\\circ\\), it follows that \\(\\gamma+30^\\circ=45^\\circ\\) or \\(135^\\circ\\), so \\(\\gamma=15^\\circ\\) or \\(105^\\circ\\). Both cases are attainable: construct \\(\\triangle AMC\\) with angles \\(30^\\circ,\\gamma,150^\\circ-\\gamma\\), then extend ray \\(CM\\) past \\(M\\) by \\(BM=AC\\); for either value, \\(CM=BH=AC/\\sqrt2\\).",
+      "answer": "\\(\\{15^\\circ,\\ 105^\\circ\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two angles: 15° and 105°."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "Since the left-hand side is at least 2, we must have k≥1. If m=0, then for n≥1 the left-hand side is even, whereas 5^k is odd; for n=0 it equals 2. Thus m≥1. If n=0 and m≥2, reduction modulo 8 gives k even, while reduction modulo 3 gives k odd. For m=1, the equation is 5=5^k, so k=1, yielding (n,m,k)=(0,1,1). Now suppose n≥1. Modulo 4 gives n=2a for some a≥1, and modulo 3 gives k=2b for some b≥1. If m=1, reduction modulo 8 gives 5 on the left and 1 on the right, impossible; hence m≥2. Factoring the equation gives (5^b−3^a)(5^b+3^a)=4^m. The two factors are positive, and their gcd is 2, since their gcd divides both 2·5^b and 2·3^a. Therefore P=(5^b−3^a)/2 and Q=(5^b+3^a)/2 are coprime positive integers with PQ=4^(m−1). Since P<Q and their product is a power of 2, P=1 and Q=4^(m−1). Consequently, 3^a=Q−P=4^(m−1)−1=(2^(m−1)−1)(2^(m−1)+1). The two factors are coprime, so the smaller must equal 1; thus m=2. It follows that 3^a=3 and 5^b=P+Q=5, giving a=b=1 and (n,m,k)=(2,2,2). Both triples satisfy the equation.",
+      "answer": "\\((n,m,k)\\in\\{(0,1,1),(2,2,2)\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the two ordered triples (0, 1, 1) and (2, 2, 2); their order differs only."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "For n = 2, the number is 2 + 2008·2² = 8034, whose tens digit is 3. For n = 12, it is 12 + 2008·12² = 289164, whose tens digit is 6. Both numbers end in 4, so the tens digit is not uniquely determined.",
+      "answer": "Однозначно визначити неможливо.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives the specific value 8, while the student's answer says it cannot be determined unambiguously."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "Спочатку всі купки містять кількість камінців, кратну 7. Парні операції зберігають цю властивість. Для усереднення, якщо вибрано k купок, де 1 ≤ k ≤ 5, їхня сума дорівнює kn і кратна 7. Оскільки 7 не ділить k, маємо 7 | n, тож нові купки також містять кількість камінців, кратну 7. Отже, отримати купки по 2008 камінців неможливо.\n\nДля другої цілі додаємо 2009 до купки з 462 камінцями тричі, 70 — до купки зі 105 камінцями шістнадцять разів, а 42 — до купки з 70 камінцями п’ять разів. Отримуємо купки з кількостями\n(42, 280, 1225, 6489, 2009), сума яких дорівнює 10045 = 5 · 2009. Застосувавши до всіх п’яти купок операцію усереднення, одержимо п’ять купок по 2009 камінців.",
+      "answer": "1) Ні; 2) Так.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "«Ні» corresponds to «не можна» and «Так» corresponds to «можна» in the numbered responses."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "У прямокутному трикутнику \\(ABD\\) маємо \\(\\angle ABD=30^\\circ\\), тому \\(BD=\\sqrt3\\,AD\\). Оскільки діагональ \\(BD\\) лежить усередині кута \\(ADC\\), то \\(\\angle BDC=45^\\circ\\). З теореми синусів у \\(BCD\\):\n\\[\nDC=BD\\frac{\\sin75^\\circ}{\\sin60^\\circ}=2AD\\sin75^\\circ.\n\\]\nРозіб’ємо трикутник \\(ADC\\) на \\(ADO\\) і \\(CDO\\) та прирівняємо площі:\n\\[\n\\frac{AD\\cdot DC\\sin135^\\circ}{2}\n=\\frac{AD\\cdot DO}{2}+\\frac{DC\\cdot DO\\sin45^\\circ}{2}.\n\\]\nЗвідси \\(DO=\\dfrac{AD\\cdot DC}{\\sqrt2\\,AD+DC}\\), отже\n\\[\n\\frac{DO}{AD}=\\frac{2\\sin75^\\circ}{\\sqrt2+2\\sin75^\\circ}=\\frac1{\\sqrt3}.\n\\]\nТому \\(DO=AD/\\sqrt3=BD/3\\). Отже, \\(OB=2BD/3\\), і \\(DO:OB=1:2\\).",
+      "answer": "1:2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ratio 1:2 represents 1 divided by 2, which equals 1/2."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "Є лише 2^4 = 16 можливих візерунків для рядка, тож якщо квадратиків N, то 4N ≤ 16 і N ≤ 4. Побудуємо 4 квадратики. Нехай b_0,...,b_15 — циклічна послідовність 0000100110101111, тобто b_{t+16}=b_t. Її циклічні вікна довжини 4, у порядку початку, такі: 0000, 0001, 0010, 0100, 1001, 0011, 0110, 1101, 1010, 0101, 1011, 0111, 1111, 1110, 1100, 1000. Це всі 16 різних чотирибітних візерунків. Для k=0,1,2,3 зафарбуймо клітинку (r,c) k-го квадратика значенням b_{4k+r+c}, де r,c=0,1,2,3, а індекси беремо за модулем 16. Рядок r має візерунок вікна, що починається з 4k+r; стовпчик c — візерунок вікна, що починається з 4k+c. В обох випадках початки пробігають усі числа від 0 до 15, тому всі рядки та всі стовпчики різні. Отже, межа досягається.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 4."
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/9.md#1",
+      "solution": "The even-indexed terms strictly increase because \\(a_{2k+2}-a_{2k}=\\frac1{2k+1}-\\frac1{2k+2}>0\\). The odd-indexed terms strictly decrease because \\(a_{2k+1}-a_{2k-1}=-\\frac1{2k}+\\frac1{2k+1}<0\\). Moreover, the largest even-indexed term, \\(a_{2010}\\), is smaller than the smallest odd-indexed term, \\(a_{2009}\\), by \\(\\frac1{2010}\\). Thus the increasing order is \\(a_2,a_4,\\ldots,a_{2010},a_{2009},a_{2007},\\ldots,a_1\\). The 1000th term is therefore \\(a_{2\\cdot1000}=a_{2000}\\). The 2000th term is 11th from the end; counting backward through \\(a_1,a_3,a_5,\\ldots\\) gives \\(a_{2\\cdot11-1}=a_{21}\\).",
+      "answer": "1. \\(a_{2000}\\); 2. \\(a_{21}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give a_{2000} for part 1 and a_{21} for part 2. Only the formatting differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#2",
+      "solution": "Візьмемо \\(P(x)=-3x\\), \\(Q(x)=x^2\\) та \\(R(x)=9x^4\\). Многочлени \\(Q\\) і \\(R\\) невід’ємні на всій дійсній осі. Оскільки \\(\\sqrt{9x^4}=3x^2\\), ліва частина рівняння дорівнює \\(-3x+\\sqrt{x^2}+\\sqrt{4x^2}=3(|x|-x)\\). Вона дорівнює нулю тоді й лише тоді, коли \\(x\\ge 0\\). Отже, коренів нескінченно багато, але жодне від’ємне число не є коренем.",
+      "answer": "Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "“Не обов’язково” means “not necessarily”: it denies that the claim must hold without ruling it out. “Ні” is an unqualified “no,” so the answers are not equivalent on their own."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#5",
+      "solution": "Кожен внутрішній кут \\(\\alpha\\) опуклого багатокутника менший за \\(180^\\circ\\) і має цілу градусну міру. Тому відповідний зовнішній кут \\(180^\\circ-\\alpha\\) становить щонайменше \\(1^\\circ\\). Оскільки сума зовнішніх кутів дорівнює \\(360^\\circ\\), вершин не може бути більше ніж 360. У правильного 360-кутника кожен внутрішній кут дорівнює \\(179^\\circ\\), тож ця межа досягається.",
+      "answer": "360",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number 360."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#6",
+      "solution": "By the angle bisector theorem, \\(AB/AC=BL/LC=1/2\\). Reflect \\(B\\) across \\(AD\\) to obtain \\(E\\). Because \\(AD\\) bisects \\(\\angle BAC\\), the point \\(E\\) lies on ray \\(AC\\) and satisfies \\(AE=AB=AC/2\\). Thus \\(E\\) is the midpoint of \\(AC\\).\n\nThe equal inscribed angles \\(\\angle BAD\\) and \\(\\angle DAC\\) subtend equal chords, so \\(DB=DC\\). The reflection fixes \\(D\\), hence \\(DE=DB=DC\\). Therefore \\(DK\\), which passes through \\(D\\) and is perpendicular to \\(AC\\), is the perpendicular bisector of \\(EC\\). It follows that \\(MC=EC/2=AC/4\\) and \\(AM=3AC/4\\), giving \\(AM/MC=3\\).",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the ratio AM/MC has value 3, and the student gives that same value."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#7",
+      "solution": "Нехай центри кубиків мають координати з множини \\(\\{1,\\ldots,n\\}^3\\). На цікавій прямій кожна нестала координата набуває в її \\(n\\) центрах усіх значень від \\(1\\) до \\(n\\), бо різні точки прямої мають різні значення цієї координати. Тому вздовж прямої кожна нестала координата змінюється з кроком \\(+1\\) або \\(-1\\).\n\nЯкщо несталих координат \\(r\\), то їх можна вибрати \\(\\binom{3}{r}\\) способами, значення решти координат — \\(n^{3-r}\\) способами, а знаки кроків — \\(2^{r-1}\\) способами, оскільки одночасна зміна всіх знаків лише обертає порядок обходу тієї самої прямої. Кожен такий вибір дає рівно одну цікаву пряму: початкові значення несталих координат визначаються знаками кроків, а після \\(n-1\\) кроків отримуємо всі \\(n\\) центрів. Більше центрів бути не може, бо нестала координата має лише \\(n\\) можливих значень.\n\nОтже, кількість цікавих прямих дорівнює \\(3n^2+6n+4=3(n+1)^2+1\\). Якби це число було степенем двійки, то, будучи більшим за \\(4\\), воно ділилося б на \\(8\\). Але з його парності випливає, що \\(n+1\\) непарне, тому \\((n+1)^2\\equiv1\\pmod 8\\) і \\(3(n+1)^2+1\\equiv4\\pmod 8\\). Суперечність.",
+      "answer": "Такого \\(n>1\\) не існує.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference rules out the requested cube, while the student rules out a qualifying number n > 1. Neither answer establishes that these two existence claims are equivalent."
+      }
+    }
+  ]
+}

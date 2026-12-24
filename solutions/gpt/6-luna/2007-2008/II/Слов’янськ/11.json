@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "Для визначеності кореня потрібно \\(2-x-x^2=(1-x)(x+2)\\ge 0\\), звідки \\(x\\in[-2,1]\\). Добуток дорівнює нулю, якщо \\(2-x-x^2=0\\) або \\(\\cos x=0\\). Перше рівняння дає \\(x=-2,1\\). Нулі косинуса мають вигляд \\(x=\\frac{\\pi}{2}+k\\pi\\), і серед них на відрізку \\([-2,1]\\) лежить лише \\(-\\frac{\\pi}{2}\\).",
+      "answer": "\\(\\left\\{-2,-\\frac{\\pi}{2},1\\right\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the set containing -2, -π/2, and 1; the separators differ only in formatting."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "Позначимо \\(A=x^2-3x-3\\), \\(B=x^2+7x-13\\). Оскільки \\(|A|>|B|\\) рівносильно \\((A-B)(A+B)>0\\), маємо\n\\[\n20(1-x)(x+4)(x-2)>0,\n\\]\nтобто \\((x-1)(x+4)(x-2)<0\\). Це виконується при \\(x<-4\\) або \\(1<x<2\\). Цілих чисел у другому проміжку немає, а найбільше ціле число, менше за \\(-4\\), — \\(-5\\).",
+      "answer": "\\(-5\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x equals -5; the student omits the variable but gives the same value."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "Let \\(m=\\frac yx\\), where \\(x\\ne0\\). Substituting \\(y=mx\\) gives \\((1+m^2)x^2-(10+2m)x+1=0\\). For this equation to have a real solution, its discriminant must be nonnegative:\n\\[ (10+2m)^2-4(1+m^2)=96+40m\\ge0, \\]\nso \\(m\\ge-\\frac{12}{5}\\). Equality is attained: when \\(m=-\\frac{12}{5}\\), the double root is \\(x=\\frac{65}{169}\\ne0\\), and \\(y=mx=-\\frac{156}{169}\\). Thus the lower bound is achievable.",
+      "answer": "\\(-\\frac{12}{5}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The decimal −2.4 equals the fraction −12/5."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "Let \\(x=[AED]\\) and \\(y=[BEC]\\). Comparing triangles with bases on diagonal \\(BD\\) gives \\(x=[ABE]\\,\\frac{DE}{BE}\\) and \\(y=[DCE]\\,\\frac{BE}{DE}\\), so \\(xy=1\\). The quadrilateral’s area is \\(2+x+y\\le4\\), hence \\(x+y\\le2\\). Since \\(x,y>0\\) and \\(xy=1\\), the AM–GM inequality gives \\(x+y\\ge2\\), with equality only when \\(x=y=1\\). Thus all four triangles have equal area. In particular, equal areas of \\(ABE\\) and \\(BCE\\), which share the same altitude to \\(AC\\), imply \\(AE=CE\\); equal areas of \\(ABE\\) and \\(AED\\), which share the same altitude to \\(BD\\), imply \\(BE=DE\\). The diagonals therefore bisect each other, so \\(ABCD\\) is a parallelogram. Its opposite sides are equal, hence \\(BC=AD=3\\).",
+      "answer": "\\(3\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the value 3; the reference labels it as BC."
+      }
+    }
+  ]
+}

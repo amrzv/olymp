@@ -1,0 +1,35 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "Область визначення: x ≠ 0. Оскільки |(x−5)/x| ≥ 0, нерівність виконується, коли (x−4)(x+3) ≤ 0 або модуль дорівнює 0. Модуль дорівнює 0 при x = 5, що задовольняє нерівність. Нерівність квадрата: −3 ≤ x ≤ 4; виключаємо x = 0. Отже, розв’язки: [−3,0) ∪ (0,4] ∪ {5}.",
+      "answer": "[-3,0) ∪ (0,4] ∪ {5}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same set: x from -3 inclusive to 0 exclusive, plus (0,4] with 4 included, plus the singleton {5}; only interval-separator notation differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "Нехай корені x1 і x2. За теоремою Вієта: x1+x2=a, x1*x2=a-1. Тоді x1^2+x2^2=(x1+x2)^2-2x1x2=a^2-2(a-1)=(a-1)^2+1>=1. Дискримінант a^2-4(a-1)=(a-2)^2>=0, тому корені дійсні при всіх a. Мінімум досягається при a=1.",
+      "answer": "$a=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same condition: a equals 1."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "Нехай N — кількість книжок. Умови дають N ≡ 1 (mod 6), N ≡ 1 (mod 7), N ≡ 1 (mod 5) і N ≡ 0 (mod 11). Оскільки числа 6, 7, 5 попарно взаємно прості, перша група рівносильна до N ≡ 1 (mod 210). Тоді N = 1 + 210k. Підставляємо в умову ділимості на 11: 1 + 210k ≡ 0 (mod 11). Оскільки 210 ≡ 1 (mod 11), маємо k ≡ -1 ≡ 10 (mod 11). Отже k = 10 + 11m і N = 2101 + 2310m. З нерівності 0 < N ≤ 5000 отримуємо m = 0 або m = 1, тобто N = 2101 або N = 4411. Обидва значення задовольняють усі умови; додаткової нижньої межі в задачі немає, тому кількість книжок не єдина.",
+      "answer": "2101 та 4411",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same pair of possible values, 2101 and 4411 (books); the connector wording differs but denotes the same two-value solution set."
+      }
+    }
+  ]
+}

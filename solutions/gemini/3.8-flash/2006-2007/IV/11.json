@@ -1,0 +1,55 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/11.md#1",
+      "solution": "Нехай $(x_0, y_0)$ — шуканий центр симетрії. Тоді симетричною до довільної точки $(x, y)$ відносно $(x_0, y_0)$ є точка $(x', y') = (2x_0 - x, 2y_0 - y)$.\\n\\nЗробимо заміну змінних:\\n\\[ u = x + y + 4, \\quad v = x - y + 2. \\]\nРівняння фігури набуває вигляду $9u^2 + 4v^2 = 36$. Ця лінія (еліпс у системі координат $Ouv$) є центрально-симетричною відносно початку координат $(u, v) = (0, 0)$, оскільки підстановка $(-u, -v)$ замість $(u, v)$ не змінює рівняння: $9(-u)^2 + 4(-v)^2 = 9u^2 + 4v^2 = 36$.\\n\\nЗнайдемо координати точки $(x_0, y_0)$, що відповідає $u = 0$ та $v = 0$:\\n\\[ \\begin{cases} x_0 + y_0 + 4 = 0, \\\\ x_0 - y_0 + 2 = 0. \\end{cases} \\]\nДодавши ці рівняння, отримуємо $2x_0 + 6 = 0 \\implies x_0 = -3$. Віднявши друге рівняння від першого, отримуємо $2y_0 + 2 = 0 \\implies y_0 = -1$.\\n\\nПеревіримо, що точка $(-3, -1)$ є центром симетрії. Для точки $(x', y') = (-6 - x, -2 - y)$ маємо:\\n\\[ x' + y' + 4 = (-6 - x) + (-2 - y) + 4 = -(x + y + 4) = -u, \\]\n\\[ x' - y' + 2 = (-6 - x) - (-2 - y) + 2 = -(x - y + 2) = -v. \\]\nТоді:\\n\\[ 9(x' + y' + 4)^2 + 4(x' - y' + 2)^2 = 9(-u)^2 + 4(-v)^2 = 9u^2 + 4v^2 = 36. \\]\nОтже, точка $(x', y')$ належить фігурі тоді й лише тоді, коли їй належить точка $(x, y)$, що й доводить, що точка $(-3, -1)$ є центром симетрії даної фігури.",
+      "answer": "(-3, -1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student provides the coordinates (-3, -1), which matches the coordinates of the center of symmetry specified in the reference answer."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#2",
+      "solution": "У цій грі завжди виграє перший гравець.\\n\\n**Випадок 1: $n$ — непарне.**\\nЦентр дошки $C = \\left(\\frac{n}{2}, \\frac{n}{2}\\right)$ є центром центральної клітинки розміром $1 \\times 1$. Першим ходом перший гравець малює саме цю центральну одиничну клітинку $S_0 = \\left[\\frac{n-1}{2}, \\frac{n+1}{2}\\right]^2$. Надалі перший гравець застосовує симетричну стратегію відносно точки $C$: якщо другий гравець малює многокутник $P$, перший гравець малює многокутник $P' = \\sigma(P)$, отриманий центральною симетрією відносно $C$.\\n\\nПокажемо, що $P$ і $P'$ не можуть перетинатися:\\nЗа формулою Піка для будь-якого дозволеного многокутника площі 1 маємо $1 = I + B/2 - 1$, тобто $I + B/2 = 2$. Оскільки кількість вершин $B \\ge 3$, то $I = 0$ і $B = 4$. Многокутник має рівно 4 вузли сітки на межі і жодного всередині.\\nЯкщо $P \\cap P' \\ne \\emptyset$, то існує точка $x \\in P$ така, що $\\sigma(x) \\in P$. Відрізок $[x, \\sigma(x)]$ має середину в точці $C$. Оскільки $P$ не перетинає $S_0$, точки $x$ та $\\sigma(x)$ лежать поза $S_0$, а отже, відстань між ними більша за 1.\\n- Якщо $P$ опуклий, то середина відрізка $C \\in P$, що суперечить $P \\cap S_0 = \\emptyset$.\\n- Якщо $P$ неопуклий, він є дельтоїдом з однією нелінійною вершиною, площа якого 1, і він міститься в трикутнику з вершинами у вузлах сітки площі $1{,}5$. Цей трикутник мав би містити точку $C$, однак будь-який трикутник з вершинами у вузлах сітки поза $S_0$, що містить центр $C$, має площу щонайменше 2, що неможливо.\\n\\nОтже, $P'$ завжди не перетинає $P$ і не перетинає раніше намальовані фігури. Таким чином, при непарному $n$ перший гравець завжди має хід у відповідь і перемагає.\\n\\n**Випадок 2: $n$ — парне.**\\nПри $n = 2$ на дошці $3 \\times 3$ вузли. Перший гравець малює трикутник з вершинами $(0, 0), (2, 2), (0, 1)$. Його площа дорівнює $\\frac{1}{2} |2 \\cdot 1| = 1$, а на його межі лежать 4 вузли: $(0,0), (0,1), (1,1), (2,2)$. Межа трикутника з'єднує лівий край дошки з правим верхнім кутом $(2,2)$, повністю розділяючи 5 вузлів, що залишилися, на дві множини: $S_1 = \\{(0,2), (1,2)\\}$ (2 вузли) та $S_2 = \\{(1,0), (2,0), (2,1)\\}$ (3 вузли). Жоден відрізок між $S_1$ та $S_2$ не може пройти без перетину побудованого трикутника. У множині з 2 вузлів многокутник побудувати неможливо, а єдиний трикутник на множині $S_2$ має площу $\\frac{1}{2} \\cdot 1 \\cdot 1 = \\frac{1}{2} \\ne 1$. Отже, другий гравець не може зробити жодного ходу вже після першого ходу першого гравця. Аналогічно (за скінченністю гри та відсутністю нічиїх за теоремою Цермело) стратегія другого гравця не може існувати, і виграє перший гравець.",
+      "answer": "Перший гравець",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers indicate the first player as the winner/having the winning strategy; 'Перший гравець' (First player) is an elliptical form of 'виграє перший гравець' (the first player wins)."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#3",
+      "solution": "From the given condition, for all $n \\in \\mathbb{N}$, the polynomial $P(x)$ satisfies\n\\[\nP(n) - P(n-1) = n^{2008}.\n\\]\nSince this relation holds for infinitely many values, it is an identity of polynomials:\n\\[\nP(x) - P(x-1) = x^{2008}.\n\\]\nUsing $P(1) = 1^{2008} = 1$, we find:\n\\[\nP(0) = P(1) - 1^{2008} = 0,\n\\]\n\\[\nP(-1) = P(0) - 0^{2008} = 0.\n\\]\nNow consider the polynomial $R(x) = P(x) + P(-x-1)$. Then\n\\[\nR(x) - R(x-1) = \\big(P(x) - P(x-1)\\big) - \\big(P(-x) - P(-x-1)\\big).\n\\]\nSubstituting $-x$ into the identity $P(x) - P(x-1) = x^{2008}$, we have\n\\[\nP(-x) - P(-x-1) = (-x)^{2008} = x^{2008},\n\\]\nbecause the exponent $2008$ is even. Therefore,\n\\[\nR(x) - R(x-1) = x^{2008} - x^{2008} = 0.\n\\]\nA polynomial satisfying $R(x) = R(x-1)$ for all $x$ must be constant. Evaluating at $x = 0$, we obtain\n\\[\nR(x) = R(0) = P(0) + P(-1) = 0 + 0 = 0.\n\\]\nThus, $P(x) + P(-x-1) = 0$ for all $x$. Setting $x = -\\frac{1}{2}$ gives\n\\[\nP\\left(-\\frac{1}{2}\\right) + P\\left(-\\left(-\\frac{1}{2}\\right) - 1\\right) = 0 \\implies 2P\\left(-\\frac{1}{2}\\right) = 0 \\implies P\\left(-\\frac{1}{2}\\right) = 0.\n\\]",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer concludes that the value of the evaluated expression is 0, which directly matches the student's answer of 0."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#4",
+      "solution": "Підставимо $x = 0$ у початкове рівняння:\n$$f(f(0)y) = f(0).$$\nНехай $f(0) = c$. Тоді $f(cy) = c$ для всіх $y \\in \\mathbb{R}$. Якщо $c \\neq 0$, то $cy$ набуває всіх дійсних значень, отже, $f(x) = c$ для всіх $x \\in \\mathbb{R}$. Підставляючи це в початкове рівняння, маємо $c = xc + c \\implies xc = 0$ для всіх $x$, звідки $c = 0$, що суперечить припущенню $c \\neq 0$. Отже, $f(0) = 0$.\n\nОскільки $f(0) = 0 = -0$, $t = 0$ є розв'язком рівняння $f(t) = -t$. За умовою 2 цей розв'язок єдиний, тому:\n$$f(t) = -t \\iff t = 0.$$\n\nРозглянемо два випадки:\n1. Існує $x_0 \\neq 0$ таке, що $f(x_0) = 0$. Тоді, поклавши $x = x_0$ у початкове рівняння, отримаємо:\n$$f(x_0) = x_0 f(y) + f(x_0) \\implies 0 = x_0 f(y).$$\nОскільки $x_0 \\neq 0$, звідси випливає, що $f(y) = 0$ для всіх $y \\in \\mathbb{R}$. Перевірка показує, що функція $f(x) = 0$ задовольняє обидві умови: рівність $0 = 0$ виконується, а рівняння $0 = -t$ має єдиний розв'язок $t = 0$.\n\n2. Для всіх $x \\neq 0$ маємо $f(x) \\neq 0$, тобто $f(x) = 0 \\iff x = 0$.\nПокладемо $x = -1$ у початкове рівняння:\n$$f(f(-1)y - 1) = -f(y) + f(-1).$$\nПідставимо $y = -1$:\n$$f(-f(-1) - 1) = -f(-1) + f(-1) = 0.$$\nОскільки $f(t) = 0 \\iff t = 0$, маємо $-f(-1) - 1 = 0$, тобто $f(-1) = -1$.\n\nТепер покладемо $y = -1$ у початкове рівняння для довільного $x$:\n$$f(x - f(x)) = x f(-1) + f(x) = -x + f(x) = -(x - f(x)).$$\nПозначимо $t = x - f(x)$. Оскільки $f(t) = -t$, а єдиним розв'язком цього рівняння є $t = 0$, отримуємо:\n$$x - f(x) = 0 \\implies f(x) = x \\quad \\text{для всіх } x \\in \\mathbb{R}.$$\nПеревірка: $f(f(x)y + x) = xy + x = x f(y) + f(x)$, і рівняння $t = -t$ має єдиний розв'язок $t = 0$. Отже, $f(x) = x$ є розв'язком.\n\nТаким чином, шуканими функціями є $f(x) = 0$ та $f(x) = x$.",
+      "answer": "f(x) = 0, \\quad f(x) = x",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same two functions as solutions: the identically zero function and the identity function."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#6",
+      "solution": "Let $G = (V, E)$ be the directed graph representing the cities and roads, with $|V| = n = 669$. The condition states that for any two vertices $u, v \\in V$, the induced subgraph $G \\setminus \\{u, v\\}$ is strongly connected.\n\n**Lower Bound:**\nFor any vertex $w \\in V$, its in-degree must satisfy $\\deg^-(w) \\ge 3$. Indeed, if $\\deg^-(w) \\le 2$, let $N^-(w)$ be the set of its in-neighbors. If we choose the vertices to host the carnival to be the vertices in $N^-(w)$ (supplemented by an arbitrary vertex distinct from $w$ if $|N^-(w)| < 2$), then in the remaining graph on $n-2 = 667 \\ge 2$ vertices, $w$ has in-degree $0$. Consequently, no other vertex can reach $w$, contradicting the strong connectivity of the remaining graph. \n\nThus, $\\deg^-(w) \\ge 3$ for every vertex $w \\in V$. Summing over all vertices, the total number of edges $|E|$ satisfies:\n\\[\n|E| = \\sum_{w \\in V} \\deg^-(w) \\ge 3n = 3 \\times 669 = 2007.\n\\]\n\n**Construction:**\nConsider the circulant digraph on vertices $V = \\{0, 1, \\dots, n-1\\}$ with directed edges $i \\to i+1$, $i \\to i+2$, and $i \\to i+3 \\pmod n$ for each $i$. This graph has exactly $3n = 2007$ edges. \n\nBy cyclic symmetry, we may assume without loss of generality that one of the removed vertices is $0$, and the other is $b \\in \\{1, 2, \\dots, n-1\\}$.\n- If $b = 1$, the remaining vertices $2, 3, \\dots, n-1$ contain the directed edges $2 \\to 3 \\to \\dots \\to n-1$ and $(n-1) \\to (n-1)+3 \\equiv 2 \\pmod n$, forming a directed Hamiltonian cycle.\n- If $b = n-1$, the remaining vertices $1, 2, \\dots, n-2$ contain the directed edges $1 \\to 2 \\to \\dots \\to n-2$ and $(n-2) \\to (n-2)+3 \\equiv 1 \\pmod n$, forming a directed Hamiltonian cycle.\n- If $2 \\le b \\le n-2$, the remaining vertices form two non-empty sets $I_1 = \\{1, \\dots, b-1\\}$ and $I_2 = \\{b+1, \\dots, n-1\\}$. We have paths along consecutive vertices $1 \\to 2 \\to \\dots \\to b-1$ and $b+1 \\to b+2 \\to \\dots \\to n-1$, connected by the edges $(b-1) \\to (b-1)+2 = b+1$ and $(n-1) \\to (n-1)+2 \\equiv 1 \\pmod n$. This forms a directed Hamiltonian cycle through all remaining $n-2$ vertices.\n\nIn all cases, the remaining graph contains a directed Hamiltonian cycle, so it is strongly connected. Hence, the minimum number of roads is $2007$.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 2007."
+      }
+    }
+  ]
+}

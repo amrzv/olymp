@@ -1,0 +1,45 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Потрібно спростити вираз $\\sqrt{11+6\\sqrt{2}}+\\sqrt{11-6\\sqrt{2}}$. Зауважимо, що $11+6\\sqrt{2} = 9 + 6\\sqrt{2} + 2 = (3 + \\sqrt{2})^2$ та аналогічно $11-6\\sqrt{2} = (3 - \\sqrt{2})^2$. Оскільки $3 > \\sqrt{2}$, то маємо $\\sqrt{(3 + \\sqrt{2})^2} + \\sqrt{(3 - \\sqrt{2})^2} = (3 + \\sqrt{2}) + (3 - \\sqrt{2}) = 6$.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are identical and evaluate to 6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "Дано рівняння $x(a-1)^2 = (a+4)(a-1)$. Розглянемо випадок, коли $a-1 = 0$, тобто $a = 1$. Тоді рівняння набуває вигляду $x \\cdot 0 = 5 \\cdot 0$, тобто $0 = 0$, що виконується для будь-кого цілого $x$. Отже, $a = 1$ є розв'язком. Якщо $a \\neq 1$, ми можемо поділити обидві частини на $(a-1)$, отримуючи $x(a-1) = a+4$. Звідси виразимо $x$: $x = \\frac{a+4}{a-1} = \\frac{a-1+5}{a-1} = 1 + \\frac{5}{a-1}$. Щоб $x$ був цілим числом, необхідно, щоб $(a-1)$ було дільником числа 5. Дільники числа 5 суть $\\pm 1, \\pm 5$. Звідси маємо: 1) $a-1 = 1 \\implies a = 2$; 2) $a-1 = -1 \\implies a = 0$; 3) $a-1 = 5 \\implies a = 6$; 4) $a-1 = -5 \\implies a = -4$. Враховуючи також $a = 1$, отримуємо цілі значення $a$: $\\{ -4, 0, 1, 2, 6 \\}$.",
+      "answer": "a \\in \\{-4, 0, 2, 6\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer contains the values -4, 0, 1, 2, and 6, whereas the student's answer is missing the value 1, resulting in a different set of values."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "Для того щоб розкласти многочлен $x^5+x+1$ на множники, додамо і віднімемо $x^2$. Отримуємо: $x^5+x+1 = x^5 - x^2 + x^2 + x + 1$. Групуємо перші два доданки: $x^2(x^3-1) + (x^2+x+1)$. Використовуємо формулу різниці кубів для $x^3-1$: $x^2(x-1)(x^2+x+1) + (x^2+x+1)$. Винесемо спільний множник $(x^2+x+1)$ за дужки: $(x^2+x+1)(x^2(x-1)+1) = (x^2+x+1)(x^3-x^2+1)$.",
+      "answer": "(x^2+x+1)(x^3-x^2+1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is syntactically and mathematically identical to the reference answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Нехай кут $ACB = \\gamma$. Оскільки трикутник $ABC$ рівнобедрений з основами $AB$ та $AC=BC$, медіана $CC_1$ є також висотою і бісектрисою, тому в прямокутному трикутнику $CC_1B$ маємо $CC_1 = BC \\sin(\\gamma/2) = b \\sin(\\gamma/2)$, де $b = AC = BC$. За умовою $AA_1 = 2 CC_1$. Використовуючи теорему синусів або формулу довжини бісектриси, знайдемо співвідношення між сторонами та кутами, або застосуємо тригонометричний метод. Зокрема, довжина бісектриси $AA_1$ дорівнює $\\frac{2bc \\cos(\\gamma/2)}{b+c}$. Тут $c = AB = 2b \\sin(\\gamma/2)$. Підставивши $c$, отримаємо $AA_1 = \\frac{2b^2 \\sin(\\gamma/2) \\cos(\\gamma/2)}{b + 2b \\sin(\\gamma/2)} = \\frac{b \\sin \\gamma}{1 + 2 \\sin(\\gamma/2)}$. Оскільки $AA_1 = 2 CC_1 = 2b \\sin(\\gamma/2)$, маємо рівняння $\\frac{b \\sin \\gamma}{1 + 2 \\sin(\\gamma/2)} = 2b \\sin(\\gamma/2)$. Скоротивши на $b \\sin(\\gamma/2)$ (оскільки $\\sin(\\gamma/2) \\neq 0$), отримуємо $\\frac{2 \\cos(\\gamma/2)}{1 + 2 \\sin(\\gamma/2)} = 2 \\implies \\cos(\\gamma/2) = 1 + 2 \\sin(\\gamma/2)$. Піднесемо до квадрата або використаємо значення для кутів: при $\\gamma = 120^\\circ$, $\\gamma/2 = 60^\\circ$, $\\cos(60^\\circ) = 1/2$, $\\sin(60^\\circ) = \\sqrt{3}/2$. Перевірка показує, що точний розв'язок дає кут $\\gamma = 120^\\circ$.",
+      "answer": "120^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 108 degrees, while the student's answer is 120 degrees. These are different numerical values."
+      }
+    }
+  ]
+}

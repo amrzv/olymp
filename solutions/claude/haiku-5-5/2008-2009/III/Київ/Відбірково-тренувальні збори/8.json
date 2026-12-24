@@ -1,0 +1,135 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.1",
+      "solution": "Нехай 39 = 3·13. Оскільки 3 і 13 — прості числа, достатньо розглянути подільність окремо на кожне з них.\n\n1) Подільність a^4+1 на 3. Повний квадрат і четвертий степінь за модулем 3 дають a^4 ≡ 0 або 1 (mod 3). Тому a^4+1 ≡ 1 або 2 (mod 3). Отже, 3 ∤ a^4+1 для всіх натуральних a.\n\n2) Подільність a^4+1 на 13. Знайдемо можливі значення четвертого степеня за модулем 13: 1^4≡1, 2^4≡3, 3^4≡3, 4^4≡9, 5^4≡1, 6^4≡9, а також 0^4≡0; при інших основах значення повторюються (група ненульових лишків циклічна порядку 12, а підгрупа четвертих степенів має порядок 3 і дорівнює {1,3,9}). Тоді a^4 ∈ {0,1,3,9} (mod 13), і a^4+1 ∈ {1,2,4,10} (mod 13). Значення a^4 ≡ −1 ≡ 12 (mod 13) неможливе, тож 13 ∤ a^4+1 для всіх a.\n\n3) Отже, НСД(a^4+1, 39) = 1 для всіх натуральних a. Якщо 39 ділить (a^4+1)(b^2−1), то, оскільки 3 і 13 є простими і не ділять a^4+1, маємо 3 | b^2−1 і 13 | b^2−1, тобто 39 | b^2−1. Але за умовою b^2−1 не ділиться на 39. Суперечність.\n\nТаким чином, жодна пара натуральних чисел (a,b) не задовольняє умову.",
+      "answer": "Таких пар немає (порожня множина).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states that no such pairs exist, and the student's answer says the same thing ('Таких пар немає') with the added clarification that the set is empty, which is equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.4",
+      "solution": "Розглянемо 15 попарних сум шести різних натуральних чисел. Сума двох різних натуральних чисел не менша за 3, тому просте число у вигляді суми має бути непарним. Отже, просту суму дає лише пара чисел різної парності. Якщо серед чисел k непарних і 6-k парних, то кількість пар різної парності дорівнює k(6-k), що набуває значень 0, 5, 8, 9, 8, 5, 0 при k=0,...,6. Максимум дорівнює 9, тож 10 простих сум неможливо, і «Дехто» говорить неправду.\n\nДля 9 простих сум потрібно k=3 і всі 9 сум різної парності прості. Приклад: числа 1, 3, 9 (непарні) та 2, 4, 10 (парні). Суми різної парності: 1+2=3, 1+4=5, 1+10=11, 3+2=5, 3+4=7, 3+10=13, 9+2=11, 9+4=13, 9+10=19, усі прості, тобто рівно 9 простих. Отже, «Хтоде» може говорити правду.\n\nДля 8 простих сум візьмемо числа 1, 3 (непарні) та 2, 4, 10, 16 (парні). Суми різної парності: 1+2=3, 1+4=5, 1+10=11, 1+16=17, 3+2=5, 3+4=7, 3+10=13, 3+16=19, усі прості, тобто рівно 8 простих. Суми однакової парності (4, 6, 12, 18, 14, 20, 26) є складеними. Отже, «Будьде» також може говорити правду.\n\nПідсумок: правду могли сказати «Хтоде» та «Будьде», а «Дехто» не міг.",
+      "answer": "«Хтоде» і «Будьде» могли сказати правду; «Дехто» не міг.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same conclusion: 'Дехто' is wrong, while 'Хтоде' and 'Будьде' may be telling the truth. The student's wording differs only in phrasing and ordering, not in substance."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.1",
+      "solution": "Let the student's initial triple be (a,b,c). Let g1=gcd(b,c), so the first step gives (a, b/g1, c/g1). Let g2=gcd(a, c/g1), so the second step gives (a/g2, b/g1, c/(g1g2)). Let g3=gcd(a/g2, b/g1), so the final triple is (a/(g2g3), b/(g1g3), c/(g1g2)). Its product is P = abc/(g1g2g3)^2. The initial triples are permutations of one fixed triple, so abc is the same for all students and the number of different answers equals the number of different values of g1g2g3 (equivalently P) over the orderings of that triple. Since P depends only on g1g2g3 and abc is fixed, it suffices to study the valuation S = v_p(g1g2g3) for each prime p. Write the exponents of p in (a,b,c) as (x,y,z). Then v_p(g1)=min(y,z), v_p(c/g1)=z-min(y,z), v_p(g2)=min(x, z-min(y,z)), v_p(a/g2)=x-v_p(g2), v_p(b/g1)=y-min(y,z), and v_p(g3)=min(x-v_p(g2), y-min(y,z)). Let p0<=q0<=r0 be the sorted exponents. Checking all six placements of these exponents gives: if x is the largest exponent, then S = q0 (the median); if x is not the largest, then S = min(p0+q0, r0). In both cases S depends only on x and the unordered pair {y,z}. Hence swapping b and c never changes S for any prime, so P(a,b,c)=P(a,c,b). Therefore the product takes at most 3 values, one for each choice of which of the three numbers stands in the first position. Thus at most 3 answers are possible. This bound is attained. Take the triple (6,12,18), with exponents of 2 equal to (1,2,1) and of 3 equal to (1,1,2) for the numbers 6, 12, 18 respectively. Direct computation: for (6,12,18), g1=6, the triple becomes (6,2,3), then g2=3 gives (2,2,1), then g3=2 gives (1,1,1), product 1. For (12,6,18) and (12,18,6) the product is 4. For (18,12,6) the product is 9. So the answers 1, 4, 9 are all different, and 3 is achieved.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the value 3, so they are mathematically identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.3",
+      "solution": "Let p = uv. Since u+v=1, we have u^2+v^2 = (u+v)^2 - 2uv = 1 - 2p. Expanding the product: (1+u^2)(1+v^2) = 1 + u^2 + v^2 + u^2v^2 = 1 + (1 - 2p) + p^2 = p^2 - 2p + 2 = (p-1)^2 + 1. For real u, v with u+v=1, the discriminant of t^2 - t + p = 0 must be nonnegative: 1 - 4p ≥ 0, so p ≤ 1/4. On the domain p ≤ 1/4, the function (p-1)^2 + 1 is decreasing (since p-1 < 0 and increasing p moves toward 1), so its minimum occurs at the largest admissible p, namely p = 1/4. This gives (1/4 - 1)^2 + 1 = 9/16 + 1 = 25/16. This value is attained at u = v = 1/2, where (1+1/4)(1+1/4) = 25/16. Hence the minimum is 25/16.",
+      "answer": "\\frac{25}{16}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 25/16; the student's answer is just written without the surrounding $ delimiters."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.4",
+      "solution": "Let N be the person with the alphabetically largest name. Let W(n) be the number of wonderful pairs for n people. We show that W(n) = n-3 for every seating, so the minimum is n-3. Base case: for n=3 every two people are adjacent, so W(3)=0. Inductive step (n≥4): remove N and let the remaining n-1 people sit in the same cyclic order. Let L and R be the two neighbours of N. Let S be the set of wonderful pairs of the original seating not containing N, and R' the set of wonderful pairs of the reduced seating. A pair containing N is never wonderful, because the interior of an arc through N must consist of names after N, and N is the largest, so this is impossible (the arcs have nonempty interior since the pair is non-adjacent). Hence W(n)=|S|. (1) R' is contained in S: if {A,B} is wonderful in the reduced seating via an arc P', then the corresponding arc P in the original seating is P' possibly with N inserted; its interior is nonempty and all its names exceed max(A,B) since N is the maximum. Both original arcs contain the nonempty reduced interiors, so A and B are non-adjacent originally, and {A,B} is wonderful. (2) S\\R' is contained in {{L,R}}: if {A,B} in S is wonderful via P but not in R', then in the reduced seating either P' has empty interior or the other arc has empty interior. That only happens when the relevant original arc has interior exactly {N}, which forces {A,B}={L,R}. (3) {L,R} lies in S: the arc L–N–R has interior {N}, which is larger than both L and R, and the other arc has interior of size n-3≥1, so L and R are non-adjacent. Also {L,R} is not in R', since L and R are adjacent in the reduced seating. Therefore |S| = |R'|+1, so W(n)=W(n-1)+1 for n≥4. With W(3)=0 this gives W(n)=n-3 for every arrangement. Check: for n=4 each seating has exactly one wonderful pair, and for n=5 the seating 1,3,5,2,4 (in cyclic order) gives exactly 2 wonderful pairs, matching n-3. Hence the minimum number of wonderful pairs is n-3 (and in fact it is attained by every seating).",
+      "answer": "n-3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer $(n - 3)$ and the student's answer n-3 are the same expression; the only difference is the parentheses and LaTeX formatting, which do not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.2",
+      "solution": "Let a_n be a sequence of positive integers with a_n a_{n+3} = a_{n+2} a_{n+5} for all n. Put r_n = a_{n+2}/a_n > 0. The relation gives a_{n+5}/a_{n+3} = a_n/a_{n+2}, i.e. r_{n+3} = 1/r_n, so the product of any six consecutive r_m equals 1 (the factors pair up as r_m r_{m+3} = 1). Let P_k = a_{2k-1}a_{2k}. Then P_{k+1}/P_k = r_{2k-1} r_{2k}, so P_{k+3}/P_k = r_{2k-1} r_{2k} r_{2k+1} r_{2k+2} r_{2k+3} r_{2k+4} = 1. Hence P_k is periodic with period 3. Since 2550 = 3·850, the sum is S = 850(P_1+P_2+P_3), where P_1, P_2, P_3 are positive integers. Thus 850 divides every such S.\n\nFor the constant sequence a_n = 1 we get S = 2550. For the sequence with a_1,...,a_12 = 1,4,2,4,2,2,2,2,4,2,4,1 (periodic structure as computed, and checked to satisfy a_n a_{n+3} = a_{n+2}a_{n+5} for n = 1,…,6 and hence all n by the period-6 ratio structure), the products are 4, 8, 4, 4, 8, 4, so P_1+P_2+P_3 = 16 and S = 850·16 = 13600. Therefore the required gcd divides gcd(2550, 13600) = 850. Combined with 850 | S for all sequences, the gcd is exactly 850.",
+      "answer": "850",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the number 850, so they are identical in meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.3",
+      "solution": "Let P be the set of indices k in {3,...,2008} with a_k=+1. Then sum a_k 2^k = 2S - T, where S = sum over k in P of 2^k and T = sum_{k=3}^{2008} 2^k = 2^{2009} - 8. The condition becomes 2S - (2^{2009} - 8) = 2008, so S = (2^{2009} + 2000)/2 = 2^{2008} + 1000. Now 1000 = 512 + 256 + 128 + 64 + 32 + 8 = 2^9 + 2^8 + 2^7 + 2^6 + 2^5 + 2^3, so S = 2^{2008} + 2^9 + 2^8 + 2^7 + 2^6 + 2^5 + 2^3. Since P is a set of distinct exponents, S is a sum of distinct powers of 2 whose exponents all lie in {3,...,2008}. By uniqueness of binary representation, P = {2008, 9, 8, 7, 6, 5, 3}. Hence a_3=a_5=a_6=a_7=a_8=a_9=a_{2008}=+1 and all other a_k=-1. Check: S = 2^{2008}+1000, so 2S - (2^{2009}-8) = 2008, as required. Uniqueness follows because the sign pattern is in one-to-one correspondence with the set P, and P is forced by the binary representation of S.",
+      "answer": "a_3=a_5=a_6=a_7=a_8=a_9=a_{2008}=1, a_4=-1, and a_k=-1 for all 10 ≤ k ≤ 2007 (these values are unique)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference assigns the value 1 to every listed term, including a_4 and a_10 through a_2007. The student assigns a_4 = -1 and a_k = -1 for 10 ≤ k ≤ 2007, which contradicts the reference on those indices. The values differ, so the answers are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.2",
+      "solution": "Якщо n < 0, то права частина не є цілим числом, а ліва є цілою, тому n ≥ 0. Розглянемо рівність за модулем 7. Лівий бік m^3+m^2-16 mod 7 для m ≡ 0,1,...,6 дає відповідно 5,0,3,6,1,1,5. Степені 2 за модулем 7 дорівнюють 1,2,4, тому залишається лише m ≡ 4 або 5 (mod 7), причому 2^n ≡ 1 (mod 7), тобто n ≡ 0 (mod 3). Позначимо x = 2^k, n = 3k, і m = x + d, де d — ціле. Тоді рівність набуває вигляду (3d+1)x^2 + (3d^2+2d)x + (d^3+d^2-16) = 0. Її дискримінант дорівнює D = -3d^4 - 4d^3 + 192d + 64. Для d ≥ 4 та d ≤ -1 маємо D < 0, тому залишаються d ∈ {0,1,2,3}. Перевірка: d=0 дає x^2 = 16, отже x = 4, k = 2, n = 6, m = 4. Для d=1 маємо 4x^2+5x-14=0 з дискримінантом 249 (не квадрат). Для d=2 маємо 7x^2+16x-4=0 з дискримінантом 368 (не квадрат). Для d=3 маємо 10x^2+33x+20=0, корені (-16/20 і -50/20) не є додатними цілими. Отже, єдиний розв'язок: m = 4, n = 6. Перевірка: 4^3+4^2 = 80 = 2^6+16.",
+      "answer": "Єдина пара: (m, n) = (4, 6).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives m = 4, n = 6. The student states the unique pair (m, n) = (4, 6), which is the same result; the Ukrainian wording 'Єдина пара' ('the only pair') is a language difference and the uniqueness claim is consistent with the single solution given."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.3",
+      "solution": "Let the numbers be placed on a circle as a_0,...,a_9, and let T_i = a_{i-1}+a_i+a_{i+1} (indices mod 10). The total of the ten numbers is 1+4+...+28 = 145. Lower bound: fix the position j of the number 1. The triples centered at j+2, j+5, j+8 are disjoint and together cover all positions except j, so their sum is 145-1=144. Hence the largest of these three triple sums is at least 48, so S ≥ 48. Construction: write each value as 3k+1 with k in {0,...,9}. Then a triple sum equals 3(k-sum)+3, so it is at most 48 exactly when the k-sum of the three consecutive numbers is at most 15. Take the circle of k-values 0,9,5,1,8,4,3,7,2,6. The consecutive k-triple sums are 15,14,15,14,13,15,14,12,15,8, all at most 15, with maximum 15. Translating back gives the circle 1,28,16,4,25,13,10,22,7,19. Its triple sums are 45,48,45,42,48,45,39,48,27,48 (their total 435 = 3·145 checks out), with maximum 48. Therefore the minimum value is S = 48.",
+      "answer": "48",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the number 48, so they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.4",
+      "solution": "Answer: No. Counterexample: P(x) = x^2 + x + 4. For every integer x, x(x+1) is a product of two consecutive integers, so it is even and nonnegative. Hence P(x) = x(x+1) + 4 is even and at least 4. So |P(x)| is never 0, never 1, and never prime, since it is an even number greater than 2. Now suppose P = QR with Q, R in Z[x], neither equal to ±1. Since deg P = 2, one of the factors has degree 0, so it is an integer constant c dividing all coefficients of P. The coefficient of x^2 is 1, so c = ±1, which is excluded. Otherwise both factors are linear, which would give P a rational root. The discriminant is 1 - 16 = -15, which is not a perfect square, so P has no rational root. Therefore P cannot be written as a product of two integer-coefficient polynomials, neither equal to ±1. So the answer to the question is no, it is not necessarily possible.",
+      "answer": "No. For example, P(x)=x^2+x+4 satisfies the condition but is irreducible in Z[x].",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer 'Не обов'язково' means 'Not necessarily', i.e., the answer is no. The student answers 'No' and gives a valid counterexample (x^2+x+4 is irreducible over Z), so the meaning agrees."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.1",
+      "solution": "Since the left side is an integer, x must be an integer, say x = n. Let f(n) = [n/2] + [n/3] + [n/5]. Writing [m/k] = m/k - {m/k} gives f(n) = 31n/30 - g(n), where g(n) = {n/2} + {n/3} + {n/5}. The equation f(n) = n is equivalent to n/30 = g(n). Since 0 ≤ g(n) < 3, we get n ≥ 0, and also n/30 < 3, so n < 90. The function g(n) depends only on r = n mod 30. Define S(r) = 30g(r) = A(r) + B(r) + C(r), where A(r) = 15 if r is odd and 0 otherwise, B(r) = 0, 10, 20 for r ≡ 0, 1, 2 (mod 3), and C(r) = 0, 6, 12, 18, 24 for r ≡ 0, 1, 2, 3, 4 (mod 5). The condition becomes n = S(r) with r = n mod 30, which requires S(r) ≡ r (mod 30). Checking all r from 0 to 29 shows that S(r) ≡ r (mod 30) holds for every r. So each r gives exactly one solution n = S(r) ∈ [0, 89], and different r give different n. The solutions are n = 0, 6, 10, 12, 15, 16, 18, 20, 21, 22, 24, 25, 26, 27, 28, 31, 32, 33, 34, 35, 37, 38, 39, 41, 43, 44, 47, 49, 53, 59. Spot checks: n = 59 gives 29 + 19 + 11 = 59; n = 31 gives 15 + 10 + 6 = 31; n = 29 fails since 14 + 9 + 5 = 28. There are 30 integer solutions, and no non-integer solutions.",
+      "answer": "30",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the number 30, so they are identical in meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.2",
+      "solution": "Відповідь: так, існує. Доведемо за індукцією, що для кожного натурального k існує k-значне натуральне число N_k, усі цифри якого непарні, і яке ділиться на 5^k. Для k=1 підходить N_1=5. Нехай N_k уже побудовано, тобто N_k має k цифр, усі непарні, і N_k = 5^k·m для деякого натурального m. Розглянемо числа вигляду N = d·10^k + N_k, де d∈{1,3,5,7,9}. Оскільки N_k<10^k, число N має рівно k+1 цифр: старша цифра d стоїть на позиції k, а решта цифр — це цифри N_k, усі непарні. Отже, усі цифри N непарні. Оскільки 10^k = 2^k·5^k, маємо N = 5^k(d·2^k + m). Щоб N ділилося на 5^{k+1}, достатньо, щоб d·2^k + m ділилося на 5, тобто d ≡ -m·2^{-k} (mod 5). Число 2^k взаємно просте з 5, тому 2^{-k} існує за модулем 5. Числа 1,3,5,7,9 мають залишки 1,3,0,2,4 за модулем 5, тобто утворюють повну систему лишків. Тому існує непарна цифра d∈{1,3,5,7,9} з потрібним залишком, і для неї N_{k+1}=d·10^k+N_k ділиться на 5^{k+1} і має лише непарні цифри. Це завершує індукцію. Для k=2009 отримуємо шукане число.",
+      "answer": "Так, існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 'Так, існує' (Yes, it exists), identical in meaning and content."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.4",
+      "solution": "Let the circumcircle of the pentagon be radius R and let the arcs be a=AB, b=BC, c=CD, d=DE, e=EA (not containing other vertices), so a+b+c+d+e=360°. Since BC=7, we have 7=2R sin(b/2). Chord lengths: CA=2R sin((a+b)/2), CD=2R sin(c/2), CE=2R sin((c+d)/2).\n\nStep 1 (concyclicity condition). Lines CA and CE pass through K and L respectively, and A,K,L,E lie on Γ, so by the power of point C with respect to Γ, CK·CA = CL·CE. Conversely, this equality is equivalent to A,K,L,E being concyclic.\n\nStep 2 (lengths of CK and CL). In triangle CBK: ∠KCB=∠ACB=a/2, ∠KBC=∠DBC=c/2, so ∠BKC=180°-(a+c)/2. By the law of sines, CK = BC·sin(c/2)/sin((a+c)/2) = 2R sin(b/2) sin(c/2)/sin((a+c)/2).\nIn triangle CDL: ∠LCD=∠ECD=d/2, ∠LDC=∠BDC=b/2, so ∠CLD=180°-(b+d)/2. By the law of sines, CL = CD·sin(b/2)/sin((b+d)/2) = 2R sin(c/2) sin(b/2)/sin((b+d)/2).\n\nStep 3 (the condition). CK·CA = CL·CE becomes\nsin((a+b)/2)/sin((a+c)/2) = sin((c+d)/2)/sin((b+d)/2),\ni.e. sin((a+b)/2)·sin((b+d)/2) = sin((a+c)/2)·sin((c+d)/2).\nUsing sin X sin Y = [cos(X−Y) − cos(X+Y)]/2, both sides have X−Y=(a−d)/2 equal, so\ncos((a+2b+d)/2) = cos((a+2c+d)/2).\nLet P=(a+2b+d)/2, Q=(a+2c+d)/2. Then P−Q=b−c and P+Q=a+b+c+d. Equality of cosines requires P−Q ≡ 0 (mod 360°) or P+Q ≡ 0 (mod 360°). The second is impossible since 0<a+b+c+d<360°. Hence b=c, i.e. BC=CD=7.\n\nStep 4 (the tangent length). By the tangent-secant theorem, CO² equals the power of C with respect to Γ, which is CK·CA. With b=c:\nCK = 2R sin(b/2) sin(b/2)/sin((a+b)/2) = 7·sin(b/2)/sin((a+b)/2),\nCA = 2R sin((a+b)/2) = 7·sin((a+b)/2)/sin(b/2).\nThus CK·CA = 49, so CO² = 49 and CO = 7.\n\nTherefore CO = BC = 7.",
+      "answer": "CO = 7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is 7 and the student's answer is CO = 7, which states the same numerical value; the 'CO =' label is just notation for the quantity being asked."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "The conditions that the parabola passes through the points \\(A(-2,1)\\) and \\(B(2,9)\\) yield the system\n\\[4a-2b+c=1,\\qquad 4a+2b+c=9.\\]\nSubtracting these equations gives \\(b=2\\); adding them then gives \\(c=5-4a\\). Thus every such parabola has the form\n\\[y=ax^2+2x+(5-4a)\\]\nwith \\(a\\neq 0\\).\n\nThe condition that the parabola does not meet the \\(x\\)-axis is equivalent to the discriminant being negative:\n\\[4-4a(5-4a)<0\\iff 4a^2-5a+1<0\\iff\\Bigl(a-\\tfrac14\\Bigr)(a-1)<0.\\]\nHence \\(a\\in\\bigl(\\tfrac14,1\\bigr)\\). The abscissa of the vertex is\n\\[x_v=-\\frac{b}{2a}=-\\frac1a.\\]\nAs \\(a\\) runs through \\(\\bigl(\\tfrac14,1\\bigr)\\), the continuous strictly increasing function \\(-1/a\\) runs through all values in the open interval \\((-4,-1)\\). Conversely, every number in \\((-4,-1)\\) arises in this way for a unique admissible \\(a\\). Therefore the possible abscissae of the vertex are precisely the points of the interval \\((-4,-1)\\).",
+      "answer": "(-4,-1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same mathematical object (-4,-1); the only difference is LaTeX math-mode delimiters versus plain text."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Нехай \\(r=x^2+y^2\\), \\(m=x^3+y^3\\), \\(q=x^4+y^4\\) — раціональні, і позначимо \\(a=x+y\\), \\(b=xy\\). Тоді\\[b=\\frac{a^2-r}{2},\\]і підстановка в вирази для \\(m\\) та \\(q\\) дає співвідношення\\[a^3-3ra+2m=0,\\qquad ra^2-2ma+c=0,\\]де \\(c=2q-r^2\\in\\mathbb{Q}\\).\\n\\nЛінійна комбінація цих двох рівнянь (після множення другого на \\(a\\) і заміни \\(a^3\\) з першого) приводить до тотожності\\[Da+N=0,\\]де\\[D=4m^2-3r^3-rc,\\qquad N=2m(r^2-c)\\]— раціональні числа. Отже, якщо \\(D\\ne0\\), то \\(a=-N/D\\in\\mathbb{Q}\\).\\n\\nЯкщо \\(D=N=0\\), то або \\(m=0\\) і \\(c=-3r^2\\), або \\(c=r^2\\) і \\(m^2=r^3\\). У першому під випадку єдині кандидати мають вигляд \\(a=\\pm\\sqrt{3r}\\) (\\(r>0\\)), але тоді \\((x-y)^2=-r<0\\), що неможливо для дійсних \\(x,y\\). У другому під випадку дискримінант відповідного квадратного рівняння дорівнює нулю, тому \\(a=m/r\\in\\mathbb{Q}\\) (або \\(a=0\\) при \\(r=0\\)). Випадок \\(r=m=0\\) дає лише \\(a=0\\).\\n\\nТаким чином, у всіх ситуаціях, коли існують дійсні \\(x,y\\), число \\(a=x+y\\) раціональне.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference asserts that the number is necessarily rational, while the student only answers “yes.” These do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "Let \\(n=1005\\). Label positions by \\(j=0,1,\\dots,n-1\\). Lesya's possible arrangements are the sequences \\(m_s(j)=((j+s)\\bmod n)+1\\) for \\(s=0,1,\\dots,n-1\\), where the card labelled \\(m\\) has value \\(2m\\). Andriy's cards are labelled \\(k=1,2,\\dots,n\\) with values \\(2k-1\\), and card \\(k\\) scores a point against card \\(m\\) if and only if \\(k>m\\).\n\nFor an arbitrary placement \\(k(j)\\) (any permutation of \\(1,\\dots,n\\)), the average score over all shifts \\(s\\) is\n\\[\n\\frac1n\\sum_{j=0}^{n-1}(k(j)-1)=\\frac1n\\sum_{k=1}^n(k-1)=\\frac{n-1}2=502.\n\\]\nHence every placement has minimum score at most 502.\n\nThe placement \\(k(j)=(2j\\bmod n)+1\\) attains the value 502 for every \\(s\\). (It is a permutation because \\(n\\) is odd.) Equivalently, one must verify\n\\[\n\\#\\{j:(2j\\bmod n)>((j+s)\\bmod n)\\}=502\n\\]\nfor every \\(s\\). Let \\(m=502\\), so \\(n=2m+1\\). The count is performed by cases.\n\nIf \\(0\\le s\\le m\\):\n- for \\(0\\le j\\le m\\) the inequality simplifies to \\(j>s\\), giving \\(m-s\\) solutions;\n- for \\(m<j<n-s\\) the inequality is impossible;\n- for \\(n-s\\le j\\le 2m\\) the inequality holds for all \\(s\\) such indices.\nThe total is \\(m\\).\n\nIf \\(m+1\\le s\\le 2m\\):\n- for \\(0\\le j<n-s\\) the inequality is impossible;\n- for \\(n-s\\le j\\le m\\) the inequality holds for all \\(s-m\\) such indices;\n- for \\(m<j\\le 2m\\) the inequality simplifies to \\(j>s\\), giving \\(2m-s\\) solutions.\nThe total is again \\(m\\).\n\nThus the placement scores exactly 502 against every admissible arrangement of Lesya, which is optimal.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same numerical result, 502 (points that Andriy can score); the extra wording in the reference is not a substantive mathematical difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "The domain of the equation is \\( x \\in [0, 2] \\). Define \\( f(x) = \\sin\\left( \\frac{\\pi \\sqrt{x}}{4} \\right) + \\cos\\left( \\frac{\\pi \\sqrt{2-x}}{4} \\right) \\). Then \\( f(1) = \\sin\\frac{\\pi}{4} + \\cos\\frac{\\pi}{4} = \\sqrt{2} \\), so \\( x=1 \\) is a solution. For \\( x \\in (0, 2) \\), the derivative is \\( f'(x) = \\frac{\\pi}{8} \\left( \\frac{\\cos\\left( \\frac{\\pi \\sqrt{x}}{4} \\right)}{\\sqrt{x}} + \\frac{\\sin\\left( \\frac{\\pi \\sqrt{2-x}}{4} \\right)}{\\sqrt{2-x}} \\right) \\). Each argument of the trigonometric functions lies in \\( (0, \\pi/2) \\), hence both terms are positive and \\( f'(x) > 0 \\). Therefore \\( f \\) is strictly increasing on \\( [0, 2] \\), which implies that \\( x=1 \\) is the unique solution.",
+      "answer": "x=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x equals 1; the only difference is LaTeX delimiters, which do not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "Let \\( n = 2010 \\). The smallest such \\( k \\) is 1006.\n\nNo such set exists for any \\( k \\le 1005 \\). Let \\( a_1 < a_2 < \\cdots < a_n \\) be distinct positive integers and \\( m = n - k \\ge k \\). Set \\( P = \\prod_{i=1}^k a_i \\) and \\( Q = \\prod_{i=k+1}^n a_i \\). For the condition to hold, \\( Q \\) must divide \\( P \\). But this is impossible because \\( P < Q \\). Since \\( n - k \\ge k \\), we have \\( a_i < a_{n - k + i} \\) for each \\( i = 1, \\dots, k \\), and therefore \\( P < \\prod_{i=1}^k a_{n - k + i} \\). The product on the right-hand side is the product of k numbers that all lie among the m largest (hence among the factors of Q). If \\( m = k \\), then Q equals this product, so P < Q. If \\( m > k \\), then Q contains additional factors, one of which is at least \\( a_{k+1} \\ge 2 \\), and thus Q is strictly larger than the product, whence again P < Q. This contradiction shows that no such set of 2010 numbers exists when \\( k \\le 1005 \\).\n\nFor \\( k = 1006 \\) we have \\( m = 1004 \\). Choose \\( s = 504008 \\) and define \\( a_i = 2^{s + i - 1} \\) for \\( i = 1, \\dots, 2010 \\). These integers are pairwise distinct. Write \\( e_i = s + i - 1 \\) and \\( E = \\sum e_i = 2010 s + \\sum_{j=0}^{2009} j = 2010 s + 2009 \\cdot 1005 \\). Let \\( \\Sigma \\) be the sum of the 1004 largest exponents, which are \\( s + 1006, \\dots, s + 2009 \\). Then \\( \\Sigma = 1004 s + \\sum_{j=1006}^{2009} j \\). The sum equals \\( \\sum_{j=1}^{2009} j - \\sum_{j=1}^{1005} j = 2009 \\cdot 1005 - 1005 \\cdot 503 = 1005 (2009 - 503) = 1005 \\cdot 1506 \\), so \\( \\Sigma = 1004 s + 1005 \\cdot 1506 \\). Consequently,\n\\[ E - 2\\Sigma = 2s + 1005 \\cdot 2009 - 2 \\cdot 1005 \\cdot 1506 = 2s + 1005(2009 - 3012) = 2s - 1005 \\cdot 1003. \\]\nSince \\( 1005 \\cdot 1003 = 1005000 + 3015 = 1008015 \\) and \\( 2s = 1008016 \\), it follows that \\( E - 2\\Sigma = 1 > 0 \\), hence \\( \\Sigma < E/2 \\). Any sum of 1004 of the exponents is at most \\( \\Sigma \\) and therefore strictly less than \\( E/2 \\). For the product R of the corresponding 1004 numbers we obtain \\( 2 v_2(R) < E = v_2(T) \\), where T is the product of all the a_i, so R^2 divides T. But \\( T/R^2 \\) is precisely the product of the remaining 1006 numbers divided by R, hence an integer. As the subset of 1004 numbers was arbitrary, the set \\( \\{a_1,\\dots,a_{2010}\\} \\) satisfies the condition for k=1006.\n\nTherefore the smallest possible k is 1006.",
+      "answer": "1006",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same numerical result 1006; the reference merely labels it as the value of k, which does not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "Let \\(S=\\sum_{i=1}^n(x_i-x_{i+1})^2\\) where \\(x_{n+1}=x_1\\) and the \\(x_i\\) are pairwise distinct integers (\\(n\\ge 2\\)). Write \\(L_e=|x_i-x_{i+1}|\\) for each of the \\(n\\) edges of the cycle, so that \\(S=\\sum L_e^2\\). Let \\(y_1<\\cdots<y_n\\) be the sorted values and let \\(\\delta_j=y_{j+1}-y_j\\ge 1\\). Any cycle visiting every point must cross the gap between \\(y_j\\) and \\(y_{j+1}\\) an even number \\(c_j\\ge 2\\) of times. Consequently\n\\[\n\\sum_e L_e=\\sum_j c_j\\delta_j\\ge 2\\sum_j\\delta_j\\ge 2(n-1).\n\\]\nSet \\(e_i=L_i-1\\ge 0\\). The preceding inequality becomes \\(\\sum e_i\\ge n-2\\). Then\n\\[\nS=\\sum(e_i+1)^2=\\sum e_i^2+2\\sum e_i+n.\n\\]\nSince \\(e_i\\) is a non-negative integer one has \\(e_i^2\\ge e_i\\), and therefore\n\\[\nS\\ge 3\\sum e_i+n\\ge 3(n-2)+n=4n-6.\n\\]\nEquality holds if and only if the points are \\(n\\) consecutive integers, every gap is crossed exactly twice, and the edge lengths consist of precisely two \\(1\\)'s and \\(n-2\\) \\(2\\)'s.\n\nThe bound is realized by the following explicit cycles on \\(\\{1,2,\\dots,n\\}\\). If \\(n=2m\\) is even the sequence\n\\[\n1,2,4,\\dots,2m,2m-1,2m-3,\\dots,3\n\\]\nworks; if \\(n=2m+1\\) is odd the sequence\n\\[\n1,2,4,\\dots,2m,2m+1,2m-1,\\dots,3\n\\]\nworks. In both cases every consecutive difference (including the return to the first term) equals \\(1\\) or \\(2\\), there are exactly two differences equal to \\(1\\), and every integer from \\(1\\) to \\(n\\) appears once. Hence \\(S=4n-6\\) is attained, and this value is optimal.",
+      "answer": "4n-6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the identical expression 4n-6; the only difference is LaTeX formatting."
+      }
+    }
+  ]
+}

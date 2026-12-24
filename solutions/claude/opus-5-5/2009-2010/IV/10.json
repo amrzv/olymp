@@ -1,0 +1,65 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "Substitute the two points into $y=ax^2+bx+c$: $4a-2b+c=1$ and $4a+2b+c=9$. Subtracting the first from the second gives $4b=8$, so $b=2$. Then $4a+c=5$, so $c=5-4a$.\n\nThe parabola has no common points with the x-axis exactly when $D=b^2-4ac<0$. Here\n$$D=4-4a(5-4a)=4(4a^2-5a+1)=4(4a-1)(a-1).$$\nSo $D<0$ if and only if $\\frac14<a<1$. These values automatically satisfy $a\\neq 0$, and they make the parabola lie above the axis, consistent with $y(-2)=1>0$.\n\nThe abscissa of the vertex is $x_0=-\\frac{b}{2a}=-\\frac1a$. As $a$ runs over $(\\frac14,1)$, $\\frac1a$ takes every value in $(1,4)$. Hence $x_0$ takes every value in $(-4,-1)$. Each such $x_0$ comes from $a=-\\frac1{x_0}$, $b=2$, $c=5-4a$.\n\nThe endpoints are excluded because the parabola then touches the axis:\n- $a=\\frac14$ gives $y=(\\frac x2+2)^2$, which touches at $x=-4$;\n- $a=1$ gives $y=(x+1)^2$, which touches at $x=-1$.\n\nAnswer: $-4<x_0<-1$.",
+      "answer": "$x_0\\in(-4,\\,-1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same open interval (-4, -1). The student simply writes it as a membership condition on x_0."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Let $s=x+y$ and $p=xy$. Put $A=x^2+y^2$, $B=x^3+y^3$, $C=x^4+y^4$; all three are rational.\n\n1) We have $C=(x^2+y^2)^2-2x^2y^2=A^2-2p^2$. Hence $p^2=\\frac{A^2-C}{2}\\in\\mathbb{Q}$.\n\n2) Also $s^2=A+2p$, so $s^2-3p=A-p$. Therefore $B=s^3-3sp=s(s^2-3p)=s(A-p)$.\n\n3) Squaring gives\n$B^2=s^2(A-p)^2=(A+2p)(A^2-2Ap+p^2)=A^3-3Ap^2+2p^3$.\nSo $2p\\cdot p^2=B^2-A^3+3Ap^2$ is rational.\n- If $p\\neq 0$, then $p^2$ is a nonzero rational, so $p=\\frac{B^2-A^3+3Ap^2}{2p^2}\\in\\mathbb{Q}$.\n- If $p=0$, then $p$ is rational trivially.\nIn both cases $p\\in\\mathbb{Q}$.\n\n4) If $A\\neq p$, then from $B=s(A-p)$ we get $s=\\frac{B}{A-p}\\in\\mathbb{Q}$.\nIf $A=p$, then $x^2-xy+y^2=0$. Since $x^2-xy+y^2=(x-\\tfrac{y}{2})^2+\\tfrac34y^2$ for real numbers, this forces $x=y=0$, so $s=0\\in\\mathbb{Q}$.\n\nThus $x+y$ is always rational.",
+      "answer": "Yes, $x+y$ is necessarily rational.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the number is necessarily rational. The student says x+y is necessarily rational, which is the same claim stated in English, presumably about the same number."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "Let n = 1005. Andriy's card 2j-1 beats Lesya's card 2m exactly when j > m. So Andriy's card 2j-1 beats exactly j-1 of Lesya's cards.\n\n**Upper bound.** Lesya has n possible arrangements, the n cyclic shifts. Over all these shifts, each position meets each of Lesya's cards exactly once. Hence, for any placement of Andriy's cards, the total of his points over all n shifts is \\sum_{j=1}^{1005}(j-1) = 1005\\cdot 502. So for some shift he gets at most 502 points.\n\n**Construction.** Andriy lays out, from left to right: 1, 5, 9, ..., 2009, 3, 7, ..., 2007. This is 503 + 502 = 1005 cards.\n\nNumber the positions p = 0, ..., n-1. At position p, Andriy's card is 2y+1 with y = 2p mod n. For a shift s, Lesya's card at position p is 2x+2 with x = (p+s) mod n. Andriy wins at p iff 2y+1 > 2x+2, i.e. iff y > x.\n\nSince y ≡ 2(x-s), we have y = (2x+c) mod n with c = (-2s) mod n ∈ {0, ..., n-1}. As p runs over all positions, x runs over {0, ..., n-1}. So we must count the x with (2x+c) mod n > x.\n\n- **Case c = 0.** For x ≤ 502, y = 2x, which beats x iff x ≥ 1; this gives 502 wins. For x ≥ 503, y = 2x - n < x, so there are no wins. Total: 502.\n- **Case c ≥ 1.**\n  - If 2x + c < n, then y = 2x + c > x, so Andriy always wins. This gives \\lfloor (n-c+1)/2 \\rfloor values of x.\n  - If n ≤ 2x + c < 2n, then y = 2x + c - n > x iff x ≥ n-c+1. This gives \\lfloor (2n-c-1)/2 \\rfloor - (n-c) = \\lfloor (c-1)/2 \\rfloor values of x.\n  - If 2x + c ≥ 2n, then y = 2x + c - 2n ≤ x - 1, so there are no wins.\n  - Total: \\lfloor (n-c+1)/2 \\rfloor + \\lfloor (c-1)/2 \\rfloor. Since n is odd, this equals (n-1)/2 = 502 for both parities of c.\n\nThus Andriy obtains exactly 502 points for every arrangement of Lesya's cards. For example, with Lesya's 20, 22, ..., 2010, 2, ..., 18 he wins 493 + 9 = 502 times.\n\nTherefore the maximum number of points Andriy can guarantee is 502.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says Andriy can score 502 points, and the student's answer is 502. These are the same value."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "Domain: we need x ≥ 0 and 2 − x ≥ 0, so 0 ≤ x ≤ 2.\n\nOn this interval both √x and √(2−x) lie in [0, √2]. Hence both angles π√x/4 and π√(2−x)/4 lie in [0, π√2/4]. Since π√2/4 < π/2, both angles lie in [0, π/2).\n\nConsider f(x) = sin(π√x/4) + cos(π√(2−x)/4).\n\n1) As x increases, √x increases. Sine is increasing on [0, π/2), so sin(π√x/4) is strictly increasing.\n\n2) As x increases, √(2−x) decreases. Cosine is decreasing on [0, π/2), so cos(π√(2−x)/4) is strictly increasing.\n\nTherefore f is strictly increasing on [0, 2], and the equation f(x) = √2 has at most one root.\n\nCheck x = 1: f(1) = sin(π/4) + cos(π/4) = √2/2 + √2/2 = √2. So x = 1 is a root, and by monotonicity it is the only one.\n\nAnswer: x = 1.",
+      "answer": "x = 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state x = 1; the only difference is LaTeX formatting, so they are the same result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "**Lower bound: $k \\ge 1006$.** Order the numbers as $a_1<a_2<\\dots<a_{2010}$ and suppose $k\\le 1005$. Then $2010-k\\ge k$, so the remaining numbers include $a_{k+1},\\dots,a_{2k}$. Since $a_{k+i}>a_i$ for $i=1,\\dots,k$, and every number is at least $1$,\n$$a_1a_2\\cdots a_k \\;<\\; a_{k+1}\\cdots a_{2k} \\;\\le\\; a_{k+1}\\cdots a_{2010}.$$\nA positive integer cannot be divisible by a strictly larger positive integer. So the product of the $k$ smallest numbers is not divisible by the product of the rest. Hence $k\\le 1005$ is impossible, and $k\\ge 1006$.\n\n**Construction for $k=1006$.** Take distinct primes $p_1,\\dots,p_{2010}$, let $P=p_1p_2\\cdots p_{2010}$, and set $a_i=P/p_i$. These $2010$ natural numbers are pairwise distinct.\n\nLet $S$ be any set of $1006$ indices and $T$ its complement, which has $1004$ indices. Only the primes $p_j$ divide the numbers $a_i$, so it suffices to compare exponents of each $p_j$:\n- $p_j$ divides $a_i$ exactly once when $i\\ne j$, and does not divide $a_j$.\n- So the exponent of $p_j$ in $\\prod_{i\\in S}a_i$ is $|S\\setminus\\{j\\}|\\ge 1005$.\n- The exponent of $p_j$ in $\\prod_{i\\in T}a_i$ is $|T\\setminus\\{j\\}|\\le 1004$.\n\nSince $1005>1004$ for every prime $p_j$, the product of any $1006$ of the numbers is divisible by the product of the remaining $1004$.\n\nTherefore the smallest such $k$ is $1006$.",
+      "answer": "1006",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer of 1006 gives the same value as the reference answer k=1006."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "Let $S$ be the given cyclic sum. Assume $n\\ge 2$; for $n=1$ the sum is trivially $0$.\n\n**Lower bound.** Let $m=\\min x_i$ and $M=\\max x_i$. The $x_i$ are $n$ pairwise distinct integers, so $M-m\\ge n-1$.\n\nThe positions of $m$ and $M$ split the cycle into two arcs, each running from $m$ to $M$. Together the two arcs contain all $n$ edges of the cycle.\n\nOn each arc the signed differences $d$ telescope to $M-m$. Hence $\\sum_{\\text{arc}}|d|\\ge M-m$.\n\nEvery difference $d=x_i-x_{i+1}$ is a nonzero integer, because neighbouring numbers are distinct. For any nonzero integer $d$,\n$(|d|-1)(|d|-2)\\ge 0$, i.e. $d^2\\ge 3|d|-2$.\n\nSumming this over all $n$ edges gives\n$S\\ge 3\\sum|d|-2n\\ge 3\\cdot 2(M-m)-2n\\ge 6(n-1)-2n=4n-6.$\n\n**Construction.** Arrange the numbers $1,2,\\dots,n$ around the cycle as follows: first all odd numbers in increasing order, then all even numbers in decreasing order. For example, $1,3,5,\\dots,6,4,2$.\n\n- The two edges $1\\!-\\!2$ and $(n-1)\\!-\\!n$ have difference $1$.\n- The remaining $n-2$ edges have difference $2$.\n\nSo $S=2\\cdot1+4(n-2)=4n-6$.\n\nChecks: for $n=4$, the order $1,3,4,2$ gives $4+1+4+1=10$. For $n=2$, $S=2(x_1-x_2)^2\\ge 2$.\n\nTherefore the minimum value is $4n-6$.",
+      "answer": "$4n-6$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same expression, 4n-6, so they are identical."
+      }
+    }
+  ]
+}

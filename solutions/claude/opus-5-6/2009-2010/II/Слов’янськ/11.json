@@ -1,0 +1,35 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "Область допустимих значень: $x\\ne 0$. На ній множник $\\left|\\frac{x-5}{x}\\right|\\ge 0$, причому він дорівнює нулю лише при $x=5$.\n\n1) Нехай $x=5$. Тоді ліва частина дорівнює $0\\cdot(25-5-12)=0$, і нерівність $0\\le 0$ виконується. Отже, $x=5$ є розв’язком.\n\n2) Нехай $x\\ne 5$ і $x\\ne 0$. Тоді $\\left|\\frac{x-5}{x}\\right|>0$. Поділивши на цей додатний множник, дістанемо рівносильну нерівність\n$$x^2-x-12\\le 0\\iff (x+3)(x-4)\\le 0\\iff -3\\le x\\le 4.$$\nЗ урахуванням умови $x\\ne 0$ маємо $x\\in[-3;0)\\cup(0;4]$. Число $5$ до цієї множини не входить, тому умова $x\\ne 5$ нічого не змінює.\n\nОб’єднуючи обидва випадки, отримуємо $x\\in[-3;0)\\cup(0;4]\\cup\\{5\\}$.",
+      "answer": "$x\\in[-3;0)\\cup(0;4]\\cup\\{5\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the identical set [-3;0) ∪ (0;4] ∪ {5}, with the same endpoints, exclusions, and isolated point."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "We solve over the real numbers. Move everything to one side and use $1=\\sin^2 y+\\cos^2 y$: $$x^4-2x^2\\sin y+1=(x^2-\\sin y)^2+\\cos^2 y=0.$$ A sum of two squares of real numbers is zero only if both squares are zero, so $\\cos y=0$ and $x^2=\\sin y$. From $\\cos y=0$ we get $\\sin y=\\pm1$. Since $\\sin y=x^2\\ge 0$, only $\\sin y=1$ is possible, and then $x^2=1$. Hence $x=\\pm1$ and $y=\\frac{\\pi}{2}+2\\pi n$, $n\\in\\mathbb{Z}$. Check: for these values the left side is $1+1=2$ and the right side is $2\\cdot1\\cdot1=2$, so all these pairs are solutions, with the sign of $x$ and the integer $n$ chosen independently.",
+      "answer": "$x=\\pm 1,\\quad y=\\frac{\\pi}{2}+2\\pi n,\\ n\\in\\mathbb{Z}$ (any choice of sign with any integer $n$)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give x = 1 or x = -1, each paired with y = π/2 + 2πk for any integer k. The student's ± notation with independent choice of sign and integer denotes the same solution set; only the parameter name differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Substitute $t = 2x+1$, so $x = \\frac{t-1}{2}$. As $x$ runs over all real numbers, so does $t$, hence $f$ is determined for every real argument: $$f(t) = 4\\left(\\frac{t-1}{2}\\right)^2 + 14\\cdot\\frac{t-1}{2} = (t-1)^2 + 7(t-1) = (t-1)(t+6).$$ Check: $f(2x+1) = 2x(2x+7) = 4x^2+14x$, as required. Therefore $f(x)=0$ exactly when $x=1$ or $x=-6$. Both roots are real, and their sum is $1+(-6) = -5$.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer -5; the only difference is LaTeX formatting."
+      }
+    }
+  ]
+}

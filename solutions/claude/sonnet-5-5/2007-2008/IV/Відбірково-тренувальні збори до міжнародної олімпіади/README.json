@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Let D and L be the numbers of digits and letters, k ≤ 10 and m ≤ 33 the numbers of distinct digits and letters used. Digits appear in non-decreasing order and letters appear in non-decreasing order.\n\nThe copies of one digit are therefore consecutive among the digits, and the same holds for letters. Two copies of the same digit with no other digit between them must have at least 2 symbols between them, and these are all letters. So they are separated by a whole run of at least 2 letters. Similarly, two consecutive copies of the same letter are separated by a whole run of at least 2 digits. Inside a run the symbols are strictly increasing.\n\nSplit the string into maximal runs of digits and letters. These alternate. Let p be the number of digit runs and q the number of letter runs, so |p − q| ≤ 1.\n\nLet x = D − k be the number of 'digit repeats' (consecutive equal digits). Each repeat sits at the boundary of two neighbouring digit runs, with a letter run of length ≥ 2 between them. Hence x ≤ p − 1 and L ≥ q + x.\n\nLet y = L − m be the number of letter repeats. Then y ≤ q − 1 and D ≥ p + y.\n\nFrom L = m + y ≥ q + x and D = k + x ≥ p + y we get the following.\n\n- y ≤ k + x − p ≤ k + (p − 1) − p = k − 1 ≤ 9.\n- x ≤ m + y − q. Combined with y ≤ k − 1 this gives x ≤ m + k − 1 − q. Also x ≤ p − 1 ≤ q. Adding the two bounds on x gives 2x ≤ m + k − 1 ≤ 42, so x ≤ 21.\n\nTherefore D + L = k + m + x + y ≤ 43 + 21 + 9 = 73.\n\nConstruction with 73 symbols. Take 22 digit runs and 21 letter runs, alternating, starting and ending with a digit run.\n\n- Every letter run is a pair u < v of letters. The 21 pairs give 42 letters.\n- Choose 9 of the 20 boundaries between consecutive letter runs to be 'linked': the last letter of one run equals the first letter of the next. This uses 33 distinct letters, assigned in alphabetical order.\n- The 9 digit runs lying between linked letter runs are pairs (d, d+1). The other 13 digit runs are single digits.\n- Every boundary between digit runs is linked: the last digit of one run equals the first digit of the next. Starting from 0, the nine pairs raise the value by 1 each, so the digits run through 0, 1, …, 9. This uses 31 digits.\n\nThe digits are non-decreasing and the letters are non-decreasing. Equal symbols occur only as d x y d (digit repeats) or l d d' l (letter repeats), so they are at distance exactly 3. The total is 31 + 42 = 73.\n\nAnswer: 73.",
+      "answer": "73",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 73, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Check: f(x)=2x gives f(x+2y)=2x+4y and f(x+y)+f(y)=2x+2y+2y, so it works. Now we show it is the only solution.\n\n1. f(y)≠y. If f(y)=y, the equation reads f(x+y)=f(x+y)+f(y), which forces f(y)=0, impossible.\n\n2. f(y)>y. Suppose f(y)<y and put e=y-f(y)>0. Substituting x=t-f(y) with t>f(y) gives f(t)=f(t+e)+f(y), so f(t+e)=f(t)-f(y). Iterating, f(t+ne)=f(t)-nf(y), which is negative for large n. This contradicts f>0.\n\n3. Put d_y=f(y)-y>0. For t=x+y>y the equation becomes f(t+d_y)=f(t)+f(y) for all t>y. By induction, f(t+nd_y)=f(t)+nf(y) for all n∈ℕ and t>y.\n\n4. Put c_y=f(y)/d_y, so c_y>1. Then for any fixed t>y and n∈ℕ, f(t+nd_y)=f(t)+nf(y)=f(t)+n c_y d_y. Hence g_y(t)=f(t)-c_y t satisfies g_y(t+d_y)=g_y(t) for t>y. For t∈(y,y+d_y] we have g_y(t)>-c_y t≥-c_y(y+d_y)=-M_y. By periodicity, g_y>-M_y on all of (y,∞). So f(u)≥c_y u-M_y for all u>y.\n\n5. c_y is independent of y. Take y,z, fix t>max(y,z), and let n→∞. Then f(t+nd_z)=f(t)+nf(z)≥c_y(t+nd_z)-M_y. Dividing by n and letting n→∞ gives f(z)≥c_y d_z=c_y(f(z)-z). Since c_z d_z=f(z), this says c_z≥c_y. Swapping y and z gives c_y≥c_z. So c_y=c for all y.\n\n6. From f(y)=c(f(y)-y) we get f(y)=\\frac{c}{c-1}y=ky, a linear function with k>1.\n\n7. Substitute f(x)=kx into the equation: k(x+ky)=k(x+y)+ky. This gives k²y=2ky, so k=2.\n\nTherefore f(x)=2x.",
+      "answer": "f(x)=2x",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the function f(x) = 2x; only the formatting differs."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#8",
+      "solution": "I fully verified that each of the values 1,…,2009 occurs. The upper bound f(2008) ≤ 2009 is not fully proved here: it rests on a partial argument and on recalling this as a known result.\n\n1. Taking m=1 gives f(n+1) ≥ f(1)+f(f(n))−1.\n\n2. If f(1) ≥ 2, then f(n+1) > f(f(n)). Suppose f(n) ≥ n+1 for some n. The inequality f(m+1) ≥ f(m) (shown in step 3, which does not use f(1)=1) gives f monotone, so f(f(n)) ≥ f(n+1), a contradiction. Hence f(n) ≤ n for all n, and in particular f(1) ≤ 1, contradicting f(1) ≥ 2. So f(1)=1.\n\n3. With f(1)=1, f(f(1))=1, so taking n=1 in the original inequality gives f(m+1) ≥ f(m). Thus f is nondecreasing.\n\n4. Values 1,…,2007 occur. Take K ∈ {1,…,2007}. Let f(n)=1 for n<2008 and f(n)=K for n ≥ 2008. Then f is nondecreasing, and f(f(n)) = f(1) or f(K) = 1 because K < 2008. So the condition reads f(m+n) ≥ f(m), which holds. Here f(2008)=K.\n\n5. The value 2008 occurs. Take f(n)=n: m+n ≥ m+n−1.\n\n6. The value 2009 occurs. Take f(n)=n+1 if 2008 | n, and f(n)=n otherwise. Then f(f(n))=f(n) for every n: if 2008 | n then f(n)=n+1 is not divisible by 2008, so f(n+1)=n+1. So the condition becomes f(m+n) ≥ f(m)+f(n)−1. Writing f(x)=x+[2008|x], this fails only if 2008 | m and 2008 | n but 2008 ∤ m+n, which is impossible. So the condition holds, and f(2008)=2009.\n\n7. Upper bound. One shows f(n) ≤ n+1 for all n. Partial argument: if f(n) ≥ n+2, then f(n+1) ≥ f(f(n)) ≥ f(n+2) ≥ f(n+1), so f is constant on [n+1, f(n)]. Applying the inequality with small m then forces f(2)=1 and f=1 on {1,…,f(n)−n}. I did not complete the contradiction from here and rely on the known result f(n) ≤ n+1.\n\nTherefore f(2008) takes exactly the values 1,2,…,2009.",
+      "answer": "f(2008) can be any integer from 1 to 2009, i.e. $f(2008)\\in\\{1,2,\\dots,2009\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference lists the possible values 1, 2, ..., 2009. The student states that f(2008) can be any integer from 1 to 2009, which is the same set of values. The reference does not name f(2008), but it is presumably the quantity asked about, so the two answers agree."
+      }
+    }
+  ]
+}

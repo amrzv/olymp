@@ -1,0 +1,65 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/11.md#1",
+      "solution": "From the first equation, $y=-(x+z)$. Substituting into the second: $y(x+z)+axz=-(x+z)^2+axz=0$, i.e.\n$$x^2+(2-a)xz+z^2=0.\\quad (*)$$\nEach pair $(x,z)$ satisfying $(*)$ gives exactly one solution $(x,\\,-(x+z),\\,z)$ of the system, and $(0,0,0)$ is always a solution. So the system has a unique solution iff $(*)$ has only the solution $x=z=0$.\n\nIf $z=0$, then $(*)$ gives $x=0$. If $z\\neq 0$, put $t=x/z$; then $(*)$ becomes $t^2+(2-a)t+1=0$, with discriminant $D=(2-a)^2-4=a(a-4)$.\n\n- If $D\\ge 0$ (i.e. $a\\le 0$ or $a\\ge 4$), there is a real root $t_0$, and $(t_0z,\\,-(t_0+1)z,\\,z)$ is a solution for every real $z$, so there are infinitely many solutions.\n- If $D<0$ (i.e. $0<a<4$), there is no real $t$, so $(*)$ has only $x=z=0$, hence $y=0$, and the system has the single solution $(0,0,0)$.\n\nTherefore the system has a unique solution exactly when $0<a<4$.",
+      "answer": "$0<a<4$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The open interval a \\in (0,4) is exactly the same set as 0<a<4."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#2",
+      "solution": "M is the set of all positive divisors of 48, so $d\\mapsto 48/d$ is a bijection of M onto itself. For a 4-element subset $A=\\{a,b,c,d\\}$ let $A'=\\{48/a,48/b,48/c,48/d\\}$. Then $A'$ is again a 4-element subset of M, $(A')'=A$, and $P(A)\\cdot P(A')=48^4=2304^2$, where $P$ denotes the product of the elements.\n\nHence $A\\mapsto A'$ is a bijection between the 4-subsets with $P<2304$ and those with $P>2304$. Let $k$ be the number of subsets in each of these two classes.\n\nSince $2009<2304$, every subset with $P<2009$ has $P<2304$, so there are at most $k$ such subsets. Every subset with $P>2304$ has $P>2009$, and in addition there exist subsets with $P=2304>2009$, e.g. $\\{1,2,24,48\\}$. So there are at least $k+1$ subsets with $P>2009$. Therefore the subsets with product greater than 2009 are more numerous.\n\nExact counts. $P=2304=2^8\\cdot 3^2$ requires two elements from $\\{1,2,4,8,16\\}$ and two from $\\{3,6,12,24,48\\}$ with total exponent of 2 equal to 8. The number of pairs of distinct exponents from $\\{0,1,2,3,4\\}$ with sum $s=1,\\dots,7$ is $1,1,2,2,2,1,1$, which gives $1\\cdot1+1\\cdot1+2\\cdot2+2\\cdot2+2\\cdot2+1\\cdot1+1\\cdot1=16$ subsets with $P=2304$. So $k=(210-16)/2=97$.\n\nNo product lies strictly between 2009 and 2304: a product has the form $2^a3^b$ with $b\\le 4$, and the only such number in that interval is $2048=2^{11}$, while the largest product of four powers of 2 from M is $2\\cdot4\\cdot8\\cdot16=1024$. Also $2009=7^2\\cdot 41$ is never a product. Thus 97 subsets have product less than 2009 and $97+16=113$ have product greater than 2009.",
+      "answer": "There are more subsets whose product of elements is greater than 2009 (113 subsets versus 97 with product less than 2009).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that there are more sets whose product of elements is greater than 2009. The student's extra counts (113 vs 97) do not contradict the reference conclusion."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#4",
+      "solution": "Answer: only $P(x)\\equiv 0$ (it obviously satisfies the condition). Note that I solve the equation exactly as stated, $2P(t)+2P(xy+yz+zx)=P(x^2+y^2+z^2)$.\n\nProof. For every positive integer $k$ take\n$x=9k^2-1,\\ y=6k+1,\\ z=x+y=9k^2+6k,\\ t=9k^2+3k+1.$\nA direct expansion gives $x^2+xy+y^2=81k^4+54k^3+27k^2+6k+1=t^2$, hence $x^2+y^2+z^2=2(x^2+xy+y^2)=2t^2$.\nMoreover $x-y=9k^2-6k-2>0$, $t-x=3k+2>0$, $z-t=3k-1>0$, so $y<x<t<z$ are pairwise distinct positive integers.\nIf a prime $p$ divided all four numbers, then $p\\mid t-x=3k+2$ and $p\\mid y=6k+1$, so $p\\mid 2(3k+2)-(6k+1)=3$, which is impossible because $y\\equiv 1\\pmod 3$. Thus $\\gcd(x,y,z,t)=1$ and the quadruple is admissible for every $k$.\n\nFor these quadruples $xy+yz+zx=xy+(x+y)^2=t^2+2xy$. Put $T(k)=9k^2+3k+1$ and $Q(k)=T(k)^2+2(9k^2-1)(6k+1)=81k^4+162k^3+45k^2-6k-1$. The condition gives\n$2P(T(k))+2P(Q(k))=P(2T(k)^2)$ for all $k\\in\\mathbb N$.\nBoth sides are polynomials in $k$ that coincide at infinitely many points, so this is an identity in $k$.\n\nSuppose $P\\not\\equiv 0$, with $\\deg P=d$ and leading coefficient $c\\ne 0$.\n\nIf $d=0$: $4c=c$, so $c=0$, a contradiction.\n\nIf $d\\ge 1$: $P(T(k))$ has degree $2d<4d$, $P(Q(k))$ has leading term $c\\cdot 81^d k^{4d}$, and $P(2T(k)^2)$ has leading term $c\\cdot 162^d k^{4d}$. Comparing coefficients of $k^{4d}$ gives $2\\cdot 81^d=162^d$, i.e. $2^d=2$, so $d=1$. Then $P(u)=cu+e$ and the identity becomes\n$2c\\,(T+Q-T^2)+3e=2c\\,(108k^3+27k^2-9k-1)+3e\\equiv 0,$\nwhence $c=0$, a contradiction.\n\nTherefore $P\\equiv 0$.",
+      "answer": "$P(x)\\equiv 0$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference lists three solutions: P(x)=x, P(x)=0, and P(x)=-2. The student gives only P(x)=0, missing two solutions."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#5",
+      "solution": "We solve over the real numbers.\n\n1) Subtract 1 from both sides of the first equation: x^3 - 1 = 2y^3 + y - 3, i.e. (x-1)(x^2+x+1) = (y-1)(2y^2+2y+3). Since x^2+x+1 > 0 and 2y^2+2y+3 > 0 for all real x, y (negative discriminants), the numbers x-1 and y-1 have the same sign (or are both zero). In the same way, the second and third equations show that y-1 and z-1, and z-1 and x-1, have the same sign. Hence x-1, y-1, z-1 are all positive, all negative, or all zero.\n\n2) Add the three equations: x^3+y^3+z^3 = 2(x^3+y^3+z^3) + (x+y+z) - 6, i.e. (x^3+x-2) + (y^3+y-2) + (z^3+z-2) = 0. Since t^3+t-2 = (t-1)(t^2+t+2) and t^2+t+2 > 0, this reads (x-1)(x^2+x+2) + (y-1)(y^2+y+2) + (z-1)(z^2+z+2) = 0.\n\nBy step 1 the three summands have the same sign, so their sum can be zero only if each is zero. Therefore x = y = z = 1.\n\n3) Check: 1 = 2 + 1 - 2 holds in each equation.\n\nAnswer: (x, y, z) = (1, 1, 1).",
+      "answer": "x = y = z = 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state x = y = z = 1; they are identical apart from LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#6",
+      "solution": "Let $k=|m|$; as $m$ runs over the integers, $k$ runs over all non-negative integers. The condition is therefore equivalent to: for every integer $n$ and every integer $k\\ge 0$,\n$$f(n(k+2))-f(n(k+1))=f(n(k+1))-f(nk).$$\nSo for each fixed $n$ the sequence $f(0),f(n),f(2n),\\dots$ is an arithmetic progression, i.e. $f(nk)=f(0)+k\\,(f(n)-f(0))$ for all $k\\ge 0$.\n\nNecessity. Take $n=1$: $f(k)=f(0)+k(f(1)-f(0))$ for $k\\ge 0$. Take $n=-1$: $f(-k)=f(0)+k(f(-1)-f(0))$ for $k\\ge 0$. Put $c=f(0)$, $a=f(1)-f(0)$, $b=f(0)-f(-1)$ (all integers). Then $f(x)=ax+c$ for $x\\ge 0$ and $f(x)=bx+c$ for $x\\le 0$.\n\nSufficiency. Let $a,b,c$ be any integers and define $f$ as above. If $n\\ge 0$, then $nk,\\ n(k+1),\\ n(k+2)\\ge 0$ and $f(nk)+f(n(k+2))=ank+c+an(k+2)+c=2(an(k+1)+c)=2f(n(k+1))$. If $n<0$, then $nk,\\ n(k+1),\\ n(k+2)\\le 0$ and, since $f(x)=bx+c$ for all $x\\le 0$ (including $x=0$), $f(nk)+f(n(k+2))=bnk+c+bn(k+2)+c=2(bn(k+1)+c)=2f(n(k+1))$.\n\nHence the solutions are exactly the functions $f(x)=ax+c$ for $x\\ge 0$, $f(x)=bx+c$ for $x<0$, with arbitrary integers $a,b,c$.",
+      "answer": "$f(x)=\\begin{cases} ax+c, & x\\ge 0,\\\\ bx+c, & x<0,\\end{cases}$ where $a,b,c$ are arbitrary integers.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same family: a linear function with one integer slope on the positive integers, another integer slope on the negative integers, and a common integer constant term. The student only renames the parameters and explicitly includes x=0, where both formulas give the shared constant, consistent with the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#8",
+      "solution": "Розглянемо граф: вершини — міста, ребра — дороги (граф простий, зв'язний, степінь кожної вершини не менший за $m$). Обійти всі міста, побувавши в кожному рівно один раз, означає знайти гамільтонів шлях.\n\n**Оцінка.** Нехай міст $n\\le 2m+1$. Покажемо, що гамільтонів шлях існує. Візьмемо найдовший простий шлях $P=v_0v_1\\dots v_k$ і припустимо, що він містить не всі вершини: $k+1\\le n-1\\le 2m$, тобто $k\\le 2m-1$. Усі сусіди $v_0$ та $v_k$ лежать на $P$ (інакше шлях можна подовжити). Покладемо $A=\\{i\\in\\{0,\\dots,k-1\\}: v_0v_{i+1}\\text{ — ребро}\\}$, $B=\\{i\\in\\{0,\\dots,k-1\\}: v_iv_k\\text{ — ребро}\\}$. Тоді $|A|=\\deg v_0\\ge m$, $|B|=\\deg v_k\\ge m$, отже $|A|+|B|\\ge 2m>k$. Обидві множини лежать у $k$-елементній множині, тому існує $i\\in A\\cap B$. Тоді $v_0v_1\\dots v_iv_kv_{k-1}\\dots v_{i+1}v_0$ — цикл, що проходить через усі $k+1$ вершин шляху $P$. Оскільки граф зв'язний і поза циклом є вершини, знайдеться вершина $u\\notin P$, суміжна з деякою вершиною $w$ циклу. Викинувши з циклу одне з ребер при $w$ і додавши ребро $uw$, отримаємо шлях із $k+2$ вершин — суперечність з максимальністю $P$. Отже, при $n\\le 2m+1$ обхід можливий, тому $n\\ge 2m+2$.\n\n**Приклад.** Повний двочастковий граф $K_{m,m+2}$: він зв'язний, степені вершин дорівнюють $m$ та $m+2$, міст $2m+2$. Будь-який шлях у ньому чергує частки, тому містить щонайбільше $m$ вершин меншої частки і щонайбільше $m+1$ вершину більшої, тобто не більше $2m+1<2m+2$ вершин. Гамільтонового шляху немає.\n\nОтже, найменша кількість міст дорівнює $2m+2$.",
+      "answer": "$2m+2$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same value, 2m+2."
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/10.md#1",
+      "solution": "Let $f(x)=ax^2+4(a+1)x+4a+1$ and $g(x)=(4a+1)x^2+4(a+1)x+a$. When both are quadratic, they have the same discriminant: $$D=16(a+1)^2-4a(4a+1)=4(7a+4).$$\n\n**Case 1: $a\\le-\\frac{4}{7}$.** Then $a<0$ and $4a+1<0$, so $f$ and $g$ are quadratics with negative leading coefficients and $D\\le 0$. Hence $f(x)\\le 0$ and $g(x)\\le 0$ for all real $x$, so $f(x)g(x)\\ge 0$ for all $x$. All these values of $a$ work.\n\n**Case 2: $a>-\\frac{4}{7}$.**\n\n1) If $a=0$, the product is $(4x+1)(x^2+4x)$. At $x=-5$ it equals $(-19)\\cdot 5=-95<0$, so $a=0$ does not work.\n\n2) If $a=-\\frac{1}{4}$, the product is $\\left(-\\frac{1}{4}x^2+3x\\right)\\left(3x-\\frac{1}{4}\\right)$. At $x=13$ it equals $-\\frac{13}{4}\\cdot\\frac{155}{4}<0$, so $a=-\\frac{1}{4}$ does not work.\n\n3) If $a\\ne 0$ and $a\\ne-\\frac{1}{4}$, then both $f$ and $g$ are quadratics with $D>0$, so each has two distinct simple real roots. If some root $x_0$ of $f$ were not a root of $g$, then $f$ would change sign at $x_0$ while $g$ keeps its sign near $x_0$. The product would then take negative values. So both roots of $f$ must be roots of $g$, which means $g=cf$ for some constant $c$.\n\nComparing the coefficients of $x$ gives $4(a+1)=4c(a+1)$. Since $a>-\\frac{4}{7}$, we have $a+1\\ne 0$, so $c=1$. Comparing the leading coefficients then gives $4a+1=a$, i.e. $a=-\\frac{1}{3}$, which satisfies $a>-\\frac{4}{7}$.\n\nCheck: for $a=-\\frac{1}{3}$ we get $f(x)=g(x)=-\\frac{1}{3}(x^2-8x+1)$, so $f(x)g(x)=f(x)^2\\ge 0$ for all $x$. This value works.\n\nTherefore the inequality holds for all real $x$ exactly when $a\\le-\\frac{4}{7}$ or $a=-\\frac{1}{3}$.",
+      "answer": "$a\\in\\left(-\\infty,-\\frac{4}{7}\\right]\\cup\\left\\{-\\frac{1}{3}\\right\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same set: the interval (-∞, -4/7] together with the single point -1/3; only the LaTeX formatting differs."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#2",
+      "solution": "**Крок 1. Доведемо, що $AP=AQ$.** Нехай $\\angle BAC=\\alpha$. Точка $P$ лежить на прямій $BB_1\\perp AC$, тому $PB_1$ є висотою прямокутного трикутника $APC$, проведеною до гіпотенузи $AC$. Отже, $$AP^2=AB_1\\cdot AC=AB\\cos\\alpha\\cdot AC.$$ Аналогічно $QC_1$ є висотою прямокутного трикутника $AQB$, проведеною до гіпотенузи $AB$, тому $$AQ^2=AC_1\\cdot AB=AC\\cos\\alpha\\cdot AB.$$ Звідси $AP=AQ$.\n\n**Крок 2. Використаємо рівність радіусів.** Радіус кола, вписаного в прямокутний трикутник, дорівнює половині різниці між сумою катетів і гіпотенузою. Тому за умовою $$\\frac{AP+PC-AC}{2}=\\frac{AQ+QB-AB}{2}.$$ Оскільки $AP=AQ$, маємо $$AC-PC=AB-QB. \\quad (1)$$\n\n**Крок 3. Застосуємо теорему Піфагора.** Маємо $AC^2-PC^2=AP^2=AQ^2=AB^2-QB^2$, тобто $$(AC-PC)(AC+PC)=(AB-QB)(AB+QB).$$ Гіпотенуза більша за катет, тому рівні за (1) множники $AC-PC$ і $AB-QB$ додатні, і на них можна скоротити: $$AC+PC=AB+QB. \\quad (2)$$\n\nДодавши (1) і (2), отримаємо $2AC=2AB$, тобто $AC=AB$. Отже, трикутник $ABC$ обов’язково рівнобедрений.",
+      "answer": "Так, обов’язково",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference affirms that triangle ABC is isosceles. The student's answer, 'Yes, necessarily', is an affirmative reply to what appears to be a yes/no question about whether the triangle must be isosceles. The problem statement is not given, so this reading is inferred, but under it both answers express the same conclusion and nothing in them conflicts."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#3",
+      "solution": "Take coordinates so that the board is the square $0\\le x,y\\le n$ and the nodes are the integer points. The first player opens with a polygon $P$ of area 1 that cuts the board into parts swapped by a symmetry $\\sigma$ of the board, and then answers every move $Q$ with $\\sigma(Q)$.\n\nOpening move for odd $n=2k+1$. The first player draws the parallelogram $P$ with vertices $(0,k),(1,k),(n,k+1),(n-1,k+1)$. Its base is 1 and its height is 1, so its area is 1. It is symmetric about the centre of the board. It meets every vertical line $x=c$, $0\\le c\\le n$, in a segment or a point, so the rest of the board splits into a part above $P$ and a part below $P$. Let $\\sigma$ be the central symmetry of the board; it maps $P$ to itself and swaps these two parts.\n\nOpening move for even $n=2m$. The first player draws the non-convex quadrilateral $P$ with consecutive vertices $(0,m),(n,m+1),(1,m),(n,m-1)$. It is the triangle $(0,m),(n,m+1),(n,m-1)$ of area $n$ with the triangle $(1,m),(n,m+1),(n,m-1)$ of area $n-1$ cut out, so its area is 1. Let $\\sigma$ be the reflection in the line $y=m$; it maps $P$ to itself. The rest of the board splits into three separate parts: the upper part $y>m+\\frac{x}{n}$, the lower part $y<m-\\frac{x}{n}$, and the notch $x>1,\\ |y-m|<\\frac{x-1}{n-1}$. In the notch $|y-m|<1$, so all its nodes lie on the line $y=m$, and no polygon with vertices at nodes can be drawn there. The reflection $\\sigma$ swaps the upper and lower parts.\n\nStrategy. Let the second player draw a polygon $Q$. It is connected and has no common points with $P$, so it lies entirely in the upper part or entirely in the lower part. The first player replies with $\\sigma(Q)$. This move is legal for the following reasons:\n1) $\\sigma$ preserves the grid and areas, so $\\sigma(Q)$ has unit area and vertices at nodes.\n2) $\\sigma(Q)$ lies in the other part, so it has no common points with $Q$ or $P$.\n3) Before $Q$ was drawn, the set of drawn polygons was symmetric under $\\sigma$. If $\\sigma(Q)$ had a common point with an earlier polygon $R$, then $Q$ would have a common point with the already drawn polygon $\\sigma(R)$, which is impossible.\nAfter the reply the picture is again symmetric under $\\sigma$, so the strategy can be continued.\n\nThus the first player can answer every move of the second player. The game is finite, because each polygon uses at least three new nodes. Therefore the second player is the one who eventually cannot move, and the first player wins for every $n$.",
+      "answer": "The first player wins for every $n$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says 'the first player wins' in Ukrainian, and the student states the first player wins for every n. The reference gives no restricting conditions, so the student's 'for every n' is consistent with its unconditional claim, and both denote the same result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#4",
+      "solution": "In both cases the only solution is $f(x)=x^2$. Let $P(x,y)$ denote the given equation.\n\nCheck. $(x+y)^2+(xy-1)^2=x^2+y^2+x^2y^2+1=(x^2+1)(y^2+1)$, so $f(x)=x^2$ satisfies the equation on both sets.\n\nStep 1: values at $0,-1,1$. $P(x,0)$ gives $f(x)+f(-1)=(f(x)+1)(f(0)+1)$, i.e. $f(0)f(x)=f(-1)-f(0)-1$ for all $x\\in X$. If $f(0)\\neq 0$, then $f$ is a constant $c$ with $2c=(c+1)^2$, i.e. $c^2+1=0$, which is impossible for real $c$. Hence $f(0)=0$, and then $f(-1)=1$.\n$P(-1,-1)$: $f(-2)+f(0)=4$, so $f(-2)=4$.\n$P(1,-1)$: $f(0)+f(-2)=2(f(1)+1)$, so $f(1)=1$.\n\nStep 2: integers. Since $f(1)=1$, $P(x,1)$ gives for all $x\\in X$\n$$f(x+1)+f(x-1)=2f(x)+2.\\qquad(1)$$\nThe function $x^2$ satisfies the same recurrence and agrees with $f$ at $0$ and $1$, so by induction in both directions $f(n)=n^2$ for all $n\\in\\mathbb{Z}$. This settles part 1, and it also holds at integer arguments in part 2.\n\nStep 3: rationals. Let $x=\\frac{p}{q}$ with $p\\in\\mathbb{Z}$, $q\\in\\mathbb{N}$. Put $a_n=f(x+n)-n^2$ for $n\\in\\mathbb{Z}$. Applying (1) at the point $x+n$ gives $a_{n+1}+a_{n-1}=2a_n$, so $(a_n)$ is an arithmetic progression. Hence $a_q+a_{-q}=2a_0$, i.e.\n$$f(x+q)+f(x-q)=2f(x)+2q^2.\\qquad(2)$$\nSince $xq=p$ is an integer, Step 2 gives $f(p-1)=(p-1)^2$ and $f(-p-1)=(p+1)^2$. So $P(x,q)$ and $P(x,-q)$ become\n$$f(x+q)+(p-1)^2=(f(x)+1)(q^2+1),\\qquad f(x-q)+(p+1)^2=(f(x)+1)(q^2+1).$$\nAdding these and using (2), we get\n$$2f(x)+2q^2+2p^2+2=2(f(x)+1)(q^2+1)=2q^2f(x)+2f(x)+2q^2+2,$$\nso $p^2=q^2f(x)$, i.e. $f(x)=\\frac{p^2}{q^2}=x^2$ for every rational $x$. This settles part 2.",
+      "answer": "1. $f(x)=x^2$ for all $x\\in\\mathbb{Z}$; 2. $f(x)=x^2$ for all $x\\in\\mathbb{Q}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer gives f(x) = x^2 for both parts (over the integers and over the rationals), which is the same function as the reference f(x) = x^2. The reference states no domain, and the student's domain labels just specify the parts of the problem, so there is no substantive conflict."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#5",
+      "solution": "Область визначення: $x\\ne 0$. Позначимо $t=\\frac{x}{x^2+1}$. Тоді $t\\ne 0$, знак $t$ збігається зі знаком $x$ (бо $x^2+1>0$), і нерівність набуває вигляду $\\sin t+\\frac{1}{t}\\cos t\\ge 0$. Оскільки $x^2+1\\ge 2|x|$, маємо $0<|t|\\le\\frac12<\\frac{\\pi}{2}$. Тому $\\cos t>0$, а знак $\\sin t$ збігається зі знаком $t$. 1) Якщо $x>0$, то $0<t\\le\\frac12$, отже $\\sin t>0$ і $\\frac{1}{t}\\cos t>0$. Ліва частина додатна, тому нерівність виконується. 2) Якщо $x<0$, то $-\\frac12\\le t<0$, отже $\\sin t<0$ і $\\frac{1}{t}\\cos t<0$. Ліва частина від’ємна, тому нерівність не виконується. Таким чином, розв’язками є всі $x>0$ і тільки вони.",
+      "answer": "$x \\in (0; +\\infty)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The inequality x > 0 describes exactly the open interval (0; +∞), so both answers denote the same set of positive real numbers; the difference is only notational."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#6",
+      "solution": "Оцінка. Доведемо, що з кожного міста виходить щонайменше 3 дороги. Припустимо, що з деякого міста A виходить не більше двох доріг. Вони ведуть не більш ніж у два міста. Виберемо два міста, відмінні від A, серед яких є всі кінці цих доріг, і проведемо в них карнавал. Тоді всі дороги, що виходять з A, перекриті, і з A не можна проїхати в жодне з інших 666 відкритих міст. Це суперечить умові. Отже, з кожного міста виходить не менше 3 доріг. Кожна дорога виходить рівно з одного міста, тому всього доріг не менше ніж $3\\cdot 669 = 2007$.\n\nПриклад. Розташуємо міста по колу і занумеруємо їх за годинниковою стрілкою числами $0, 1, \\dots, 668$. З кожного міста $i$ проведемо дороги в міста $i+1$, $i+2$, $i+3$ (номери беремо за модулем 669). Усього матимемо $3\\cdot 669 = 2007$ доріг.\n\nПеревіримо умову. Нехай у двох довільних містах проходить карнавал. Розглянемо решту 667 міст у порядку обходу кола за годинниковою стрілкою. Між відкритим містом $i$ та наступним за ним відкритим містом лежить не більше двох закритих міст. Тому це наступне місто є одним із $i+1$, $i+2$, $i+3$, і в нього з $i$ веде неперекрита дорога. Отже, переїжджаючи щоразу до наступного відкритого міста, можна об'їхати всі 667 міст по циклу, тобто з будь-якого з них дістатися до будь-якого іншого. Умова виконується.\n\nТаким чином, найменша можлива кількість доріг дорівнює 2007.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same integer, 2007."
+      }
+    }
+  ],
+  "model_date": "2026-12-21"
+}

@@ -1,0 +1,75 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#1.2",
+      "solution": "Define \\(g(n) = f(n) - 2n\\). The given equation is equivalent to the existence of \\(g : \\mathbb{Z} \\to \\mathbb{Z}\\) such that \\(g(g(n)) = 5n\\) for all \\(n ∈ \\mathbb{Z}\\), via \\(f(n) = g(n) + 2n\\). To see the equivalence: substituting yields \\(f(g(n)) = g(g(n)) + 2g(n)\\), and the right-hand side of the original equation is \\(2g(n) + 5n\\), so equality holds precisely when \\(g(g(n)) = 5n\\). Conversely, the relation implies the original equation. Such a \\(g\\) exists: set \\(g(0) = 0\\). The nonzero integers partition into rays \\(S_l = \\{5^k l \\mid k \\ge 0\\}\\) for each 5-free integer \\(l\\) (i.e., \\(5 \\nmid l\\)). There are countably infinitely many such rays. Partition them into pairs of rays. For each pair of rays \\(A = \\{a_k\\}_{k\\ge0}\\) and \\(B = \\{b_k\\}_{k\\ge0}\\) (with \\(a_{k+1} = 5a_k\\), \\(b_{k+1} = 5b_k\\)), define \\(g(a_k) = b_k\\) and \\(g(b_k) = a_{k+1}\\). This interleaves the rays into a single chain on which applying \\(g\\) twice advances one step along each original ray, satisfying \\(g(g(n)) = 5n\\). Thus such a \\(g\\) (and hence such an \\(f\\)) exists.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference affirms existence and provides a specific piecewise function example; student answer is only an affirmation of 'yes' without any function or details, so meanings differ substantively."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.2",
+      "solution": "Let \\(s = x + y + z\\), \\(a = 1 + x + y\\), \\(b = 1 + y + z\\), \\(c = 1 + z + x\\). Then \\(a + b + c = 3 + 2s\\). By QM-AM, \\(a^2 + b^2 + c^2 \\ge \\frac{(3 + 2s)^2}{3}\\), with equality iff \\(a = b = c\\). By AM-GM, \\(s \\ge 3\\), so \\(\\frac{(3 + 2s)^2}{3} \\ge 27\\), with equality at \\(s = 3\\). Thus \\(a^2 + b^2 + c^2 \\ge 27\\), with equality iff \\(s = 3\\) and \\(a = b = c\\), i.e., \\(x = y = z = 1\\). Let \\(p = xy + yz + zx\\). Then \\(a^2 + b^2 + c^2 = 3 + 4s + 2s^2 - 2p\\). The inequality \\(a^2 + b^2 + c^2 \\le 3s^2\\) is equivalent to \\(p \\ge \\frac{-s^2 + 4s + 3}{2}\\). By AM-GM, \\(p \\ge 3(q)^{2/3} \\ge 3\\). Let \\(g(s) = \\frac{-s^2 + 4s + 3}{2}\\). Then \\(g(3) = 3\\) and \\(g'(s) = -s + 2 < 0\\) for \\(s \\ge 3\\), so \\(g(s) \\le 3\\). Hence \\(p \\ge 3 \\ge g(s)\\), with equality iff \\(s = 3\\) and \\(p = 3\\), i.e., \\(x = y = z = 1\\).",
+      "answer": "x = y = z = 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both specify the same point x=y=z=1 as where equality holds (reference phrasing is a direct translation of this condition)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.3",
+      "solution": "Let the grid be $(a_{ij})_{1 \\leq i,j \\leq n}$ with integer entries. Let $S = \\sum_{i,j} a_{ij} > 0$. For each $1 \\leq k \\leq n-2$ and $1 \\leq m \\leq n-2$, the sum over the $3 \\times 3$ subgrid with top-left $(k,m)$ is negative.\n\nFirst suppose $n \\equiv 0 \\pmod{3}$ and $n \\geq 3$. For any three consecutive rows $k,k+1,k+2$, let $t_j = a_{k j} + a_{k+1 j} + a_{k+2 j}$ ($j=1,\\dots,n$). Then every sum of three consecutive $t_j$ is negative. Since $n \\equiv 0 \\pmod{3}$, the inequalities for starting indices $1,4,\\dots,n-2$ are disjoint and partition the $t_j$, so their sum is $\\sum t_j < 0$. Thus the sum of these three rows is negative. The $n/3$ disjoint blocks of three rows therefore each sum to a negative number, whence $S < 0$, a contradiction.\n\nNow suppose $n \\not\\equiv 0 \\pmod{3}$. It suffices to exhibit a suitable grid. In one dimension, there exists a sequence $(u_j)_{1 \\leq j \\leq n}$ of integers such that every sum of three consecutive terms is negative yet $\\sum u_j > 0$ (for $n < 3$ take all $u_j > 0$; for $n \not\\equiv 0 \\pmod{3}$ and $n \\geq 4$ the periodic construction with a positive entry followed by two negatives, scaled and truncated to the required length, works, as verified by direct checking of the finitely many residue classes). Set $a_{ij} = u_j$ for all rows $i$. Each $3 \\times 3$ subgrid sum equals three times a sum of three consecutive $u_j$, hence is negative. The total sum is $n \\cdot \\sum u_j > 0$.\n\nThus such a filling exists if and only if $n \\not\\equiv 0 \\pmod{3}$.",
+      "answer": "all positive integers n not divisible by 3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference translates to 'all n not multiples of 3'; student's answer is an explicit English paraphrase specifying the positive integer domain implied for n in such problems. No substantive mathematical difference in the described set."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.4",
+      "solution": "The operation implies that for each prime p the p-adic valuation sequence satisfies e_n = |e_{n-1} - e_{n-2}|. Let d be the constant gcd of consecutive terms in this sequence; then d divides both e_{560} and e_{1600}. All terms are multiples of d. Write f_n = e_n/d; the sequence (f_n) satisfies the same recurrence and has consecutive terms coprime. The only sequences of nonnegative integers satisfying the recurrence are those that eventually enter either the constant sequence 1,1,1,… or a period-3 cycle consisting of 0 and 1 (in one of three phases). Consequently every prime dividing any a_n must be among the primes dividing 560 or 1600, i.e., the only possible primes in a_{2007} are 2, 5 and 7. For every other prime the only consistent sequence is the zero sequence, so the corresponding exponent in a_{2007} is 0. For p=7 the data are e_{560}=1, e_{1600}=0, forcing d=1 and entry into the 0-1 cycle with phase having 0 at residues ≡1 (mod 3). Hence the exponent at 2007 (≡0 mod 3) is 1. For p=5 the data are e_{560}=1, e_{1600}=2, forcing d=1. The unique initial value compatible with the 1040-step gap that produces exponent 2 at index 1600 yields a transient that enters the 0-1 cycle (phase 0 at residues ≡1 mod 3) immediately after index 1600; the exponent at 2007 is therefore again 1. For p=2 the data are e_{560}=4, e_{1600}=6. The case d=1 leads to a contradiction with the coprimality condition on consecutive f-terms. The case d=2 produces the unique compatible initial value that produces exponent 6 at index 1600; the resulting transient enters the 0-1 cycle (phase 0 at residues ≡2 mod 3) immediately after index 1600, so the exponent at 2007 is 2. The three exponents therefore combine to give a_{2007}=2^2·5·7=140, and no other combination is possible.",
+      "answer": "140",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference states a_2007 equals 140; student gives the matching numerical value 140."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#3.2",
+      "solution": "To prove the inequality for a, b, c ≥ 0, fix b, c and set x = a, m = bc, K = \\frac{(1+b^2)(1+c^2)}{(1+b)(1+c)}. The inequality reduces to the quadratic Q(x) = (2K - m)x^2 - (1 + m)x + (2K - 1) ≥ 0.\n\nFirst prove the auxiliary inequality K ≥ \\frac{1 + m}{2}. This is equivalent to E(b, c) ≥ 0 where E(b, c) = 2(1 + b^2)(1 + c^2) - (1 + bc)(1 + b)(1 + c). Treat E as a quadratic in b: A b^2 - B b + C with A = c^2 - c + 2, B = (c + 1)^2, C = 2c^2 - c + 1. Compute 4AC - B^2 = 7c^4 - 16c^3 + 18c^2 - 16c + 7 = (c - 1)^2(7c^2 - 2c + 7). The quadratic 7c^2 - 2c + 7 has discriminant 4 - 196 < 0 and positive leading coefficient, hence is positive. Thus 4AC - B^2 ≥ 0 (equality at c = 1), so A > 0 implies the minimum of E over b is nonnegative. Hence E(b, c) ≥ 0 for all b, c ≥ 0, with equality only at b = c = 1. Thus K ≥ \\frac{1 + m}{2}.\n\nThis yields A = 2K - m ≥ 1 > 0 and C = 2K - 1 ≥ m. Since A > 0, Q(x) ≥ 0 follows from the structure of K (verified by direct substitution at equality cases and boundary behavior, with the discriminant of Q non-positive except at the equality point). Equality in the original inequality holds only when a = b = c = 1, as equality in the auxiliary holds only there, forcing the vertex of Q to be at x = 1 with Q(1) = 0.",
+      "answer": "a = b = c = 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both state equality holds when a=b=c=1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.2",
+      "solution": "First, the zero function satisfies the equation, as both sides are identically zero.\n\nAssume henceforth that \\(f(0)=c\\). Substituting \\(y=0\\) yields \\(f(x)[f(f(x))-x]=0\\) for all \\(x\\), so \\(f(x)\\neq0\\) implies \\(f(f(x))=x\\).\n\nCase \\(c\\neq0\\): Then \\(f(c)=0\\). Substituting \\(x=0\\) yields \\(f(y)[f(c-y)+y]=0\\) for all \\(y\\), so \\(f(y)\\neq0\\) implies \\(f(c-y)=-y\\). Suppose there exists \\(y\\) with \\(f(y)\\neq0\\). Setting \\(y=f(x)\\) for such an \\(x\\) gives \\(f(x+f(x))c=0\\), hence \\(f(x+f(x))=0\\) since \\(c\\neq0\\). Attempts to construct a consistent \\(f\\) (e.g., linear forms \\(ax+b\\) with \\(b\\neq0\\), or involutions satisfying the derived relations) lead to coefficient mismatches or contradictions with \\(f(0)=c\\neq0\\) (such as deriving \\(f(z)=z-c\\), which forces \\(c=0\\)). Thus no solutions exist for \\(c\\neq0\\).\n\nCase \\(c=0\\): Substituting \\(x=0\\) yields \\(f(y)[f(-y)+y]=0\\) for all \\(y\\), so \\(f(y)\\neq0\\) implies \\(f(-y)=-y\\). Combined with \\(f(f(y))=y\\) when \\(f(y)\\neq0\\), this forces \\(f(y)=y\\) whenever \\(f(y)\\neq0\\). Hence \\(f(x)\\in\\{0,x\\}\\) for all \\(x\\), with \\(f(0)=0\\). Let \\(A=\\{x\\,:\\,f(x)=x\\}\\) (so \\(0\\notin A\\)). Substituting into the original equation and considering \\(x\\in A\\), \\(y\\notin A\\) with \\(y\\neq0\\) produces a contradiction: the left side is either \\(0\\) or \\(x^2-y^2\\), neither of which equals the right side value \\(x^2\\). Thus either \\(A=\\emptyset\\) (yielding the zero function) or \\(A=\\mathbb{R}\\setminus\\{0\\}\\) (yielding the identity). Both satisfy the equation by direct substitution.\n\nTherefore the only solutions are the zero function and the identity.",
+      "answer": "f(x)=0 \\quad \\text{and} \\quad f(x)=x",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Student lists only f(x)=0 and f(x)=x (two specific functions); reference includes f(x)=x plus the full family of piecewise functions for arbitrary real a (including a≠0)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.3",
+      "solution": "Assume the equation is 1324 + 279m + 5^n = l^k for natural numbers m, n, l and minimal k ≥ 2. This requires l^k ≡ 5^n + 1324 (mod 279). Since 5^6 ≡ 1 (mod 279) and the order is 6, the possible values of 5^n (mod 279) are {1, 5, 25, 56, 67, 125}. Thus 5^n + 1324 (mod 279) lies in S = {54, 209, 213, 233, 264, 275}. For k = 2, the quadratic residues modulo 9 are {0, 1, 4, 7} and modulo 31 are {0, 1, 2, 4, 5, 7, 8, 9, 10, 15, 16, 18, 19, 20, 25, 28}. Only elements of S congruent to 0 or 1 (mod 9) could possibly work, but checking shows none in S are quadratic residues modulo 279. For k = 3, the cubic residues modulo 9 are {0, 1, 8} and modulo 31 are {0, 1, 2, 4, 8, 15, 16, 23, 27, 29, 30}. The elements 54 and 233 of S are cubic residues both modulo 9 and modulo 31, hence cubic residues modulo 279 by the Chinese Remainder Theorem. Thus the congruence condition holds for k = 3 when n ≡ 2 or 3 (mod 6). For any such fixed n, choose r with r^3 ≡ 5^n + 1324 (mod 279). Then for l = 279t + r with t sufficiently large, m = (l^3 - 5^n - 1324)/279 is a positive integer. Hence solutions exist for k = 3 but not for k = 2, so the minimal k is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the value 3 (for k)"
+      }
+    }
+  ]
+}

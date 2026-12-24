@@ -1,0 +1,35 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#1",
+      "solution": "-1%",
+      "answer": "\\frac{\\(-100+90\\)}{100-10}\\times 100\\% = -10\\%, \\text{і} \\frac{900(1+10\\%)^{k}}{100(1-10\\%)^{k}}=9^k\\rightarrow 9^k=1^k\\rightarrow k=0\\%\n\n\\operatorname{Відповідь}:\\ (-1)^k=1^k\\rightarrow \\left(\\(-1+1\\)^{k-1}\\right)\\left(-1-1\\right)=1-1=0\n",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer involves two separate calculations. The first calculates a percentage decrease, resulting in -10%, while the second part forms an equation leading to k=0. However, the reference answer concludes with an implication of 0% which does not align mathematically with either part of the student's work."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#4",
+      "solution": "[3, 5, 17]",
+      "answer": "[\boxed{(3, 5, 17)}]",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "While the student's answer uses parentheses and commas in place of semicolons, as well as changing the order of elements within the tuple (3, 5, 17) instead of ordered triplets like (17;7;2), both represent a set of three integers. When considering equivalent sets disregarding formatting differences such as separators, ordering, parentheses vs. braces or brackets, and language, they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#5",
+      "solution": "The smallest sum of digits is 24, and the largest sum is 54.",
+      "answer": "The smallest digit sum is $24$, and the largest digit sum is $54$.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The ref answer lists the first four terms of a series. The student's answerthe range of possible digit sums, which is different"
+      }
+    }
+  ]
+}

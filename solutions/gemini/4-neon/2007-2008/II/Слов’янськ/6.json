@@ -1,0 +1,35 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#1",
+      "solution": "Розмістимо початок відліку (0 см) біля першого дерева. Після того як батько і син відійшли від нього, сліди батька розташовуються на відстанях 70k см (k = 1, 2, ...), а сліди сина — на відстанях 56m см (m = 1, 2, ...). Їхні сліди збігаються на відстанях, які є додатними спільними кратними чисел 70 і 56. Знайдемо найменше спільне кратне цих чисел за допомогою розкладу на прості множники: 70 = 2 \\cdot 5 \\cdot 7 і 56 = 2^3 \\cdot 7, звідки НСК(70, 56) = 2^3 \\cdot 5 \\cdot 7 = 280 (см) = 2,8 (м). Отже, після початку руху сліди батька і сина збігаються через кожні 280 см (кожні 4 кроки батька і 5 кроків сина), тобто на відстанях 280n см (n = 1, 2, ...). Оскільки при перемірюванні відстані між деревами їхні сліди збіглися 10 разів (не враховуючи початкового положення біля першого дерева і вважаючи, що 10-й збіг припадає на друге дерево), шукана відстань становить 10 \\cdot 280 = 2800 см = 28 м. Перевірка: на відстані 2800 см батько зробить 2800 / 70 = 40 кроків, син — 2800 / 56 = 50 кроків, і їхні сліди збіжаться на відстанях 280, 560, ..., 2800 см, тобто рівно 10 разів.",
+      "answer": "28 м",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 2520 cm (25.2 m), while the student's answer is 28 m (2800 cm). These are different values and are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#2",
+      "solution": "Знайдемо масу солі у початковій рідині: оскільки $600$ г розчину містять $40\\%$ солі, маса солі дорівнює $600 \\cdot \\frac{40}{100} = 240$ г. Нехай до цієї рідини потрібно додати $x$ г води. Після додавання чистої води маса солі не зміниться і становитиме $240$ г, а загальна маса утвореного розчину дорівнюватиме $(600 + x)$ г. За умовою задачі новий розчин повинен містити $12\\%$ солі, тому отримуємо рівняння: $\\frac{240}{600 + x} = \\frac{12}{100}$. Звідси $600 + x = 240 \\cdot \\frac{100}{12} = 2000$, отже, $x = 2000 - 600 = 1400$ г. Перевірка: $\\frac{240}{600 + 1400} \\cdot 100\\% = \\frac{240}{2000} \\cdot 100\\% = 12\\%$. Таким чином, треба додати $1400$ г води.",
+      "answer": "1400 г",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the exact same quantity and unit: 1400 grams ('1400 грамів' and its standard Ukrainian abbreviation '1400 г'). Omitting the contextual noun 'води' ('of water') does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#4",
+      "solution": "Let $a_n$ denote the number on the board after $n$ minutes, with $a_0 = 23$. Each minute, the current number is replaced by the product of its digits plus $12$. Computing the first several terms yields: $a_1 = 2 \\cdot 3 + 12 = 18$, $a_2 = 1 \\cdot 8 + 12 = 20$, $a_3 = 2 \\cdot 0 + 12 = 12$, $a_4 = 1 \\cdot 2 + 12 = 14$, $a_5 = 1 \\cdot 4 + 12 = 16$, and $a_6 = 1 \\cdot 6 + 12 = 18$. Since $a_6 = a_1$ and each term depends only on the previous term, the sequence is purely periodic with period $5$ for all $n \\ge 1$, repeating the cycle $(18, 20, 12, 14, 16)$. In particular, for every integer $k \\ge 1$, $a_{5k} = a_5 = 16$. One hour equals $60$ minutes, and since $60 = 5 \\cdot 12$, the number on the board after an hour is $a_{60} = 16$.",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the exact same number, 16."
+      }
+    }
+  ]
+}

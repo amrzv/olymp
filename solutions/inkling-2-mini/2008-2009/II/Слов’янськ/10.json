@@ -1,0 +1,35 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#3",
+      "solution": "Under the standard real-variable interpretation, compute (x-1)^2+(y-1)^2+(z-1)^2 = x^2+y^2+z^2 - 2(x+y+z) + 3 = 3 - 6 + 3 = 0. Since each term is a nonnegative real square, all three terms are zero; hence x=y=z=1. This triple satisfies both equations.",
+      "answer": "(x,y,z)=(1,1,1) for real x,y,z",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same single solution (1,1,1) for real x,y,z; only formatting/domain wording differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#4",
+      "solution": "Нехай s=\\sqrt{D}>0. Тоді P(x)+P(x+s)=2[x^2+(p+s)x+q+(s^2+ps)/2]. Дискримінант дужки дорівнює (p+s)^2-4(q+(s^2+ps)/2)=p^2-4q-s^2=D-D=0, тому рівняння має рівно один дійсний корінь x=-(p+s)/2.",
+      "answer": "Рівно один корінь (подвійний)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives a specific value for the unique root (x = -(p + sqrt(p^2 - 4q))/2), while the student only says there is exactly one double root and does not give its value or conditions. A repeated-root statement alone does not determine x, so they are not equivalent as written."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#5",
+      "solution": "Let the third-column entries be m_1<m_2<m_3<m_4<m_5. In any fixed i rows with these smallest medians, there are exactly 2i entries in the first two columns; all are distinct and smaller than m_i. Among integers <m_i, exactly i-1 of them are medians (m_1,...,m_{i-1}), so the number of non-median integers below m_i is (m_i-1)-(i-1)=m_i-i. Hence m_i-i\\ge 2i, i.e. m_i\\ge 3i. Therefore the third-column sum is at least 3+6+9+12+15=45. This bound is attained by rows (1,2,3,16,17), (4,5,6,18,19), (7,8,9,20,21), (10,11,12,22,23), (13,14,15,24,25).",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 45, so they denote the same mathematical result."
+      }
+    }
+  ]
+}

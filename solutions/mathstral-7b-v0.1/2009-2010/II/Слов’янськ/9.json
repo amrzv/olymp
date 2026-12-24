@@ -1,0 +1,45 @@
+{
+  "model": "mathstral-7b-v0.1",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "The given problem is to compute the value of the expression sqrt(11 + 6*sqrt(2)) + sqrt(11 - 6*sqrt(2)). To solve this, we can use a technique called denesting radicals. This involves finding two numbers a and b such that (a+b)^2 = 11 + 6*sqrt(2) and (a-b)^2 = 11 - 6*sqrt(2). By solving these equations, we find that a = 3 + sqrt(2) and b = 3 - sqrt(2). Therefore, the value of the expression is (3 + sqrt(2)) + (3 - sqrt(2)) = 6.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are '6', which is a single numerical value without any variables or operations. Therefore, they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "-5",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer (-5) is not in the reference answer set ($-4;0;1;2;6$)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "The prime factorization of $x^5 + x + 1$ in terms of irreducible polynomials over the integers is $(x^2 - x + 1)(x^3 + x^2 + 1)$.",
+      "answer": "$(x^2 - x + 1)(x^3 + x^2 + 1)$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The polynomial factors in the reference and student's answers are not equal. The signs of the terms in the polynomials are different."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "The angle ACB is 30 degrees.\n\nLet's denote the angles of triangle ABC as follows: К = Л, У = Р. According to the problem, AA1 = 2CC1. Using trigonometry and properties of medians and angle bisectors in triangles, we can derive that М = У - 2К.\n\nSince AC = BC, Л = У. Using the property that the sum of angles in a triangle is 180 degrees, we have: К + 2М = 90 degrees.\n\nSubstituting М from the previous equation into this one, we get: К + 2(У - 2К) = 90 degrees. Solving this equation gives us К = 30 degrees.\n\nTherefore, the angle ACB is also 30 degrees (since it's an isosceles triangle).",
+      "answer": "\boxed{30^\text{o}}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is $108^\\circ$, while the student's answer is $30^\\circ$. These are not equivalent. The student's answer is incorrect."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/8.md#1",
+      "solution": "Let\n\\[A=n^2-10n+23,\\quad B=n^2-9n+31,\\quad C=n^2-12n+46.\\]\nThe goal is to determine all natural numbers \\(n\\) for which \\(A\\), \\(B\\) and \\(C\\) are simultaneously prime.\n\nFirst consider the parity of \\(A\\). If \\(n\\) is odd then\n\\[A\\equiv 1-0+1\\equiv 0\\pmod{2},\\]\nso \\(A\\) is even. The only even prime is \\(2\\), and the equation \\(A=2\\) becomes\n\\[n^2-10n+21=0\\qquad\\Leftrightarrow\\qquad(n-3)(n-7)=0.\\]\nThus the only candidates among the odd natural numbers are \\(n=3\\) and \\(n=7\\).\n\nDirect substitution shows that both values work:\n\\begin{align*}\nn=3&:\\quad A=2,\\quad B=13,\\quad C=19,\\\\\nn=7&:\\quad A=2,\\quad B=17,\\quad C=11,\n\\end{align*}\nall of which are prime.\n\nIt remains to rule out every even natural number. For even \\(n\\) one has\n\\[C\\equiv 0-0+0\\equiv 0\\pmod{2},\\]\nso \\(C\\) is even. Completing the square gives\n\\[C=(n-6)^2+10\\ge 10.\\]\nHence \\(C\\) is an even integer at least \\(10\\) and therefore composite. Consequently no even natural number can make all three expressions prime.\n\nThe only remaining natural numbers are the odd ones other than \\(3\\) and \\(7\\). For every such \\(n\\) the value of \\(A\\) is an even integer different from \\(2\\). If \\(A\\le 0\\) then \\(A\\) is not prime; if \\(A\\ge 4\\) then \\(A\\) is composite. In either case at least one of the three expressions fails to be prime.\n\nTherefore the only natural numbers \\(n\\) with the required property are \\(3\\) and \\(7\\).",
+      "answer": "3, 7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same two values 3 and 7 as the solutions for n; the reference merely writes them explicitly as n=3 and n=7 while the student lists the numbers, which is an equivalent presentation of the solution set."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#2",
+      "solution": "Let \\(a_1,a_2,\\dots,a_n\\) be real numbers such that\n\\[a_i+a_{i+1}+a_{i+2}>0\\qquad\\text{for all }i=1,\\dots,n-2\\]\nand\n\\[a_j+a_{j+1}+a_{j+2}+a_{j+3}+a_{j+4}<0\\qquad\\text{for all }j=1,\\dots,n-4.\\]\n\nFirst observe that the identities\n\\[a_{i+2}=(a_i+a_{i+1}+a_{i+2})+(a_{i+2}+a_{i+3}+a_{i+4})-(a_i+\\dots+a_{i+4})\\]\nhold whenever the three sums on the right-hand side exist. The first two sums are positive and the third is negative, therefore\n\\[a_{i+2}>0\\qquad\\text{for all }i=1,\\dots,n-4.\\]\nIn particular, if \\(n\\ge7\\) then\n\\[a_3>0,\\qquad a_4>0.\\]\n\nOn the other hand the identities\n\\[a_j+a_{j+1}=(a_j+\\dots+a_{j+4})-(a_{j+2}+a_{j+3}+a_{j+4})\\]\nhold for \\(j=1,\\dots,n-4\\). The five-term sum is negative and the three-term sum is positive, therefore\n\\[a_j+a_{j+1}<0.\\]\nTaking \\(j=3\\) (which is admissible precisely when \\(n\\ge7\\)) yields\n\\[a_3+a_4<0.\\]\nThis contradicts the already-established inequalities \\(a_3>0\\) and \\(a_4>0\\). Consequently no such sequence of length \\(n\\ge7\\) exists.\n\nIt remains only to exhibit an example of length 6:\n\\[3,-5,3,3,-5,3.\\]\nEvery three consecutive terms sum to \\(+1>0\\) and every five consecutive terms sum to \\(-1<0\\). Thus the largest possible \\(n\\) is exactly 6.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the value 6 for n; the reference explicitly writes n=6 while the student gives the bare number 6, which is the standard equivalent form when the unknown is clear."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#4",
+      "solution": "Natural numbers are the positive integers \\(n,k\\geq 1\\). The goal is to solve\n\\[(n+1)^n=2n^k+3n+1\\]\nin this set.\n\nFirst suppose \\(k\\geq n+1\\). Then the right-hand side satisfies\n\\[2n^k+3n+1\\geq 2n^{n+1}+3n+1=2n\\cdot n^n+3n+1.\\]\nOn the other hand the elementary bound \\((1+1/n)^n<e<3\\) yields\n\\[(n+1)^n<3n^n.\\]\nFor every \\(n\\geq 2\\) one has \\(2n\\geq 4>3\\), so\n\\[2n\\cdot n^n+3n+1>3n^n>(n+1)^n.\\]\nThus the right-hand side strictly exceeds the left-hand side and equality is impossible. The remaining case \\(n=1\\) is checked directly:\n\\[2=2\\cdot 1^k+3+1=6,\\]\nwhich never holds.\n\nIt remains to treat \\(1\\leq k\\leq n\\). Rewrite the original equation as\n\\[(n+1)^n-2n^n=3n+1\\]\nwhen \\(k=n\\), and observe that the same left-hand side is even larger when \\(k<n\\). Define\n\\[f(n):=(n+1)^n-2n^n-3n-1.\\]\nDirect evaluation gives\n\\[f(1)=-4,\\quad f(2)=-6,\\quad f(3)=0,\\quad f(4)=100>0.\\]\nFor \\(n\\geq 4\\) the asymptotic\n\\[(1+1/n)^n\\to e>2\\]\nimplies \\(f(n)\\sim(e-2)n^n\\to+\\infty\\). In particular \\(f(n)>0\\) for all \\(n>3\\), so\n\\[(n+1)^n>2n^n+3n+1\\geq 2n^k+3n+1\\]\nwhenever \\(k\\leq n\\). Equality is therefore impossible for every pair with \\(n>3\\) and \\(1\\leq k\\leq n\\).\n\nThe only remaining candidates are the pairs with \\(n=2\\) or \\(n=3\\). For \\(n=3\\) one has\n\\[4^3=64=2\\cdot 3^3+9+1,\\]\nso \\((n,k)=(3,3)\\) is a solution; for every smaller exponent the right-hand side drops below 64. For \\(n=2\\) one obtains\n\\[9=2\\cdot 2^k+7\\implies 2^{k+1}=2.\\]\nThe only non-negative integer solution is \\(k=0\\), which is excluded by the convention that natural numbers begin at 1. Direct inspection of the two admissible exponents \\(k=1,2\\) shows that both produce a right-hand side strictly larger than 9.\n\nConsequently the only solution in natural numbers is the pair \\((n,k)=(3,3)\\).",
+      "answer": "(n,k)=(3,3)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that n equals 3 and k equals 3; the pair notation (n,k)=(3,3) is equivalent to n=k=3."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#5",
+      "solution": "Параметризуємо периметр трикутника як коло довжини 3. Нехай додатний напрям збігається з напрямом руху бігунів. Розмістимо вершини так, що Перший стартує в точці 0, Третій — у точці 1, Другий — у точці 2. Тоді положення бігунів у момент $t\\ge 0$ мають вигляд\n$$\\operatorname{pos}_\\text{П}=f t,\\qquad\\operatorname{pos}_\\text{Т}=1+\\ thr t,\\qquad\\operatorname{pos}_\\text{Д}=2+s t\\pmod{3},$$\nде $f,s,\\ thr$ — швидкості Першого, Другого і Третього відповідно.\n\nУсі троє зустрічаються тоді й лише тоді, коли існує $t>0$ таке, що\n$$(f-\\ thr)t\\equiv 1\\pmod{3},\\qquad(\\ thr-s)t\\equiv 1\\pmod{3}.$$\n(Третя порівнянність випливає з цих двох автоматично.)\n\nЦе еквівалентно існуванню цілих $k,m$ з\n$$(f-\\ thr)t=1+3k,\\qquad(\\ thr-s)t=1+3m.$$\nПозначимо $d_1=f-\\ thr$, $d_2=\\ thr-s$ (обидва ненульові, бо швидкості різні). Тоді необхідно\n$$d_1-d_2\\equiv 0\\pmod{3},$$\nі після цього рівняння\n$$d_2 k-d_1 m=n\\qquad\\bigl(n=(d_1-d_2)/3\\bigr)$$\nмає цілий розв’язок $(k,m)$ тоді й лише тоді, коли $\\gcd(d_1,d_2)$ ділить $n$. Якщо такий розв’язок існує, серед нього обов’язково знайдеться пара, що дає $t>0$.\n\n1. Для $f=2008$, $s=2009$, $\\ thr=2010$ маємо $d_1=-2$, $d_2=1$. Умова $d_1\\equiv d_2\\pmod{3}$ виконується, $n= -1$, $\\gcd=1$ ділить $n$. Розв’язок, наприклад, $t=1$ (відповідає $k=m=0$ після перевірки знаків). Отже, зустріч обов’язкова.\n\n2. Контрприклад: $f=10$, $s=1$, $\\ thr=4$. Тоді $d_1=6$, $d_2=3$, $n=1$, але $\\gcd(6,3)=3$ не ділить $1$. Отже, цілих $k,m$ не існує і троє ніколи не опиняються в одній точці. Тому при довільних різних натуральних швидкостях зустріч не обов’язкова.",
+      "answer": "1. так; 2. ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference 'обов’язково / не обов’язково' means 'necessarily / not necessarily' (i.e. yes / no), which is equivalent in meaning to the student's 'так / ні'."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#6",
+      "solution": "The consecutive substring sums of the decimal digits of \\(n\\) must include every integer in \\(\\{1,2,\\dots,10\\}\\). Let \\(k\\) be the number of digits of \\(n\\). There are exactly \\(k(k+1)/2\\) such substrings. For \\(k=4\\) this yields at most 10 sums. Covering \\(\\{1,\\dots,10\\}\\) therefore forces the total sum of digits to be exactly 10 and all ten substring sums to be distinct. The only ordered 4-tuples of digits that sum to 10 and can possibly produce four distinct singleton values are the permutations of \\((1,2,3,4)\\). Direct verification shows that every such permutation produces at least one repeated sum, so no 4-digit solution exists. (Any zero among the digits reduces the number of distinct partial sums still further below 10.)\n\nThus the minimal possible length is 5. The 5-digit string 11134 realises the cumulative sums\n\\[\n0,1,2,3,6,10.\n\\]\nThe ten positive differences of these six numbers are precisely\n\\[\n1,2,3,4,5,6,7,8,9,10,\n\\]\nso every required value appears as a consecutive digit sum:\n\\begin{align*}\n1,1,1,3,4&\\quad\\text{(singletons)},\\\\\n1+1=2,\\;1+3=4,\\;3+4=7&\\quad\\text{(pairs)},\\\\\n1+1+1=3,\\;1+1+3=5,\\;1+3+4=8&\\quad\\text{(triples)},\\\\\n1+1+1+3=6,\\;1+1+3+4=9&\\quad\\text{(quadruples)},\\\\\n1+1+1+3+4=10&\\quad\\text{(full sum)}.\n\\end{align*}\n\nIt remains only to verify that 11134 is the numerically smallest 5-digit example. Any 5-digit integer smaller than 11134 begins with one of the prefixes 10, 110 or 1110–1113. In each of these three families an exhaustive enumeration of the possible trailing digits shows that at most nine distinct positive consecutive sums can appear, or that the value 10 is missing. Consequently no integer in \\([10000,11133]\\) works. Every integer with six or more digits is at least 100000 and therefore larger than 11134.\n\nHence 11134 is the minimal such natural number.",
+      "answer": "11134",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 11134, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#7",
+      "solution": "Let $d=(a,b)$. Write $a=dm$ and $b=dn$ where $\\gcd(m,n)=1$. Then $[a,b]=dmn$. Substitute into the given equation:\n$$a\\cdot d+b\\cdot(dmn)=a^{2}+b^{2}.$$\nThis simplifies to\n$$d^{2}m+d^{2}mn^{2}=d^{2}m^{2}+d^{2}n^{2}.$$\nDividing through by $d^{2}>0$ yields\n$$m+mn^{2}=m^{2}+n^{2},$$\nor equivalently\n$$(m-1)(n^{2}-m)=0.$$\nThus either $m=1$ or $m=n^{2}$. The second case forces $n=1$ (since $\\gcd(m,n)=1$), whence $m=1$ as well. In all cases we obtain $m=1$, so $a\\mid b$.\n\nConversely, if $a\\mid b$ then $(a,b)=a$ and $[a,b]=b$, and the original equation holds identically:\n$$a\\cdot a+b\\cdot b=a^{2}+b^{2}.$$\nHence the given condition is equivalent to $a\\mid b$.\n\nIt is a standard identity that\n$$(x^{k}-1,x^{\\ell}-1)=x^{(k,\\ell)}-1$$\nfor any integer $x>1$ and natural numbers $k,\\ell$. Taking $x=2010$, $k=a$ and $\\ell=b$ therefore gives\n$$(2010^{a}-1,2010^{b}-1)=2010^{(a,b)}-1.$$\nSince $a\\mid b$ we have $(a,b)=a$, and the required value is $2010^{a}-1$.",
+      "answer": "2010^{a}-1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both expressions denote the same quantity 2010^a - 1; differences are only in LaTeX/math-mode formatting."
+      }
+    }
+  ]
+}

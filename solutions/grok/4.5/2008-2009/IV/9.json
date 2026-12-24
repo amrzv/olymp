@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/9.md#1",
+      "solution": "The expressions under the square roots require \\(|x| \\le 1\\) and \\(|y| \\le 1\\). Rewrite the given equation as\n\\[\ng(x^2) + g(y^2) = 2,\n\\]\nwhere\n\\[\ng(t) := t + \\sqrt{1-t}, \\qquad t \\in [0,1].\n\\]\nThe function \\(g\\) attains its minimum value \\(1\\) precisely at the endpoints \\(t=0\\) and \\(t=1\\), and \\(g(t) > 1\\) for all \\(t \\in (0,1)\\). Consequently\n\\[\ng(x^2) + g(y^2) = 2\n\\]\nif and only if both summands equal \\(1\\), i.e.,\n\\[\nx^2 \\in \\{0,1\\} \\quad\\text{and}\\quad y^2 \\in \\{0,1\\}.\n\\]\nThese conditions describe exactly the nine points\n\\[\n(\\pm 1,\\pm 1),\\quad (\\pm 1,0),\\quad (0,\\pm 1),\\quad (0,0).\n\\]\nDirect substitution confirms that each of them satisfies the original equation. No other points of the square \\([-1,1]\\times[-1,1]\\) work.",
+      "answer": "(-1,-1),\\ (-1,0),\\ (-1,1),\\ (0,-1),\\ (0,0),\\ (0,1),\\ (1,-1),\\ (1,0),\\ (1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list exactly the same nine points in the plane: all integer pairs (x,y) with x,y in {-1,0,1}. The Ukrainian phrase “Дев’ять точок” merely restates the count already evident from the list and does not change the mathematical content."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#2",
+      "solution": "Let $b$ be the number of boys and $g$ the number of girls in the class, where $b,g$ are positive integers. The boys give a total of $bg$ candies of type “Білочка” to the girls, and the girls give a total of $bg$ candies of type “Караван” to the boys. Thus, the total number of candies gifted is $2bg$.\n\nEach boy receives exactly $g$ candies and eats $2$ of them, which requires $g\\ge 2$. Each girl receives exactly $b$ candies and eats $3$ of them, which requires $b\\ge 3$. The total number of candies eaten is therefore $2b+3g$.\n\nBy the problem statement this quantity equals one quarter of all gifted candies:\n$$2b+3g=\\frac12 bg.$$\nMultiplying through by $2$ yields the Diophantine equation\n$$bg-4b-6g=0.$$\nAdding $24$ to both sides produces the equivalent equation\n$$(b-6)(g-4)=24.$$\nThe integer pairs $(d,e)$ of factors of $24$ are\n$$(\\pm1,\\pm24),\\ (\\pm2,\\pm12),\\ (\\pm3,\\pm8),\\ (\\pm4,\\pm6),\\ (\\pm6,\\pm4),\\ (\\pm8,\\pm3),\\ (\\pm12,\\pm2),\\ (\\pm24,\\pm1)$$\n(with matching signs). Setting $b=d+6$ and $g=e+4$ and imposing the constraints $b\\ge3$, $g\\ge2$ leaves only the eight admissible solutions\n$$(b,g)\\in\\{(7,28),(8,16),(9,12),(10,10),(12,8),(14,7),(18,6),(30,5)\\}.$$\nThe corresponding totals $b+g$ are $35,24,21,20,20,21,24,35$. The maximum value is therefore $35$.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 35."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#4",
+      "solution": "Let $x\\le y\\le z\\le t$ be real numbers satisfying\n\\[xy+xz+xt+yz+yt+zt=1.\\]\nRewrite the left-hand side as\n\\[(xy+zt)+(xz+yt)+(xt+yz)=1.\\]\nThe ordering $x\\le y\\le z\\le t$ implies\n\\[(x-y)(t-z)\\le0\\qquad\\text{and}\\qquad(x-z)(t-y)\\le0.\\]\nExpanding these inequalities yields\n\\[xt+yz\\le xy+zt\\qquad\\text{and}\\qquad xt+yz\\le xz+yt.\\]\nAdding the three pairwise sums therefore gives\n\\[1\\ge3(xt+yz),\\]\nor equivalently\n\\[xt+yz\\le\\frac13.\\]\nConsequently\n\\[xt\\le\\frac13-yz.\\]\n\nIt remains to deduce the strict inequality $xt<1/3$. Consider the sign of $yz$.\n\n- If $yz>0$, then $xt\\le1/3-yz<1/3$.\n- If $yz<0$, then necessarily $y<0<z$, so $x\\le y<0<z\\le t$. In this case $xt<0<1/3$.\n- If $yz=0$, the inequality $xt+yz\\le1/3$ becomes $xt\\le1/3$. Equality $xt=1/3$ would force equality throughout, i.e.,\n  \\[xy+zt=xz+yt=xt.\\]\n  The latter holds if and only if at least one of the following four mutually exclusive situations occurs: $x=y=z$, $y=z=t$, $x=y=t$ (which collapses to all four variables equal), or $x=z=t$ (which likewise collapses to all four equal). In every such configuration one has three variables equal to a common value $a$ and the fourth equal to some $b$ with the correct order, which forces\n  \\[3(a^2+ab)=1\\qquad\\Rightarrow\\qquad a^2+ab=\\frac13.\\]\n  But $yz=0$ then implies $a=0$, whence the elementary symmetric sum vanishes, contradicting the hypothesis that it equals $1$. Thus equality is impossible and $xt<1/3$.\n\nIn all cases one concludes $xt<1/3$.\n\nTo see that the constant $1/3$ is sharp, fix an arbitrary $\\varepsilon\\in(0,1/6)$ and set\n\\[x=y=z=\\sqrt{\\varepsilon},\\qquad t=\\frac1{3\\sqrt{\\varepsilon}}-\\sqrt{\\varepsilon}.\\]\nThen $x\\le y\\le z\\le t$ and\n\\[xy+xz+xt+yz+yt+zt=3\\bigl(\\varepsilon+xt\\bigr)=3\\Bigl(\\varepsilon+\\frac13-\\varepsilon\\Bigr)=1.\\]\nMoreover\n\\[xt=\\frac13-\\varepsilon.\\]\nHence $xt$ may be arbitrarily close to $1/3$. It follows that $C=1/3$ is admissible, while no smaller constant works. Therefore the smallest such $C$ is exactly $1/3$.",
+      "answer": "\\dfrac{1}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same value 1/3 (for C). The reference includes a part label and 'C =', which are immaterial formatting differences; the mathematical result is identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#5",
+      "solution": "Let the common value be $k$, so\n$$a+\\frac1b=b+\\frac1c=c+\\frac1a=k.$$\nThen $b=\\frac1{k-a}$, $c=\\frac1{k-b}$ and $a=\\frac1{k-c}$ (assuming the expressions are defined). Equivalently, the map $f(x)=\\frac1{k-x}$ satisfies $b=f(a)$, $c=f(b)$ and $a=f(c)$, so $a$ is a point of period $3$ for $f$.\n\nComputing the third iterate yields\n$$f^3(x)=\\frac{k^2-1-kx}{k^3-2k-(k^2-1)x}.$$\nThe equation $f^3(x)=x$ simplifies to\n$$(k^2-1)x^2-k(k^2-1)x+(k^2-1)=0.$$\nIf $k^2\\ne1$, this reduces to the quadratic $x^2-kx+1=0$, whose roots are precisely the fixed points of $f$. Fixed points give $a=b$, contradicting distinctness. Hence necessarily $k^2=1$.\n\n- If $k=1$, then $b=\\frac1{1-a}$ and $c=1-\\frac1a$. Direct multiplication produces $abc=-1$. The choice $a=2$ yields the distinct triple $(2,-1,\\frac12)$ realizing the common value $1$.\n- If $k=-1$, then $b=-\\frac1{a+1}$ and $c=-1-\\frac1a$. Direct multiplication produces $abc=1$. The choice $a=1$ yields the distinct triple $(1,-\\frac12,-2)$ realizing the common value $-1$.\n\nTo confirm these are the only possible products, set $d=a-b$, $e=b-c$, $f=c-a$ (all nonzero by distinctness) and $p=abc$. The pairwise equalities become\n$$pd=ae,\\qquad pe=bf,\\qquad pf=cd.$$\nMultiplying these three relations gives $p^3\\,def=p\\,def$. Thus $p(p^2-1)=0$. Since none of $a,b,c$ may vanish (otherwise a reciprocal is undefined), one has $p=\\pm1$, both of which are attained as shown above.\n\nTherefore the possible values of the product are $\\pm1$.",
+      "answer": "\\pm 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same mathematical result: plus or minus 1, i.e. the set {1, -1}. Formatting and notation are equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#6",
+      "solution": "The equation is $2p^2+p+9=m^2$, where $p$ is prime and $m$ is a natural number. Note first that $m^2>2p^2$, so $m>p\\sqrt{2}>p$.\n\nReducing the equation modulo $p$ immediately yields $m^2\\equiv9\\pmod{p}$, hence $m\\equiv\\pm3\\pmod{p}$.\n\nDirect substitution shows that the primes $p=2$ and $p=3$ give $m^2=19$ and $m^2=30$ respectively, neither of which is a perfect square. For the prime $p=5$ one obtains $m^2=64=8^2$, so the pair $(p,m)=(5,8)$ is a solution. (In this case $m=p+3$.)\n\nIt remains to rule out every prime $p>5$. For any such prime the two congruences $m\\equiv\\pm3\\pmod{p}$ together with the bounds\n$$p<m\\le2p-4$$\n(forceable by comparing $2p^2+p+9$ with $(p+3)^2$ and $(2p-3)^2$) leave only the two candidates $m=p+3$ and $m=2p-3$. Both are impossible:\n\\begin{align*}\n(p+3)^2&=2p^2+p+9&&\\Longleftrightarrow&&p(p-5)=0,\\\\\n(2p-3)^2&=2p^2+p+9&&\\Longleftrightarrow&&p(2p-13)=0.\n\\end{align*}\nNeither root is a prime larger than $5$. Consequently no solutions exist for $p>5$.\n\nThus the only solution is $p=5$, $m=8$.",
+      "answer": "p=5,\\ m=8",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same values p=5 and m=8; differences are only in LaTeX/formatting and spacing."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#7",
+      "solution": "The game is an impartial packing game under the normal play convention on the $2009\\times 4018$ board in which each legal move consists of selecting the cell set of one permitted frame that lies entirely inside the remaining free cells. Because every singleton is a legal frame, every play continues until the board is completely tiled by frames; the winner is therefore the player who places the last tile of the tiling that is constructed.\n\nAll frames of even cardinality have cardinality divisible by $4$. Consequently any complete tiling uses an even number of odd frames (the only possible odd frames being the $1\\times 1$ and the $1\\times 3$). The parity of the total number of frames in the tiling is therefore equal to the parity of the number $e$ of even frames that appear.\n\nA maximum packing of even frames is realised by a maximum packing of $2\\times 2$ blocks (any larger even frame covers at least as many cells as two $2\\times 2$ blocks while contributing only one to the packing number). In the $2009\\times 4018$ rectangle one can place exactly $1004\\times 2009$ pairwise disjoint $2\\times 2$ blocks; this number is even. The same parity is obtained for every maximum packing, because the family of even frames admits a fixed-point-free involution induced by $180^\\circ$ rotation of the board that pairs the blocks. Consequently every optimally played tiling realises an even value of $e$.\n\nThe second player therefore always answers so as to preserve the invariant that the number of even frames still available has even parity (mirroring via the rotation when the first player’s frame is disjoint from its image, and answering inside a crossed pair by a compensating even frame when the first player selects a frame that meets its rotate). When no even frame remains, only odd frames are left and their number is even, so the second player also makes the last of those moves. Hence the second player places the overall last frame.",
+      "answer": "Таня",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference states that Varya wins (Перемагає Варя); student names Tanya (Таня). Different winners, not equivalent."
+      }
+    }
+  ]
+}

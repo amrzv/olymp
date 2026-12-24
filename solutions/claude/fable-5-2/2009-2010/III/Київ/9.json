@@ -1,0 +1,85 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.1",
+      "solution": "The equation is defined only for $x\\neq 0$, $y\\neq 0$. Here $\\frac{x}{|x|}=1$ if $x>0$ and $-1$ if $x<0$; likewise $\\frac{|y|}{y}=1$ if $y>0$ and $-1$ if $y<0$. Consider the four cases.\n\n1) $x>0,\\ y>0$: $1+1=2y$, so $y=1$. This satisfies $y>0$, giving the open ray $y=1$, $x>0$.\n\n2) $x>0,\\ y<0$: $1-1=2y$, so $y=0$, contradicting $y<0$. No points.\n\n3) $x<0,\\ y>0$: $-1+1=2y$, so $y=0$, contradicting $y>0$. No points.\n\n4) $x<0,\\ y<0$: $-1-1=2y$, so $y=-1$. This satisfies $y<0$, giving the open ray $y=-1$, $x<0$.\n\nHence the graph consists of two open horizontal rays: $\\{(x,1): x>0\\}$ and $\\{(x,-1): x<0\\}$, with the points $(0,1)$ and $(0,-1)$ not included (drawn as hollow points).",
+      "answer": "The graph is the union of two open rays: $y=1$ for $x>0$ and $y=-1$ for $x<0$; the endpoints $(0,1)$ and $(0,-1)$ are excluded.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same graph: the open ray y = -1 for x < 0 and the open ray y = 1 for x > 0, with endpoints excluded."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.2",
+      "solution": "Шар з номером k (k = 1, 2, …) є межею прямокутника розміром (2010 − 2(k−1)) × (11 − 2(k−1)). Кількість клітин у шарі дорівнює різниці площ двох сусідніх вкладених прямокутників.\n\nШар 1 (жовтий): 2010·11 − 2008·9 = 22110 − 18072 = 4038.\nШар 2 (блакитний): 2008·9 − 2006·7 = 18072 − 14042 = 4030.\nШар 3 (жовтий): 2006·7 − 2004·5 = 14042 − 10020 = 4022.\nШар 4 (блакитний): 2004·5 − 2002·3 = 10020 − 6006 = 4014.\nШар 5 (жовтий): 2002·3 − 2000·1 = 6006 − 2000 = 4006.\nШар 6 (блакитний): залишається смужка 2000 × 1, тобто 2000 клітин.\n\nЖовтих: 4038 + 4022 + 4006 = 12066.\nБлакитних: 4030 + 4014 + 2000 = 10044.\n\nПеревірка: 12066 + 10044 = 22110 = 2010·11.",
+      "answer": "Жовтих клітин: 12066, блакитних клітин: 10044.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 12066 yellow and 10044 blue cells; identical values."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.3",
+      "solution": "The function is defined only when $x \\ge 0$ and $1-x \\ge 0$, i.e. for $x \\in [0,1]$. Put $a=\\sqrt{x}$, $b=\\sqrt{1-x}$; then $a,b\\in[0,1]$ and $a^2+b^2=1$, while $y=a^{2009}+b^{2010}$.\n\nIf $x=0$: $y=0+1=1$, an integer. If $x=1$: $y=1+0=1$, an integer.\n\nIf $0<x<1$, then $0<a<1$ and $0<b<1$, so $0<a^{2009}<a^2$ and $0<b^{2010}<b^2$. Hence $0<y<a^2+b^2=1$, so $y$ is not an integer.\n\nTherefore $y$ is an integer (equal to $1$) exactly for $x=0$ and $x=1$.",
+      "answer": "x = 0,\\ x = 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the values x = 0 and x = 1; the only difference is wording/formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.6",
+      "solution": "Let BC = 3a, so BD = OD = a and DC = 2a. Let M be the midpoint of BC; then BM = 3a/2, so D lies between B and M with DM = a/2, and OM \\perp BC.\n\n1) In the right triangle OMD: \\cos\\angle ODM = DM/OD = 1/2, so \\angle ODM = 60^\\circ and \\angle ODB = 120^\\circ.\n\n2) Triangle OBD is isosceles (OD = BD), so \\angle OBD = \\angle BOD = 30^\\circ.\n\n3) Since OB = OC, \\angle OCB = \\angle OBC = 30^\\circ, hence \\angle BOC = 120^\\circ. The triangle is acute, so O lies inside it and \\angle BOC = 2\\angle A, giving \\angle A = 60^\\circ.\n\n4) O lies on segment AD between A and D, so \\angle AOB = 180^\\circ - \\angle BOD = 150^\\circ. As \\angle AOB = 2\\angle C, we get \\angle C = 75^\\circ.\n\n5) Then \\angle B = 180^\\circ - 60^\\circ - 75^\\circ = 45^\\circ.\n\nCheck: take B=(0,0), C=(3,0), D=(1,0), O=(3/2, \\sqrt3/2), A=((3+\\sqrt3)/2, (3+\\sqrt3)/2). Then OA = OB = OC = \\sqrt3, the points A, O, D are collinear, OD = BD = 1 = BC/3, and the triangle is acute with angles 60^\\circ, 45^\\circ, 75^\\circ. So the configuration exists.",
+      "answer": "\\angle A = 60^\\circ,\\ \\angle B = 45^\\circ,\\ \\angle C = 75^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give angle A (BAC) = 60°, angle B (ABC) = 45°, angle C (ACB) = 75°; only the notation differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.7",
+      "solution": "Позначимо d = n − 2010 ≥ 1. Оскільки (n + k) − (2010 + k) = d, маємо gcd(n + k, 2010 + k) = gcd(d, 2010 + k).\n\nКоли k пробігає значення 1, 2, …, d, числа 2010 + k утворюють d послідовних цілих чисел 2011, 2012, …, 2010 + d. Серед будь-яких d послідовних цілих чисел рівно одне ділиться на d. Для відповідного k₀ маємо gcd(n + k₀, 2010 + k₀) = gcd(d, 2010 + k₀) = d. За умовою цей НСД дорівнює 1, отже d = 1, тобто n = 2011.\n\nПеревірка: при n = 2011 єдине допустиме значення k = 1, і числа n + k = 2012 та 2010 + k = 2011 є послідовними, тому взаємно прості.\n\nВідповідь: n = 2011.",
+      "answer": "n = 2011",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer n = 2011 gives the same value as the reference answer 2011; the variable label is only a notational difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.1",
+      "solution": "Let the numbers be $n, n+1, \\dots, n+15$. Their sum is $S = 16n+120 = 8(2n+15)$; let $P$ be their product. Among 16 consecutive integers there are 8 even numbers and at least 3 multiples of 5, so $2^8 \\mid P$ and $5^3 \\mid P$. In particular $1000 \\mid P$ and $16 \\mid P$.\n\n1. Yes. Take $n=55$, i.e. the numbers $55, 56, \\dots, 70$. Then $S = 16\\cdot 55 + 120 = 1000$, and $P$ is divisible by $1000$, so both results end in $000$.\n\n2. No. If the last four digits coincided, then $P - S$ would be divisible by $10000$, hence by $16$. Since $16 \\mid P$, this would give $16 \\mid S = 8(2n+15)$, which is impossible because $2n+15$ is odd. So the last four digits cannot coincide.",
+      "answer": "1. Так (yes) — наприклад, для чисел 55, 56, …, 70. 2. Ні (no).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 'yes' for part 1 and 'no' for part 2; the student's added example does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.2",
+      "solution": "1) Yes. Starting from 256: since 256 = 16^2, write 16; then 3·16+13 = 61; then 3·61+13 = 196; since 196 = 14^2, write 14; then 3·14+13 = 55. So 256 → 16 → 61 → 196 → 14 → 55.\n\n2) No. Work modulo 4. If n ≡ 3 (mod 4), then 3n+13 ≡ 9+13 = 22 ≡ 2 (mod 4). If n ≡ 2 (mod 4), then 3n+13 ≡ 6+13 = 19 ≡ 3 (mod 4). So the first rule maps numbers with residue 2 or 3 modulo 4 to numbers with residue 2 or 3 modulo 4.\n\nA perfect square is congruent to 0 or 1 modulo 4, so a number congruent to 2 or 3 modulo 4 is never a perfect square.\n\nThe starting number 55 ≡ 3 (mod 4). By induction, every number that appears on the board is congruent to 2 or 3 modulo 4: no such number is a square, so the square-root rule can never be applied, and the rule n → 3n+13 keeps the residue in {2, 3}. Since 256 ≡ 0 (mod 4), the number 256 can never be written.",
+      "answer": "1) Yes, she can (256 → 16 → 61 → 196 → 14 → 55). 2) No, she cannot.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says 1) possible, 2) not possible; the student says 1) Yes, 2) No. The meanings agree across languages."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.3",
+      "solution": "Let $\\angle A=\\alpha$, $\\angle C=\\gamma=150^\\circ-\\alpha$. Since the triangle is acute, $60^\\circ<\\alpha,\\gamma<90^\\circ$. Let $R$ be the circumradius, so $AC=2R\\sin 30^\\circ=R$. Put $\\theta=\\alpha-30^\\circ\\in(30^\\circ,60^\\circ)$; then $\\gamma-30^\\circ=90^\\circ-\\theta$.\n\n1) Lengths $AO_1$, $CO_2$. Since $AH\\perp BC$ and $BH\\perp AC$, we have $\\angle BAH=60^\\circ$ and $\\angle ABH=90^\\circ-\\alpha$. Hence $\\angle BAO_1=30^\\circ$, $\\angle ABO_1=45^\\circ-\\frac{\\alpha}{2}$, $\\angle AO_1B=105^\\circ+\\frac{\\alpha}{2}$. Also $AB=2R\\sin\\gamma=2R\\sin(30^\\circ+\\alpha)=4R\\sin(15^\\circ+\\frac{\\alpha}{2})\\sin(75^\\circ-\\frac{\\alpha}{2})$ and $\\sin(105^\\circ+\\frac{\\alpha}{2})=\\sin(75^\\circ-\\frac{\\alpha}{2})$. By the law of sines in $ABO_1$: $$AO_1=\\frac{AB\\sin(45^\\circ-\\frac{\\alpha}{2})}{\\sin(105^\\circ+\\frac{\\alpha}{2})}=4R\\sin(15^\\circ+\\tfrac{\\alpha}{2})\\sin(45^\\circ-\\tfrac{\\alpha}{2})=2R(\\cos(\\alpha-30^\\circ)-\\cos 60^\\circ)=R(2\\cos\\theta-1).$$ Symmetrically, $\\angle BCO_2=30^\\circ$ and $CO_2=R(2\\cos(\\gamma-30^\\circ)-1)=R(2\\sin\\theta-1)$.\n\n2) The point $K$. We have $\\angle O_1AC=\\alpha-30^\\circ=\\theta$ and $\\angle O_2CA=\\gamma-30^\\circ=90^\\circ-\\theta$. So rays $AO_1$ and $CO_2$ meet at a point $K$ with $\\angle AKC=90^\\circ$, $AK=R\\cos\\theta$, $CK=R\\sin\\theta$. Because $\\tfrac12<\\cos\\theta,\\sin\\theta<1$, we get $0<AO_1<AK$ and $0<CO_2<CK$. Thus $O_1$ lies on segment $AK$, $O_2$ lies on segment $CK$, and $$KO_1=R(1-\\cos\\theta),\\qquad KO_2=R(1-\\sin\\theta).$$\n\n3) In the right triangles $CKO_1$ and $AKO_2$: $$\\tan\\angle KCO_1=\\frac{1-\\cos\\theta}{\\sin\\theta}=\\tan\\frac{\\theta}{2},\\qquad \\tan\\angle KAO_2=\\frac{1-\\sin\\theta}{\\cos\\theta}=\\tan\\left(45^\\circ-\\frac{\\theta}{2}\\right).$$ Hence $\\angle KCO_1=\\frac{\\theta}{2}$ and $\\angle KAO_2=45^\\circ-\\frac{\\theta}{2}$.\n\n4) Segments $AO_2$ and $CO_1$ are cevians of triangle $AKC$, so they meet at an interior point $X$. Then $\\angle XAC=\\theta-(45^\\circ-\\frac{\\theta}{2})$ and $\\angle XCA=(90^\\circ-\\theta)-\\frac{\\theta}{2}$, whose sum is $45^\\circ$. Therefore $\\angle AXC=135^\\circ$, and the angle between the lines $AO_2$ and $CO_1$ is $180^\\circ-135^\\circ=45^\\circ$.",
+      "answer": "45^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 45 degrees; the only difference is formatting."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/11.md#1",
+      "solution": "Оскільки система рівнянь є однорідною, трійка $(x, y, z) = (0, 0, 0)$ завжди є її розв’язком. Якщо система має хоча б один ненульовий розв’язок $(x_0, y_0, z_0)$, то через однорідність будь-яка трійка $(kx_0, ky_0, kz_0)$ для $k \\in \\mathbb{R}$ також буде розв’язком, тобто розв’язків буде нескінченно багато. Отже, система має єдиний розв’язок тоді і тільки тоді, коли $(0, 0, 0)$ є її єдиним розв’язком.\n\nЗ першого рівняння виразимо $y$:\n\\[ y = -(x + z). \\]\nПідставимо цей вираз у друге рівняння:\n\\[ y(x + z) + axz = 0 \\implies -(x + z)^2 + axz = 0, \\]\n\\[ -(x^2 + 2xz + z^2) + axz = 0 \\implies x^2 + (2 - a)xz + z^2 = 0. \\]\n\nЯкщо $z = 0$, то $x^2 = 0 \\implies x = 0$, звідки $y = 0$.\nЯкщо $z \\neq 0$, поділимо обидві частини рівняння на $z^2$ і покладемо $t = \\frac{x}{z}$:\n\\[ t^2 + (2 - a)t + 1 = 0. \\]\n\nЩоб не існувало ненульових розв’язків, це квадратне рівняння відносно $t$ не повинно мати дійсних коренів. Для цього його дискримінант має бути строго меншим за нуль:\n\\[ D = (2 - a)^2 - 4 < 0 \\iff (2 - a - 2)(2 - a + 2) < 0 \\iff -a(4 - a) < 0 \\iff a(a - 4) < 0. \\]\n\nРозв'язком нерівності є інтервал $a \\in (0; 4)$.",
+      "answer": "a \\in (0; 4)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the open interval between 0 and 4, with the semicolon being standard notation in many locales to separate interval endpoints."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#2",
+      "solution": "Помітимо, що елементи множини $M = \\{1, 2, 3, 4, 6, 8, 12, 16, 24, 48\\}$ розбиваються на 5 пар із добутком 48:\n$$\\{1, 48\\}, \\quad \\{2, 24\\}, \\quad \\{3, 16\\}, \\quad \\{4, 12\\}, \\quad \\{6, 8\\}.$$\nВідображення $f(x) = \\frac{48}{x}$ є бієкцією множини $M$ на себе. Для будь-якої чотириелементної підмножини $A = \\{a, b, c, d\\} \\subset M$ визначимо двоїсту підмножину $A' = \\{f(a), f(b), f(c), f(d)\\}$. Тоді добуток елементів $P(A')$ дорівнює:\n$$P(A') = \\frac{48^4}{P(A)} = \\frac{2304^2}{P(A)}.$$\nЗвідси випливає, що:\n- $P(A) > 2304 \\iff P(A') < 2304$;\n- $P(A) = 2304 \\iff P(A') = 2304$.\n\nОтже, кількість підмножин з $P(A) > 2304$ дорівнює кількості підмножин з $P(A) < 2304$. Крім того, існують підмножини з $P(A) = 2304$ (наприклад, об'єднання будь-яких двох із п'яти зазначених пар, таких підмножин принаймні $\\binom{5}{2} = 10$).\n\nОскільки всі елементи множини $M$ мають вигляд $2^x 3^y$, то будь-який добуток чотирьох елементів має вигляд $P(A) = 2^a 3^b$, де $0 \\le b \\le 4$ (оскільки в множині $M$ кожен елемент ділиться щонайбільше на $3^1$, а підмножина містить 4 елементи).\nПеревіримо, чи існують числа виду $2^a 3^b$ у півінтервалі $[2009, 2304)$:\n- $b = 0$: $2^a \\in [2009, 2303] \\implies 2^a = 2048$, але максимальний добуток чотирьох чисел без трійки дорівнює $2 \\cdot 4 \\cdot 8 \\cdot 16 = 1024 < 2009$;\n- $b = 1$: $3 \\cdot 2^a \\in [2009, 2303] \\implies 2^a \\in [669.7, 767.7]$, що не містить степенів двійки ($2^9 = 512, 2^{10} = 1024$);\n- $b = 2$: $9 \\cdot 2^a \\in [2009, 2303] \\implies 2^a \\in [223.2, 255.9]$, що не містить степенів двійки ($2^7 = 128, 2^8 = 256$);\n- $b = 3$: $27 \\cdot 2^a \\in [2009, 2303] \\implies 2^a \\in [74.4, 85.3]$, степенів двійки немає ($2^6 = 64, 2^7 = 128$);\n- $b = 4$: $81 \\cdot 2^a \\in [2009, 2303] \\implies 2^a \\in [24.8, 28.4]$, степенів двійки немає ($2^4 = 16, 2^5 = 32$).\n\nОтже, жодна чотириелементна підмножина не має добутку в проміжку $[2009, 2303]$. Це означає, що:\n$$P(A) > 2009 \\iff P(A) \\ge 2304 \\quad \\text{та} \\quad P(A) < 2009 \\iff P(A) < 2304.$$\n\nКількість підмножин з добутком, більшим за 2009, дорівнює кількості підмножин з $P(A) > 2304$ плюс кількість підмножин з $P(A) = 2304$. Оскільки кількість підмножин з $P(A) = 2304$ строго більша за нуль, підмножин з добутком елементів, більшим за 2009, більше.",
+      "answer": "Тих, добуток елементів у яких більший за 2009",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same set of objects as being greater in number (those where the product of elements is greater than 2009), with the student's answer being a direct elliptical response to the question."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#4",
+      "solution": "Consider the family of numbers defined for an integer $n \\ge 2$ by:\n\\[ x = 1, \\quad y = n^2, \\quad z = (n+1)^2, \\quad t = n^2 + n + 1. \\]\nWe verify that these numbers satisfy all the given conditions:\n1. $x, y, z, t \\in \\mathbb{N}$ and for all $n \\ge 2$ we have $1 < n^2 < n^2 + n + 1 < (n+1)^2$, so $x < y < t < z$, meaning that $x, y, z, t$ are pairwise distinct.\n2. Since $x = 1$, $\\gcd(x, y, z, t) = 1$.\n3. By expanding, we have:\n\\[ x^2 + y^2 + z^2 = 1 + n^4 + (n+1)^4 = 2(n^4 + 2n^3 + 3n^2 + 2n + 1) = 2(n^2 + n + 1)^2 = 2t^2. \\]\n4. The sum of the pairwise products is:\n\\[ xy + yz + zx = n^2 + n^2(n+1)^2 + (n+1)^2 = n^4 + 2n^3 + 3n^2 + 2n + 1 = (n^2 + n + 1)^2 = t^2. \\]\n\nSubstituting these into the given functional equation yields:\n\\[ 2P(t) + 2P(t^2) = P(2t^2). \\]\nThis equation holds for $t = n^2 + n + 1$ for all integers $n \\ge 2$. Since a non-zero polynomial has only finitely many roots, the polynomial\n\\[ Q(t) = 2P(t) + 2P(t^2) - P(2t^2) \\]\nmust be identically zero on $\\mathbb{R}$.\n\nAssume $P(x)$ is not the zero polynomial, and let $\\deg P = d \\ge 0$ with leading coefficient $a_d \\neq 0$:\n- If $d \\ge 2$, the term of highest degree in $Q(t)$ is of degree $2d$, with coefficient $(2 - 2^d)a_d \\neq 0$ (since $2^d > 2$), which contradicts $Q(t) \\equiv 0$.\n- If $d = 1$, let $P(t) = a_1 t + a_0$ with $a_1 \\neq 0$. Then $Q(t) = 2(a_1 t + a_0) + 2(a_1 t^2 + a_0) - (2a_1 t^2 + a_0) = 2a_1 t + 3a_0$. For $Q(t) \\equiv 0$, we must have $2a_1 = 0$, so $a_1 = 0$, a contradiction.\n- If $d = 0$, let $P(t) = a_0 \\neq 0$. Then $Q(t) = 2a_0 + 2a_0 - a_0 = 3a_0 \\neq 0$, a contradiction.\n\nHence, $P(x)$ must be the zero polynomial. Clearly, $P(x) = 0$ satisfies the given condition for all quadruples.",
+      "answer": "P(x) = 0",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer only includes P(x) = 0 and misses the other two valid solutions, P(x) = x and P(x) = -2."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#5",
+      "solution": "Розглянемо функцію $f(t) = 2t^3 + t - 2$ та функцію $g(t) = t^3$. Обидві функції є строго зростаючими на множині дійсних чисел $\\mathbb{R}$, оскільки $g'(t) = 3t^2 \\ge 0$ (і строго зростає) та $f'(t) = 6t^2 + 1 > 0$ для всіх $t \\in \\mathbb{R}$.\n\nЗапишемо систему у вигляді:\n\\[\n\\begin{cases}\ng(x) = f(y) \\\\\ng(y) = f(z) \\\\\ng(z) = f(x)\n\\end{cases}\n\\]\nПрипустимо, що $x > y$. Тоді:\n\\[\ng(z) = f(x) > f(y) = g(x) \\implies z > x,\n\\]\n\\[\ng(y) = f(z) > f(x) = g(z) \\implies y > z.\n\\]\nЗвідси маємо ланцюжок нерівностей $x > y > z > x$, що неможливо.\n\nАналогічно, якщо припустити, що $x < y$, отримаємо:\n\\[\ng(z) = f(x) < f(y) = g(x) \\implies z < x,\n\\]\n\\[\ng(y) = f(z) < f(x) = g(z) \\implies y < z,\n\\]\nщо дає $x < y < z < x$, що також суперечливо.\n\nОтже, обов'язково $x = y$. Тоді $g(z) = f(x) = g(x) \\implies z = x$, тобто $x = y = z$.\n\nПідставимо $y = z = x$ у будь-яке рівняння системи:\n\\[\nx^3 = 2x^3 + x - 2 \\iff x^3 + x - 2 = 0.\n\\]\nРозкладемо ліву частину на множники:\n\\[\n(x - 1)(x^2 + x + 2) = 0.\n\\]\nОскільки квадратний тричлен $x^2 + x + 2 = \\left(x + \\frac{1}{2}\\right)^2 + \\frac{7}{4} > 0$ не має дійсних коренів, єдиним дійсним коренем є $x = 1$.\n\nТаким чином, єдиним розв'язком системи є $(x, y, z) = (1, 1, 1)$.",
+      "answer": "(1, 1, 1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer specifies that all three variables equal 1 ($x = y = z = 1$), which is equivalent to the ordered triple $(1, 1, 1)$ given by the student."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#6",
+      "solution": "Покладемо $k = |m|$. Оскільки $m$ набуває довільних цілих значень, $k$ може бути будь-яким невід'ємним цілим числом ($k \\in \\{0, 1, 2, \\dots\\}$). Дане рівняння набуває вигляду:\n$$f(nk) + f(n(k+2)) = 2f(n(k+1)) \\quad \\forall n \\in \\mathbb{Z}, \\, k \\ge 0.$$\n\nЦе означає, що для кожного фіксованого $n \\in \\mathbb{Z}$ послідовність $u_k = f(nk)$ при $k \\ge 0$ є арифметичною прогресією. За формулою загального члена арифметичної прогресії:\n$$f(nk) = f(0) + k(f(n) - f(0)) \\quad \\forall n \\in \\mathbb{Z}, \\, k \\ge 0.$$\n\nНехай $c = f(0) \\in \\mathbb{Z}$.\n1. Підставивши $n = 1$, отримуємо для довільного цілого $k \\ge 0$:\n$$f(k) = c + k(f(1) - c) = ak + c,$$\nде $a = f(1) - c \\in \\mathbb{Z}$. Отже, для всіх $x \\ge 0$ маємо $f(x) = ax + c$.\n\n2. Підставивши $n = -1$, отримуємо для довільного цілого $k \\ge 0$:\n$$f(-k) = c + k(f(-1) - c) = b(-k) + c,$$\nде $b = -(f(-1) - c) \\in \\mathbb{Z}$. Поклавши $x = -k \\le 0$, отримуємо $f(x) = bx + c$ для всіх $x \\le 0$.\n\nПри $x = 0$ обидва вирази дають $f(0) = c$. Таким чином, шукана функція має вигляд:\n$$f(x) = \\begin{cases} ax + c, & x \\ge 0 \\\\ bx + c, & x < 0 \\end{cases}, \\quad a, b, c \\in \\mathbb{Z}.$$\n\nПеревірка:\nДля довільних $m, n \\in \\mathbb{Z}$ позначимо $k = |m| \\ge 0$.\n- Якщо $n \\ge 0$, то $nk \\ge 0$, $n(k+1) \\ge 0$, $n(k+2) \\ge 0$. Тоді:\n$$f(nk) + f(n(k+2)) = (ank + c) + (an(k+2) + c) = 2(an(k+1) + c) = 2f(n(k+1)).$$\n- Якщо $n < 0$, то для будь-якого $k \\ge 0$ маємо $nk \\le 0$, $n(k+1) < 0$, $n(k+2) < 0$. Тоді:\n$$f(nk) + f(n(k+2)) = (bnk + c) + (bn(k+2) + c) = 2(bn(k+1) + c) = 2f(n(k+1)).$$\nРівність виконується в усіх випадках.",
+      "answer": "f(x) = \\begin{cases} ax + c, & x \\ge 0 \\\\ bx + c, & x < 0 \\end{cases}, \\quad a, b, c \\in \\mathbb{Z}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers define the same family of piecewise linear functions on integers with an integer constant term (the value at 0) and different integer slopes for positive and negative values. The student's answer uses the parameters $(a, b, c)$ where $c$ is the constant term and $a, b$ are the slopes, whereas the reference answer uses $b$ as the constant term and $a, c$ as the slopes. The student's inclusion of $x=0$ in the non-negative branch clarifies the definition at 0 which matches the common constant term $b$ in the reference answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#8",
+      "solution": "Let $G = (V, E)$ be the graph of cities and roads of the Far-Far Country, with $|V| = n$ vertices. By the problem statement, $G$ is connected and has minimum degree $\\delta(G) \\ge m \\ge 3$. The King's tour visiting each city exactly once corresponds to a Hamiltonian path in $G$.\n\n1. **Lower bound ($n \\ge 2m + 2$):**\nSuppose $n \\le 2m + 1$. For any pair of non-adjacent vertices $u, v \\in V$, their degree sum satisfies:\n\\[\n\\deg(u) + \\deg(v) \\ge m + m = 2m \\ge n - 1.\n\\]\nBy Ore's Theorem for Hamiltonian paths (which follows from Ore's Theorem on the join $G \\vee K_1$), if $\\deg(u) + \\deg(v) \\ge n - 1$ for all non-adjacent pairs $u, v$, then $G$ contains a Hamiltonian path. Thus, it is impossible for such a graph to lack a Hamiltonian path when $n \\le 2m + 1$. Consequently, we must have $n \\ge 2m + 2$.\n\n2. **Upper bound ($n = 2m + 2$):**\nConsider the complete bipartite graph $G = K_{m+2, m}$ with parts $A$ and $B$ such that $|A| = m + 2$ and $|B| = m$. The total number of vertices is $n = (m + 2) + m = 2m + 2$.\n- For any vertex $u \\in A$, $\\deg(u) = |B| = m \\ge m$.\n- For any vertex $v \\in B$, $\\deg(v) = |A| = m + 2 > m$.\n- The graph is connected since $m \\ge 3$.\n- In any bipartite graph, any simple path alternates between the two parts, so the number of vertices visited in part $A$ can exceed the number of vertices visited in part $B$ by at most $1$. Hence, any path can visit at most $|B| + 1 = m + 1$ vertices of $A$. Since $|A| = m + 2$, no path can visit all vertices of $A$, meaning $G$ has no Hamiltonian path.\n\nThus, the minimum number of cities is $2m + 2$.",
+      "answer": "2m + 2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer matches the mathematical expression given in the reference answer."
+      }
+    }
+  ]
+}

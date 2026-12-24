@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "The inequality is defined for all \\(x\\neq 0\\). Let \\(A(x)=\\left|\\frac{x-5}{x}\\right|\\) and \\(Q(x)=x^2-x-12\\). Then \\(A(x)\\ge 0\\) for all \\(x\\neq 0\\), with equality if and only if \\(x=5\\). Factoring gives \\(Q(x)=(x-4)(x+3)\\), so \\(Q(x)\\le 0\\) precisely when \\(x\\in[-3,4]\\). The product \\(A(x)Q(x)\\le 0\\) holds if and only if either \\(A(x)=0\\) or \\(Q(x)\\le 0\\) (with \\(x\\neq 0\\)). This yields the set \\([-3,4]\\setminus\\{0\\}\\) together with the additional point \\(x=5\\) (where \\(Q(5)>0\\)). Thus the solution set is \\([-3,0)\\cup(0,4]\\cup\\{5\\}\\).",
+      "answer": "[-3,0)\\cup(0,4]\\cup\\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same solution set: [-3,0) union (0,4] union {5}. Semicolon versus comma interval notation and the presence or absence of the membership symbol are formatting differences only."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "By the AM-GM inequality, $x^4+1\\ge 2x^2$, with equality if and only if $x^2=1$. On the other hand, $\\sin y\\le 1$, so the right-hand side satisfies $2x^2\\sin y\\le 2x^2$. Thus the two sides of the equation can be equal only when both inequalities become equalities simultaneously, which forces $x^2=1$ and $\\sin y=1$. The solutions are therefore $x=\\pm 1$ and $y=\\pi/2+2\\pi k$ for $k\\in\\mathbb{Z}$. Direct substitution confirms that these pairs satisfy the original equation, and no other real solutions exist.",
+      "answer": "x=\\pm 1,\\ y=\\dfrac{\\pi}{2}+2\\pi k,\\ k\\in\\mathbb{Z}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same solution set: x equals 1 or -1, and independently y equals \\pi/2 + 2\\pi k for each integer k. The \\pm notation is equivalent to listing the two cases separately."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "The given identity determines the function f completely on the real line, since the linear expression 2x+1 attains every real value. Substituting t=2x+1 (so that x=(t-1)/2) yields\nf(t)=(t-1)^2+7(t-1)=(t-1)(t+6).\nThus f(x)=(x-1)(x+6). The equation f(x)=0 therefore has precisely the two real roots x=1 and x=-6, whose sum is -5.\n(Equivalently, the roots of f may be read off directly by setting the right-hand side to zero and translating the resulting values of x by the map xmapsto 2x+1; the same two roots are obtained.)",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number -5; the only difference is LaTeX math-mode formatting versus plain text."
+      }
+    }
+  ]
+}

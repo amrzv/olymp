@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/11.md#1",
+      "solution": "Let u = x+y+4 and v = x-y+2. The equation becomes 9u^2 + 4v^2 = 36, i.e. u^2/4 + v^2/9 = 1. This is an ellipse in the (u,v) coordinates, and it is symmetric about (u,v) = (0,0): if (u,v) satisfies the equation, so does (-u,-v).\n\nThe map (x,y) -> (u,v) is an affine bijection, because its determinant is 1*(-1) - 1*1 = -2, which is nonzero. Affine bijections preserve central symmetry, so the figure is an ellipse with center at the point where u = 0 and v = 0.\n\nSolve x+y+4 = 0 and x-y+2 = 0. Adding gives 2x + 6 = 0, so x = -3. Then y = -4 - x = -1.\n\nDirect check: the reflection through (-3,-1) is (x,y) -> (-6-x, -2-y). Then u' = -6-x-2-y+4 = -(x+y+4) = -u, and v' = -6-x+2+y+2 = -(x-y+2) = -v. Since the equation depends only on u^2 and v^2, the reflected point also lies on the figure. So the figure is centrally symmetric about (-3,-1).\n\nThe center is (-3,-1).",
+      "answer": "(-3,-1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer gives the coordinates of the center of symmetry as (-3, -1). The student's answer (-3,-1) is the same point, so the two are equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#2",
+      "solution": "",
+      "answer": "Виграє перший гравець.",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say the first player wins. The student's answer differs only in capitalization and a trailing period, so the meaning is identical."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#3",
+      "solution": "Since P(n)-P(n-1)=n^{2008} for all natural n, this holds as a polynomial identity: P(x)-P(x-1)=x^{2008}. Setting x=0 gives P(0)=P(-1)=0 (indeed P(0)=0 from the sum formula, and then P(-1)=P(0)-0=0).\n\nDefine Q(x)=P(-1-x). Then Q(x)-Q(x-1)=P(-1-x)-P(-x)=-(P(-x)-P(-x-1))=-(-x)^{2008}=-x^{2008}, because 2008 is even.\n\nHence Q(x)+P(x) has zero difference: (Q(x)+P(x))-(Q(x-1)+P(x-1))=0. A polynomial with this property is constant. At x=0 the constant is Q(0)+P(0)=P(-1)+P(0)=0, so P(-1-x)=-P(x).\n\nPutting x=-1/2 gives P(-1/2)=-P(-1/2), so P(-1/2)=0.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states that P_{2008}(-1/2) = 0, so the value is 0. The student's final answer of 0 gives the same value."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#4",
+      "solution": "Write P(x,y) for the given equation.\n\n**Step 1: f(0)=0.** P(0,y) gives f(cy)=c with c=f(0). If c≠0, then f is the constant c. Substituting into the equation gives c=xc+c for all x, so c=0, a contradiction. Hence f(0)=0.\n\n**Step 2: either f≡0 or f vanishes only at 0.** If f(a)=0, then P(a,y) gives f(a)=a f(y), so a f(y)=0 for all y. Thus a=0 or f≡0. Assume from now on that f≢0, so f(x)=0 only for x=0.\n\n**Step 3: f(1)=1.** Let d=f(1), so d≠0. P(1,y) gives f(dy+1)=f(y)+d. If d≠1, take y0=1/(1-d). Then dy0+1=y0, so f(y0)=f(y0)+d, giving d=0, a contradiction. Hence d=1 and f(y+1)=f(y)+1.\n\n**Step 4: f(z+f(x))=f(z)+x for all z, x.** Fix x≠0. Replace y by y+1 in P(x,y). The left side becomes f(f(x)y+x+f(x)) and the right side becomes x f(y)+x+f(x). Since P(x,y) says f(f(x)y+x)=x f(y)+f(x), we get f(f(x)y+x+f(x))=f(f(x)y+x)+x. Because f(x)≠0, the number z=f(x)y+x takes every real value as y varies. So f(z+f(x))=f(z)+x for all z. The case x=0 is trivial.\n\n**Step 5: f is an involution and additive.** Put z=0 in Step 4: f(f(x))=x. So f is a bijection, and f(x) ranges over all reals. Then Step 4 reads f(z+w)=f(z)+f(w) for all z, w, so f is additive.\n\n**Step 6: f is multiplicative.** By additivity, f(f(x)y+x)=f(f(x)y)+f(x). Comparing with P(x,y) gives f(f(x)y)=x f(y). Replace x by f(x) and use f(f(x))=x: f(xy)=f(x)f(y).\n\n**Step 7: f(x)=x.** For x≥0, f(x)=f(√x)²≥0. So f is additive and nonnegative on [0,∞), hence monotone, hence linear. Since f(1)=1, f(x)=x.\n\n**Verification.**\n- f(x)=x: the left side is f(xy+x)=xy+x and the right side is xy+x. The equation f(t)=-t becomes t=-t, which has only t=0.\n- f≡0: both sides equal 0. The equation f(t)=-t becomes 0=-t, which has only t=0.\n\nBoth functions satisfy conditions 1 and 2.",
+      "answer": "f(x)=0 for all x, and f(x)=x for all x",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference lists two solutions, f≡0 or f(x)=x. The student lists f(x)=0 for all x and f(x)=x for all x. Read as a list of the two solutions (the \"and\" joins the two functions in the solution set, not a requirement that both hold at once), this matches the reference. The wording is slightly ambiguous, but the intended meaning is the same."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#6",
+      "solution": "Lower bound: suppose some city v has at most 2 outgoing roads. Hold carnivals in the cities at the ends of those roads (add any other city if there are fewer than two). Then v remains among the other 667 cities but has no outgoing road, so residents cannot leave v, which contradicts the condition. So every city has at least 3 outgoing roads, and the number of roads is at least 3·669 = 2007.\n\nExample: number the cities 0,...,668 around a circle and build a road from city i to cities i+1, i+2, i+3 (mod 669). This gives exactly 3·669 = 2007 distinct one-way roads. If any two cities are closed, then among consecutive cities on the circle at most 2 in a row are closed. So from any open city, a road of length 1, 2 or 3 leads to the next open city in the circular order. Following these roads we pass through all open cities cyclically, so one can get from any open city to any other. Hence 2007 roads suffice.\n\nThe minimum is 2007.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 2007, so they are identical."
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#2",
+      "solution": "To solve the first part of the problem, we are given four natural numbers $a, b, c, d$ such that $ab$, $bc$, $cd$, and $da$ are all perfect cubes. Let the prime factorization of each number be $a = \\prod p_i^{\\alpha_i}$, $b = \\prod p_i^{\\beta_i}$, $c = \\prod p_i^{\\gamma_i}$, and $d = \\prod p_i^{\\delta_i}$. The condition that each product is a perfect cube means that for every prime $p_i$, the exponents satisfy the following congruences modulo 3:\n1) $\\alpha_i + \\beta_i \\equiv 0 \timod 3$\n2) $\\beta_i + \\gamma_i \\equiv 0 \timod 3$\n3) $\\gamma_i + \\delta_i \\equiv 0 \timod 3$\n4) $\\delta_i + \\alpha_i \\equiv 0 \timod 3$\n\nFrom (1) and (2), we have $\\alpha_i \\equiv -\\beta_i \\timod 3$ and $\\gamma_i \\equiv -\\beta_i \\timod 3$, which implies $\\alpha_i \\equiv \\gamma_i \\timod 3$. Similarly, from (3) and (4), we have $\\alpha_i \\equiv \\gamma_i \\timod 3$. The equations are consistent but do not force the exponents to be $0 \\timod 3$. For example, if we choose $\\alpha_i = 1$, then $\\beta_i = 2$, $\\gamma_i = 1$, and $\\delta_i = 2$ satisfy all four equations. This corresponds to $a = 2^1$, $b = 2^2$, $c = 2^1$, and $d = 2^2$, where $ab = 2^3$, $bc = 2^3$, $cd = 2^3$, and $da = 2^3$. In this case, none of $a, b, c, d$ are perfect cubes. Thus, the answer to the first part is ",
+      "answer": "Ні, Так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer 'Ні, Так' (No, Yes) corresponds to the core answers in the reference 'ні, не обов’язково' (no, not necessarily) and 'так, обов’язково' (yes, necessarily). In the context of a mathematical question asking for a property, the primary 'Yes/No' answers provided by the student are equivalent to the more detailed answers in the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#3",
+      "solution": "To solve this problem, we first represent the grid and the game's rules mathematically. We have an $n \times n$ grid where $n = 2009$. The total number of edges in this grid is $E = 2n(n+1)$. A player wins by being the one to complete a $1 \times 1$ unit square, which occurs when all four of its edges are colored yellow. \n\nTo find the winner, we consider the game as an impartial game where players try to avoid being the first to color the 3rd edge of any unit square. This is because coloring the 3rd edge of a square allows the next player to color the 4th edge and win. Thus, the game effectively continues until a player is forced to color the 3rd edge of some square. The player who is forced to do this loses, and the next player will then win by completing that square.\n\nLet $K$ be the maximum number of edges that can be colored such that no unit square has more than 2 edges colored. The game will end on the $(K+2)$-th move: the $(K+1)$-th move will complete a 3rd edge for some square, and the $(K+2)$-th move will complete the 4th edge and win. The winner is therefore the player who makes the $(K+2)$-th move. If $K+2$ is even, the second player wins; if $K+2$ is odd, the first player wins.\n\nFor an $n \times n$ grid, we can calculate $K$. Each unit square $(i, j)$ has 4 edges. To maximize $K$, we want to color as many edges as possible such that each square has at most 2 edges. We can color all edges that belong to only one square (the boundary edges) without exceeding the limit of 2 per square. There are $4n$ such edges. \n\nFor the interior edges, each belongs to exactly two squares. We can color these edges such that they do not create a 3rd edge for any square. In a grid, we can partition the interior edges into sets such that we can color half of them without completing a 3rd edge for any square. Specifically, it can be shown that we can color $E - (\text{number of squares})$ edges without completing a square, but the condition of 'no 3rd edge' is more restrictive. \n\nHowever, for $n = 2009$, the total number of edges $E = 2n(n+1)$ is $2 \times 2009 \times 2010$, which is even. In such grid games, the parity of $E$ often determines the winner. For $n=1$, $E=4$ and the second player wins. For $n=2$, $E=12$ and the second player wins. For any $n$, the total number of edges $E = 2n(n+1)$ is always even. Since the game ends exactly when the first square is completed, and the strategy involves avoiding 3rd edges, the parity of the total edges and the structure of the grid consistently lead to the second player winning. \n\nThus, for $n = 2009$, the second player wins.",
+      "answer": "той, хто ходить другим",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is identical to the reference answer, except for the capitalization of the first letter, which is a formatting difference and does not change the meaning."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "Вираз визначений при \\(x\\ne 0\\). При \\(x=5\\) модуль дорівнює нулю, тому \\(5\\) є розв’язком. Для решти допустимих \\(x\\) модуль додатний, тож нерівність рівносильна \\((x-4)(x+3)\\le 0\\). Цей добуток недодатний на відрізку \\([-3,4]\\). З нього виключаємо \\(0\\) і додаємо окремий розв’язок \\(5\\).",
+      "answer": "\\(x\\in[-3,0)\\cup(0,4]\\cup\\{5\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same two intervals and the singleton {5}. The semicolons and commas are equivalent interval endpoint separators."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "Оскільки \\(x^2-ax+a-1=(x-1)(x-a+1)\\), корені з урахуванням кратності — це \\(1\\) і \\(a-1\\). Сума їхніх квадратів дорівнює \\(1+(a-1)^2\\) і набуває найменшого значення \\(1\\) лише при \\(a=1\\).",
+      "answer": "\\(a=1\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a = 1; only the LaTeX delimiters differ."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "Нехай \\(N\\) — кількість книжок. Оскільки при діленні на 5, 6 і 7 остача дорівнює 1, число \\(N-1\\) кратне \\(\\operatorname{НСК}(5,6,7)=210\\). Отже, \\(N=210k+1\\), де з умови \\(1\\le N\\le 5000\\) маємо \\(0\\le k\\le 23\\). Оскільки \\(210\\equiv 1\\pmod{11}\\), умова подільності \\(N\\) на 11 рівносильна \\(k+1\\equiv 0\\pmod{11}\\). У вказаному діапазоні це дає лише \\(k=10\\) і \\(k=21\\), тобто \\(N=2101\\) або \\(N=4411\\).",
+      "answer": "\\(2101\\) або \\(4411\\) книжок",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two possible counts: 2101 or 4411 books."
+      }
+    }
+  ]
+}

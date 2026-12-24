@@ -1,0 +1,15 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/11.md#1",
+      "solution": "З умови $f(0) = 1$ випливає, що $\\frac{b}{d} = 1$, звідки $d \\neq 0$ і $b = d$. З умови $f(1) = 0$ отримуємо $\\frac{a + b}{c + d} = 0$, отже $c + d \\neq 0$ і $a + b = 0$, звідки $a = -b = -d$. Підставимо $a = -d$ та $b = d$ в умову $f(2) = 3$: $\\frac{2(-d) + d}{2c + d} = 3$, тобто $\\frac{-d}{2c + d} = 3$. Звідси $-d = 6c + 3d$, отже $6c = -4d$ і $c = -\\frac{2}{3}d$. Оскільки $d \\neq 0$, знаменник $cx + d = d\\left(1 - \\frac{2}{3}x\\right)$ дорівнює нулю лише при $x = \\frac{3}{2}$, тому для $x \\in \\{0, 1, 2, 3\\}$ функція визначена і має вигляд $f(x) = \\frac{-dx + d}{-\\frac{2}{3}dx + d} = \\frac{1 - x}{1 - \\frac{2}{3}x} = \\frac{3 - 3x}{3 - 2x}$. Підставляючи $x = 3$, знаходимо $f(3) = \\frac{3 - 3 \\cdot 3}{3 - 2 \\cdot 3} = \\frac{-6}{-3} = 2$.",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer gives the value of the expression as f(3) = 2, while the student provides only the resulting value, 2. Omitting the left-hand side label is a formatting difference rather than a substantive mathematical discrepancy, so the answers are equivalent."
+      }
+    }
+  ]
+}

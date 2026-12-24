@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.2",
+      "solution": "The sum-of-digits function \\(s\\) satisfies \\(s(x+1)=s(x)+1\\) whenever the addition of \\(1\\) produces no carry, and more generally\n\\[s(x+10^r)=s(x)+1\\]\nwhenever the addition of \\(10^r\\) produces no carry. Consequently:\n- if \\(n\\not\\equiv9\\pmod{10}\\), then \\(s(n+1)=s(n)+1\\);\n- if \\(n\\equiv9\\pmod{10}\\) but \\(n\\not\\equiv99\\pmod{100}\\), then \\(s(n+10)=s(n)+1\\);\n- if \\(n\\equiv99\\pmod{100}\\) but \\(n\\not\\equiv999\\pmod{1000}\\), then \\(s(n+100)=s(n)+1\\).\nIn each of these three cases a number lying in the interval \\([n,n+100]\\) has digit sum strictly larger than \\(s(n)\\). Hence a necessary condition is\n\\[n\\equiv999\\pmod{1000}.\\]\n\nIt remains only to verify that the condition is also sufficient. Write \\(n=1000m+999\\) with \\(m\\ge0\\). Then the 201 consecutive integers under consideration are precisely the integers whose last three digits run through the complete set \\{\\overline{d_2d_1d_0}\\,:\\,899\\le\\overline{d_2d_1d_0}\\le999\\}\\) together with the 100 integers that begin at \\(n+1=(m+1)000\\). In the first block the higher digits are fixed and the maximal sum of the last three digits is \\(27\\), attained solely at \\(999\\); every other triple sums to at most \\(26\\). In the second block one has\n\\[s((m+1)000+k)=s((m+1)000)+s(k)\\qquad(0\\le k\\le99),\\]\nand therefore\n\\[s\\le s(n)-26+18=s(n)-8<s(n).\\]\n(The same bound holds if a new leading digit appears, as occurs for \\(n=999\\).) Consequently\n\\[s(n)>\\max\\{s(x):x\\in[n-100,n+100]\\setminus\\{n\\}\\}.\\]\n\nThe smallest natural number \\(n>100\\) congruent to \\(999\\) modulo \\(1000\\) is \\(n=999\\) itself, and the preceding paragraph shows that this value satisfies the required maximality condition.",
+      "answer": "999",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 999."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.3",
+      "solution": "Площа прямокутника дорівнює $2010 \\times 10 = 20100$, отже будь-який складений трикутник має площу $20100$.\n\nРозглянемо чотири способи розрізання та складання.\n\n1. Розріжемо прямокутник по діагоналі на два прямокутні трикутники з катетами $2010$ і $10$. Склеїмо їх по катетах довжини $2010$ так, щоб прямі кути утворили розгорнутий кут. Отримаємо рівнобедрений трикутник зі сторонами\n\\[\n\\sqrt{2010^2+10^2},\\quad\\sqrt{2010^2+10^2},\\quad 20.\n\\]\n\n2. Ті самі два трикутники склеїмо по катетах довжини $10$. Отримаємо рівнобедрений трикутник зі сторонами\n\\[\n\\sqrt{2010^2+10^2},\\quad\\sqrt{2010^2+10^2},\\quad 4020.\n\\]\n\n3. Нехай $ABCD$ — прямокутник з $AB=CD=2010$, $AD=BC=10$. Візьмемо середину $P$ сторони $AB$ і розріжемо по відрізку $DP$. Отримаємо прямокутний трикутник $ADP$ і чотирикутник $PBCD$. Повернемо трикутник на $180^\\circ$ навколо точки $P$. Сторони $AP$ і $PB$ склеяться, точки виявляться колінеарними потрібним чином, і вийде прямокутний трикутник з катетами $20$ і $2010$ (сторони $20$, $2010$, $\\sqrt{2010^2+20^2}$).\n\n4. Нехай $M$ — середина сторони $BC$. Розріжемо по відрізку $AM$. Отримаємо прямокутний трикутник $ABM$ і чотирикутник $AMCD$. Повернемо трикутник на $180^\\circ$ навколо точки $M$. Половинки сторони $BC$ склеяться, знову виникнуть потрібні колінеарності, і вийде прямокутний трикутник з катетами $10$ і $4020$ (сторони $10$, $4020$, $\\sqrt{4020^2+10^2}$).\n\nНабори довжин сторін чотирьох трикутників попарно різні:\n\\[\n\\bigl(\\sqrt{2010^2+10^2},\\sqrt{2010^2+10^2},20\\bigr),\\quad\n\\bigl(\\sqrt{2010^2+10^2},\\sqrt{2010^2+10^2},4020\\bigr),\n\\]\n\\[\n\\bigl(20,2010,\\sqrt{2010^2+20^2}\\bigr),\\quad\n\\bigl(10,4020,\\sqrt{4020^2+10^2}\\bigr).\n\\]\nОтже, трикутники попарно не конгруентні. Тому чотири дівчинки могли отримати чотири попарно різні трикутники.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirmatively conclude 'yes' (Ukrainian 'так' = 'yes'). The reference elaborates with examples in a figure, but the core mathematical result is the same affirmative answer; language and extra illustration do not create a substantive mismatch."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.4",
+      "solution": "The $8\\times 8$ board has $64$ cells. Each figure is an L-pentomino covering exactly $5$ cells, so at most $\\lfloor 64/5\\rfloor=12$ copies can be placed, leaving $4$ cells empty.\n\nThis number is attainable by an explicit packing. Partition the board into a $5\\times 8$ rectangle and a $3\\times 8$ rectangle.\n\n- The $5\\times 8$ rectangle tiles completely by eight L-pentominoes: it decomposes into four side-by-side $5\\times 2$ blocks, and each $5\\times 2$ block is the union of two L-pentominoes\n  (e.g., cells\n  $\\{(1,1),(2,1),(3,1),(4,1),(1,2)\\}$ and\n  $\\{(2,2),(3,2),(4,2),(5,2),(5,1)\\}$\n  in local coordinates; all other blocks are congruent by translation).\n- The remaining $3\\times 8$ rectangle admits four L-pentominoes. Label its rows $6,7,8$ and columns $1\\dots 8$. The four tiles\n  \\[\n  \\begin{align*}\n  &\\{(6,1),(6,2),(6,3),(6,4),(7,1)\\},\\\\\n  &\\{(6,5),(6,6),(6,7),(6,8),(7,5)\\},\\\\\n  &\\{(8,1),(8,2),(8,3),(8,4),(7,4)\\},\\\\\n  &\\{(8,5),(8,6),(8,7),(8,8),(7,8)\\}\n  \\end{align*}\n  \\]\n  are pairwise disjoint L-pentominoes (each is a rotate of the given figure) and leave precisely the four cells $(7,2),(7,3),(7,6),(7,7)$ empty.\n\nThe twelve tiles together cover $60$ cells of the $8\\times 8$ board and do not overlap. Hence the maximum is exactly $12$.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the number 12; the reference merely appends the Ukrainian noun for the counted objects, which does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.1",
+      "solution": "Нехай загальна кількість учасників олімпіади дорівнює \\(N\\). Оскільки кожна школа делегувала рівно трьох учнів, \\(N\\) кратне 3, тобто \\(N = 3S\\), де \\(S\\) — кількість шкіл.\n\nНехай номер Андрія дорівнює \\(A\\). За умовою перед ним стільки ж учасників, скільки й після нього:\n\\[\nA - 1 = N - A \\implies N = 2A - 1.\n\\]\nОтже, \\(N\\) непарне, а \\(A = \\frac{N+1}{2}\\).\n\nБогдан і Олеся стоять за Андрієм і мають номери 19 і 28 відповідно, тому\n\\[\nA < 19 < 28 \\le N.\n\\]\nЗ \\(N = 2A - 1 \\ge 28\\) випливає \\(A \\ge 15\\). З \\(A < 19\\) випливає \\(A \\le 18\\), а отже \\(N = 2A - 1 \\le 35\\).\n\nМожливі значення: \\(A \\in \\{15, 16, 17, 18\\}\\), тоді \\(N \\in \\{29, 31, 33, 35\\}\\).\n\nСеред цих чисел кратним 3 є лише \\(N = 33\\). Тоді\n\\[\nA = \\frac{33+1}{2} = 17,\n\\]\nі умови \\(17 < 19 < 28 \\le 33\\) виконуються.\n\nКількість шкіл:\n\\[\nS = \\frac{N}{3} = \\frac{33}{3} = 11.\n\\]",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 11; they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.2",
+      "solution": "Such a dissection exists. One explicit construction uses 16 triangles and is obtained as follows.\n\nPlace one point in the interior of each side of the square; call these points E, F, G, H in cyclic order. The quadrilateral EFGH is convex. Draw both of its diagonals; they intersect at a point O interior to the square. On each side of EFGH place two additional distinct points (eight points altogether). Draw the line segment from O to each of these eight points.\n\nThe resulting line arrangement consists of exactly sixteen triangles:\n- four corner triangles (each formed by a vertex of the square and the two adjacent side-points E,F,G,H);\n- twelve triangles surrounding O (three in each of the four angular sectors determined by the diagonals of EFGH).\n\nIt remains only to verify the neighbour condition. Each corner triangle has two sides lying on the boundary of the square and a third side that is subdivided into three segments by the two extra points. Consequently it meets exactly three other triangles along those segments. Each of the twelve triangles incident to O is bounded by three unsubdivided segments and therefore meets exactly three neighbouring triangles (two adjacent triangles about O and, for the outermost ones, one corner triangle).\n\nThus every triangle has precisely three neighbours, as required.",
+      "answer": "Such a dissection exists with 16 triangles.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference states many such dissections exist and depicts one example; student only asserts existence of a dissection into exactly 16 triangles. These are substantively different claims."
+      }
+    }
+  ]
+}

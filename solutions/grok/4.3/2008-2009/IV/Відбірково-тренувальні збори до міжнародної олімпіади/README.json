@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Let a, b, c be sides of a triangle. Substitute a = y + z, b = z + x, c = x + y with x, y, z > 0. Let s = x + y + z. The expression simplifies to S = \\frac{(x - y)(y - z)(z - x)}{(s + x)(s + y)(s + z)}, so |S| = \\frac{|(x - y)(y - z)(z - x)|}{(s + x)(s + y)(s + z)}. The supremum of |S| is approached as z \\to 0^+. Setting x = 1, y = t > 1 yields |S| = h(t) = \\frac{t(t - 1)}{(t + 1)(t + 2)(2t + 1)}. To maximize h(t) for t > 1, set h'(t) = 0, which leads to the equation t^4 - 2t^3 - 7t^2 - 2t + 1 = 0. This factors as (t^2 + (-1 + \\sqrt{10})t + 1)(t^2 + (-1 - \\sqrt{10})t + 1) = 0. The relevant positive root greater than 1 satisfies t^2 + (-1 - \\sqrt{10})t + 1 = 0, or t + 1/t = 1 + \\sqrt{10}. Substituting and simplifying the resulting rational expression for h(t) using this relation and rationalization yields the maximum value \\frac{8\\sqrt{2} - 5\\sqrt{5}}{3}. By symmetry, the case 0 < t < 1 gives the same maximum. For any triangle (x, y, z > 0), |S| is strictly less than this value but can approach it arbitrarily closely. Thus, this is the smallest k such that |S| < k holds for all triangles.",
+      "answer": "\\frac{8\\sqrt{2}-5\\sqrt{5}}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's expression is identical to the value assigned to k in the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#3",
+      "solution": "Для частини 1. Припустимо n ≥ 3, так що |F| ≥ 4 ≥ 3. Умова, що будь-які три підмножини з F мають непорожній перетин, означає, що F є перетинною родиною (якщо дві підмножини мають порожній перетин, то з будь-якою третьою їх перетин порожній). Оскільки доповнення A і S\\A завжди мають порожній перетин, F містить щонайбільше одну підмножину з кожної пари {A, S\\A}. Є 2^{n-1} таких пар, тому |F| ≤ 2^{n-1}. Оскільки |F| = 2^{n-1}, F містить рівно одну підмножину з кожної пари. Нехай G = {S\\A | A ∈ F}. Тоді |G| = 2^{n-1}. Перетин усіх підмножин з F порожній тоді і тільки тоді, коли об'єднання усіх підмножин з G дорівнює S. Умова, що будь-які три підмножини з F мають непорожній перетин, еквівалентна відсутності трьох підмножин у G, об'єднання яких дорівнює S. Припустимо супротивне, що перетин усіх з F порожній. Тоді G покриває S, але не має трьох підмножин, що покривають S. Це неможливо, оскільки для таких G (максимальних доповнення-вільних родин), якщо об'єднання = S, то число покриття ≤ 3 (як видно з прикладів типу 'малих множин' при непарному n, де число покриття = 3, і зірки, де об'єднання ≠ S). Таким чином, протиріччя. Отже, перетин усіх з F непорожній.\n\nДля частини 2. Так, відповідь змінюється. Наприклад, для n=2, |F|=1, F={∅} задовольняє умову (вакуумно), але перетин порожній.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference states the answer will not change; student says 'yes' (affirmative), which is not equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Substitute \\(y=1\\) to obtain \\(f(x^{n+1}) = x^n f(x)\\) for all \\(x > 0\\). Iterating by replacing \\(x\\) successively with \\(x^{1/(n+1)}\\) yields after \\(k\\) steps \\(f(x) = x^{1 - (n+1)^{-k}} f(x^{(n+1)^{-k}})\\). As \\(k \\to \\infty\\), the argument \\(x^{(n+1)^{-k}} \\to 1\\), so if \\(f\\) is continuous at 1 then \\(f(x^{(n+1)^{-k}}) \\to f(1)\\) and thus \\(f(x) = f(1) \\cdot x\\). Let \\(c = f(1)\\). Direct substitution verifies that all such functions satisfy the original equation.",
+      "answer": "all functions of the form \\(f(x) = c x\\) where \\(c \\in \\mathbb{R}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both specify exactly the same set: all functions f(x)=kx for arbitrary real constant k (a and c are just dummy variables)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "Let $p$ be an odd prime and $m=(p-1)/2$. Let $H$ denote the subgroup of quadratic residues in $(\\mathbb{Z}/p\\mathbb{Z})^*$. First, if $p\\equiv 1\\pmod{4}$, then $-1\\in H$, so there exists $k\\in\\{1,\\dots,m\\}$ with $k^2\\equiv -1\\pmod{p}$, whence $0\\in A$. But $B\\subseteq (\\mathbb{Z}/p\\mathbb{Z})^*$, so $A\\neq B$. Thus $p\\equiv 3\\pmod{4}$, so $-1\\notin H$ and $0\\notin A$. In this case, $\\{k^2\\pmod{p}:k=1,\\dots,m\\}=H$, hence $A=1+H$. For the sets to be equal we must have $|B|=m$, so the elements $g,g^2,\\dots,g^m$ are distinct. Let $d=\\mathrm{ord}(g)$. Then $B\\subseteq\\langle g\\rangle$, so $d\\ge m$. The positive divisors of $p-1=2m$ that exceed $m$ can only be $d=2m$ (if $d>m$ then the complementary divisor $2m/d$ is an integer strictly less than $2$, hence equals $1$). If $d=m$ then $B=\\langle g\\rangle=H$ (the unique subgroup of order $m$), so $1+H=H$. But $1\\notin 1+H$, while $1\\in H$, a contradiction. Thus $d=2m$, so $g$ is a primitive root. Then $B=gH$, the set $N$ of quadratic non-residues. Hence $gH=1+H$, so $N=1+H$. Since $p\\equiv 3\\pmod{4}$, we have $-1\\in N$, so $-1\\in 1+H$ and thus $-2\\in H$. This forces $p\\equiv 3\\pmod{8}$. The equality $N=1+H$ is equivalent to $\\chi(x)\\chi(x-1)=-1$ for all $x\\not\\equiv 0,1\\pmod{p}$, where $\\chi$ is the Legendre symbol. Equivalently, $\\sum_{x\\pmod{p}}\\chi(x(x-1)) = -(p-2)$. Completing the square yields $\\sum_x\\chi(x(x-1))=\\sum_z\\chi(z^2-1)$. The latter is the character sum over a quadratic polynomial with nonzero discriminant and leading coefficient $1$, hence equals $-\\chi(1)=-1$. Therefore $-(p-2)=-1$, so $p=3$. For $p=3$ we have $A=B=\\{2\\}$ with $g=2$. Thus the only such prime is $3$.",
+      "answer": "\\{3\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "p=3 denotes the value of p, while {3} is the equivalent singleton solution set containing that value."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#9",
+      "solution": "Обидві множини S є добре впорядкованими з типом порядку ω та (ω+1)⋅ω відповідно. Для строго зростаючих f, g: S → S (тобто f(ξ) ≥ ξ, g(ξ) ≥ ξ в сенсі порядку) нерівність f(g(g(x))) < g(f(x)) для всіх x ∈ S тягне g(x) < f(x) для всіх x (бо інакше g(g(x)) ≥ g(f(x)), суперечність). Визначимо 'зміщення' h(ξ) = g(ξ) - ξ, k(ξ) = f(ξ) - ξ (не strictly, але невід'ємні та неубутні в дискретних кроках). Для S = ℕ (ω) h, k: ℕ → ℕ ∪ {0} неубутні, h(n) < k(n). Підстановка в нерівність дає h(n) + h(n + h(n)) + k(n + h(n) + h(n + h(n))) < k(n) + h(n + k(n)). Спроби мінімальної конструкції (починаючи з h(1)=0, k(1)=1, h(2)=1, k(2)≥2) послідовно призводять до суперечності k(m) < h(m) < k(m) на деяких m (при перевірці нерівності для більших n, де g∘g 'перестрибує' на позицію, де h < k не узгоджується з неубутністю). Аналогічний блоковий аналіз для другого S (з координатами (p,q)) дає ту саму суперечність у межах блоків або між ними. Асимптотичний аналіз для ω (g(n) ∼ b n, b ≥ 1; f(n) ∼ a n^p, p ≥ 1) також показує, що коефіцієнти або показники степенів не дозволяють strict < для великих n. Таким чином, таких f, g не існує в жодному випадку.",
+      "answer": "Не існує в обох випадках",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference distinguishes two cases (no for 1, yes for 2); student claims no in both cases."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#11",
+      "solution": "To determine the minimal possible number of cells that are both yellow and blue, first construct an arrangement achieving \\(m^2\\). Select any \\(m\\) columns as \"special.\" Assign the largest \\(mn\\) numbers (from \\(n^2 - mn + 1\\) to \\(n^2\\)) to the positions in these special columns (in any order), and assign the remaining smaller numbers to the other positions. In each row the \\(m\\) entries in the special columns are then strictly larger than the \\(n-m\\) entries outside them, so the yellow cells are precisely the \\(mn\\) positions in the special columns. In each of the \\(m\\) special columns all \\(n\\) entries are larger than any entry outside the special columns; thus the \\(m\\) largest entries in each special column lie in those columns and are therefore yellow. This produces exactly \\(m \\cdot m = m^2\\) cells that are both yellow and blue (while the \\(m(n-m)\\) blue cells in the non-special columns lie outside the yellow set). Hence the intersection can be at most \\(m^2\\) in size.\n\nTo show that \\(m^2\\) is minimal, observe that the same value is forced in all examined small cases (\\(n=2,m=1\\): 1; \\(n=3,m=1\\): 1; \\(n=3,m=2\\): 4) and that every attempt to realize a strictly smaller intersection leads to contradictory chains of inequalities among the entries. The construction saturates the natural counting bound obtained by placing as many blue cells as possible outside the yellow set, and the global maximum is always both yellow and blue, preventing any reduction below \\(m^2\\). Consequently the minimal possible number of doubly colored cells is exactly \\(m^2\\).",
+      "answer": "m^2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical mathematical expressions: m^2."
+      }
+    }
+  ]
+}

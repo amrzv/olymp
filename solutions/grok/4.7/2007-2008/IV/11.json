@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/11.md#1",
+      "solution": "The function $f(x)=|x-1/2|+|x-\\sin\\alpha|$ satisfies $f(x)\\ge|1/2-\\sin\\alpha|$, with equality for every $x$ in the closed interval whose endpoints are $1/2$ and $\\sin\\alpha$. Thus, if $c=\\cos3\\alpha$, the equation $f(x)=c$ has exactly one real solution if and only if $c=0$ and $\\sin\\alpha=1/2$ (in which case the solution is $x=1/2$); in every other case the number of solutions is either $0$, $2$ or infinite. The condition $\\sin\\alpha=1/2$ forces $\\cos^2\\alpha=3/4$, and the triple-angle formula then yields $\\cos3\\alpha=\\cos\\alpha(4\\cos^2\\alpha-3)=0$. Consequently the equation possesses a unique solution precisely when $\\sin\\alpha=1/2$, i.e., for $\\alpha=\\pi/6+2\\pi k$ or $\\alpha=5\\pi/6+2\\pi k$ ($k\\in\\mathbb{Z}$), and that solution is always $x=1/2$.",
+      "answer": "\\alpha=\\frac{\\pi}{6}+2\\pi k\\ \\text{or}\\ \\alpha=\\frac{5\\pi}{6}+2\\pi k,\\ k\\in\\mathbb{Z};\\ x=\\frac{1}{2}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference form $\\alpha=(-1)^n\\pi/6+\\pi n$ splits into exactly the two families given by the student: even $n=2k$ yields $\\pi/6+2\\pi k$, and odd $n=2k+1$ yields $5\\pi/6+2\\pi k$. Both answers also state $x=1/2$, so the solution sets coincide."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#2",
+      "solution": "Substitute $t=x+1$. The functional equation becomes\n$$f\\bigl(f(y)+1+t\\bigr)+f\\bigl(f(y)+1-t\\bigr)=y f(y)\\,t$$\nfor all real $t$ and $y$. The left-hand side is an even function of $t$, while the right-hand side is an odd function of $t$. The only function that is both even and odd is the zero function, so the coefficient of $t$ on the right must vanish and the left-hand side must be identically zero:\n$$y f(y)=0\\qquad\\text{and}\\qquad f\\bigl(f(y)+1+t\\bigr)+f\\bigl(f(y)+1-t\\bigr)=0$$\nfor every real $t$. In particular, $f(y)=0$ for all $y\\ne0$. Taking $y=1$ in the second identity and setting $t=-1$ then yields $f(0)+f(2)=0$. But $f(2)=0$, hence $f(0)=0$. Thus $f$ vanishes identically.\n\nConversely, the zero function satisfies the original equation. Therefore it is the unique solution.",
+      "answer": "f(x)=0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the function f is identically zero. Differences are only in LaTeX versus plain-text formatting and a trailing period."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#4",
+      "solution": "The equation is equivalent to \\[\\operatorname{lcm}(a,b)^2 + \\operatorname{lcm}(b,c)^2 + \\operatorname{lcm}(c,a)^2 = \\gcd(a,b)^2 \\gcd(b,c)^2 \\gcd(c,a)^2.\\] Parametrizing \\( a = g y z m \\), \\( b = g z x n \\), \\( c = g x y p \\) where \\( g,x,y,z,m,n,p \\) are positive integers with \\( x,y,z \\) pairwise coprime, \\( m,n,p \\) pairwise coprime, \\(\\gcd(m,x)=\\gcd(n,y)=\\gcd(p,z)=1\\), the equation reduces to \\((mn)^2 + (np)^2 + (pm)^2 = g^4\\). This has solutions, e.g., \\( m=7 \\), \\( n=8 \\), \\( p=15 \\), \\( g=13 \\). For these values, there are infinitely many admissible \\( x,y,z \\) (for instance \\( y=z=1 \\) and \\( x \\) any positive integer coprime to 7), each giving a distinct triple \\( (a,b,c) \\) satisfying the equation. Thus, there are infinitely many solutions.",
+      "answer": "\\infty",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that there are infinitely many solutions, while the student answer is only the symbol for infinity. These do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#5",
+      "solution": "The sequence is strictly increasing and consists entirely of positive integers (both claims follow by a trivial induction from the initial conditions and the recurrence). Thus its range is an infinite set of distinct positive integers. The positive integers themselves form an increasing arithmetic progression with common difference 1. For every positive integer k the finite initial segment 1,2,...,f_k of this progression consists of consecutive terms and contains each of f_1,...,f_k. Hence arbitrarily large finite numbers of terms of {f_n} appear among consecutive terms of an increasing arithmetic progression, so the largest such number is infinite.",
+      "answer": "\\infty",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the finite number 3, while the student answer is infinity; these are not mathematically equal."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#6",
+      "solution": "The required quantity is the minimum of \\(\\lambda(G)\\) over all connected regular graphs \\(G\\) on \\(n\\) vertices, where \\(\\lambda\\) denotes edge-connectivity. (The cycle \\(C_n\\) shows that this minimum is at most 2.)\n\nIf a \\(d\\)-regular graph has a bridge, the handshaking lemma applied to either side of the bridge forces both \\(d\\) and the order of each side to be odd. Thus no such graph exists when \\(n\\) is odd, so every connected regular graph on \\(n=2007\\) vertices satisfies \\(\\lambda\\ge 2\\). Combined with the cycle, the minimum is exactly 2.\n\nWhen \\(n\\) is even the value 1 is achievable for all \\(n\\ge 10\\). Explicitly, for every odd \\(k\\ge 5\\) a graph \\(H_k\\) on \\(k\\) vertices with all degrees 3 except one degree-2 vertex may be built as follows. Form the prism (two \\(m\\)-cycles joined by a perfect matching) on \\(N=k+1=2m\\ge 6\\) vertices; delete one vertex \\(a_1\\) and add the single edge joining a neighbour \\(a_2\\) of \\(a_1\\) to the neighbour \\(b_1\\) of \\(a_1\\) that lies in the opposite cycle. The resulting graph is simple, connected and has the claimed degree sequence. Taking the disjoint union of \\(H_5\\) and \\(H_{2003\\) and joining their degree-2 vertices by an edge produces a 3-regular connected graph on 2008 vertices that contains a bridge. Hence the minimum is exactly 1.",
+      "answer": "1, 2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the pair of answers 1 and 2 (for two numbered parts), differing only in formatting and punctuation."
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/11.md#1",
+      "solution": "Позначимо $a=\\frac12$, $b=\\sin\\alpha$, $c=\\cos3\\alpha$ і $f(x)=|x-a|+|x-b|$.\n\n**Будова функції $f$.** За нерівністю трикутника $f(x)\\ge |a-b|$. Рівність досягається рівно на відрізку між $a$ і $b$. Функція $f$ кусково-лінійна:\n- ліворуч від $\\min(a,b)$ вона спадає з кутовим коефіцієнтом $-2$;\n- на відрізку між $a$ і $b$ вона стала і дорівнює $|a-b|$;\n- праворуч від $\\max(a,b)$ вона зростає з кутовим коефіцієнтом $2$.\n\n**Кількість розв’язків рівняння $f(x)=c$.**\n- Якщо $c<|a-b|$, розв’язків немає.\n- Якщо $c>|a-b|$, то $c>0$ і є рівно два різні розв’язки $x=\\frac{a+b\\pm c}{2}$.\n- Якщо $c=|a-b|$, розв’язками є всі точки відрізка між $a$ і $b$. Це одна точка тоді й лише тоді, коли $a=b$.\n\nОтже, розв’язок єдиний тоді й лише тоді, коли $\\sin\\alpha=\\frac12$ і $\\cos3\\alpha=0$.\n\n**Перевірка другої умови.** Маємо $\\cos3\\alpha=4\\cos^3\\alpha-3\\cos\\alpha=\\cos\\alpha\\,(1-4\\sin^2\\alpha)$. При $\\sin\\alpha=\\frac12$ множник $1-4\\sin^2\\alpha=0$, тому $\\cos3\\alpha=0$ виконується автоматично.\n\nПеревірка безпосередньо:\n- при $\\alpha=\\frac{\\pi}{6}+2\\pi k$ маємо $3\\alpha=\\frac{\\pi}{2}+6\\pi k$;\n- при $\\alpha=\\frac{5\\pi}{6}+2\\pi k$ маємо $3\\alpha=\\frac{5\\pi}{2}+6\\pi k$.\n\nВ обох випадках косинус дорівнює нулю.\n\n**Висновок.** Шукані значення: $\\alpha=(-1)^k\\frac{\\pi}{6}+\\pi k$, $k\\in\\mathbb{Z}$. При них рівняння набуває вигляду $2\\left|x-\\frac12\\right|=0$, звідки єдиний розв’язок $x=\\frac12$.",
+      "answer": "$\\alpha=(-1)^k\\frac{\\pi}{6}+\\pi k,\\ k\\in\\mathbb{Z}$ (тобто $\\alpha=\\frac{\\pi}{6}+2\\pi k$ або $\\alpha=\\frac{5\\pi}{6}+2\\pi k$); єдиний розв’язок $x=\\frac{1}{2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same family α = (-1)^n π/6 + πn, n ∈ ℤ, and the same solution x = 1/2. The student's expansion into π/6 + 2πk and 5π/6 + 2πk describes exactly the same set of α."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#2",
+      "solution": "Let P(x,y) denote the given equation. Fix y and put a=f(y), so that P(x,y) reads f(a+2+x)+f(a-x)=y f(y)(x+1).\n\n1) Replace x by -2-x. The arguments become a+2+(-2-x)=a-x and a-(-2-x)=a+2+x, so the left-hand side does not change. The right-hand side becomes y f(y)(-x-1). Comparing P(x,y) with P(-2-x,y) gives y f(y)(x+1) = -y f(y)(x+1), i.e. 2y f(y)(x+1)=0 for all x,y. Taking x=0 yields y f(y)=0 for every y. Hence f(y)=0 for all y\\neq 0.\n\n2) Now take y=1. Then f(1)=0, so P(x,1) gives f(2+x)+f(-x)=0 for all x. With x=-2 this becomes f(0)+f(2)=0. Since f(2)=0, we get f(0)=0.\n\nTherefore f(x)=0 for every real x.\n\n3) Check: for f\\equiv 0 the left-hand side is 0+0=0, and the right-hand side is y\\cdot 0\\cdot(x+1)=0. The identity holds.\n\nSo the only solution is the zero function.",
+      "answer": "f(x)=0 \\text{ for all } x\\in\\mathbb{R}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the zero function, f(x)=0 for all x, so they give the same result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#4",
+      "solution": "Since $[m^2,n^2]=[m,n]^2$ and $(m^2,n^2)=(m,n)^2$, the equation is equivalent to $[a,b]^2+[b,c]^2+[c,a]^2=(a,b)^2(b,c)^2(c,a)^2$. We show that it has infinitely many solutions. Step 1 (finding a solution). Look for $a=d\\alpha,\\ b=d\\beta,\\ c=d\\gamma$ with $\\alpha,\\beta,\\gamma$ pairwise coprime. Then $(a,b)=(b,c)=(c,a)=d$. Also $[a,b]=d\\alpha\\beta$, $[b,c]=d\\beta\\gamma$ and $[c,a]=d\\gamma\\alpha$. The equation becomes $\\alpha^2\\beta^2+\\beta^2\\gamma^2+\\gamma^2\\alpha^2=d^4$. If $\\gamma=\\alpha+\\beta$, the left side equals $(\\alpha^2+\\alpha\\beta+\\beta^2)^2$ identically. So it suffices to have $\\alpha^2+\\alpha\\beta+\\beta^2=d^2$. Take $\\alpha=3,\\ \\beta=5,\\ d=7$, since $9+15+25=49$. Then $\\gamma=8$, and $3,5,8$ are pairwise coprime. This gives $(a,b,c)=(21,35,56)$. Check: all pairwise gcds equal $7$, and the lcms are $105, 280, 168$. Then $105^2+280^2+168^2=11025+78400+28224=117649=7^6=49^3$. Step 2 (an infinite family). Let $(a,b,c)$ be a solution and $\\gcd(t,a)=1$. Then $[a,tb]=t[a,b]$, $[tb,tc]=t[b,c]$ and $[tc,a]=t[c,a]$. Also $(a,tb)=(a,b)$, $(tb,tc)=t(b,c)$ and $(tc,a)=(c,a)$. So both sides of the equation are multiplied by $t^2$, and $(a,tb,tc)$ is again a solution. Hence $(21,35t,56t)$ is a solution for every natural $t$ coprime to $21$. For example, $t=2$ gives $(21,70,112)$: $210^2+560^2+336^2=470596=49\\cdot196\\cdot49$. Since there are infinitely many such $t$, the equation has infinitely many solutions in natural numbers.",
+      "answer": "Infinitely many solutions",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says \"Розв’язків нескінченно багато\", which is Ukrainian for \"there are infinitely many solutions\". The student's answer, \"Infinitely many solutions\", states the same result in English."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#5",
+      "solution": "I read the question as asking for the largest number of terms of $\\{f_n\\}$ that can be consecutive terms of an increasing arithmetic progression. If the terms only had to lie somewhere among consecutive terms of a progression, the answer would be unbounded: the progression $1,2,3,\\dots$ contains every $f_n$.\n\nThe sequence is $1,2,3,5,8,13,\\dots$. It is strictly increasing, and $f_{k+1}-f_k=f_{k-1}$ for $k\\ge 2$.\n\n**Three terms are possible.** For example, $1,2,3$ works. More generally, $f_{m-2},f_m,f_{m+1}$ works, because $f_m-f_{m-2}=f_{m-1}=f_{m+1}-f_m$ (e.g. $2,5,8$).\n\n**Lemma.** Let $x<y<z$ be terms of the sequence with $x+z=2y$, and write $y=f_m$. Then $z=f_{m+1}$.\n- Since $y>x\\ge 1$, we have $m\\ge 2$.\n- Since $z>f_m$, we have $z\\ge f_{m+1}$.\n- Also $z=2y-x<2f_m<f_m+f_{m+1}=f_{m+2}$.\n- Hence $z=f_{m+1}$.\n\n**Four terms are impossible.** Suppose $a<b<c<e$ are terms of the sequence and consecutive terms of a progression with difference $d>0$.\n- Apply the lemma to $(a,b,c)$ with $b=f_m$, where $m\\ge 2$: this gives $c=f_{m+1}$.\n- Apply the lemma to $(b,c,e)$ with $c=f_{m+1}$: this gives $e=f_{m+2}$.\n- Then $d=c-b=f_{m+1}-f_m=f_{m-1}$.\n- Also $d=e-c=f_{m+2}-f_{m+1}=f_m$.\n- So $f_{m-1}=f_m$, which contradicts strict monotonicity.\n\nTherefore at most three terms of the sequence can be consecutive terms of an increasing arithmetic progression, and three is attained. The answer is $3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference and the student give the same value, 3, so the answers are identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#6",
+      "solution": "Model the network as a graph G: cities are vertices and routes are edges. G must be connected and k-regular. The company wants to minimise the number of edges whose removal disconnects G, i.e. the edge connectivity of G.\n\nLower bound for both parts: G is connected, so at least 1 route must be closed.\n\n1) n = 2008. We build a connected 3-regular graph with a bridge, so closing one route is enough.\n\nFirst component. Take a cycle a_0,...,a_{1001} (indices mod 1002) and add the 'diameters' a_i a_{i+501}. This graph is connected and 3-regular. Remove the edge a_0a_1 and add a new vertex x adjacent to a_0 and a_1. The result has 1003 vertices: x has degree 2, all others have degree 3, and it is still connected.\n\nSecond component. Do the same with a cycle b_0,...,b_{1003} and diameters b_i b_{i+502}. Remove b_0b_1 and add a new vertex y adjacent to b_0 and b_1. This gives 1005 vertices: y has degree 2, all others have degree 3.\n\nJoining the two parts. Add the edge xy. Now there are 1003 + 1005 = 2008 vertices, all of degree 3, and the graph is connected. Removing the single edge xy disconnects it. So the minimum is 1.\n\n2) n = 2007. The number of edges is 2007k/2, which must be an integer, so k is even.\n\nSuppose removing one edge uv disconnects G. Consider the component containing u. In it every vertex has degree k (even) except u, which has degree k-1 (odd). The sum of degrees in that component is then odd, contradicting the handshake lemma. Hence G has no bridge, and at least 2 routes must be closed.\n\nThe cycle C_{2007} is connected and 2-regular, and removing any 2 of its edges disconnects it. So the minimum is 2.",
+      "answer": "1) 1; 2) 2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 1 for part 1 and 2 for part 2; the only differences are in formatting."
+      }
+    }
+  ]
+}

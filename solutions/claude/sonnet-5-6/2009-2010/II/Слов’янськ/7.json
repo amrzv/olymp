@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#1",
+      "solution": "Нехай минулої зими лижі коштували $P>0$ (вважаємо, що інших змін ціни, крім двох зазначених, не було). Після літнього зниження на 10% ціна стала $0{,}9P$. Взимку її підняли на 10% уже від цієї нової ціни, тому вона стала $0{,}9P\\cdot 1{,}1=0{,}99P$. Отже, цієї зими ціна становить 99% минулозимової, тобто менша на $P-0{,}99P=0{,}01P$, або на 1%. Ціна не повернулася до початкової, бо 10% зниження обчислювали від $P$, а 10% підвищення — від меншої величини $0{,}9P$.",
+      "answer": "Цієї зими лижі на 1% дешевші, ніж минулої (їхня ціна становить 99% минулозимової).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both state that the price fell by 1%, so the new price is 99% of the original. The student's mention of skis and last winter is just added context and does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#4",
+      "solution": "Rewrite the equation as $bc=7a-105=7(a-15)$.\n\nThe right-hand side is divisible by $7$, so $7\\mid bc$. Since $7$ is prime, it divides $b$ or $c$, and since $b$ and $c$ are primes, one of them equals $7$.\n\nThe equation is symmetric in $b$ and $c$, so first let $b=7$. Then $7c=7(a-15)$, that is, $a-c=15$.\n\nThe number $15$ is odd, so $a$ and $c$ have different parity. Hence one of them is $2$, the only even prime. Since $a=c+15\\ge 17$, we have $a\\ne 2$. Therefore $c=2$ and $a=17$, which is prime.\n\nThe case $c=7$ follows by symmetry and gives $b=2$, $a=17$.\n\nCheck: $7\\cdot 17-7\\cdot 2=119-14=105$.",
+      "answer": "$(a,b,c)=(17,7,2)$ and $(17,2,7)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two ordered triples, (17,7,2) and (17,2,7); they differ only in notation and language."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#5",
+      "solution": "**Найменша сума.** Перша цифра шестицифрового числа не дорівнює нулю, тому сума цифр не менша за $1$. Число $100000=8\\cdot 12500$ ділиться на $8$ і має суму цифр $1$. Отже, найменша сума дорівнює $1$.\n\n**Найбільша сума.** Оскільки $1000=8\\cdot125$, число ділиться на $8$ тоді й лише тоді, коли на $8$ ділиться число, утворене трьома його останніми цифрами.\n\nПерші три цифри дають суму не більше ніж $27$.\n\nПозначимо останні три цифри через $9-x$, $9-y$, $9-z$, де $x,y,z$ — цілі невід'ємні числа. Оскільки $100\\equiv4$ і $10\\equiv2 \\pmod 8$, умова подільності на $8$ має вигляд\n$$4(9-x)+2(9-y)+(9-z)\\equiv0 \\pmod 8,$$\nтобто\n$$4x+2y+z\\equiv 63\\equiv 7 \\pmod 8.$$\n\nПрипустимо, що $x+y+z\\le 2$. Тоді $0\\le 4x+2y+z\\le 8$, тому має бути $4x+2y+z=7$. Звідси $z$ непарне, тобто $z=1$. Тоді $2x+y=3$ і водночас $x+y\\le 1$. Але в такому разі $2x+y\\le 2(x+y)\\le 2$. Суперечність.\n\nОтже, $x+y+z\\ge3$, і сума трьох останніх цифр не більша за $27-3=24$. Це значення досягається для $888=8\\cdot111$.\n\nТаким чином, сума всіх цифр не перевищує $27+24=51$. Рівність досягається, наприклад, для числа $999888=8\\cdot124986$.",
+      "answer": "Найменша сума цифр: $1$; найбільша: $51$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives a smallest digit sum of 1 and a largest of 51, which are the same values in the same order as the reference answer \"1; 51\". The Ukrainian wording only labels them as minimum and maximum."
+      }
+    }
+  ]
+}

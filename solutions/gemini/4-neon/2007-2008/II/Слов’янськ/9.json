@@ -1,0 +1,45 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "To solve the equation $x^2 + 3|x - 1| - 7 = 0$, we consider two cases depending on the sign of $x - 1$. Case 1: $x \\ge 1$. Then $|x - 1| = x - 1$, so the equation becomes $x^2 + 3(x - 1) - 7 = 0$, which simplifies to $x^2 + 3x - 10 = 0$, or $(x + 5)(x - 2) = 0$. This gives $x = -5$ or $x = 2$. Under the condition $x \\ge 1$, only $x = 2$ is valid. Case 2: $x < 1$. Then $|x - 1| = -(x - 1) = 1 - x$, so the equation becomes $x^2 + 3(1 - x) - 7 = 0$, which simplifies to $x^2 - 3x - 4 = 0$, or $(x - 4)(x + 1) = 0$. This gives $x = 4$ or $x = -1$. Under the condition $x < 1$, only $x = -1$ is valid. Checking both roots in the original equation confirms $2^2 + 3|2 - 1| - 7 = 4 + 3 - 7 = 0$ and $(-1)^2 + 3|-1 - 1| - 7 = 1 + 6 - 7 = 0$. Thus, the roots of the equation are $2$ and $-1$, and the sum of all roots is $2 + (-1) = 1$.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are identical, denoting the number 1."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "First, note that the domain of the inequality requires the denominator to be nonzero, so $x \\neq 0$. For $x \\neq 0$, the left-hand side simplifies to $\\frac{x^2+3x}{x} = x + 3$. On the right-hand side, since $\\sqrt{18} = 3\\sqrt{2}$, we have $\\sqrt{18} + \\sqrt{2}x = 3\\sqrt{2} + \\sqrt{2}x = \\sqrt{2}(x + 3)$. Substituting these into the inequality yields $x + 3 < \\sqrt{2}(x + 3)$, which rearranges to $(\\sqrt{2} - 1)(x + 3) > 0$. Because $\\sqrt{2} - 1 > 0$, dividing both sides by $\\sqrt{2} - 1$ gives $x + 3 > 0$, or $x > -3$. Combining this with the domain condition $x \\neq 0$, we obtain the solution set $(-3, 0) \\cup (0, \\infty)$.",
+      "answer": "(-3, 0) \\cup (0, \\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the exact same solution set: the union of the open intervals (-3, 0) and (0, infinity). Omitting 'x in' and writing infinity instead of +infinity are purely notational differences."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Let $D$ be the midpoint of side $AC$. Since $AC = 2AB$, we have $AD = DC = AB$. Since $D$ lies on $AC$ and $AE$ is the angle bisector of $\\angle BAC$, we have $\\angle BAE = \\angle DAE$. In $\\triangle ABE$ and $\\triangle ADE$, we have $AB = AD$, $\\angle BAE = \\angle DAE$, and $AE$ is a common side, so $\\triangle ABE \\cong \\triangle ADE$ by SAS. Since $E$ lies on side $BC$, it follows that $\\angle B = \\angle ABE = \\angle ADE$. Next, because $AE = EC$, triangle $\\triangle AEC$ is isosceles with base $AC$, so the median $ED$ to the base $AC$ is also an altitude. Therefore, $\\angle ADE = 90^\\circ$, and hence $\\angle B = 90^\\circ$. Moreover, from the isosceles triangle $\\triangle AEC$ we have $\\angle EAC = \\angle ECA = \\angle C$. Since $AE$ bisects $\\angle A$, we obtain $\\angle A = 2\\angle EAC = 2\\angle C$. By the angle sum of $\\triangle ABC$, $\\angle A + \\angle B + \\angle C = 2\\angle C + 90^\\circ + \\angle C = 180^\\circ$, which gives $3\\angle C = 90^\\circ$, so $\\angle C = 30^\\circ$ and $\\angle A = 60^\\circ$. Conversely, in a triangle $ABC$ with $\\angle A = 60^\\circ$, $\\angle B = 90^\\circ$, and $\\angle C = 30^\\circ$, we have $AC = 2AB$, and the angle bisector $AE$ satisfies $\\angle EAC = 30^\\circ = \\angle C$, so $AE = EC$.",
+      "answer": "$\\angle A = 60^\\circ$, $\\angle B = 90^\\circ$, $\\angle C = 30^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is identical to the reference answer, giving the exact same measures for angles A, B, and C."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Позначимо числа у вершинах трикутника після $k$ операцій через $a_k, b_k, c_k$, а їхню суму — через $S_k = a_k + b_k + c_k$. Початково $a_0 = 1$, $b_0 = 2$, $c_0 = 3$, тому $S_0 = 1 + 2 + 3 = 6$. У трикутнику сусідніми для кожної вершини є дві інші вершини, отже після чергової операції маємо $a_{k+1} = b_k + c_k$, $b_{k+1} = a_k + c_k$, $c_{k+1} = a_k + b_k$. Додаючи ці три рівності, отримуємо $S_{k+1} = a_{k+1} + b_{k+1} + c_{k+1} = (b_k + c_k) + (a_k + c_k) + (a_k + b_k) = 2(a_k + b_k + c_k) = 2S_k$. Звідси за індукцією після $k$ операцій ($k \\ge 1$) сума дорівнює $S_k = 2^k S_0 = 6 \\cdot 2^k = 3 \\cdot 2^{k+1}$. Припустимо, що $S_k = 3000000$ для деякого натурального $k$. Тоді $3 \\cdot 2^{k+1} = 3000000$, звідки $2^{k+1} = 1000000$. Проте $1000000 = 10^6 = 2^6 \\cdot 5^6$ ділиться на $5$, тоді як число $2^{k+1}$ має єдиний простий дільник $2$ і тому на $5$ не ділиться. Отримана суперечність доводить, що сума одержаних трьох чисел не може дорівнювати $3000000$.",
+      "answer": "Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers mean 'No' in Ukrainian; the only difference is the trailing period in the reference answer, which is a formatting difference."
+      }
+    }
+  ]
+}

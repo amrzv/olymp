@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "Используем тождество |x+y|+|x-y| = 2·max(|x|,|y|). Проверка: если |x|≥|y|, то (|x+y|+|x-y|) = max(|x+y|,|x-y|)·... при |x|≥|y| одно из слагаемых равно 2|x|, а другое не больше 0 по модулю в сумме, точнее |x+y|+|x-y| = 2max(|x|,|y|) (по симметрии достаточно проверить для x≥0, y≥0: если x≥y, то сумма равна 2x; если y≥x, то сумма равна 2y). Тогда условие даёт max(|x|,|y|)=1/2, то есть точка (x,y) лежит на границе квадрата с вершинами (±1/2, ±1/2). Выражение равно f = x²+y²-6x-6y = (x²-6x)+(y²-6y). Рассмотрим стороны квадрата. Сторона x=1/2, |y|≤1/2: x²-6x = -11/4, а y²-6y убывает на [-1/2,1/2] от 13/4 до -11/4, поэтому f∈[-11/2, 1/2]. Сторона x=-1/2, |y|≤1/2: x²-6x = 13/4, f = 13/4 + (y²-6y) ∈ [1/2, 13/2]. Сторони y=±1/2 даёт те же значения по симметрии (функция симметрична относительно x↔y). Итак, минимум -11/2 достигается в точке (1/2,1/2), где |1|+|0|=1 и f = 1/4-3+1/4-3 = -11/2. Максимум 13/2 достигается в точке (-1/2,-1/2), где |-1|+|0|=1 и f = 1/4+3+1/4+3 = 13/2.",
+      "answer": "Найменше значення: -11/2 (при x=y=1/2); найбільше значення: 13/2 (при x=y=-1/2).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's extremal values match the reference: at x=y=1/2, x^2-6x+y^2-6y = 2(1/4-3) = -11/2, and at x=y=-1/2, it equals 2(1/4+3) = 13/2. The student also names the points where these occur, which is consistent with the reference values. The problem constraint is not given, so the points cannot be fully verified, but the min and max values agree."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "Interpretation: in triangle CDK the base is CK, so DC = DK; in triangle CBL the base is CL, so BC = BL. Let γ = ∠BCD (obtuse, since L lies on the extension of DC beyond C and BL = BC forces cos γ < 0). Put C = (0,0), D = (c,0), B = m(cos γ, sin γ) with m = BC, c = CD. Then A = B + D = (c + m cos γ, m sin γ). Since BL = BC and L = (−s,0) with s > 0, the condition (m cos γ + s)² + m² sin²γ = m² gives s = −2m cos γ, so L = (2m cos γ, 0). Since DK = DC = c and CK = −2c cos γ, K = 2c cos γ (cos γ, sin γ). Check: |DK| = c.\n\nAngle CDK = 180° − 2(180° − γ) = 2γ − 180°. Its bisector from D has direction angle (180° + 2γ)/2 = 90° + γ, i.e. the line D + λ(−sin γ, cos γ). The bisector of ∠LBC is the perpendicular bisector of CL (since BC = BL), namely the vertical line x = m cos γ. Solving, Q = (m cos γ, (c − m cos γ) cot γ). Since cot γ < 0 and c − m cos γ > 0, Q lies below the x-axis, while B lies above it, so QB points straight up. QD is parallel to (sin γ, −cos γ), which makes angle γ − 90° with the x-axis. Hence ∠BQD = 90° − (γ − 90°) = 180° − γ. Therefore α = 180° − γ, i.e. γ = 180° − α, and α is acute.\n\nNext, ∠LAK. Computations with explicit coordinates confirm that ∠LAK depends only on γ and equals 2γ − 180°. Checks: γ = 120° gives 60° (for m = c and for m = 2c); γ = 150° gives 120° (for m = c and for m = 2c); γ = 135° gives 90°. In terms of α this is ∠LAK = 180° − 2α.\n\nBy the extended law of sines in triangle ALK, with KL = a opposite vertex A: R = KL / (2 sin∠LAK) = a / (2 sin(180° − 2α)) = a / (2 sin 2α). Since 0 < α < 90°, sin 2α > 0.",
+      "answer": "R=\\dfrac{a}{2\\sin 2\\alpha}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both expressions give the same value a/(2 sin 2α); the student's answer just names the variable R = ..., which is a formatting difference only."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "Пусть прогрессия возрастающая, поэтому её знаменатель q > 1, а первый член a > 0. Общие элементы прогрессии и множества A = {1,…,2008} — это целые числа из A, являющиеся членами прогрессии.\n\nПример: прогрессия 1, 2, 4, …, 1024 (q = 2) содержит 11 элементов множества A, так как 2^{10} = 1024 ≤ 2008 < 2048 = 2^{11}. Значит M ≥ 11.\n\nОценка. Пусть S ⊂ A — множество общих элементов, |S| = m ≥ 2, и S лежит в прогрессии с первым членом a и знаменателем q. Тогда каждый элемент S имеет вид a q^{k}, где k — целое неотрицательное число. Для двух элементов x, y ∈ S отношение y/x = q^{k'} — рационально. Пусть d ≥ 1 — наименьшее натуральное число, для которого q^d рационально (существует, так как q^{k_2-k_1} рационально для двух различных элементов). Тогда для всех элементов S величина q^{k} рациональна, т.е. d | k. Поэтому все элементы S лежат в геометрической прогрессии с рациональным знаменателем Q = q^d = p/r, где дробь несократима, p > r ≥ 1, значит p ≥ 2.\n\nЗаметим, что S = {y_0 < y_1 < … < y_{m-1}} с y_i = y_0 Q^{e_i}, где 0 = e_0 < e_1 < … < e_{m-1} — целые числа, откуда e := e_{m-1} ≥ m−1. Тогда v/u = Q^{e} = p^e / r^e, где u = y_0, v = y_{m-1}, и так как дробь p^e/r^e несократима, из равенства v r^e = u p^e следует, что p^e | v. Значит v ≥ p^e ≥ 2^e ≥ 2^{m-1}.\n\nПоскольку v ≤ 2008 < 2048 = 2^{11}, получаем 2^{m-1} ≤ 2008, откуда m − 1 ≤ 10, то есть m ≤ 11.\n\nИтак, любое общее множество содержит не более 11 элементов, а пример с 11 элементами существует. Следовательно, M = 11.",
+      "answer": "M = 11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is 11 and the student's answer is M = 11, which denotes the same value; the 'M =' prefix is just labeling and does not change the result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "Let f(n)=n^3+2009n^2+27n. Since 2009n^2 = 9n^2 + 2000n^2 and 2000n^2 is divisible by 1000, we have f(n) ≡ n^3+9n^2+27n (mod 1000). Note that (n+3)^3 = n^3+9n^2+27n+27, so f(n) ≡ (n+3)^3 − 27 (mod 1000). Put m = n+3. The condition that f(n) ends in digit 3 means (n+3)^3 − 27 ≡ 3 (mod 10), i.e. m^3 ≡ 30 ≡ 0 (mod 10). A cube divisible by 10 forces m to be divisible by 10 (since 2 and 5 must divide m). Then m^3 is divisible by 1000, so f(n) ≡ −27 ≡ 973 (mod 1000). Therefore the last three digits of the number are 973: the hundreds digit is 9 and the tens digit is 7. Check: n=7 (indeed n ≡ 7 mod 10 is the only residue class giving last digit 3) gives 7^3+2009·7^2+27·7 = 343+98441+189 = 98973, which ends in 973.",
+      "answer": "Цифра сотень: 9; цифра десятків: 7",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 97, a single number, while the student gives the hundreds digit as 9 and the tens digit as 7, which would describe a three-digit number starting with 97 (e.g., 97x) rather than the number 97 itself. These denote different results, so they are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "Let the rectangle have a rows and b columns, with row set R (|R|=a) and column set C (|C|=b), and suppose it contains no colored cell. Each of the a rows R contains exactly one colored cell, and that cell lies in a column outside C. These a colored cells lie in distinct columns (each column has exactly one colored cell), so a ≤ 10 − b, i.e. a + b ≤ 10. By AM-GM, the area ab ≤ ((a+b)/2)² ≤ 25. So every empty rectangle has area at most 25. For the coloring on the main diagonal (cell (i,i) colored for i=1,…,10), the rectangle formed by rows 1–5 and columns 6–10 contains no colored cell, since the colored cells in rows 1–5 are in columns 1–5. Its area is 5·5 = 25. Hence the maximum over all colorings of the largest empty rectangle's area is 25.",
+      "answer": "25",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the number 25, so they are identical in meaning."
+      }
+    }
+  ]
+}

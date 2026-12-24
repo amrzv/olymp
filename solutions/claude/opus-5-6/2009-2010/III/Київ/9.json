@@ -1,0 +1,85 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.1",
+      "solution": "Область визначення: $x\\neq 0$, $y\\neq 0$.\n\nМаємо $\\frac{x}{|x|}=1$ при $x>0$ і $\\frac{x}{|x|}=-1$ при $x<0$. Так само $\\frac{|y|}{y}=1$ при $y>0$ і $\\frac{|y|}{y}=-1$ при $y<0$. Розглянемо рівняння окремо в кожній координатній чверті.\n\n1) $x>0,\\ y>0$: $1+1=2y$, звідки $y=1$. Умова $y>0$ виконується, тому підходять усі точки $(x;1)$ з $x>0$.\n\n2) $x<0,\\ y>0$: $-1+1=2y$, звідки $y=0$. Це суперечить умові $y>0$, тому точок немає.\n\n3) $x<0,\\ y<0$: $-1-1=2y$, звідки $y=-1$. Умова $y<0$ виконується, тому підходять усі точки $(x;-1)$ з $x<0$.\n\n4) $x>0,\\ y<0$: $1-1=2y$, звідки $y=0$. Це суперечить умові $y<0$, тому точок немає.\n\nОтже, графік складається з двох променів, паралельних осі $Ox$. Перший виходить з точки $(0;1)$ праворуч ($y=1$, $x>0$), другий виходить з точки $(0;-1)$ ліворуч ($y=-1$, $x<0$). Початкові точки $(0;1)$ і $(0;-1)$ графіку не належать (їх зображають виколотими), бо $x\\neq 0$. Ця множина збігається з графіком функції $y=\\frac{x}{|x|}$.",
+      "answer": "Два промені без початкових точок: $y=1$ при $x>0$ та $y=-1$ при $x<0$ (точки $(0;1)$ і $(0;-1)$ виколоті), тобто графік функції $y=\\frac{x}{|x|}$, $x\\neq 0$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same set: the open rays y = 1 for x > 0 and y = -1 for x < 0, with the endpoints (0,1) and (0,-1) excluded. The student's additional form y = x/|x|, x ≠ 0, is consistent with this set."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.2",
+      "solution": "Після вилучення $k$ зовнішніх шарів залишається прямокутник $(2010-2k)\\times(11-2k)$. Позначимо кількість його клітин через $S_k$:\n\n$S_0=2010\\cdot 11=22110$, $S_1=2008\\cdot 9=18072$, $S_2=2006\\cdot 7=14042$, $S_3=2004\\cdot 5=10020$, $S_4=2002\\cdot 3=6006$, $S_5=2000\\cdot 1=2000$.\n\nОтже, усього є 6 шарів, причому шостий (останній) шар — це вся смужка $2000\\times 1$. Для $k=1,\\dots,5$ шар з номером $k$ містить $S_{k-1}-S_k$ клітин:\n\n1-й шар (жовтий): $22110-18072=4038$;\n2-й шар (блакитний): $18072-14042=4030$;\n3-й шар (жовтий): $14042-10020=4022$;\n4-й шар (блакитний): $10020-6006=4014$;\n5-й шар (жовтий): $6006-2000=4006$;\n6-й шар (блакитний): $2000$.\n\nКольори чергуються, починаючи з жовтого, тому непарні шари жовті, а парні блакитні.\n\nЖовтих клітин: $4038+4022+4006=12066$.\nБлакитних клітин: $4030+4014+2000=10044$.\n\nПеревірка: $12066+10044=22110=2010\\cdot 11$.",
+      "answer": "Жовтих клітин — $12066$, блакитних клітин — $10044$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 12066 yellow and 10044 blue; the student only adds the word 'cells', which does not change the values or meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.3",
+      "solution": "Область визначення: $x \\ge 0$ і $1-x \\ge 0$, тобто $0 \\le x \\le 1$.\n\n1) Кінці відрізка. При $x=0$ маємо $y = 0^{2009} + 1^{2010} = 1$, а при $x=1$ маємо $y = 1^{2009} + 0^{2010} = 1$. В обох випадках значення функції є цілим числом.\n\n2) Нехай $0<x<1$. Тоді $0<\\sqrt{x}<1$ і $0<\\sqrt{1-x}<1$. Для числа $t\\in(0,1)$ і натурального $n>2$ виконується $0<t^n<t^2$, тому\n$$0<(\\sqrt{x})^{2009}<(\\sqrt{x})^2=x,\\qquad 0<(\\sqrt{1-x})^{2010}<(\\sqrt{1-x})^2=1-x.$$\nДодавши ці нерівності, отримаємо\n$$0<y<x+(1-x)=1.$$\nМіж $0$ і $1$ немає цілих чисел, тому при $0<x<1$ значення $y$ не є цілим.\n\nОтже, значення функції є цілим числом (і дорівнює $1$) лише при $x=0$ та $x=1$.",
+      "answer": "$x \\in \\{0;\\, 1\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states x = 0 and x = 1, and the student's answer gives the set {0; 1}, which denotes exactly the same two values."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.6",
+      "solution": "Let $OD=BD=x$. Then $BC=3x$ and $DC=2x$. Since the triangle is acute, $O$ lies inside it, so $D$ lies on segment $BC$ and $O$ lies between $A$ and $D$.\n\nAngle at $D$. Let $M$ be the midpoint of $BC$. Then $OM\\perp BC$ and $BM=\\tfrac32x>BD$, so $M$ lies between $D$ and $C$, and $DM=\\tfrac32x-x=\\tfrac12x$. In the right triangle $OMD$ we have $\\cos\\angle ODM=\\frac{DM}{OD}=\\frac12$, so $\\angle ODC=60^\\circ$.\n\nAngles at $O$. Since $OD=BD$, we have $\\angle OBD=\\angle BOD$. Their sum equals the exterior angle $\\angle ODC=60^\\circ$ of triangle $OBD$, so each is $30^\\circ$. Since $OB=OC$, we get $\\angle OCD=\\angle OBD=30^\\circ$. Hence $\\angle DOC=180^\\circ-60^\\circ-30^\\circ=90^\\circ$.\n\nAngles of the triangle. The central angles are\n$\\angle BOC=30^\\circ+90^\\circ=120^\\circ$,\n$\\angle AOB=180^\\circ-\\angle BOD=150^\\circ$,\n$\\angle AOC=180^\\circ-\\angle DOC=90^\\circ$.\nIn an acute triangle each angle is half of the corresponding central angle, so $\\angle A=60^\\circ$, $\\angle C=75^\\circ$, $\\angle B=45^\\circ$.\n\nCheck. A triangle with these angles is acute. In it $\\angle OBD=90^\\circ-\\angle A=30^\\circ$ and $\\angle BOD=180^\\circ-2\\angle C=30^\\circ$, so $OD=BD$. In triangle $ODC$, $\\angle DOC=180^\\circ-2\\angle B=90^\\circ$ and $\\angle OCD=30^\\circ$, so $DC=2\\,OD=2\\,BD$, which gives $BD=\\tfrac13BC$. All the conditions hold.",
+      "answer": "$\\angle A = 60^\\circ,\\ \\angle B = 45^\\circ,\\ \\angle C = 75^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Angle BAC is angle A = 60°, angle ABC is angle B = 45°, and angle ACB is angle C = 75°; the student's values agree with the reference for all three angles, differing only in notation and order."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.7",
+      "solution": "Нехай $d = n - 2010$. Оскільки $n$ — натуральне число і $n > 2010$, то $d$ — натуральне, $d \\ge 1$.\n\n**Необхідність.** Коли $k$ пробігає значення $1, 2, \\ldots, d$, числа $2010 + k$ утворюють $d$ послідовних натуральних чисел $2011, 2012, \\ldots, 2010 + d$. Серед $d$ послідовних цілих чисел обов'язково є кратне $d$. Отже, існує $k_0 \\in \\{1, 2, \\ldots, d\\}$, для якого $d \\mid 2010 + k_0$.\n\nТоді число $n + k_0 = (2010 + k_0) + d$ також ділиться на $d$. Таким чином, $d$ є спільним дільником чисел $n + k_0$ та $2010 + k_0$. За умовою ці числа взаємно прості, тому $d = 1$, тобто $n = 2011$.\n\n**Достатність.** Якщо $n = 2011$, то $n - 2010 = 1$, і єдине можливе значення — $k = 1$. Відповідні числа $n + k = 2012$ та $2010 + k = 2011$ є послідовними натуральними числами, тому вони взаємно прості. Умова виконується.\n\nОтже, єдине шукане число — $n = 2011$.",
+      "answer": "$n = 2011$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same value, 2011; the student's answer merely names the variable n."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.1",
+      "solution": "Нехай записано числа $n, n+1, \\dots, n+15$. Їхня сума $S = 16n + 120 = 8(2n+15)$, а добуток позначимо через $P$.\n\n1) Наведемо приклад: числа $55, 56, \\dots, 70$ (їх рівно 16). Сума $S = \\frac{(55+70)\\cdot 16}{2} = 1000$ закінчується на $000$. Серед цих чисел є $55, 60, 65, 70$, кратні $5$, і вісім парних чисел, тому $P$ ділиться на $5^4 \\cdot 2^8$, а отже, і на $1000$. Тому $P$ також закінчується на $000$, і три останні цифри результатів збігаються.\n\n2) Припустимо, що чотири останні цифри збіглися. Тоді $P - S$ ділиться на $10000 = 16 \\cdot 625$, зокрема на $16$. Серед 16 послідовних натуральних чисел одне обов'язково ділиться на $16$, тому $P$ ділиться на $16$. Отже, і $S$ має ділитися на $16$. Але $S = 8(2n+15)$, де число $2n+15$ непарне, тому $S$ ділиться на $8$, але не ділиться на $16$. Суперечність. Отже, чотири останні цифри збігтися не могли.",
+      "answer": "1. Так, могло. 2. Ні, не могло.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that part 1 is 'yes, it could' and part 2 is 'no, it could not'; they differ only in capitalization and punctuation."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.2",
+      "solution": "1) Підходить такий ланцюжок дій: $256 \\to \\sqrt{256}=16 \\to 3\\cdot 16+13=61 \\to 3\\cdot 61+13=196 \\to \\sqrt{196}=14 \\to 3\\cdot 14+13=55$. Отже, з числа 256 можна одержати число 55.\n\n2) Розглянемо остачі від ділення на 4. Маємо $3n+13\\equiv 1-n \\pmod 4$. Тому:\n- якщо $n\\equiv 3 \\pmod 4$, то $3n+13\\equiv 2 \\pmod 4$;\n- якщо $n\\equiv 2 \\pmod 4$, то $3n+13\\equiv 3 \\pmod 4$.\n\nДоведемо за індукцією, що коли Олеся починає з числа 55, усі числа на дошці завжди дають при діленні на 4 остачу 2 або 3. Для початкового числа це правильно, бо $55\\equiv 3 \\pmod 4$. Нехай усі вже написані числа мають остачу 2 або 3. Квадрат натурального числа при діленні на 4 дає лише остачу 0 або 1, тому серед написаних чисел немає повних квадратів, і друге правило (добування кореня) застосувати не можна. Отже, наступне число можна одержати лише за першим правилом, і за наведеними вище конгруенціями воно знову має остачу 2 або 3. Твердження доведено.\n\nОскільки $256\\equiv 0 \\pmod 4$, число 256 з числа 55 одержати неможливо.",
+      "answer": "1) Так, може; 2) Ні, не може.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says part 1 is possible ('можна') and part 2 is not possible ('не можна'). The student answers 'Yes, it can' for part 1 and 'No, it cannot' for part 2, which has the same meaning in both parts."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.3",
+      "solution": "Let $\\angle A=\\alpha$, $\\angle C=\\gamma$, so $\\alpha+\\gamma=150^\\circ$.\n\n1) Angles at the orthocenter. The triangle is acute, so $H$ lies inside it, and\n$\\angle BAH=\\angle BCH=90^\\circ-30^\\circ=60^\\circ$, $\\angle AHB=180^\\circ-\\gamma$, $\\angle CHB=180^\\circ-\\alpha$.\n\n2) The points $B,O_1,H,C$ are concyclic. Since $O_1$ is the incenter of triangle $ABH$,\n$\\angle BO_1H=90^\\circ+\\tfrac12\\angle BAH=120^\\circ$, hence $\\angle BO_1H+\\angle BCH=120^\\circ+60^\\circ=180^\\circ$.\nLine $BH$ crosses segment $AC$, and $O_1$ lies on the same side of $BH$ as $A$, so $O_1$ and $C$ are on opposite sides of $BH$. Therefore $BO_1HC$ is a cyclic quadrilateral. The inscribed angles on chord $BO_1$ are equal:\n$\\angle BCO_1=\\angle BHO_1=\\tfrac12\\angle AHB=90^\\circ-\\tfrac{\\gamma}{2}$.\nThe point $O_1$ lies inside triangle $ABC$, so ray $CO_1$ lies inside angle $ACB$, and\n$\\angle ACO_1=\\gamma-\\left(90^\\circ-\\tfrac{\\gamma}{2}\\right)=\\tfrac{3\\gamma}{2}-90^\\circ$.\n\n3) Similarly, $\\angle BO_2H=90^\\circ+\\tfrac12\\angle BCH=120^\\circ$ and $\\angle BAH=60^\\circ$, with $O_2$ and $A$ on opposite sides of $BH$. So $B,O_2,H,A$ are concyclic, which gives $\\angle BAO_2=\\angle BHO_2=\\tfrac12\\angle CHB=90^\\circ-\\tfrac{\\alpha}{2}$ and\n$\\angle CAO_2=\\tfrac{3\\alpha}{2}-90^\\circ$.\n\n4) Rays $AO_2$ and $CO_1$ lie on the same side of $AC$ and make angles with $AC$ whose sum is\n$\\angle CAO_2+\\angle ACO_1=\\tfrac32(\\alpha+\\gamma)-180^\\circ=225^\\circ-180^\\circ=45^\\circ<180^\\circ$.\nHence they meet at a point $P$, and in triangle $APC$ we have $\\angle APC=180^\\circ-45^\\circ=135^\\circ$. The angle between the lines $AO_2$ and $CO_1$ is therefore $180^\\circ-135^\\circ=45^\\circ$.",
+      "answer": "$45^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same angle, 45 degrees; the only difference is a trailing period."
+      }
+    }
+  ]
+}

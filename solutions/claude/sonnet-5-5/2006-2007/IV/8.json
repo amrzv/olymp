@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/8.md#1",
+      "solution": "From the second equation, x^2+y-1 \\ge 0, so x^2+y \\ge 1 and \\sqrt{x^2+y} \\ge 1. The first equation gives \\sqrt{x^2+y} = 1-|y+3| \\le 1. Hence \\sqrt{x^2+y}=1 and |y+3|=0, so y=-3 and x^2-3=1, which gives x=\\pm 2. In the second equation, \\sqrt{x^2+y-1}=\\sqrt{0}=0, so |x+3|=1, which gives x=-2 or x=-4. The only common value is x=-2. Check for (-2,-3): the first equation gives \\sqrt{4-3}+0=1, and the second gives \\sqrt{0}+|1|=1. Both hold.",
+      "answer": "(x,y)=(-2,-3)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same solution: x = -2 and y = -3, i.e. the ordered pair (-2, -3). Only the notation differs."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#2",
+      "solution": "Перший першим ходом ставить туру в лівий верхній кут (1,8) і далі діє за стратегією з леми. Далі розглядаємо позиції такого типу.\n\nПозиція E_H(a,b). Вільний прямокутник має a стовпців і b рядків. Тура стоїть поза ним, поряд з кутовою клітинкою крайнього рядка. Усе поза прямокутником уже перетнуто або є межею дошки. Хід належить гравцеві M, який ходить горизонтально і заходить у крайній рядок на довільну відстань. Позиція E_V(a,b) — транспонована: M ходить вертикально й заходить уздовж крайнього стовпця.\n\nЛема. У E_H(a,b) гравець M (той, хто ходить горизонтально) виграє тоді й лише тоді, коли a ≥ b. У E_V(a,b) гравець M виграє тоді й лише тоді, коли b ≥ a. Кількість стовпців і рядків у всіх використаних нижче позиціях не менша за 1, окрім порожніх прямокутників, у яких M програє, бо не має ходу.\n\nДоведення індукцією за розміром.\n\n1) Нехай a < b, тоді b ≥ 2. M ставить туру в (d,1), де 1 ≤ d ≤ a. Суперник йде вертикально на весь стовпець d, у клітинку (d,b). Стовпець d тепер повністю перетнуто, і дошка розпадається на дві незалежні частини.\n- Ліворуч лежить прямокутник (d−1)×(b−1) із рядками 2..b. Тура стоїть поза ним біля верхнього рядка, а M має ходити горизонтально. Це позиція E_H(d−1,b−1).\n- Праворуч лежить прямокутник (a−d)×b. Це позиція E_H(a−d,b).\nОскільки d ≤ a < b, маємо d−1 < b−1 і a−d < b. За припущенням індукції (для порожніх прямокутників M просто не має ходу) M програє в обох випадках. Отже, M програє.\n\n2) Нехай a ≥ b. Якщо b = 1, то M ходить, і суперник не може піти вертикально, тож M виграє. Нехай b ≥ 2, тоді a ≥ 2. M ставить туру в (a,1), і весь нижній рядок перетнуто. Суперник мусить піти вертикально в (a,y), де 2 ≤ y ≤ b. Тоді M іде вліво в (1,y), весь рядок y від 1 до a перетнуто, і розпочинається нова гра, яка розпадається на два незалежні прямокутники. Суперник ходить вертикально вздовж стовпця 1.\n- Угору лежить прямокутник a×(b−y), тобто позиція E_V(a,b−y). Суперник у ній виграє лише якщо b−y ≥ a, а це неможливо, бо b−y < b ≤ a.\n- Униз лежить прямокутник (a−1)×(y−2), тобто позиція E_V(a−1,y−2). Суперник у ній виграє лише якщо y−2 ≥ a−1, тобто y ≥ a+1, а це неможливо, бо y ≤ b ≤ a.\nОтже, суперник програє в обох випадках, і M виграє. Лему доведено.\n\nЗастосування до задачі. Перший ходить вгору на всю висоту, у клітинку (1,8). Стовпець 1 тепер повністю перетнуто. Для другого це позиція E_H(7,8): вільна область — стовпці 2..8 і 8 рядків, тура стоїть поза нею біля верхнього рядка, а другий ходить горизонтально. Тут a = 7 < b = 8, тож за лемою другий програє. Отже, виграє перший гравець.",
+      "answer": "Виграє перший гравець.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the first player wins. \"Перемагає перший гравець\" and \"Виграє перший гравець\" are synonymous in Ukrainian, so the meaning is the same."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#4",
+      "solution": "Let a=τ(m), b=τ(n+15), c=τ(n²+3n). The equation becomes a²+b²+1=3c².\n\nStep 1: c is odd. If c were even, the right side would be ≡0 (mod 4). Squares are 0 or 1 mod 4, so a²+b²+1 ≡ 0 (mod 4) would need a²+b² ≡ 3 (mod 4), which is impossible. So c is odd.\n\nStep 2: a and b are odd. With c odd, 3c² ≡ 3 (mod 4). Then a²+b² ≡ 2 (mod 4), so a and b are both odd.\n\nStep 3: both numbers are squares. τ(k) is odd exactly when k is a perfect square. Hence n²+3n is a perfect square, and n+15 is a perfect square.\n\nStep 4: n=1. For n>1 we have (n+1)² < n²+3n < (n+2)². The first inequality is n>1, and the second is n²+3n < n²+4n+4. So n²+3n is not a square for n>1. For n=1, n²+3n=4 is a square. Thus n=1, and n+15=16 is indeed a square.\n\nStep 5: find m. For n=1, b=τ(16)=5 and c=τ(4)=3. Then a²+25+1=27, so a²=1 and τ(m)=1, giving m=1.\n\nCheck: 1+25+1=27=3·9. ✓.",
+      "answer": "(m,n)=(1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer (m,n)=(1,1) is the same ordered pair as the reference (1,1), just with the variables named explicitly."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#5",
+      "solution": "Розглянемо рівняння за модулем 7. Оскільки 7m^2 ≡ 0 (mod 7), маємо n^3 ≡ 2007 (mod 7). Знаходимо 2007 = 7·286 + 5, тому n^3 ≡ 5 (mod 7). Куби за модулем 7: для n ≡ 0,1,2,3,4,5,6 отримуємо 0,1,1,6,1,6,6, тобто куб може бути лише 0, 1 або 6 (mod 7). Остача 5 не є кубічною, тому рівняння не має цілих розв'язків.",
+      "answer": "Розв'язків немає",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that there are no solutions (\"рівняння розв’язків немає\" means \"the equation has no solutions\"; \"Розв'язків немає\" means \"No solutions\"). They are equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#6",
+      "solution": "Нехай $x-\\sqrt3=r$ — раціональне, тоді $x=r+\\sqrt3$. Маємо $x^3=r^3+3r^2\\sqrt3+3r\\cdot3+3\\sqrt3=(r^3+9r)+\\sqrt3(3r^2+3)$. Тоді $x^3+\\sqrt3=(r^3+9r)+\\sqrt3(3r^2+4)$. Оскільки $r^3+9r$ раціональне, а $\\sqrt3$ ірраціональне, число $x^3+\\sqrt3$ раціональне тоді й лише тоді, коли $3r^2+4=0$. Але $3r^2+4\\ge 4>0$ для будь-якого дійсного $r$, тож це неможливо. Отже, обидва числа одночасно раціональними бути не можуть.",
+      "answer": "Ні, не можуть.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer \"не можуть\" means \"cannot\". The student's \"Ні, не можуть\" means \"No, they cannot\". Both give the same negative conclusion, so they are equivalent."
+      }
+    }
+  ]
+}

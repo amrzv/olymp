@@ -1,0 +1,45 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Both radicands are perfect squares: $(3\\pm\\sqrt2)^2 = 9 \\pm 6\\sqrt2 + 2 = 11 \\pm 6\\sqrt2$.\\n\\nSince $3 > \\sqrt2$, both $3+\\sqrt2$ and $3-\\sqrt2$ are positive, so\\n$\\sqrt{11+6\\sqrt2} = 3+\\sqrt2$ and $\\sqrt{11-6\\sqrt2} = 3-\\sqrt2$.\\n\\nTherefore the sum is $(3+\\sqrt2)+(3-\\sqrt2)=6$.\\n\\nCheck: let $S$ be the sum, with $S>0$. Then $S^2 = 22 + 2\\sqrt{121-72} = 22 + 2\\cdot 7 = 36$, so $S=6$.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the number 6, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "1) Нехай $a=1$. Рівняння набуває вигляду $0\\cdot x=0$. Його розв’язком є будь-яке число, зокрема будь-яке ціле. Отже, $a=1$ підходить.\\n\\n2) Нехай $a\\neq 1$. Тоді $(a-1)^2\\neq 0$, і рівняння має єдиний розв’язок\\n$$x=\\frac{(a+4)(a-1)}{(a-1)^2}=\\frac{a+4}{a-1}=1+\\frac{5}{a-1}.$$\\nПри цілому $a$ число $x$ є цілим тоді й лише тоді, коли $a-1$ ділить $5$, тобто $a-1\\in\\{\\pm1,\\pm5\\}$. Звідси $a\\in\\{2,0,6,-4\\}$.\\n\\nПеревірка:\\n- $a=2$: $x=6$;\\n- $a=0$: $x=-4$;\\n- $a=6$: $x=2$;\\n- $a=-4$: $x=0$.\\n\\nУсі ці розв’язки цілі.\\n\\nВідповідь: $a\\in\\{-4,0,1,2,6\\}$.",
+      "answer": "$a\\in\\{-4,\\,0,\\,1,\\,2,\\,6\\}$ (при $a=1$ розв’язком є будь-яке ціле $x$)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's set {-4, 0, 1, 2, 6} is the same as the reference values -4; 0; 1; 2; 6. The added remark that for a=1 any integer x is a solution is extra commentary and does not change the set."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "Add and subtract $x^2$:\n$$x^5+x+1=(x^5-x^2)+(x^2+x+1)=x^2(x^3-1)+(x^2+x+1).$$\nSince $x^3-1=(x-1)(x^2+x+1)$, we get\n$$x^5+x+1=(x^2+x+1)\\bigl(x^2(x-1)+1\\bigr)=(x^2+x+1)(x^3-x^2+1).$$\n\nCheck by expanding: $(x^2+x+1)(x^3-x^2+1)=x^5-x^4+x^2+x^4-x^3+x+x^3-x^2+1=x^5+x+1$.\n\nWhy $x^2+x+1$ is a factor: if $\\omega$ is a primitive cube root of unity, then $\\omega^3=1$. Hence $\\omega^5+\\omega+1=\\omega^2+\\omega+1=0$, so $x^2+x+1$ divides $x^5+x+1$.\n\nNeither factor splits further over $\\mathbb{Q}$ (or $\\mathbb{Z}$):\n- $x^2+x+1$ has discriminant $-3<0$, so it has no real roots.\n- $x^3-x^2+1$ is a cubic, so it would be reducible only if it had a rational root. The only candidates are $\\pm1$, and these give $1$ and $-1$, not $0$.",
+      "answer": "$x^5+x+1=(x^2+x+1)(x^3-x^2+1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the same factorization, (x^2+x+1)(x^3-x^2+1), as the reference. The only addition is stating the original expression x^5+x+1, which this product correctly expands to."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Let $\\angle A=\\angle B=\\alpha$. Then $\\angle ACB=180^\\circ-2\\alpha$, with $0<\\alpha<90^\\circ$.\n\nSince the triangle is isosceles, the median $CC_1$ is also the altitude and the angle bisector. Hence $\\angle C_1CB=90^\\circ-\\alpha$.\n\nConstruction: let $M$ be the midpoint of $A_1B$.\n- In triangle $ABA_1$, the segment $C_1M$ joins the midpoints of $AB$ and $A_1B$, so it is a midline.\n- Therefore $C_1M\\parallel AA_1$ and $C_1M=\\tfrac12 AA_1$.\n- From the condition $AA_1=2CC_1$ we get $C_1M=CC_1$.\n\nSo triangle $CC_1M$ is isosceles, and $\\angle C_1MC=\\angle C_1CM=90^\\circ-\\alpha$.\n\nComputing $\\angle C_1MC$ another way:\n- $\\vec{MC_1}=\\tfrac12\\vec{A_1A}$, and $M$ lies on segment $A_1B$.\n- So $\\angle C_1MC$ and $\\angle AA_1C$ are corresponding angles for the parallel lines $C_1M$ and $AA_1$ with transversal $BC$. Hence they are equal.\n- $\\angle AA_1C$ is an exterior angle of triangle $ABA_1$, so $\\angle AA_1C=\\angle B+\\angle BAA_1=\\alpha+\\tfrac{\\alpha}{2}=\\tfrac{3\\alpha}{2}$.\n\nEquating the two expressions: $\\tfrac{3\\alpha}{2}=90^\\circ-\\alpha$, so $\\alpha=36^\\circ$. Therefore $\\angle ACB=180^\\circ-72^\\circ=108^\\circ$.\n\nCheck (trigonometric): put $AB=2a$.\n- $CC_1=a\\tan\\alpha$.\n- By the law of sines in triangle $ABA_1$, $AA_1=\\dfrac{2a\\sin\\alpha}{\\sin(3\\alpha/2)}$.\n- The condition $AA_1=2CC_1$ becomes $\\sin(3\\alpha/2)=\\cos\\alpha=\\sin(90^\\circ-\\alpha)$.\n- For $0<\\alpha<90^\\circ$ the only solution is $\\alpha=36^\\circ$; the other branch gives $\\alpha=180^\\circ$, which is impossible.\n- For $\\alpha=36^\\circ$ we get $AA_1=2a\\tan36^\\circ=2CC_1$, so the condition holds and the answer is unique.",
+      "answer": "$\\angle ACB=108^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same value, $\\angle ACB = 108^\\circ$; the only difference is a trailing period."
+      }
+    }
+  ]
+}

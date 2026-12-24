@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.1-sol",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "Якщо \\(x\\ge 1\\), то рівняння набуває вигляду \\(x^2+3x-10=(x-2)(x+5)=0\\). Умову \\(x\\ge1\\) задовольняє лише \\(x=2\\).\nЯкщо \\(x<1\\), маємо \\(x^2-3x-4=(x-4)(x+1)=0\\). Умову \\(x<1\\) задовольняє лише \\(x=-1\\).\nОтже, сума всіх коренів дорівнює \\(2+(-1)=1\\).",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 1."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "Область допустимих значень: \\(x\\ne0\\). Оскільки \\(\\sqrt{18}=3\\sqrt2\\), для таких \\(x\\) нерівність рівносильна\n\\[\nx+3<3\\sqrt2+\\sqrt2\\,x\n\\iff (\\sqrt2-1)(x+3)>0.\n\\]\nМаємо \\(\\sqrt2-1>0\\), тому \\(x>-3\\). Враховуючи обмеження \\(x\\ne0\\), отримуємо \\(x\\in(-3,0)\\cup(0,+\\infty)\\).",
+      "answer": "x\\in(-3,0)\\cup(0,+\\infty).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the identical set (-3,0) ∪ (0,+∞), excluding -3 and 0."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Нехай \\(\\angle C=x\\). Оскільки \\(AE=EC\\), трикутник \\(AEC\\) рівнобедрений, тому \\(\\angle EAC=\\angle ACE=x\\). Але \\(AE\\) — бісектриса, отже \\(\\angle A=2x\\), а \\(\\angle B=180^\\circ-3x\\), де \\(0<x<60^\\circ\\).\n\nЗа теоремою синусів\n\\[\n2=\\frac{AC}{AB}=\\frac{\\sin\\angle B}{\\sin\\angle C}=\\frac{\\sin3x}{\\sin x}=3-4\\sin^2x.\n\\]\nЗвідси \\(\\sin x=\\tfrac12\\), тож з урахуванням меж для \\(x\\) маємо \\(x=30^\\circ\\). Таким чином, \\(\\angle A=60^\\circ\\), \\(\\angle B=90^\\circ\\), \\(\\angle C=30^\\circ\\).\n\nНавпаки, для трикутника з такими кутами \\(AC=2AB\\), а \\(\\angle EAC=\\angle ACE=30^\\circ\\), тому \\(AE=EC\\).",
+      "answer": "\\(\\angle A=60^\\circ,\\quad \\angle B=90^\\circ,\\quad \\angle C=30^\\circ\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same angles: A = 60°, B = 90°, and C = 30°."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Якщо перед операцією числа дорівнюють \\(a,b,c\\), то після неї їхня сума становить\n\\[(b+c)+(a+c)+(a+b)=2(a+b+c).\\]\nОтже, кожна операція подвоює суму. Початкова сума дорівнює \\(1+2+3=6\\), тому після \\(n\\) операцій вона становитиме \\(6\\cdot2^n\\).\nРівність \\(6\\cdot2^n=3000000\\) означала б \\(2^n=500000\\). Це неможливо, оскільки \\(500000\\) ділиться на \\(5\\), а жоден невід’ємний цілий степінь двійки не ділиться на \\(5\\).",
+      "answer": "Ні, не може.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers mean “No”; the student’s “No, it cannot” expresses the same negative conclusion."
+      }
+    }
+  ]
+}

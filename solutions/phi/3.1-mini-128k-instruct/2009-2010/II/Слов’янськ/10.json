@@ -1,0 +1,35 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "\\begin{align*}\n&\\text{Обговоремо } x < 5 \\text{ та } x > 5 \\\\\n&\\left|\\frac{x-5}{x}\\right|(x^2-x-12)\\le0 \\\\\n&x<5 \\Rightarrow (x-5)(x+3)(x-4) \\le 0, \\\\\n&\\text{замірність } x < -3 \\text{ та } 4 < x < 5 \\\\\n&x>5 \\Rightarrow -(x-5)(x-1)(x+4) \\le 0, \\\\\n&\\text{замірність } 1 < x < 5 \\text{ та } x > 4 \\\\\n\\end{align*}\n\nfinal\\_answer = \\{ -3, 4, 1, 5 \\}\n\\end{array}",
+      "answer": "LaTeX: $\\{ -3, 4, 1, 5 \\}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's set does not include the endpoint '-3', whereas the reference answer includes it as a part of its interval."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "Проте, для рівняння $x^2-ax+(a-1)=0$ не можна містити $a$ так, щоб сума квадратів коренів було меншим, оскільки коефіцієнт $a$ не визначає суму коренів. Усе в цьому рівнянні корені вираízень рівняння рівне від 0, тому їх суми не можуть зменшитися.",
+      "answer": "The sum of the squares of the roots of the quadratic equation $x^2 - ax + (a-1) = 0$ is given by $\\frac{(a-1)^2}{a}$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer correctly represents the sum of the squares of roots formula for a quadratic equation and matches with the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "{\n \"final_answer\": \"$x \\equiv 0 \\pmod{6}, x \\equiv 0 \\pmod{7}, x \\equiv 0 \\pmod{5}, x \\equiv 1 \\pmod{11}$\"\n}",
+      "answer": "To solve this problem, we need to find the least common multiple (LCM) of 6, 7, and 5, which will give us the number of books that can be grouped into each of these numbers without leaving any book out. Then we subtract one because there would be exactly one left over if it's divided by 11. The LCM is $\\lcm(6, 7, 5) = 210$. Now, let $x$ represent the total number of books:\n\n$$ x \\equiv 0 \\pmod{210} $$\n$$ x - 1 \\not\\equiv 0 \\pmod{11} $$\n\nSolving for $x$, we find that there are no solutions if it leaves a remainder when divided by 11. The smallest number greater than 210 not divisible by 11 is 211, but since subtracting one would leave us with zero (which doesn't satisfy the second condition), we must add another LCM of 210 to find the next suitable $x$. Hence:\n\n$$ x = 210 + \\lcm(210) $$\n\nSince $\\lcm(210)$ is still 210 (as it's a multiple of its own prime factors), we simply double our initial LCM value to get the next suitable $x$:\n\n$$ x = 210 + 210 = 420 $$\n\nTherefore, there are 420 books in the library.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    }
+  ]
+}

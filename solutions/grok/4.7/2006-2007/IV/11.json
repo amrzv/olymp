@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/11.md#1",
+      "solution": "Нехай \\(u=x+y+4\\) та \\(v=x-y+2\\). Тоді рівняння фігури набуває вигляду \\(9u^2+4v^2=36\\). Точка \\(C=(-3,-1)\\) є єдиним розв'язком системи \\(u=0\\), \\(v=0\\).\\n\\nПокажемо, що \\(C\\) є центром симетрії фігури. Нехай \\((x,y)\\) задовольняє рівняння, і нехай \\((x',y')\\) — точка, симетрична \\((x,y)\\) відносно \\(C\\), тобто \\(x'=-6-x\\), \\(y'=-2-y\\). Тоді\\n\\[u'=x'+y'+4=-(x+y+4)=-u,\\qquad v'=x'-y'+2=-(x-y+2)=-v.\\]\\nОтже,\\n\\[9(u')^2+4(v')^2=9u^2+4v^2=36,\\]\\nтобто \\((x',y')\\) також належить фігурі. Таким чином, фігура симетрична відносно точки \\((-3,-1)\\).",
+      "answer": "(-3,-1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same point $(-3,-1)$ as the center of symmetry; the surrounding Ukrainian description does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#2",
+      "solution": "By Pick's theorem, a simple lattice polygon has area 1 if and only if it has no interior lattice points and exactly four boundary lattice points. Such polygons are either convex or concave quadrilaterals (or triangles with precisely one extra boundary lattice point) whose convex hulls have area at most 1.5.\\n\\nThe first player has a winning strategy on the n\\times n board for every positive integer n. An initial central polygon Q (for instance a unit square centred at the board's centre, or a suitable 180°-symmetric polygon of area 1 when the centre is a lattice point) intersects every polygon that meets its own image under 180° rotation. This holds because any polygon P meeting its rotate has the centre in its convex hull, and the constraints I=0, B=4 force dist(centre,P) to be small enough that P must meet Q.\\n\\nThereafter the first player answers any move R by the 180° rotate of R. The initial choice of Q guarantees that every remaining legal polygon is disjoint from its rotate, so the reply is always legal, distinct and disjoint from all previously drawn polygons. Consequently the second player is the first to face a position with no legal move.",
+      "answer": "the first player",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that the first player wins, while the student answer only names \"the first player\" and does not assert the same outcome."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#3",
+      "solution": "The function assigning to each natural number $n$ the sum $1^{2008}+\\cdots+n^{2008}$ coincides with a polynomial $P$ of degree $2009$. The difference $P(x)-P(x-1)-x^{2008}$ therefore vanishes at all natural numbers and is the zero polynomial, so the identity\n$$\nP(x)-P(x-1)=x^{2008}\n$$\nholds for every complex $x$.\n\nTelescoping the identity from $0$ down to $-n$ yields\n$$\nP(-n-1)=-(-1)^{2008}P(n)=-P(n)\n$$\nfor every natural number $n$. The polynomial $P(-x-1)+P(x)$ consequently vanishes at infinitely many points and is identically zero:\n$$\nP(-x-1)=-P(x)\\qquad\\text{for all }x.\n$$\nSubstituting the fixed point $x=-1/2$ of the involution $x\\mapsto -x-1$ gives\n$$\nP(-1/2)=-P(-1/2),\n$$\nhence $P(-1/2)=0$.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the indicated evaluation equals 0, so the mathematical result is the value 0. The student's answer is exactly that value."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#4",
+      "solution": "Substitute x=0 to obtain f(f(0)y)=f(0) for all y. If f(0)\\neq0, then f is constant, say f\\equiv c with c\\neq0. The functional equation then forces c=c(x+1) for all x, so c=0, a contradiction. Thus f(0)=0. In particular t=0 is always a root of f(t)=-t, so the second hypothesis is equivalent to f(t)\\neq-t for all t\\neq0.\n\nThe zero function satisfies the functional equation (both sides vanish) and f(t)=-t only at t=0, hence is a solution.\n\nNow suppose f is not identically zero. If f(a)=0, the functional equation with x=a yields 0=a f(y) for all y. Thus a=0 (otherwise f\\equiv0). So f vanishes only at 0.\n\nSubstitute x=y=-1: f(-f(-1)-1)=0, so -f(-1)-1=0, hence f(-1)=-1.\n\nNow substitute y=-1 (with x arbitrary): f(x-f(x))=f(x)-x. The right-hand side equals -(x-f(x)). Setting v=x-f(x) therefore gives f(v)=-v. By the second hypothesis, v=0. Thus f(x)=x for all x.\n\nThe identity satisfies the functional equation by direct inspection and f(t)=-t only at t=0. Consequently the only solutions are the zero function and the identity.",
+      "answer": "f(x)=0,\\ f(x)=x",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same pair of functions: the identically zero function and the identity function f(x)=x (on the reals). Notation, language, and omission of an explicit domain do not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#6",
+      "solution": "The required road network is a directed graph on \\(n=669\\) vertices that remains strongly connected after the deletion of any set of \\(2\\) vertices. In any such digraph every in-degree and every out-degree is at least \\(3\\). Indeed, if a vertex \\(v\\) had out-degree at most \\(2\\), the deletion of a set of two vertices containing all out-neighbours of \\(v\\) would leave \\(v\\) with out-degree zero in a graph on at least two vertices, destroying strong connectivity; an analogous argument applies to in-degrees. Consequently the digraph has at least \\(3n=2007\\) arcs.\n\nThe bound is realized by the circulant digraph in which each vertex \\(i\\) (indices modulo \\(669\\)) sends an arc to the three vertices \\(i+1\\), \\(i+2\\) and \\(i+3\\). This digraph has exactly \\(2007\\) arcs. To see that it meets the connectivity condition, delete an arbitrary set \\(S\\) of two vertices and let \\(x_1,\\dots,x_m\\) be the remaining vertices in cyclic order. Between any two consecutive remaining vertices there are at most two deleted vertices, so the forward distance between them is at most \\(3\\). The circulant construction therefore supplies a direct arc from each \\(x_j\\) to \\(x_{j+1}\\). The resulting directed cycle shows that the surviving digraph is strongly connected.\n\nThus the minimum number of roads is exactly \\(2007\\).",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 2007, so they denote the same mathematical result."
+      }
+    }
+  ]
+}

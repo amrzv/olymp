@@ -1,0 +1,35 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "First, note that the domain of the inequality is $x \\neq 0$ since $x$ appears in the denominator. For every $x \\neq 0$, we have $\\left|\\frac{x-5}{x}\\right| \\ge 0$, with equality if and only if $x = 5$. Thus, the product $\\left|\\frac{x-5}{x}\\right|(x^2-x-12)$ is less than or equal to $0$ if and only if either $x = 5$, or $x \\neq 0$ and $x^2 - x - 12 \\le 0$. Factoring the quadratic gives $x^2 - x - 12 = (x + 3)(x - 4)$, so $(x + 3)(x - 4) \\le 0$ holds if and only if $x \\in [-3, 4]$. Excluding $x = 0$ from this interval yields $x \\in [-3, 0) \\cup (0, 4]$. Combining this with the isolated solution $x = 5$, we obtain the complete solution set $[-3, 0) \\cup (0, 4] \\cup \\{5\\}$.",
+      "answer": "[-3, 0) \\cup (0, 4] \\cup \\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the exact same solution set: the union of [-3, 0), (0, 4], and {5}. The differences (using commas instead of semicolons in interval notation, omitting 'x in', and omitting LaTeX delimiters) are purely notational."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Rewrite the equation $x^4 + 1 = 2x^2 \\sin y$ as $x^4 - 2x^2 \\sin y + 1 = 0$, and regroup terms to obtain $(x^2 - 1)^2 + 2x^2(1 - \\sin y) = 0$. Since $x$ and $y$ are real numbers, we have $(x^2 - 1)^2 \\ge 0$, $2x^2 \\ge 0$, and $\\sin y \\le 1$, which implies $2x^2(1 - \\sin y) \\ge 0$. Because the sum of two nonnegative terms equals zero, both terms must vanish: $(x^2 - 1)^2 = 0$ and $2x^2(1 - \\sin y) = 0$. From the first equation, $x^2 = 1$, so $x = 1$ or $x = -1$. Substituting $x^2 = 1$ into the second equation gives $2(1 - \\sin y) = 0$, hence $\\sin y = 1$, whose real solutions are $y = \\frac{\\pi}{2} + 2\\pi k$ for $k \\in \\mathbb{Z}$. Conversely, for $x = \\pm 1$ and $y = \\frac{\\pi}{2} + 2\\pi k$ ($k \\in \\mathbb{Z}$), we have $x^4 + 1 = 2$ and $2x^2 \\sin y = 2 \\cdot 1 \\cdot 1 = 2$, confirming that all these pairs satisfy the equation. Thus, all real solutions are $(x, y) = \\left(\\pm 1, \\frac{\\pi}{2} + 2\\pi k\\right)$ with $k \\in \\mathbb{Z}$.",
+      "answer": "$(x, y) = \\left(\\pm 1, \\frac{\\pi}{2} + 2\\pi k\\right), k \\in \\mathbb{Z}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the exact same solution set of ordered pairs (x, y): x is either 1 or -1, and y = \\frac{\\pi}{2} + 2\\pi k for any integer k. Combining the two families with \\pm 1 in ordered-pair notation is mathematically equivalent to listing them separately."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Зробимо заміну змінної $t = 2x + 1$. Оскільки $x$ пробігає всі дійсні значення, то $t$ також набуває всіх дійсних значень, причому $2x = t - 1$. Подамо праву частину рівності через $2x$: $4x^2 + 14x = (2x)^2 + 7(2x)$. Підставляючи $2x = t - 1$, отримуємо вираз для функції: $f(t) = (t - 1)^2 + 7(t - 1) = (t - 1)(t + 6) = t^2 + 5t - 6$. Отже, $f(x) = x^2 + 5x - 6$. Рівняння $f(x) = 0$ набуває вигляду $(x - 1)(x + 6) = 0$ і має два дійсні корені: $x_1 = 1$ та $x_2 = -6$. Їхня сума дорівнює $1 + (-6) = -5$.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the same integer value, -5, differing only in the use of LaTeX math delimiters."
+      }
+    }
+  ]
+}

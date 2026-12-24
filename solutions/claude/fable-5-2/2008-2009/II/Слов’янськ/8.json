@@ -1,0 +1,35 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#1",
+      "solution": "Нехай довжина всього шляху дорівнює x км. Турист пройшов 1 км і половину решти, тобто 1 + \\frac{x-1}{2} км, отже, йому залишилося \\frac{x-1}{2} км. За умовою цей залишок дорівнює \\frac{x}{3} + 1. Маємо рівняння \\frac{x-1}{2} = \\frac{x}{3} + 1, звідки 3(x-1) = 2x + 6, тобто x = 9. Перевірка: після 1 км залишається 8 км, половина — 4 км; пройдено 5 км, залишилося 4 км = \\frac{1}{3}\\cdot 9 + 1. Отже, довжина всього шляху — 9 км.",
+      "answer": "9 км",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the total path length is 9 km."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#2",
+      "solution": "Let $P$ be the common point of the three lines and put $\\angle BAC=\\alpha$. Since $P$ lies on the perpendicular bisector of $AB$, we have $PA=PB$, so $\\angle PBA=\\angle PAB=\\alpha/2$ (as $AP$ is the bisector of angle $A$). Since $BP$ is the altitude, $BP\\perp AC$; if $H$ is its foot, then in the right triangle $ABH$ we get $\\angle ABH=90^\\circ-\\alpha$. Hence $\\alpha/2=90^\\circ-\\alpha$, i.e. $\\alpha=60^\\circ$. To make this independent of the picture (e.g. the case of obtuse $A$), verify in coordinates: let $A=(0,0)$, $B=(2,0)$, $C$ in the upper half-plane, $t=\\tan(\\alpha/2)>0$. The bisector $y=tx$ meets the perpendicular bisector $x=1$ at $P=(1,t)$. The altitude from $B$ is the line $(x-2)\\cos\\alpha+y\\sin\\alpha=0$, and $P$ lies on it iff $t\\sin\\alpha=\\cos\\alpha$, i.e. $\\frac{2t^2}{1+t^2}=\\frac{1-t^2}{1+t^2}$. This gives $t^2=\\frac13$, $t=\\frac{1}{\\sqrt3}$, $\\alpha/2=30^\\circ$, $\\alpha=60^\\circ$. Conversely, for $\\alpha=60^\\circ$ (e.g. an equilateral triangle) the three lines do concur. Therefore $\\angle A=60^\\circ$.",
+      "answer": "60^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the angle as 60 degrees; the student's answer simply omits the label \\angle A."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#3",
+      "solution": "The equation |2|x-1|-3| = 5 means 2|x-1|-3 = 5 or 2|x-1|-3 = -5.\n\n1) 2|x-1|-3 = 5 gives |x-1| = 4, so x-1 = 4 or x-1 = -4, i.e. x = 5 or x = -3.\n\n2) 2|x-1|-3 = -5 gives |x-1| = -1, which is impossible because an absolute value is non-negative.\n\nCheck: for x = 5, |2\\cdot 4 - 3| = 5; for x = -3, |2\\cdot 4 - 3| = 5. Both satisfy the equation.\n\nAnswer: x = -3 and x = 5.",
+      "answer": "x = -3,\\ x = 5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same solution set {-3, 5}; only notation differs."
+      }
+    }
+  ]
+}

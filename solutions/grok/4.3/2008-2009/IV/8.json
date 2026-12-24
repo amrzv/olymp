@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/8.md#1",
+      "solution": "We seek natural numbers \\(n,k \\geq 1\\) such that \\(n^3 = k! + 2\\).\n\nFor \\(k=1\\): \\(1! + 2 = 3\\), not a cube.\n\nFor \\(k=2\\): \\(2 + 2 = 4\\), not a cube (since \\(1^3 = 1\\), \\(2^3 = 8\\)).\n\nFor \\(k=3\\): \\(6 + 2 = 8 = 2^3\\), so \\(n=2\\).\n\nFor \\(k \\geq 4\\), \\(k! \\equiv 0 \\pmod{4}\\), so \\(n^3 \\equiv 2 \\pmod{4}\\). Cubes modulo 4 are only 0, 1 or 3 (as \\(0^3 \\equiv 0\\), \\(1^3 \\equiv 1\\), \\(2^3 \\equiv 0\\), \\(3^3 \\equiv 3\\pmod{4}\\)), a contradiction.\n\nThus the only solution is \\(n=2\\), \\(k=3\\).",
+      "answer": "\\{(2,3)\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference gives values n=2 and k=3; student's set {(2,3)} denotes the same ordered pair of values, equivalent per guidelines on notation like (x,y)=(-2,-3)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#2",
+      "solution": "Let n=2009. The vertices form the cycle C_n.\n1. The largest subset with no two adjacent is the independence number α(C_n)=⌊n/2⌋=1004.\n2. The condition is equivalent to no three consecutive vertices in the subset (as only such triples violate the property, each vertex being adjacent to at least one other in the triple). The maximum size of a subset of C_n with no three consecutive vertices is ⌊2n/3⌋=1339 (achieved by maximizing runs of length 2 separated by single omissions, yielding 2m+1 where n=3m+2).",
+      "answer": "1004, 1339",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both list the same two numbers 1004 and 1339 in the same order; numbering and punctuation are formatting differences only."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#3",
+      "solution": "Let B be the number of boys and G the number of girls. Total candies: 2BG. Eaten: 2B + 3G = (1/2)BG. Thus BG - 4B - 6G = 0, or (B-6)(G-4)=24. Positive integer factor pairs (d,e) of 24 give B=d+6, G=e+4, with B≥7, G≥5 (ensuring each boy receives ≥2 candies and each girl ≥3). Pairs yield totals N=B+G: 35,24,21,20. Maximum is 35 (from (B,G)=(7,28) or (30,5)). Negative factors yield invalid (negative) B or G.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: 35"
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#7",
+      "solution": "The game is an impartial placement game on the cell set of the $2009\\times 4018$ grid using the allowed frames (borders of $n\\times n$ and $n\\times(n+2)$ rectangles, including the listed special cases) as moves; the player unable to move loses. The possible frame sizes are 1, 3 or multiples of 4. Small-case analysis yields the following classification of rectangular positions (up to symmetry): a position is a P-position precisely when both dimensions are odd and at least 3, or when one dimension is 1 and the other is even. In all other cases (including every rectangle with one dimension even and at least 2 and the other dimension at least 2) the position is an N-position. The given grid has dimensions 2009 (odd, $>1$) and 4018 (even, $>1$), hence is an N-position. Consequently the first player possesses a winning strategy.",
+      "answer": "Варя",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference states Varya wins; student names Varya as the answer, denoting the same result."
+      }
+    }
+  ]
+}

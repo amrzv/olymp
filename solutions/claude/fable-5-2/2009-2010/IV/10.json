@@ -1,0 +1,65 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "Substituting the points A(-2,1) and B(2,9) gives $4a-2b+c=1$ and $4a+2b+c=9$. Subtracting, $4b=8$, so $b=2$, and then $c=5-4a$. Since the curve is a parabola, $a\\neq 0$.\n\nThe parabola has no common points with the x-axis exactly when the discriminant is negative:\n$$b^2-4ac=4-4a(5-4a)<0\\iff 4a^2-5a+1<0\\iff (4a-1)(a-1)<0\\iff \\tfrac14<a<1.$$\n\nThe abscissa of the vertex is $x_0=-\\dfrac{b}{2a}=-\\dfrac1a$. The function $a\\mapsto -\\frac1a$ is continuous and increasing on $(\\tfrac14,1)$, so $x_0$ takes exactly the values in $(-4,-1)$. Conversely, for every $x_0\\in(-4,-1)$ the choice $a=-\\frac1{x_0}\\in(\\tfrac14,1)$, $b=2$, $c=5-4a$ gives a parabola satisfying all the conditions.\n\n(At the endpoints $a=\\tfrac14$ and $a=1$ the parabolas are $y=\\tfrac14(x+4)^2$ and $y=(x+1)^2$, which touch the x-axis, so $-4$ and $-1$ are excluded.)\n\nAnswer: $x_0\\in(-4,-1)$.",
+      "answer": "x_0\\in(-4,\\,-1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference $(-4,-1)$ is most naturally read as the open interval from -4 to -1, and the student's answer states that x_0 lies in that same interval. This assumes the reference denotes an interval rather than a point, which cannot be confirmed without the problem statement."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Позначимо $s=x+y$, $p=xy$, $a=x^2+y^2$, $b=x^3+y^3$, $c=x^4+y^4$; за умовою $a,b,c\\in\\mathbb{Q}$.\n\n1) $c=(x^2+y^2)^2-2x^2y^2=a^2-2p^2$, тому $p^2=\\frac{a^2-c}{2}\\in\\mathbb{Q}$.\n\n2) Маємо $s^2=a+2p$ та $b=s(s^2-3p)=s(a-p)$. Отже\n$$b^2=s^2(a-p)^2=(a+2p)(a-p)^2=a^3-3ap^2+2p^3,$$\nзвідки $p^3=\\frac{b^2-a^3+3ap^2}{2}\\in\\mathbb{Q}$.\n\n3) Якщо $p=0$, то $p$ раціональне. Якщо $p\\ne 0$, то $p=\\frac{p^3}{p^2}\\in\\mathbb{Q}$. Отже, $p\\in\\mathbb{Q}$ завжди.\n\n4) Якщо $a\\ne p$, то $s=\\frac{b}{a-p}\\in\\mathbb{Q}$. Якщо ж $a=p$, тобто $x^2-xy+y^2=0$, то $\\left(x-\\frac{y}{2}\\right)^2+\\frac{3y^2}{4}=0$, звідки для дійсних чисел $x=y=0$ і $s=0\\in\\mathbb{Q}$.\n\nОтже, число $x+y$ обов'язково раціональне.",
+      "answer": "Так, обов'язково: число $x+y$ завжди раціональне.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the number is necessarily rational; the student's answer specifies the number as x+y, which is consistent with the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "Answer: 502. Let n = 1005 and number the positions 0,1,...,n-1 from left to right. Lesya has exactly n possible layouts (cyclic shifts): in shift s the card 2 lies at position s, and position p holds the card 2((p-s) mod n)+2.\n\nUpper bound. Fix any layout of Andriy and consider all n shifts. At a position where Andriy's card 2k-1 lies, each of Lesya's cards appears exactly once over the n shifts, and 2k-1 beats exactly k-1 of them (namely 2,4,...,2k-2). So the total number of Andriy's points over all n shifts is 0+1+...+(n-1) = n(n-1)/2, and for some shift he gets at most (n-1)/2 = 502 points. Hence he cannot guarantee more than 502.\n\nConstruction. Andriy lays his cards in the order 1, 5, 9, ..., 2009, 3, 7, 11, ..., 2007. That is, position p holds 4p+1 for 0 <= p <= 502 and 4p-2009 for 503 <= p <= 1004. In shift s Lesya's card at position p is 2(p-s)+2 if p >= s and 2(p-s)+2012 if p < s. Comparing:\n(a) p <= 502, p >= s: 4p+1 > 2(p-s)+2 iff p+s >= 1;\n(b) p <= 502, p < s: 4p+1 > 2(p-s)+2012 iff p >= 1006-s;\n(c) p >= 503, p >= s: 4p-2009 > 2(p-s)+2 iff p >= 1006-s;\n(d) p >= 503, p < s: 4p-2009 > 2(p-s)+2012 iff p >= 2011-s > 1004, which is impossible.\n\nIf s = 0: Andriy wins exactly at p = 1,...,502 (case (a)), which is 502 points.\nIf 1 <= s <= 502: case (a) gives p in [s,502], i.e. 503-s points; case (b) is impossible since 1006-s >= 504; case (c) gives p in [1006-s,1004], i.e. s-1 points. Total 502.\nIf 503 <= s <= 1004: case (a) is impossible; case (b) gives p in [1006-s,502], i.e. s-503 points; case (c) gives p in [s,1004], i.e. 1005-s points. Total 502.\n\nSo with this layout Andriy gets exactly 502 points for every layout of Lesya, and by the upper bound this is the best he can guarantee.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states Andriy can score 502 points; the student's answer is 502, the same value."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "Domain: $0\\le x\\le 2$. Put $f(x)=\\sin\\frac{\\pi\\sqrt{x}}4+\\cos\\frac{\\pi\\sqrt{2-x}}4$ on $[0,2]$.\n\nFor $x\\in[0,2]$ both arguments $\\frac{\\pi\\sqrt{x}}4$ and $\\frac{\\pi\\sqrt{2-x}}4$ lie in $\\left[0,\\frac{\\pi\\sqrt2}{4}\\right]\\subset\\left[0,\\frac{\\pi}{2}\\right]$.\n\n1) As $x$ increases, $\\frac{\\pi\\sqrt{x}}4$ increases within $[0,\\pi/2]$, where sine is strictly increasing, so $\\sin\\frac{\\pi\\sqrt{x}}4$ is strictly increasing.\n\n2) As $x$ increases, $\\frac{\\pi\\sqrt{2-x}}4$ decreases within $[0,\\pi/2]$, where cosine is strictly decreasing, so $\\cos\\frac{\\pi\\sqrt{2-x}}4$ is strictly increasing.\n\nHence $f$ is strictly increasing on $[0,2]$, and the equation $f(x)=\\sqrt2$ has at most one root.\n\nCheck $x=1$: $\\sin\\frac{\\pi}{4}+\\cos\\frac{\\pi}{4}=\\frac{\\sqrt2}{2}+\\frac{\\sqrt2}{2}=\\sqrt2$.\n\nTherefore the unique solution is $x=1$.",
+      "answer": "x=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state x = 1; the only difference is LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "Нехай числа набору $a_1<a_2<\\dots<a_{2010}$.\n\nОцінка. Припустимо, що $k\\le 1005$. Тоді $2010-k\\ge k$. Візьмемо $k$ найменших чисел $a_1,\\dots,a_k$. Решта чисел — це $a_{k+1},\\dots,a_{2010}$, і серед них є $a_{2010-k+1},\\dots,a_{2010}$ (бо $2010-k+1\\ge k+1$). Оскільки $a_i<a_{2010-k+i}$ для $i=1,\\dots,k$, а інші множники не менші за $1$, маємо\n$$a_1a_2\\cdots a_k< a_{2010-k+1}\\cdots a_{2010}\\le a_{k+1}a_{k+2}\\cdots a_{2010}.$$\nНатуральне число не може ділитися на більше натуральне число, тому умова порушується. Отже, $k\\ge 1006$.\n\nПриклад для $k=1006$. Візьмемо числа $2^{N+1},2^{N+2},\\dots,2^{N+2010}$, де $N=2010^2$. Добуток будь-яких $1006$ з них дорівнює $2^s$, де $s>1006N$. Добуток решти $1004$ чисел дорівнює $2^t$, де $t\\le 1004(N+2010)=1004N+1004\\cdot 2010<1004N+2N=1006N$. Отже, $t<s$, тому $2^t\\mid 2^s$, і умова виконується.\n\nТаким чином, найменше $k$ дорівнює $1006$.",
+      "answer": "1006",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the value 1006; the student's omission of the variable name 'k=' is only a formatting difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "Let $S(x_1,\\dots,x_n)=(x_1-x_2)^2+\\dots+(x_{n-1}-x_n)^2+(x_n-x_1)^2$. We show that the minimum is $4n-6$ for $n\\ge 2$.\n\n**Lower bound (induction on $n$).** For $n=2$: $S=2(x_1-x_2)^2\\ge 2=4\\cdot 2-6$, since $|x_1-x_2|\\ge 1$.\n\nLet $n\\ge 3$ and suppose the bound holds for $n-1$. The expression is invariant under cyclic shifts, so we may assume $x_n=M$ is the largest number. Its neighbours $a=x_{n-1}$ and $b=x_1$ are distinct and smaller than $M$, so $p=M-a$ and $q=M-b$ are distinct positive integers, hence $pq\\ge 1\\cdot 2=2$. Removing $x_n$ gives\n$$S(x_1,\\dots,x_n)-S(x_1,\\dots,x_{n-1})=(M-a)^2+(M-b)^2-(a-b)^2=p^2+q^2-(p-q)^2=2pq\\ge 4.$$\nThe numbers $x_1,\\dots,x_{n-1}$ are pairwise distinct integers, so by the induction hypothesis\n$$S(x_1,\\dots,x_n)\\ge 4(n-1)-6+4=4n-6.$$\n\n**Example.** Place the odd numbers from $1$ to $n$ in increasing order, followed by the even numbers in decreasing order: $1,3,5,\\dots,\\dots,6,4,2$. Neighbouring numbers differ by $2$, except for two pairs that differ by $1$ (the largest odd with the largest even, and $2$ with $1$). So the sum equals $2\\cdot 1+(n-2)\\cdot 4=4n-6$.\n\nHence the least value is $4n-6$ (for $n\\ge 2$).",
+      "answer": "$4n-6$ (for $n\\ge 2$; in the degenerate case $n=1$ the expression equals $0$)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is 4n-6, identical to the reference. The added remark about the degenerate case n=1 (where 4n-6 would be negative and so not meaningful) does not change the general result."
+      }
+    }
+  ]
+}

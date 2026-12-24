@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/9.md#1",
+      "solution": "The expressions under the square roots require $|x|\\le 1$ and $|y|\\le 1$. Rewrite the equation as\n\\[\nh(x^2)+h(y^2)=2,\\qquad h(t)=t+\\sqrt{1-t}\\quad(t\\in[0,1]).\n\\]\nFor $z\\in[0,1]$ one has $\\sqrt{z}\\ge z$, with equality if and only if $z=0$ or $z=1$. Consequently\n\\[\nh(t)\\ge 1\\qquad\\text{for all }t\\in[0,1],\n\\]\nwith equality if and only if $t=0$ or $t=1$. Since each term is at least $1$, their sum equals $2$ if and only if both terms equal $1$, i.e.,\n\\[\nx^2\\in\\{0,1\\}\\quad\\text{and}\\quad y^2\\in\\{0,1\\}.\n\\]\nThus the solution set consists of the nine points whose coordinates belong to $\\{-1,0,1\\}$. Direct substitution confirms that every such point satisfies the original equation.",
+      "answer": "the nine points $(x,y)$ with $x,y\\in\\{-1,0,1\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same set of nine lattice points whose coordinates each independently take values in {-1,0,1}."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#2",
+      "solution": "Let \\(b\\) be the number of boys and \\(g\\) the number of girls in the class (positive integers). Then the boys give a total of \\(bg\\) candies to the girls and the girls give a total of \\(bg\\) candies to the boys, so \\(2bg\\) candies are given in all.\n\nEach boy receives exactly \\(g\\) candies and eats 2 of them, which requires \\(g\\ge 2\\). Each girl receives exactly \\(b\\) candies and eats 3 of them, which requires \\(b\\ge 3\\). The total number of candies eaten is therefore \\(2b+3g\\). By the problem statement this equals one quarter of all given candies:\n\\[\n2b+3g=\\frac12 bg.\n\\]\nClearing the equation of fractions yields\n\\[\nbg-4b-6g=0.\n\\]\nAdding 24 to both sides produces the equivalent relation\n\\[\n(b-6)(g-4)=24.\n\\]\nSet \\(d=b-6\\) and \\(e=g-4\\), so that \\(de=24\\) with \\(d,e\\in\\mathbb Z\\), \\(b=d+6\\ge 3\\) (i.e., \\(d\\ge-3\\)) and \\(g=e+4\\ge 2\\) (i.e., \\(e\\ge-2\\)). The only pairs of integer factors of 24 that satisfy these inequalities are the eight pairs of positive factors\n\\[\n(d,e)\\in\\{(1,24),(2,12),(3,8),(4,6),(6,4),(8,3),(12,2),(24,1)\\}.\n\\]\nThey give the eight admissible pairs \\((b,g)\n\\]\n\\[\n(7,28),\\ (8,16),\\ (9,12),\\ (10,10),\\ (12,8),\\ (14,7),\\ (18,6),\\ (30,5).\n\\]\nThe corresponding class sizes \\(b+g\\) are 35, 24, 21, 20, 20, 21, 24 and 35. The largest value is therefore 35 (attained when there are 7 boys and 28 girls, or 30 boys and 5 girls). All other factor pairs of 24 produce a non-positive number of boys or girls and are therefore impossible.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical numerical value 35."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#4",
+      "solution": "If \\(xt\\le 0\\), then obviously \\(xt<1/3\\). Now suppose \\(xt>0\\). Then \\(x\\) and \\(t\\) have the same sign. Combined with \\(x\\le y\\le z\\le t\\), this forces all four numbers to have the same sign. Replacing all four numbers by their opposites leaves the pairwise-sum condition and the product \\(xt\\) unchanged, so without loss of generality \\(0\\le x\\le y\\le z\\le t\\).\n\nThe given condition may be rewritten\n\\[1-xt=(x+t)(y+z)+yz.\\]\nThe inequalities \\(y\\ge x\\ge 0\\) and \\(z\\ge x\\ge 0\\) imply \\(y+z\\ge 2x\\) and \\(yz\\ge x^2\\), therefore\n\\[1-xt\\ge(x+t)\\cdot 2x+x^2=3x^2+2xt.\\]\nHence\n\\[1\\ge 3x^2+3xt\\ge 3xt,\\]\nso \\(xt\\le 1/3\\). Equality cannot hold: it would require \\(x=0\\) together with \\(y=z=x\\), which forces the pairwise sum to vanish, contradicting the hypothesis that the sum equals 1. Thus \\(xt<1/3\\).\n\nThe constant \\(1/3\\) is sharp. For every \\(a\\in(0,1/\\sqrt 6]\\) the numbers\n\\[x=y=z=a,\\qquad t=\\frac1{3a}-a\\]\nsatisfy \\(x\\le y\\le z\\le t\\) and the pairwise-sum condition, while\n\\[xt=\\frac13-a^2\\]\ncan be made arbitrarily close to \\(1/3\\). Consequently the smallest admissible \\(C\\) is exactly \\(1/3\\).",
+      "answer": "\\dfrac{1}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same value 1/3 (for C). Extra labels like the part number and 'C =' are formatting, not a different mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#5",
+      "solution": "Let \\(a,b,c\\) be pairwise distinct nonzero reals such that\n\\[a+\\frac1b=b+\\frac1c=c+\\frac1a=k\\]\nfor some real \\(k\\). Then\n\\[ab+1=kb,\\qquad bc+1=kc,\\qquad ca+1=ka.\\]\nMultiplying the first identity by \\(c\\) and substituting \\(bc=kc-1\\) yields\n\\[abc+c=k(kc-1).\\]\nWriting \\(p=abc\\) this rearranges to\n\\[p+k=c(k^2-1).\\]\nThe same argument cyclically produces\n\\[a(k^2-1)=b(k^2-1)=c(k^2-1)=p+k.\\]\nIf \\(k^2\\ne1\\) then necessarily \\(a=b=c\\), contradicting distinctness. Hence \\(k^2=1\\) and consequently \\(p=-k\\). Thus the only possible values are \\(p=1\\) (when \\(k=-1\\)) and \\(p=-1\\) (when \\(k=1\\)).\n\nBoth values are attained. For \\(k=1\\) the choice \\(b=2\\) gives the triple \\(\\bigl(\\tfrac12,2,-1\\bigr)\\) of pairwise distinct reals with product \\(-1\\). For \\(k=-1\\) the choice \\(b=1\\) gives the triple \\((-2,1,-\\tfrac12)\\) of pairwise distinct reals with product \\(1\\).\n\nTherefore \\(abc\\) can equal \\(\\pm1\\).",
+      "answer": "\\pm 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same pair of values +1 and -1 (equivalently the set {1,-1}); the only difference is LaTeX versus plain-text notation."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#6",
+      "solution": "The equation is equivalent to\n\\[(4p+1)^2-8m^2=-71.\\]\nLet \\(x=4p+1>0\\). The positive solutions \\((x,y)\\) of the Pell-like equation \\(x^2-8y^2=-71\\) (with \\(y=m\\)) are generated from the two minimal solutions \\((x,y)=(1,3)\\) and \\((21,8)\\) by repeated composition with the fundamental unit \\(3+\\sqrt{8}\\):\n\\[x'=3x+8y,\\qquad y'=x+3y.\\]\n(The completeness of this list follows by descent: if \\(y>8\\) then \\(x_1=3x-8y>0\\) and \\(y_1=3y-x>0\\) yield a strictly smaller positive solution of the same equation, and the only solutions with \\(3\\le y\\le 8\\) are the two minimal ones together with \\((27,10)\\), which itself reduces to \\((1,3)\\).)\n\nThe resulting sequences of \\(x\\)-values are\n\\[1,27,161,939,5473,\\dots\\]\nand\n\\[21,127,741,4319,25173,\\dots.\\]\nIn the first sequence one has \\(x\\equiv1\\pmod{8}\\) precisely when \\(x\\equiv1\\pmod{4}\\), whence the corresponding \\(p=(x-1)/4\\) is even and greater than \\(2\\), hence composite (or zero).\n\nIn the second sequence the terms with \\(x\\equiv1\\pmod{4}\\) occur at even indices. Writing \\(z_m\\) for these terms and \\(p_m=(z_m-1)/4\\), one obtains the sequence\n\\[p_0=5,\\quad p_1=185,\\quad p_2=6293,\\quad p_3=213785,\\dots\\]\nsatisfying the recurrence\n\\[p_{m+1}=34p_m-p_{m-1}+8.\\]\nThis sequence modulo \\(5\\) is periodic of period \\(6\\) with values \\(0,0,3,0,0,3,\\dots\\), so \\(5\\mid p_m\\) unless \\(m\\equiv2\\) or \\(5\\pmod{6}\\). The same sequence modulo \\(7\\) is periodic of period \\(3\\) with values \\(5,3,0,\\dots\\), so \\(7\\mid p_m\\) whenever \\(m\\equiv2\\pmod{3}\\). The two exceptional residue classes modulo \\(6\\) are precisely the classes congruent to \\(2\\) modulo \\(3\\). Consequently, for every \\(m\\ge1\\) the term \\(p_m\\) is divisible by \\(5\\) or by \\(7\\). Since the sequence is strictly increasing and \\(p_m\\ge185>7\\), all such terms are composite.\n\nThe only remaining candidate is therefore \\(p_0=5\\), which is prime and corresponds to the solution \\((x,y)=(21,8)\\) of the Pell-like equation, i.e., to \\(m=8\\). Direct substitution confirms that these values satisfy the original equation. Hence the only solution is \\(p=5\\), \\(m=8\\).",
+      "answer": "p=5,\\ m=8",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assign the same values p=5 and m=8; differences are only spacing, punctuation, and LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#7",
+      "solution": "The board has even area. Consider the axis-aligned rectangle \\(R\\) of size \\(2009\\times 2011\\) occupying a full side of length \\(2009\\) and \\(2011\\) consecutive cells along the side of length \\(4018\\). This is a rectangle of type \\(n\\times(n+2)\\) with \\(n=2009\\ge 3\\), so its perimeter (frame) is a legal move. Painting the frame occupies an even number of cells and leaves precisely two remaining connected components: a \\(2007\\times 2009\\) rectangle and a \\(2009\\times 2007\\) rectangle. These two rectangles are isomorphic (via a \\(90^\\circ\\) rotation, which preserves the collection of admissible frames). Consequently the position that remains is a disjoint sum \\(G+G\\) of two identical games and therefore a second-player win (Grundy number \\(g(G)\\oplus g(G)=0\\)).\n\nVarya therefore moves to a P-position on her first turn. Thereafter she answers any move of Tanya inside one component by the isomorphic move inside the other component, always restoring a position of the form \\(H+H\\). She will make the last move.",
+      "answer": "Варя",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify Varya as the winner. The reference states that Varya wins; the student simply names Varya, which denotes the same result."
+      }
+    }
+  ]
+}

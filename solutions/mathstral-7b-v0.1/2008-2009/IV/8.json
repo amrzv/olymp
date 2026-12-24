@@ -1,0 +1,45 @@
+{
+  "model": "mathstral-7b-v0.1",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/8.md#1",
+      "solution": "No solution",
+      "answer": "No solution",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer provides specific values for n and k, while the student's answer states there is no solution. These are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#2",
+      "solution": "1. The largest number of vertices that can be marked in such a way that no two marked vertices are connected by a side of the polygon is \boxed{1005}.\n2. The largest number of vertices that can be marked in such a way that among any three marked vertices, at least one is not connected to either of the other two by a side of the polygon is \boxed{1006}.",
+      "answer": "{\"solution\":\"\\boxed{1005}\\n\\boxed{1006}\"}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answers are 1004 and 1339, while the student's answer is 1005 and 1006. Therefore, they are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#3",
+      "solution": "To solve this problem, we need to determine the maximum number of children in the class based on the distribution and consumption of candies. Let $x$ be the number of boys and $y$ be the number of girls in the class. According to the problem, each boy gives a girl one 'Bilochka' candy and each girl gives a boy one 'Karavan' candy. After that, each boy eats 2 candies and each girl eats 3 candies. The total number of candies eaten equals one-fourth of all the candies distributed. We can set up an equation to represent this situation:",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The provided student's answer (12) and the reference answer (35) are not mathematically equivalent. They do not represent the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#7",
+      "solution": "Tanya can secure a win if she starts by coloring the frame of a $2009 \times 1$ rectangle located at the top or bottom edge of the paper.",
+      "answer": "Tanya",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The two answers are not mathematically equivalent. The reference answer states that Vary wins while the student's answer is Tanya."
+      }
+    }
+  ]
+}

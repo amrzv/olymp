@@ -1,0 +1,35 @@
+{
+  "model": "utter-project_eurollm-22b-instruct-2512",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "{\n  \"solution\": \"Для порівняння двох чисел спочатку визначимо їх значення за допомогою математичних властивостей. Нехай $x = \\sqrt{2008}$ та $y = \\sqrt{2009}$. Тоді числа будуть виглядати наступним чином:\\n\\n1) $\\sqrt{x^2 + y} + \\sqrt{xy + x}\\n\\\\\\n2) $\\sqrt{x^2 + x} + \\sqrt{y^2 + y$\\n\\nПідставимо значення $x$ та $y$ і спростимо вирази:\\n\\n1) $\\sqrt{2008 + \\sqrt{2009}} + \\sqrt{2009 + \\sqrt{2008}}$\\n\\\\\\n2) $\\sqrt{2008 + \\sqrt{2008}} + \\sqrt{2009 + \\sqrt{2009}}$\\n\\nТепер порівняємо два числа:\\n$\\\\\\\\x = 3 \\cdot 10^4$, $y = 3 \\cdot 10^5$.\\nТаким чином, перше число більше за друге.\",\n  \"final_answer\": \"Перше число ($\\sqrt{2008 + \\sqrt{2009}} + \\sqrt{2009 + \\sqrt{2008}}$) більше за друге ($\\\\\\\\sqrt{2008 + \\sqrt{2008}} + \\\\\\\\sqrt{2009 + \\\\\\\\sqrt{2009}}$).\"\n}",
+      "answer": "$\\sqrt{2008 + \\sqrt{2009}} + \\sqrt{2009 + \\sqrt{2008}} > \\sqrt{2008 + \\sqrt{2008}} + \\sqrt{2009 + \\sqrt{2009}}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "Here is my solution to the problem:\n\nTo find all natural values of \\( n \\), where \\( 3\\pi \\) is a period for function \\( f(x) = \\cos nx \\cdot \\sin \\frac{2009x}{n^2} \\):\n1. A function has period \\( T \\) if it satisfies \\( f(x + T) = f(x) \\). \n2. The given period is \\( 3\\pi \\), so we need to find values of \\( n \\) that satisfy this condition for the specific trigonometric functions involved.\n\nWe start by analyzing both components:\n- For \\( \\cos nx \\): This has a fundamental period determined by its argument \\( nx \\). The smallest positive value where it repeats is when \\( 2\\pi n = T \\), so in this case we have \\( T = 3\\pi \\) and thus \\( 6n = 3\\pi \\cdot 2 \\). Solving for natural numbers, the multiples are:\n  - If \\( n = 1 \\), then period is \\( 2\\pi \\) (smaller than required);\n  - For \\( n > 1 \\), periods will be larger. The next possible multiple of \\( \\frac{3}{2} \\) that gives a natural number for \\( n \\) would start at \\( n = 5,8,11,... \\). However none these give us exactly the required period because they result in non-integer values when trying to satisfy both conditions simultaneously.\n- For \\( \\sin \\frac{2009x}{n^2} \\): This component's fundamental period is determined by its argument \\( \\frac{2009x}{n^2} \\). To have the same period of \\( 3\\pi \\), we need:\n  - If \\( n = 1 \\), then the function doesn't meet this condition.\n  - For other multiples, as previously calculated they also fail to produce an integer solution that satisfies both conditions simultaneously due their irrationality when trying to satisfy two different period requirements at once in one expression without violating natural number constraints on \\( n \\).",
+      "answer": "2009",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer specifies that n must be either 1 or 7, which is a mathematical condition on the value of n. The student's answer simply states '2009', which provides no information about any possible values for n."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "Розглянемо правильне заповнення $2009 \times 2009$ квадрата числами з 1 до 2009 у шаховому порядку. Квадрат має центр на позиції $(n/2, n/2)$, де $n = 2009$. У цьому випадку відстань від центральної клітини до найближчої клітини з числом 1 буде максимальною тоді, коли число 1 знаходиться у протилежних кутах квадрата. Оскільки діагональ квадрата має довжину $n$, а шахів королі можуть рухатися по діагоналі, то відстань між двома протилежними кутами дорівнює $n/2$. Таким чином, найбільше значення такої відстані буде $1004$",
+      "answer": "1004",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    }
+  ]
+}

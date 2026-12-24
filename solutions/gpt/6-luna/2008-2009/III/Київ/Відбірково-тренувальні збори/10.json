@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.2",
+      "solution": "For each prime p, let e_n(p) be its exponent in a_n. The lcm/gcd formula gives e_n(p)=|e_{n-1}(p)-e_{n-2}(p)|.\n\nWe use a block observation. If x_0=A, x_1=B>0, then from a pair (C,B) with C≥2B the next terms are C-B, C-2B, B. Thus three steps take (C,B) to (C-2B,B). Consequently, if x_{3k}>B, then A≥2kB and (x_{3k},x_{3k+1})=(A-2kB,B). Indeed, if A<2kB, write A=2qB+r with q<k and 0≤r<2B. After q blocks the pair is (r,B); one more block gives (r,|2r-B|) when r≤B, or (2B-r,|3B-2r|) when r≥B. Both entries are at most B, and the recurrence cannot subsequently increase the maximum of a pair, contradicting x_{3k}>B.\n\nFor each p set x_j=e_{559+j}(p). Then x_1=e_{560}(p), x_{1041}=e_{1600}(p), and 1041=3·347. Since 560=2^4·5·7 and 1600=2^6·5^2, the observation gives:\n- For p=2, x_1=4 and x_{1041}=6>4, so x_0=2·347·4+6=2782 and x_{1042}=4.\n- For p=5, x_1=1 and x_{1041}=2>1, so x_0=2·347·1+2=696 and x_{1042}=1.\n\nThus for p=2 the exponents from index 1600 begin 6,4,2,2,0,2,2,...; the block 0,2,2 repeats from index 1604. As 2007-1604=403 is 1 modulo 3, e_{2007}(2)=2. For p=5 they begin 2,1,1,0,1,1,...; the block 0,1,1 repeats from index 1603. Since 2007-1603=404 is 2 modulo 3, e_{2007}(5)=1.\n\nFor p=7, e_{560}(7)=1 and e_{1600}(7)=0. The gcd of consecutive exponents is invariant, because gcd(e_n,e_{n+1})=gcd(e_n,|e_n-e_{n-1}|)=gcd(e_n,e_{n-1}). Hence gcd(e_{1598}(7),e_{1599}(7))=gcd(e_{559}(7),e_{560}(7))=1. Since e_{1600}(7)=0, the recurrence forces e_{1598}(7)=e_{1599}(7)=1. From index 1600 the terms repeat 0,1,1; as 2007-1600=407 is 2 modulo 3, e_{2007}(7)=1.\n\nFor every other prime p, both endpoint exponents are zero. If e_{560}(p)=0, the recurrence forces e_{558}(p)=e_{559}(p)=c, so from index 560 the terms are 0,c,c,0,c,c,... . Since 1600-560=1040 is 2 modulo 3 and e_{1600}(p)=0, c=0; thus e_{2007}(p)=0.\n\nTherefore a_{2007}=2^2·5·7=140. This value is attainable: take exponent pairs at indices 559,560 to be (2782,4) for p=2, (696,1) for p=5, (0,1) for p=7, and (0,0) for all other primes. The forward recurrences give the required endpoint terms and a_{2007}=140. These pairs extend back to initial terms: given consecutive exponents e_{n-1},e_n, set e_{n-2}=e_{n-1}+e_n, and repeat down to the starting indices.",
+      "answer": "\\{140\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The singleton set {140} identifies 140 as the answer, matching a_{2007}=140."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.3",
+      "solution": "Позначимо \\(q=\\frac{1393}{985}\\) і \\(r=\\frac{3363}{2378}\\). Маємо \\(1393^2=1\\,940\\,449<2\\cdot985^2=1\\,940\\,450\\) та \\(3363^2=11\\,309\\,769>2\\cdot2378^2=11\\,309\\,768\\), отже \\(q<\\sqrt2<r\\). Крім того, \\(985\\cdot3363-1393\\cdot2378=1\\).\nЯкщо \\(\\frac ab<\\frac cd\\) і \\(bc-ad=1\\), то будь-який дріб \\(\\frac pk\\) строго між ними має \\(k\\ge b+d\\): справді, \\(bp-ak\\) і \\(ck-dp\\) — додатні цілі числа, а \\(d(bp-ak)+b(ck-dp)=k(bc-ad)=k\\), звідки \\(k\\ge d+b\\). Тому будь-який дріб між \\(q\\) і \\(r\\) має знаменник не менший за \\(985+2378=3363\\).\nДля кожного \\(1\\le k\\le2009\\) покладемо \\(p=\\lfloor k\\sqrt2\\rfloor\\). Якби \\(p/k>q\\), то \\(q<p/k<\\sqrt2<r\\), що змусило б \\(k\\ge3363\\), неможливо. Отже \\(p/k\\le q\\), і тому \\(p\\le kq<k\\sqrt2<p+1\\). Значить, \\(\\lfloor kq\\rfloor=p=\\lfloor k\\sqrt2\\rfloor\\).\nНарешті, \\(\\gcd(1393,985)=1\\), оскільки будь-який їхній спільний дільник ділить \\(985\\cdot3363-1393\\cdot2378=1\\). Отже, пара \\((m,n)=(985,1393)\\) задовольняє умови.",
+      "answer": "Так: \\((m,n)=(985,1393)\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm that such a pair exists. The student's answer additionally gives a specific pair as a witness."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.4",
+      "solution": "If \\(n=3\\), fill every column with the entries \\(2,-3,2\\) from top to bottom. Each \\(2\\times2\\) square then has sum \\(2-3+2-3=-2\\), and each \\(3\\times3\\) square has sum \\(3(2-3+2)=3\\). Thus every \\(m\\ge3\\) works.\n\nIf \\(n\\ge4\\), then \\(m\\ge4\\), so consider the upper-left \\(4\\times4\\) block, with entries \\(a_{ij}\\). Let \\(S_2\\) be the sum of all its \\(2\\times2\\) square sums and \\(S_3\\) the sum of all its \\(3\\times3\\) square sums. In either total, the coefficient of \\(a_{ij}\\) is \\(c_i c_j\\), where \\((c_1,c_2,c_3,c_4)=(1,2,2,1)\\): these are the numbers of the relevant intervals containing each position. Hence \\(S_2=S_3\\). But the assumed inequalities give \\(S_2<0\\) and \\(S_3>0\\), a contradiction. Therefore no \\(n\\ge4\\) works.",
+      "answer": "\\(\\{(3,m): m\\in\\mathbb{N},\\ m\\ge3\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer restricts m to natural numbers. The reference only states m ≥ 3, which without an integer-domain condition includes real values as well, so the sets are not necessarily the same."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#3.2",
+      "solution": "Позначимо $x=\\frac{a-1}{a+1}$, $y=\\frac{b-1}{b+1}$, $z=\\frac{c-1}{c+1}$. Тоді $x,y,z\\in[-1,1)$, а $\\frac{1+a^2}{1+a}=\\frac{1+x^2}{1-x}$ і $abc=\\frac{(1+x)(1+y)(1+z)}{(1-x)(1-y)(1-z)}$. Помноживши нерівність на додатне число $2(1-x)(1-y)(1-z)$, дістанемо рівносильну нерівність\n\\[ (1+x^2)(1+y^2)(1+z^2)\\ge 1+xy+yz+zx. \\]\nЇї різниця між лівою та правою частинами дорівнює\n\\[\\frac{(x-y)^2+(y-z)^2+(z-x)^2}{2}+x^2y^2+y^2z^2+z^2x^2+x^2y^2z^2\\ge0.\\]\nРівність можлива лише коли $x=y=z$ і $x^2y^2=0$, тобто $x=y=z=0$. Це відповідає $a=b=c=1$.",
+      "answer": "$a=b=c=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both state that equality is attained when a=b=c=1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#4.1",
+      "solution": "The displayed expression contains no \\(n\\). Taken literally, let \\(A=1324+279m+5=1329+279m\\). Since \\(279\\equiv0\\pmod 9\\) and \\(1329\\equiv6\\pmod 9\\), we have \\(A\\equiv6\\pmod 9\\). Thus \\(3\\mid A\\) but \\(9\\nmid A\\), which is impossible if \\(A=x^k\\) for any \\(k\\ge2\\): then \\(3\\mid x\\), so \\(9\\mid x^k\\). Hence, literally, no such \\(k\\) exists.\n\nIf the intended expression was \\(1324+279m+5^n\\), then the minimum is \\(3\\). For a square, reduction modulo \\(9\\) forces \\(n\\equiv3\\pmod6\\): the only square residue among \\(1+5^n\\pmod9\\) is then \\(0\\). But modulo \\(31\\), the expression is consequently \\(22+1\\equiv23\\pmod{31}\\), and \\(23\\) is not a square modulo \\(31\\). On the other hand, \\(m=3688\\) and \\(n=2\\) give \\(1324+279m+5^n=1{,}030{,}301=101^3\\).",
+      "answer": "As written, no such \\(k\\) exists. If the intended expression was \\(1324+279m+5^n\\), then \\(k_{\\min}=3\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states unconditionally that k = 3. The student says no such k exists as written and gives k_min = 3 only conditionally, so the answers do not denote the same result."
+      }
+    }
+  ]
+}

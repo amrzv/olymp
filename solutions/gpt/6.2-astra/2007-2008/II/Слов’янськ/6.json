@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#1",
+      "solution": "After leaving the starting tree, their footprints coincide at the positive common multiples of \\(70\\) and \\(56\\) cm. The first coincidence is at \\(\\operatorname{lcm}(70,56)=70\\cdot56/14=280\\) cm, and each subsequent one is another \\(280\\) cm farther. Since both measure the full distance in whole steps, the second tree is their tenth common landing, at \\(10\\cdot280=2800\\) cm, or \\(28\\) m.",
+      "answer": "\\(28\\,\\mathrm{m}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "28 m equals 2800 cm, not 2520 cm."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#2",
+      "solution": "Маса солі дорівнює \\(600\\cdot 0{,}40=240\\) г і не змінюється при додаванні води. Щоб сіль становила 12 % маси розчину, його маса має дорівнювати \\(240/0{,}12=2000\\) г. Отже, треба додати \\(2000-600=1400\\) г води.",
+      "answer": "1400 г",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give a mass of 1400 grams. The symbol “г” means grams, and omitting “of water” does not change the mass."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#4",
+      "solution": "Applying the rule once per minute gives \\(23\\to18\\to20\\to12\\to14\\to16\\to18\\). Since each number determines the next, the five values \\(18,20,12,14,16\\) repeat. As \\(60=12\\cdot5\\), the hour ends on the fifth value, \\(16\\).",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the integer 16."
+      }
+    }
+  ]
+}

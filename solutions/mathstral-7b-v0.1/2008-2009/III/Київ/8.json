@@ -1,0 +1,35 @@
+{
+  "model": "mathstral-7b-v0.1",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#1",
+      "solution": "487",
+      "answer": "487",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The two answers provided (311 and 487) are different numbers. Therefore, they are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#3",
+      "solution": "The number cannot be a square of an integer.",
+      "answer": "The number cannot be a square of an integer.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is in Ukrainian and does not contain any mathematical content, while the student's answer contains a mathematical statement."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#4",
+      "solution": "The player who starts the game will win.",
+      "answer": "The player who starts the game will win.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is in Ukrainian and appears to be a riddle or joke, while the student's answer is a straightforward explanation of who would win in a game. Therefore, they are not mathematically equivalent."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Оскільки \\((3+\\sqrt2)^2=11+6\\sqrt2\\) і \\((3-\\sqrt2)^2=11-6\\sqrt2\\), а обидва числа \\(3\\pm\\sqrt2\\) додатні, маємо \\(\\sqrt{11+6\\sqrt2}=3+\\sqrt2\\) та \\(\\sqrt{11-6\\sqrt2}=3-\\sqrt2\\). Тому сума дорівнює \\(6\\).",
+      "answer": "\\(6\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the number 6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "Якщо \\(a=1\\), рівність виконується для будь-якого цілого \\(x\\). Якщо \\(a\\ne1\\), поділивши на \\(a-1\\), дістаємо \\(x(a-1)=a+4\\). Отже, \\(a-1\\mid a+4\\), а тому \\(a-1\\mid (a+4)-(a-1)=5\\). Звідси \\(a-1\\in\\{\\pm1,\\pm5\\}\\), тобто \\(a\\in\\{0,2,-4,6\\}\\). Разом із \\(a=1\\) отримуємо шукані значення.",
+      "answer": "\\(a\\in\\{-4,0,1,2,6\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the values \\(-4, 0, 1, 2, 6\\); the student's notation explicitly states that \\(a\\) belongs to this set."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "Перемножимо множники:\n\\[(x^2+x+1)(x^3-x^2+1)=x^5+x+1.\\]\nОбидва множники незвідні над \\(\\mathbb{Q}\\): квадратний має дискримінант \\(-3\\), а кубічний не має раціональних коренів (при \\(x=1\\) і \\(x=-1\\) його значення ненульові).",
+      "answer": "\\((x^2+x+1)(x^3-x^2+1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same factored expression, (x^2+x+1)(x^3-x^2+1)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Set \\(s=AC=BC\\), \\(x=AB/s\\in(0,2)\\), and \\(\\theta=\\angle ACB\\). Since \\(CC_1\\) is perpendicular to \\(AB\\), \\(CC_1=\\frac{s}{2}\\sqrt{4-x^2}\\). By the cosine rule, \\(\\cos\\angle BAC=x/2\\), so \\(\\cos(\\angle BAC/2)=\\frac{\\sqrt{x+2}}{2}\\). The angle-bisector length formula gives \\(AA_1=\\frac{2(AB)(AC)\\cos(\\angle BAC/2)}{AB+AC}=\\frac{s x\\sqrt{x+2}}{x+1}\\). Thus \\(AA_1=2CC_1\\) yields, after squaring, \\(x^4+3x^3-x^2-8x-4=(x+2)^2(x^2-x-1)=0\\). Since \\(0<x<2\\), this gives \\(x=\\varphi=(1+\\sqrt5)/2\\). Also \\(x=2\\sin(\\theta/2)\\), hence \\(\\sin(\\theta/2)=\\varphi/2=\\cos(\\pi/5)=\\sin(3\\pi/10)\\). As \\(0<\\theta/2<\\pi/2\\), we get \\(\\theta=3\\pi/5=108^\\circ\\).",
+      "answer": "\\(108^\\circ\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives 108°, the same angle measure as the reference."
+      }
+    }
+  ]
+}

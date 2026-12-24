@@ -1,0 +1,45 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Note that 11+6\\sqrt2=(3+\\sqrt2)^2 since 9+2+6\\sqrt2=11+6\\sqrt2. Similarly 11-6\\sqrt2=(3-\\sqrt2)^2. Since 3>\\sqrt2, both roots are positive: \\sqrt{11+6\\sqrt2}+\\sqrt{11-6\\sqrt2}=(3+\\sqrt2)+(3-\\sqrt2)=6.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are 6, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "Case a=1: the equation becomes 0=0, so every x is a solution, including integers. Hence a=1 works.\n\nCase a≠1: divide by (a-1) to get x(a-1)=a+4, so x=(a+4)/(a-1)=1+5/(a-1). This is an integer exactly when (a-1) divides 5, so a-1∈{±1,±5}, giving a∈{2,0,6,-4}. The corresponding solutions are x=6, -4, 2, 0.\n\nTogether with a=1, the values are a=-4, 0, 1, 2, 6.",
+      "answer": "a\\in\\{-4,\\,0,\\,1,\\,2,\\,6\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference lists the values -4, 0, 1, 2, 6, and the student's answer is the set {-4, 0, 1, 2, 6}, which has the same elements. Only the notation differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "Add and subtract x^2: x^5+x+1 = (x^5-x^2) + (x^2+x+1) = x^2(x^3-1) + (x^2+x+1) = x^2(x-1)(x^2+x+1) + (x^2+x+1) = (x^2+x+1)(x^3-x^2+1). Check: (x^2+x+1)(x^3-x^2+1) = x^5 - x^4 + x^2 + x^4 - x^3 + x + x^3 - x^2 + 1 = x^5+x+1. The factor x^3-x^2+1 has no rational roots (±1 give 1 and -1... x=1: 1, x=-1: -1), so it is irreducible over the integers/rationals, and x^2+x+1 is irreducible over the reals.",
+      "answer": "(x^2+x+1)(x^3-x^2+1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer (x^2+x+1)(x^3-x^2+1) is identical to the reference factorization; only the LaTeX formatting differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Let \\angle A=\\angle B=\\alpha, so \\angle C=180^\\circ-2\\alpha. The median CC_1 is also the altitude, so CC_1=AC\\sin\\alpha and AB=2AC\\cos\\alpha. In triangle AA_1B, \\angle A_1AB=\\alpha/2, \\angle B=\\alpha, and \\angle AA_1B=180^\\circ-3\\alpha/2. By the law of sines, AA_1=AB\\sin\\alpha/\\sin(3\\alpha/2)=2AC\\sin\\alpha\\cos\\alpha/\\sin(3\\alpha/2). The condition AA_1=2CC_1 gives \\cos\\alpha=\\sin(3\\alpha/2), that is \\sin(90^\\circ-\\alpha)=\\sin(3\\alpha/2). Then either 90^\\circ-\\alpha=3\\alpha/2, giving \\alpha=36^\\circ, or 90^\\circ-\\alpha=180^\\circ-3\\alpha/2, giving \\alpha=180^\\circ, which is impossible. Hence \\alpha=36^\\circ and \\angle ACB=180^\\circ-72^\\circ=108^\\circ.",
+      "answer": "108^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states that angle ACB equals 108 degrees, and the student's answer of 108° gives the same value. The only difference is that the student omits the angle label, which does not change the meaning."
+      }
+    }
+  ]
+}

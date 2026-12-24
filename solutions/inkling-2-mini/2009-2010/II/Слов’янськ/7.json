@@ -1,0 +1,35 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#1",
+      "solution": "Нехай ціна минулою зимою дорівнює p. Після літнього зниження на 10% вона стала 0{,}9p. Підвищення взимку на 10% дало 1{,}1\\cdot(0{,}9p)=0{,}99p. Отже, ця зима коштує 0{,}99 від минулої ціни, тобто нижче на (1-0{,}99)\\cdot100%=1%.",
+      "answer": "на 1% нижча (99% від минулої)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference says the price decreased by 1%; student says it is 1% lower, i.e. 99% of the previous price. These are equivalent statements about the same change in price."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#4",
+      "solution": "From 7a-bc=105 we get bc=7(a-15), so a>15 and 7 divides bc; hence b=7 or c=7. If b=7, then c=a-15. The primes a and c differ by the odd number 15, so one of them is even; since a>15, c=2 and a=17. If c=7, similarly b=2 and a=17. Both triples satisfy 7*17-14=105.",
+      "answer": "{(17,2,7),(17,7,2)}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same two ordered triples: (17,7,2) and (17,2,7); only the coordinate separator style differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#5",
+      "solution": "Let the six-digit number be N=1000q+r, where q is its first three digits and r is the last three digits (written with leading zeros). Then 100\\le q\\le999 and r must be divisible by 8. The digit sum is s(q)+s(r). For q, the maximum is 27 at q=999, and the minimum is 1 at q=100. For r (0\\le r\\le999, 8|r), using 4h+2t+u\\equiv0\\pmod8 for r=100h+10t+u gives a maximum digit sum of 24, attained uniquely at r=888; the minimum is 0 at r=000. Hence min total =1+0=1 (N=100000) and max total =27+24=51 (N=999888).",
+      "answer": "min=1,\\quad max=51",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two values in the same roles: 1 as the minimum and 51 as the maximum. Formatting differs (semicolon list vs labeled min/max), but the mathematical content is identical."
+      }
+    }
+  ]
+}

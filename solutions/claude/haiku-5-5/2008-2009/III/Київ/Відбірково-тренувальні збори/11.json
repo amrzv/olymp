@@ -1,0 +1,75 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#1.2",
+      "solution": "Answer: yes, such a function exists. Set g(n)=f(n)-2n. The equation becomes f(g(n))=2f(n)+n. Put m=g(n). Then f(m)-2m=2f(n)+n-2f(n)+4n=5n, so g(m)=5n, i.e. g(g(n))=5n for all n. Conversely, if g:Z→Z satisfies g(g(n))=5n, define f(n)=g(n)+2n. Then f(g(n))=g(g(n))+2g(n)=5n+2g(n), and 2f(n)+n=2g(n)+4n+n=2g(n)+5n, so the original equation holds. Thus the problem reduces to finding g:Z→Z with g∘g=5·id. Define g(0)=0. For n≠0 write n=5^k u with 5∤u. If u≡1 or 2 (mod 5), set g(n)=5^k(u+2); if u≡3 or 4 (mod 5), set g(n)=5^{k+1}(u-2). Check: in the first case u+2≡3 or 4 (mod 5) is a non-multiple of 5 with the same power 5^k, so g(g(n))=5^{k+1}((u+2)-2)=5^{k+1}u=5n. In the second case u-2≡1 or 2 (mod 5), so g(n)=5^{k+1}(u-2) has 5-adic unit part u-2 and exponent k+1, and g(g(n))=5^{k+1}((u-2)+2)=5^{k+1}u=5n. Also g(0)=0=5·0. Hence g∘g=5·id, and f(n)=g(n)+2n works. Explicitly, f(0)=0; for n=5^k u with 5∤u, f(n)=5^k(3u+2) when u≡1,2 (mod 5), and f(n)=5^k(7u-10) when u≡3,4 (mod 5). Numerical checks: f(1)=5, f(3)=11, f(5)=25, f(2)=8, f(4)=18, f(-1)=-17, f(-15)=-35; each satisfies f(f(n)-2n)=2f(n)+n.",
+      "answer": "Yes, such a function exists, for example f(0)=0 and for n=5^k u with 5∤u: f(n)=5^k(3u+2) if u≡1,2 (mod 5), and f(n)=5^k(7u-10) if u≡3,4 (mod 5).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say 'Yes, such a function exists' and each gives an explicit construction. The witness functions differ, but the reference asks only for existence, so the final result is the same. The student's construction could not be checked without the problem statement."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.2",
+      "solution": "Notation: s = x+y+z, p = x^2+y^2+z^2, q = xy+yz+zx. Then s^2 = p + 2q.\n\nStep 1: Expand the sum. Each term is (1+x+y)^2 = 1 + (x+y)^2 + 2(x+y). Summing cyclically, the sum of (x+y)^2 over the three terms is 2p + 2q, and the sum of 2(x+y) is 4s. Hence S := (1+x+y)^2 + (1+y+z)^2 + (1+z+x)^2 = 3 + 2p + 2q + 4s.\n\nStep 2: Consequences of xyz ≥ 1. By AM-GM, s ≥ 3(xyz)^{1/3} ≥ 3 and q ≥ 3(xyz)^{2/3} ≥ 3. Also p ≥ s^2/3 ≥ 3 (by QM-AM / Cauchy-Schwarz, since s ≥ 3). Equality in s ≥ 3 requires x=y=z and xyz=1, i.e. x=y=z=1.\n\nStep 3: Left inequality. S ≥ 27 is equivalent to p + q + 2s ≥ 12. Using p ≥ 3, q ≥ 3, s ≥ 3, we get p + q + 2s ≥ 3 + 3 + 6 = 12. Hence S ≥ 27.\n\nStep 4: Right inequality. Since 3(x+y+z)^2 = 3p + 6q, the inequality S ≤ 3s^2 is equivalent to 3 + 2p + 2q + 4s ≤ 3p + 6q, i.e. p + 4q ≥ 4s + 3. Using p = s^2 - 2q, this becomes s^2 + 2q - 4s - 3 ≥ 0. Since q ≥ 3, we have 2q ≥ 6, so s^2 + 2q - 4s - 3 ≥ s^2 - 4s + 3 = (s-1)(s-3). Since s ≥ 3, (s-1)(s-3) ≥ 0. Hence S ≤ 3s^2.\n\nStep 5: Equality cases. For the left inequality, equality requires p = 3, q = 3, s = 3, which forces x=y=z=1 (since s = 3 with xyz ≥ 1 forces x=y=z=1 by AM-GM equality). Check: at x=y=z=1, S = 3·9 = 27 and 3s^2 = 27, so both sides are equal. For the right inequality, equality requires q = 3 and s = 3 (or s=1 or s=3 from (s-1)(s-3)=0, but s ≥ 3 gives s=3), again forcing x=y=z=1. Therefore equality holds in the whole chain only at x=y=z=1, where both the left side and the right side equal 27.",
+      "answer": "Equality holds only at x = y = z = 1 (where both 27 ≤ S and S ≤ 3(x+y+z)^2 become 27 = 27).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that equality holds exactly when x = y = z = 1. The student's parenthetical remark about 27 = 27 is consistent with this and does not change the result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.3",
+      "solution": "Answer: exactly the n with 3 does not divide n. Impossibility for n divisible by 3: if n=3k, split the table into k^2 disjoint 3x3 squares. Each has negative sum, so the total is negative, contradicting positivity. Constructions for n not divisible by 3: let the table have every row equal to a sequence a_1,...,a_n, with a_j periodic of period 3 and (a_1,a_2,a_3) chosen with a_1+a_2+a_3=-1. Every 3 consecutive a's sum to -1, so every 3x3 square sums to 3(-1)=-3<0. If n=3k+1, take (a_1,a_2,a_3)=(k+1,-1,-(k+2)); the row sum is k(-1)+a_1=1. If n=3k+2, take (a_1,a_2,a_3)=(k+1,0,-(k+2)); the row sum is k(-1)+(a_1+a_2)=1. In both cases the total is n·1=n>0. For n=1,2 there are no 3x3 squares, so the condition holds vacuously and the same table with positive total works.",
+      "answer": "All positive integers n with 3 \\nmid n, i.e. n \\not\\equiv 0 \\pmod 3.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says all n not divisible by 3 ('Усі n, які не кратні 3'); the student says all positive integers n with 3 does not divide n, i.e. n not congruent to 0 mod 3. These denote the same set, with the student only making explicit that n is a positive integer, which is the implicit domain of the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.4",
+      "solution": "Write e_n(p)=v_p(a_n). The recurrence becomes e_n=|e_{n-1}-e_{n-2}| for every prime p. Three facts drive the solution. (i) Mod 2, e_n ≡ e_{n-1}+e_{n-2}, so the parity pattern is either identically even or has exactly one even term in every three consecutive indices. (ii) gcd(e_{n-1},e_n) is invariant in n. (iii) If e_k=0, then e_{k+j}=e_{k-1} for j≢0 (mod 3) and e_{k+j}=0 for j≡0 (mod 3). Since 560=2^4·5·7 and 1600=2^6·5^2, and 1600−560≡2 (mod 3), 2007≡0 (mod 3). Let s=e_{559}(p).\n\nPrimes p∉{2,5,7}: e_{560}=e_{1600}=0. By (iii), e_{1600}=s=0, so all exponents from 559 on vanish and e_{2007}(p)=0.\n\nPrime 7: e_{560}=1, e_{1600}=0. Let x=e_{559}. Parity forces x even (otherwise the zero of the parity pattern falls at residue 0 and not 1, contradicting e_{1600}=0). For even x the pattern e_{560+3k}=1, e_{561+3k}=x-1-2k, e_{562+3k}=x-2-2k holds until values reach {0,1}. Stabilization gives zeros only at residue 1 (mod 3), so e_{1600}=0 holds and e_{2007}=1.\n\nPrime 5: e_{560}=1, e_{1600}=2. Here x=e_{559} must be even, and the value 2 at index 1600=562+3·346 comes from the pattern with e_{562+3k}=x-2-2k, so x-694=2 gives x=696. Then the stable zeros sit at residue 1 mod 3, so e_{2007}=1.\n\nPrime 2: e_{560}=4 and e_{1600}=6 are both even, so by (i) all exponents are even. Halving, f_n=e_n/2 satisfies the same recurrence with f_{560}=2, f_{1600}=3, and gcd(f_{559},2)=1, so f_{559} is odd. The pattern f_{560+3k}=2, f_{561+3k}=x-2-4k, f_{562+3k}=x-4-4k (x=f_{559}) with f_{1600}=x-1388=3 gives x=1391. Then f_{1601}=2, f_{1602}=1, f_{1603}=1, f_{1604}=0, with zeros at residue 2 mod 3 afterward. Since 2007≡1 (mod 3) relative to 1604, f_{2007}=1, so e_{2007}(2)=2.\n\nHence a_{2007}=2^2·5·7=140.",
+      "answer": "a_{2007}=140 (the only possible value)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a_{2007} equals 140; the student's added note '(the only possible value)' is consistent with the reference, which gives the single value 140."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#3.2",
+      "solution": "Let M=(1+a^2)(1+b^2), N=(1+a)(1+b), u=ab, and Q=(1+a)(1+b)(1+c)>0. The claim is equivalent to Phi(c)=2M(1+c^2)-N(1+uc)(1+c)>=0. Expanding gives Phi(c)=A c^2 - B c + C with A=2M-Nu, B=N(1+u), C=2M-N. Step 1: 2M-(1+u)N = E, where E = 1+2a^2+2b^2+a^2b^2-a-b-2ab-a^2b-ab^2 = S/2+(a-b)^2 and S=(1+a^2)(b-1)^2+(1+b^2)(a-1)^2. Hence 2M=N(1+u)+E, so A=N+E>0, C=Nu+E>=0, and B^2-4AC = N^2(1-u)^2 - 8EM. Step 2: (1+a)^2<=2(1+a^2) and (1+b)^2<=2(1+b^2) give N^2(1-u)^2 <= 4M(1-ab)^2. Also S-(1-ab)^2=(a-1)^2(b-1)^2+(a-b)^2>=0, so 4M(1-ab)^2 <= 4MS <= 8ME (since E>=S/2). Thus B^2<=4AC, and Phi(c)=A(c-B/(2A))^2+(4AC-B^2)/(4A)>=0 for all real c. Therefore 2(1+a^2)(1+b^2)(1+c^2) >= (1+abc)(1+a)(1+b)(1+c), which divided by 2Q gives the inequality. Equality requires 4AC=B^2, which forces S=(1-ab)^2 and a=b, hence (a-1)(b-1)=0 with a=b, so a=b=1. Then Phi(c)=4(c-1)^2, so c=1. Check: at a=b=c=1 both sides equal 1.",
+      "answer": "The inequality holds for all nonnegative a, b, c. Equality holds only when a = b = c = 1.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer only states the equality case a=b=c=1. The student's answer states the same equality case but additionally claims the inequality holds for all nonnegative a, b, c, which is an extra claim not present in the reference. Since the question's answer is about the equality condition, the core result matches, but the added claim cannot be verified from the reference and changes the stated content, so the answers are not clearly the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.2",
+      "solution": "Denote the equation by P(x,y): f(x+y)f(f(x)-y) = xf(x) - yf(y). Three special substitutions are used throughout. P(x,0) gives f(x)(f(f(x))-x)=0. P(0,y) gives f(y)(f(-y)+y)=0. P(x,-x) gives f(0)f(f(x)+x) = x(f(x)+f(-x)). Let c=f(0). P(0,0) gives c f(c)=0.\n\nCase A: c≠0. Then f(c)=0. For any x, P(x,f(x)) gives c·f(x+f(x)) = f(x)(x-f(f(x))), which equals 0 by P(x,0). Hence f(x+f(x))=0, so P(x,-x) gives c·f(f(x)+x)=0 and therefore x(f(x)+f(-x))=0. So f(-x)=-f(x) for all x. Then P(0,y) reads -f(y)^2 = -y f(y), so f(y)∈{0,y} for every y. Suppose a≠0 with f(a)=a. Apply P(a,c): f(a+c)f(a-c) = a f(a) - c f(c) = a^2. If a≠±c, then a±c≠0, so f(a+c)∈{0,a+c} and f(a-c)∈{0,a-c}; their product lies in {0,a^2-c^2}, which is not a^2 since c≠0. If a=±c, then f(a)=0 because f(±c)=-f(c)=0, contradicting f(a)=a≠0. Hence f(x)=0 for all x≠0, and f(0)=c. Conversely, for any c∈ℝ the function f(0)=c, f(x)=0 for x≠0 satisfies the equation: if x+y≠0 the left side is 0 because f(x+y)=0; if x+y=0 then the left side is c·f(f(x)+x), and f(f(x)+x)=0 (for x≠0 we have f(x)+x=x≠0, and for x=0 we have f(c)=0). The right side is xf(x)-yf(y)=0 in all cases, since xf(x)=0 for every x.\n\nCase B: c=0. Then P(x,-x) gives x(f(x)+f(-x))=0, so f is odd. P(0,y) becomes -f(y)^2=-yf(y), so f(y)∈{0,y} for all y. Suppose f(a)=0 for some a≠0. Take any y with f(y)≠0; then f(y)=y≠0, f(-y)=-y, and P(a,y) gives f(a+y)(-y) = a f(a) - y f(y) = -y^2, so f(a+y)=y. But f(a+y)∈{0,a+y}: if a+y=0 this value is f(0)=0≠y, and otherwise y=a+y forces a=0, a contradiction. So no such y exists, meaning f≡0. Otherwise f(x)=x for every x≠0, and with f(0)=0 this gives f(x)=x. This function works: (x+y)f(x-y)=(x+y)(x-y)=x^2-y^2=xf(x)-yf(y).\n\nCombining the cases, the solutions are f(x)=x, and f(x)=0 for x≠0 with f(0) equal to an arbitrary real constant (which includes the zero function).",
+      "answer": "f(x)=x for all x∈ℝ; and f(x)=0 for all x≠0 with f(0)=c, where c∈ℝ is arbitrary (the zero function is the case c=0).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference: f(x)=x, or f(0)=a arbitrary real and f(x)=0 for x≠0. Student: f(x)=x, or f(0)=c arbitrary real and f(x)=0 for x≠0. These are the same two families of solutions with the same parameter description; the zero function is included in the second family in both."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.3",
+      "solution": "Interpretation: the expression is taken as $1324+279m+5^n$, since $n$ appears in the problem but nowhere in the expression otherwise. We need the least $k\\ge 2$ such that $1324+279m+5^n=x^k$ for some natural $m,n,x$.\\n\\nReduction mod $279=9\\cdot 31$: since $1324\\equiv 208 \\pmod{279}$, the condition becomes $x^k\\equiv 208+5^n \\pmod{279}$, and $m$ can be chosen to make the value large and in the correct class.\\n\\nMod 9: $5$ has order 6, and $208\\equiv 1$. Mod 31: $5^3\\equiv 1$, and $208\\equiv 22$. Both residues depend only on $n \\bmod 6$. The pairs $(a,b)=(208+5^n \\bmod 9,\\ 208+5^n \\bmod 31)$ are:\\n$n\\equiv0:(2,23)$; $n\\equiv1:(6,27)$; $n\\equiv2:(8,16)$; $n\\equiv3:(0,23)$; $n\\equiv4:(5,27)$; $n\\equiv5:(3,16)$.\\n\\nFor $k=2$: $x^2\\equiv b\\pmod{31}$ requires $b$ to be a quadratic residue, and $23,27$ are not, so only $b=16$ remains, giving $(8,16)$ or $(3,16)$. Mod 9, the squares of units are $\\{1,4,7\\}$, so $8$ is not a square. Also $3$ cannot be $x^2 \\bmod 9$, since if $3\\mid x$ then $9\\mid x^2$, and if $3\\nmid x$ then $x^2$ is a unit. Hence $k=2$ is impossible.\\n\\nFor $k=3$: take $n=2$, so $5^2=25$ and $(a,b)=(8,16)$. Cubes mod 31: $8^3=512\\equiv16$. Cubes mod 9 include $2^3=8$. Solve $x\\equiv 8 \\pmod{31}$, $x\\equiv 2 \\pmod 9$, which gives $x=101$, and indeed $101^3=1030301$. Then $m=(1030301-1324-25)/279=3688$, an integer, and $1324+279\\cdot 3688+5^2=1030301=101^3$.\\n\\nThus the smallest such $k$ is $3$.",
+      "answer": "k=3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state k = 3, which is the same mathematical result; only formatting differs (spacing)."
+      }
+    }
+  ]
+}

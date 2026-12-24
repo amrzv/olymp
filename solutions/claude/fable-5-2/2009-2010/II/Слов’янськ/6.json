@@ -1,0 +1,45 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "15% від числа 240: $0{,}15\\cdot 240 = 36$.\n\nНехай $x$ — число, 75% якого дорівнює 27. Тоді $0{,}75x = 27$, звідки $x = 27 : \\frac{3}{4} = 27\\cdot\\frac{4}{3} = 36$.\n\nОтже, обидві величини дорівнюють 36, тобто жодна з них не більша — вони рівні.",
+      "answer": "Вони рівні: обидва числа дорівнюють $36$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the two numbers are equal. The student additionally gives the common value 36, which cannot be checked from the reference alone but does not contradict it."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "Нехай у книзі x сторінок.\n\nПерший день: прочитано 0.2x + 16, залишилось 0.8x − 16.\n\nДругий день: прочитано 0.3(0.8x − 16) + 20, залишилось R = 0.7(0.8x − 16) − 20.\n\nТретій день: прочитано 0.75R і останні 30 сторінок, тобто 0.25R = 30, звідки R = 120.\n\nТоді 0.7(0.8x − 16) − 20 = 120, отже 0.8x − 16 = 200, 0.8x = 216, x = 270.\n\nПеревірка: 1-й день: 54 + 16 = 70, залишок 200; 2-й день: 60 + 20 = 80, залишок 120; 3-й день: 90 + 30 = 120. Разом 70 + 80 + 120 = 270.\n\nВідповідь: 270 сторінок.",
+      "answer": "270",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the value 270; the reference only adds the unit 'pages' (сторінок), which is a formatting difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "143 m = 14300 cm, so the boy makes 14300 : 65 = 220 steps. Both start from the same point, so their footprints coincide at equal intervals L, where L is the least common multiple of the two step lengths. In particular L = 65k, where k is the (integer) number of the boy's steps between consecutive coincidences.\n\nThere are 20 coincidences. If the starting point is not counted, then 20L ≤ 14300 < 21L, i.e. 220/21 < k ≤ 11, so k = 11. (If the starting point were counted, we would need 19L ≤ 14300 < 20L, i.e. 11 < k ≤ 220/19 < 12, which is impossible.) Hence L = 14300 : 20 = 715 cm = 5·11·13, and the boy makes 11 steps between consecutive coincidences.\n\nLet the girl's step be d cm, taken (as the problem intends) to be a whole number of centimetres. Then lcm(65, d) = 715, so d divides 715, and since 65 = 5·13 has no factor 11, d must be divisible by 11. Thus d ∈ {11, 55, 143, 715}. A human step cannot be 11 cm, 143 cm or 715 cm long, so d = 55 cm.\n\nCheck: lcm(65, 55) = 715; between coincidences the girl makes 13 steps and the boy 11, and 14300 : 715 = 20 coincidences.\n\nAnswer: the girl's step is 55 cm.",
+      "answer": "55 см",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives two possible values (11 cm or 55 cm), while the student gives only 55 cm, missing the 11 cm case."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "Сторінки 1–9 потребують 9·1 = 9 цифр, сторінки 10–99 потребують 90·2 = 180 цифр, сторінки 100–999 потребують 900·3 = 2700 цифр. Разом на перші 999 сторінок іде 9 + 180 + 2700 = 2889 цифр, що менше за 3389, тож є ще чотирицифрові номери. Якби були використані всі чотирицифрові номери, цифр було б 2889 + 9000·4 > 3389, тому п'ятицифрових номерів немає. Залишок 3389 − 2889 = 500 цифр припадає на чотирицифрові номери, тобто на 500 : 4 = 125 сторінок. Отже, у роботі 999 + 125 = 1124 сторінки.",
+      "answer": "1124",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the value 1124; the reference merely adds the unit 'pages' (сторінок), which is not a substantive difference."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/11.md#1",
+      "solution": "From the first equation, z=-x-y. Substituting into the second equation yields the homogeneous quadratic equation a x^2 + a x y + y^2=0. The associated quadratic form has matrix with determinant a(4-a)/4. This form is positive definite (hence vanishes only at (x,y)=(0,0)) precisely when 0<a<4. In that case the only solution of the system is (x,y,z)=(0,0,0). For all other real a the quadratic equation admits a line of nontrivial solutions, so the original system has infinitely many solutions.",
+      "answer": "0<a<4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the open interval of real numbers strictly between 0 and 4: a ∈ (0,4) is identical to 0 < a < 4."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#2",
+      "solution": "The map \\(f(x)=48/x\\) is a fixed-point-free involution of \\(M\\), and thus induces an involution of the set of all 4-element subsets via \\(S\\mapsto f(S)\\). For every such subset one has \\(\\operatorname{prod}(f(S))=48^4/\\operatorname{prod}(S)\\).\\n\\nSince \\(48^2=2304>2009\\), it follows that \\(48^4>2009^2\\). Consequently no pair of subsets \\(\\{S,f(S)\\}\\) can satisfy both \\(\\operatorname{prod}(S)<2009\\) and \\(\\operatorname{prod}(f(S))<2009\\). (No product equals 2009 either, because every element of \\(M\\) is of the form \\(2^a3^b\\).)\\n\\nThe subsets fixed by the involution are precisely the \\(\\binom{5}{2}=10\\) subsets that are unions of two pairs \\(\\{x,48/x\\}\\); each has product \\(2304>2009\\). The remaining 200 subsets form 100 pairs \\(\\{S,f(S)\\}\\) with \\(S\\ne f(S)\\). Each of these pairs contains at most one subset whose product is less than 2009. Hence there are at most 100 subsets with product less than 2009, so at least \\(210-100=110\\) subsets with product greater than 2009. In particular, the subsets with product greater than 2009 are strictly more numerous.",
+      "answer": "more with product > 2009",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that there are more sets whose element product is greater than 2009; the English phrasing is an equivalent paraphrase of the Ukrainian reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#4",
+      "solution": "The zero polynomial satisfies the required condition, as both sides of the equality are identically zero.\n\nNow suppose P is a non-zero polynomial of degree n\\ge0 with leading coefficient a\\neq0. The equation Z^2-2T^2=-17 admits the solution (Z,T)=(9,7). Using the fundamental unit 3+2\\sqrt{2} of \\mathbb{Z}[\\sqrt{2}], define sequences of positive integers by\n\\[z_k+t_k\\sqrt{2}=(9+7\\sqrt{2})(3+2\\sqrt{2})^k,\\qquad k=0,1,2,\\dots.\\]\nThese sequences are strictly increasing and satisfy z_k^2-2t_k^2=-17, so z_k\\sim t_k\\sqrt{2}.\n\nThe quadruples (x,y,z,t)=(1,4,z_k,t_k) then obey\n\\[1^2+4^2+z_k^2=2t_k^2.\\]\nFor every k\\ge0 the four numbers are pairwise distinct (the sequences increase and z_k/t_k\\to\\sqrt{2}\\neq1) and \\gcd(1,4,z_k,t_k)=1. Thus each such quadruple is admissible, which forces\n\\[2P(t_k)+2P(s_k)=P(2t_k^2),\\]\nwhere s_k=4+5z_k\\sim5\\sqrt{2}\\,t_k.\n\nIf n=0 then P\\equiv a, so the equality becomes 4a=a, hence a=0, a contradiction. If n\\ge1 divide the equality by t_k^{2n}. The right-hand side tends to a\\cdot2^n while the left-hand side tends to 0 (since both t_k and s_k are O(t_k)). This again forces a=0, a contradiction.\n\nConsequently the only polynomial satisfying the condition for all admissible quadruples is the zero polynomial.",
+      "answer": "P(x)=0",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference lists three solutions, P(x)=x, P(x)=0 and P(x)=-2, while the student only gives P(x)=0 and therefore misses two of the solutions."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#5",
+      "solution": "Consider the system over the real numbers. The equations may be rewritten equivalently as (x-1)(x^2 + x + 1) = (y-1)(2y^2 + 2y + 3) and the cyclic permutations thereof. Define p(t) = t^2 + t + 1 and q(t) = 2t^2 + 2t + 3. These satisfy p(t) > 0, q(t) > 0 and p(t) < q(t)/2 for every real t. Consequently the system is equivalent to (x-1)p(x) = (y-1)q(y), (y-1)p(y) = (z-1)q(z) and (z-1)p(z) = (x-1)q(x). Suppose x, y and z are all different from 1. Then multiplying the three relations gives (x-1)(y-1)(z-1) p(x)p(y)p(z) = (x-1)(y-1)(z-1) q(x)q(y)q(z). Dividing by the nonzero factor (x-1)(y-1)(z-1) yields p(x)p(y)p(z) = q(x)q(y)q(z). This is impossible, since the former product is strictly smaller than one-eighth of the latter and hence strictly smaller than the latter. Therefore at least one variable equals 1. If x = 1, the third relation forces z = 1 and the second then forces y = 1. Analogous arguments apply if y = 1 or if z = 1, so in all cases one obtains x = y = z = 1. Direct substitution verifies that this triple satisfies the original equations. Thus the only real solution is x = y = z = 1.",
+      "answer": "(x, y, z) = (1, 1, 1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assert that x, y, and z are each equal to 1; the tuple notation is equivalent to the chained equality."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#6",
+      "solution": "The equation implies that for all integers \\( n \\) and all nonnegative integers \\( k \\), the equality \\( f(nk) + f(n(k+2)) = 2f(n(k+1)) \\) holds, so \\( (f(nk))_{k \\geq 0} \\) is an arithmetic sequence. Thus, taking \\( n = 1 \\), there are integers \\( a, b \\) with \\( b = f(0) \\), \\( a = f(1) - f(0) \\), such that \\( f(m) = b + am \\) for every integer \\( m \\geq 0 \\). Taking \\( n = -1 \\), there is an integer \\( d = f(-1) - f(0) \\) such that \\( f(-m) = b + dm \\) for every integer \\( m \\geq 0 \\). Letting \\( c = -d \\), it follows that \\( f(x) = b + cx \\) for every integer \\( x \\leq 0 \\). Hence all solutions are of this form for some \\( a, b, c \\in \\mathbb{Z} \\). Conversely, for any integers \\( a, b, c \\), the function defined by \\( f(n) = b + an \\) when \\( n \\geq 0 \\) and \\( f(n) = b + cn \\) when \\( n \\leq 0 \\) satisfies the original equation: when \\( n \\geq 0 \\) all relevant arguments are nonnegative and the values form an arithmetic progression with difference \\( an \\); when \\( n < 0 \\) all relevant arguments are nonpositive and the values form an arithmetic progression with difference \\( cn \\); when \\( n = 0 \\) both sides equal \\( 2f(0) \\). This completes the classification.",
+      "answer": "All such functions are those satisfying \\( f(n) = an + b \\) for \\( n \\geq 0 \\) and \\( f(n) = cn + b \\) for \\( n \\leq 0 \\), for arbitrary \\( a, b, c \\in \\mathbb{Z} \\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference piecewise definition conditions on an unrelated variable x, covers only positive and negative integers (excluding 0), and thus does not fully specify f. The student defines f on all integers via agreeing expressions on n≥0 and n≤0 (hence f(0)=b). These do not denote the same result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#8",
+      "solution": "The country corresponds to a connected graph G with minimum degree δ(G)≥m that admits no Hamiltonian path; the goal is to determine the minimal possible order n=|V(G)|.\n\nFirst suppose n≤2m+1. Then any two vertices u,v satisfy deg(u)+deg(v)≥2m≥n-1. In particular the inequality holds for every pair of non-adjacent vertices. Adding a new vertex adjacent to all vertices of G produces a graph G' on n+1 vertices in which every pair of non-adjacent vertices has degree sum at least n+1. Ore's theorem therefore guarantees that G' is Hamiltonian, and deleting the extra vertex from a Hamiltonian cycle of G' yields a Hamiltonian path in G. Consequently no graph of order at most 2m+1 with minimum degree m can fail to be traceable.\n\nThe bound is realized by the complete bipartite graph K_{m,m+2}. This graph has order 2m+2 and minimum degree m, and it is connected. It admits no Hamiltonian path: in any path the two colour classes can differ in size by at most 1, yet the bipartition sizes already differ by 2. Thus the minimal possible number of cities is exactly 2m+2.",
+      "answer": "2m+2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same expression 2m+2; the reference's extra solution text is not part of the final answer being compared."
+      }
+    }
+  ]
+}

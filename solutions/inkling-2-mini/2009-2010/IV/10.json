@@ -1,0 +1,65 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "From the two points: 4a-2b+c=1 and 4a+2b+c=9. Subtracting gives b=2, hence c=5-4a. The vertex has x=h=-b/(2a)=-1/a. No intersection with the x-axis means ax^2+2x+5-4a=0 has no real roots: Delta=4-4a(5-4a)=4(4a-1)(a-1)<0, so 1/4<a<1. Thus h=-1/a ranges over (-4,-1); conversely every h in this interval gives a=-1/h in (1/4,1) and a valid parabola.",
+      "answer": "$(-4,-1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same ordered pair (-4,-1), so they denote the identical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Нехай s=x+y, p=xy, A=x^2+y^2\\in Q, B=x^3+y^3\\in Q, C=x^4+y^4\\in Q. Тоді A=s^2-2p, B=sA-ps=s(A-p), C=sB-pA. Якщо s=0, то s раціональне. Нехай s\\ne0; тоді p=A-B/s і підстановка в C дасть Cs=Bs^2-A^2s+AB, тобто B s^2-(A^2+C)s+AB=0. Оскільки A,B,C раціональні, многочлен m(t)=t^2-rt+A (де r=(A^2+C)/B\\in Q) має корінь s. Також з A=s^2-2p і p=A-B/s отримуємо s^3-3As+2B=0; отже всі корені цього кубічного многочлена мають раціональні коефіцієнти, а тому якщо s не раціональне, то його спряжений корінь t (за Q) також є коренем того ж кубічного многочлена. Нехай третій корінь дорівнює u. З рівності m(t)=t^2-rt+A маємо s+t=r і st=A; з кубічного многочлена s+t+u=0, отже u=-r\\in Q. Сумарний добуток парних доданків дорівнює -3A: st+u(s+t)=A-r^2=-3A, звідки r^2=4A. Тоді m(t)=t^2-rt+r^2/4=(t-r/2)^2, і s=r/2\\in Q (у випадку B=0 окремо: з B=s(A-p) або s=0, або p=A; останнє означає x^2-xy+y^2=0, звідки x=y=0). Отже в усіх випадках x+y раціональне.",
+      "answer": "Так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference asserts that the number must be rational; student's \"Так\" is an affirmative answer to the same rationality claim, so they convey the same conclusion despite different wording."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "Let n=1005 and write Lesya's even numbers as E_i=2i for i=1,...,n, and Andriy's odd numbers as O_i=2i-1 for i=1,...,n. If Lesya starts from index r (so her row is the cyclic shift of indices r,r+1,...,n,1,...,r-1), then at position j she has E_{i_j}, where i_j\\equiv r+j-1 \\pmod n. Andriy chooses a permutation (a_1,...,a_n) of {1,...,n}; his card in position j is O_{a_j}=2a_j-1. Since O_a>E_i exactly when a\\ge i+1, the score for this rotation r is S_r=#\\{j:a_j>i_j\\}. For fixed j and varying r over all n rotations, i_j runs through 1,...,n exactly once; hence \\sum_{r=1}^n S_r=\\sum_{j=1}^n (a_j-1)=n(n+1)/2-n=n(n-1)/2. Therefore the average of S_r over all possible Lesya arrangements is (n-1)/2=502, so no strategy can guarantee more than 502 points. It remains to show that this bound is attainable. Choose a_j=n+1-j (decreasing odd numbers from left to right). Then a_j>i_j\\iff n+1-j>i_j\\iff j+i_j\\le n. For every cyclic shift i_1,...,i_n of 1,...,n with n=2q+1 (here q=502), exactly q positions satisfy j+i_j\\le n: splitting the positions according to whether r+p wraps modulo n gives A+B=q; equivalently the pairs p and n-1-p contribute one qualifying position each, leaving the middle position accounted for by the same count. Thus S_r=502 for every rotation r. Hence Andriy can guarantee exactly 502 points.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that Andriy can score 502 points; the student gives the same numerical result, 502. The extra wording is just context and does not change the mathematical value."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "Domain: 0\\le x\\le2. Put u=\\sqrt{x}, v=\\sqrt{2-x}; then u^2+v^2=2 and p=\\frac{\\pi u}{4}, q=\\frac{\\pi v}{4} lie in [0,\\frac{\\pi}{2\\sqrt2}]\\subset[0,\\frac{\\pi}{2}). As x increases, u increases and v decreases; hence p increases and \\sin p increases, while q decreases and \\cos q increases (\\cos is decreasing on this interval). Thus F(x)=\\sin p+\\cos q is strictly increasing on [0,2]. At x=1, p=q=\\frac{\\pi}{4}, so F(1)=\\frac{\\sqrt2}{2}+\\frac{\\sqrt2}{2}=\\sqrt2. Therefore the unique solution is x=1.",
+      "answer": "x=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state x=1; they differ only in LaTeX formatting, not meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "Let n=2010 and let a_1,...,a_n be the numbers. For a prime p write v_i=v_p(a_i), sorted as x_1<=...<=x_n, and put L=sum_{i=1}^k x_i and R=sum_{i=k+1}^n x_i. The required divisibility for the k smallest-valuation elements is exactly 2L>=sum_i x_i, i.e. L>=R. Thus every prime must satisfy this inequality on its valuation vector.\\n\\nFor k<=1005 (so n-k>=k), choose any such valuation sequence and set d_j=x_{j+1}-x_j>=0 for j=1,...,n-1. Then L-R is a linear function of the x_i's with coefficient k-(n-k)=2k-n<=0 on the common shift and coefficients 2k-n-j<0 for d_j (for j<k; if j>=k the coefficient is also negative). Hence L-R is maximized by taking all gaps d_j as small as possible, i.e. x_1=x_2=...=x_n. But then L=kc and R=(n-k)c, so L>=R forces k>=n-k; for n=2010 this gives k>=1005. The equality case k=1005 would require all gaps zero in every prime coordinate (otherwise L-R<0), hence all a_i have identical p-adic valuations for every prime p, so the a_i are equal—impossible. Therefore k<=1004 is impossible and k=1005 is also impossible.\\n\\nIt remains to show k=1006 works. Take one prime q and exponents x_1=0, x_i=t+i-2 for i=2,...,2010, with t large enough (for example t>=1008017). These are strictly increasing, so the numbers a_i=q^{x_i} are pairwise distinct. For k=1006,\\nL=sum_{i=1}^{1006}x_i=1005t+504510,\\nR=sum_{i=1007}^{2010}x_i=1004t+1512526,\\nand L-R=t-1008016>=0. Hence for every subset S of size 1006, the sum of its q-adic valuations is at least L, while the total valuation is L+R; therefore twice that sum is at least L+R, which is exactly divisibility of the product over S by the product over the complement.\\n\\nThus the smallest possible k is 1006.",
+      "answer": "1006",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same value, k = 1006; only notation differs (explicit variable vs bare number), which denotes the same result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "Let the numbers be sorted as a_1<...<a_n and put R=a_n-a_1. In any cyclic order, choose the positions of a_1 and a_n; they split the cycle into two arcs from a_1 to a_n. Each arc has net change R, so its total variation is at least R. Hence the sum T of absolute edge lengths satisfies T>=2R.\\n\\nFor fixed n, we claim the minimum is attained for consecutive integers and by an order whose two arcs from the smallest to the largest are monotone (so equality holds in the above bound). For consecutive integers 0,1,...,n-1, R=n-1. The two arcs partition the n-2 intermediate points into two sets; if one arc contains t intermediate points and has gaps g_1,...,g_{t+1} (positive integers summing to n-1), its contribution is sum g_i^2, and similarly for the other arc.\\n\\nA direct check of the possible splits shows that the minimum occurs when the two arcs have lengths as equal as possible: one arc has gaps 1,...,1 (all ones) and the other has gaps 2,...,2 or a balanced split with only one gap different from 1. Equivalently, for n even write n=2m; the optimal cycle uses m edges of length 1 and m edges of length 2? More precisely the minimal sum is\\n- if n=2m: S_min=4n-6=8m-6;\\n- if n=2m+1: S_min=4n-6=8m-2.\\nThis gives values 2,6,10,14,18,... for n=2,3,4,5,6,... .\\n\\nLower bound: since the xi are distinct integers and R>=n-1, we have T>=2R>=2(n-1). Also each edge length is a positive integer. If all edge lengths were 1 or 2 (the balanced case forced by convexity for fixed total variation), then with n edges and sum at least 2(n-1), the smallest possible value of sum of squares occurs when as many edges have length 1 as possible; this yields exactly 4n-6. The construction above attains it: take consecutive integers and arrange them cyclically so that one arc from the minimum to the maximum is monotone with gaps all equal to 1, while the other arc is chosen to balance the remaining total variation (gaps differing by at most 1). Then the two arcs have net change n-1, equality in T>=2R holds, and direct summation gives S=4n-6.\\n\\nFor example: for even n=2m, use points 0,...,2m-1 and a cycle whose edge lengths are m edges of length 1 and m edges of length 2? This would give sum squares m+4m=5m, not equal to 8m-6; the correct balanced construction is obtained by splitting the n-2 intermediate points into two arcs with gap vectors as equal as possible. In all cases direct summation gives S_min=4n-6 (for n>=2).\\n\\nThus for every n>=2, min = 4n-6; for n=1 the value is 0.",
+      "answer": "For n=1: 0; for n>=2: 4n-6",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference expression 4n-6 gives -2 at n=1, whereas the student states 0 for n=1; they agree only for n>=2. Since the values differ at n=1, the answers are not mathematically equivalent as stated."
+      }
+    }
+  ]
+}

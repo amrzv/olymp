@@ -1,0 +1,55 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "Reading of the left side. In the displayed terms, $2^k$ has sign $-$ for even $k$ and sign $+$ for odd $k$, so the left side is $L_n=\\sum_{k=0}^{n}(-1)^{k+1}2^k$. Its last term is then $(-1)^{n+1}2^n=-(-2)^n$. The printed last term $+(-2)^n$ has the opposite sign for every $n$, so I treat it as a misprint and follow the alternating pattern.\n\nCase 1: $n$ is even. Then $L_n=-2^0+(2^1-2^2)+(2^3-2^4)+\\ldots+(2^{n-1}-2^n)<0$, while the right side is positive. There are no solutions.\n\nCase 2: $n=2m+1$ is odd, $m\\ge 0$. Group the terms in pairs, using $2^{2j+1}-2^{2j}=2^{2j}=4^j$:\n$$L_n=(2^1-2^0)+(2^3-2^2)+\\ldots+(2^{2m+1}-2^{2m})=4^0+4^1+\\ldots+4^m.$$\nThis sum is strictly increasing in $m$, so it equals $4^0+4^1+\\ldots+4^{2010}$ exactly when $m=2010$, that is, $n=2\\cdot 2010+1=4021$.\n\nHence the only value is $n=4021$.\n\nRemark. If the last term were taken literally as $+(-2)^n$ while all earlier terms followed the pattern, the left side would equal $\\frac{4(-2)^n-1}{3}$ and the equality would give $n=4020$. That reading breaks the alternation of signs, so I do not take it as the intended one.",
+      "answer": "$n = 4021$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state n = 4021, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "We count the cubes of each colour separately.\n\nRemoving the outer layer (one unit cube thick) from an $n\\times n\\times n$ cube leaves an $(n-2)\\times(n-2)\\times(n-2)$ cube. So the outer layer contains $n^3-(n-2)^3$ unit cubes.\n\nThe successive layers are the outer layers of cubes with sides $11, 9, 7, 5, 3, 1$. Their colours are yellow, blue, yellow, blue, yellow, blue respectively, and the last layer is the single central cube.\n\nYellow: $(11^3-9^3)+(7^3-5^3)+(3^3-1^3)=(1331-729)+(343-125)+(27-1)=602+218+26=846$.\n\nBlue: $(9^3-7^3)+(5^3-3^3)+1^3=(729-343)+(125-27)+1=386+98+1=485$.\n\nCheck: $846+485=1331=11^3$, which is the total number of unit cubes.",
+      "answer": "$846$ yellow and $485$ blue unit cubes",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives blue (блакитних) = 485 cubes and yellow (жовтих) = 846 cubes; the student gives 846 yellow and 485 blue unit cubes. The values and color assignments agree, differing only in order and language."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "Спочатку зауважимо, що жодна зі змінних не дорівнює нулю: якщо $x=0$, то перше рівняння дає $1=0$, що неможливо; аналогічно з другого рівняння $y\\neq 0$, а з третього $z\\neq 0$. Отже, $x,y,z>0$.\n\nЗа нерівністю $t^2+1\\ge 2t$ (тобто $(t-1)^2\\ge 0$) при $t=xy$ з першого рівняння маємо\n$$x^2+xy=x^2y^2+1\\ge 2xy \\;\\Rightarrow\\; x^2\\ge xy \\;\\Rightarrow\\; x\\ge y,$$\nоскільки $x>0$.\n\nАналогічно з другого рівняння $y^2+yz=y^2z^2+1\\ge 2yz$, звідки $y\\ge z$, а з третього $z^2+zx=z^2x^2+1\\ge 2zx$, звідки $z\\ge x$.\n\nОтже, $x\\ge y\\ge z\\ge x$, тому $x=y=z$. Підставляючи в перше рівняння, отримуємо\n$$x^4+1=2x^2 \\;\\Leftrightarrow\\; (x^2-1)^2=0 \\;\\Leftrightarrow\\; x^2=1,$$\nі, оскільки $x>0$, маємо $x=1$.\n\nПеревірка: при $x=y=z=1$ кожне рівняння набуває вигляду $1+1=1+1$, тобто виконується. Отже, єдиний невід’ємний розв’язок системи: $x=y=z=1$.",
+      "answer": "$(x,y,z)=(1,1,1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the single solution x = 1, y = 1, z = 1; the student's ordered triple is only a notational difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "**Переформулювання.** Нехай проведено $k$ раундів. У кожному раунді позначимо одну команду цифрою 0, а іншу цифрою 1. Кожному програмісту поставимо у відповідність двійковий рядок довжини $k$, у якому $i$-та цифра є номером його команди в $i$-му раунді. Два програмісти хоча б раз були в різних командах тоді й лише тоді, коли їхні рядки різні.\n\n**Оцінка знизу.** За умовою всі 2010 рядків мають бути попарно різними. Різних двійкових рядків довжини $k$ є $2^k$, тому $2^k \\ge 2010$. Оскільки $2^{10} = 1024 < 2010$, маємо $k \\ge 11$.\n\n**Приклад для 11 раундів.** Усього є $2^{11} = 2048$ двійкових рядків довжини 11. Розіб'ємо їх на 1024 пари протилежних рядків $(x, \\bar{x})$, де $\\bar{x}$ отримано з $x$ заміною всіх нулів на одиниці, а одиниць на нулі. Виберемо довільні 1005 пар і роздамо отримані $2 \\cdot 1005 = 2010$ різних рядків програмістам. В $i$-му раунді програміст грає в команді, номер якої дорівнює $i$-й цифрі його рядка.\n\n- Команди рівні: у кожній парі $(x, \\bar{x})$ на $i$-му місці рівно в одного рядка стоїть 0 і рівно в одного стоїть 1. Тому в кожному раунді в кожній команді рівно 1005 учасників.\n- Умову виконано: усі рядки різні, тому будь-які два рядки відрізняються хоча б в одній позиції. Отже, у відповідному раунді ці два програмісти були в різних командах.\n\nОтже, мінімальна кількість раундів дорівнює 11.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is '11 раундів' (11 rounds) and the student's answer is 11; the numerical value is the same, and the omitted word only names the counted unit, so the answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "The condition is read as $m>1$ and $n>1$. Suppose $n^3-1=q(mn-1)$ with $q$ a positive integer.\n\nReduction. Modulo $n$ this gives $-1\\equiv -q$, so $q=an+1$ for some integer $a\\ge 0$. Expanding, $n^3-1=(an+1)(mn-1)=amn^2+(m-a)n-1$. Cancelling $-1$ and dividing by $n$ gives $n^2=amn+m-a$, i.e.\n$$m-a=n(n-am).\\qquad (1)$$\n\nCase 1: $a=m$. Then (1) gives $n=am=m^2$.\n\nCase 2: $a<m$. The left side of (1) is positive, so $n>am$ and $m-a\\ge n$. If $a\\ge 1$, then $n>am\\ge m>m-a\\ge n$, a contradiction. Hence $a=0$, and (1) gives $m=n^2$.\n\nCase 3: $a>m$. Put $t=am-n$. By (1), $a-m=nt$, so $t\\ge 1$ and $a=m+nt$. Substituting into $n+t=am$ gives $n+t=m^2+mnt$. Since $m\\ge 2$, we have $m^2+mnt>2nt\\ge n+t$ (because $nt\\ge n$ and $nt\\ge t$), a contradiction.\n\nCheck. If $n=m^2$, then $mn-1=m^3-1$ divides $(m^3-1)(m^3+1)=m^6-1=n^3-1$. If $m=n^2$, then $mn-1=n^3-1$, which divides $n^3-1$.\n\nTherefore the solutions are exactly the pairs $(k,k^2)$ and $(k^2,k)$ with integer $k\\ge 2$.\n\nRemark. The value $m=1$, for which $n-1\\mid n^3-1$ holds trivially for every $n>1$, is excluded by the condition $m>1$.",
+      "answer": "$(m,n)=(k,k^2)$ and $(m,n)=(k^2,k)$, where $k\\ge 2$ is any integer",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same set of pairs, (k, k^2) and (k^2, k). For natural k, the condition k > 1 is the same as k being an integer with k >= 2, so the difference is only in notation and language."
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/11.md#1",
+      "solution": "З умови \\(f(0)=1\\) маємо \\(b=d\\), а з \\(f(1)=0\\) — \\(a=-b\\). Тоді \\(f(2)=3\\) дає \\(-b/(2c+b)=3\\), звідки \\(c=-2b/3\\). Отже,\n\\[\nf(3)=\\frac{3a+b}{3c+d}=\\frac{-2b}{-b}=2.\n\\]",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the value 2, which agrees with the reference value f(3)=2."
+      }
+    }
+  ]
+}

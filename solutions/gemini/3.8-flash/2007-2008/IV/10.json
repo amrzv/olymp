@@ -1,0 +1,55 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "Використовуючи тотожність $|a + b| + |a - b| = 2\\max(|a|, |b|)$, перепишемо дану умову:\n$$|x + y| + |x - y| = 2\\max(|x|, |y|) = 1 \\iff \\max(|x|, |y|) = \\frac{1}{2}.$$\nЦе означає, що точка $(x, y)$ лежить на межі квадрата $\\left[-\\frac{1}{2}, \\frac{1}{2}\\right] \\times \\left[-\\frac{1}{2}, \\frac{1}{2}\\right]$.\n\nПеретворимо заданий вираз $E$, виділивши повні квадрати:\n$$E = x^2 - 6x + y^2 - 6y = (x - 3)^2 + (y - 3)^2 - 18.$$\nВеличина $(x - 3)^2 + (y - 3)^2$ є квадратом відстані від точки $(x, y)$ до фіксованої точки $P(3, 3)$.\n\nОскільки $-\\frac{1}{2} \\le x, y \\le \\frac{1}{2}$, функція $(t - 3)^2$ на відрізку $\\left[-\\frac{1}{2}, \\frac{1}{2}\\right]$ спадає, тому:\n- її найменше значення досягається при $t = \\frac{1}{2}$ і дорівнює $\\left(\\frac{1}{2} - 3\\right)^2 = \\frac{25}{4}$;\n- її найбільше значення досягається при $t = -\\frac{1}{2}$ і дорівнює $\\left(-\\frac{1}{2} - 3\\right)^2 = \\frac{49}{4}$.\n\nОбидві точки $\\left(\\frac{1}{2}, \\frac{1}{2}\\right)$ та $\\left(-\\frac{1}{2}, -\\frac{1}{2}\\right)$ належать множині точок $\\max(|x|, |y|) = \\frac{1}{2}$. Отже:\n1. Найменше значення виразу:\n$$E_{\\min} = 2 \\cdot \\frac{25}{4} - 18 = \\frac{25}{2} - 18 = -\\frac{11}{2}.$$\n2. Найбільше значення виразу:\n$$E_{\\max} = 2 \\cdot \\frac{49}{4} - 18 = \\frac{49}{2} - 18 = \\frac{13}{2}.$$",
+      "answer": "найменше: $-\\frac{11}{2}$, найбільше: $\\frac{13}{2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student provides the minimum ('найменше') as -11/2 and the maximum ('найбільше') as 13/2, which matches the reference answer."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "Нехай $\\angle BCD = \\angle DAB = 180^\\circ - \\varphi$, де $\\varphi = \\angle ABC = \\angle ADC = 180^\\circ - \\angle BCD$.\n\nОскільки $K$ лежить на продовженні $BC$ за точку $C$, маємо $\\angle DCK = 180^\\circ - \\angle BCD = \\varphi$. Оскільки трикутник $\\triangle CDK$ є рівнобедреним з основою $CK$, то $DC = DK$, а отже, $\\angle DKC = \\angle DCK = \\varphi$ та $\\angle CDK = 180^\\circ - 2\\varphi$. Бісектриса кута $\\angle CDK$ є водночас висотою до основи $CK$, тобто вона перпендикулярна до прямої $BC$ (і відповідно до $AD$). Отже, пряма $DQ$ перпендикулярна до $AD$.\n\nАналогічно, точка $L$ лежить на продовженні сторони $DC$ за точку $C$, тому $\\angle BCL = 180^\\circ - \\angle BCD = \\varphi$. Трикутник $\\triangle CBL$ є рівнобедреним з основою $CL$, тому $BC = BL$, $\\angle BLC = \\angle BCL = \\varphi$ та $\\angle CBL = 180^\\circ - 2\\varphi$. Бісектриса кута $\\angle LBC$ є висотою до основи $CL$, тому вона перпендикулярна до прямої $CD$ (і відповідно до $AB$). Отже, пряма $BQ$ перпендикулярна до $AB$.\n\nУ чотирикутнику $ABQD$ кути $\\angle ABQ = \\angle ADQ = 90^\\circ$, тому $\\angle BQD + \\angle DAB = 180^\\circ$. Звідси $\\angle BQD = 180^\\circ - \\angle DAB = \\varphi$. За умовою $\\angle BQD = \\alpha$, отже, $\\varphi = \\alpha$.\n\nРозглянемо трикутники $\\triangle ADK$ та $\\triangle LBA$:\n1. $AD = BC = BL$;\n2. $DK = DC = AB$;\n3. $\\angle ADK = \\angle ADC + \\angle CDK = \\alpha + (180^\\circ - 2\\alpha) = 180^\\circ - \\alpha$,\n   $\\angle ABL = \\angle ABC + \\angle CBL = \\alpha + (180^\\circ - 2\\alpha) = 180^\\circ - \\alpha$, тобто $\\angle ADK = \\angle ABL$.\n\nОтже, $\\triangle ADK \\cong \\triangle LBA$ за двома сторонами та кутом між ними (SAS). Звідси випливає, що $AK = AL$ і $\\angle DAK = \\angle BLA = \\beta$, $\\angle AKD = \\angle LAB = \\delta$. Оскільки сума кутів трикутника $\\triangle ADK$ дорівнює $180^\\circ$, маємо $\\beta + \\delta + (180^\\circ - \\alpha) = 180^\\circ$, тобто $\\beta + \\delta = \\alpha$.\n\nПромені $AK$ та $AL$ лежать усередині кута $\\angle DAB = 180^\\circ - \\alpha$, тому:\n\\[\n\\angle LAK = \\angle DAB - \\angle DAK - \\angle LAB = (180^\\circ - \\alpha) - \\beta - \\delta = 180^\\circ - 2\\alpha.\n\\]\n\nЗа теоремою синусів для трикутника $\\triangle ALK$ радіус описаного кола $R$ дорівнює:\n\\[\nR = \\frac{KL}{2 \\sin(\\angle LAK)} = \\frac{a}{2 \\sin(180^\\circ - 2\\alpha)} = \\frac{a}{2 \\sin 2\\alpha}.\n\\]",
+      "answer": "\\frac{a}{2 \\sin 2\\alpha}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is identical to the reference answer, differing only in the omission of LaTeX math delimiters ($)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "Let the terms of an increasing geometric progression be $b_n = b q^n$ for $n \\in \\mathbb{Z}$, with ratio $q > 1$ and $b > 0$ (since all elements in $A = \\{1, 2, \\dots, 2008\\}$ are positive, any progression sharing elements with $A$ must consist of positive terms). \n\nLet the elements of the progression belonging to $A$ be $x_1 < x_2 < \\dots < x_M$. Then there exist integers $n_1 < n_2 < \\dots < n_M$ such that $x_i = b q^{n_i}$. For each $i \\in \\{2, \\dots, M\\}$, let $k_i = n_i - n_1 > 0$, so that $\\frac{x_i}{x_1} = q^{k_i}$.\n\nLet $g = \\gcd(k_2, k_3, \\dots, k_M)$ and set $q_0 = q^g > 1$. Then $m_i = \\frac{k_i}{g}$ are positive integers with $\\gcd(m_2, \\dots, m_M) = 1$, and $0 = m_1 < m_2 < \\dots < m_M$. By Bézout's identity, there exist integers $c_2, \\dots, c_M$ such that $\\sum_{i=2}^M c_i m_i = 1$. Consequently,\n\\[\nq_0 = q_0^{\\sum_{i=2}^M c_i m_i} = \\prod_{i=2}^M \\left(q_0^{m_i}\\right)^{c_i} = \\prod_{i=2}^M \\left(\\frac{x_i}{x_1}\\right)^{c_i} \\in \\mathbb{Q}.\n\\]\nWe can write $q_0 = \\frac{u}{v}$ in lowest terms, where $u, v \\in \\mathbb{N}$, $\\gcd(u, v) = 1$, and $u > v \\ge 1$.\n\nFor each $i$, $x_i = x_1 \\frac{u^{m_i}}{v^{m_i}} \\in \\mathbb{N}$. In particular, for $i = M$, $x_M = x_1 \\frac{u^{m_M}}{v^{m_M}} \\in \\mathbb{N}$. Since $\\gcd(u^{m_M}, v^{m_M}) = 1$, it must be that $v^{m_M} \\mid x_1$.\n\n- If $v = 1$, then $u = q_0 \\ge 2$ is an integer. Since $0 = m_1 < m_2 < \\dots < m_M$ are integers, we have $m_M \\ge M - 1$. Since $x_1 \\ge 1$,\n\\[\nx_M = x_1 u^{m_M} \\ge 1 \\cdot 2^{M-1} = 2^{M-1}.\n\\]\n- If $v \\ge 2$, then $u \\ge 3$ and $x_1 \\ge v^{m_M}$, giving\n\\[\nx_M = x_1 \\frac{u^{m_M}}{v^{m_M}} \\ge u^{m_M} \\ge 3^{M-1} > 2^{M-1}.\n\\]\nIn either case, $x_M \\ge 2^{M-1}$. Since $x_M \\in A$, we must have $x_M \\le 2008$, so\n\\[\n2^{M-1} \\le 2008 \\implies M - 1 \\le 10 \\implies M \\le 11.\n\\]\n\nThe value $M = 11$ is achievable by considering the progression with $b_1 = 1$ and $q = 2$, whose terms in $A$ are $1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024$ (a total of 11 elements).",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: 11."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "Розглянемо даний вираз $A(n) = n^3 + 2009n^2 + 27n$ за модулем $10$:\n\\[\nA(n) \\equiv n^3 + 9n^2 + 7n \\pmod{10}.\n\\]\nПеревіримо всі можливі остачі від ділення $n$ на $10$:\n- $n \\equiv 0 \\implies A(n) \\equiv 0$;\n- $n \\equiv 1 \\implies A(n) \\equiv 1 + 9 + 7 = 17 \\equiv 7$;\n- $n \\equiv 2 \\implies A(n) \\equiv 8 + 6 + 4 = 18 \\equiv 8$;\n- $n \\equiv 3 \\implies A(n) \\equiv 7 + 1 + 1 = 9$;\n- $n \\equiv 4 \\implies A(n) \\equiv 4 + 4 + 8 = 16 \\equiv 6$;\n- $n \\equiv 5 \\implies A(n) \\equiv 5 + 5 + 5 = 15 \\equiv 5$;\n- $n \\equiv 6 \\implies A(n) \\equiv 6 + 4 + 2 = 12 \\equiv 2$;\n- $n \\equiv 7 \\implies A(n) \\equiv 3 + 1 + 9 = 13 \\equiv 3$;\n- $n \\equiv 8 \\implies A(n) \\equiv 2 + 6 + 6 = 14 \\equiv 4$;\n- $n \\equiv 9 \\implies A(n) \\equiv 9 + 9 + 3 = 21 \\equiv 1$.\n\nОтже, число $A(n)$ закінчується цифрою $3$ тоді й лише тоді, коли $n \\equiv 7 \\pmod{10}$, тобто $n = 10k + 7$, де $k$ — невід'ємне ціле число.\n\nЗнайдемо остачу від ділення $A(n)$ на $1000$:\n1. $n^3 = (10k + 7)^3 = 1000k^3 + 3 \\cdot 100k^2 \\cdot 7 + 3 \\cdot 10k \\cdot 49 + 343 \\equiv 100k^2 + 470k + 343 \\pmod{1000}$.\n2. Оскільки $2009 \\equiv 9 \\pmod{1000}$, маємо:\n   \\[\n   2009n^2 \\equiv 9(10k + 7)^2 = 9(100k^2 + 140k + 49) = 900k^2 + 1260k + 441 \\equiv 900k^2 + 260k + 441 \\pmod{1000}.\n   \\]\n3. $27n = 27(10k + 7) = 270k + 189$.\n\nДодамо отримані вирази:\n\\[\nA(n) \\equiv (100 + 900)k^2 + (470 + 260 + 270)k + (343 + 441 + 189) \\pmod{1000}\n\\]\n\\[\nA(n) \\equiv 1000k^2 + 1000k + 973 \\equiv 973 \\pmod{1000}.\n\\]\n\nОскільки $n \\ge 7$, то $A(n) \\ge A(7) = 98973 > 1000$, отже, число має щонайменше три цифри, а його останні три цифри — це завжди $973$. Таким чином, цифра сотень дорівнює $9$, а цифра десятків — $7$.",
+      "answer": "цифра сотень — 9, цифра десятків — 7",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the number 97 (or digits 9 and 7 for tens and units), whereas the student specifies that the hundreds digit is 9 and the tens digit is 7 ('цифра сотень — 9, цифра десятків — 7'), which does not match."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "Нехай прямокутник зі сторонами, що йдуть по лініях сітки, має розміри $a \\times b$ (тобто містить $a$ рядків та $b$ стовпчиків) і не містить жодної пофарбованої клітинки.\n\nУ кожному з $a$ рядків цього прямокутника знаходиться рівно одна пофарбована клітинка всієї дошки. Оскільки прямокутник не містить пофарбованих клітинок, усі ці $a$ клітинок повинні знаходитися поза його $b$ стовпчиками, тобто у решті $10 - b$ стовпчиках дошки.\n\nОскільки в кожному стовпчику дошки знаходиться не більше однієї пофарбованої клітинки, усі ці $a$ пофарбованих клітинок повинні належати попарно різним стовпчикам серед $10 - b$ доступних. Звідси випливає нерівність:\n$$a \\le 10 - b \\iff a + b \\le 10.$$\n\nЗа нерівністю між середнім арифметичним і середнім геометричним площа такого прямокутника задовольняє:\n$$S = a \\cdot b \\le \\left(\\frac{a + b}{2}\\right)^2 \\le \\left(\\frac{10}{2}\\right)^2 = 25.$$\n\nЗначення $25$ досягається: наприклад, якщо пофарбувати клітинки головної діагоналі $(i, i)$ для $i = 1, 2, \\dots, 10$, то прямокутник, що займає рядки з $1$-го по $5$-й та стовпчики з $6$-го по $10$-й, має розміри $5 \\times 5$, площу $25$ і не містить жодної пофарбованої клітинки.\n\nОтже, найбільше можливе значення площі дорівнює $25$.",
+      "answer": "25",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical integers (25)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.1-sol",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Put \\(a=f(0)\\). Setting \\(x=0\\) gives\n\\[\nf(y+a)=a f(y)+3-2a. \\tag{1}\n\\]\nIf \\(a=0\\), this forces \\(f\\equiv3\\), a contradiction. Thus \\(a\\ne0\\), and taking \\(y=0,-a\\) in (1) yields\n\\[\nf(a)=a^2-2a+3,\\qquad f(-a)=\\frac{3(a-1)}a.\n\\]\nIn the original equation, the substitutions \\((x,y)=(a,0)\\) and \\((-a,0)\\) have equal left-hand sides. Hence\n\\[\n(2a-2)f(a)=-2f(-a),\n\\]\nso\n\\[\n(a-1)(a^3-2a^2+3a+3)=0.\n\\]\nAny rational root of the monic cubic would be an integer. But at every integer \\(m\\), its value is congruent to \\(m^3+m+1\\equiv1\\pmod2\\), so it cannot vanish. Therefore \\(a=1\\).\n\nEquation (1) now implies\n\\[\nf(t+n)=f(t)+n\\qquad(t\\in\\mathbb Q,\\ n\\in\\mathbb Z). \\tag{2}\n\\]\nSetting \\(y=0\\) in the original equation and using (2), we obtain\n\\[\nf(x^2)=2+(x-1)f(x). \\tag{3}\n\\]\nFix \\(x\\in\\mathbb Q\\) and choose a positive integer \\(n\\) such that \\(nx\\in\\mathbb Z\\). Since \\((x+n)^2-x^2=2nx+n^2\\) is an integer, (2) and (3) give\n\\[\n\\begin{aligned}\n2nx+n^2\n&=f((x+n)^2)-f(x^2)\\\\\n&=(x+n-1)(f(x)+n)-(x-1)f(x)\\\\\n&=nf(x)+n(x+n-1).\n\\end{aligned}\n\\]\nDividing by \\(n\\) yields \\(f(x)=x+1\\).\n\nFinally, for this function both sides of the required equation equal \\(x^2+xy+y+2\\), so it indeed satisfies the equation.",
+      "answer": "\\(f(x)=x+1\\quad\\text{for all }x\\in\\mathbb{Q}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student asserts the formula only for rational inputs, while the reference states it without that restriction. The student's answer leaves values at other inputs unspecified."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Нехай \\(H\\) — ортоцентр трикутника, а \\(D=A_1A_2\\cap B_1B_2\\).\n\nЗа стандартною властивістю ортоцентра, \\(A_1\\) і \\(B_1\\) є відбиттями \\(H\\) відносно прямих \\(BC\\) і \\(CA\\). Тому \\(A_3,B_3\\) — середини відрізків \\(HA_1,HB_1\\), причому\n\\[\nCH=CA_1=CB_1.\n\\]\nОтже, \\(C\\) — центр описаного кола трикутника \\(HA_1B_1\\). Водночас\n\\[\nDA_1\\parallel CA\\perp HB_1,\\qquad DB_1\\parallel BC\\perp HA_1,\n\\]\nтому \\(D\\) — ортоцентр цього трикутника.\n\nЧотирикутник \\(CA_2DB_2\\) є паралелограмом, тож середина його діагоналі \\(A_2B_2\\), тобто \\(M\\), є також серединою \\(CD\\). Таким чином, \\(M\\) — центр кола дев’яти точок трикутника \\(HA_1B_1\\). Позначивши \\(R=CH\\), одержуємо\n\\[\nMA_3=MB_3=\\frac R2,\\qquad A_3B_3=\\frac{A_1B_1}{2}.\n\\]\nОтже, за трьома сторонами \\(\\triangle MA_3B_3\\sim\\triangle CA_1B_1\\), звідки\n\\[\n\\angle B_3MA_3=\\angle B_1CA_1.\n\\]\nПромені \\(CA_1\\) і \\(CB_1\\) є відбиттями одного променя \\(CH\\) у прямих, кут між якими дорівнює \\(\\gamma\\). Тому їхній менший кут дорівнює \\(2\\gamma\\), оскільки \\(\\gamma<90^\\circ\\). Отже, шуканий кут дорівнює \\(2\\gamma\\).",
+      "answer": "\\(2\\gamma\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are exactly 2γ."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "Позначимо через \\(C\\) множину кубів у \\(\\mathbb F_p\\). Умова задачі рівносильна рівності \\(C+C=\\mathbb F_p\\): тоді для кожного цілого \\(n\\) можна вибрати \\(x,y\\) так, щоб \\(z=(n-x^3-y^3)/p\\) було цілим.\n\nЯкщо \\(p=3\\), то \\(x^3\\equiv x\\pmod3\\). Якщо \\(p\\equiv2\\pmod3\\), то \\(\\gcd(3,p-1)=1\\), тому піднесення до куба є бієкцією поля. Отже, ці прості числа задовольняють умову.\n\nНехай тепер \\(p=3m+1\\). Тоді \\(m\\ge2\\) парне. Далі всі обчислення проводимо в \\(\\mathbb F_p\\). Множина \\(C\\) складається з нуля та всіх коренів \\(T^m=1\\), отже є множиною \\(m+1\\) різних коренів многочлена\n\\[\ng(T)=T^{m+1}-T.\n\\]\nПрипустімо, що \\(a\\notin C+C\\), і покладемо \\(\\lambda=a^m\\). Для кожного \\(t\\in C\\) елемент \\(a-t\\) є ненульовим некубом. Тому \\((a-t)^m\\) — нетривіальний кубічний корінь з одиниці, звідки\n\\[\nf(t)=0,\\qquad f(T)=(a-T)^{2m}+(a-T)^m+1.\n\\]\nОтже, \\(g\\mid f\\). Зокрема, підставляючи \\(t=0\\), отримуємо\n\\[\n\\lambda^2+\\lambda+1=0.\n\\]\n\nПозначимо \\(B=\\binom{2m}{m}\\). При діленні на \\(g\\) маємо \\(T^{m+j}\\equiv T^j\\) для \\(1\\le j\\le m\\). Тому коефіцієнти при \\(T^m\\) та \\(T\\) в остачі від ділення \\(f\\) дорівнюють відповідно\n\\[\nB\\lambda+2,\n\\qquad\n-a^{m-1}\\left(2m\\lambda+m+\\binom{2m}{m+1}\\right).\n\\]\nОбидва коефіцієнти нульові. Оскільки \\(a,m\\ne0\\) і \\(\\binom{2m}{m+1}=\\frac{m}{m+1}B\\), маємо\n\\[\nB\\lambda=-2,\\qquad 2\\lambda+1+\\frac{B}{m+1}=0.\n\\]\nВраховуючи \\(\\lambda^2+\\lambda+1=0\\) та \\(3(m+1)=2\\) у нашому полі, дістаємо\n\\[\n0=\\lambda\\left(2\\lambda+1+\\frac{B}{m+1}\\right)\n=-\\lambda-2-\\frac{2}{m+1}\n=-\\lambda-5.\n\\]\nТаким чином, \\(\\lambda=-5\\), а отже\n\\[\n0=\\lambda^2+\\lambda+1=21.\n\\]\nТому \\(p\\mid21\\); оскільки \\(p\\equiv1\\pmod3\\), обов’язково \\(p=7\\).\n\nНарешті, за модулем \\(7\\) куби мають лише лишки \\(0,\\pm1\\), а суми двох кубів — лише \\(0,\\pm1,\\pm2\\). Зокрема, лишок \\(3\\) отримати неможливо. Отже, \\(7\\) є єдиним винятком.",
+      "answer": "Усі прості числа, крім \\(7\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that all prime numbers except 7 are included."
+      }
+    }
+  ]
+}

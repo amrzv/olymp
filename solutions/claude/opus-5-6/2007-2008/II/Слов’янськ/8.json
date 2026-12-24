@@ -1,0 +1,25 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Нехай $\\angle A=\\alpha$, $P$ — спільна точка трьох прямих, $H$ — основа висоти з вершини $B$ на пряму $AC$.\n\n1) Точка $P$ лежить на серединному перпендикулярі до $AB$, тому $PA=PB$ і трикутник $APB$ рівнобедрений. Оскільки $AP$ — бісектриса кута $A$, маємо $\\angle PBA=\\angle PAB=\\frac{\\alpha}{2}$. Зокрема, $P$ не лежить на прямій $AB$ і розташована з того ж боку від неї, що й $C$.\n\n2) Покажемо, що $\\alpha<90^\\circ$. Якщо $\\alpha=90^\\circ$, то висота з $B$ лежить на прямій $AB$, а точка $P$ на цій прямій не лежить — суперечність. Якщо $\\alpha>90^\\circ$, то $H$ лежить на продовженні $CA$ за точку $A$, тобто $H$ і $P$ лежать по різні боки від прямої $AB$. Тоді $P$ лежить на продовженні $HB$ за точку $B$, і $\\angle ABP=180^\\circ-\\angle ABH>90^\\circ$, бо $\\angle ABH$ — гострий кут прямокутного трикутника $ABH$. Але $\\angle ABP=\\frac{\\alpha}{2}<90^\\circ$ — суперечність.\n\n3) Отже, $\\alpha<90^\\circ$, точка $H$ лежить на промені $AC$, а точка $P$ — на промені $BH$. Тому $\\angle ABH=\\angle ABP=\\frac{\\alpha}{2}$. У прямокутному трикутнику $ABH$ сума гострих кутів дорівнює $90^\\circ$: $$\\alpha+\\frac{\\alpha}{2}=90^\\circ,$$ звідки $\\alpha=60^\\circ$.\n\nПеревірка. Якщо $\\alpha=60^\\circ$, то бісектриса кута $A$ і серединний перпендикуляр до $AB$ перетинаються в точці $P$, для якої $\\angle PBA=\\angle PAB=30^\\circ$. Тоді пряма $BP$ утворює з прямою $AC$ кут $180^\\circ-60^\\circ-30^\\circ=90^\\circ$, тобто містить висоту з вершини $B$. Отже, значення $60^\\circ$ справді досягається (наприклад, у рівносторонньому трикутнику).",
+      "answer": "$60^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same angle value of 60 degrees; the student merely omits the label for angle A, which is not a substantive difference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "Let $t$ be the number of minutes after 9:00. The minute hand turns at $360^\\circ/60 = 6^\\circ$ per minute, and the hour hand turns at $30^\\circ/60 = 0.5^\\circ$ per minute.\n\nAt 9:00 the minute hand points at 12 and the hour hand points at 9. Measured clockwise (the direction of motion), the hour hand is therefore $9\\cdot 30^\\circ = 270^\\circ$ ahead of the minute hand.\n\nThe minute hand gains $6^\\circ - 0.5^\\circ = 5.5^\\circ$ on the hour hand each minute, so it first catches up when\n$$5.5\\,t = 270 \\quad\\Longrightarrow\\quad t = \\frac{540}{11} = 49\\frac{1}{11}.$$\n\nCheck: at this moment the minute hand is at $6\\cdot\\frac{540}{11} = \\frac{3240}{11}$ degrees from 12, and the hour hand is at $270 + \\frac12\\cdot\\frac{540}{11} = \\frac{3240}{11}$ degrees from 12, so the hands coincide.\n\nThus the minute hand catches up with the hour hand $49\\frac{1}{11}$ minutes after 9:00.",
+      "answer": "$\\frac{540}{11}$ minutes",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference 49 1/11 minutes equals (49*11+1)/11 = 540/11 minutes, which is the same value and unit as the student's answer; the only differences are language and mixed versus improper fraction form."
+      }
+    }
+  ]
+}

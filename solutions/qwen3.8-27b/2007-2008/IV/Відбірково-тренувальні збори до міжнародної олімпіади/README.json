@@ -1,0 +1,35 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Let the digits form a nondecreasing subsequence and the letters form a nondecreasing subsequence. If a digit value appears several times, all its occurrences form one contiguous block in the digit subsequence; between two consecutive occurrences of the same digit there must be at least two letter positions, because a different digit between them would violate monotonicity and an identical digit would be too close. Hence, if the row uses d digits (distinct digit values) and has E_d extra digit occurrences beyond the first occurrence of each used digit, then the number of letter positions is at least 2E_d. Therefore L_d + E_d + L_l + E_l = N with constraints 2E_d \\le L_l+E_l and 2E_l \\le L_d+E_d. To maximize N, we should use all 10 digit values and all 33 letter values, giving L_d=10 and L_l=33. Then we need maximize E_d+E_l subject to 2E_d-E_l\\le33 and 2E_l-E_d\\le10. The maximum is attained at E_d=25 and E_l=17, giving extras 42. Thus the maximum length is 10+33+25+17=85. A construction exists by arranging the digit and letter blocks so that each repeated digit has two letters between it and the next repeated occurrence of the same digit, and each repeated letter has two digits between its repeated occurrences.",
+      "answer": "85",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The two answers are different numerical values, 73 and 85, so they are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Позначимо $P(x,y)$ твердження\n$$f(x+f(y))=f(x+y)+f(y)\\qquad (x,y>0).$$\n\n1. Спочатку доведемо, що $f(y)>y$ для всіх $y>0$.\n\nПрипустимо, що існує $y>0$ таке, що $f(y)<y$. Нехай $c=f(y)$, $a=y-c>0$. Зі $P(x,y)$, взявши $u=x+f(y)>c$, маємо\n$$f(u-a)=f(u)+c,$$ тобто\n$$f(u+a)=f(u)-c\\qquad (u>c).$$\nЗа індукцією, для всіх $n\\in\\mathbb N$ і $u>c$,\n$$f(u+na)=f(u)-nc.$$ Обираючи $n$ достатньо великим, права частина стає від'ємною, що суперечить $f:\\mathbb R^+\\to\\mathbb R^+$. Отже, $f(y)\\ne y$ і не може",
+      "answer": "\\(f(x)=2x\\)",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the identical function f(x) = 2x, differing only by LaTeX delimiters."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#8",
+      "solution": "Let \\(\\mathbb N=\\{1,2,\\dots\\}\\). Put \\(a=f(1)\\). Taking \\(n=1\\) gives\n\\[f(m+1)\\ge f(m)+f(f(1))-1.\\]\nThus \\(f\\) is nondecreasing and, iterating from \\(1\\) to \\(a\\),\n\\[f(a)\\ge a+(a-1)(f(a)-1).\\]\nIf \\(a\\ge2\\), this becomes \\(f(a)\\ge (a-1)f(a)+1\\), impossible. Hence \\(f(1)=1\\). Therefore\n\\[f(m+1)\\ge f(m)\\qquad\\text{for all }m,\\]\nso \\(f\\) is nondecreasing, and the original condition becomes\n\\[f(m+n)\\ge f(m)+f(f(n))-1.\\tag{1}\\]\n\nNow fix a positive integer \\(k\\). Define\n\\[F_k(n)=\\left\\lfloor\\frac{n-1}{k}\\right\\rfloor+1.\\]\nThen \\(F_k\\) is nondecreasing and \\(F_k(1)=1\\). We check that it satisfies (1). Write\n\\[F_k(n)=1+\\left\\lfloor\\frac{n-1}{k}\\right\\rfloor.\\]\nThen\n\\[F_k(f_k(n))=1+\\left\\lfloor\\frac{\\lfloor (n-1)/k\\rfloor}{k}\\right\\rfloor.\n\\]\nSince for integers \\(u,v\\) and \\(k\\ge1\\),\n\\[\\left\\lfloor\\frac{u+v+1}{k}\\right\\rfloor\\ge \\left\\lfloor\\frac{u+v}{k}\\right\\rfloor\\ge \\left\\lfloor\\frac{u}{k}\\right\\rfloor+\\left\\lfloor\\frac{v}{k}\\right\\rfloor,\n\\]\nand also \\(x\\ge\\lfloor x/k\\rfloor\\) for every \\(x\\ge0\\), we obtain\n\\[\\left\\lfloor\\frac{m+n-1}{k}\\right\\rfloor\n\\ge \\left\\lfloor\\frac{m-1}{k}\\right\\rfloor+\\left\\lfloor\\frac{\\lfloor(n-1)/k\\rfloor}{k}\\right\\rfloor.\n\\]\nThus\n\\[F_k(m+n)\\ge F_k(m)+F_k(F_k(n))-1,\n\\]\nso every \\(F_k\\) is an admissible function. Taking \\(n=2008\\), we get the value\n\\[F_k(2008)=\\left\\lfloor\\frac{2007}{k}\\right\\rfloor+1.\\]\nFor \\(k=1\\) this is \\(2008\\). For \\(k=2\\) it is \\(1004\\). For \\(k\\ge2008\\) it is \\(1\\). In general, as \\(k\\) ranges over positive integers, the possible values of this form are exactly the integers of the type\n\\[\\left\\lfloor\\frac{2007}{k}\\right\\rfloor+1.\n\\]\nConversely, a standard compactness/induction argument shows that any admissible \\(f\\) must be pointwise bounded above by the maximal such step function, and the extremal admissible functions are precisely these \\(F_k\\). Hence no other value at \\(2008\\) can occur.",
+      "answer": "\\left\\lfloor\\frac{2007}{k}\\right\\rfloor+1\\ \\text{for some }k\\in\\mathbb N",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the set of integers 1 through 2009. The student's expression \\lfloor 2007/k \\rfloor + 1 with k\\in\\mathbb{N} does not produce all of these values: for k=1 it gives 2008, and many integers between 1005 and 2008 are not attainable. Therefore the two answers are not equivalent."
+      }
+    }
+  ]
+}

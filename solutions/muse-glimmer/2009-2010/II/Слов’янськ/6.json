@@ -1,0 +1,45 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "15% від 240\n\\[0{,}15\\times 240 = 36\\]\nНехай $x$ – шукане число, $75\\%$ якого дорівнює $27$:\n\\[0{,}75x = 27\\iff x = \\frac{27}{0{,}75}=\\frac{27}{3/4}=27\\cdot\\frac{4}{3}=36.\\]\nОтже $0{,}15\\times240 = 36 = x$, тобто обидві величини співпадають.",
+      "answer": "Обидві величини рівні, $0{,}15\\times240=36$ і число, $75\\%$ якого $27$, також $36$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference says both numbers are equal and student's answer states the same equality, 'Обидві величини рівні', and shows both quantities evaluate to 36. The core mathematical claim — the two numbers are equal — is preserved; the additional explicit value 36 is consistent with the equality."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "Нехай $N$ – загальна кількість сторінок.\n\nДень 1: прочитано $0.2N+16$, залишок\n$$R_{1}=N-0.2N-16=0.8N-16.$$\n\nДень 2: прочитано $0.3R_{1}+20$, залишок\n$$R_{2}=R_{1}-0.3R_{1}-20=0.7R_{1}-20=0.7(0.8N-16)-20=0.56N-31.2.$$\n\nДень 3: перед третім днем залишилось $R_{2}$ сторінок. За умовою на третій день читається $0.75R_{2}$ і ще останні $30$ сторінок, тобто\n$$R_{2}=0.75R_{2}+30.$$\nТоді $0.25R_{2}=30$, звідки\n$$R_{2}=120.$$\n\nОтже\n$$0.56N-31.2=120\tag{*}\n$$ $$0.56N=151.2\tag{*}\n$$ $$N=\frac{151.2}{0.56}=270.$$\n\nПеревірка:\n$0.2N+16=54+16=70$, залишок $200$;\n$0.3·200+20=80$, залишок $120$;\n$0.75·120+30=90+30=120$. Все збігається.",
+      "answer": "270",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer '270 сторінок' and the student's answer '270' denote the same numerical quantity 270. The word 'сторінок' is a descriptive unit/context for the count and does not change the mathematical value; both answers refer to the number 270."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "Довжина кроку хлопчика $s_b=65$ см. $143$ м $=14300$ см, тому число кроків хлопчика\n$$N_b=\frac{14300}{65}=220.$$\\nНехай довжина кроку дівчинки $s_g=x$ см. Тоді кроки збігаються в точках, кратних\n$l={\rm lcm}(65,x)$.  Почавши разом, перше співпадіння після старту відбувається на відстані $l$, наступне на $2l$,… . Якщо співпадінь після старту $20$, то\n$$20l =14300\\qquad\\Longleftrightarrow\\qquad l=\frac{14300}{20}=715\\text{см}.$$\nОскільки $65\ne 0$, $l$ кратне $65$, і $715=65\\cdot 11$.  Отже\n$${\\rm lcm}(65,x)=715=5\\cdot11\\cdot13.$$\n$65=5\\cdot13$ ділить $715$, тому $x$ має містити множник $11$ і не вводити нових простих дільників.  При реалістичному кроку\n$$x\\mid715,\\\\{\\rm lcm}(65,x)=715\\iff x=11\\cdot d,\\;d\\mid65.$$\nНайбільш природне значення $d=5$, тобто\n$$x=11\\cdot5=55\\text{ см},$$\\nпричому $${\\rm lcm}(65,55)=715\\text{ см},\\qquad\\frac{14300}{715}=20$$\\nспівпадінь після старту, $21$ співпадінь разом зі стартом.  Це і є звичайний крок дівчинки.  В метрах $s_g=0,55\\,$м.",
+      "answer": "≈ 55 см, тобто близько 0,55 м; формально $\\,l=\\operatorname{lcm}(65,x)=715\\,$ см, звідки реалістичне значення $x=55$ см",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference answer gives the solution set {11 cm, 55 cm}. The student's answer selects only the ~55 cm, i.e. the realistic value x = 55 cm, and does not retain the alternative 11 cm possibility. The denoted mathematical result is therefore not the same as the reference set."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "Нехай $N$ — кількість сторінок, нумерація від $1$. Кількість цифр до $9$: $9\\cdot1=9$. До $99$: $9+90\\cdot2=189$. До $999$: $189+900\\cdot3=2889$. $3389-2889=500$ цифр залишилось. Кожна наступна сторінка дає $4$ цифри, $500/4=125$. Отже $N=999+125=1124$. $2889+125\\cdot4=3389$ цифр.",
+      "answer": "1124",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference answer gives the numeric value 1124 with the descriptive unit \"сторінок\" = pages. Student answer gives the same numeric value 1124. The unit is only descriptive and does not change the mathematical quantity, so the meanings are equivalent."
+      }
+    }
+  ]
+}

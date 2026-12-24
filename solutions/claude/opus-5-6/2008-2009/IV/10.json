@@ -1,0 +1,65 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/10.md#1",
+      "solution": "Піднесення до квадрата не змінює набору простих дільників. Тому прості дільники числа Альоші — це рівно ті прості числа, які ділять хоча б одне з чисел $200, 201, \\ldots, 900$.\n\nОскільки $k^2-1=(k-1)(k+1)$, число Варі дорівнює $(199\\cdot 200\\cdot\\ldots\\cdot 899)\\cdot(201\\cdot 202\\cdot\\ldots\\cdot 901)$. Усі числа від $199$ до $899$ є в першій дужці, а $900$ і $901$ — у другій. Отже, прості дільники числа Варі — це рівно ті прості числа, які ділять хоча б одне з чисел $199, 200, \\ldots, 901$.\n\nТому кожен простий дільник числа Альоші є також простим дільником числа Варі. Додаткові прості дільники у Варі могли б з'явитися лише від чисел $199$ та $901$. Перевіримо їх:\n1) число $199$ просте, і воно ділить $398=2\\cdot 199$, яке є серед чисел $200,\\ldots,900$;\n2) $901=17\\cdot 53$, причому $17$ ділить $204=17\\cdot 12$, а $53$ ділить $212=53\\cdot 4$; обидва числа $204$ і $212$ є серед $200,\\ldots,900$.\n\nОтже, нових простих дільників у Варі немає. Множини різних простих дільників обох чисел збігаються, тому Альоша й Варя отримають однакові числа.",
+      "answer": "Ні в кого: у Варі та Альоші вийдуть однакові числа",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the numbers will be equal; the student says neither person gets a larger one because Varya and Alyosha get the same numbers. Both express the same result: the numbers are equal."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#2",
+      "solution": "Позначимо через $(x,y)$ поле у стовпчику $x$ та рядку $y$, де $1\\le x,y\\le 2009$. Спочатку кінь стоїть на $(1,1)$. Поле $(x,y)$ червоне тоді й лише тоді, коли кінь уже побував у стовпчику $x$ або в рядку $y$ (враховуючи початкове положення). Отже, хід дозволений саме тоді, коли він веде у ще не відвіданий стовпчик і ще не відвіданий рядок.\n\n**Серія з чотирьох ходів.** Нехай кінь стоїть на полі $(a,a)$, $a+4\\le 2009$, а червоними є саме стовпчики $1,\\dots,a$ та рядки $1,\\dots,a$. Зробимо ходи\n$$(a,a)\\to(a+1,a+2)\\to(a+3,a+1)\\to(a+2,a+3)\\to(a+4,a+4).$$\nЗміщення дорівнюють $(1,2)$, $(2,-1)$, $(-1,2)$, $(2,1)$, тобто всі ходи є ходами коня.\n\nКінь послідовно потрапляє у стовпчики $a+1,\\ a+3,\\ a+2,\\ a+4$ та в рядки $a+2,\\ a+1,\\ a+3,\\ a+4$. Ці стовпчики попарно різні й більші за $a$, і те саме справджується для рядків. Тому щоразу кінь стає на нечервоне поле. Після серії червоними є саме стовпчики $1,\\dots,a+4$ та рядки $1,\\dots,a+4$, а кінь стоїть на $(a+4,a+4)$. Отже, маємо таку саму ситуацію з $a+4$ замість $a$.\n\n**Завершення.** На початку $a=1$: червоні стовпчик $1$ і рядок $1$, кінь на $(1,1)$. Оскільки $2009=1+4\\cdot 502$, серію можна повторити $502$ рази. Після цього кінь опиниться на полі $(2009,2009)$, а всі стовпчики $1,\\dots,2009$ (і всі рядки) будуть червоними, тобто вся шахівниця буде пофарбована у червоний колір.\n\nОтже, відповідь: так, можна.",
+      "answer": "Так, можна.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference 'Можна' (it is possible) and the student's 'Так, можна' (yes, it is possible) both affirm possibility; the added 'Так' does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#4",
+      "solution": "Check. If $f(x)=x+\\frac12$, the left side is $x+xy+y+\\frac12+\\frac12=(x+1)(y+1)$, and the right side is also $(x+1)(y+1)$. So this function works.\n\nUniqueness. Let $f$ satisfy the equation.\n\n1) $f$ is not constant: $f\\equiv c$ would give $c=(c+\\frac12)^2$, i.e. $c^2+\\frac14=0$, which is impossible over the reals.\n\n2) Put $y=-1$: $f(f(-1))=(f(x)+\\frac12)(f(-1)+\\frac12)$ for all $x$. If $f(-1)\\neq-\\frac12$, then $f(x)$ would be constant, contradicting 1). Hence $f(-1)=-\\frac12$. The right side is then $0$, so $f(-\\frac12)=0$.\n\n3) Put $y=-\\frac12$: $f(\\frac x2)=\\frac12\\left(f(x)+\\frac12\\right)$. For $x=0$ this gives $f(0)=\\frac12$.\n\n4) Put $y=0$: $f(x+\\frac12)=f(x)+\\frac12$, and therefore $f(x+1)=f(x)+1$.\n\n5) Let $g(x)=f(x)-\\frac12$. Then $g(x+\\frac12)=g(x)+\\frac12$, $g(x+1)=g(x)+1$, and $g(-1)=-1$. The original equation becomes $g\\left(x(1+y)+g(y)+\\frac12\\right)+\\frac12=(g(x)+1)(g(y)+1)$. By the shift properties its left side equals $g\\left(x(1+y)+g(y)+1\\right)$. Setting $z=y+1$, so that $g(z)=g(y)+1$, we get\n$$g(xz+g(z))=(g(x)+1)\\,g(z)\\quad\\text{for all real } x,z. \\qquad (1)$$\n\n6) If $g(a)=0$ for some $a\\neq0$, then (1) with $z=a$ gives $g(xa)=0$ for all $x$, so $g\\equiv0$. This contradicts $g(-1)=-1$. Hence $g(a)=0$ implies $a=0$.\n\n7) Put $x=-1$ in (1): $g(g(z)-z)=(g(-1)+1)g(z)=0$. By 6), $g(z)-z=0$ for every real $z$.\n\nThus $g(x)=x$, and the only solution is $f(x)=x+\\frac12$.",
+      "answer": "$f(x) = x + \\frac{1}{2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers define the same function, which adds 1/2 to its argument; the only difference is the name of the dummy variable (y versus x)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#5",
+      "solution": "The numbers $a,b,c$ are nonzero. Subtracting the given equal expressions pairwise gives\n$$a-b=\\frac1c-\\frac1b=\\frac{b-c}{bc},\\qquad b-c=\\frac1a-\\frac1c=\\frac{c-a}{ca},\\qquad c-a=\\frac1b-\\frac1a=\\frac{a-b}{ab}.\\qquad(*)$$\n\nPart 1 (arbitrary reals). Multiplying the three equalities in (*) gives\n$$(a-b)(b-c)(c-a)=\\frac{(a-b)(b-c)(c-a)}{(abc)^2}.$$\nSince $a,b,c$ are pairwise distinct, $(a-b)(b-c)(c-a)\\ne 0$, so $(abc)^2=1$, i.e. $abc=\\pm1$.\n\nBoth values are attained:\nfor $(a,b,c)=\\left(2,-1,\\tfrac12\\right)$ we have $2-1=-1+2=\\tfrac12+\\tfrac12=1$ and $abc=-1$;\nfor $(a,b,c)=\\left(-2,1,-\\tfrac12\\right)$ we have $-2+1=1-2=-\\tfrac12-\\tfrac12=-1$ and $abc=1$.\n\nPart 2 (positive reals). Let $a,b,c>0$. Then $ab,bc,ca>0$, so by (*) the nonzero numbers $a-b$, $b-c$, $c-a$ all have the same sign. But their sum is $0$, which is impossible for three nonzero numbers of the same sign. Hence no pairwise distinct positive numbers satisfy the condition, and the product $abc$ takes no value in this case (in particular, the value $1$ from Part 1 is not attained by positive numbers).",
+      "answer": "1. $abc\\in\\{-1,\\,1\\}$; 2. no values: no pairwise distinct positive $a,b,c$ satisfy the condition",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Part 1: the set {-1, 1} is the same as \\pm 1. Part 2: the reference says 'such numbers do not exist', and the student states that no pairwise distinct positive a, b, c satisfy the condition, which has the same meaning. Both parts agree."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#6",
+      "solution": "Перепишемо рівняння у вигляді $$p(2p+1) = (m-3)(m+3).$$ Оскільки $m^2 = 2p^2+p+9 > 9$, то $m > 3$, і обидва множники праворуч додатні. Число $p$ просте, тому $p \\mid m-3$ або $p \\mid m+3$.\n\n**Випадок 1.** $m-3 = kp$, де $k \\ge 1$ — натуральне. Тоді $m+3 = kp+6$, і після скорочення на $p$ маємо $$2p+1 = k(kp+6) = k^2p + 6k.$$ Якщо $k \\ge 2$, то права частина не менша за $4p+12 > 2p+1$ — суперечність. Отже, $k = 1$, тобто $2p+1 = p+6$, звідки $p = 5$ і $m = p+3 = 8$.\n\n**Випадок 2.** $m+3 = kp$, де $k \\ge 1$ — натуральне. Тоді $m-3 = kp-6$, і після скорочення на $p$ маємо $$2p+1 = k(kp-6), \\quad \\text{тобто} \\quad p(k^2-2) = 6k+1.$$ Якщо $k \\ge 4$, то, оскільки $p \\ge 2$, $$p(k^2-2) \\ge 2k^2-4 \\ge 8k-4 > 6k+1,$$ що неможливо. Залишається перевірити $k = 1, 2, 3$:\n- $k=1$: $-p = 7$ — неможливо;\n- $k=2$: $2p = 13$ — неможливо;\n- $k=3$: $7p = 19$ — неможливо.\n\nОтже, у цьому випадку розв'язків немає.\n\n**Перевірка.** $2\\cdot 5^2 + 5 + 9 = 64 = 8^2$. Таким чином, єдиний розв'язок: $p = 5$, $m = 8$.",
+      "answer": "$p = 5,\\ m = 8$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state p = 5 and m = 8; they differ only in LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#8",
+      "solution": "Нехай $\\varphi=\\angle CAD$. Оскільки $AC$ та $DC$ — діаметри кіл $k_1$ і $k_2$, то $CE\\perp AB$, $DO\\perp AC$ і $CF\\perp AD$.\n\n1) Розташування точок. З $AB\\parallel CD$ маємо $\\angle ACD=\\angle BAC=45^\\circ$. Діагональ $AC$ більша, тому $\\angle BAD<90^\\circ$, тобто $\\varphi<45^\\circ$ і $\\angle ADC>90^\\circ$. Отже, $O$ лежить між $A$ і $C$, точка $F$ — на продовженні $AD$ за точку $D$, а точка $E$ — на промені $AB$. Тому $\\angle OAE=45^\\circ$. Точки $D$ і $F$ лежать по один бік від прямої $AC$, тому вписані в $k_2$ кути, що спираються на хорду $OC$, рівні: $\\angle OFC=\\angle ODC=90^\\circ-45^\\circ=45^\\circ$.\n\n2) Відношення $AE:CF$. З прямокутних трикутників $AEC$ і $AFC$ маємо $AE=AC\\cos45^\\circ=AC\\sin45^\\circ$ і $CF=AC\\sin\\varphi$, тому $\\frac{AE}{CF}=\\frac{\\sin45^\\circ}{\\sin\\varphi}$.\n\n3) Відношення $AO:FO$. За властивістю січних, проведених з точки $A$ до кола $k_2$, $AO\\cdot AC=AD\\cdot AF$, тобто $\\frac{AO}{AD}=\\frac{AF}{AC}$. Трикутники $AOF$ і $ADC$ мають спільний кут при вершині $A$, тому вони подібні, і $\\frac{AO}{FO}=\\frac{AD}{DC}$. За теоремою синусів у трикутнику $ACD$ маємо $\\frac{AD}{DC}=\\frac{\\sin45^\\circ}{\\sin\\varphi}$. Отже, $\\frac{AE}{CF}=\\frac{AO}{FO}=\\frac{a}{b}$.\n\n4) Площі. Оскільки $\\angle OAE=\\angle OFC=45^\\circ$, то\n$$\\frac{S_{AOE}}{S_{COF}}=\\frac{\\frac12\\,AO\\cdot AE\\cdot\\sin45^\\circ}{\\frac12\\,FO\\cdot CF\\cdot\\sin45^\\circ}=\\frac{AO}{FO}\\cdot\\frac{AE}{CF}=\\frac{a}{b}\\cdot\\frac{a}{b}=\\frac{a^2}{b^2}.$$",
+      "answer": "$\\frac{a^2}{b^2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "By the power of a quotient rule, (a/b)^2 = a^2/b^2 for all b ≠ 0, so the two expressions are identical in value and domain."
+      }
+    }
+  ]
+}

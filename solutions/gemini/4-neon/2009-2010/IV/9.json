@@ -1,0 +1,55 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/9.md#1",
+      "solution": "Consider the terms with even indices and the terms with odd indices separately. For any integer $k$ with $1 \\le k \\le 1004$, we have $a_{2k+2} - a_{2k} = \\frac{1}{2k+1} - \\frac{1}{2k+2} = \\frac{1}{(2k+1)(2k+2)} > 0$, so the $1005$ even-indexed terms strictly increase: $a_2 < a_4 < a_6 < \\dots < a_{2008} < a_{2010}$. Similarly, for any integer $k$ with $1 \\le k \\le 1004$, we have $a_{2k+1} - a_{2k-1} = -\\frac{1}{2k} + \\frac{1}{2k+1} = -\\frac{1}{2k(2k+1)} < 0$, so the $1005$ odd-indexed terms strictly decrease with index, giving $a_{2009} < a_{2007} < \\dots < a_3 < a_1$. Furthermore, $a_{2010} = a_{2009} - \\frac{1}{2010} < a_{2009}$. Combining these inequalities yields the complete strictly increasing ordering of all $2010$ numbers: $a_2 < a_4 < \\dots < a_{2010} < a_{2009} < a_{2007} < \\dots < a_3 < a_1$. For positions $1 \\le m \\le 1005$, the $m$-th number is $a_{2m}$; hence at the $1000$-th place we have $a_{2 \\cdot 1000} = a_{2000}$. For positions $1006 \\le m \\le 2010$, the $m$-th number is the $(2011 - m)$-th largest odd-indexed term, which has index $2(2011 - m) - 1 = 4021 - 2m$; hence at the $2000$-th place we have $a_{4021 - 4000} = a_{21}$.",
+      "answer": "1. $a_{2000}$; 2. $a_{21}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the exact same two numbered items: 1. $a_{2000}$ and 2. $a_{21}$. The only differences are a line break versus a space and a trailing period, which are purely formatting differences."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#2",
+      "solution": "No, it does not follow. Consider the polynomials $P(x) = -3x$, $Q(x) = x^2$, and $R(x) = 9x^4$. For every $x \\in \\mathbb{R}$, we have $Q(x) = x^2 \\ge 0$ and $R(x) = 9x^4 \\ge 0$, so both $Q(x)$ and $R(x)$ take only non-negative values. For all $x \\in \\mathbb{R}$, we compute $\\sqrt{Q(x)} = \\sqrt{x^2} = |x|$, $\\sqrt{R(x)} = \\sqrt{9x^4} = 3x^2$, and $\\sqrt{Q(x) + \\sqrt{R(x)}} = \\sqrt{x^2 + 3x^2} = \\sqrt{4x^2} = 2|x|$. Thus, the equation $P(x) + \\sqrt{Q(x)} + \\sqrt{Q(x) + \\sqrt{R(x)}} = 0$ becomes $-3x + |x| + 2|x| = 0$, which is equivalent to $3(|x| - x) = 0$, i.e., $|x| = x$. Its root set is $[0, +\\infty)$, so it has infinitely many roots. However, no negative real number is a root; for instance, at $x = -1$, the left-hand side equals $-3(-1) + \\sqrt{(-1)^2} + \\sqrt{(-1)^2 + \\sqrt{9(-1)^4}} = 3 + 1 + \\sqrt{1 + 3} = 6 \\neq 0$. Therefore, it does not follow that every real number is a root of the given equation.",
+      "answer": "No",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian reference answer 'Не обов’язково.' translates to 'Not necessarily.', which is the standard negative response in Ukrainian math olympiad answer keys to a yes/no necessity question (such as 'Чи обов’язково...?' / 'Must...?'). In this context, both 'Not necessarily.' and 'No' denote the same mathematical result: that the given property does not necessarily hold."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#5",
+      "solution": "Let $n$ be the number of vertices of the convex polygon, and let $\\alpha_1, \\alpha_2, \\dots, \\alpha_n$ be its interior angles in degrees. Since the polygon is convex, every interior angle satisfies $0^\\circ < \\alpha_i < 180^\\circ$. Because each angle is measured by an integer number of degrees, we have $\\alpha_i \\le 179^\\circ$ for all $i = 1, \\dots, n$. Equivalently, each exterior angle $\\beta_i = 180^\\circ - \\alpha_i$ is a positive integer number of degrees, so $\\beta_i \\ge 1^\\circ$. Since the sum of the exterior angles of any convex $n$-gon is $360^\\circ$, we obtain $360 = \\sum_{i=1}^{n} \\beta_i \\ge \\sum_{i=1}^{n} 1 = n$, hence $n \\le 360$. (Equivalently, using interior angles, $180(n - 2) = \\sum_{i=1}^{n} \\alpha_i \\le 179n$, which also gives $n \\le 360$.) The bound $n = 360$ is attained by a regular $360$-gon, which is convex and has each interior angle equal to $\\frac{180^\\circ(360 - 2)}{360} = 179^\\circ$, an integer number of degrees. Thus, the maximum number of vertices is $360$.",
+      "answer": "360",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer (360) is identical to the reference answer (360)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#6",
+      "solution": "Since $AL$ is the internal angle bisector of $\\angle BAC$ in $\\triangle ABC$, the angle bisector theorem gives $\\frac{AB}{AC} = \\frac{BL}{LC} = \\frac{1}{2}$. Let $AB = x$; then $AC = 2x$. Choose a point $E$ on segment $AC$ such that $AE = AB = x$. Then $EC = AC - AE = 2x - x = x$, so $E$ is the midpoint of $AC$. Consider $\\triangle ABD$ and $\\triangle AED$: we have $AB = AE$, the side $AD$ is common, and $\\angle BAD = \\angle EAD$ because $AD$ bisects $\\angle BAC$. By SAS congruence, $\\triangle ABD \\cong \\triangle AED$, whence $BD = ED$. Next, points $A, B, D, C$ lie on the circumcircle of $\\triangle ABC$ (with $D$ strictly on the arc $BC$ not containing $A$, so $D \\notin AC$). By the extended Law of Sines on this circle of radius $R$, $BD = 2R\\sin\\angle BAD = 2R\\sin\\angle CAD = CD$. Therefore $ED = BD = CD$, so $\\triangle EDC$ is isosceles with $ED = CD$. Since $DK \\perp AC$ at $M$, segment $DM$ is the altitude of isosceles triangle $\\triangle EDC$ to its base $EC$. Consequently, $M$ is the midpoint of segment $EC$, so $EM = MC = \\frac{EC}{2} = \\frac{x}{2}$. Because the points lie on segment $AC$ in the order $A, E, M, C$, we obtain $AM = AE + EM = x + \\frac{x}{2} = \\frac{3x}{2}$. Finally, $\\frac{AM}{MC} = \\frac{3x/2}{x/2} = 3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states the value of the target ratio explicitly as $\\frac{AM}{MC}=3$, while the student provides the numerical value 3 alone. Omitting the left-hand side expression being asked for is a standard formatting difference rather than a substantive mathematical discrepancy, so the two answers denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#7",
+      "solution": "Place the cube in $\\mathbb{R}^3$ so that the centers of the $n^3$ unit cubes form the set $S = \\{1, 2, \\dots, n\\}^3$, where $n \\ge 2$. First, observe that any line $L = \\{A + t v : t \\in \\mathbb{R}\\}$ with nonzero direction vector $v = (v_x, v_y, v_z)$ contains at most $n$ points of $S$: at least one component of $v$ is nonzero, so the corresponding coordinate takes distinct values on distinct points of $L$, while each coordinate in $S$ has only $n$ possible values. Now suppose $L$ is an interesting line, meaning $|L \\cap S| = n$. Choose one of the two orientations of $L$ and list the $n$ points of $L \\cap S$ in order along $L$ as $P_1, P_2, \\dots, P_n$, corresponding to parameters $t_1 < t_2 < \\dots < t_n$, and write $P_k = (x_k, y_k, z_k)$. For the $x$-coordinate, there are three cases: if $v_x = 0$, then $(x_1, \\dots, x_n) = (c, c, \\dots, c)$ for some $c \\in \\{1, \\dots, n\\}$ ($n$ choices); if $v_x > 0$, then $1 \\le x_1 < x_2 < \\dots < x_n \\le n$, which forces $(x_1, \\dots, x_n) = (1, 2, \\dots, n)$ ($1$ choice); if $v_x < 0$, then $n \\ge x_1 > x_2 > \\dots > x_n \\ge 1$, which forces $(x_1, \\dots, x_n) = (n, n-1, \\dots, 1)$ ($1$ choice). The same holds for the $y$- and $z$-coordinates, and since $v \\neq (0, 0, 0)$, not all three sequences can be constant. Conversely, given any triple of sequences for $x$, $y$, and $z$ chosen from these $n + 2$ possibilities such that not all three are constant, each coordinate sequence has the form $a + (k-1)\\delta$ with $\\delta \\in \\{-1, 0, 1\\}$, so $P_k = P_1 + (k-1)d$ for $k = 1, \\dots, n$ with a nonzero direction vector $d = (d_x, d_y, d_z)$. Hence $P_1, \\dots, P_n$ are $n$ distinct points of $S$ lying in strict linear order along the line $L = \\{P_1 + t d : t \\in \\mathbb{R}\\}$. Since $|L \\cap S| \\le n$, we have $L \\cap S = \\{P_1, \\dots, P_n\\}$, so $L$ is interesting. Because $n \\ge 2$, each interesting line $L$ has exactly two distinct linear orderings of $L \\cap S$ along $L$ (one orientation and its reverse), so each interesting line corresponds to exactly $2$ valid triples. There are $(n+2)^3 - n^3$ valid triples, so the total number of interesting lines is $N = \\frac{(n+2)^3 - n^3}{2} = 3n^2 + 6n + 4 = 3(n+1)^2 + 1$. Suppose for contradiction that $3(n+1)^2 + 1 = 2^m$ for some integer $n > 1$ and integer $m$. Since $n \\ge 2$, we have $2^m = 3(n+1)^2 + 1 \\ge 28$, so $m \\ge 5$ and therefore $8 \\mid 2^m$. However, if $n$ is odd then $n+1$ is even, so $3(n+1)^2 + 1$ is odd and not divisible by $8$; if $n$ is even then $n+1 = 2r+1$ is odd, so $(n+1)^2 = 4r(r+1) + 1 \\equiv 1 \\pmod{8}$ (since $r(r+1)$ is even), giving $3(n+1)^2 + 1 \\equiv 3 \\cdot 1 + 1 = 4 \\pmod{8}$, which is also not divisible by $8$. This contradiction shows that no such $n > 1$ exists.",
+      "answer": "No",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian reference answer 'Шуканого кубика не існує.' translates to 'The sought-after cube/die does not exist.' In an existence problem, this expresses the same negative mathematical conclusion as the concise English answer 'No'."
+      }
+    }
+  ]
+}

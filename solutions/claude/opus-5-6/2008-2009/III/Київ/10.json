@@ -1,0 +1,25 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#2",
+      "solution": "**1)** Контрприклад: $a=c=2$, $b=d=4$. Тоді $ab=bc=cd=da=8=2^3$, але ні $2$, ні $4$ не є кубом натурального числа. Отже, не обов’язково.\n\n**2)** Нехай $ab=x^3$, $bc=y^3$, $cd=z^3$, $de=t^3$, $ea=u^3$, де $x,y,z,t,u$ — натуральні числа. Тоді\n$$a^2=\\frac{(ab)(cd)(ea)}{(bc)(de)}=\\left(\\frac{xzu}{yt}\\right)^3,$$\nзвідки\n$$a=\\frac{a^3}{a^2}=\\left(\\frac{a\\,y\\,t}{x\\,z\\,u}\\right)^3.$$\nОтже, $a$ є кубом додатного раціонального числа.\n\nПокажемо, що тоді $a$ — куб натурального числа. Запишемо $a=\\left(\\frac{p}{q}\\right)^3$, де $p,q$ — натуральні взаємно прості числа. Тоді $p^3=a q^3$, тобто $q^3$ ділить $p^3$. Оскільки $p^3$ і $q^3$ взаємно прості, то $q=1$ і $a=p^3$.\n\nУмова не змінюється при циклічній заміні $a\\to b\\to c\\to d\\to e\\to a$, тому таке саме міркування доводить, що й числа $b,c,d,e$ є кубами натуральних чисел. Отже, у випадку п’яти чисел — обов’язково.",
+      "answer": "1) Ні, не обов’язково; 2) Так, обов’язково.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that part 1 is 'no, not necessarily' and part 2 is 'yes, necessarily'; they differ only in numbering format and capitalization."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#3",
+      "solution": "The second player wins by using central symmetry about the centre $O$ of the big square.\n\n**Setup.** Since 2009 is odd, $O$ is the centre of the central unit cell, so $O$ lies on no unit segment. Hence every unit segment $s$ of the board has a symmetric image $s'$, also a segment of the board, and $s' \\ne s$.\n\n**Strategy of the second player.** After the first player colours a segment $s$:\n1. if some cell now has exactly three coloured sides, colour its fourth side and win;\n2. otherwise, colour $s'$.\n\n**Claim.** At the start, and after every non-winning move of the second player:\n(a) the set of coloured segments is symmetric about $O$;\n(b) every cell has at most two coloured sides.\n\nThis is true at the start, when nothing is coloured. Suppose it is true before the first player's move $s$. By (b), this move cannot complete a cell, so the first player does not win with it. If a cell with three coloured sides has appeared, the second player wins by rule 1. Otherwise every cell still has at most two coloured sides. By (a) and $s' \\ne s$, the segment $s'$ is not yet coloured, so rule 2 can be carried out, and (a) holds again afterwards.\n\nNow check (b). Only cells having $s'$ as a side are affected. Let $D$ be such a cell and $D^*$ its symmetric image, which has $s$ as a side.\n\n- Case $D^* \\ne D$. Then $s'$ is not a side of $D^*$. Otherwise, by symmetry, $s$ would be a side of $D$, and the two different cells $D$ and $D^*$ would share two sides $s$ and $s'$, which is impossible. So colouring $s'$ did not change $D^*$, and it still has at most two coloured sides. By (a), $D$ has the same number of coloured sides as $D^*$, so at most two.\n\n- Case $D^* = D$. Then $D$ is the central cell. Its sides form two pairs of mutually symmetric (opposite) sides, so by (a) the number of its coloured sides is even. Before $s'$ was coloured this number was at most 2, so now it is at most 3, and being even it is at most 2.\n\nThus (b) holds again, and the claim is proved by induction.\n\n**Conclusion.** By the claim, the first player can never complete a cell. The number of segments is finite, and if all of them were coloured then every cell would be complete, so at some moment a completed cell appears for the first time. This must happen after a move of the second player. Therefore the player who moves second wins.",
+      "answer": "The player who moves second wins.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says 'The one who moves second' in Ukrainian, and the student's answer says the player who moves second wins; both identify the second player as the winner."
+      }
+    }
+  ]
+}

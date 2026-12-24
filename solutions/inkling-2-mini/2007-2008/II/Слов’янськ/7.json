@@ -1,0 +1,55 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "Після двох підвищень і одного зниження ціна стала рівною 1.5·1.05·1.06·0.89 = 297171/200000 = 1.485855 грн. Оскільки добуток множників дорівнює 0.99057 < 1, ціна змінилася: знизилася на 1.5 − 1.485855 = 0.014145 грн.",
+      "answer": "Так, знизилася до 297171/200000 грн (1.485855 грн), на 0.014145 грн",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference says the quantity changed and decreased (\"Змінилася, зменшилася\"). Student's answer confirms it decreased (\"знизилася\") to 297171/200000 грн = 1.485855 грн, by 0.014145 грн; the numbers are internally consistent (1.485855 + 0.014145 = 1.5) and do not contradict the reference's qualitative claim of a decrease."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "Тризначні числа: 100\\le n\\le999. Потрібно n\\equiv3\\pmod8. Найменше таке число \\ge100: 107 (бо 104\\equiv0). Найбільше не більше 999: 995 (бо 992\\equiv0, тож 995\\equiv3). Числа утворюють арифметичну прогресію 107,115,\\ldots,995 з різницею 8. Кількість: \\frac{995-107}{8}+1=\\frac{888}{8}+1=111+1=112.",
+      "answer": "112",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same integer 112, so they denote the identical mathematical value."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Нехай E, Н, F — множини учнів, які вивчають англійську, німецьку і французьку мови відповідно. |E|=28, |Н|=30, |F|=42, |E∩Н|=8, |F∩E|=10, |Н∩F|=5, |E∩Н∩F|=3. Лише англійську: 28-(8+10-3)=13. Лише французьку: 42-(10+5-3)=30. Лише німецьку: 30-(8+5-3)=20. Разом хоча б одну мову: 28+30+42-(8+10+5)+3=80, тому жодної мови не вивчають 100-80=20 учнів.",
+      "answer": "Лише англійську — 13; лише французьку — 30; лише німецьку — 20; жодної мови — 20 учнів",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state English-only 13, German-only 20, French-only 30, and no language 20; only the ordering of the clauses differs, which is irrelevant."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "Нехай n — кількість спробованих задач, x — розв’язаних серед них; тоді неправильно спробовано y=n-x. Балів: 8x-5y=13. Підставляємо y=n-x: 8x-5(n-x)=13, тобто 13x-5n=13. Звідси mod 13: -5n≡0 (mod 13), тому n≡0 (mod 13), бо gcd(5,13)=1. Оскільки 0≤n≤20 і n=0 не дає 13 балів, можливе лише n=13. Перевірка: x=6, y=7, z=20-13=7; 8·6-5·7=48-35=13.",
+      "answer": "13 задач",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states a full result (13 attempted, 6 correct, 7 incorrect), while the student gives only \"13 задач\" with no breakdown; they do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "При a=1 рівняння має вигляд x=x+2, тому розв’язків немає. При a≠1: (a-1)x=a+1, отже x=(a+1)/(a-1)=1+2/(a-1). Щоб корінь був парним цілим числом, потрібно, щоб a-1 ділив 2; для натуральних a>1 це дасть a-1∈{1,2}, тобто a=2 або a=3. Для a=2 маємо x=3 — непарний, а для a=3 маємо x=2 — парний. Отже, лише a=3.",
+      "answer": "a=3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same equation a = 3; formatting differences do not affect mathematical meaning."
+      }
+    }
+  ]
+}

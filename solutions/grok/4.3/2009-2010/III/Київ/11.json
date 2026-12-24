@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "LHS is geometric series with a=-1, r=-2: \\frac{(-2)^{n+1}-1}{3}. RHS is \\frac{4^{2011}-1}{3}. Set equal: (-2)^{n+1}=4^{2011}. Since RHS>0, n+1 even and 2^{n+1}=2^{4022}, so n=4021 (satisfies even exponent). Only solution.",
+      "answer": "4021",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same numerical value 4021 (reference specifies variable n)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "The 11×11×11 cube consists of concentric cubic shells with side lengths 11, 9, 7, 5, 3, 1. These are colored alternately, starting with yellow for the outermost shell. The number of unit cubes in a shell of outer side length m and inner side length m-2 is m³ - (m-2)³. Yellow shells (odd positions): 11³-9³ = 602, 7³-5³ = 218, 3³-1³ = 26; sum 846. Blue shells (even positions): 9³-7³ = 386, 5³-3³ = 98, 1³ = 1; sum 485.",
+      "answer": "846 yellow, 485 blue",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference states 485 blue and 846 yellow; student states identical quantities with same colors."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "The equations are rearranged to \\(x^2(1 - y^2) = 1 - xy\\), and similarly for the cyclic permutations. Analysis shows that if any variable is zero, a contradiction arises (e.g., substituting \\(x = 0\\) yields \\(1 = 0\\)). Thus all variables are positive. Rewriting the first equation yields \\((xy - \\frac{1}{2})^2 = x^2 - \\frac{3}{4}\\). For the right side to be nonnegative, \\(x \\geq \\frac{\\sqrt{3}}{2}\\), and similarly for \\(y, z\\). Moreover, since \\(xy \\geq \\frac{3}{4} > \\frac{1}{2}\\), it follows that \\(xy = \\frac{1}{2} + \\sqrt{x^2 - \\frac{3}{4}}\\). Define the function \\(f(t) = \\frac{1 + \\sqrt{4t^2 - 3}}{2t}\\) for \\(t \\geq \\frac{\\sqrt{3}}{2}\\). Then \\(y = f(x)\\), \\(z = f(y)\\), and \\(x = f(z)\\), so \\(x = f^3(x)\\). The equation \\(f(t) = t\\) has the unique nonnegative solution \\(t = 1\\) (verified by substituting and solving the resulting quadratic, which factors as \\((t^2 - 1)^2 = 0\\)). Since \\(f(t) \\to 1 < t\\) as \\(t \\to \\infty\\) and there is only one root to \\(f(t) = t\\), it follows that \\(f(t) < t\\) for all \\(t \\geq \\frac{\\sqrt{3}}{2}\\) with \\(t \\neq 1\\). Suppose there exists a solution with \\(x \neq 1\\). Then \\(y = f(x) < x\\), \\(z = f(y) < y < x\\), and \\(f(z) < z < x\\), contradicting \\(f(z) = x\\). If any two variables are equal (say \\(z = x\\)), the equations force \\(x = y = z\\), reducing to the case already considered, which yields only the solution \\(x = y = z = 1\\). Thus the only nonnegative solution is \\(x = y = z = 1\\).",
+      "answer": "x = y = z = 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state identically that x=y=z=1; formatting differences are irrelevant."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "Each programmer is assigned a unique vector in \\{0,1\\}^r, where the j-th coordinate indicates the team (0 or 1) in round j. For any two programmers to be separated in at least one round, their vectors must differ in at least one position, so the map must be injective and thus 2^r \\geq 2010. Since 2^{10} = 1024 < 2010 and 2^{11} = 2048 > 2010, we have r \\geq 11. It remains to show that r = 11 is achievable under the balance constraint (exactly 1005 programmers per team per round). Consider the full hypercube \\{0,1\\}^{11} of size 2048. For each coordinate, there are originally 1024 ones. Removing a set R of 38 vectors such that each coordinate has exactly 19 ones in R leaves 1024 - 19 = 1005 ones per coordinate. To construct such an R, note that r = 11 is odd, so no vector equals its bit-wise complement. The 2048 vectors form 1024 disjoint pairs \\{v, \\overline{v}\\}. Each such pair contributes exactly one 1 to every coordinate. Selecting any 19 pairs yields |R| = 38 vectors with exactly 19 ones per coordinate. The corresponding set S of 2010 vectors in the hypercube is then balanced in each coordinate and consists of distinct vectors, satisfying all conditions. Thus the minimal r is 11.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The numerical value 11 matches exactly; the added unit 'раундів' (rounds) is contextual to the problem and does not create a substantive mathematical distinction."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "We seek all natural numbers m, n > 1 such that n³ − 1 divides mn − 1, i.e., mn ≡ 1 (mod n³ − 1). Let d = n³ − 1. Then m = (1 + k d)/n for integer k ≥ 0 yielding m > 1 integer. The congruence 1 + k d ≡ 0 (mod n) simplifies to k ≡ 1 (mod n), hence k = 1 + t n with t ∈ ℕ₀. Substituting produces m = n² + t(n³ − 1). Direct substitution confirms mn − 1 = (n² + t(n³ − 1))n − 1 is an integer multiple of d. Negative t yields m ≤ 0, excluded. Thus all solutions are parametrized exactly by n > 1 and t ≥ 0.",
+      "answer": "\\{(n^{2} + t(n^{3}-1), n) \\mid n \\in \\mathbb{N}, n>1, t \\in \\mathbb{N}_{0}\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference is the set {(k,k²),(k²,k) | k>1 natural}. Student set is {(n² + t(n³-1),n) | n>1 natural, t≥0 integer}, which includes extras like (11,2) and misses all (k,k²) pairs."
+      }
+    }
+  ]
+}

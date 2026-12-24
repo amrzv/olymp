@@ -1,0 +1,25 @@
+{
+  "model": "gemini-helium",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Позначимо через $P$ точку перетину вказаних прямих і нехай $\\angle A = \\alpha$, де $0^\\circ < \\alpha < 180^\\circ$. Покладемо $\\vec{b} = \\overrightarrow{AB}$, $\\vec{p} = \\overrightarrow{AP}$, а через $\\vec{u}$ позначимо одиничний напрямний вектор променя $AC$. Не обмежуючи загальності (за потреби виконавши гомотетію, яка зберігає кути та властивості заданих ліній), вважатимемо, що $|\\vec{b}| = 1$. Тоді $|\\vec{b}| = |\\vec{u}| = 1$ і $\\vec{b}\\cdot\\vec{u} = \\cos\\alpha$. Запишемо три умови належності точки $P$: 1) Точка $P$ лежить на серединному перпендикулярі до сторони $AB$, тому $PA = PB$, тобто $|\\vec{p}|^2 = |\\vec{p} - \\vec{b}|^2$. Розкривши квадрат модуля, дістаємо $|\\vec{p}|^2 = |\\vec{p}|^2 - 2\\vec{p}\\cdot\\vec{b} + |\\vec{b}|^2$, звідки $\\vec{p}\\cdot\\vec{b} = \\frac{1}{2}$. 2) Точка $P$ лежить на прямій, що містить висоту з вершини $B$ до сторони $AC$, тому $\\overrightarrow{BP}\\cdot\\vec{u} = 0$, тобто $(\\vec{p} - \\vec{b})\\cdot\\vec{u} = 0$, звідки $\\vec{p}\\cdot\\vec{u} = \\vec{b}\\cdot\\vec{u} = \\cos\\alpha$. 3) Точка $P$ лежить на внутрішній бісектрисі кута $A$ (зокрема, на прямій, що її містить). Оскільки $|\\vec{b}| = |\\vec{u}| = 1$ і $0^\\circ < \\alpha < 180^\\circ$, вектор $\\vec{b} + \\vec{u}$ є ненульовим ($|\\vec{b} + \\vec{u}|^2 = 2 + 2\\cos\\alpha > 0$) і напрямлений уздовж внутрішньої бісектриси кута $A$. Отже, $\\vec{p} = t(\\vec{b} + \\vec{u})$ для деякого дійсного $t$. Підставимо цей вираз у перші дві умови: $\\frac{1}{2} = \\vec{p}\\cdot\\vec{b} = t(|\\vec{b}|^2 + \\vec{u}\\cdot\\vec{b}) = t(1 + \\cos\\alpha)$ та $\\cos\\alpha = \\vec{p}\\cdot\\vec{u} = t(\\vec{b}\\cdot\\vec{u} + |\\vec{u}|^2) = t(1 + \\cos\\alpha)$. Прирівнюючи праві частини, отримуємо $\\cos\\alpha = \\frac{1}{2}$. Оскільки $0^\\circ < \\alpha < 180^\\circ$, єдиним розв'язком є $\\alpha = 60^\\circ$. Перевіримо існування такої конфігурації: для будь-якого трикутника $ABC$ з кутом $\\angle A = 60^\\circ$ точка $P$ із $\\vec{p} = \\frac{1}{3}(\\vec{b} + \\vec{u})$ (тобто $t = \\frac{1}{3} > 0$) лежить на відкритому промені бісектриси кута $A$ та задовольняє умови $\\vec{p}\\cdot\\vec{b} = \\frac{1}{3}(1 + \\frac{1}{2}) = \\frac{1}{2}$ і $(\\vec{p} - \\vec{b})\\cdot\\vec{u} = \\frac{1}{3}(\\frac{1}{2} + 1) - \\frac{1}{2} = 0$, отже лежить також на серединному перпендикулярі до $AB$ і на висоті з вершини $B$ (а саме на відкритому відрізку $BH$, де $H$ — основа висоти, адже $\\overrightarrow{AH} = \\frac{1}{2}\\vec{u}$ і $\\vec{p} = \\frac{1}{3}\\vec{b} + \\frac{2}{3}\\overrightarrow{AH}$). Якщо при цьому $\\angle C < 90^\\circ$ (наприклад, у рівносторонньому трикутнику $ABC$), то $|\\overrightarrow{AC}| > |\\overrightarrow{AH}| = \\frac{1}{2}$, тому в розкладі $\\overrightarrow{AP} = \\frac{1}{3}\\overrightarrow{AB} + \\frac{1}{3|\\overrightarrow{AC}|}\\overrightarrow{AC}$ обидва коефіцієнти додатні, а їхня сума менша за $1$, отже точка $P$ лежить строго всередині трикутника $ABC$. Таким чином, $\\angle A = 60^\\circ$.",
+      "answer": "60^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same angle value of 60 degrees with the degree unit preserved. The reference answer merely includes the label \"\\angle A =\", which is a standard notational difference when reporting a single requested angle measure."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "О 9:00 хвилинна стрілка вказує на 12 (кут $0^{\\circ}$), а годинна стрілка — на 9 (кут $9 \\cdot 30^{\\circ} = 270^{\\circ}$ за годинниковою стрілкою від 12). За 1 хв хвилинна стрілка повертається на $\\frac{360^{\\circ}}{60} = 6^{\\circ}$, а годинна — на $\\frac{30^{\\circ}}{60} = \\frac{1}{2}^{\\circ}$. Нехай хвилинна стрілка вперше наздожене годинну через $t > 0$ хв. Умова збігу стрілок (за модулем $360^{\\circ}$) має вигляд $6t - \\left(270 + \\frac{1}{2}t\\right) = 360k$ для деякого цілого $k$, тобто $\\frac{11}{2}t = 270 + 360k$. Щоб знайти найменше додатне $t$, обираємо найменше ціле $k$, для якого $270 + 360k > 0$: це $k = 0$ (оскільки $270 + 360 \\cdot (-1) = -90 < 0$). Тоді $\\frac{11}{2}t = 270$, звідки $t = \\frac{540}{11} = 49\\frac{1}{11}$ хв (дріб нескоротний, бо $540 = 11 \\cdot 49 + 1$). Перевірка: $0 < \\frac{540}{11} < 60$, і через $\\frac{540}{11}$ хв обидві стрілки перебуватимуть під кутом $\\left(6 \\cdot \\frac{540}{11}\\right)^{\\circ} = \\left(270 + \\frac{1}{2} \\cdot \\frac{540}{11}\\right)^{\\circ} = \\left(\\frac{3240}{11}\\right)^{\\circ} = \\left(294\\frac{6}{11}\\right)^{\\circ}$.",
+      "answer": "\\frac{540}{11}\\text{ хв}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The mixed number 49 1/11 equals (49 * 11 + 1)/11 = 540/11, and the unit 'хвилин' matches the abbreviation 'хв' (minutes). The extra word 'Черещ' (a typo for 'Через', meaning 'in' or 'after') is just phrasing around the same duration."
+      }
+    }
+  ]
+}

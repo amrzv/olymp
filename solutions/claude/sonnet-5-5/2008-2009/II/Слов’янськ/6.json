@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#1",
+      "solution": "Нехай перше число x, друге y. Тоді 0,05x = 15, тому x = 15/0,05 = 300. Далі 0,08y = 16, тому y = 16/0,08 = 200. Отже, 300 > 200, і різниця дорівнює 300 − 200 = 100.",
+      "answer": "Перше число 300, друге число 200; перше більше за друге на 100.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the first number as 300 and the second as 200, and both state that the first is larger. The student also adds that the difference is 100, which is correct (300 - 200) and consistent with the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#2",
+      "solution": "До 11:00 пасажирський поїзд проїде 2·54 = 108 км. Швидкий поїзд наздоганяє його зі швидкістю 72 − 54 = 18 км/год, тому наздожене за 108/18 = 6 год після свого відправлення. За цей час він проїде 72·6 = 432 км. Перевірка: пасажирський поїзд їхатиме 8 год, тобто 54·8 = 432 км. Отже, пропустити швидкий поїзд потрібно на відстані 432 км від станції A.",
+      "answer": "432 км",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states the passenger train must let the express train pass at a distance of 432 km from station A. The student's answer, 432 km, gives the same value and units, so the two are equivalent. The student omits the full sentence, but the numerical result is identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#4",
+      "solution": "Кількість однакових подарунків n має ділити без остатку 320, 240 і 200 (усе розподіляється порівну). Найбільше таке n дорівнює НСД(320, 240, 200). Оскільки 320 = 2^6·5, 240 = 2^4·3·5, 200 = 2^3·5^2, то НСД = 2^3·5 = 40. У кожному подарунку: горіхів 320/40 = 8, цукерок 240/40 = 6, пряників 200/40 = 5.",
+      "answer": "40 подарунків; у кожному 8 горіхів, 6 цукерок, 5 пряників",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 40 identical gifts, each containing 8 nuts, 6 candies and 5 gingerbread cookies. The student's answer matches the reference in meaning."
+      }
+    }
+  ]
+}

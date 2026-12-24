@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/11.md#1",
+      "solution": "Substituting \\(y=-(x+z)\\) into the second equation gives \\(x^2+(2-a)xz+z^2=0\\). If \\(z=0\\), then \\(x=y=0\\), and the origin is a solution for every \\(a\\). If \\(z\\ne0\\), dividing by \\(z^2\\) and setting \\(t=x/z\\) gives \\(t^2+(2-a)t+1=0\\). Conversely, each real root \\(t\\) gives a nonzero solution \\((t,-t-1,1)\\). Thus the origin is the unique solution exactly when the discriminant is negative: \\((2-a)^2-4=a(a-4)<0\\), equivalently \\(0<a<4\\).",
+      "answer": "\\(a\\in(0,4)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify 0 < a < 4, excluding both endpoints."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#2",
+      "solution": "The map \\(x\\mapsto 48/x\\) permutes \\(M\\) and is its own inverse. Thus it induces an involution \\(S\\mapsto S^*=\\{48/x:x\\in S\\}\\) on the four-element subsets. Writing \\(P(S)\\) for the product of the elements of \\(S\\), we have \\(P(S)P(S^*)=48^4=2304^2\\). Hence every subset with product less than \\(2009\\) maps injectively to one with product greater than \\(2304\\). The subset \\(\\{1,2,24,48\\}\\) has product exactly \\(2304\\), so it belongs to the greater-than-\\(2009\\) class but is not in this injection’s image. The inequality in the counts is therefore strict.",
+      "answer": "There are more four-element subsets with product greater than \\(2009\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both identify the sets whose elements have product strictly greater than 2009 as the more numerous group. The student describes the sets under comparison as four-element subsets."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#4",
+      "solution": "Fix \\(x=1\\) and \\(y=4\\). The constraint becomes \\(2t^2-z^2=17\\). Starting from \\((z_0,t_0)=(9,7)\\), define \\((z_{n+1},t_{n+1})=(3z_n+4t_n,\\,2z_n+3t_n)\\). The identity \\(2(2z+3t)^2-(3z+4t)^2=2t^2-z^2\\) shows that every pair satisfies the constraint. The recurrence also gives \\(z_n>t_n>4\\) and \\(t_n\\to\\infty\\), so each quadruple \\((1,4,z_n,t_n)\\) has distinct entries and gcd \\(1\\).\n\nFor these quadruples, \\(P(2t_n^2)=2P(t_n)+2P(4+5z_n)\\). If \\(P\\) has degree \\(d\\ge1\\) and leading coefficient \\(a\\), then \\(z_n<\\sqrt{2}\\,t_n\\) implies that the right-hand side is \\(O(t_n^d)\\). Dividing by \\(t_n^{2d}\\), the right-hand side tends to zero while the left-hand side tends to \\(2^d a\\ne0\\), a contradiction. Thus \\(P\\) is constant. Its value \\(c\\) must satisfy \\(4c=c\\), and \\(c=0\\) indeed works.",
+      "answer": "\\(P(x)\\equiv 0\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student gives only the zero polynomial, omitting the other two solutions: P(x) = x and P(x) = -2."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#5",
+      "solution": "Both \\(t\\mapsto t^3\\) and \\(t\\mapsto 2t^3+t-2\\) are strictly increasing on \\(\\mathbb R\\). Comparing the first two equations shows that \\(x-y\\) and \\(y-z\\) have the same sign; comparing the last two shows the same for \\(y-z\\) and \\(z-x\\). Since these three differences sum to zero, they must all vanish. Thus \\(x=y=z=t\\), and the system reduces to \\(t^3+t-2=0\\). The left side is strictly increasing and vanishes at \\(t=1\\), so this is its unique real root.",
+      "answer": "\\{(1,1,1)\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both specify exactly one solution: (x, y, z) = (1, 1, 1)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#6",
+      "solution": "Fix \\(s\\in\\{1,-1\\}\\). Taking \\(n=s\\) and writing \\(k=|m|\\), we get \\(f(s(k+2))-f(s(k+1))=f(s(k+1))-f(sk)\\) for every integer \\(k\\ge0\\). Thus the sequence \\(f(0),f(s),f(2s),\\ldots\\) has constant first difference, so \\(f(sk)=f(0)+k(f(s)-f(0))\\). This gives the stated form with \\(c=f(0)\\), \\(a=f(1)-c\\), and \\(b=c-f(-1)\\).\n\nConversely, for any \\(m,n\\), the arguments \\(n|m|,n(|m|+1),n(|m|+2)\\) form an arithmetic progression lying entirely in the nonnegative or the nonpositive integers. Since \\(f\\) is affine on each of these sets, twice its middle value equals the sum of its endpoint values, as required.",
+      "answer": "\\(\\displaystyle f(x)=\\begin{cases}c+ax,&x\\ge 0,\\\\c+bx,&x<0,\\end{cases}\\qquad a,b,c\\in\\mathbb Z.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Swapping the parameter names b and c makes the formulas agree on every nonzero integer. However, the reference gives no value at zero, while the student specifies f(0) = c."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#8",
+      "solution": "Model the road network as a connected simple graph on \\(n\\) vertices. Let \\(v_1,\\ldots,v_k\\) be a longest path. Since no path visits every city, \\(k<n\\). Every neighbor of either endpoint lies on the path, since otherwise the path could be extended.\n\nWithin \\(\\{1,\\ldots,k-1\\}\\), consider the sets \\(A=\\{i:v_1\\sim v_{i+1}\\}\\) and \\(B=\\{i:v_i\\sim v_k\\}\\). Each has at least \\(m\\) elements. If some \\(i\\) belonged to both, we could form a cycle through all \\(k\\) vertices: follow the path from \\(v_1\\) to \\(v_i\\), cross to \\(v_k\\), follow the path backward to \\(v_{i+1}\\), and return to \\(v_1\\). By connectedness, some vertex outside this cycle is adjacent to it. Starting at that vertex and then traversing the cycle without closing it gives a path on \\(k+1\\) vertices, contradicting maximality. Thus \\(A\\) and \\(B\\) are disjoint, so \\(k-1\\ge 2m\\) and \\(n\\ge k+1\\ge 2m+2\\).\n\nThe bound is attained by the complete bipartite graph \\(K_{m,m+2}\\), which is connected and has minimum degree \\(m\\). Every path alternates between its two parts, so it uses vertex counts differing by at most one. Since the part sizes differ by two, no path visits every vertex.",
+      "answer": "\\(2m+2\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 2m+2. The reference’s additional proof does not change that result."
+      }
+    }
+  ]
+}

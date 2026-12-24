@@ -1,0 +1,55 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.2",
+      "solution": "Fix a prime $p$ and let $x_n=v_p(a_n)$. Since $v_p([u,v])=\\max$ and $v_p((u,v))=\\min$ of the exponents, we get $x_n=|x_{n-1}-x_{n-2}|$.\n\nThree facts about this recurrence:\n(a) $\\gcd(x_{n-1},x_n)=\\gcd(x_{n-1},x_{n-2})$, so $g=\\gcd(x_{n-1},x_n)$ is the same for all $n$ and divides every term.\n(b) $x_n\\le\\max(x_{n-1},x_{n-2})$. Hence if two consecutive terms are both $<M$, all later terms are $<M$.\n(c) If $x_m=0$ and $x_{m-1}=c$, then from index $m-1$ on the sequence is $c,0,c,c,0,\\dots$. So the zeros are exactly the indices $\\equiv m \\pmod 3$, the other terms equal $c$, and $c=g$.\n\nResidues mod 3: $560\\equiv2$, $1600\\equiv1$, $2007\\equiv0$. Also $560=2^4\\cdot5\\cdot7$ and $1600=2^6\\cdot5^2$.\n\n• $p\\notin\\{2,5,7\\}$: $x_{560}=0$, so by (c) $x_{1600}=c$ (since $1600\\not\\equiv560$). Then $c=0$, every later term is $0$, and $x_{2007}=0$.\n\n• $p=7$: $x_{1600}=0$ and $2007\\not\\equiv1600 \\pmod 3$, so $x_{2007}=c=g$. Now $g\\mid x_{560}=1$ and $g\\ne0$, hence $x_{2007}=1$.\n\n• $p=5$: $x_{560}=1$, $x_{1600}=2$. By (b), every pair $(x_n,x_{n+1})$ with $n\\le1599$ has maximum $\\ge2$. Put $N=x_{561}$.\n By induction, $x_{560+3k}=1$, $x_{561+3k}=N-2k$, $x_{562+3k}=N-2k-1$ for $0\\le k\\le346$; the bound 'maximum $\\ge2$' keeps all these values positive.\n Hence $x_{1600}=x_{562+3\\cdot346}=N-693=2$, so $N=695$ and $x_{1599}=3$.\n Continuing, $x_{1601}=1$, $x_{1602}=1$, $x_{1603}=0$. By (c) the zeros sit at indices $\\equiv1 \\pmod 3$ with $c=1$, so $x_{2007}=1$.\n\n• $p=2$: $x_{560}=4$, $x_{1600}=6$. Every pair with $n\\le1599$ has maximum $\\ge6$. Put $N=x_{561}$.\n By induction, $x_{560+3k}=4$, $x_{561+3k}=N-8k$, $x_{562+3k}=N-8k-4$ for $k\\le346$.\n Hence $x_{1600}=N-2772=6$, so $N=2778$ and $x_{1599}=10$.\n Continuing, $x_{1601}=4$, $x_{1602}=2$, $x_{1603}=2$, $x_{1604}=0$. The zeros sit at indices $\\equiv2 \\pmod 3$ with $c=2$, so $x_{2007}=2$.\n\nTherefore $a_{2007}=2^2\\cdot5\\cdot7=140$.\n\nExistence: take the exponent pairs at indices $(560,561)$ to be $(4,2778)$ for $p=2$, $(1,695)$ for $p=5$, $(1,1)$ for $p=7$, and $0$ for all other primes. Extend backwards with $x_{n-1}=x_n+x_{n+1}$, which always satisfies the recurrence. Running forward gives $a_{560}=560$ and $a_{1600}=1600$. So $140$ is attained, and it is the only possible value.",
+      "answer": "$a_{2007}=140$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state a_{2007} = 140; they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.3",
+      "solution": "**Вибір пари.** Візьмемо $m=985$, $n=1393$; це підхідний дріб розкладу $\\sqrt2=[1;2,2,\\dots]$. Маємо $n^2=1940449$ і $2m^2=1940450$, тобто $n^2-2m^2=-1$. Звідси випливає таке:\n- $\\gcd(m,n)=1$, бо спільний дільник ділив би $-1$;\n- $n/m<\\sqrt2$;\n- $\\sqrt2-\\frac nm=\\frac{2m^2-n^2}{m(m\\sqrt2+n)}=\\frac{1}{m(n+m\\sqrt2)}$.\n\n**Перевірка рівності для всіх $k\\le 2009$.** Оскільки $n/m<\\sqrt2$, завжди $[kn/m]\\le[k\\sqrt2]$. Припустимо, що для деякого $k\\le2009$ нерівність строга. Покладемо $p=[k\\sqrt2]$. Тоді $p\\ge[kn/m]+1>kn/m$. Також $p<k\\sqrt2$, бо $\\sqrt2$ ірраціональне. Отже, $\\frac nm<\\frac pk<\\sqrt2$.\n\nЧисло $pm-kn$ ціле й додатне, тому $\\frac pk-\\frac nm\\ge\\frac1{km}$. Звідси\n$$\\frac1{km}<\\sqrt2-\\frac nm=\\frac1{m(n+m\\sqrt2)},$$\nтобто $k>n+m\\sqrt2>1393+985\\cdot1.4=2772>2009$. Це суперечність. Отже, $[kn/m]=[k\\sqrt2]$ для всіх $k=1,\\dots,2009$.\n\n**Єдиність.**\n1. При $k=m\\le2009$ маємо $n=[m\\sqrt2]<m\\sqrt2$, тобто $n/m<\\sqrt2$.\n2. При $k=985$ маємо $[985\\sqrt2]=1393$, бо $985\\sqrt2\\approx1393.0004$. Якби $n/m<1393/985$, то $[985n/m]\\le1392$, що неможливо. Отже, $n/m\\ge1393/985$.\n3. Якби $1393/985<n/m<\\sqrt2$, то\n$$\\frac1{985m}\\le\\frac nm-\\frac{1393}{985}<\\sqrt2-\\frac{1393}{985}=\\frac1{985(1393+985\\sqrt2)},$$\nзвідки $m>2786$, що суперечить умові $m\\le2009$.\n\nОтже, $n/m=1393/985$, і з умови взаємної простоти $(m;n)=(985;1393)$.\n\n**Відповідь:** так, така пара існує, і це $(985;1393)$.",
+      "answer": "Так, існує: $(m;n)=(985;\\,1393)$. Це єдина така пара.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is \"Yes, it exists.\" The student also answers \"Yes, it exists\" (\"Так, існує\") and adds an example pair (985, 1393). That extra detail does not contradict the reference's affirmative conclusion. Its claim that the pair is unique cannot be checked without the problem statement, so the judgment rests on the matching yes/no conclusion."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.4",
+      "solution": "**Case $n=3$: possible for every $m\\ge 3$.** Write $2$ in every cell of rows 1 and 3, and $-3$ in every cell of row 2.\n\n- Any $2\\times2$ square lies in two adjacent rows, one of which is row 2. So it contains two 2's and two $(-3)$'s, and its sum is $4-6=-2<0$.\n- Any $3\\times3$ square covers all three rows. It contains six 2's and three $(-3)$'s, and its sum is $12-9=3>0$.\n\n**Case $n\\ge 4$: impossible.** Since $m\\ge n\\ge 4$, the table contains a $4\\times4$ sub-table. Suppose it is filled as required, and consider that sub-table.\n\n1. Add up the sums of all nine $2\\times2$ squares in it. Cell $(r,c)$ is counted $p_r p_c$ times, where $p_r$ is the number of length-2 row windows in $\\{1,2,3,4\\}$ containing $r$. Thus $(p_1,p_2,p_3,p_4)=(1,2,2,1)$.\n2. Add up the sums of all four $3\\times3$ squares in it. Cell $(r,c)$ is counted $q_r q_c$ times, where $q_r$ is the number of length-3 windows in $\\{1,2,3,4\\}$ containing $r$. Thus $(q_1,q_2,q_3,q_4)=(1,2,2,1)$.\n3. Since $p=q$, every cell has the same multiplicity in both totals, given by the matrix\n$$\\begin{pmatrix}1&2&2&1\\\\2&4&4&2\\\\2&4&4&2\\\\1&2&2&1\\end{pmatrix}.$$\nHence the two totals are equal.\n4. The first total is a sum of nine negative numbers, so it is negative. The second is a sum of four positive numbers, so it is positive. This is a contradiction.\n\nTherefore no table with $n\\ge4$ satisfies the conditions, and the required pairs are exactly $(3,m)$ with $m\\ge 3$.",
+      "answer": "All pairs $(3,m)$ with $m\\ge 3$; no pair with $n\\ge 4$ works.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the set of pairs (3,m) with m≥3. The student's extra remark that no pair with n≥4 works is consistent with this and does not change the answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#3.2",
+      "solution": "Let $L$ denote the left-hand side.\n\n**Step 1 (one-variable bound).** For $x\\ge 0$, expanding gives\n$$2(1+x^2)^3-(1+x)^3(1+x^3)=x^6-3x^5+3x^4-2x^3+3x^2-3x+1.$$\nThis equals $(x-1)^4(x^2+x+1)$. To see it, divide by $x^3$ and set $t=x+\\frac1x$: the expression becomes $t^3-3t^2+4=(t-2)^2(t+1)$, and $t-2=\\frac{(x-1)^2}{x}$. One can also check it by direct multiplication.\n\nSince $(x-1)^4(x^2+x+1)\\ge 0$,\n$$\\left(\\frac{1+x^2}{1+x}\\right)^3\\ge \\frac{1+x^3}{2}>0,$$\nwith equality if and only if $x=1$.\n\n**Step 2.** Apply Step 1 to $x=a,b,c$ and multiply the three inequalities. All quantities are positive, so\n$$L^3\\ge \\frac{(1+a^3)(1+b^3)(1+c^3)}{8}.$$\n\n**Step 3.** Expand the product:\n$$(1+a^3)(1+b^3)(1+c^3)=1+(a^3+b^3+c^3)+(a^3b^3+b^3c^3+c^3a^3)+a^3b^3c^3.$$\nBy AM–GM, $a^3+b^3+c^3\\ge 3abc$ and $a^3b^3+b^3c^3+c^3a^3\\ge 3a^2b^2c^2$. Hence\n$$(1+a^3)(1+b^3)(1+c^3)\\ge 1+3abc+3a^2b^2c^2+a^3b^3c^3=(1+abc)^3.$$\n\n**Step 4.** Combining Steps 2 and 3 gives $L^3\\ge \\left(\\frac{1+abc}{2}\\right)^3$. Both sides are positive, so taking cube roots yields $L\\ge \\frac{1+abc}{2}$, which proves the inequality.\n\n**Equality.** Equality requires equality in Step 2. A product of positive factors, each at least its bound, attains the product of bounds only if every factor attains its own bound. By Step 1 this forces $a=b=c=1$.\n\nConversely, for $a=b=c=1$ we get $L=\\frac{8}{8}=1$ and $\\frac{1+1}{2}=1$, so equality does hold.",
+      "answer": "The inequality holds for all $a,b,c\\ge 0$. Equality holds only for $a=b=c=1$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say equality holds exactly at a=b=c=1. The reference translates as \"Equality is attained at a=b=c=1.\" The student's extra statement that the inequality holds is consistent with the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#4.1",
+      "solution": "The statement mentions $n$, but $n$ does not appear in the printed expression. This is presumably a lost exponent, so the expression is taken to be $N=1324+279m+5^n$. Note that the literal expression $1329+279m$ is $\\equiv 6 \\pmod 9$: it is divisible by 3 but not by 9, so it is never a $k$-th power for $k\\ge 2$. Hence the literal reading has no solution.\n\nNote that $279=9\\cdot 31$, so $N\\equiv 1324+5^n \\pmod{279}$.\n\n**$k=2$ is impossible.**\n\n- Mod 3: $N\\equiv 1+(-1)^n$. If $n$ is even, $N\\equiv 2 \\pmod 3$, which is not a square residue. So $n$ is odd and $3\\mid N$.\n- Since $3\\mid N$, a square $N$ must satisfy $9\\mid N$. As $1324\\equiv 1 \\pmod 9$, we need $5^n\\equiv -1\\equiv 8 \\pmod 9$.\n- The residues of $5^n \\bmod 9$ cycle with period 6: $5,7,8,4,2,1$. So $5^n\\equiv 8$ forces $n\\equiv 3 \\pmod 6$; in particular $3\\mid n$.\n- Since $5^3=125=4\\cdot 31+1\\equiv 1 \\pmod{31}$, we get $5^n\\equiv 1 \\pmod{31}$. Hence $N\\equiv 1325=42\\cdot 31+23\\equiv 23 \\pmod{31}$.\n- Squaring $1,\\dots,15$ gives the quadratic residues mod 31: $\\{1,2,4,5,7,8,9,10,14,16,18,19,20,25,28\\}$. The number 23 is not among them.\n\nThis is a contradiction, so $N$ is never a perfect square.\n\n**$k=3$ is attainable.** Take $m=5$, $n=2$:\n$1324+279\\cdot 5+5^2=1324+1395+25=2744=14^3$.\n\nTherefore the smallest such $k$ is $3$.",
+      "answer": "k=3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state k = 3; the only difference is LaTeX formatting."
+      }
+    }
+  ]
+}

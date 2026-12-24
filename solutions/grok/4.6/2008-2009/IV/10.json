@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/10.md#1",
+      "solution": "Нехай \\(A=\\prod_{k=200}^{900}k^{2}\\) та \\(V=\\prod_{k=200}^{900}(k^{2}-1)\\). Тоді \\(\\omega(A)\\) дорівнює кількості різних простих дільників чисел від \\(200\\) до \\(900\\), а \\(\\omega(V)\\) — кількості різних простих дільників чисел від \\(199\\) до \\(901\\).\n\nБудь-яке просте \\(p\\le 900\\) ділить хоча б одне число з відрізка \\([200,900]\\): якщо \\(p\\ge 200\\), то саме \\(p\\) лежить у цьому відрізку; якщо \\(p<200\\), то \\(2p\\le 398\\le 900\\) і \\(2p\\ge 4\\), причому для \\(p=199\\) маємо \\(2\\cdot 199=398\\in[200,900]\\). Отже, множина простих дільників \\(A\\) — це всі прості, не більші за \\(900\\), тобто \\(\\omega(A)=\\pi(900)\\).\n\nЧисла від \\(199\\) до \\(901\\) містять відрізок \\([200,900]\\), тому всі прості дільники \\(A\\) є дільниками \\(V\\). Додаткові множники \\(199\\) і \\(901\\) не дають нових простих: \\(199\\) уже ділить \\(A\\) (як показано вище), а \\(901=17\\cdot 53\\). Оскільки \\(901\\) складене, маємо \\(\\pi(901)=\\pi(900)\\). Таким чином, \\(\\omega(V)=\\pi(900)=\\omega(A)\\).\n\nОтже, кількість різних простих дільників у Альоші та Варі однакова.",
+      "answer": "однаково",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same mathematical conclusion: the numbers are equal. The reference (Ukrainian) says they turn out equal; the student answer \"однаково\" means \"the same/equally\" and is a paraphrase of that result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#2",
+      "solution": "Нехай $n=2009$. Спочатку пофарбовані рядок $1$ і стовпчик $1$. Кожен хід коня здійснюється на поле з ще не пофарбованими рядком і стовпчиком і фарбує їх. Уся шахівниця стане червоною тоді й лише тоді, коли буде пофарбовано всі рядки або всі стовпчики. Отже, необхідно зробити рівно $n-1$ ходів, які відвідають усі рядки і всі стовпчики рівно по одному разу (тобто утворюють шлях коня по $n$ клітинах, що відповідають перестановці, починаючи з $(1,1)$).\n\nЗауважимо, що $n=4k+1$ при $k=502$. Доведемо індукцією за $k$, що на дошці розміру $4k+1$ існує шлях коня з $n$ клітин з попарно різними рядками і попарно різними стовпчиками, що починається в $(1,1)$ і закінчується в $(n,n)$.\n\nБаза $k=0$ ($n=1$) тривіальна. Нехай такий шлях існує для $n=4k+1$ і закінчується в $(n,n)$. Для $N=n+4$ допишемо чотири клітини\n$(n+2,n+1)$, $(n+1,n+3)$, $(n+3,n+2)$, $(n+4,n+4)$.\nКожна пара послідовних клітин (включно з переходом від $(n,n)$) є ходом коня:\n$$(2,1),\\ (-1,2),\\ (2,-1),\\ (1,2).$$\nНові рядки $n+1,n+2,n+3,n+4$ і нові стовпчики $n+1,n+2,n+3,n+4$ усі різні. Отриманий шлях шуканий для $N$ і закінчується в $(N,N)$.\n\nЗа індукцією такий шлях існує для $n=2009$. Отже, усю шахівницю можна пофарбувати.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both are affirmative Ukrainian answers to a yes/possibility question: «Можна» means it is possible/one can, and «так» means yes. They denote the same result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#4",
+      "solution": "The functional equation is\n\\[f\\bigl(x(1+y)+f(y)\\bigr)=\\bigl(f(x)+\\tfrac12\\bigr)\\bigl(f(y)+\\tfrac12\\bigr)\\qquad\\forall x,y\\in\\mathbb{R}.\\]\nSubstituting \\(y=-1\\) shows that the left-hand side is independent of \\(x\\). Consequently the second factor on the right must vanish, so\n\\[f(-1)=-\\tfrac12.\\]\nThe same substitution then yields \\(f(-1/2)=0\\).\n\nThe substitution \\(y=-1/2\\) produces the doubling relation\n\\[f(x)=2f(x/2)-\\tfrac12.\\]\nDefine \\(p(x):=f(x)-1/2\\). The doubling relation becomes\n\\[p(x)=2p(x/2),\\]\nand therefore \\(p(0)=0\\). In particular \\(f(0)=1/2\\). The original equation with \\(y=0\\) now simplifies to the translation identity\n\\[p(x+1/2)=p(x)+1/2.\\]\nIterating and using rational homogeneity (obtained by substituting integer values of \\(y\\) that lie in the image of \\(p\\)) yields\n\\[p(qx)=qp(x)\\qquad\\text{and}\\qquad p(x+q)=p(x)+q\\]\nfor every rational \\(q\\). Moreover \\(p\\circ p=p\\), so \\(p\\) is the identity on its image \\(V:=p(\\mathbb{R})\\). The same substitutions show that \\(V\\) is a subring of \\(\\mathbb{R}\\) containing \\(\\mathbb{Q}\\) and that\n\\[p(x+v)=p(x)+v\\qquad\\forall x\\in\\mathbb{R},\\;v\\in V.\\]\n\nWith these translation properties the original equation for \\(p\\) reduces to complete multiplicativity:\n\\[p(xy)=p(x)p(y)\\qquad\\forall x,y\\in\\mathbb{R}.\\]\nA completely multiplicative map that vanishes at a single non-zero point vanishes identically, contradicting \\(p(1)=1\\). Hence \\(\\ker p=\\{0\\}\\). Combined with \\(p\\circ p=p\\) this forces \\(p=\\mathrm{id}\\). Consequently\n\\[f(x)=x+\\tfrac12.\\]\nDirect substitution confirms that this function satisfies the original equation. No other solutions exist.",
+      "answer": "f(x)=x+\\dfrac{1}{2}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same function (add 1/2 to the input). The dummy variable (y vs x) and fraction notation are immaterial."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#5",
+      "solution": "Let the common value of the given expressions be \\(k\\), so\n\\[a+\\frac1b=b+\\frac1c=c+\\frac1a=k,\\]\nwhere \\(a,b,c\\) are pairwise distinct (hence in particular nonzero). Equating the first two expressions yields\n\\[a-b=\\frac1c-\\frac1b=\\frac{b-c}{bc},\\]\nand therefore\n\\[bc(a-b)=b-c.\\]\nThe cyclic analogues are\n\\[ca(b-c)=c-a,\\qquad ab(c-a)=a-b.\\]\nMultiplying these three identities produces\n\\[(abc)^2(a-b)(b-c)(c-a)=(a-b)(b-c)(c-a).\\]\nPairwise distinctness forces \\((a-b)(b-c)(c-a)\\ne0\\), whence \\((abc)^2=1\\), i.e., \\(abc=\\pm1\\).\n\nBoth values are realized by real triples. For instance,\n\\[a=2,\\quad b=-1,\\quad c=\\frac12\\]\ngives product \\(-1\\) (common value \\(k=1\\)), while\n\\[a=2,\\quad b=-\\frac13,\\quad c=-\\frac32\\]\ngives product \\(1\\) (common value \\(k=-1\\)).\n\nIf in addition \\(a,b,c>0\\), the relation \\(a-b=(b-c)/(bc)\\) implies that \\(a-b\\) and \\(b-c\\) have the same sign. Combined with the two cyclic analogues this is incompatible with any ordering of three positive numbers. (Equivalently: the product of positives cannot be \\(-1\\), while the case of product \\(+1\\) forces \\(k=-1<0\\), contradicting \\(a+1/b>0\\).) Thus no such positive triples exist, and the product attains no values.",
+      "answer": "1. \\pm 1; 2. \\emptyset",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Part 1 is identical (±1). Part 2: Ukrainian “such numbers do not exist” is the same mathematical claim as the empty set of solutions."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#6",
+      "solution": "The equation can be rewritten in the form\n\\[(m-3)(m+3)=p(2p+1).\\]\nHere \\(p\\) and \\(2p+1\\) are coprime, and both \\(m-3\\) and \\(m+3\\) are positive (since \\(m^2=2p^2+p+9>9\\)). Thus the positive-divisor pairs of the right-hand side must be considered.\n\nSince \\(p\\) is prime the complete list of candidate pairs \\((m-3,m+3)\\) is\n\\[(1,p(2p+1)),\\qquad(p,2p+1),\\qquad(f,p\\cdot(2p+1)/f),\\qquad(pf,(2p+1)/f),\\]\nwhere \\(f\\mid(2p+1)\\) and \\(f>1\\).\n\n- The pair \\((1,p(2p+1))\\) yields the quadratic \\(2p^2+p-7=0\\), which has no integer root.\n- The pair \\((p,2p+1)\\) yields \\(p+1=6\\), hence \\(p=5\\). Then \\(m=8\\), and direct substitution confirms that these values satisfy the original equation.\n- For a proper divisor \\(f\\mid(2p+1)\\) write \\(2p+1=fc\\) with an integer \\(c\\ge2\\). The condition that the factors differ by 6 becomes\n  \\[p=(6c+1)/(c^2-2).\\]\n  The right-hand side is never a prime for any integer \\(c\\ge2\\).\n- The remaining family requires \\((2p+1)/f>p f\\). This inequality forces \\(f=1\\), which reduces to the pair already examined and produces only the solution \\(p=5\\).\n\n(The case \\(p=2\\) may be checked directly: the left-hand side equals 19, which is not a square.) Consequently the only solution in primes \\(p\\) and natural numbers \\(m\\) is \\(p=5\\), \\(m=8\\).",
+      "answer": "p=5,\\ m=8",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assign the same values p=5 and m=8; differences are only formatting and punctuation."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#8",
+      "solution": "Place the parallelogram in the coordinate plane with \\(A\\) at the origin and line \\(AC\\) along the positive \\(x\\)-axis. Since \\(\\angle BAC=45^\\circ\\), line \\(AB\\) is the line \\(y=x\\). Write \\(C=(c,0)\\) with \\(c>0\\) and \\(B=(s,s)\\) with \\(s>0\\). Then \\(D=(c-s,-s)\\).\n\nCircle \\(k_1\\) has diameter \\(AC\\), so its second intersection with line \\(AB\\) is \\(E=(c/2,c/2)\\). Circle \\(k_2\\) has diameter \\(DC\\). Its second intersection with line \\(AC\\) is the point \\(O=(c-s,0)\\). The given length \\(AO=a\\) and the hypothesis that \\(AC\\) is the longer diagonal force the configuration in which \\(O\\) lies between \\(A\\) and \\(C\\), so \\(c-s=a\\) (hence \\(s=c-a>0\\) and \\(c=a+s\\)).\n\nThe second intersection of \\(k_2\\) with line \\(AD\\) is the point\n\\[F=t(a,-s),\\qquad t=\\frac{ca}{a^2+s^2}.\\]\nThe given length \\(FO=b\\) then yields the relation\n\\[b=\\frac{as\\sqrt{2}}{\\sqrt{a^2+s^2}},\\]\nwhich rearranges to\n\\[b^2(a^2+s^2)=2a^2s^2.\\]\n\nThe area of \\(\\triangle AOE\\) is \\(ac/4\\). The area of \\(\\triangle COF\\) is \\(ts^2/2\\). Their ratio therefore simplifies to\n\\[\\frac{a^2+s^2}{2s^2}.\\]\nSubstituting the relation obtained from \\(FO=b\\) produces exactly \\(a^2/b^2\\).\n\n(The same algebraic ratio is obtained in the opposite configuration in which \\(O\\) lies on the extension of \\(CA\\) beyond \\(A\\), but that configuration makes \\(BD>AC\\) and is therefore excluded by the problem statement.)",
+      "answer": "\\dfrac{a^{2}}{b^{2}}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The expressions (a/b)^2 and a^2/b^2 are algebraically identical (for b\neq0)."
+      }
+    }
+  ]
+}

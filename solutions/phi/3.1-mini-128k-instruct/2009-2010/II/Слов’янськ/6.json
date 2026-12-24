@@ -1,0 +1,45 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "Визначимо, що 75% числа умова називається 27. Тобто, 0.75 * x = 27. Загальне значення числа x становить \\(x = \\frac{27}{0.75} = 36. \\text{Окрім того, 15% більшого числа 240, тоді, 0.15 * 240 = 36. Зважаючи на цілочислену 240, рішення для цей вигляд:\\[x = 36\\].",
+      "answer": "36",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that both numbers are equal (обидва числа є рівними), while the student provided a single number '36' without any comparison or context to another value."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "Ученик прочитав 0.2 * N + 16 сторінки на перший день, 0.3 * (1 - 0.2 - 16) + 20 сторінки на segundo день. За це, у книзі N = (16 - 20) / (0.75 - 0.3) = 80 сторінка.",
+      "answer": "80",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states '270 сторінок' which likely refers to a quantity of items or pages and the student's answer is simply the number '80'. Without additional context, these numbers cannot be considered equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "```json\n{\n \"solution\": \"Дістається, якщо дві величини відповідають рівні рівня. Умова, що дві кроки збігаються 20 разів, то вона потрібно досить мала більше до 65 см, щоб вимірюти 143 м. Це не можна зрозуміли.\",\n \"final_answer\": null\n}\n```",
+      "answer": "2.44 м",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is in meters whereas the reference answer is given in centimeters."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "{\n \"solution\": null,\n \"final_answer\": \"$\\\\frac{10^{5+4}}{3389}$\"\n}",
+      "answer": "$\\\\frac{10^9}{3389}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student simplified the expression correctly."
+      }
+    }
+  ]
+}

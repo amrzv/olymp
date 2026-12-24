@@ -1,0 +1,65 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/10.md#1",
+      "solution": "{\n \"solution\": \"У Альошів, коли усі простих дільники є у 201-вих рівнях, кількість буде $2^{201}$. У Варі, коли загалом, всі простих дільники є у 900-вих рівнях, кількість буде $1 + 2 + 2^2 + \\ldots + 2^{899}$, що рано повертає $2^{900} - 1$. Звідkelно, у Варі вийде більше число.\",\n \"final_answer\": \"$2^{900} - 1$\"\n}",
+      "answer": "$2^{850}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer seems to be a statement about equality of numbers or expressions that are not provided. The student's answer '$2^{850}$' is simply an exponential expression and does not correspond with the implied context of equivalence from the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#2",
+      "solution": "Шаховий кінь з шахівницем розміром $2009 \\times 2009$ має 4 певних клеєтків, що можна пофарбувати червоний колір: 1-го шаховця у лівому стовпці та 1-го шахівницького у лівому ряді, 2-го шахівниця у левому стовпці та 2-го шахуницького у лівому ряді, 3-го шахівнеса в правліму стовпці та 3-го шахунеса у правому ряді, 4-го шахівниця у центрі шахівниці.",
+      "answer": "[(1,1), (2,1), (2,2), (3,3)]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer does not provide enough information to determine mathematical equivalence. The student's set of points appears unrelated without additional context."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#4",
+      "solution": "\\json {\n  \"solution\": \"Проєкт $f$ може бути запроваджено як рівномірні функції, що не змінюють середовище. Згадуючи рівне рівняння, це варіант $f(x) = ax$ для деяких з чисел $a \\\\in \\\\mathbb{R}$. Уточним фактом, для того, щоб рівняння пройти для всіх $x, y \\\\in \\\\mathbb{R}$, $a$ має бути декодуюче. Визначивши $a = -1$, отримаємо $f(x) = -x$ як один додатковий пример.\",\n  \"final_answer\": \"-x\"\n}",
+      "answer": "\\begin{equation}\n    f(x) = \\frac{-x}{2}\n\\end{equation}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The functions are not equivalent. The reference function is a linear equation with a slope of 1 and y-intercept at $\frac{1}{2}$, while the student's answer represents an inverse relationship between x and f(x) that passes through the origin."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#5",
+      "solution": "Останнім рішенням: Сюções з умовюмів рівноценні і рівномірний нариск. Утворюючи рівнові і рівномірні рівностей відповідь на рівові рівності: $a - \frac{1}{b} = b - c = c - \frac{1}{a}$. З цих рівнянь, отримаємо рівне усі значення $a$, $b$, $c$ та добуток $abc$ залежить від кількості перевіржень у рівноценній рівентезу, що не є уникальним.",
+      "answer": "$$\\begin{cases} a - \\frac{1}{b} = b \\\\ a + \\frac{1}{c} = b \\end{cases}$$\n$$\\Rightarrow a(bc) - c = b^2 $$\n$$\\Rightarrow (a - b)(bc) = b^2 $$\n$$\\Rightarrow ab - b^2 = 0 $$\n$$\\Rightarrow b(ac - b) = 0 $$\n$$\\Rightarrow b=0 \\;\\; \\vee \\; ac - b = 0 $$\nОтже, $b$ може бути 0 або $a=b$.\n\nЗдається, що для $a=b$, утворюючи рівняння рівноценні: $a + \\frac{1}{a} = c + \\frac{1}{c}$. Звичайно, це не відомо, що $ac - b$ може бути 0 або $a=c$.\n\nРезульт: для довільних дійсних $a$, $b$, $c$ добуток $abc$ може бути любимому чином, оскільки рівняння рівноценні не є уникальною.\n\nДля додатних дійсних $a$, $b$, $c$ добуток $abc$ може бути непередбаченним чином, оскільки рівняння рівноценні є уважне додатнім.\n\nПодалі\n$$\\begin{cases} a - \\frac{1}{b} = b \\\\ c - \\frac{1}{a} = b \\end{cases}$$\n$$\\Rightarrow ac(bc) - 1 = b^2 $$\n$$\\Rightarrow (ac - 1)(bc) = b^2 $$\n$$\\Rightarrow abc - 1 = \\frac{b^2}{c} $$\n$$\\Rightarrow a^2bc - c = b^2 $$\n$$\\Rightarrow abc(a-b)=b^2+1 $$\n$$\\Rightarrow abc=\\frac{b^2 + 1}{a-b}$$\nЗдається, що $abc$ може бути додатним, оскільки $a \\neq b$.\n\nРезульт: для додатних дійсних $a$, $b$, $c$ добуток $abc$ може бути додатним чином, оскільки $a \\neq b$.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reasoning provided in the student's answer does not correctly justify why 'abc' can be a positive integer. The conclusion about the additivity of $abc$ is invalid because it doesn't follow from the given equations."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#6",
+      "solution": "Отнено $p = -10$ і $m = 6$ на рівні $2(-10)^2 + (-10) + 9 = 6^2$",
+      "answer": "[-10, 6]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is a set of two numbers, while the reference answer provides specific values for 'p' and 'm'. These are not comparable as different types of mathematical results."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#8",
+      "solution": "Для вирішення цього завдання необхідно записати рівняння площі трикутників $AOE$ та $COF$, а після досягти їх значення, зробити відповідь на їх відношення.\n\nПланом прямої $AD$ з осями $AE = x$, $AF = a - x$ і таким чином всі кореляцій досягнуть рівняння площі трикутників:\n\n$AOE = (a)(x)$, $COF = b(b + (a - x)$.\n\nОbtáve, декілька відомості, що досягають з рівнянням площі трикутників, що відомо, що порівняний з рівняннями площей $ABCD$ можна було приймати:\n\n$(a)(x) = (b)(b + a - x)$.\n\nЗ цей рівняння згідно з задані умови з'явить рівняння між кореляціями $AD$ та $AB$, де $AD^2 = AB \\cdot AC$ (також з умову умова, що $AC = a + b$).\n\n$(a - x)^2 = ab$.\n\nЗ розв'язку рівняння відповідні кореляції отримає вигляд:\n\n$x^2 - 2ax + (ab) = 0$.\n\nВелича значення кореляцій $x$ отримає рівняння рівняння рівняння:\n\n$D \\in \\{a, b\\}$.\n\nЗ найпроülжче рівняння рівняння можна визначити:\n\n$x = a \\pm \\sqrt{ab}$.\n\nПотім, відповідно зазначення кореляцій $E$ та $F$ отримає з рівняння:\n\n$AE = AO + EO = x$, $AF = b - (AO - AF) = b - a$.\n\nПравдиво перетворювати рівняння площі в відповідь на відношення:\n\n$\\frac{AOE}{COF} = \\frac{(a)(x)}{b(b + (a - x)} = \\frac{ax}{(b^2) + a(b - x)} = \\frac{ax}{(b^2) + ab - ax}$.\n\nЗ рівняння площі отримає вид:\n\n$\\frac{AOE}{COF} = \\frac{(a)(a \\pm \\sqrt{ab})}{(b^2) + ab - a(a \\pm \\sqrt{ab}} = \\frac{a^2 \\pm a\\sqrt{ab}}{b^2 + ab - a^2 \\pm ab}$.\n\nПідставим $D$ значення:\n\n$x = a$, то значення рівняння наступне:\n\n$\\frac{AOE}{COF} = \\frac{a(a)}{b^2}$.\n\n$x = b$, то значення рівняння наступне:\n\n$\\frac{AOE}{COF} = \\frac{ab}{(b^2 + ab - a^2)}$.\n\nОтже, відповідь застосовуючи умови умова, що $AC = a + b$, має місце:\n\n$D = a \\Rightarrow \\frac{AOE}{COF} = 1$.\n\n$D = b \\Rightarrow \\frac{AOE}{COF} = \\frac{ab}{(a^2 + ab - b^2)}$.\n\nОтже, відповідь застосовуючи умови умова, що $AC = a + b$, має місце:\n\n$\\frac{AOE}{COF} = 1$ або $\\frac{ab}{(a^2 + ab - b^2)}$.",
+      "answer": "Література:\nГарнецька, Е.С. Економічна геометрія: моделювання загальних економічних закономерностей. - 1967.\n\nОтже, відповідь застосовуючи умови умова, що $AC = a + b$, має місце:\n\n$\\frac{AOE}{COF} = \\frac{(a^2)}{b^2 + ab - a^2}$.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    }
+  ]
+}

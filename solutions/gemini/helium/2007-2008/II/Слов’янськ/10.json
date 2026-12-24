@@ -1,0 +1,35 @@
+{
+  "model": "gemini-helium",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "Розглянемо два випадки залежно від старшого коефіцієнта $k - 1$. Випадок 1: $k - 1 = 0$, тобто $k = 1$. Тоді рівняння стає лінійним: $5x + 8 = 0$, звідки $x = -\\frac{8}{5}$. Отже, рівняння має єдиний корінь, і значення $k = 1$ підходить. Випадок 2: $k - 1 \\neq 0$, тобто $k \\neq 1$. Тоді рівняння є квадратним, і воно має єдиний корінь (кратності $2$) тоді й лише тоді, коли його дискримінант дорівнює нулю: $D = (k + 4)^2 - 4(k - 1)(k + 7) = 0$. Розкриємо дужки та спростимо: $D = (k^2 + 8k + 16) - 4(k^2 + 6k - 7) = k^2 + 8k + 16 - 4k^2 - 24k + 28 = -3k^2 - 16k + 44$. Прирівняємо дискримінант до нуля: $-3k^2 - 16k + 44 = 0 \\iff 3k^2 + 16k - 44 = 0$. Знайдемо дискримінант цього рівняння: $D_k = 16^2 - 4 \\cdot 3 \\cdot (-44) = 256 + 528 = 784 = 28^2$. Тоді $k_{1,2} = \\frac{-16 \\pm 28}{6}$, звідки $k_1 = \\frac{12}{6} = 2$ і $k_2 = \\frac{-44}{6} = -\\frac{22}{3}$. Обидва значення відмінні від $1$, тому обидва підходять (перевірка: при $k = 2$ маємо $(x + 3)^2 = 0$, єдиний корінь $x = -3$; при $k = -\\frac{22}{3}$ маємо $-\\frac{1}{3}(5x + 1)^2 = 0$, єдиний корінь $x = -\\frac{1}{5}$). Зазначимо також, що в жодному іншому випадку рівняння не має єдиного кореня ні серед дійсних, ні серед комплексних чисел. Об'єднуючи обидва випадки, отримуємо $k \\in \\left\\{-\\frac{22}{3}, 1, 2\\right\\}$.",
+      "answer": "-\\frac{22}{3}, 1, 2",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer lists the values $1$, $2m$, and $-\\frac{22}{3}$, while the student's answer lists $-\\frac{22}{3}$, $1$, and $2$. Although the 'k =' prefix and ordering differences are ignored and the values $1$ and $-\\frac{22}{3}$ agree, $2m$ is not mathematically equivalent to $2$ because it contains the extra symbol $m$ (which may represent a variable, parameter, or unit) with no condition stating $m = 1$. Judging purely on the given answers, they do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "Знайдемо область допустимих значень (ОДЗ) нерівності: $x^2 - x \\ge 0$, звідки $x(x - 1) \\ge 0$. Коренями рівняння $x(x - 1) = 0$ є $x = 0$ і $x = 1$, отже, ОДЗ: $x \\in (-\\infty; 0] \\cup [1; +\\infty)$. Оскільки на ОДЗ $\\sqrt{x^2 - x} \\ge 0$, вихідна нерівність $(x^2 - x - 2)\\sqrt{x^2 - x} \\ge 0$ рівносильна сукупності двох випадків: 1) $\\sqrt{x^2 - x} = 0$, тобто $x^2 - x = 0$, звідки $x = 0$ або $x = 1$ (обидва значення належать ОДЗ); 2) $\\sqrt{x^2 - x} > 0$ та $x^2 - x - 2 \\ge 0$. Розв'яжемо нерівність $x^2 - x - 2 \\ge 0$. Розкладемо ліву частину на множники: $(x + 1)(x - 2) \\ge 0$. Її розв'язком є $x \\in (-\\infty; -1] \\cup [2; +\\infty)$. Зауважимо, що для всіх цих значень $x$ виконується $x^2 - x \\ge 2 > 0$, тому умова $\\sqrt{x^2 - x} > 0$ виконується автоматично (множина $(-\\infty; -1] \\cup [2; +\\infty)$ повністю міститься в ОДЗ). Об'єднуючи розв'язки обох випадків, отримуємо множину розв'язків нерівності: $x \\in (-\\infty; -1] \\cup \\{0; 1\\} \\cup [2; +\\infty)$.",
+      "answer": "(-\\infty; -1] \\cup \\{0; 1\\} \\cup [2; +\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The two sets are not mathematically equivalent. The reference answer contains all real numbers in (-1, 1), whereas the student's answer omits the open intervals (-1, 0) and (0, 1) and includes only the isolated points 0 and 1 from that region (for example, -0.5 and 0.5 are in the reference set but not in the student's set)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "Шукаємо розв'язки системи у множині дійсних чисел $\\mathbb{R}$. Використовуючи рівняння системи, обчислимо вираз $(x - 1)^2 + (y - 1)^2 + (z - 1)^2 = (x^2 + y^2 + z^2) - 2(x + y + z) + 3 = 3 - 2 \\cdot 3 + 3 = 0$. Оскільки для довільних $x, y, z \\in \\mathbb{R}$ виконуються нерівності $(x - 1)^2 \\ge 0$, $(y - 1)^2 \\ge 0$ та $(z - 1)^2 \\ge 0$, сума цих квадратів дорівнює нулю тоді й лише тоді, коли кожен доданок дорівнює нулю: $x - 1 = 0$, $y - 1 = 0$, $z - 1 = 0$. Звідси отримуємо $x = 1$, $y = 1$, $z = 1$. Перевірка: $1 + 1 + 1 = 3$ та $1^2 + 1^2 + 1^2 = 3$, обидві рівності виконуються. Отже, система має єдиний дійсний розв'язок $(1, 1, 1)$.",
+      "answer": "(1, 1, 1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's ordered triple (1, 1, 1) is standard notation equivalent to the reference variable assignments x = 1, y = 1, z = 1."
+      }
+    }
+  ]
+}

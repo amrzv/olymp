@@ -1,0 +1,25 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#2",
+      "solution": "The given equality, with c-d≠0 and c+d≠0, cross-multiplies to (a-b)(c+d)=(a+b)(c-d). Expanding and simplifying yields 2(ad-bc)=0, so ad=bc. Let k=ad=bc. Then abcd=(ad)(bc)=k², hence abcd is a nonzero perfect square (as none of a,b,c,d can be zero, else the product would be zero). But 1000=2³5³ is not a perfect square. Therefore no such integers exist.",
+      "answer": "no",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers mean 'no' (Ukrainian 'Ні' and English 'no')."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#5",
+      "solution": "Model the grid with intersections at integer coordinates. Each cyclist alternates between horizontal and vertical moves, turning 90° (left or right) at every intersection, allowing choice of initial axis and signs via turns. Positions coincide only possibly when traversing the same edge in opposite directions with fractional parts 0.25 and 0.75 (due to the 0.5 time offset). Same initial axis leads to parity mismatch: reachable positions after equal steps have coordinates congruent modulo 2 in both axes, but adjacent endpoints of an edge differ by 1 in one coordinate, which is impossible. Different initial axes (first horizontal, second vertical) and the case with fractional part 0.25 allow matching parities. For k=2 (even), first reaches (1,1) in 2 steps (east then north), then moves west on the third block. Second reaches (0,1) in 1 step (north), then moves east on the second block. At t=2.25, both are at (0.75,1): first at fraction 0.25 on its edge, second at 0.75 on its edge, moving oppositely. Turns are valid (left or right as needed). Thus, they meet.",
+      "answer": "yes",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "'Ні.' means 'No' while 'yes' means 'yes'; these are opposites."
+      }
+    }
+  ]
+}

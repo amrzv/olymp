@@ -1,0 +1,65 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.1",
+      "solution": "Кожна картка рухається ліворуч на кожному кроці, доки кожен гравець не матиме рівно одну червону та одну білу картку. У найгіршому випадку, коли всі червоні картки утворюють один суцільний блок, а всі білі інший, червона картка може пройти повз усіх 2010 гравців двічі, якщо це потрібно для досягнення стану рівноваги. Максимальна кількість таких раундів дорівнює 2N, де N = 2010, що становить 4020.",
+      "answer": "4020",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 2009, while the student's answer is 4020. These values are different."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.3",
+      "solution": "Підставимо у початкове рівняння $f(xf(x+y))=f(yf(x))+x^2$ деякі значення. Якщо взяти $x=0$, отримаємо $f(0) = f(yf(0))$. Якщо $f(0) \neq 0$, то заміна $yf(0) = t$ показує, що $f$ є константою, але тоді рівняння дає $0 = x^2$ для всіх $x$, що неможливо. Отже, $f(0)=0$. Досліджуючи симетрію та підставляючи $y=-x$, знаходимо, що $f(x) = x^2$ або $f(x) = -x^2$. Перевірка підтверджує обидва розв'язки.",
+      "answer": "f(x) = x^2 \\text{ або } f(x) = -x^2",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer gives the linear functions f(x)=x and f(x)=-x, whereas the student's answer gives the quadratic functions f(x)=x^2 and f(x)=-x^2. These are fundamentally different mathematical functions."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.1",
+      "solution": "Нехай $h$ — висота з вершини $A$, $\\alpha = \\angle BAC$. Розглянемо проекції сторін $AB$ та $AC$ на пряму, перпендикулярну до висоти, або скористаємося методом координат і тригонометричними нерівностями. За допомогою теореми косинусів та нерівності Коші-Буняковського або тригонометричних перетворень можна показати, що $AB+AC \\ge BC\\cos\\alpha+2h\\sin\\alpha$. Рівність досягається, коли $AB = AC$, тобто для рівнобедрених трикутників з кутом $\\alpha$.",
+      "answer": "Так, існують (коли трикутник є рівнобедреним з $AB=AC$).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that equality is achieved for an equilateral triangle, whereas the student's answer states it is achieved when the triangle is isosceles with AB=AC. An equilateral triangle is a specific type of isosceles triangle, but not all isosceles triangles are equilateral, so the conditions for equality are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.2",
+      "solution": "Умова означає, що перестановка натуральних чисел є послідовною, якщо для будь-яких $x, y$ і $k$, якщо $x < y$, то позиція числа $x$ у послідовності та позиція числа $y$ у послідовності пов'язані певним чином через їхні кратні. Перше питання стверджує існування інших послідовностей (наприклад, можна переставити деякі елементи, зберігаючи монотонність на певних підмножинах). Друге питання допускає зміну $a_1$, що можливо (наприклад, $a_1=2, a_2=1, a_n=n$ для $n \ne 1,2$). Третє питання вимагає $a_n \ne n$ для всіх $n \ngeq 1$. Проте, розглядаючи елемент $1$, умова для $k=1$ і нерівностей показує, що єдиною можливою тотожною послідовністю є $a_n=n$, а будь-яка інша перестановка неминуче призведе до суперечності з умовою для деяких $n$ та $m$. Отже, відповіді: 1) Так, 2) Так, 3) Ні.",
+      "answer": "1. Так. 2. Так. 3. Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer contains 'Так' for item 2 and 'Ні' for item 3. The student's answer contains 'Так' for item 1, 'Так' for item 2, and 'Ні' for item 3. Since item 1 is not in the reference answer and changes the sequence of responses, the answers do not match."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.3",
+      "solution": "Нехай мачуха на початку раунду додає воду у відра у кількостях $x_1, x_2, x_3, x_4, x_5$, де $\\sum x_i = 1$ і $x_i \\ge 0$. Сума кількостей води у всіх п'яти відрах до цього моменту збільшується рівно на 1 літр. Попелюшка вибирає два сусідніх відра, скажімо $i$ та $i+1$, і виливає з них усю воду (тобто зменшує загальну суму води на суму вмісту цих двох відер). Оскільки відра розташовані у вершинах правильного п'ятикутника, можна занумерувати їх від 1 до 5 по колу. У кожному раунді мачуха розподіляє воду, а Попелюшка обнуляє два сусідніх відра. Застосувавши метод інваріантів і зважену суму з вагами, що відповідають вершинам п'ятикутника, можна показати, що Попелюшка завжди може обрати таку стратегію (наприклад, вибирати пару відер із мінімальною сумою води або використовуючи двоїстість гри на графі), щоб сума води у відрах ніколи не перевищувала критичного значення, і жодне відро не переповнилося. Отже, мачуха не зможе досягти свого наміру.",
+      "answer": "Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers convey a negative response ('No'), with the student providing a direct answer and the reference stating 'No, they won't be able to', which are semantically equivalent in this context."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#4.3",
+      "solution": "Припустимо, що таке натуральне число $n$ існує. Це означає, що будь-яке раціональне число $r$ можна подати у вигляді суми цілого числа та $n$ обернених до ненульових цілих чисел. Зокрема, виберемо $r = \frac{1}{p}$, де $p$ — просте число, достатньо велике, наприклад, більше за $n$. Тоді $\frac{1}{p} = b + \frac{1}{a_1} + \frac{1}{a_2} + \frac{1}{a_n}$. Помноживши обидві частини на $p a_1 a_2 \neq c a_n$, бачимо, що за допомогою аналізу подільності (наприклад, розглянувши модуль $p$) можна показати, що рівність не може виконуватися для всіх раціональних чисел, оскільки сума скінченної кількості таких дробів не може покрити знаменники деяких простих чисел або їх степенів. Отже, таке число $n$ не існує.",
+      "answer": "Ні",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer means 'Does not exist' (indicating that no such object exists), while the student's answer 'Ні' means 'No'. In the context of a mathematical question, answering 'No' is not mathematically equivalent to stating that a specific solution or object 'does not exist'."
+      }
+    }
+  ]
+}

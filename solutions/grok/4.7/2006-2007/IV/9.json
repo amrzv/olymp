@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/9.md#1",
+      "solution": "Let\n\\[p(x)=ax^{2}+4(a+1)x+(4a+1),\\qquad q(x)=(4a+1)x^{2}+4(a+1)x+a.\\]\nThe common discriminant of these quadratics (when both are of degree 2) is \\(D=4(7a+4)\\).\n\nIf \\(a<-4/7\\), then \\(D<0\\). Moreover both leading coefficients are negative, so \\(p(x)<0\\) and \\(q(x)<0\\) for every real \\(x\\). Thus \\(p(x)q(x)>0\\).\n\nIf \\(a=-4/7\\), then \\(D=0\\). Both leading coefficients are negative, so \\(p(x)\\le0\\) and \\(q(x)\\le0\\) for every real \\(x\\). Thus \\(p(x)q(x)\\ge0\\).\n\nIf \\(a=-1/3\\), direct substitution yields\n\\[p(x)=q(x)=-\\frac13(x^{2}-8x+1),\\]\nso \\(p(x)q(x)=[p(x)]^{2}\\ge0\\).\n\nIt remains to show that the inequality fails for every other real \\(a\\). First suppose \\(a>-4/7\\), \\(a\\ne0\\), \\(a\\ne-1/4\\) and \\(a\\ne-1/3\\) (so \\(D>0\\) and both polynomials are genuinely quadratic). The only value of the parameter for which \\(p\\) and \\(q\\) are scalar multiples of each other is \\(a=-1/3\\). Consequently, for every other such \\(a\\) the two polynomials have distinct pairs of roots. Let \\(\\rho\\) be a root of one of them that is not a root of the other. This root is simple, so the corresponding polynomial takes both positive and negative values in every neighbourhood of \\(\\rho\\), while the other polynomial keeps a constant strict sign in a sufficiently small neighbourhood of \\(\\rho\\). Hence the product takes negative values.\n\nThe two remaining degenerate cases are checked directly:\n- if \\(a=0\\), the product equals \\(x(x+4)(4x+1)\\), which is negative at \\(x=-5\\);\n- if \\(a=-1/4\\), the product tends to \\(-\\infty\\) as \\(x\\to+\\infty\\).\n\nThus the original inequality holds for all real \\(x\\) if and only if \\(a\\le-4/7\\) or \\(a=-1/3\\).",
+      "answer": "\\left(-\\infty,-\\dfrac{4}{7}\\right]\\cup\\left\\{-\\dfrac{1}{3}\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same set of values: the interval $(-∞,-4/7]$ together with the isolated point $\\{-1/3\\}$. The missing '$a\\in$' is only a notational difference and does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#2",
+      "solution": "Let R denote the number of rows and C the number of columns. The first player (who always moves vertically) has a winning strategy if and only if R\\ge2 and C\\le R; otherwise the second player has a winning strategy. The claim is proved by induction on R+C. The base cases R=1 (first player cannot move) and C=1 with R\\ge2 (first player traverses the single column and the second player has no horizontal move) are immediate, as are the cases C\\le3 (explicit trapping strategies exist that block both directions of every horizontal move by means of previously visited cells). In the inductive step the first player, whenever C\\le R, begins by traversing the whole of column 1 and thereafter answers the second player’s choice of column k by traversing the whole of column k. This separates the board into strictly smaller independent regions; the second player is forced to enter one of them, and the inductive hypothesis guarantees that the first player wins the resulting subgame. Whenever C>R the second player possesses a symmetric answering strategy that always leaves a sub-board whose column count exceeds its row count, again winning by the inductive hypothesis. (The same conclusion for all boards with R>C follows at once by restriction of a winning strategy on the C\\times C square, never entering the surplus rows.) Consequently, on the 2007\\times2007 board one has R=C\\ge2, so the first player wins, while on the board with 2006 rows and 2007 columns one has C>R, so the second player wins.",
+      "answer": "1. first player; 2. second player",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian reference states that the first player wins in case 1 and the second player wins in case 2. The English answer names the same players for the same cases; the omitted verb is only a paraphrase and does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#3",
+      "solution": "Let \\( k = 2^n + n \\). The equation rewrites as \\( m^2 = k^2 + n^2 - 4 \\), so \\( m^2 - k^2 = n^2 - 4 \\). For \\( n=1 \\), \\( k=3 \\) and \\( m^2=6 \\), not a square. For \\( n=2 \\), \\( k=6 \\) and \\( m^2=36 \\), so \\( m=6 \\), and the pair (2,6) satisfies the original equation. For \\( n \\ge 3 \\), \\( n^2 - 4 > 0 \\), hence \\( m > k \\). Set \\( r = m - k \\ge 1 \\). Then \\( r(2k + r) = n^2 - 4 \\), so \\( 2kr = n^2 - 4 - r^2 \\le n^2 - 5 \\). But \\( k > 2^n \\), hence \\( 2kr > 2^{n+1} \\). Therefore \\( 2^{n+1} < n^2 - 5 < n^2 \\), which contradicts the inequality \\( 2^{n+1} > n^2 \\) that holds for all integers \\( n \\ge 3 \\). This latter inequality is proved by induction on \\( n \\): for the base case \\( n=3 \\), \\( 16 > 9 \\); if it holds for some \\( n \\ge 3 \\), then \\( 2^{n+2} > 2n^2 > (n+1)^2 \\), since \\( n^2 - 2n - 1 \\ge 2 > 0 \\). Hence there are no solutions for \\( n \\ge 3 \\). The only pair of natural numbers \\( (n, m) \\) satisfying the equation is \\( (2, 6) \\).",
+      "answer": "(2, 6)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the ordered pair (2, 6); the only difference is LaTeX delimiters versus plain text."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#4",
+      "solution": "Place C at 0, A at t*i and B at t*sqrt(3) in the complex plane, with t>0. Then angle at C is 90 degrees, angle at A is 60 degrees, and the length AB is 2t. Let x = AO. The condition that angle AOB is 120 degrees means that A - O = omega*(B - O), where the modulus of omega is x/4 and the argument of omega is either 120 or -120 degrees. Rearrangement yields B - O = (B - A)/(1 - omega), so 2t / |1 - omega| = 4, hence t = 2*|1 - omega|. The condition |O| = 1 then implies |sqrt(3)*omega - i| = 1/2. Set rho = x/4. Suppose the argument of omega is 120 degrees, so omega = rho*(-1/2 + i*sqrt(3)/2). Then |sqrt(3)*omega - i|^2 = 1/4 becomes (rho*sqrt(3)/2)^2 + (3*rho/2 - 1)^2 = 1/4. Multiplying by 4 gives 3*rho^2 + (3*rho - 2)^2 = 1. Expanding the square yields 3*rho^2 + 9*rho^2 - 12*rho + 4 = 1, so 12*rho^2 - 12*rho + 3 = 0, or (2*rho - 1)^2 = 0. Thus rho = 1/2 and x = 2. Suppose instead the argument of omega is -120 degrees. Then analogous computation yields 3*rho^2 + (3*rho + 2)^2 = 1. Expanding gives 3*rho^2 + 9*rho^2 + 12*rho + 4 = 1, so 12*rho^2 + 12*rho + 3 = 0, or (2*rho + 1)^2 = 0, so rho = -1/2, which is impossible. Therefore the length AO is 2.",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference denotes the equality AO=2, while the student answer is only the bare number 2. These do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#7",
+      "solution": "For every integer \\(k \\geq 1\\) the monochromatic coloring (all sides and diagonals receive color 1) uses one of the \\(k\\) available colors and makes every triangle monochromatic, hence satisfies the condition that at least two sides share a color. For every integer \\(k \\leq 0\\) no colors exist with which to color the edges, so no such coloring exists. Therefore the stated coloring is possible if and only if \\(k \\geq 1\\).",
+      "answer": "all integers \\(k \\geq 1\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the closed interval of values from 1 to 2006 inclusive, whereas the student answer is the unbounded set of all integers at least 1. These denote different sets."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#8",
+      "solution": "Since a \\geq 1 > 0, absolute values on the left-hand sides force every x_i \\geq 0. With indices modulo n = 2007 the system is |x_k - x_{k+1}| = a x_{k+2}.\n\nFor a > 1 let M = \\max x_i. Then x_i = (1/a) |x_{i-2} - x_{i-1}| \\leq M/a for all i, so M \\leq M/a and therefore M = 0. The zero tuple satisfies the system and is consequently the unique solution.\n\nFor a = 1 the following tuples are solutions: for each t \\geq 0 and each r = 0,1,2 set x_i = 0 when i \\equiv r \\pmod{3} and x_i = t otherwise. (This is unambiguous because 3 divides 2007.) Each such tuple is periodic of period 3, and every three consecutive terms form a permutation of (t,t,0), which fulfills |x_k - x_{k+1}| = x_{k+2}.\n\nThese are all solutions. The zero tuple arises when t = 0. Suppose a solution has positive maximum M, attained at an index m. Then |x_{m-2} - x_{m-1}| = M and both preceding terms are at most M, so one of them vanishes. Thus some x_j = 0. The relations give x_{j+2} = x_{j+1}, x_{j+3} = 0, x_{j+4} = x_{j+1}, x_{j+5} = x_{j+1}. By induction, x_{j+3m} = 0 and x_{j+3m+1} = x_{j+3m+2} = x_{j+1} for every integer m \\geq 0 (indices taken modulo n). The n/3 indices of the form j + 3m cover the entire residue class of j modulo 3, and the shifted indices cover the other two classes. Hence x_i = 0 for all i \\equiv j \\pmod{3} and x_i equals the constant t = x_{j+1} \\geq 0 for all remaining i, which is one of the tuples already listed.",
+      "answer": "1. For a > 1, the only solution is x_1 = x_2 = \\dots = x_{2007} = 0.\n2. For a = 1, the solutions are the tuples (x_1, \\dots, x_{2007}) for which there exist a real number t \\geq 0 and an integer r \\in \\{0,1,2\\} such that x_i = 0 if i \\equiv r \\pmod{3} and x_i = t otherwise.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference lists the zero tuple and (separately) the set consisting of the zero tuple together with three explicit periodic patterns in a positive parameter b. Those patterns are exactly the tuples that vanish on one residue class modulo 3 and take a common positive value elsewhere. The student describes the same set of tuples, but only as the solution set when a=1, and describes the zero tuple as the only solution when a>1. Because one answer imposes conditions on a parameter a while the other does not, the two answers do not denote the same mathematical result."
+      }
+    }
+  ]
+}

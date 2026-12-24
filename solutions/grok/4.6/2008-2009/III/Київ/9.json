@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#1",
+      "solution": "Let \\(s=x+y\\) and \\(p=xy\\). The first equation is equivalent to \\(9p=2s^2\\) (provided \\(s\\neq0\\), \\(x\\neq0\\), \\(y\\neq0\\)). Thus \\(x\\) and \\(y\\) are the roots of \\(t^2-st+(2/9)s^2=0\\), whose discriminant is \\(s^2/9\\). The roots are therefore always \\(s/3\\) and \\(2s/3\\), so either \\(y=2x\\) or \\(x=2y\\).\n\nThe second equation may be rewritten \\(x-2/x=\\sqrt{3-y^2}\\). The right-hand side is nonnegative, so the left-hand side must be nonnegative as well, and the domain also requires \\(y^2\\le3\\).\n\nIf \\(y=2x\\), substitution and squaring produce the quadratic \\(5u^2-7u+4=0\\) in the variable \\(u=x^2\\). Its discriminant is negative, so there are no real solutions in this case.\n\nIf \\(x=2y\\), the same process yields \\(5u^2-7u+1=0\\) in the variable \\(u=y^2\\). The roots are\n\\[u=\\frac{7\\pm\\sqrt{29}}{10},\\]\nboth of which lie in \\((0,3)\\). The sign condition \\(2y-1/y\\ge0\\) forces\n\\[y=\\sqrt{\\frac{7+\\sqrt{29}}{10}}\\qquad\\text{and}\\qquad y=-\\sqrt{\\frac{7-\\sqrt{29}}{10}}\\]\nrespectively. The corresponding pairs \\((x,y)=(2y,y)\\) both satisfy the original system (the squaring step is justified by the sign condition already imposed).",
+      "answer": "\\left(2\\sqrt{\\dfrac{7+\\sqrt{29}}{10}},\\sqrt{\\dfrac{7+\\sqrt{29}}{10}}\\right),\\quad\\left(-2\\sqrt{\\dfrac{7-\\sqrt{29}}{10}},-\\sqrt{\\dfrac{7-\\sqrt{29}}{10}}\\right)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference solution set is the two points (2,1) and (-2,-1). The student's expressions are of the form (2k,k) and (-2m,-m) with k=sqrt((7+sqrt(29))/10) and m=sqrt((7-sqrt(29))/10). These do not equal 1 (since (7+sqrt(29))/10=1 would require sqrt(29)=3, which is false), and they evaluate to different numerical values, so the sets are not the same."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#2",
+      "solution": "To obtain the smallest natural number whose digits multiply to 5120, first note that any number with fewer digits is strictly smaller than any number with more digits. Thus it is necessary to use as few digits as possible, after which those digits must be arranged in non-decreasing order.\n\nThe prime factorization is \\(5120=2^{10}\\cdot5\\). The only admissible digits are therefore 2, 4, 5 and 8 (any other digit from 2 to 9 introduces a prime factor other than 2 or 5). One of the digits must be 5, and the remaining digits must multiply to \\(2^{10}=1024\\).\n\nThe shortest way to write 1024 as a product of integers from \\{2,4,8\\} uses four factors: either \\(8\\cdot8\\cdot8\\cdot2\\) or \\(8\\cdot8\\cdot4\\cdot4\\). Consequently the shortest possible numbers have five digits and the only candidate multisets are \\{\\,2,5,8,8,8\\,\\} and \\{\\,4,4,5,8,8\\,\\}.\n\nThe smallest numbers that can be formed from these multisets are 25888 and 44588 respectively. The former is smaller, and its digit product is indeed 5120. No five-digit combination yields a number smaller than 25888, and every integer with six or more digits exceeds 25888.",
+      "answer": "25888",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 25888."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#5",
+      "solution": "Позначимо клітини дошки координатами $(i,j)$ з $1\\le i,j\\le 2009$, старт $(1,1)$. Чорні клітини — ті, для яких $i+j$ парне (їх на одну більше, ніж білих). Фішка задає незворотний шлях $v_0,v_1,\\dots,v_m$ (жоден крок не є негайним поверненням). Кожна поява клітини у шляху змінює її колір, тому потрібні парності відвідувань: парні на всіх чорних, непарні на всіх білих. Оскільки граф двочастковий, це змушує $m$ бути непарним (шлях закінчується на білій клітині) і $m+1$ ділитися на $4$.\n\nНезворотність забороняє «відскоки» $BWB$ по одному ребру. Будь-який незворотний шлях із потрібними парностями індукує замкнений ланцюг на допоміжному графі чорних клітин (ребра відповідають проходам через білі). Для непарного $n$ цей ланцюг не може покрити всі білі клітини непарну кількість разів, не залишивши при цьому ненульову парну кількість чорних клітин із непарним числом відвідувань (базовий випадок $n=3$ перевіряється повним перебором шляхів довжини, кратної $4$; індуктивний крок — видалення зовнішнього шару). Отже, потрібних парностей досягти неможливо.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference 'Можна' means yes/it is possible; student 'ні' means no. These are opposite answers, not equivalent."
+      }
+    }
+  ]
+}

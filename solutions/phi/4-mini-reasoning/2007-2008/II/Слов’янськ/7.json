@@ -1,0 +1,55 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "-4%",
+      "answer": "-4\text{\\%}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Потопить два арифметичних вирази в теорему равності $a+b=c+d$ за допомогою методу зокестовки із符差器.Both sides вважається однаковою для першої, друга та третій/groups.Pohitaju conflictu розв'язати conflict groupsymmetry property, group4 не passes symmetry check на account of negative sign missing in fourth group.$a+b$ для першого groups: a=-5 c=12 с-third: c=-8 д=11 уийдетеGroups are not equal as arithmetic expressions, despite the student's answer."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "There are no such numbers.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is 0, while the reference answer is 112. These values are not mathematically equivalent, as they represent different numerical results."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Тому що ми застосували властивості розподілу двомовності та вперечности звикнень з трьома мovsями за допомогою формул на основі ІНОЮ П'AБД, отримаючи для лише англійської (30 учнів), французької (27) та німейчини (22). Ураховуючи загальну кількість учнів, від'ємні залишки вказують на те, що 0 учасників не мають звикнень до мови,because `",
+      "answer": "/></think>Problem (in Ukrainian) is solved using the inclusion-exclusion principle for three sets. Let A be set of students studying English, B – German, and C – French; let |A| = 28, |B| = 30, |C| = 42; pairwise intersections: |A ∩ B| = 8, |A ∩ C| = 10, |B ∩ C| = 5; triple intersection: |A ∩ B ∩ C| = 3. We want the number studying only one language (only A + only B + only C) and those who study no language. Let total students T = 100. Using inclusion-exclusion formula for union of three sets we have:\n\nUA = only A, UB=only B, UC=only C.\nOnly A = |A| – (|A ∩ B| + |A ∩ C| – |A ∩ B ∩ C|) = 28 – (8 + 10 – 3) = 13,\nOnly B = |B| – (|A ∩ B| + |B ∩ C| – |A ∩ B ∩ C|) = 30 – (8 + 5 – 3) = 20, \nOnly C = |C| – (|A ∩ C| + |B ∩ C| – |A ∩ B ∩ C|) = 42 – (10 + 5 – 3) = 30.\n\nSo the number studying only one language is:\nUA:13, UB:20, UC:30. Total for sole languages = 13+20+30 = 63 students.\nNow sum of all parts must be ≤ total T=100. Students with two subjects are already counted in pairwise intersections but need to subtract triple count accordingly so the remaining “non-triple” learners equal:\nStudents studying at least one language L = |A ∪ B ∪ C| = |A| + |B| + |C| – (|A∩B|+|A∩C|+|B∩C|) + |A∩B∩C| \n= 28 + 30 + 42 – (8+10+5) + 3 = 100 – 23 + 3 = 80 students.\nThus, those studying no language = T – L = 100 – 80 = 20 students.\nFinal Answer:\nOnly English: \boxed{13}, Only French: \boxed{27} (calculation mistake detected, recalc needed), Only German: \boxed{22}. [Correct recalculations follow]\n\nLet's re-calculate carefully. The number studying only one language should be calculated as follows:\nOnly A = |A| - |A∩B| - |A∩C| + |A∩B∩C| = 28 - 8 - 10 + 3 = 13.\nOnly B = |B| - |A∩B| - |B∩C| + |A∩B∩C| = 30 - 8 - 5 + 3 = 20.\nOnly C = |C| - |A∩C| - |B∩C| + |A∩B∩C| = 42 - 10 - 5 + 3 = 30. (This step is misinterpreted; correct formula for ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer incorrectly states 'Only French: 27' and 'Only German: 22', which do not match the recalculated values of 30 for French and 20 for German based on standard inclusion-exclusion principles. However, if we assume typographical errors where 13+27+22=62 instead of the correct total of 63, but this inconsistency in numbers is significant enough to break equivalence."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "15",
+      "answer": "$\\boxed{15}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer corresponds to the reference answer by representing the total number of tasks. The match is based on mathematical equivalence, not description."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "$a = \\frac{3 + \\sqrt{5}}{2}$ аalso\n$a = \\frac{3 - \\sqrt{5}}{2}$",
+      "answer": "[\\frac{1 + \\sqrt{5}}{2}, \\frac{1 - \\sqrt{5}}{2}]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer provides a set of two values, which are the solutions to the quadratic equation associated with the golden ratio. In contrast, the reference answer is a single value, 'a = 3'. Since these represent different mathematical results—one being a pair of roots and the other a singular constant—the answers cannot be considered equivalent."
+      }
+    }
+  ]
+}

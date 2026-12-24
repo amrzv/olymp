@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "The expression is defined only for \\(x\\ne 0\\). Since \\(x^2-x-12=(x-4)(x+3)\\), for \\(x\\ne 5\\) the absolute-value factor is positive, so the inequality holds exactly when \\((x-4)(x+3)\\le 0\\), i.e. \\(x\\in[-3,4]\\). Exclude \\(x=0\\), where the expression is undefined. At \\(x=5\\), the absolute-value factor is zero, so the inequality holds.",
+      "answer": "\\([-3,0)\\cup(0,4]\\cup\\{5\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set: [-3,0) ∪ (0,4] ∪ {5}. In the reference, the semicolon is just an interval separator."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "Рівняння розкладається на множники: \\(x^2-ax+a-1=(x-1)(x-(a-1))\\), тому його корені — \\(1\\) і \\(a-1\\). Сума їхніх квадратів дорівнює \\(1+(a-1)^2\\), що набуває найменшого значення при \\(a=1\\).",
+      "answer": "\\(a=1\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a equals 1."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "Нехай кількість книжок — \\(N\\). Умови дають \\(N\\equiv1\\pmod{6}\\), \\(N\\equiv1\\pmod{7}\\), \\(N\\equiv1\\pmod{5}\\), отже \\(N\\equiv1\\pmod{210}\\). Запишемо \\(N=210k+1\\). Оскільки \\(210\\equiv1\\pmod{11}\\), умова подільності на 11 означає \\(k+1\\equiv0\\pmod{11}\\), тобто \\(k\\equiv10\\pmod{11}\\). Тому \\(N=2310t+2101\\). За умови \\(N\\le5000\\) можливі лише \\(t=0,1\\), що дає \\(N=2101\\) або \\(N=4411\\).",
+      "answer": "2101 або 4411 книжок",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two alternatives: 2101 or 4411 books. The wording and punctuation do not change the meaning."
+      }
+    }
+  ]
+}

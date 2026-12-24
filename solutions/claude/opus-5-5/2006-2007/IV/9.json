@@ -1,0 +1,65 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/9.md#1",
+      "solution": "Let f(x)=ax^2+4(a+1)x+4a+1 and g(x)=(4a+1)x^2+4(a+1)x+a. Both have the same quarter-discriminant: D/4 = 4(a+1)^2 - a(4a+1) = 7a+4.\\n\\n1) a < -4/7. Then D<0, a<0 and 4a+1<0. So f(x)<0 and g(x)<0 for all x, and the product is positive. All these a work.\\n\\n2) a = -4/7. Then f(x) = -\\frac17(2x-3)^2 and g(x) = -\\frac17(3x-2)^2. The product is \\frac1{49}(2x-3)^2(3x-2)^2 \\ge 0. This value works.\\n\\n3) a > -4/7.\\n- If a=0, the product is (4x+1)x(x+4), a cubic, so it takes negative values (e.g. x=-1/8).\\n- If a=-1/4, the product is (-\\frac14x^2+3x)(3x-\\frac14), also a cubic, so it takes negative values (e.g. x=20).\\n- Otherwise f and g are genuine quadratics, each with two distinct simple real roots, since D>0. A polynomial that is nonnegative on all of \\mathbb R must have every real root of even multiplicity. Hence each simple root of f must also be a root of g. So g and f have the same roots, i.e. g=\\lambda f.\\n\\nCompare the x-coefficients: 4(a+1)=4\\lambda(a+1). Since a+1\\ne0 here, \\lambda=1. Comparing leading coefficients then gives 4a+1=a, so a=-1/3, which indeed satisfies a>-4/7. For a=-1/3 we get f=g=-\\frac13(x^2-8x+1), so the product equals f^2\\ge0, which works.\\n\\nFor example, a=-1/2 fails: at x=2, f=1 and g=-1/2, so the product is negative.\\n\\nHence the inequality holds for all real x exactly when a\\le -4/7 or a=-1/3.",
+      "answer": "a\\in\\left(-\\infty,-\\frac{4}{7}\\right]\\cup\\left\\{-\\frac{1}{3}\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same set, (-∞, -4/7] ∪ {-1/3}; they differ only in LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#2",
+      "solution": "",
+      "answer": "1) The first player wins; 2) the second player wins.",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is an English translation of the reference: in part 1 the first player wins, and in part 2 the second player wins. The results agree on both parts."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#3",
+      "solution": "Since $4^n+n\\cdot 2^{n+1}+n^2=(2^n+n)^2$, the equation can be written as\n$$m^2=(2^n+n)^2+n^2-4.$$\n\n**Case $n=1$.** We get $m^2=9-3=6$. This is not a perfect square, so there is no solution.\n\n**Case $n=2$.** We get $m^2=36$, so $m=6$. Check: $16+16+8=40=36+4$. So $(2,6)$ is a solution.\n\n**Case $n\\ge 3$.** Here $n^2-4>0$, so $m^2>(2^n+n)^2$.\n\nFirst, $2^{n+1}>n^2$ for all $n\\ge1$. This holds directly for $n=1,2,3$. For the induction step with $n\\ge3$:\n$$2^{n+2}>2n^2\\ge (n+1)^2,$$\nbecause $n^2-2n-1>0$ for $n\\ge3$.\n\nTherefore\n$$n^2-4<2^{n+1}<2^{n+1}+2n+1=2(2^n+n)+1,$$\nwhich gives\n$$m^2=(2^n+n)^2+n^2-4<(2^n+n+1)^2.$$\n\nSo $(2^n+n)^2<m^2<(2^n+n+1)^2$. Then $m^2$ lies strictly between two consecutive squares, which is impossible. Hence there are no solutions for $n\\ge3$.\n\n**Conclusion.** The only solution is $(n,m)=(2,6)$.",
+      "answer": "$(n,m)=(2,6)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer (n,m)=(2,6) is the same ordered pair as the reference (2, 6); only the variable labels are added."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#4",
+      "solution": "Since $\\angle C=90^\\circ$ and $\\angle A=60^\\circ$, we have $\\angle B=30^\\circ$ and $CB/CA=\\sqrt3$.\n\n**Step 1: equal angles.** In triangle $AOB$, $\\angle OAB+\\angle OBA=180^\\circ-120^\\circ=60^\\circ=\\angle A$. Let $\\varphi=\\angle OBA$. Then $\\angle OAC=60^\\circ-\\angle OAB=\\varphi$ and $\\angle OBC=30^\\circ-\\varphi$.\n\n**Step 2: spiral similarity.** Apply the spiral similarity with centre $C$, rotation angle $90^\\circ$ (from ray $CA$ toward ray $CB$) and ratio $\\sqrt3$. It sends $A$ to $B$; let it send $O$ to $O'$.\n- Triangles $CAO$ and $CBO'$ are similar, so $BO'=\\sqrt3\\,AO$ and $\\angle CBO'=\\angle CAO=\\varphi$.\n- Triangle $OCO'$ is right-angled at $C$ with legs $1$ and $\\sqrt3$, so $OO'=2$.\n- $O$ lies inside $\\angle ACB$, and the ray $CO'$ is ray $CO$ turned by $90^\\circ$, so it lies beyond ray $CB$. Hence $O$ and $O'$ are on opposite sides of line $BC$.\n- Therefore $\\angle OBO'=\\angle OBC+\\angle CBO'=(30^\\circ-\\varphi)+\\varphi=30^\\circ$.\n\n**Step 3: law of cosines in triangle $OBO'$.** Let $AO=x$, so $BO'=\\sqrt3\\,x$. Then\n$$4=16+3x^2-2\\cdot4\\cdot\\sqrt3x\\cdot\\tfrac{\\sqrt3}{2}=3x^2-12x+16,$$\nwhich gives $3(x-2)^2=0$, so $x=2$. Equivalently, triangle $OBO'$ has $OO'=2=\\tfrac12 OB$ with $\\angle OBO'=30^\\circ$, so it is right-angled at $O'$; then $BO'=2\\sqrt3$ and $AO=2$.\n\n**Check.** Take $C=(0,0)$, $A=(\\sqrt7,0)$, $B=(0,\\sqrt{21})$, $O=(2/\\sqrt7,\\,3/\\sqrt{21})$. Then $O$ is inside the triangle, $OC=1$, $OB=4$ and $OA=2$. Also $AB^2=28=OA^2+OB^2+OA\\cdot OB$, so $\\angle AOB=120^\\circ$. The configuration exists.\n\nTherefore $AO=2$.",
+      "answer": "$AO = 2$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state AO = 2, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#7",
+      "solution": "I assume that each of the $k$ colours is used at least once. Without this, colouring every segment with a single colour would work for any $k$, and the problem would be trivial. The condition says that no triangle with vertices among the polygon's vertices has three sides of pairwise different colours (no \"rainbow\" triangle).\n\n**Upper bound.** We prove by induction on $n\\ge 2$ that a colouring of all segments between $n$ points with no rainbow triangle uses at most $n-1$ colours.\n\n- Base case $n=2$: there is one segment, so one colour.\n- Inductive step: take $n+1$ points and remove one point $P$. The segments among the remaining $n$ points still contain no rainbow triangle, so by the induction hypothesis they use at most $n-1$ colours.\n- Suppose two segments $PX$ and $PY$ had distinct colours $a\\ne b$, neither of which occurs among the remaining points. The segment $XY$ has a colour $c$ that does occur among the remaining points, so $c\\ne a$ and $c\\ne b$. Then triangle $PXY$ is rainbow, a contradiction.\n- Hence the segments from $P$ add at most one new colour, giving at most $(n-1)+1=n$ colours in total.\n\nFor $n=2007$ this gives $k\\le 2006$.\n\n**Construction for every $1\\le k\\le 2006$.** Label the vertices $A_1,\\dots,A_{2007}$. Colour the segment $A_iA_j$ with $i<j$ by colour $\\min(i,k)$.\n\n- Every colour $m\\in\\{1,\\dots,k\\}$ appears, for example on $A_mA_{2007}$. So exactly $k$ colours are used.\n- For any triangle $A_iA_jA_l$ with $i<j<l$, the sides $A_iA_j$ and $A_iA_l$ both have colour $\\min(i,k)$. So at least two sides share a colour.\n\nTherefore such a colouring exists exactly when $1\\le k\\le 2006$.",
+      "answer": "$k\\in\\{1,2,\\dots,2006\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer $1 \\le k \\le 2006$ refers to integer k in context, so it is the same set as the student's {1,2,...,2006}."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#8",
+      "solution": "Let $n=2007$ and take indices mod $n$. The system reads $|x_k-x_{k+1}|=a x_{k+2}$ for all $k$. Every variable appears on a right-hand side and $a>0$, so all $x_k\\ge 0$. For $u,v\\ge 0$ we have $|u-v|\\le \\max(u,v)$.\n\n**Case 1: $a>1$.** Let $M=\\max_k x_k=x_k$. Then $aM=|x_{k-2}-x_{k-1}|\\le \\max(x_{k-2},x_{k-1})\\le M$, so $(a-1)M\\le 0$. Hence $M=0$, and since all $x_i\\ge 0$, every $x_i=0$. The zero vector clearly satisfies the system.\n\n**Case 2: $a=1$.** Now $x_{k+2}=|x_k-x_{k+1}|$.\n\n*Step 1: every adjacent pair contains the maximum.* Put $m_k=\\max(x_k,x_{k+1})$. Then $m_{k+1}=\\max(x_{k+1},|x_k-x_{k+1}|)\\le m_k$. Going around the cycle gives $m_1\\ge m_2\\ge\\dots\\ge m_n\\ge m_1$, so all $m_k$ are equal. Their common value is $M=\\max_i x_i$, so in every pair of neighbours at least one number equals $M$.\n\n*Step 2: every value is $0$ or $M$.* If $x_j<M$, Step 1 gives $x_{j-1}=x_{j+1}=M$. The equation $x_{j+1}=|x_{j-1}-x_j|$ then becomes $M=M-x_j$, so $x_j=0$. Thus every $x_j\\in\\{0,M\\}$, and no two zeros are adjacent.\n\n*Step 3: the pattern has period 3.* If $M=0$ we get the zero solution. If $M=t>0$, the recurrence gives: $(t,t)\\to 0$, $(t,0)\\to t$, $(0,t)\\to t$. So the sequence is $\\dots,t,t,0,t,t,0,\\dots$, which has period 3.\n\n*Step 4: consistency with the cycle.* Since $3\\mid 2007$, a period-3 sequence closes up correctly around the cycle of length 2007. The pair $(x_1,x_2)$ can be $(t,t)$, $(t,0)$ or $(0,t)$, giving three cyclic shifts. A direct check confirms each satisfies all equations, since $|t-t|=0$ and $|t-0|=|0-t|=t$; this includes the wrap-around equations.\n\nTherefore, for $a=1$ the solutions are: $x_i=0$ for $i\\equiv r\\pmod 3$ with a fixed $r\\in\\{0,1,2\\}$, and $x_i=t$ otherwise, where $t\\ge 0$ is arbitrary.",
+      "answer": "1) $a>1$: $x_1=x_2=\\dots=x_{2007}=0$. 2) $a=1$: for any $t\\ge 0$, $(x_1,\\dots,x_{2007})$ is one of $(t,t,0,t,t,0,\\dots,t,t,0)$, $(t,0,t,t,0,t,\\dots,t,0,t)$, $(0,t,t,0,t,t,\\dots,0,t,t)$. Equivalently, $x_i=0$ for $i\\equiv r \\pmod 3$ with a fixed $r\\in\\{0,1,2\\}$, and $x_i=t$ otherwise; $t=0$ gives the zero solution.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give only the zero solution in case 1. In case 2, both give the same three periodic patterns, with zeros at positions in a fixed residue class mod 3 and a common value elsewhere. The student allows t≥0, which with t=0 just reproduces the zero solution that the reference lists separately alongside its positive-b patterns. The two solution sets are therefore identical."
+      }
+    }
+  ]
+}

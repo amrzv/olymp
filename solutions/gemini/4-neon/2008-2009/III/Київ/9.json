@@ -1,0 +1,35 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#1",
+      "solution": "",
+      "answer": "(x, y) \\in \\left\\{\\left(\\frac{\\sqrt{70 + 10\\sqrt{29}}}{5}, \\frac{\\sqrt{70 + 10\\sqrt{29}}}{10}\\right), \\left(-\\frac{\\sqrt{70 - 10\\sqrt{29}}}{5}, -\\frac{\\sqrt{70 - 10\\sqrt{29}}}{10}\\right)\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the set of integer pairs (2, 1) and (-2, -1). The student's answer contains two irrational pairs with first coordinates sqrt(70 + 10*sqrt(29))/5 (approximately 2.23) and -sqrt(70 - 10*sqrt(29))/5 (approximately -0.80), which are not equal to 2 and -2 (and their second coordinates are approximately 1.11 and -0.40 rather than 1 and -1). Thus, the two answers are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#2",
+      "solution": "First, factorize $5120$ into primes: $5120 = 2^{10} \\cdot 5$. Since each decimal digit of the desired natural number must divide $5120$ and neither $3$ nor $7$ divides $5120$, all digits must belong to the set $\\{1, 2, 4, 5, 8\\}$. Because $5$ is the only digit in this set divisible by $5$ and $5120$ is not divisible by $25$, the number must contain exactly one digit equal to $5$, while the remaining digits come from $\\{1, 2, 4, 8\\}$ and have product $2^{10} = 1024$. Each digit in $\\{1, 2, 4, 8\\}$ is at most $8 = 2^3$, so the product of at most three such digits is at most $8^3 = 512 < 1024$. Hence there must be at least four digits other than $5$, which means the number must have at least $5$ digits in total. For a $5$-digit number, the digit $1$ cannot appear, because otherwise the remaining $4$ digits would have product $5120$, which is impossible. Thus the smallest possible leading digit is $2$. If the leading digit is $2$, the remaining $4$ digits must have product $5120 / 2 = 2560 = 2^9 \\cdot 5$; one of them must be $5$, and the remaining three must have product $2^9 = 512 = 8^3$, forcing all three to be $8$. Ordering the remaining digits $5, 8, 8, 8$ in non-decreasing order yields the smallest possible number, $25888$. Checking, $2 \\cdot 5 \\cdot 8 \\cdot 8 \\cdot 8 = 5120$.",
+      "answer": "25888",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the exact same integer, 25888."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#5",
+      "solution": "Index the squares of the $2009 \\times 2009$ board by $(x, y)$ with $1 \\",
+      "answer": "Yes",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "In Ukrainian mathematical problems, 'Можна.' ('It is possible' / 'One can') is the standard affirmative answer to a 'Can one...?' question, making it equivalent in meaning to 'Yes' in English."
+      }
+    }
+  ]
+}

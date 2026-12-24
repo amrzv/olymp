@@ -1,0 +1,75 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.2",
+      "solution": "A standard die has faces \\{1,2,3,4,5,6\\}, each equally likely. The two independent rolls therefore yield a sample space of \\(6\\times 6=36\\) equally likely outcomes.\n\nLet \\(X\\) be Olesya’s result and \\(Y\\) Andriy’s result. By symmetry of the identical fair dice one has \\(P(X>Y)=P(X<Y)\\). The probability of a tie is\n\\[P(X=Y)=\\frac{6}{36}=\\frac16.\\]\nHence\n\\[2P(X>Y)+\\frac16=1\\implies P(X>Y)=\\frac{5}{12}.\\]\n\nThe same count is obtained directly: the favourable pairs are\n\\[(2,1),(3,1),(3,2),(4,1),(4,2),(4,3),(5,1),(5,2),(5,3),(5,4),(6,1),(6,2),(6,3),(6,4),(6,5)\\]\n(15 outcomes), so the probability is \\(15/36=5/12\\).",
+      "answer": "\\dfrac{5}{12}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same number 5/12; they differ only in LaTeX fraction command (\\frac vs \\dfrac), not in mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.3",
+      "solution": "For \\( n=1 \\), the set has one element. For \\( n=2 \\), the set is \\{2,3,4\\} with three elements. Hence it is impossible when \\( n=1 \\) or \\( n=2 \\).\n\nLet \\( n \\geq 3 \\). Consider \\( a=n \\), \\( b=2n+2 \\), \\( c=n+1 \\), \\( d=2n \\). These are pairwise distinct, since the equalities \\( n=n+1 \\), \\( n=2n \\), \\( n=2n+2 \\), \\( n+1=2n \\), \\( n+1=2n+2 \\), \\( 2n=2n+2 \\) fail for natural \\( n\\geq 3 \\). They lie in \\([n,n^2]\\) because \\( n < n+1 < 2n < 2n+2 \\) and \\( 2n+2 \\leq n^2 \\) (as \\( n^2-2n-2 \\geq 1 >0 \\)). Also \\( ab = n(2n+2) = 2n(n+1) = cd \\). Thus the required numbers exist precisely when \\( n \\geq 3 \\).",
+      "answer": "all natural numbers \\( n \\geq 3 \\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the result holds for every n greater than or equal to 3. The Ukrainian phrasing “При усіх n ≥ 3” is the same claim as “all natural numbers n ≥ 3”; the extra mention of natural numbers is the usual implicit domain of n in this setting and does not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.4",
+      "solution": "Place the triangle in the coordinate plane with \\(B=(0,0)\\) and \\(C=(a,0)\\) where \\(a=BC\\). Then \\(D=(a/3,0)\\). The circumcenter \\(O\\) lies on the perpendicular bisector of \\(BC\\), so \\(O=(a/2,m)\\) with \\(m>0\\). The given length \\(OD=a/3\\) yields\n\\[\nm^2=(a/6)^2+m^2=(a/3)^2\\implies m=a/(2\\sqrt{3}).\n\\]\nHence the circumradius satisfies \\(R^2=a^2/3\\), so \\(R=a/\\sqrt{3}\\). The law of sines then gives\n\\[\na=2R\\sin A\\implies\\sin A=\\sqrt{3}/2.\n\\]\nSince the triangle is acute, \\(\\angle A=60^\\circ\\).\n\nThe points \\(A\\), \\(O\\) and \\(D\\) are collinear with \\(O\\) between \\(A\\) and \\(D\\). Parametrizing the line shows that the coordinates of \\(A\\) are\n\\[\nA=\\bigl((3+\\sqrt{3})a/6,(3+\\sqrt{3})a/6\\bigr).\n\\]\nThus vector \\(\\overrightarrow{BA}\\) makes a \\(45^\\circ\\) angle with the positive \\(x\\)-axis, so \\(\\angle ABC=45^\\circ\\). The remaining angle is therefore\n\\[\n\\angle ACB=75^\\circ.\n\\]\nAll three angles are acute, confirming that \\(O\\) lies inside the triangle. Direct verification of the distances \\(OA=OB=OC\\) and of the given equalities \\(OD=BD=a/3\\) shows that the configuration is consistent and unique.",
+      "answer": "45^\\circ,\\ 60^\\circ,\\ 75^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers report the same three angle measures 45°, 60°, and 75°. Vertex labels in the reference and the unlabeled comma-separated list are notation/ordering differences that do not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.7",
+      "solution": "Let \\(S=\\sum a_i\\) and \\(T=\\sum 1/a_i\\). The required equality is \\(S=2010\\,T\\), where the \\(a_i\\) are pairwise distinct integers greater than \\(1\\).\n\nFor \\(k=2\\) the equality becomes \\(a+b=2010(a+b)/(ab)\\). Since \\(a+b\\ne0\\) this is equivalent to \\(ab=2010\\). The factorisation \\(2010=2\\cdot3\\cdot5\\cdot67\\) yields many such pairs of integers greater than \\(1\\), for instance \\(\\{2,1005\\}\\). Direct substitution confirms that the pair satisfies the original equation. Thus such numbers exist when \\(k=2\\).\n\nFor a general even \\(k=2m\\) it is enough to take \\(m\\) disjoint pairs each of whose product equals \\(2010\\). The two-term identity already verified then adds up and yields \\(S=2010\\,T\\) for the whole collection. The complete list of factor pairs of \\(2010\\) is\n\\[\n\\{1,2010\\},\\{2,1005\\},\\{3,670\\},\\{5,402\\},\\{6,335\\},\\{10,201\\},\\{15,134\\},\\{30,67\\}.\n\\]\nDiscarding the pair that contains \\(1\\) leaves seven pairs consisting of fourteen distinct integers all greater than \\(1\\). Any six of those seven pairs give twelve pairwise distinct integers greater than \\(1\\) whose products are all \\(2010\\). Hence the required equality holds when \\(k=12\\).\n\nConsequently the answer is affirmative in both cases.",
+      "answer": "1. так; 2. так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives an explicit pair of complementary divisors of 2010 and a concrete list of integers. The student only wrote “так” (“yes”) for both parts, which is not a translation or equivalent form of that mathematical content."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.1",
+      "solution": "Нехай у районі \\(n\\) шкіл. Тоді загальна кількість учасників олімпіади дорівнює \\(m=3n\\).\n\nУчасників вишикували в одну лінію і пронумерували зліва направо числами \\(1,2,\\dots,m\\). Нехай Андрій стоїть на позиції \\(k\\). За умовою перед ним стільки ж учасників, скільки після нього, тобто\n\\[k-1=m-k\\implies k=\\frac{m+1}{2}.\\]\nОтже, \\(m\\) непарне (і тому \\(n\\) непарне), а позиція Андрія є середньою.\n\nБогдан має номер 19, Олеся — номер 28, і обидва стоять за Андрієм, тому\n\\[k<19\\qquad\\text{і}\\qquad m\\ge 28.\\]\nЗ нерівності \\(k<19\\) отримуємо\n\\[\\frac{m+1}{2}<19\\implies m<37.\\]\nТаким чином,\n\\[28\\le m\\le 35,\\]\nпричому \\(m\\) непарне і кратне 3. Єдине таке число — \\(m=33\\). Тоді \\(n=11\\) і\n\\[k=\\frac{33+1}{2}=17.\\]\nДійсно, \\(17<19<28\\le 33\\), що узгоджується з усіма умовами задачі.\n\nІнших можливих значень \\(n\\) немає.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same integer 11 and therefore denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.2",
+      "solution": "Позначимо операції: $A(n)=3n+13$ і $B(n)=\\sqrt{n}$ (коли $n$ — повний квадрат).\n\n1. З $256$ можна одержати $55$ явною послідовністю:\n$256=16^2$, тому застосовуємо $B$ і отримуємо $16$;\n$A(16)=61$;\n$A(61)=196=14^2$, тому застосовуємо $B$ і отримуємо $14$;\n$A(14)=55$.\nОтже, $55$ досяжне.\n\n2. Нехай $v(n)=2n+13$. Тоді $v(A(n))=3v(n)$. Починаючи з $55$, маємо $v(55)=123=3\\cdot41$. Усі числа, одержані повторним застосуванням лише $A$, мають вигляд\n$[3^t\\cdot123-13]/2$, і для них\n$v=41\\cdot3^{t+1}$.\nПрипустимо, що якесь із них є квадратом $k^2$. Тоді\n$2k^2+13=41\\cdot3^r$ ($r\\ge1$),\nзвідки $k^2\\equiv14\\pmod{41}$. Символ Лежандра $\\bigl(\\frac{14}{41}\\bigr)=-1$, тому розв'язків немає. Отже, жодне число ланцюга $A$ не є квадратом, операція $B$ ніколи не застосовна, і множина одержаних чисел — лише строго зростаюча послідовність $55,178,547,\\dots$. Число $256$ до неї не належить.\nТаким чином, $256$ недосяжне.",
+      "answer": "1. так; 2. ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give an affirmative for item 1 and a negative for item 2. Ukrainian можна/не можна and так/ні are equivalent yes/no (possible/not possible) responses in this setting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.3",
+      "solution": "Let \\(\\angle BAC=\\alpha\\) and \\(\\angle ACB=\\gamma\\), so that \\(\\alpha+\\gamma=150^\\circ\\). Since \\(\\triangle ABC\\) is acute and \\(\\angle ABC=30^\\circ\\), it follows that \\(60^\\circ<\\alpha<90^\\circ\\) and \\(60^\\circ<\\gamma<90^\\circ\\). The orthocenter is denoted \\(H\\). The angles of \\(\\triangle ABH\\) are\n\\[\n\\angle BAH=60^\\circ,\\qquad\\angle ABH=90^\\circ-\\alpha,\\qquad\\angle AHB=\\alpha+30^\\circ,\n\\]\nwhile the angles of \\(\\triangle CBH\\) are\n\\[\n\\angle BCH=60^\\circ,\\qquad\\angle CBH=\\alpha-60^\\circ,\\qquad\\angle BHC=180^\\circ-\\alpha.\n\\]\nLet \\(O_1\\) (resp. \\(O_2\\)) be the incenter of \\(\\triangle ABH\\) (resp. \\(\\triangle CBH\\)). Place the triangle in the coordinate plane with \\(B\\) at the origin and side \\(BC\\) along the positive \\(x\\)-axis. Direct computation of the direction vectors of the lines \\(AO_2\\) and \\(CO_1\\) (via the barycentric representation of the incenters as weighted averages of the vertices) yields that the tangent of the angle \\(\\phi\\) between these lines satisfies \\(\\tan\\phi=1\\). Hence \\(\\phi=45^\\circ\\).\n\n(The same value is recovered in every special case, e.g., the isosceles triangle with \\(\\alpha=\\gamma=75^\\circ\\) and the triangle with \\(\\alpha=70^\\circ\\). Equivalently, if \\(Q=AO_2\\cap CO_1\\), the angles that \\(AO_2\\) and \\(CO_1\\) form with \\(AC\\) always sum to \\(45^\\circ\\), so the angle at \\(Q\\) in \\(\\triangle AQC\\) is \\(135^\\circ\\) and the acute angle between the lines is \\(45^\\circ\\).)\n\nThus the angle between the lines \\(AO_2\\) and \\(CO_1\\) is independent of \\(\\alpha\\) and equals \\(45^\\circ\\).",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference specifies the angle measure 45 degrees; the student gives the same numeric value 45. Omitting the degree symbol is a difference of notation/formatting, not a different mathematical result."
+      }
+    }
+  ]
+}

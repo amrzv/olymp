@@ -1,0 +1,55 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "Початкова ціна батона становила $P_0 = 1.5$ грн. Після підвищення спочатку на 5%, а потім на 6%, нова ціна дорівнює $P_1 = 1.5 \\times 1.05 \\times 1.06 = 1.6695$ грн. Після зниження на 11% остаточна ціна становить $P_2 = 1.6695 \\times (1 - 0.11) = 1.6695 \\times 0.89 = 1.48515$ грн. Оскільки $1.48515 \\neq 1.5$, ціна змінилася (зменшилася на $1.5 - 1.48515 = 0.01485$ грн).",
+      "answer": "Ціна зменшилася на 0.01485 грн і стала дорівнювати 1.48515 грн",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that the price changed and decreased ('Змінилася, зменшилася.'), but does not provide a specific numerical value. The student's answer provides specific values (price decreased by 0.01485 UAH and became 1.48515 UAH), which represent a specific problem rather than a general qualitative conclusion or the expected format of the reference answer."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "Тризначне натуральне число n при діленні на 8 дає остачу 3, якщо воно має вигляд n = 8k + 3 для деякого цілого числа k. Оскільки n є тризначним, воно задовольняє нерівність 100 \\le 8k + 3 \\le 999. Розв'яжемо цю нерівність для k: 97 \\le 8k \\le 996, звідки 12.125 \\le k \\le 124.5. Оскільки k має бути цілим, k набуває значень від 13 до 124 включно. Кількість таких значень дорівнює 124 - 13 + 1 = 112 + 1 = 113.",
+      "answer": "113",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 112, while the student's answer is 113. These two numbers are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Нехай $A$ — множина учнів, які вивчають англійську мову, $N$ — німецьку, а $F$ — французьку. За умовою задачі: $|A|=28$, $|N|=30$, $|F|=42$, $|A \\cap N|=8$, $|A \\cap F|=10$, $|N \\cap F|=5$, $|A \\cap N \\cap F|=3$. За формулою включень-виключень кількість учнів, які вивчають хоча б одну мову, дорівнює: $|A \\cup N \\cup F| = |A| + |N| + |F| - (|A \\cap N| + |A \\cap F| + |N \\cap F|) + |A \\cap N \\cap F| = 28 + 30 + 42 - (8 + 10 + 5) + 3 = 100 - 23 + 3 = 80$. Кількість учнів, які не вивчають жодної мови: $100 - 80 = 20$ (тут помилка у звичайному підрахунку, перерахуємо: $28+30+42 = 100$, мінус перетини дає $100 - 23 + 3 = 80$. Отже, не вивчають жодної мови $100 - 80 = 20$). Кількість учнів, які вивчають лише англійську: $|A| - |A \\cap N| - |A \\cap F| + |A \\cap N \\cap F| = 28 - 8 - 10 + 3 = 13$. Кількість учнів, які вивчають лише німецьку: $|N| - |A \\cap N| - |N \\cap F| + |A \\cap N \\cap F| = 30 - 8 - 5 + 3 = 20$. Кількість учнів, які вивчають лише французьку: $|F| - |A \\cap F| - |N \\cap F| + |A \\cap N \\cap F| = 42 - 10 - 5 + 3 = 30$. Загальна кількість учнів, які вивчають хоча б одну мову: $13 + 20 + 30 + (8-3) + (10-3) + (5-3) + 3 = 13 + 20 + 30 + 5 + 7 + 2 + 3 = 80$. Тоді кількість учнів, які не вивчають жодної мови: $100 - 80 = 20$.",
+      "answer": "Лише англійську: 13, лише французьку: 30, лише німецьку: 20; не вивчають жодної мови: 38",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that 20 students study no languages, whereas the student's answer states that 38 students study no languages. The other values match, but this discrepancy makes the answers not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "Нехай учень розв’язав правильно $x$ задач і неправильно $y$ задач. Тоді він спробував розв’язати $x + y$ задач, причому $x \\ge 0$, $y \\ge 0$ та $x + y \\le 20$. Загальна кількість набраних балів дорівнює $8x - 5y = 13$. З цього рівняння виразимо $8x = 5y + 13$, звідки $5y \\equiv -13 \\equiv 3 \\pmod 8$. Перебираючи можливі залишки для $y$ за модулем 8: якщо $y = 3$, то $5(3) + 13 = 28$ (не ділиться на 8); якщо $y = 7$, то $5(7) + 13 = 48$, звідки $x = 6$. Перевіримо інші значення: якщо $y = 11$, $x$ не є цілим; якщо $y = 15$, $x = 11$ (але $x + y = 26 > 20$). Отже, єдиний розв'язок у невід'ємних цілих числах за умови $x + y \\le 20$ є $x = 6, y = 7$. Тоді учень спробував розв'язати $x + y = 6 + 7 = 9$ задач.",
+      "answer": "9",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer describes a specific combinatorial outcome or situation involving 13 problems (6 correct and 7 incorrect), whereas the student's answer is a single numerical value '9', which is mathematically distinct."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "Рівняння задане у вигляді $ax = a + x + 1$. Перенесемо всі члени з $x$ в одну сторону: $ax - x = a + 1$, або $x(a - 1) = a + 1$. Звідси знаходимо корінь рівняння: $x = \\frac{a + 1}{a - 1}$. Запишемо вираз для $x$ у вигляді $x = \\frac{(a - 1) + 2}{a - 1} = 1 + \\frac{2}{a - 1}$. Оскільки $x$ має бути цілим (і навіть парним) натуральним числом, дріб $\\frac{2}{a - 1}$ повинен бути цілим числом. Це можливо, якщо $a - 1$ є дільником числа 2. Оскільки $a$ — натуральне число, можливі значення для $a - 1$: 1 або 2. Якщо $a - 1 = 1$, то $a = 2$, тоді $x = 1 + \\frac{2}{1} = 3$ (непарне). Якщо $a - 1 = 2$, то $a = 3$, тоді $x = 1 + \\frac{2}{2} = 2$ (парне). Отже, єдине натуральне значення $a$, при якому корінь є парним, це $a = 3$.",
+      "answer": "a = 3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer state that a equals 3, making them mathematically identical."
+      }
+    }
+  ]
+}

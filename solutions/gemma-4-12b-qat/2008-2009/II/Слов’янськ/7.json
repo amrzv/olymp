@@ -1,0 +1,45 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#1",
+      "solution": "To find the point $K$ and the area of the rectangle $MBAK$, we analyze the coordinates of the given points: $M(-2, 3)$, $B(-2, 6)$, and $A(6, 6)$. \n\n1.  **Identify the sides of the rectangle:** \n    The vertices are given in the order $M, B, A, K$. This means the sides of the rectangle are $MB$, $BA$, $AK$, and $KM$.\n    - Vector $\\vec{MB} = B - M = (-2 - (-2), 6 - 3) = (0, 3)$.\n    - Vector $\\vec{BA} = A - B = (6 - (-2), 6 - 6) = (8, 0)$.\n    \n2.  **Verify the perpendicularity:** \n    The dot product of $\\vec{MB}$ and $\\vec{BA}$ is $(0)(8) + (3)(0) = 0$. This confirms that the sides $MB$ and $BA$ are perpendicular at vertex $B$.\n    \n3.  **Find the coordinates of point $K$:** \n    In a rectangle, opposite sides are equal and parallel. \n    - Since $AK$ is opposite to $MB$, $\\vec{AK} = -\\vec{MB} = (0, -3)$.\n    - $K = A + \\vec{AK} = (6, 6) + (0, -3) = (6, 3)$.\n    Alternatively, since $KM$ is opposite to $BA$, $\\vec{KM} = -\\vec{BA} = (-8, 0)$.\n    - $K = M - \\vec{KM} = (-2, 3) - (-8, 0) = (6, 3)$.\n    Thus, the coordinates of point $K$ are $(6, 3)$.\n    \n4.  **Calculate the area of the rectangle:** \n    The area of a rectangle is the product of the lengths of two adjacent sides.\n    - Length of side $MB = |\\vec{MB}| = \\sqrt{0^2 + 3^2} = 3$.\n    - Length of side $BA = |\\vec{BA}| = \\sqrt{8^2 + 0^2} = 8$.\n    - Area = $MB \\times BA = 3 \\times 8 = 24$.\n\nThe point $K$ is $(6, 3)$ and the area of the rectangle $MBAK$ is 24.",
+      "answer": "24",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer provides two pieces of information: a coordinate point $K = (6;3)$ and an area $S_{MBAK} = 24$. The student only provided the value 24, omitting the coordinate point $K$."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#2",
+      "solution": "Let $d$ be the distance from the squirrel's nest to the nut. The squirrel travels from the nest to the nut and then back to the nest. \n\nThe time it takes to travel to the nut (without a nut) is $t_1 = \frac{d}{v_1}$, where $v_1 = 5$ m/s is the speed without a nut.\nThe time it takes to travel back to the nest (with a nut) is $t_2 = \frac{d}{v_2}$, where $v_2 = 3$ m/s is the speed with a nut.\n\nThe total time for the round trip is given as $T = 20$ minutes. Converting this to seconds: $T = 20 \times 60 = 1200$ seconds.\n\nThe equation for the total time is:\n$t_1 + t_2 = T$\n$\frac{d}{5} + \frac{d}{3} = 1200$\n\nTo solve for $d$, we find a common denominator:\n$\frac{3d + 5d}{15} = 1200$\n$\frac{8d}{15} = 1200$\n$8d = 1200 \times 15$\n$8d = 18000$\n$d = \frac{18000}{8} = 2250$ meters.\n\nThe total distance $D$ the squirrel runs is the sum of the distance to the nut and the distance back:\n$D = d + d = 2d$\n$D = 2 \times 2250 = 4500$ meters.\n\nVerification: \n$t_1 = \frac{2250}{5} = 450$ seconds.\n$t_2 = \frac{2250}{3} = 750$ seconds.\n$t_1 + t_2 = 450 + 750 = 1200$ seconds, which is 20 minutes.",
+      "answer": "4500",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '4500' is numerically equivalent to the reference answer '4500 м.', as the unit 'м.' is a standard notation for meters and does not change the underlying numerical value."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#3",
+      "solution": "To solve this problem, we use the Principle of Inclusion-Exclusion and a Venn diagram approach. Let $E$ be the set of students who study English, $G$ the set who study German, and $F$ the set who study French. The given information is:\n- Total number of students, $N = 100$\n- $n(E) = 28$\n- $n(G) = 30$\n- $n(F) = 42$\n- $n(E \\cap G) = 8$\n- $n(E \\cap F) = 10$\n- $n(G \\cap F) = 5$\n- $n(E \\cap G \\cap F) = 3$\n\nWe need to find the number of students who study only one language and those who study none.\n\n1. **Students who study only two languages:**\n- Only $E$ and $G$: $n(E \\cap G) - n(E \\cap G \\cap F) = 8 - 3 = 5$\n- Only $E$ and $F$: $n(E \\cap F) - n(E \\cap G \\cap F) = 10 - 3 = 7$\n- Only $G$ and $F$: $n(G \\cap F) - n(E \\cap G \\cap F) = 5 - 3 = 2$\n\n2. **Students who study only one language:**\n- Only English: $n(E) - (\\text{Only } E \\cap G) - (\\text{Only } E \\cap F) - n(E \\cap G \\cap F) = 28 - 5 - 7 - 3 = 13$\n- Only German: $n(G) - (\\text{Only } E \\cap G) - (\\text{Only } G \\cap F) - n(E \\cap G \\cap F) = 30 - 5 - 2 - 3 = 20$\n- Only French: $n(F) - (\\text{Only } E \\cap F) - (\\text{Only } G \\cap F) - n(E \\cap G \\cap F) = 42 - 7 - 2 - 3 = 30$\n\n3. **Students who study at least one language:**\nUsing the Inclusion-Exclusion Principle:\n$n(E \\cup G \\cup F) = n(E) + n(G) + n(F) - [n(E \\cap G) + n(E \\cap F) + n(G \\cap F)] + n(E \\cap G \\cap F)$\n$n(E \\cup G \\cup F) = 28 + 30 + 42 - (8 + 10 + 5) + 3 = 100 - 23 + 3 = 80$\n\nAlternatively, sum the disjoint parts:\n$13 + 20 + 30 + 5 + 7 + 2 + 3 = 80$\n\n4. **Students who study none:**\n$N - n(E \\cup G \\cup F) = 100 - 80 = 20$\n\nThe number of students who study only English is 13, only French is 30, only German is 20, and those who study none is 20.",
+      "answer": "only English: 13, only French: 30, only German: 20, none: 20",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer provides the same numerical values for each category as the reference answer (only English: 13, only German: 20, only French: 30, none: 20). Although the language is different, the mathematical content is identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#5",
+      "solution": "Для вирішення цієї задачі використаємо теорію ігор, зокрема стратегію для гри з виключенням. У цій grі виграє той, хто не бере останній олінець. Визначимо позиції програшу (L) — такі числа олівців, при яких гравець, який робить свій хід, програє. \n\n1. Якщо на столі залишається 1 олінець, гравець зобов'язаний його взяти і програє. Отже, 1 — це позиція програшу (L1).\n2. Якщо на столі 2, 3 або 4 олівці, гравець може взяти відповідно 1, 2 або 3 олівці, залишаючи опоненту 1 олінець. Отже, 2, 3 та 4 — це позиції виграшу.\n3. Якщо на столі 5 олівців, гравець може взяти 1, 2 або 3 олівці, залишаючи опоненту 4, 3 або 2 олівці. Оскільки всі ці позиції є виграшними для опонента, то 5 — це позиція програшу (L2).\n\nЗагалом, позиції програшу мають форму $L_k = 4k + 1$ (де $k = 0, 1, 2, ½c$). Це означає, що гравець, який отримує на столі кількість олівців, що ділиться на 4 з остатком 1, програє за умови оптимальної гри опонента.\n\nПочаткова кількість олівців — 18. \n- Перший учень має зробити такий хід, щоб залишити опоненту позицію програшу. Найближча до 18 позиція програшу — це $4 \times 4 + 1 = 17$. \n- Отже, перший учень має взяти $18 - 17 = 1$ олінець.\n\nДалі гравець повинен дотримуватися стратегії «доповнення до 4»: \n- Якщо другий учень бере $x$ олівців, перший учень має взяти $4 - x$ олівців. \n- Оскільки другий учень може взяти від 1 до 3 олівців, перший учень завжди зможе взяти від 3 до 1 олівців, щоб сумарно за два ходи було взято рівно 4 олівці.\n\nТаким чином, кількість олівців буде зменшуватися на 4 після кожного циклу ходів, і другий учень завжди отримуватиме позиції 17, 13, 9, 5 та, нарешті, 1. Коли другий учень залишиться з 1 олівцем, він буде змушений його взяти і програє.",
+      "answer": "Взяти 1 олінець, а потім у кожному наступному ході брати стільки олівців, щоб сумарно за два ходи було взято 4 олівці.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is mathematically equivalent to the reference answer. The reference answer specifies a sequence of moves: starting with 1, and then responding to the second player's move (x) with (4-x) for x in {1, 2, 3}. The student's answer describes the same strategy: starting with 1, and then choosing a number such that the sum of the current move and the previous move is 4 (which is equivalent to saying the first player takes 4 - x pencils)."
+      }
+    }
+  ]
+}

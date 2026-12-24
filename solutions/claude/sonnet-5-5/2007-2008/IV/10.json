@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "Оскільки $|x+y|+|x-y|=2\\max(|x|,|y|)$, умова дає $\\max(|x|,|y|)=\\tfrac12$. Отже, точка $(x,y)$ лежить на межі квадрата $[-\\tfrac12,\\tfrac12]^2$.\n\nЗапишемо вираз як $x^2-6x+y^2-6y=(x-3)^2+(y-3)^2-18$. Це квадрат відстані від точки $(3,3)$ до $(x,y)$ мінус 18.\n\nНайближча до $(3,3)$ точка квадрата — вершина $(\\tfrac12,\\tfrac12)$. Вона лежить на межі, тому саме в ній досягається мінімум: $2\\cdot(2.5)^2-18=12.5-18=-5.5$.\n\nФункція $(x-3)^2+(y-3)^2$ опукла, тому на квадраті її максимум досягається у вершині. Найвіддаленіша вершина — $(-\\tfrac12,-\\tfrac12)$, вона також лежить на межі. Максимум: $2\\cdot(3.5)^2-18=24.5-18=6.5$.",
+      "answer": "Найменше значення: $-\\frac{11}{2}$, найбільше значення: $\\frac{13}{2}$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer (in Ukrainian) gives minimum -11/2 and maximum 13/2, which matches the reference values for the min and max exactly."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "Interpret the isosceles triangles as having bases CK and CL, so DC=DK and BC=BL. Let γ=∠BCD (γ>90°) and set m=-cosγ>0, s=sinγ.\n\nCoordinates: D=(0,0), C=(1,0), B=(1+bm, bs) with b=BC, and A=(bm, bs).\n\nPoint K lies on line BC beyond C with DK=1, so K=(−cos2γ, sin2γ)=(1−2m², −2ms).\nPoint L lies on line DC beyond C with BL=BC, so L=(1+2bm, 0).\n\nBisectors: in the isosceles triangle BCL the bisector from B is perpendicular to CL, so it is the vertical line x=1+bm. In the isosceles triangle DCK the bisector from D is perpendicular to CK, so it is the line through D with direction (s, −m).\nThey meet at Q=(1+bm, −m(1+bm)/s).\nThen QB points in direction (0,1) and QD in direction (−s, m), so cos∠BQD=m=−cosγ. Hence α=180°−γ.\n\nTriangle ALK:\nAL²=(1+bm)²+b²s²=1+2bm+b².\nAK²=(bm−1+2m²)²+s²(b+2m)². Expanding and using s²=1−m², this also equals 1+2bm+b². So AK=AL.\n\nFor the angle at A, take the vectors AL=(1+bm, −bs) and AK=(1−2m²−bm, −s(b+2m)). Their dot product is (1−2m²)(1+b²+2bm)=(1−2m²)·AL².\nSo cos∠LAK=1−2m²=1−2cos²α=−cos2α, which gives ∠LAK=180°−2α.\n\nBy the law of sines in triangle ALK, with KL=a:\nR=KL/(2 sin∠LAK)=a/(2 sin(180°−2α))=a/(2 sin2α).\n\nChecks: α=60° gives an equilateral triangle with R=a/√3. α=45° gives a right angle at A with R=a/2.",
+      "answer": "R=\\dfrac{a}{2\\sin 2\\alpha}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer R = a/(2 sin 2α) is identical to the reference expression a/(2 sin 2α); the only difference is the label 'R ='."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "Only progressions with first term a>0 and ratio q>1 can have common elements with A. Since the progression is increasing and A is an interval of integers, the terms lying in A are consecutive terms of the progression. Suppose there are k of them, say b_1<b_2<...<b_k, all integers in [1,2008]. Then q=b_2/b_1 is rational; write q=p/r in lowest terms with p>r≥1, so p≥2. Every b_i=b_1 (p/r)^{i-1} is an integer and gcd(p,r)=1, so r^{k-1} divides b_1. Hence b_1=c·r^{k-1} for some positive integer c, and b_k=c·p^{k-1}≥2^{k-1}. The condition b_k≤2008 gives 2^{k-1}≤2008, so k-1≤10 and k≤11. For k=11 the progression 1,2,4,...,1024 (q=2) has 11 terms in A. Therefore M=11.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are 11, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "Умову читаємо так: число закінчується цифрою 3. Помітимо, що n^3+9n^2+27n=(n+3)^3-27, тому n^3+2009n^2+27n=(n+3)^3-27+2000n^2. Отже, за модулем 1000 число збігається з (n+3)^3-27, бо 2000n^2 ділиться на 1000.\n\nНехай m=n+3. Із умови (m^3-27) ≡ 3 (mod 10), тобто m^3 ≡ 0 (mod 10). Тоді 10 | m, і тому 1000 | m^3.\n\nОтже, число ≡ -27 ≡ 973 (mod 1000). Воно закінчується на 973: цифра сотень 9, цифра десятків 7. Наприклад, n=7 дає 1000+... насправді m=10, n=7: 343+98441+189=98973, що підтверджує результат.",
+      "answer": "Цифра сотень — 9, цифра десятків — 7 (число закінчується на 973).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the number 97. The student gives a different result: hundreds digit 9, tens digit 7, and says the number ends in 973. This is not clearly the same as 97. The student's statement also has an internal inconsistency, because a number ending in 973 would have hundreds digit 9, tens digit 7 and units digit 3. If 97 is the two-digit ending (tens 9, units 7), the student's digit assignment conflicts with it. The two answers are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "Suppose an empty (unpainted) rectangle occupies a rows and b columns. Each of these a rows contains exactly one painted cell, and it lies outside the b columns of the rectangle. These a painted cells are in different columns, so a ≤ 10 − b, i.e. a + b ≤ 10. Hence the area is ab ≤ ((a+b)/2)² ≤ 25 for every coloring.\n\nThis bound is attained. Paint the main diagonal. Then the rectangle formed by rows 1–5 and columns 6–10 contains no painted cell, and its area is 5·5 = 25.\n\nSo the largest possible value of the area is 25.",
+      "answer": "25",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 25, so they are identical."
+      }
+    }
+  ]
+}

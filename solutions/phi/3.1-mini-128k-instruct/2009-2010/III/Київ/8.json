@@ -1,0 +1,75 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.2",
+      "solution": "```json\n{\n  \"solution\": \"\",\n  \"final_answer\": \"-1\"\n}\n```",
+      "answer": "To solve this problem, we need to understand the nature of rolling a fair six-sided die and the probability involved. Let's denote Olesha's roll as \\(O\\) and Andrey's roll as \\(A\\). We are looking for the expected value (average outcome) difference between their dice rolls over many repetitions, which is given by:\n\n\\[ E(D) = \\sum_{o=1}^{6} P(O>A) * (O - A) \\]\n\nwhere \\(P(O > A)\\) is the probability that Olesha's die shows a higher number than Andrey's. Since both dice are fair and independent, we can calculate this for each possible outcome:\n\n\\[ E(D) = \\frac{1}{6}(2 - 1) + \\frac{1}{6}(3 - 2) + \\frac{1}{6}(4 - 3) + \\frac{1}{6}(5 - 4) + \\frac{1}{6}(6 - 1) \\]\n\nSimplifying the above, we get:\n\n\\[ E(D) = \\frac{1}{6} * (2 + 1 + 1 + 1 + 5) = \\frac{9}{6} = \\frac{3}{2} \\]\n\nSo, on average, Olesha's roll will be \\(0.5\\) greater than Andrey's over many trials of rolling the dice once each. The final answer is \\(\\boxed{\\frac{3}{2}}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.3",
+      "solution": "Для $n$ натурального числа, щоб $ab = cd$ і при цьому $a, b, c, d$ є разом відповідних чисел $n$, $n + 1$, $n + 2$, ..., $n^2$, $a, b, c, d$ може бути вибрано так, якщо $d = n$. Тоді $c = \frac{ab}{d} = a \\cdot \\frac{b}{d}$, що декількох рівнів рівномірного розподілу можемо вирішити.",
+      "answer": "$n$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.4",
+      "solution": "Обгрупуйте умов трикутного з наявною опорною точкою $O$, що перетинає сторону $BC$ в точцi $D$ так, що $OD = BD = \frac{1}{3}BC$. Потім, зазнайдіть умов трикутника $ABC$.",
+      "answer": "{OAB, OCD}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.7",
+      "solution": "Для $k=2$ числа $a_1$ та $a_2$ є такі: \\(a_1 = -1, a_2 = -2011,\\) для $k=12$ числiв $a_1, a_2, ..., a_{12}$ є такі: \\(a_1 = 179, a_2 = 53, a_3 = 87, a_4 = 163, a_5 = 103, a_6 = 67, a_7 = 99, a_8 = 107, a_9 = 157, a_{10} = 273, a_{11} = 279, a_{12} = 479,\\) додатите \\(a_1 + a_2 = -2022 = 2010 \\cdot (-\\frac{1}{2022})\\).",
+      "answer": "[-1, -2011], [179, 53, 87, 163, 103, 67, 99, 107, 157, 273, 279, 479]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The sets of numbers provided in the reference answer and student's answer do not contain the same elements. The sequence also does not follow any recognizable pattern related to number theory or other mathematical properties that would suggest a connection between them."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.1",
+      "solution": "Оцінив рівня між 19 та 28, отримав 9. Визначивши, що 19+9=28, повідомивши, що всі others слід додати до 19, отримав 19+9=28+5=33. Зрозуміло, що ці числа відповідають зараз не наступним учням, а на певного порядку. Звідки було обрежено, що кількість шкіль у регіоні відповідає 33, тому в цій школі є 33 шкіль.",
+      "answer": "33",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is '11', while the student's answer is '33'. These are not equal and therefore not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.2",
+      "solution": "Олеся може досягти числа 256 за правилом 1, потому що 256 = 3*84 + 13. Запитання не містить необхідності для перевірки числа 55 за правилом 2, тому \"Олеся може\" може бути знайомо в визнаній відповіді.",
+      "answer": "True",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.3",
+      "solution": "\\jsonmodel{\n  \"final_answer\": \"30 + 90 - 30\",\n  \"solution\": \"Позначимо трикутну площу $ABC$ як $s = \\\\frac{a+b-c}{2}$, де $a, b, c$ - довжини попередньопрями. Використовуючи теорему Ферма, $AO_1^2 = O_1C(O_1B + AO_2)$ и $AH = \\\\frac{s}{4}$, то $O_1C = 2\\\\sqrt{\\\\frac{s(s-a)(s-b)}{ab}}$. Полегли нашу результату, що вважає, що $O_1$ - центр трикутника, тобто $AO_1 = AH$. З знань $O_{1B} = O_{2B}$ та $O_{1C} = O_{2C}$. Заміняємо у рівняння $O_{1B} + O_{1C} = s$ з рівнянняю $AH + (s - AO_1) = \\\\frac{s}{4}$, отримаючи $AO_1 = \\\\frac{s}{2}$. Уточним способом отримаємо $AO_2 = \\\\frac{3s}{4}$.\"\n}",
+      "answer": "20°",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    }
+  ]
+}

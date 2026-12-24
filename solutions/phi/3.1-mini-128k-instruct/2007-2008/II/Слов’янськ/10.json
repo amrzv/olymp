@@ -1,0 +1,35 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "",
+      "answer": "No solutions exist when $k = -\\frac{1}{2}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "{\n \"solution\": \"Вирішується невоєктом, потому що дві рівнінь $x^2-x-2 = (x-2)(x+1) = 0$ дають розв’язову $x=-1, x=2$. Оцінки в похідних рівнів виконують інтервал $x \\in [-1,2]$. На підході до точок рівностів рівень рівне, тому рівняння не має рівні. З заданого рівняння не має рівнів, такі як відповідно, рівень рівне, тому рівняння рівне на всіх ці点, що йде додати їх до такого інтервала: $x \\in [-1,2]$.\",\n \"final_answer\": \"{x \\\\in [-1, 2]\"\n}",
+      "answer": "\\[\\{x | x^2 - x - 2 = 0\\} \\subseteq (-\\infty, 2]\\\\]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference set includes all numbers less than or equal to 1 and greater than 2. The student's answer only considers the roots of the equation x^2 - x - 2 = 0 which are not representative of the entire interval."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "```json\n{\"solution\": \"Для вирішення цього задачі введемо усі корені системи рівнянь.\", \"final_answer\": \"[(1, 1, 1)]\"}\n```",
+      "answer": "```latex\n\\begin{cases}\nx + y + z = 3 \\\\\nx^2 + y^2 + z^2 = 3\n\\end{cases}\n\\]\n\nЗгрупуємо ці рівнени у вище відомому рівненому випадку, ${a}^2 + {b}^2 + {c}^2 = (a + b + c)^2 - 2(ab + ac + bc),$ та отримаємо ${x}^2 + {y}^2 + {z}^2 = 3^2 - 2(xy + xz + yz).\\n\nЗ кожним рівненем визначаємо ${x},${y},${z},${xy},${xz},${yz},${xy + ${xz} + ${yz}.\\n\nОтже, ${xy} = 0, ${xz} = 0, ${yz} = 3.\\n\nТоді ${x,}{y,}{z} = {1,}{1,}{1}.\n```",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer correctly applies the algebraic identity and solves for x, y, z given the system of equations is consistent with a single solution (x=1, y=1, z=1)."
+      }
+    }
+  ]
+}

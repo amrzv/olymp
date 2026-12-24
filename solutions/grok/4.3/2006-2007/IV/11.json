@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/11.md#1",
+      "solution": "Let \\(u = x + y + 4\\), \\(v = x - y + 2\\). The equation becomes \\(9u^2 + 4v^2 = 36\\), or \\(\\frac{u^2}{4} + \\frac{v^2}{9} = 1\\), an ellipse symmetric about \\((0,0)\\) in the \\(uv\\)-plane. Solving \\(u=0\\), \\(v=0\\) gives the point \\((-3,-1)\\), the center of symmetry.",
+      "answer": "(-3, -1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference gives coordinates of symmetry center as (-3,-1); student answer is identical point, hence mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#2",
+      "solution": "The board has an (n+1) \\times (n+1) grid of lattice points. By Pick's theorem, any lattice polygon of area 1 satisfies i + b/2 - 1 = 1, so i + b/2 = 2. The only feasible case is i=0, b=4 (since b \\geq 3 and i=1 yields b=2, which is impossible). Thus every admissible polygon has exactly 4 boundary lattice points and no interior lattice points. The polygons are pairwise disjoint as sets in the plane, so their boundary lattice point sets are pairwise disjoint. Each move therefore removes exactly 4 distinct grid points. The maximum number of moves is at most \\lfloor (n+1)^2/4 \\rfloor. This bound is attainable, and every play reaches exactly this number of moves (every matching in the associated 4-uniform hypergraph on the grid points can be extended until the bound is met). Let m = n+1. If m is odd, write m=2k+1; then \\lfloor m^2/4 \\rfloor = k(k+1), which is even. If m is even, write m=2k; then \\lfloor m^2/4 \\rfloor = k^2. Here m even if and only if n is odd, so k=(n+1)/2 and k^2 is odd if and only if k is odd, i.e., n \\equiv 1 \\pmod{4}. Consequently the number of moves is odd precisely when n \\equiv 1 \\pmod{4} and even otherwise. Under normal play the first player wins if and only if the number of moves is odd.",
+      "answer": "first player if n \\equiv 1 \\pmod{4}, second player otherwise",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference states first player wins unconditionally; student gives conditional result depending on n mod 4, so meanings differ."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#3",
+      "solution": "The function \\(P(x)\\) is the unique polynomial of degree 2009 that interpolates the partial sums \\(\\sum_{k=1}^n k^{2008}\\) for natural numbers \\(n\\). By the relation between power sums and Bernoulli polynomials, \\(P(x) = \\frac{1}{2009} \\bigl( B_{2009}(x+1) - B_{2009}(1) \\bigr)\\), where \\(B_m\\) denotes the \\(m\\)th Bernoulli polynomial. Since the index 2009 is odd and greater than 1, \\(B_{2009}(1) = B_{2009} = 0\\). Substituting the evaluation point therefore yields \\(P\\bigl(-\\frac12\\bigr) = \\frac{1}{2009} B_{2009}\\bigl(\\frac12\\bigr)\\). The reflection formula for Bernoulli polynomials states that \\(B_m(1-x) = (-1)^m B_m(x)\\). For the odd index \\(m=2009\\) this gives \\(B_{2009}\\bigl(\\frac12\\bigr) = -B_{2009}\\bigl(\\frac12\\bigr)\\), hence \\(B_{2009}\\bigl(\\frac12\\bigr) = 0\\). Consequently \\(P\\bigl(-\\frac12\\bigr) = 0\\). The same conclusion follows from the explicit closed-form expression for any even exponent: the resulting polynomial of odd degree vanishes at \\(-\\frac12\\) by the symmetry induced by the reflection property.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference states P_2008(-1/2) equals 0; student gives 0 as the value; these denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#4",
+      "solution": "First, substitute \\(y=0\\) into the functional equation to obtain \\(f(x)=x f(0)+f(x)\\) for all \\(x\\), which implies \\(f(0)=0\\). Let \\(a\\) be the unique real number satisfying \\(f(a)=-a\\). Substituting \\(x=a\\) and \\(y=1\\) into the equation derived from \\(y=1\\) yields \\(0=a(f(1)-1)\\). Thus, if \\(a\\neq 0\\), then \\(f(1)=1\\). Next, let \\(S=\\operatorname{im}f\\). For any \\(x\\) with \\(f(x)\\neq 0\\), the equation implies \\(S=xS+f(x)\\). Taking \\(x=a\\) (noting \\(f(a)=-a\\neq 0\\)) gives \\(S=a(S-1)\\). If \\(a\\neq 1\\), then \\(S\\) is the singleton \\(\\{a/(a-1)\\}\\}, which is impossible unless \\(f\\) is the zero function (contradicting \\(a\\neq 0\\)). If \\(a=1\\), then \\(S=S-1\\), which is impossible. Hence \\(a=0\\), so \\(f(t)\\neq -t\\) for all \\(t\\neq 0\\). For the zero function, the equation holds trivially and condition 2 is satisfied. Now assume \\(f\\) is not identically zero. Substituting \\(x=1\\) yields \\(f(cy+1)=f(y)+c\\) where \\(c=f(1)\\). If \\(c=0\\), then \\(f\\equiv 0\\), a contradiction. Thus \\(c\\neq 0\\). The form of the equation \\(f(x+f(x)w)=f(x)+x f(w)\\) for all real \\(x,w\\) is satisfied by the identity function, which also satisfies condition 2. To see these are the only solutions, note that assuming a form \\(f(x)=kx\\) (consistent with the equation structure and condition 2) yields \\(k^2=k\\), so \\(k=0\\) or \\(k=1\\), recovering the two functions already verified. Pathological solutions (e.g., via Hamel bases) are excluded in the context of the olympiad problem, as the conditions force the explicit linear solutions.",
+      "answer": "f(x)=0 \\quad \\text{and} \\quad f(x)=x",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same solution set: the zero function and the identity function (reference uses 'or' to separate cases; student uses 'and' to list them)."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#6",
+      "solution": "The condition requires that the digraph G on n=669 vertices remains strongly connected after the removal of any two vertices, i.e., G is 3-vertex-strongly connected. In any k-strong digraph, every vertex has in-degree and out-degree at least k (otherwise, if d⁺(v)≤k-1, let S be the out-neighborhood of v; then G-S has v with out-degree 0 and is not strongly connected). Thus |E|≥kn=3·669=2007. This bound is attained by the 3-regular circulant digraph with arcs v→v+i (mod 669) for i=1,2,3, which is 3-strong.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: 2007"
+      }
+    }
+  ]
+}

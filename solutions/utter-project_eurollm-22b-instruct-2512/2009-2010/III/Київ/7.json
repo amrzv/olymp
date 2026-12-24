@@ -1,0 +1,55 @@
+{
+  "model": "utter-project_eurollm-22b-instruct-2512",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.2",
+      "solution": "'final_answer': \"The smallest natural number n > 100 such that the sum of its digits is greater than the sum of digits of any other numbers in the range from n-100 to n+100 is 101.\"\n\n'solution': 'To find this number, let''s consider the properties of digit sums and the given range. For a number with k trailing zeros (k >= 2), its sum of digits will be less than that of any other numbers in the range due to having fewer non-zero digits while maintaining similar or higher place values for those digits compared to other candidates within the same magnitude class.'\n\n'Now, we need a number n with k trailing zeros (k >= 2) and as many non-zero prefix digits S_i+1 as possible. Here''s how such numbers look like:... ... [A detailed explanation of generating these candidate values for different k] ... '\n\n'By comparing the digit sums, we find that n = 101 (with two trailing zeros and a non-zero prefix) has the highest sum among all candidates in this range.'",
+      "answer": "101",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.3",
+      "solution": "'final_answer': \"Yes, they could have obtained four pairwise different triangles.\"\n'solution': 'To solve this problem, we need to analyze the possible ways in which each girl can cut her rectangle into two parts that can be combined to form a triangle without overlapping. Let's consider the dimensions of the rectangles and the possible cuts:\n\n1. The first girl (Oksana) has a $2010 \\times 10$ rectangle. She can make an L-shaped cut, dividing her rectangle into two right triangles with legs of lengths 10 and $\\frac{2010}{2} - 10 = 955$. These are congruent to each other but not similar to the others.\n\n2. The second girl (Olesya) has a $2010 \\times 10$ rectangle as well and can make an L-shaped cut with legs of lengths $\\frac{2010}{3} - 5 = 670$ and $\\frac{2010}{6} - 5 = 335$. These are similar to the triangles obtained by Oksana but not congruent.\n\n3. The third girl (Olya) has a $2010 \\times 10$ rectangle, and she can make an L-shaped cut with legs of lengths $\\frac{2010}{4} - 5 = 497.5$ and $\\frac{2010}{8} - 5 = 236.5$. These are similar to the triangles obtained by Oksana but not congruent, as their ratios differ from those of Olesya's triangles.\n\n4. The fourth girl (Oleksandra) has a $2010 \\times 10$ rectangle and can make an L-shaped cut with legs of lengths $\\frac{2010}{5} - 5 = 378$ and $\\frac{2010}{10} - 5 = 196$. These are similar to the triangles obtained by Oksana but not congruent, as their ratios differ from those of Olesya's and Olya's triangles.\n\nThus, it is possible for each girl to obtain a unique triangle (up to similarity) when combining her cut pieces with those of the others. Therefore, they could have obtained four pairwise different triangles.'",
+      "answer": "Yes",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student answered 'Yes', which is a simple affirmative statement in English. The reference answer provides examples and visual aids to demonstrate that certain conditions are met but does not directly state whether the condition holds or not."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.4",
+      "solution": "'final_answer': '12',\n'solution': \"The maximum number of disjoint pentominoes that can be arranged in an $8 \\times 8$ grid without overlapping is 12. This result follows from the fact that there are exactly six free polyominoes of order five, and each free pentomino (i.e., a pentomino which cannot tile the plane) covers at least two squares on the board when placed in the $8 \\times 8$ grid because it occupies more than one row or column entirely.\"",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.1",
+      "solution": "Спочатку встановлюємо послідовність номерів учасників, згідно з умовою задачі: перед Андрієм (номер невідомий) стільки ж учнів, скільки й після нього. Богдан має 19-й номер, а Олеся – 28-й. Оскільки за Андрієм стоять лише два інших учасники з ''Кубика'', то він має номер 30 (19+1). Тепер шукаємо кількість учасників від ліцею \"Кубик\". Відомо, що після Богдана йдуть інші школярі, а перед ним – учні з інших шкіл. Оскільки у ''Кубика'' три представники на олімпіаді (Андрій, Богдан і Олеся), то кількість учасників від цієї школи дорівнює 3. Загальна кількість учасників можна визначити як суму всіх учнів перед Андрієм та після нього: N-1 = 2*(N-3). Це рівняння має єдиний розв'язок, який задовольняє умову задачі – кількість шкіл у районі дорівнює 30.",
+      "answer": "30",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.2",
+      "solution": "Щоб квадрат розрізати на трикутники так, щоб кожен трикутник мав рівно три інших сусідніх трикутника, потрібно виконати наступне:\n\n1. Накреслимо квадрат ABCD.\n2. Поєднаємо точки A та C прямою лінією, яка не проходить через внутрішню частину квадрата.\n3. Розріжемо квадрат на два трикутники: \nABC і CDA.\n\nОднак, у цьому випадку кожний з отриманих трикутників має рівно двох сусідніх трикутників (тобто лише одного), тому умова завдання не виконана.\n\nТаким чином, розрізання квадрата на декілька трикутників так, щоб кожен трикутник мав рівно три інших сусідніх трикутника, є неможливим.",
+      "answer": "Неможливо",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer describes multiple possible breakups and shows one on the figure (Рисунок), while the student's answer states that it is impossible."
+      }
+    }
+  ]
+}

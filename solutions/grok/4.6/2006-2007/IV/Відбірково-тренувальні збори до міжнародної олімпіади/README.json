@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Let \\(c=f(0)\\). Substituting \\(x=0\\) yields\n\\[f(y+c)=c f(y)+3-2c\\]\nfor all \\(y\\in\\mathbb{Q}\\). In particular \\(c\\neq 0\\) (otherwise \\(f\\) is constantly \\(3\\), which fails the original equation). Substituting \\(y=0\\) into the original equation and comparing with the relation above produces the identity \\(f(1)=2c\\).\n\nNext substitute \\(x=y=-1\\). The resulting identity, together with the already-established translation relation and the explicit formula\n\\[f(-1)=\\frac{2c(c-1)}{c-3}\\]\n(itself obtained by substituting \\(x=-1\\), \\(y=0\\)), simplifies to\n\\[c(c-1)\\Bigl[(c-1)(c-3)^2-2(2c^2-5c+9)\\Bigr]=0.\\]\nThe only rational root compatible with the functional equation is \\(c=1\\). Thus \\(f(0)=1\\) and the translation relation becomes\n\\[f(y+1)=f(y)+1.\\]\nConsequently\n\\[f(x)=x+p(x)\\]\nwhere \\(p:\\mathbb{Q}\\to\\mathbb{Q}\\) satisfies \\(p(x+1)=p(x)\\) and \\(p(0)=1\\).\n\nSubstituting this form back into the original equation produces a lengthy identity that must hold for all rational \\(x,y\\). Restricting to integer values of \\(x=n\\) yields\n\\[p(ny)+p\\bigl((n+1)y+p(ny)\\bigr)=(n+1)p(y)-(n-1).\\]\nGiven an arbitrary rational \\(t\\), choose the positive integer \\(n\\) equal to a denominator of \\(t\\). Then \\(nt\\in\\mathbb{Z}\\), so \\(p(nt)=1\\) and the displayed relation collapses to \\(p(t)=1\\). Hence \\(p\\equiv 1\\), i.e.,\n\\[f(x)=x+1.\\]\nDirect substitution confirms that this function satisfies the original equation for all rational \\(x,y\\).",
+      "answer": "f(x)=x+1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same function f(x)=x+1; differences are only LaTeX/formatting (dollar signs and spacing)."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Place the triangle in the coordinate plane with $C$ at the origin $(0,0)$, $B$ at $(1,0)$ and $A$ at $(k\\cos\\gamma,k\\sin\\gamma)$ where $k=CA/CB>0$ (the configuration may be scaled so that $CB=1$ without affecting angles). The relevant points then have coordinates\n\\[\nA_3=(p,0),\\qquad B_3=(\\cos^2\\gamma,\\sin\\gamma\\cos\\gamma),\n\\]\nwhere $p=k\\cos\\gamma$. The second intersections with the circumcircle are\n\\[\nA_1=(p,\\cos\\gamma(p-1)/\\sin\\gamma),\\qquad B_1=(2\\cos^2\\gamma-p,-\\cot\\gamma(\\cos 2\\gamma-p)).\n\\]\nThe parallel conditions yield\n\\[\nA_2=\\bigl((p(-\\cos 2\\gamma)+\\cos^2\\gamma)/\\sin^2\\gamma,\\,0\\bigr),\\qquad B_2=(-\\cot^2\\gamma(\\cos 2\\gamma-p),\\,-\\cot\\gamma(\\cos 2\\gamma-p)).\n\\]\nThe midpoint $M$ of $A_2B_2$ therefore satisfies\n\\[\n\\overrightarrow{MA_3}=\\mathbf{v}=\\Bigl(\\frac{p-2\\cos^2\\gamma}{2},\\frac{\\cos\\gamma}{2\\sin\\gamma}(2\\cos^2\\gamma-1-p)\\Bigr),\n\\]\n\\[\n\\overrightarrow{MB_3}=\\mathbf{w}=\\Bigl(-\\frac{p}{2},\\frac{\\cos\\gamma(1-p)}{2\\sin\\gamma}\\Bigr).\n\\]\nThe auxiliary vectors $\\mathbf{v}'=2\\mathbf{v}$ and $\\mathbf{w}'=2\\mathbf{w}$ have dot and cross products\n\\[\n\\mathbf{v}'\\cdot\\mathbf{w}'=\\frac{\\cos 2\\gamma}{\\sin^2\\gamma}\\,Q,\\qquad\\mathbf{v}'\\times\\mathbf{w}'=-2\\frac{\\cos\\gamma}{\\sin\\gamma}\\,Q,\n\\]\nwhere the quadratic $Q=p^2-2p\\cos^2\\gamma+\\cos^2\\gamma$ is strictly positive. Consequently the directed angle $\\psi$ from $\\mathbf{v}$ to $\\mathbf{w}$ obeys\n\\[\n\\tan\\psi=-\\tan 2\\gamma\n\\]\nand the signs of the inner and exterior products force $\\psi=-2\\gamma$. The geometric angle between the two vectors (lying in $(0,\\pi)$) is therefore $2\\gamma$. Hence $\\angle B_3MA_3=2\\gamma$.",
+      "answer": "2\\gamma",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same quantity 2 gamma; the only difference is LaTeX dollar-sign delimiters versus plain text."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "A prime $p$ is cubic if and only if every residue class modulo $p$ is a sum of two cubes in $\\mathbb{F}_p$. (Necessity and sufficiency are immediate from the definition, since $n=x^3+y^3+pz$ if and only if $n\\equiv x^3+y^3\\pmod{p}$.)\n\nThe cubing map on $\\mathbb{F}_p$ is a bijection whenever $\\gcd(3,p-1)=1$, i.e., whenever $p=2$ or $p\\equiv 2\\pmod{3}$. In these cases every residue is itself a cube, hence a sum of two cubes (add $0^3$). Direct inspection shows that the same holds for $p=3$ (in fact cubing is the identity on $\\mathbb{F}_3$).\n\nIt remains to treat primes $p\\equiv 1\\pmod{3}$. The cubes then form a set $C$ of cardinality $(p+2)/3$. For $p=7$ one has $C=\\{0,1,-1\\}$, so\n\\[\nC+C=\\{0,\\pm 1,\\pm 2\\}\\neq\\mathbb{F}_7.\n\\]\nThus $7$ is not cubic.\n\nNow let $p\\ge 13$ (still $p\\equiv 1\\pmod{3}$). For $a\\ne 0$ the number $N(a)$ of solutions of $x^3+y^3=a$ in $\\mathbb{F}_p^2$ equals the number of affine points on the Fermat curve $X^3+Y^3=aZ^3$. This is an elliptic curve possessing exactly three rational points at infinity (the equation $t^3=-1$ splits completely because $-3$ is a square). Hasse's bound therefore yields\n\\[\nN(a)=p-2-t,\\qquad |t|\\le 2\\sqrt{p},\n\\]\nhence\n\\[\nN(a)\\ge p-2-2\\sqrt{p}.\n\\]\nThe right-hand side is already positive for every prime $p\\ge 13$. Consequently $N(a)>0$ for all $a$, so $C+C=\\mathbb{F}_p$.\n\n(The same positivity follows from the elementary evaluation of $N(a)$ via cubic Gauss sums: $N(a)=p+O(\\sqrt{p})$ with an explicit implied constant $2$, which is again positive for $p\\ge 13$.)\n\nThus every prime except $7$ is cubic.",
+      "answer": "all primes except $7$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same set: all prime numbers except 7. The reference is Ukrainian for that statement (with p=7); the student answer is the English equivalent."
+      }
+    }
+  ]
+}

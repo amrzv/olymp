@@ -1,0 +1,75 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#1.4",
+      "solution": "A sum of two natural numbers is prime only if the summands have opposite parity (same-parity sums are even and at least 4, hence composite). With k odd numbers among the six, there are therefore at most k(6-k) candidate sums, and k(6-k) is at most 9. Consequently it is impossible to obtain 10 prime pairwise sums, so Дехто cannot be correct.\n\nBoth of the remaining values are realizable. The set {2,3,5,8,9,14} consists of three odds and three evens whose nine mixed sums are 5,7,11,11,13,17,17,19,23, all prime. The set {2,3,5,8,9,20} likewise yields mixed sums that are prime except for the single composite 5+20=25, hence exactly eight prime pairwise sums.\n\nThus Хтоде and Будьде could each have told the truth.",
+      "answer": "Хтоде та Будьде",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that “Дехто” is mistaken while “Хтоде” and “Будьде” may tell the truth. The student only names the latter two, omitting both the status of “Дехто” and the modal qualification, so the results are not the same."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.1",
+      "solution": "Let \\(\\alpha=\\sqrt{2}\\) and \\(N=2009\\). The convergents to \\(\\alpha\\) arising from the negative Pell equation include the fraction \\(1393/985\\), which satisfies \\(1393^2-2\\cdot985^2=-1\\) and \\(\\gcd(1393,985)=1\\). Thus \\(\\varepsilon:=α-1393/985=1/(985(1393+985\\alpha))\\) and \\(1393+985\\alpha\\approx2786.00036>N\\).\\n\\nSet \\(m=985\\) and \\(n=1393\\). Then \\(m\\le N\\) and \\(\\gcd(n,m)=1\\). It remains only to check the floor identity. Equivalently (because \\(n/m<\\alpha\\)), one must verify\\n\\[\\frac{n}{m}\\ge\\frac{[k\\alpha]}{k}\\qquad\\text{for all }k=1,\\dots,N.\\]\\nSuppose there existed an integer \\(r\\) and an index \\(k\\le N\\) such that \\(1393/985<r/k<\\alpha\\). Then the positive integer \\(985r-1393k\\) would be at least \\(1\\), whence\\n\\[\\frac{r}{k}-\\frac{1393}{985}\\ge\\frac1{985k}\\ge\\frac1{985N}>\\varepsilon=\\alpha-\\frac{1393}{985},\\]\\na contradiction. Consequently no such pair \\((r,k)\\) exists, the displayed inequality holds for every \\(k\\le N\\), and\\n\\[\\Bigl[\\frac{nk}{m}\\Bigr]=[k\\alpha]\\]\\nfor all \\(k=1,\\dots,2009\\).\\n\\nThus the pair \\((m,n)=(985,1393)\\) meets every requirement of the problem.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference \"Так, існує.\" means \"Yes, it exists,\" explicitly affirming existence. The student's \"так\" means only \"yes\" and omits that claim, so the two do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.2",
+      "solution": "First suppose $n\\ge 4$. Then $m\\ge n\\ge 4$, so the grid contains a $4\\times 4$ subgrid. In any $4\\times 4$ array the sum of all nine $2\\times 2$ subsquare sums equals the sum of all four $3\\times 3$ subsquare sums. This holds because each of the $16$ entries appears in equally many $2\\times 2$ subsquares as $3\\times 3$ subsquares (the common multiplicities are $1$ for each corner entry, $2$ for each of the eight near-edge entries, and $4$ for each of the four central entries). The left-hand side would therefore be strictly negative while the right-hand side would be strictly positive, which is impossible. Hence no such filling exists whenever $n\\ge 4$.\n\nNow suppose $n=3$ and $m\\ge 3$ is arbitrary. Fill the grid by the rule\n$$a_{1j}=3,\\qquad a_{2j}=-4,\\qquad a_{3j}=3\\qquad(1\\le j\\le m).$$\nEvery $2\\times 2$ subsquare occupies two consecutive rows and therefore sums to $-2<0$. Every $3\\times 3$ subsquare occupies all three rows and three consecutive columns and therefore sums to $6>0$. Thus a filling by integers exists.\n\nThe only pairs are therefore those with $n=3$ and $m\\ge 3$.",
+      "answer": "$(3,m)$ for all natural numbers $m\\ge 3$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer describes all pairs (3,m) where m\\ge3, without any restriction that m be a natural number. The student instead limits the pairs to those with natural-number second components m\\ge3. The domains therefore do not agree, so the answers do not denote the same set."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.4",
+      "solution": "The value of the final product depends only on which number occupies the first position. For an input triple \\((x,y,z)\\) the exponent of an arbitrary prime \\(p\\) in the product \\(P\\) is given by \\(v_p(P)=\\bigl|v_p(x)-\\bigl|v_p(y)-v_p(z)\\bigr|\\bigr|\\). The right-hand side is unchanged when \\(y\\) and \\(z\\) are swapped, so the two orders of the second and third entries always produce the same product. Hence at most three distinct products are possible (one for each choice of the entry placed first).\n\nThe bound is realized by the numbers \\(18,6,12\\). Direct execution of the three reduction steps yields\n\\[\n(18,6,12)\\mapsto 9,\\qquad(6,18,12)\\mapsto 1,\\qquad(12,18,6)\\mapsto 4.\n\\]\nThese three values are pairwise distinct, so three different answers are attainable. Therefore the maximum is exactly \\(3\\).",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 3 and therefore denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#3.3",
+      "solution": "Set \\(S=\\sum_{k=3}^{2008}a_k2^k=2008\\) with each \\(a_k=\\pm1\\). Factoring out \\(2^3\\) yields the equivalent equation \\(\\sum_{j=0}^{2005}b_j2^j=251\\) where \\(b_j=a_{j+3}=\\pm1\\). Every such signed sum satisfies\n\\[\n\\sum_{j=0}^{2005}b_j2^j=(2^{2006}-1)-2T,\n\\]\nwhere \\(T\\) is the integer whose binary digits are the positions at which \\(b_j=-1\\). Solving for the target value 251 forces\n\\[\nT=2^{2005}-126.\n\\]\nThe binary expansion of this \\(T\\) is unique:\n\\[\nT=2^1+\\sum_{j=7}^{2004}2^j.\n\\]\nConsequently the coefficients \\(b_j\\) (and therefore the original coefficients \\(a_k\\)) are uniquely determined:\n\\[\n\\begin{align*}\nb_0&=1,\\quad b_1=-1,\\quad b_2=b_3=b_4=b_5=b_6=1,\\\\\nb_j&=-1\\quad(7\\le j\\le2004),\\quad b_{2005}=1.\n\\end{align*}\n\\]\nTranslating back by \\(a_{j+3}=b_j\\) produces exactly the signs\n\\[\na_3=1,\\ a_4=-1,\\ a_5=a_6=a_7=a_8=a_9=1,\\ a_i=-1\\ (10\\le i\\le2007),\\ a_{2008}=1.\n\\]\n(The same uniqueness follows at once from the fact that the integer \\(T\\) is uniquely recoverable from the target sum and possesses a unique binary representation of length at most 2006.) Direct substitution confirms that these signs reproduce the value 251, hence reproduce \\(S=2008\\).",
+      "answer": "a_3=1,\\ a_4=-1,\\ a_5=a_6=a_7=a_8=a_9=1,\\ a_i=-1\\ (10\\le i\\le 2007),\\ a_{2008}=1",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference assigns the value 1 to every listed term (including a_4 and a_10 through a_2007). The student assigns -1 to a_4 and to a_i for 10\\le i\\le2007. These are different values, so the answers are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.1",
+      "solution": "For n<0 set n=-k with k>0. Then 2^k(m^2(m+1)-16)=1. Letting c=m^2(m+1)-16 yields 2^k*c=1. This is impossible for integers c and k>0, since the absolute value of the left side is either 0 or at least 2. Thus n\\ge0, so the right side is at least 17 and hence m\\ge3 (the left side is at most 12 for m=0,1,2 and non-positive for m\\le-1). The left side is then at least 36, so n\\ge5. For n\\ge5 one has v_2(2^n+16)=4, whence v_2(m^2(m+1))=4. If m is even then m=4u with u odd, and substitution produces 4u^3+u^2-1=2^{n-4}. The left side is congruent to 4 mod 8, forcing n-4=2 and 4u^3+u^2=5. The only odd positive solution is u=1, giving the pair (m,n)=(4,6), which satisfies the original equation. If m is odd then m=16t-1 with t odd and positive. Setting s=m produces s^2(s+1)=16(2^{n-4}+1), so s+1 divides 16. But s+1\\ge16 and v_2(s+1)=4, forcing s+1=16 and s=15, whence 2^{n-4}=224, which is not a power of 2. There are no solutions in this case. Therefore the only integer solution is (4,6).",
+      "answer": "(4,6)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference assigns the values m=4 and n=6. The student's ordered pair (4,6) denotes the same pair of values in the corresponding order, which the grading rules treat as equivalent to the explicit variable assignments."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.2",
+      "solution": "The numbers are \\(1,4,7,10,13,16,19,22,25,28\\), each congruent to \\(1\\pmod{3}\\). Thus every sum of three consecutive numbers (in circular order) is divisible by \\(3\\). The sum of all ten such triple-sums equals \\(3\\times145=435\\), so their average is \\(43.5\\). Hence at least one triple-sum is at least \\(45\\). It remains to decide whether the value \\(45\\) is attainable.\n\nSuppose an arrangement exists in which every triple-sum is at most \\(45\\). Then the pairs \\(\\{22,25\\}\\), \\(\\{22,28\\}\\) and \\(\\{25,28\\}\\) are forbidden from lying at circular distance \\(1\\) or \\(2\\) (each such pair already sums to at least \\(47\\)). Placing \\(28\\) at position \\(0\\) and examining the three admissible distances to \\(25\\) shows that no location remains for both \\(22\\) and \\(19\\) that respects all of the resulting numerical constraints (the four positions adjacent or next-but-one to \\(28\\) must be filled by pairs summing to at most \\(17\\), yet after the forced placement of the summands \\(1\\) and \\(4\\) the only remaining numbers are too large). This contradiction proves that \\(45\\) is impossible, so the minimal possible value of \\(S\\) is at least \\(48\\).\n\nThe circular arrangement\n\\[\n28,1,19,22,7,13,25,10,4,16\n\\]\nachieves the bound: its ten consecutive triple-sums are\n\\[\n48,42,48,42,45,48,39,30,48,45,\n\\]\nall at most \\(48\\). Consequently the minimal possible value of \\(S\\) is exactly \\(48\\).",
+      "answer": "48",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 48, so they denote the same mathematical result."
+      }
+    }
+  ]
+}

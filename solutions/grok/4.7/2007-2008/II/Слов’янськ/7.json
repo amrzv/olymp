@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "The price is multiplied by \\frac{21}{20} \\times \\frac{53}{50} \\times \\frac{89}{100} = \\frac{21 \\times 53 \\times 89}{20 \\times 50 \\times 100}. First, 21 \\times 53 = 1113 and 20 \\times 50 \\times 100 = 100000. Then 1113 \\times 89 = 1113 \\times 90 - 1113 = 100170 - 1113 = 99057. Thus the factor equals \\frac{99057}{100000} \\neq 1, so the price changed.",
+      "answer": "Yes",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that a quantity changed and specifically decreased, while the student answer is only the affirmative 'Yes'. These do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "Тризначні натуральні числа — це числа від 100 до 999. Шукаємо кількість таких n, що n=8k+3 і 100\\le8k+3\\le999. Звідси 97\\le8k\\le996, отже k\\ge13 і k\\le124. Таким чином, k пробігає всі цілі значення від 13 до 124 включно, і їх кількість дорівнює 124-13+1=112. Еквівалентно, найменше таке число — 107, найбільше — 995, а кількість членів арифметичної прогресії з різницею 8 дорівнює (995-107)/8+1=112.",
+      "answer": "112",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 112 and therefore denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Нехай $E$, $G$, $F$ — множини учнів, які вивчають англійську, німецьку та французьку мови відповідно. За умовою $|E|=28$, $|G|=30$, $|F|=42$, $|E\\cap G|=8$, $|E\\cap F|=10$, $|G\\cap F|=5$, $|E\\cap G\\cap F|=3$.\n\nТоді кількість учнів, які вивчають рівно дві мови:\n$|E\\cap G\\setminus F|=8-3=5$,\n$|E\\cap F\\setminus G|=10-3=7$,\n$|G\\cap F\\setminus E|=5-3=2$.\n\nКількість учнів, які вивчають лише одну мову:\nлише англійську: $28-5-7-3=13$,\nлише німецьку: $30-5-2-3=20$,\nлише французьку: $42-7-2-3=30$.\n\nЗагальна кількість учнів, які вивчають принаймні одну мову, дорівнює $13+20+30+5+7+2+3=80$. Отже, жодна мова не вивчається $100-80=20$ учнями.",
+      "answer": "13, 30, 20; 20",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference assigns the distinct values 13 (only English), 20 (only German), 30 (only French) and 20 (none). The student's bare sequence 13, 30, 20; 20 swaps the middle pair and therefore denotes different quantities."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "Нехай $x$ — кількість правильно розв’язаних задач, $y$ — кількість неправильно розв’язаних. Тоді $x,y$ — невід’ємні цілі числа, $x+y\\le 20$ і $8x-5y=13$. Звідси $8x\\equiv 13\\pmod5$, тобто $3x\\equiv 3\\pmod5$, звідки $x\\equiv 1\\pmod5$. Отже, $x=5k+1$ для деякого цілого $k\\ge 0$. Підстановка дає $y=8k-1$. Умова $y\\ge 0$ вимагає $k\\ge 1$, а умова $x+y\\le 20$ дає $13k\\le 20$, тому $k=1$. Таким чином, $x=6$, $y=7$ і кількість спроб $x+y=13$ (єдиний можливий варіант).",
+      "answer": "13",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states a complete result (13 problems attempted, 6 solved correctly and 7 incorrectly). The student answer is only the number 13 and does not express the same mathematical content."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "The equation ax = a + x + 1 rearranges to x(a - 1) = a + 1. If a = 1, this gives the contradiction 0 = 2, so there are no roots. For natural a >= 2, x = (a + 1)/(a - 1) = 1 + 2/(a - 1). For x to be an even root it must be an even integer, so 2/(a - 1) must be a positive odd integer. Hence a - 1 is a positive divisor of 2 for which 2/(a - 1) is odd, which forces a - 1 = 2. Thus a = 3 and x = 2 (even). No other natural number a yields an even integer root.",
+      "answer": "a=3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a equals 3; the only difference is LaTeX formatting versus plain text."
+      }
+    }
+  ]
+}

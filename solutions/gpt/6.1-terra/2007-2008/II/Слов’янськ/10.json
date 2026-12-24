@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.1-terra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "Якщо \\(k=1\\), рівняння стає лінійним: \\(5x+8=0\\), тому має єдиний корінь.\n\nЯкщо \\(k\\ne1\\), рівняння квадратне й має єдиний дійсний корінь тоді й лише тоді, коли його дискримінант дорівнює нулю:\n\\[\nD=(k+4)^2-4(k-1)(k+7)=-(k-2)(3k+22)=0.\n\\]\nЗвідси \\(k=2\\) або \\(k=-\\frac{22}{3}\\).",
+      "answer": "\\(k\\in\\left\\{-\\frac{22}{3},\\,1,\\,2\\right\\}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference includes 2m, while the student gives 2; these agree only if m=1."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "Позначимо \\(t=x^2-x\\). Для існування кореня необхідно \\(t\\ge 0\\). Тоді \\((t-2)\\sqrt t\\ge 0\\) рівносильне умові \\(t=0\\) або \\(t\\ge 2\\). Перша умова дає \\(x\\in\\{0,1\\}\\), а друга — \\((x-2)(x+1)\\ge 0\\), тобто \\(x\\le -1\\) або \\(x\\ge 2\\).",
+      "answer": "\\(x\\in(-\\infty,-1]\\cup\\{0,1\\}\\cup[2,+\\infty)\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student excludes values such as 1/2 that are included in the reference answer."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "Із рівнянь системи маємо\n\\[(x-1)^2+(y-1)^2+(z-1)^2=3-2\\cdot3+3=0.\\]\nОскільки всі доданки невід’ємні, то \\(x=y=z=1\\). Ця трійка задовольняє обидва рівняння.",
+      "answer": "\\((x,y,z)=(1,1,1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x, y, and z are each equal to 1."
+      }
+    }
+  ]
+}

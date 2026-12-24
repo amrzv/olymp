@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "Якщо \\(x\\ge 1\\), то \\(|x-1|=x-1\\), і рівняння зводиться до \\(x^2+3x-10=(x-2)(x+5)=0\\). Умову \\(x\\ge 1\\) задовольняє лише корінь \\(x=2\\).\nЯкщо \\(x<1\\), то \\(|x-1|=1-x\\), і рівняння зводиться до \\(x^2-3x-4=(x+1)(x-4)=0\\). Умову \\(x<1\\) задовольняє лише корінь \\(x=-1\\).\nОтже, сума всіх коренів дорівнює \\(2+(-1)=1\\).",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number 1."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "The denominator requires \\(x\\ne 0\\). For such \\(x\\), the left-hand side simplifies to \\(x+3\\). Since \\(\\sqrt{18}=3\\sqrt{2}\\), the inequality becomes \\(x+3<\\sqrt{2}(x+3)\\), or \\((\\sqrt{2}-1)(x+3)>0\\). Because \\(\\sqrt{2}-1>0\\), this is equivalent to \\(x>-3\\), with \\(0\\) excluded.",
+      "answer": "\\(x\\in(-3,0)\\cup(0,\\infty)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same set: −3 < x < 0 or x > 0. The symbols ∞ and +∞ denote the same upper endpoint here."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Let \\(M\\) be the midpoint of \\(AC\\). Since \\(AM=AB\\) and \\(AE\\) bisects \\(\\angle BAC\\), reflection across \\(AE\\) sends \\(B\\) to \\(M\\). Also, \\(EA=EC\\) puts \\(E\\) on the perpendicular bisector of \\(AC\\), so \\(\\angle AME=90^\\circ\\). Reflecting back gives \\(\\angle ABC=\\angle ABE=90^\\circ\\).\n\nThe equal base angles of triangle \\(AEC\\) give \\(\\angle C=\\angle EAC=\\tfrac12\\angle A\\). Since \\(\\angle A+\\angle C=90^\\circ\\), the two angles are \\(60^\\circ\\) and \\(30^\\circ\\), respectively. Conversely, with these angles the hypotenuse \\(AC\\) is twice \\(AB\\), and \\(\\angle EAC=\\angle ACE=30^\\circ\\) ensures \\(AE=EC\\).",
+      "answer": "\\(\\angle A=60^\\circ,\\quad \\angle B=90^\\circ,\\quad \\angle C=30^\\circ\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assign the same measures to the same angles: ∠A = 60°, ∠B = 90°, and ∠C = 30°."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "За одну операцію сума подвоюється: якщо на вершинах стоять числа \\(a,b,c\\), то нова сума дорівнює \\((b+c)+(c+a)+(a+b)=2(a+b+c)\\). Початкова сума дорівнює \\(6\\), тому після \\(n\\) операцій вона становить \\(6\\cdot 2^n\\). Це число не ділиться на \\(5\\), тоді як \\(3\\,000\\,000\\) ділиться на \\(5\\).",
+      "answer": "Ні, не може.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“Ні” means “No,” and “Ні, не може” means “No, it cannot.” Both give the same negative answer."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "mathstral-7b-v0.1",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#1",
+      "solution": "The price of the skis this winter is 21% higher than last winter.",
+      "answer": "121",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer indicates a percentage decrease in price, while the student's answer provides an absolute value. They are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#4",
+      "solution": "There are no solutions for the given equation $7a - bc = 105$ where $a, b, c$ are prime numbers.",
+      "answer": "No Solutions",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is 'No Solutions', which suggests that there are no valid mathematical results. The reference answer provides two sets of numbers (17;7;2) and (17;2;7). These are not equivalent to the student's answer because they represent specific numerical values, while the student's answer indicates a lack of such values."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#5",
+      "solution": "The smallest sum of digits for a six-digit number divisible by 8 is 12, and the largest sum is 45.",
+      "answer": "Smallest sum = 12, Largest sum = 45",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer contains two distinct values (1 and 51), while the student's answer provides a range with a smallest and largest sum. Therefore, they are not mathematically equivalent."
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Place A at (-c,0), B at (c,0), so the perpendicular bisector of AB is the y-axis. Let C be at (p,q). Let d = p + c and b = \\sqrt{d^2 + q^2}. The altitude from B to AC has equation y = -\\frac{d}{q}(x - c). Its intersection P with the y-axis is (0, k) where k = \\frac{c d}{q}.\n\nThe angle bisector from A is in the direction of the sum of unit vectors (1,0) and (d/b, q/b). Parametrizing the bisector and substituting P yields the equation d b + d^2 = q^2. Substituting q^2 = b^2 - d^2 gives 2d^2 + d b - b^2 = 0. Letting r = d/b produces the quadratic 2r^2 + r - 1 = 0, with positive root r = 1/2. Thus \\cos \\angle BAC = d/b = 1/2, so \\angle A = 60^\\circ. Verification confirms that the three lines concur precisely when this holds.",
+      "answer": "60^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the measure of 60 degrees; the reference's angle label is not a substantive distinction from the numerical value alone."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "At 9:00, hour hand at 270°. Let t be minutes after 9:00. Minute hand: 6t°. Hour hand: 270 + 0.5t°. Set 6t = 270 + 0.5t + 360k. For smallest t>0 (k=0): 5.5t=270, t=540/11.",
+      "answer": "\\frac{540}{11}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "540/11 = 49 1/11 exactly"
+      }
+    }
+  ]
+}

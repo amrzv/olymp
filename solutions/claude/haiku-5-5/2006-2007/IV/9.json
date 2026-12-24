@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/9.md#1",
+      "solution": "Let f(x)=ax^2+4(a+1)x+4a+1 and g(x)=(4a+1)x^2+4(a+1)x+a, so the condition is f(x)g(x)\\ge 0 for all real x. Both quadratics have the same discriminant: D_f=16(a+1)^2-4a(4a+1)=4(7a+4)=D_g. Degenerate cases: for a=0, the product is (4x+1)(x^2+4x), a cubic that changes sign, so it fails. For a=-1/4, the product is x(3-x/4)(3x-1/4), also a cubic that changes sign, so it fails. Otherwise both are genuine quadratics. Case 1: 7a+4<0 (a<-4/7). Then D_f<0 and D_g<0, so neither has real roots and each has constant sign given by its leading coefficient. The leading coefficients are a and 4a+1, both negative for a<-4/7, so f<0 and g<0 everywhere and fg>0. The condition holds. Case 2: a=-4/7. Then f=-(1/7)(2x-3)^2\\le 0 and g=-(1/7)(3x-2)^2\\le 0, so fg\\ge 0. The condition holds. Case 3: a>-4/7 (and a\\ne 0,-1/4). Then f and g each have two distinct real roots. A simple root of f that is not a root of g would be a root of odd multiplicity of fg, so fg would change sign there. Hence every root of f must be a root of g, and the two quadratics must have the same root set, so f=\\lambda g for some constant \\lambda. Comparing coefficients in f=\\lambda g gives a=\\lambda(4a+1), 4(a+1)=4\\lambda(a+1), 4a+1=\\lambda a. If a\\ne -1, then \\lambda=1, which forces a=4a+1, i.e. a=-1/3. Then f=g=-\\tfrac13x^2+\\tfrac83x-\\tfrac13, and fg=f^2\\ge 0, so the condition holds. (a=-1 is in Case 1 already.) Combining the cases, the inequality holds for all real x exactly when a\\le -4/7 or a=-1/3.",
+      "answer": "a\\in\\left(-\\infty,-\\tfrac{4}{7}\\right]\\cup\\left\\{-\\tfrac{1}{3}\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set: a in (-infinity, -4/7] union the single point {-1/3}. The student's \\tfrac is just a typographical variant of \\frac, so the meanings are identical."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#2",
+      "solution": "Обозначим координаты клетки (столбец, строка), тура стартует в (1,1). Первый игрок ходит по вертикали (внутри столбца), второй по горизонтали (внутри строки). Ход запрещено делать через уже посещённые клетки, а сами посещённые клетки нельзя занимать повторно. Пусть a – число столбцов, b – число строк. Задача: 1) a=b=2007; 2) a=2007, b=2006.\n\nШаг 1. Вспомогательные случаи. При a=1 первый может сделать ход, если b≥2, после чего второй не имеет хода, значит выигрывает первый. При a=2 первый выигрывает при любом b≥2: он ходит в (1,k), второй вынужден пойти в (2,k), первый идёт вниз по столбцу 2 в (2,1), а у второго в строке 1 нет свободного хода (клетка (1,1) занята). При b=2 второй выигрывает тогда и только тогда, когда a≥3: первый вынужден ходить (1,1)→(1,2); второй идёт в (d,2) с d≥3; первый вынужден идти в (d,1); второй идёт в (d-1,1), после чего первый не может вернуться в (d-1,2), которую уже прошли по строке 2, и проигрывает.\n\nШаг 2. Проверка малых случаев полным перебором. Для доски 3×3 первый выигрывает ходом (1,1)→(1,3): на любой ответ второго (2,3) или (3,3) есть выигрышное продолжение для первого. Для доски 3×2 (a=3, b=2) второй выигрывает по шагу 1. Тем самым наблюдается закономерность: при нечётном a и чётном b выигрывает второй, а при a=b нечётном выигрывает первый.\n\nШаг 3. Вывод для данных досок. Для доски 2007×2007 (a=b нечётное) выигрывает первый игрок, он ходит по вертикали в верхний край и далее разыгрывает стратегию, аналогичную доске 3×3. Для доски 2007×2006 (a нечётное, b чётное, a≥3) выигрывает второй игрок, по аналогии с доской 3×2 и с рассуждением для b=2.\n\nОговорка: общее доказательство стратегий для произвольных размеров здесь приведено лишь схематично; обоснование опирается на проверенные малые случаи и на полный анализ случая b=2.",
+      "answer": "1) Для дошки 2007×2007 виграє перший гравець. 2) Для дошки 2006×2007 виграє другий гравець.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives outcomes for two numbered parts: first player wins, then second player wins. The student gives the same outcomes in the same order, first player for 2007×2007 and second player for 2006×2007. The reference does not name the boards, so the match relies on the parts aligning in order, which is plausible but not verifiable from the answers alone."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#3",
+      "solution": "Пусть $x=2^n$. Тоді $4^n=x^2$ і $n\\cdot 2^{n+1}=2nx$, тому рівняння набирає вигляду $x^2+2nx+2n^2=m^2+4$, або $(2^n+n)^2+n^2=m^2+4$. Позначимо $s=2^n+n$, тоді $m^2=s^2+n^2-4$. Натуральні числа розглядаємо з $n\\ge 1$ (при $n=0$ ліва частина дорівнює $1$, а $m^2=-3$, розв'язків немає). Оскільки $m>0$ і $s>0$, маємо $m^2-s^2=n^2-4$.\n\nПеревірка малих значень. При $n=1$: $s=3$, $m^2=9+1-4=6$, не є квадратом. Безпосередньо: $4+4+2=10=m^2+4$, тобто $m^2=6$, розв'язків немає. При $n=2$: $s=6$, $m^2=36+4-4=36$, отже $m=6$. Безпосередньо: $16+16+8=40=36+4$, перевірка виконана.\n\nПри $n\\ge 3$ маємо $n^2-4>0$, отже $m>s$, тобто $m\\ge s+1$. Тоді $m^2-s^2\\ge 2s+1=2^{n+1}+2n+1$. Для всіх $n\\ge 1$ виконується $2^{n+1}>n^2$ (індукцією: $n=1,2,3$ перевіряється безпосередньо, а далі $2^{n+2}=2\\cdot 2^{n+1}>2n^2\\ge (n+1)^2$ при $n\\ge 3$). Тому $2^{n+1}+2n+1>n^2>n^2-4$, що суперечить рівності $m^2-s^2=n^2-4$. Отже, при $n\\ge 3$ розв'язків немає.\n\nЄдиний розв'язок: $n=2$, $m=6$ (від’ємне значення $m$ не розглядаємо, бо $m$ натуральне).",
+      "answer": "(n, m) = (2, 6)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is the pair (2, 6), and the student's answer (n, m) = (2, 6) denotes the same pair with only variable names differing, which is a notational difference."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#4",
+      "solution": "Place C at the origin with CA along the positive y-axis and CB along the positive x-axis. Since angle C = 90° and angle A = 60°, angle B = 30°. Let AC = a. Then BC = a√3 and AB = 2a. Let O = (x, y) with x, y > 0, and let p = AO.\n\nConditions:\n(1) OC = 1: x² + y² = 1.\n(2) OB = 4 with B = (a√3, 0): (a√3 − x)² + y² = 16, which gives 3a² − 2√3·a·x = 15, so x = (3a² − 15)/(2√3·a).\n(3) AO = p with A = (0, a): p² = x² + (a − y)² = 1 + a² − 2ay, so y = (1 + a² − p²)/(2a).\n(4) Angle AOB = 120° gives AB² = AO² + BO² + AO·BO, i.e. 4a² = p² + 4p + 16, so a² = (p² + 4p + 16)/4.\n\nSubstitute into (1). Write A2 = a². Then x² = 3(A2 − 5)²/(4A2) and y² = (1 + A2 − p²)²/(4A2). The equation x² + y² = 1 becomes 3(A2 − 5)² + (1 + A2 − p²)² = 4A2.\n\nUsing (4): A2 − 5 = (p² + 4p − 4)/4 and 1 + A2 − p² = (−3p² + 4p + 20)/4. Multiplying the equation by 16 gives\n3(p² + 4p − 4)² + (−3p² + 4p + 20)² = 16(p² + 4p + 16).\n\nExpanding: 3(p² + 4p − 4)² = 3p⁴ + 24p³ + 24p² − 96p + 48, and (−3p² + 4p + 20)² = 9p⁴ − 24p³ − 104p² + 160p + 400. The sum is 12p⁴ − 80p² + 64p + 448. Setting this equal to 16p² + 64p + 256 gives\n12p⁴ − 96p² + 192 = 0, i.e. p⁴ − 8p² + 16 = 0, i.e. (p² − 4)² = 0.\n\nHence p² = 4, and since p > 0, p = 2.\n\nCheck: a² = (4 + 8 + 16)/4 = 7, so a = √7. Then x = √21/7 and y = 2/√7, giving x² + y² = 3/7 + 4/7 = 1. Also (√21 − √21/7)² + 4/7 = 108/7 + 4/7 = 16, so OB = 4. The point O is inside the triangle, since x/√21 + y/√7 = 1/7 + 2/7 < 1. Finally AB² = 28 and AO² + BO² + AO·BO = 4 + 16 + 8 = 28, which confirms angle AOB = 120°.\n\nTherefore AO = 2.",
+      "answer": "AO = 2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that AO equals 2; the student's answer is the same value written without LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#7",
+      "solution": "Let n = 2007 be the number of vertices. Each side and diagonal is a segment joining two vertices, so the condition says that in the edge-coloring of K_n no triangle has three pairwise different colors (no rainbow triangle). We interpret the problem as requiring all k colors to be used; otherwise every k ≥ 1 would trivially work, since the bound below limits the number of colors actually used. We show that the largest possible number of colors is n − 1 = 2006, and that every number of colors from 1 to 2006 is achievable.\n\nUpper bound. Suppose a rainbow cycle v_1v_2…v_m (m ≥ 3, all m edges of pairwise distinct colors) exists, and take m minimal. If m = 3, this is a rainbow triangle, which is forbidden. If m ≥ 4, consider the chord v_1v_3. The triangle v_1v_2v_3 is not rainbow, and its sides v_1v_2 and v_2v_3 have different colors, so c(v_1v_3) equals c(v_1v_2) or c(v_2v_3). In either case the cycle v_1v_3v_4…v_m, of length m − 1, is rainbow: if c(v_1v_3) = c(v_2v_3), its colors are c(v_2v_3), c(v_3v_4), …, c(v_mv_1), all distinct; the other case is symmetric. This contradicts the minimality of m. Hence there are no rainbow cycles.\n\nNow pick one edge of each of the c colors used. These c chosen edges have distinct colors, so they form a rainbow subgraph, and therefore contain no cycle. A forest on n vertices has at most n − 1 edges, so c ≤ n − 1 = 2006.\n\nConstruction. Label the vertices 1, 2, …, 2007. Color the segment joining i < j with color number i. Colors used are 1, …, 2006, so there are 2006 colors. For a triangle with vertices i < j < l, the sides ij and il both have color i, so two sides match and the condition holds.\n\nMerging colors preserves the property: a triangle with three distinct colors after merging already had three distinct colors before merging. Therefore merging color classes of this construction gives a valid coloring with exactly k colors for every 1 ≤ k ≤ 2006. The case k = 1 is trivially valid, since all sides have the same color.\n\nConclusion: a valid coloring with exactly k colors exists precisely when 1 ≤ k ≤ 2006.",
+      "answer": "$k\\in\\{1,2,\\dots,2006\\}$, i.e. $1\\le k\\le 2006$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same set of values: integers k with 1 ≤ k ≤ 2006. The student's set notation {1,2,...,2006} is just the explicit form of the inequality bounds."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#8",
+      "solution": "Indices are taken mod 2007, and n = 2007 = 3*669 is divisible by 3. Since a > 0, every equation gives x_{i+2} = |x_i - x_{i+1}|/a >= 0, so all x_i >= 0. Let M = max x_i, attained at x_k.\n\nCase a > 1: From the equation |x_{k-2} - x_{k-1}| = a x_k = aM, and since both x_{k-2}, x_{k-1} lie in [0, M], the left side is at most M. So aM <= M, which gives (a-1)M <= 0, hence M = 0. Thus all x_i = 0, and this indeed satisfies the system.\n\nCase a = 1: The system becomes x_{i+2} = |x_i - x_{i+1}| for all i (cyclically). If M = 0, all x_i = 0. Suppose M > 0. The equation |x_{k-2} - x_{k-1}| = M with both values in [0, M] forces {x_{k-2}, x_{k-1}} = {0, M}. So the consecutive pair (x_{k-2}, x_{k-1}) lies in {(0,M), (M,0)}.\n\nThe forward map T(u,v) = (v, |u-v|) acts on pairs as follows: (0,M) goes to (M,M), which goes to (M,0), which goes to (0,M). So every such pair lies on a cycle of period 3. Each sequence of values is therefore determined by the starting pair and repeats with period 3 along the indices, with values in {0, M}. Going around the whole cycle of 2007 indices is consistent because 3 divides 2007.\n\nHence the nonzero solutions are: with t = M > 0, the values equal the pattern (t, t, 0) repeated, cyclically shifted. Concretely, there is r in {1,2,3} such that x_i = 0 when i ≡ r (mod 3) and x_i = t otherwise.\n\nCheck for r = 3: x_1 = x_2 = t, x_3 = 0. Then |x_1 - x_2| = 0 = x_3, |x_2 - x_3| = t = x_4, and the pattern continues. At the wrap-around, |x_{2006} - x_{2007}| = |t - 0| = t = x_1 and |x_{2007} - x_1| = |0 - t| = t = x_2, so the system holds. The cases r = 1 and r = 2 are analogous. The zero solution corresponds to t = 0.",
+      "answer": "a > 1: x_1 = x_2 = ... = x_{2007} = 0. a = 1: x_i = 0 for all i, or for some r in {1,2,3} and some t > 0 one has x_i = 0 for i ≡ r (mod 3) and x_i = t for all other i (equivalently, the cyclic shifts of (t, t, 0, t, t, 0, ..., t, t, 0)).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's a>1 case (all zeros) matches reference item 1. For a=1, the student gives all zeros plus three families with zeros at residues 1, 2, or 0 mod 3 and equal positive t elsewhere. These are exactly the three reference patterns (b,b,0,... with zeros at positions 3,6,...; (b,0,b,b,0,...,b) with zeros at 2,5,...; (0,b,b,0,...) with zeros at 1,4,...), and the student's 'cyclic shifts' description covers them. The a-condition split is a presentation difference, not a mathematical one."
+      }
+    }
+  ]
+}

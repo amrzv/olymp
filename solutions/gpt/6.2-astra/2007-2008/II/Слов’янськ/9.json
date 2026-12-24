@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "For \\(x\\ge 1\\), we have \\(|x-1|=x-1\\), so the equation becomes \\(x^2+3x-10=(x-2)(x+5)=0\\). Only \\(x=2\\) lies in this range. For \\(x<1\\), we have \\(|x-1|=1-x\\), so the equation becomes \\(x^2-3x-4=(x+1)(x-4)=0\\). Only \\(x=-1\\) lies in this range. Thus the sum of all roots is \\(2+(-1)=1\\).",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number 1."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "The denominator requires \\(x\\ne 0\\). On this domain, the left side simplifies to \\(x+3\\), and the right side equals \\(\\sqrt{2}(x+3)\\) because \\(\\sqrt{18}=3\\sqrt{2}\\). Thus the inequality is equivalent to \\((\\sqrt{2}-1)(x+3)>0\\). Since \\(\\sqrt{2}-1>0\\), this gives \\(x>-3\\), with \\(0\\) excluded.",
+      "answer": "(-3,0)\\cup(0,\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote all real numbers greater than -3 except 0. The omitted plus sign on infinity does not change the interval."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Reflect \\(C\\) across the angle bisector \\(AE\\) to \\(D\\). Then \\(D\\) lies on ray \\(AB\\), and \\(AD=AC=2AB\\), so \\(B\\) is the midpoint of \\(AD\\). Reflection gives \\(ED=EC\\), and \\(EC=EA\\) by hypothesis. Thus \\(E\\) lies on the perpendicular bisector of \\(AD\\), so \\(BE\\perp AB\\). Since \\(E\\) lies on \\(BC\\), we have \\(\\angle B=90^\\circ\\).\n\nIn the isosceles triangle \\(AEC\\), \\(\\angle C=\\angle EAC=\\tfrac12\\angle A\\). As \\(\\angle A+\\angle C=90^\\circ\\), it follows that \\(\\angle A=60^\\circ\\) and \\(\\angle C=30^\\circ\\).",
+      "answer": "\\(\\angle A=60^\\circ,\\quad \\angle B=90^\\circ,\\quad \\angle C=30^\\circ\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assign 60° to angle A, 90° to angle B, and 30° to angle C."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Each operation doubles the sum, since \\((b+c)+(c+a)+(a+b)=2(a+b+c)\\). The initial sum is \\(1+2+3=6\\), so after \\(n\\) operations the sum is \\(6\\cdot 2^n\\). This is never divisible by \\(5\\), whereas \\(3{,}000{,}000\\) is.",
+      "answer": "No.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“Ні” means “No” in Ukrainian, so both answers give the same negative response."
+      }
+    }
+  ]
+}

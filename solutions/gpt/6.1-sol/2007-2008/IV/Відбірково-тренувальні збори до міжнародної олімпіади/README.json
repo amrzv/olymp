@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.1-sol",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Підпослідовності цифр і букв у рядку є неспадними. Позначимо кількість букв через \\(B\\), а цифр — через \\(D\\).\n\nМіж двома послідовними входженнями тієї самої букви можуть стояти лише цифри, причому їх щонайменше дві. Ці цифри стоять підряд і тому різні: у відповідному блоці є хоча б один строгий перехід до більшої цифри. Для різних повторних появ букв такі блоки не перетинаються. Оскільки в усій неспадній підпослідовності цифр строгих зростань щонайбільше \\(9\\), повторних появ букв також щонайбільше \\(9\\). Отже,\n\\[\nB\\le 33+9=42.\n\\]\n\nМіж двома послідовними входженнями тієї самої цифри стоять лише букви, і їх щонайменше дві. Такі блоки букв попарно не перетинаються, тому повторних появ цифр щонайбільше \\(\\lfloor B/2\\rfloor\\). Таким чином,\n\\[\nD\\le 10+\\left\\lfloor\\frac B2\\right\\rfloor\\le31,\n\\qquad B+D\\le42+31=73.\n\\]\n\nПобудуємо рядок цієї довжини. Нехай \\(a_1,\\ldots,a_{33}\\) — українські букви в алфавітному порядку. Візьмемо\n\\[\n0\\,a_1a_2\\,0\\,a_3a_4\\,0\\,\\cdots\\,a_{23}a_{24}\\,0\\;\n1\\,a_{24}a_{25}\\,1\\;\n2\\,a_{25}a_{26}\\,2\\;\\cdots\\;\n9\\,a_{32}a_{33}\\,9.\n\\]\nПробіли тут наведено лише для наочності. Цифри й букви йдуть у неспадному порядку, а між послідовними входженнями кожного повторюваного символу стоять рівно два інші символи. Рядок містить \\(13+2\\cdot9=31\\) цифру та \\(24+2\\cdot9=42\\) букви, тобто всього \\(73\\) символи.",
+      "answer": "73",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 73."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "For any \\(x,y,z>0\\), evaluate \\(f(x+f(y+f(z)))\\) in two ways. The given equation yields\n\\[\n\\begin{aligned}\nf(x+f(y+f(z)))\n&=f(x+y+f(z))+f(y+f(z))\\\\\n&=f(x+y+z)+f(y+z)+2f(z).\n\\end{aligned}\n\\]\nOn the other hand,\n\\[\n\\begin{aligned}\nf(x+f(y+f(z)))\n&=f(x+f(y+z)+f(z))\\\\\n&=f(x+z+f(y+z))+f(z)\\\\\n&=f(x+y+2z)+f(y+z)+f(z).\n\\end{aligned}\n\\]\nComparing gives\n\\[\nf(x+y+2z)=f(x+y+z)+f(z).\n\\]\nSince \\(x+y\\) ranges over all positive reals, this means\n\\[\nf(t+z)=f(t)+f(z)\\qquad(t>z>0). \\tag{1}\n\\]\nFor arbitrary \\(a,b>0\\), choose \\(T>a+b\\). Applying (1) gives\n\\[\nf(T)+f(a+b)=f(T+a+b)=f(T+a)+f(b)\n=f(T)+f(a)+f(b).\n\\]\nThus \\(f\\) is additive on the positive reals. Moreover, if \\(b>a>0\\), then\n\\[\nf(b)=f(a)+f(b-a)>f(a),\n\\]\nso \\(f\\) is injective.\n\nUsing additivity in the original equation, we obtain\n\\[\nf(x)+f(f(y))=f(x)+2f(y),\n\\]\nhence \\(f(f(y))=2f(y)=f(2y)\\). Injectivity now gives \\(f(y)=2y\\) for every \\(y>0\\). Direct substitution verifies that this function satisfies the equation.",
+      "answer": "\\(f(x)=2x\\quad\\text{for all }x>0\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student restricts the formula to x>0, whereas the reference states f(x)=2x without that restriction."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#8",
+      "solution": "Taking \\(n=1\\) shows that \\(f(m+1)\\ge f(m)\\), so \\(f\\) is nondecreasing.\n\nSuppose \\(f\\not\\equiv1\\), and choose \\(a\\) with \\(f(a)>1\\). For every \\(t\\),\n\\[\nf(t+a)\\ge f(a)+f(f(t))-1>f(f(t)).\n\\]\nMonotonicity therefore forces \\(t+a>f(t)\\). Thus the integer-valued sequence \\(f(t)-t\\) is bounded above and has a maximum \\(D\\). If \\(D\\ge2\\), choose \\(r\\) with \\(f(r)=r+D\\). Since \\(f(r)>r\\), monotonicity gives \\(f(f(r))\\ge f(r)\\), whence\n\\[\nD\\ge f(2r)-2r\\ge f(r)+f(f(r))-1-2r\\ge2D-1>D,\n\\]\na contradiction. Consequently \\(f(t)\\le t+1\\). This also holds for \\(f\\equiv1\\), so every admissible function satisfies \\(1\\le f(2008)\\le2009\\).\n\nTo realize every value, for each integer \\(c\\in\\{0,1,\\ldots,2008\\}\\) define\n\\[\nf_c(n)=c\\left\\lfloor\\frac{n}{2008}\\right\\rfloor+1.\n\\]\nIf \\(q=\\lfloor n/2008\\rfloor\\), then \\(f_c(n)=cq+1<2008(q+1)\\), so \\(\\lfloor f_c(n)/2008\\rfloor\\le q\\) and hence \\(f_c(f_c(n))\\le f_c(n)\\). Also, the floor inequality yields\n\\[\nf_c(m+n)\\ge f_c(m)+f_c(n)-1\\ge f_c(m)+f_c(f_c(n))-1.\n\\]\nThus \\(f_c\\) is admissible, and \\(f_c(2008)=c+1\\), giving every value from \\(1\\) through \\(2009\\).",
+      "answer": "\\(\\{1,2,\\ldots,2009\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote all integers from 1 through 2009, inclusive."
+      }
+    }
+  ]
+}

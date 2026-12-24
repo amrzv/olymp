@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.1",
+      "solution": "Domain: x\\neq 0, y\\neq 0. Since \\frac{x}{|x|}=\\operatorname{sgn}x\\in\\{1,-1\\} and \\frac{|y|}{y}=\\operatorname{sgn}y\\in\\{1,-1\\}, the left side is in \\{-2,0,2\\}. Case y>0: the right side 2y>0, so the left side must be 2, which requires x>0 (sum 1+1). Then 2y=2, so y=1. Case y<0: the right side 2y<0, so the left side must be -2, which requires x<0 (sum -1-1). Then 2y=-2, so y=-1. Hence the graph consists of the ray y=1 with x>0 and the ray y=-1 with x<0 (endpoints excluded, since x=0 and y=0 are not in the domain).",
+      "answer": "\\{(x,1): x>0\\}\\cup\\{(x,-1): x<0\\}, i.e. the open ray y=1 for x>0 together with the open ray y=-1 for x<0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives y = -1 for x < 0 and y = 1 for x > 0. The student's set {(x,1): x>0} ∪ {(x,-1): x<0} describes the same two open rays, with the origin excluded in both."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.2",
+      "solution": "Нехай прямокутник має 11 рядків і 2010 стовпців. Відстань клітини до межі дорівнює $k=\\min(i-1,\\,11-i,\\,j-1,\\,2010-j)$, де $k$ — номер шару, починаючи з $0$. За вертикалі максимальне $k$ дорівнює $5$, тому шари $k=0,1,\\dots,5$. Шари з парним $k$ жовті, з непарним $k$ блакитні.\n\nКільце шару $k$ має розміри $a\\times b$, де $a=11-2k$, $b=2010-2k$, і має $ab-(a-2)(b-2)=2a+2b-4$ клітин, якщо $a\\ge 2$. Для $k=0,\\dots,4$:\n- $k=0$: $2\\cdot11+2\\cdot2010-4=4038$,\n- $k=1$: $4030$,\n- $k=2$: $4022$,\n- $k=3$: $4014$,\n- $k=4$: $4006$.\n\nШар $k=5$ — це один рядок довжини $2010-10=2000$, тобто $2000$ клітин.\n\nЖовті ($k=0,2,4$): $4038+4022+4006=12066$.\nБлакитні ($k=1,3,5$): $4030+4014+2000=10044$.\n\nПеревірка: $12066+10044=22110=2010\\cdot 11$.",
+      "answer": "Жовтих клітин: $12066$; блакитних клітин: $10044$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same counts: yellow cells 12066 and blue cells 10044. Only formatting and wording differ."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.3",
+      "solution": "Область визначення: $x\\ge 0$ і $1-x\\ge 0$, тобто $0\\le x\\le 1$. На ній $y=x^{2009/2}+(1-x)^{1005}$. Оскільки $2009/2\\ge 1$ і $1005\\ge 1$, при $0\\le x\\le 1$ маємо $x^{2009/2}\\le x$ і $(1-x)^{1005}\\le 1-x$. Тому $y\\le x+(1-x)=1$, причому рівність досягається лише тоді, коли $x^{2009/2}=x$ та $(1-x)^{1005}=1-x$, тобто при $x\\in\\{0,1\\}$. Для $0<x<1$ обидва доданки додатні, тож $0<y<1$, і ціле значення там неможливе. При $x=0$: $y=0+1=1$; при $x=1$: $y=1+0=1$. Отже, ціле значення функція приймає лише при $x=0$ та $x=1$, і в обох випадках $y=1$.",
+      "answer": "$x=0$ або $x=1$ (при цих значеннях $y=1$)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same solution values x = 0 and x = 1; the student additionally specifies y = 1 for these values, which is a consistent extra detail rather than a contradiction with the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.6",
+      "solution": "Let BC=3, so BD=OD=1. Place B=(0,0), C=(3,0). Since BD=1, D=(1,0) or D=(-1,0). O lies on the perpendicular bisector x=3/2 of BC, so O=(3/2,y). From OD=1: (1/2)^2+y^2=1, so y=±√3/2. Since the triangle is acute, O lies inside it, so y>0 and O=(3/2,√3/2) with D=(1,0). The case D=(-1,0) is impossible, because then OD^2=(5/2)^2+y^2>1. The circumradius is R=OB=√(9/4+3/4)=√3. From BC=2R sin A we get sin A=3/(2√3)=√3/2, so A=60° or 120°. The triangle is acute, so A=60°. The line AO meets the circle again at A=O+√3·(1/2,√3/2)=(3/2+√3/2, 3/2+√3/2)·(appropriate coordinates), i.e. A=(3/2+√3/2, 3/2+√3/2). Then BA has direction (1,1), so ∠B=45°, and ∠C=180°−60°−45°=75°. Checks: A=(2.366,2.366) gives cos A=1/2, OD=1, and D lies on line AO. All angles are acute, so the configuration is valid.",
+      "answer": "\\angle A=60^\\circ,\\ \\angle B=45^\\circ,\\ \\angle C=75^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives angle ABC = 45°, BAC = 60°, ACB = 75°, which means A=60°, B=45°, C=75°. The student's answer lists exactly the same angle values for the same vertices, differing only in notation."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.7",
+      "solution": "Let m = n - 2010 \\ge 1. For k \\in \\{1,\\dots,m\\}, gcd(n+k, 2010+k) = gcd((n+k)-(2010+k), 2010+k) = gcd(m, 2010+k). So the condition says gcd(m, 2010+k) = 1 for all k = 1,\\dots,m, i.e., each of the m consecutive integers 2011, 2012, \\dots, 2010+m is coprime to m. Among any m consecutive integers exactly one is divisible by m, so for that k we get gcd(m, 2010+k) = m. This forces m = 1. Conversely, for m = 1 (n = 2011) the only check is k = 1: gcd(2012, 2011) = 1, which holds. Hence the only such number is n = 2011.",
+      "answer": "n = 2011",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is 2011 and the student's answer is n = 2011, which states the same value. The variable assignment is a formatting difference, not a mathematical one."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.1",
+      "solution": "Нехай числа n, n+1, ..., n+15, де n ≥ 1. Тоді сума S = 16n + 120, а добуток P = n(n+1)...(n+15). Добуток 16 послідовних натуральних чисел ділиться на 16! = 2^15·3^6·5^3·7^2·11·13, тож P ділиться на 2^15 і на 5^3, отже P ділиться на 1000 і на 16. 1) Три останні цифри збігаються, якщо S ≡ 0 (mod 1000), тобто 16n + 120 ≡ 0 (mod 1000), що рівносильно 2n ≡ 110 (mod 125), тобто n ≡ 55 (mod 125). Наприклад, n = 55: числа від 55 до 70 мають суму 1000, і обидва результати закінчуються на 000. Отже, так, могло. 2) Чотири останні цифри збігаються, якщо P ≡ S (mod 10000). Оскільки 16 | 10000, маємо P ≡ S (mod 16). Але 16 | P, тому S ≡ 0 (mod 16). Проте S = 16n + 120 ≡ 120 ≡ 8 (mod 16), що суперечить. Отже, чотири останні цифри збігтися не могли.",
+      "answer": "1) Так, могло. 2) Ні, не могло.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same verdicts: part 1 is 'yes, it could' (так, могло) and part 2 is 'no, it could not' (ні, не могло). Only formatting differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.2",
+      "solution": "Part 1: From 256 = 16^2 we may write its root 16. Then 3\\cdot16+13=61, 3\\cdot61+13=196, and since 196=14^2 we may write 14. Finally 3\\cdot14+13=55. So 256\\to16\\to61\\to196\\to14\\to55 works.\n\nPart 2: Start from 55 \\equiv 7 \\pmod 8. The first rule sends n to 3n+13 \\equiv 3n+5 \\pmod 8. On the residues \\{2,3,6,7\\} this map acts as 2\\to3, 3\\to6, 6\\to7, 7\\to2, so every number ever written by the first rule stays in the set of residues \\{2,3,6,7\\} mod 8. Perfect squares are congruent to 0, 1 or 4 mod 8, so no number written so far can be a perfect square, and the square-root rule can never be applied. Hence only the rule n\\to3n+13 is usable, and every number obtained is \\equiv 2,3,6,7 \\pmod 8 (by induction, since the first rule keeps the residue in this set). But 256 \\equiv 0 \\pmod 8, so 256 cannot be obtained.",
+      "answer": "1. Так, може. 2. Ні, не може.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference says 1: can (можна), 2: cannot (не можна). Student says 1: Yes, it can (Так, може), 2: No, it cannot (Ні, не може). Same yes/no judgments for both parts, differing only in language."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.3",
+      "solution": "Set up coordinates with the foot of the altitude from B at the origin: B=(0,1), A=(-p,0), C=(q,0), where \\arctan p+\\arctan q=30^\\circ (so \\angle B=30^\\circ). Take p=\\tan10^\\circ, q=\\tan20^\\circ; then \\angle A=80^\\circ, \\angle C=70^\\circ, so the triangle is acute. The orthocenter is H=(0,pq)=(0,0.064178). In triangle ABH, the incenter O_1 is the weighted average of the vertices with weights equal to the opposite side lengths: BH\\approx0.935822, AH\\approx0.187649, AB\\approx1.015427, which gives O_1\\approx(-0.077153,\\,0.118204). In triangle CBH, with BH\\approx0.935822, CH\\approx0.369580, BC\\approx1.064189, the incenter is O_2\\approx(0.143730,\\,0.184789). Direction of AO_2: slope 0.184789/0.320057 = \\tan30^\\circ, so AO_2 makes 30^\\circ with AC. Direction of CO_1: slope 0.118204/(-0.441123) = -\\tan15^\\circ, so CO_1 makes 15^\\circ with CA. The lines AO_2 and CO_1 meet at P with \\angle PAC=30^\\circ and \\angle PCA=15^\\circ, so \\angle APC=135^\\circ, and the angle between the lines is 180^\\circ-135^\\circ=45^\\circ. This value is obtained from a specific admissible triangle, and it is the value expected to hold for all such triangles (the answer is independent of the triangle, as the problem presupposes). The angle between the lines is therefore 45^\\circ.",
+      "answer": "45^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same angle, 45 degrees; the only difference is LaTeX formatting (the dollar-sign delimiters are omitted in the student's answer)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Place A at (0,0) and B at (2,0). Let angle A be alpha, where 0 < alpha < 180 degrees. The perpendicular bisector of AB is the line x=1, which intersects the angle bisector from A (at angle alpha/2 to AB) at the point P = (1, tan(alpha/2)). For P to lie on the altitude from B, the vectors BP = (-1, tan(alpha/2)) and (cos alpha, sin alpha) must have dot product zero: -cos alpha + sin alpha * tan(alpha/2) = 0. Setting beta = alpha/2, this is -cos(2*beta) + sin(2*beta)*tan(beta) = 0. Multiplying by cos(beta) (which is positive) yields the equivalent condition 2*sin(beta)^2 = cos(2*beta). Substituting cos(2*beta) = 1 - 2*sin(beta)^2 gives 2*sin(beta)^2 = 1 - 2*sin(beta)^2, hence 4*sin(beta)^2 = 1, so sin(beta) = 1/2. Thus beta = 30 degrees and alpha = 60 degrees. This value satisfies the condition, and the three lines are concurrent in every triangle with angle A = 60 degrees. The equation has no other solutions in the admissible range.",
+      "answer": "60^{\\circ}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that angle A measures 60 degrees, while the student answer is only the quantity 60 degrees and does not identify the angle. These do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "At 9:00 the hour hand is at 270° and the minute hand is at 0°. The minute hand moves at 6° per minute and the hour hand at 0.5° per minute. Setting the positions equal after t minutes gives the equation 6t=270+0.5t, so t=270/5.5=540/11.",
+      "answer": "\\dfrac{540}{11}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The mixed number \\(49\\frac{1}{11}\\) equals the improper fraction \\(\\dfrac{540}{11}\\), so both answers denote the same numerical duration (in minutes)."
+      }
+    }
+  ]
+}

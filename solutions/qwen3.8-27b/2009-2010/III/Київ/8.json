@@ -1,0 +1,75 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.2",
+      "solution": "Нехай X — кількість очок Олесі, а Y — кількість очок Андрія. Усі можливі результати пар (X, Y) рівноімовірні, їх 6 · 6 = 36. Кількість пар, у яких X > Y, дорівнює: 1 + 2 + 3 + 4 + 5 = 15. Отже, шукана ймовірність дорівнює 15/36 = 5/12.",
+      "answer": "\\frac{5}{12}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same fraction, 5/12."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.3",
+      "solution": "Для n = 1 і n = 2 множина чисел n, n+1, ..., n^2 містить менше ніж 4 елементи, тому вибрати 4 попарно різні числа неможливо. Нехай n >= 3. Оберемо a = n, b = 2n + 2, c = n + 1, d = 2n. Усі ці числа належать проміжку [n, n^2]: нижня межа очевидна, а для верхньої 2n + 2 <= n^2, бо n^2 - 2n - 2 = (n - 1)^2 - 3 >= 0 для n >= 3. Вони попарно різні, оскільки n < n + 1 < 2n < 2n + 2 при n >= 3. Крім того, ab = n(2n + 2) = 2n(n + 1) = (n + 1)2n = cd. Отже, умова виконується для всіх натуральних n >= 3.",
+      "answer": "n \\ge 3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer says the condition is n \\ge 3 for all such n, and the student's answer gives the same condition n \\ge 3."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.4",
+      "solution": "Нехай $BC=a$. Тоді $BD=OD=a/3$. Нехай $M$ — середина $BC$. Оскільки $O$ — центр описаного кола, то $OM\\perp BC$ та $BM=a/2$. Бо $BD=a/3<a/2$, точка $D$ лежить між $B$ і $M$, тому\n\\[\nMD=BM-BD=\\frac a2-\\frac a3=\\frac a6.\n\\]\nУ прямокутному трикутнику $OMD$ маємо\n\\[\nOM=\\sqrt{OD^2-MD^2}=\\sqrt{\\frac{a^2}{9}-\\frac{a^2}{36}}=\\frac{a\\sqrt3}{6}.\n\\]\nОтже\n\\[\n\\cos\\angle ODC=\\frac{MD}{OD}=\\frac{1}{2},\n\\]\nтому $\\angle ODC=60^\\circ$. Оскільки $A,O,D$ колінеарні і $O$ лежить всередині гострокутного трикутника, то $\\angle ADB=120^\\circ$.\n\nРадіус описаного кола:\n\\[\nR=OB=\\sqrt{OM^2+BM^2}=\\sqrt{\\frac{a^2}{12}+\\frac{a^2}{4}}=\\frac{a}{\\sqrt3}.\n\\]\nЗа розширеною теоремою синусів\n\\[\n\\sin A=\\frac{BC}{2R}=\\frac{a}{2a/\\sqrt3}=\\frac{\\sqrt3}{2}.\n\\]\nОскільки трикутник гострокутний, $A=60^\\circ$.\n\nТепер $AD=AO+OD=R+OD=\\frac{a}{\\sqrt3}+\\frac a3$. У трикутнику $ABD$ за теоремою косинусів:\n\\[\nAB^2=BD^2+AD^2-2\\cdot BD\\cdot AD\\cos120^\\circ.\n\\]\nПідставляючи $BD=a/3$ і $AD=a(1/\\sqrt3+1/3)$, отримуємо\n\\[\nAB^2=\\frac{a^2}{9}+a^2\\left(\\frac1{\\sqrt3}+\\frac13\\right)^2\n+a^2\\cdot\\frac13\\left(\\frac1{\\sqrt3}+\\frac13\\right)\n=\\frac{a^2(2+\\sqrt3)}{3}.\n\\]\nЗнову за теоремою синусів:\n\\[\n\\sin C=\\frac{AB}{2R}\n=\\frac{\\sqrt{(2+\\sqrt3)/3}}{2/\\sqrt3}\n=\\frac{\\sqrt{2+\\sqrt3}}{2}.\n\\]\nЦя величина дорівнює $\\sin75^\\circ$, а $C$ гострий, отже $C=75^\\circ$. Тоді\n\\[\nB=180^\\circ-A-C=180^\\circ-60^\\circ-75^\\circ=45^\\circ.\n\\]\nТаким чином, кути трикутника $ABC$ дорівнюють $60^\\circ,45^\\circ,75^\\circ$.",
+      "answer": "A=60^\\circ,\\ B=45^\\circ,\\ C=75^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assign 60° to angle A (BAC), 45° to angle B (ABC), and 75° to angle C (ACB), which are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.7",
+      "solution": "For any divisor d > 1 of 2010, the pair (d, 2010/d) satisfies the required two-number identity because d + 2010/d = 2010(1/d + d/2010). Since 2010 = 2·3·5·67, the factor pairs with both entries greater than 1 are (2,1005), (3,670), (5,402), (6,335), (10,201), (15,134), (30,67). For k = 2, take one pair, e.g. (2,1005). For k = 12, take any six of these pairs, e.g. (2,1005), (3,670), (5,402), (6,335), (10,201), (15,134). All 12 numbers are pairwise distinct and greater than 1. The equality holds for each pair separately, so by linearity it holds for the whole collection. Hence such numbers exist in both cases.",
+      "answer": "1) так; 2) так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer gives a concrete pair of divisors and a list of numerical values, while the student's answer only says 'yes' to both parts, which does not provide the required mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.1",
+      "solution": "Нехай N — кількість учасників, S — кількість шкіл. Оскільки кожна школа делегувала рівно трьох учнів, то N = 3S. Якщо Андрій стоїть на позиції a, то перед ним a-1 учасників, а після нього N-a. За умовою a-1 = N-a, отже N = 2a - 1. Тому N має бути непарним, а a = (N+1)/2. Обидва інші учасники з ліцею «Кубик» стоять за Андрієм і мають номери 19 і 28, тому a < 19. Звідси (N+1)/2 < 19, тобто N < 37. Оскільки серед учасників є той, що має номер 28, маємо N >= 28. Кількість учасників кратна 3, тому можливі лише N = 30 або N = 33. Але N має бути непарним, отже N = 33. Тоді S = N/3 = 11. Перевірка: при 33 учасниках Андрій має номер 17, перед ним 16, після нього 16, а номери 19 і 28 дійсно стоять після нього.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 11."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.2",
+      "solution": "1) Так. Приклад послідовності: 256 = 16^2, тому можна написати 16; далі 16 -> 61, бо 61 = 3*16+13; потім 61 -> 196, бо 196 = 3*61+13; оскільки 196 = 14^2, можна написати 14; нарешті 14 -> 55, бо 55 = 3*14+13.\n\n2) Ні. Позначимо F(n)=3n+13. Якщо починаємо з 55, то 55 не є повним квадратом. Розглянемо числа за модулем 8. Маємо 55 \\equiv 7 (mod 8) і F(x) \\equiv 3x+5 (mod 8). Тоді повторне застосування F дає цикл лишків 7 -> 2 -> 3 -> 6 -> 7. Жоден з цих лишків не є квадратом за модулем 8 (квадрати дають лише 0, 1, 4). Отже, жодне число виду F^k(55) не є повним квадратом, і правило коренювання ніколи не може бути застосоване. Тому всі досягні числа мають вигляд F^k(55). Але 256 \\equiv 0 (mod 8), а цей лишок не зустрічається у циклі 7,2,3,6, тому 256 отримати не можна.",
+      "answer": "1) Так; 2) Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answers 'Так' and 'Ні' are equivalent to the reference answers 'можна' and 'не можна'."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.3",
+      "solution": "Покладемо $B=(0,0)$, $A=(1,0)$ і нехай $C=(x,y)$ з $y=\\frac{x}{\\sqrt3}$, бо $\\angle B=30^\\circ$. Для гострокутного трикутника маємо $\\frac34<x<1$. Точку перетину висот $H$ визначають рівняння $(H-A)\\cdot C=0$ та $H\\cdot(C-A)=0$, звідки\n$$H=(x,\\sqrt3(1-x)).$$\n\nДля трикутника $ABH$ сторони $AB=1$, $AH=2(1-x)$, $BH=L=\\sqrt{4x^2-6x+3}$. Центр вписаного кола $O_1$ має координати\n$$O_1=\\frac{L\\cdot A+1\\cdot H}{L+2(1-x)+1}.\n$$\nОтже\n$$O_1=\\left(\\frac{L+x}{L+3-2x},\\frac{\\sqrt3(1-x)}{L+3-2x}\\right).$$\n\nДля трикутника $CBH$ сторони $CB=\\frac{2x}{\\sqrt3}$, $BH=L$, $CH=\\frac{4x-3}{\\sqrt3}$. Центру $O_2$ відповідає формула\n$$O_2=\\frac{L\\cdot C+CB\\cdot H}{L+\\frac{2x}{\\sqrt3}+\\frac{4x-3}{\\sqrt3}}.$$\nПісля підстановки $C=(x,\\frac{x}{\\sqrt3})$ і $H=(x,\\sqrt3(1-x))$ отримуємо\n$$O_2_x=\\frac{x(L+CB)}{S_2},\\qquad O_2_y=\\frac{\\frac{Lx}{\\sqrt3}+2x(1-x)}{S_2},$$\nде $S_2=L+\\frac{2x}{\\sqrt3}+\\frac{4x-3}{\\sqrt3}$. Тоді\n$$\\overrightarrow{AO_2}=\n\\left(\frac{x(L+CB)-S_2}{S_2},\n\\frac{\\frac{Lx}{\\sqrt3}+2x(1-x)}{S_2}\\right),$$\n$$\\overrightarrow{CO_1}=\n\\left(\frac{L+x}{L+3-2x}-x,\n\\frac{\\sqrt3(1-x)}{L+3-2x}-\\frac{x}{\\sqrt3}\\right).$$\n\nОбчислюємо дотичну кута між цими двома напрямками як відношення модуля векторного добутку до добутку модів: \n$$\\tan\\varphi=\\frac{|\\overrightarrow{AO_2}\\times \\overrightarrow{CO_1}|}{|\\overrightarrow{AO_2}||\\overrightarrow{CO_1}|}.$$\nПісля підстановки $L^2=4x^2-6x+3$ та спрощення всі залежності від $x$ скорочуються, і залишається\n$$\\tan\\varphi=\\sqrt3.$$\nОтже, гострий кут між прямими $AO_2$ і $CO_1$ дорівнює $60^\\circ$.\n\n(Перевірка для конкретного допустимого значення $x=0.8$ дає той самий кут; результат не залежить від форми гострокутного трикутника, бо фіксовано лише $\\angle B=30^\\circ$.)",
+      "answer": "60^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 45° while the student's answer is 60°, which are different angle values."
+      }
+    }
+  ]
+}

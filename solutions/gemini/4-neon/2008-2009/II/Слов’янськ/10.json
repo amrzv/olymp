@@ -1,0 +1,35 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#3",
+      "solution": "Assuming real solutions $x, y, z \\in \\mathbb{R}$, we observe that $(x - 1)^2 + (y - 1)^2 + (z - 1)^2 = (x^2 + y^2 + z^2) - 2(x + y + z) + 3$. Substituting $x + y + z = 3$ and $x^2 + y^2 + z^2 = 3$ yields $(x - 1)^2 + (y - 1)^2 + (z - 1)^2 = 3 - 2(3) + 3 = 0$. Since the square of any real number is non-negative, this sum is zero if and only if each term is zero, which gives $x - 1 = 0$, $y - 1 = 0$, and $z - 1 = 0$, so $x = y = z = 1$. Verifying in the original system, $1 + 1 + 1 = 3$ and $1^2 + 1^2 + 1^2 = 3$. Hence, the unique real solution is $(x, y, z) = (1, 1, 1)$.",
+      "answer": "(1, 1, 1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the same triple of values: the ordered triple (1, 1, 1) is standard shorthand notation equivalent to x = 1, y = 1, z = 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#4",
+      "solution": "Since the discriminant $D = p^2 - 4q$ of the quadratic trinomial $P(x) = x^2 + px + q$ is positive, $P(x)$ has two distinct real roots $x_1 = \\frac{-p - \\sqrt{D}}{2}$ and $x_2 = \\frac{-p + \\sqrt{D}}{2}$. Thus $P(x) = (x - x_1)(x - x_2)$ and $x_2 - x_1 = \\sqrt{D}$. Substituting $x + \\sqrt{D} = x + x_2 - x_1$ into $P$, we obtain $P(x + \\sqrt{D}) = ((x + x_2 - x_1) - x_1)((x + x_2 - x_1) - x_2) = (x + x_2 - 2x_1)(x - x_1)$. Adding $P(x)$ and $P(x + \\sqrt{D})$ gives $P(x) + P(x + \\sqrt{D}) = (x - x_1)(x - x_2) + (x - x_1)(x + x_2 - 2x_1) = (x - x_1)(2x - 2x_1) = 2(x - x_1)^2$. Therefore, the equation $P(x) + P(x + \\sqrt{D}) = 0$ is equivalent to $2(x - x_1)^2 = 0$, which always has a unique root $x = x_1 = \\frac{-p - \\sqrt{D}}{2}$. Hence, the equation can only have $1$ root.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that there is a unique root and gives its explicit formula in terms of p and q: x = -\\frac{p+\\sqrt{p^2 - 4q}}{2}. The student's answer is simply 1, which does not match this formula as a value of x and omits the root's expression even if intended as a count of roots. Therefore, the two answers are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#5",
+      "solution": "Нехай числа у третьому стовпчику дорівнюють $c_1, c_2, c_3, c_4, c_5$. Оскільки переставлення рядків таблиці не порушує зростання чисел у кожному рядку і не змінює суми чисел у третьому стовпчику, без обмеження загальності можна вважати, що $c_1 < c_2 < c_3 < c_4 < c_5$. Позначимо через $a_{i,j}$ число в $i$-му рядку та $j$-му стовпчику. Для довільного $k \\in \\{1, 2, 3, 4, 5\\}$ розглянемо підтаблицю розміру $k \\times 3$, утворену першими $k$ рядками та першими трьома стовпчиками. Оскільки числа в кожному рядку розміщені в порядку зростання, для всіх $1 \\le i \\le k$ і $1 \\le j \\le 3$ виконується $a_{i,j} \\le a_{i,3} = c_i \\le c_k$. Отже, усі $3k$ різних натуральних чисел цієї підтаблиці не перевищують $c_k$, звідки $c_k \\ge 3k$ для кожного $k = 1, 2, 3, 4, 5$. Додавши ці нерівності, отримуємо $c_1 + c_2 + c_3 + c_4 + c_5 \\ge 3 + 6 + 9 + 12 + 15 = 45$. Значення $45$ досягається, наприклад, для таблиці з такими рядками: $(1, 2, 3, 16, 17)$, $(4, 5, 6, 18, 19)$, $(7, 8, 9, 20, 21)$, $(10, 11, 12, 22, 23)$, $(13, 14, 15, 24, 25)$. У цій таблиці використано всі числа від $1$ до $25$ по одному разу, кожен рядок упорядкований за зростанням, а сума чисел у третьому стовпчику дорівнює $3 + 6 + 9 + 12 + 15 = 45$. Отже, найменше можливе значення суми дорівнює $45$.",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are identical, equal to 45."
+      }
+    }
+  ]
+}

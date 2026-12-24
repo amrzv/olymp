@@ -1,0 +1,25 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#2",
+      "solution": "З умови \\displaystyle \\frac{a-b}{c-d}=\\frac{a+b}{c+d} маємо \\(c\\neq d,\\) \\(c+d\\neq0\\) і\n\\[(a-b)(c+d)=(a+b)(c-d)\\iff ac+ad-bc-bd=ac-ad+bc-bd\\iff 2ad=2bc\\iff ad=bc.\\]\nТоді\n\\[abcd=(ad)(bc)=(ad)(ad)=(ad)^2,\\]\nтобто при допустимих знаменниках добуток \\(abcd\\) є квадратом цілого числа \\(ad\\). Зокрема \\(abcd>0\\) і \\(abcd\\) — повний квадрат.\n\n\\(1000=2^{3}\\cdot5^{3}\\) не є квадратом цілого числа, отже не може бути рівним \\((ad)^2=abcd\\). Умова \\(c\\ne d,\\) \\(c+d\\ne0\\) лише виключає тривіальні виродження, вона не змінює факту, що \\(abcd\\) обов’язково квадрат.",
+      "answer": "Ні. З умови ad=bc маємо abcd=(ad)^2 – повний квадрат. 1000 не є квадратом цілого числа, тому таке a,b,c,d не існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same mathematical conclusion. The reference answer \"Ні\" means \"No\", and the student's answer also begins with \"Ні\" and concludes that such a,b,c,d do not exist. The additional justification does not change the final result, so the meanings are equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#5",
+      "solution": "Нехай $P_{k}$ і $Q_{k}$ - вершини, в яких перебувають перший і другий велосипедисти через $k$ повних кварталів, $P_{0}=Q_{0}=O$.  $P_{k+1}-P_{k}$ і $Q_{k+1}-Q_{k}$ ортогональні.  Якщо вони зустрічаються в момент $t=n+f$, $0<f<1$, то перший проходить ребро $P_{n}P_{n+1}$, другий ребро $Q_{m}Q_{m+1}$ з $t=0.5+m+f'$, $0<f'<1$.  Збіг можливий лише на одному і тому ж ребрі в протилежних напрямках і тоді $f+f'=1$, $2f=m-n+1.5$.  Отже $m=n-1$, $f=1/4$, $f'=3/4$ і \n\n$P_{n}=Q_{n},\neg P_{n+1}=Q_{\n-1}.$\n\nДля $n=2$ це виконується. Наприклад\n\n$P_{0}=(0,0),P_{1}=(1,0),P_{2}=(1,1),P_{3}=(0,1)$,\n$Q_{0}=(0,0),Q_{1}=(0,1),Q_{2}=(1,1)$.\n\nКожен крок є поворотом на $90^{\rm o}$.  Ребро $P_{2}P_{3}$ проходить першим велосипедистом на $[2,3]$, ребро $Q_{1}Q_{2}$ другим на $[1.5,2.5]$ в протилежному напрямку.  Перетин інтервалів $[2,2.5]$ містить $t=2.25$.  У цей момент\n\n$P_{2}+0.25\bigl(P_{3}-P_{2}\bigr)=(0.75,1)=Q_{1}+0.75\bigl(Q_{2}-Q_{1}\bigr)$,\n\nтобто велосипедисти зустрічаються на середині сторони квадрата $O(0,0)P_{1}P_{2}Q_{1}$ через $2.25$ хв після старту першого, через $1.75$ хв після старту другого.  Отже зсув у півхвилини не перешкоджає зустрічі.",
+      "answer": "Так, зустрітися можна. Наприклад перший їде $E\to N\to W$, другий $N\to E$; вони зустрічаються на ребрі $(1,1)-(0,1)$ в момент $t=2.25$ хв, тобто через $1.75$ хв після старту другого.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference answer is \"Ні\" meaning No / there is no meeting. The student's answer is \"Так, зустрітися можна\" meaning Yes, a meeting is possible and gives an explicit example with meeting time. The meanings are opposite, so the answers are not mathematically equivalent."
+      }
+    }
+  ]
+}

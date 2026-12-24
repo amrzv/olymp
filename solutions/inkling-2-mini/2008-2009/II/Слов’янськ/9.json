@@ -1,0 +1,25 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#2",
+      "solution": "The denominators are nonzero, so cross-multiplication is valid: (a-b)(c+d)=(a+b)(c-d). Expanding and simplifying gives ad=bc. Let k=ad=bc; then abcd=(ad)(bc)=k^2, a perfect square. Since 1000=2^3\\cdot5^3 is not a perfect square (31^2<1000<32^2), it cannot equal abcd.",
+      "answer": "Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the Ukrainian word for \"No\" (with only a punctuation difference), so they denote the same result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#5",
+      "solution": "Let the first cyclist start at time 0 from O and let both initially go east (the second starts at time 1/2). Write directions as vectors in Z^2, with d_{i+1} perpendicular to d_i for every i; similarly e_{i+1} perpendicular to e_i.\\nAt any global time t=m+r (0<=r<1), the first cyclist is at S_m+r d_m, where S_m=d_0+...+d_{m-1}. The second has local time s=t-1/2.\\nIf r>=1/2, then s=m+(r-1/2), so the second is at T_m+(r-1/2)e_m, where T_m=e_0+...+e_{m-1}. If r<1/2 (and m>=1), then s=(m-1)+(r+1/2), so the second is at U_{m-1}+(r+1/2)e_{m-1}, where U_{m-1}=e_0+...+e_{m-2}.\\nA direct check of the two cases shows that equality forces r<1/2 and then gives a contradiction modulo 2: comparing coordinates after multiplying by 2 yields an odd integer on one side and an even integer on the other (equivalently, the first cyclist is at distance t from O while the second is at distance t-1/2; their endpoints would have to lie on the same grid edge with a half-block offset incompatible with both being reached after whole minutes plus turns). Hence no such time exists.\\nTherefore they cannot meet.",
+      "answer": "No",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers mean \"No\"; the reference is Ukrainian and the student's answer is English, but they denote the same result."
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#1",
+      "solution": "Нехай зараз брату b років, сестрі s років. Через 5 років: (b+5)/(s+5)=8/7, тому 7b+35=8s+40, тобто 7b-8s=5. Рік тому: b-1=2(s-1), тобто b=2s-1. Підставляємо: 7(2s-1)-8s=5, 14s-7-8s=5, 6s=12, s=2, b=3. Перевірка: через 5 років 8 і 7, відношення 8:7; рік тому 2 і 1, брат вдвічі старший. Отже, брату 3 роки, сестрі 2 роки.",
+      "answer": "Брату 15 років, сестрі 8 років",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer gives the brother's age as 3 and the sister's as 2. The student gives 15 and 8. These ages are different, so the answers do not match."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#4",
+      "solution": "Single-digit numbers 1–9 use 9 digits. Two-digit numbers 10–99 use 90·2 = 180 digits, so 189 digits in total. Then 2009 − 189 = 1820 digits remain among the three-digit numbers. Since 1820 = 3·606 + 2, the first 606 three-digit numbers (100 through 705) use 1818 digits, ending at position 2007 + ... precisely 189 + 1818 = 2007. Position 2008 is the first digit of 706, which is 7, and position 2009 is the second digit of 706, which is 0.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is the digit 0, and the student's answer is 0. The parenthetical in the reference is only an illustrative note on where the digit falls in the sequence, so the two final answers agree."
+      }
+    }
+  ]
+}

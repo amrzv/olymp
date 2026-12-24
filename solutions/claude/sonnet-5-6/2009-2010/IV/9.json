@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/9.md#1",
+      "solution": "Позначимо $a_n=1-\\frac12+\\frac13-\\ldots+\\frac{(-1)^{n+1}}{n}$.\n\n**Числа з парними номерами.** Маємо $a_{2m+2}-a_{2m}=\\frac1{2m+1}-\\frac1{2m+2}>0$, тому\n$$a_2<a_4<a_6<\\ldots<a_{2010}.$$\n\n**Числа з непарними номерами.** Маємо $a_{2m+1}-a_{2m-1}=-\\frac1{2m}+\\frac1{2m+1}<0$, тому\n$$a_{2009}<a_{2007}<\\ldots<a_3<a_1.$$\n\n**Зв'язок між двома групами.** Маємо $a_{2010}-a_{2009}=-\\frac1{2010}<0$. Отже, найбільше число з парним номером менше за найменше число з непарним номером.\n\nТому в порядку зростання числа стоять так:\n$$a_2<a_4<\\ldots<a_{2008}<a_{2010}<a_{2009}<a_{2007}<\\ldots<a_3<a_1.$$\n\nЧисел з парними номерами є $1005$. Тому для $k\\le 1005$ на $k$-му місці стоїть $a_{2k}$. Зокрема, на $1000$-му місці стоїть $a_{2000}$.\n\nМісця з $1006$-го по $2010$-те займають числа з непарними номерами, причому номери спадають: на $p$-му місці стоїть $a_{4021-2p}$ (перевірка: $p=1006$ дає $a_{2009}$, а $p=2010$ дає $a_1$). Отже, на $2000$-му місці стоїть $a_{4021-4000}=a_{21}$.",
+      "answer": "1) на 1000-му місці: $a_{2000}=1-\\frac12+\\frac13-\\ldots+\\frac1{1999}-\\frac1{2000}$; 2) на 2000-му місці: $a_{21}=1-\\frac12+\\frac13-\\ldots-\\frac1{20}+\\frac1{21}$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives a_2000 for the first part and a_21 for the second, matching the reference in the same order. The added expansions are consistent with a_n being the alternating harmonic partial sum, and the position labels only describe which part each value answers."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#2",
+      "solution": "A counterexample is enough.\n\nTake $P(x)=x$, $Q(x)=0$, $R(x)=x^4$. These are polynomials, and $Q$ and $R$ take only nonnegative values.\n\nHere $\\sqrt{Q(x)}=0$ and $\\sqrt{R(x)}=x^2$, so $\\sqrt{Q(x)+\\sqrt{R(x)}}=\\sqrt{x^2}=|x|$. The equation therefore becomes\n$$x+|x|=0.$$\n\nEvery $x\\le 0$ is a root, so there are infinitely many roots. However, for $x>0$ the left side equals $2x>0$. For example, $x=1$ is not a root.\n\n**A counterexample with nonzero $Q$.** Take $P(x)=-2x-1$, $Q(x)=x^2$, $R(x)=(2x+1)^2$.\n\nFor every $x\\ge 0$ the left side is\n$$-2x-1+x+\\sqrt{x^2+2x+1}=-2x-1+x+(x+1)=0,$$\nso there are again infinitely many roots. At $x=-1$ the left side equals $1+1+\\sqrt{1+1}=2+\\sqrt2\\ne 0$.\n\nHence infinitely many roots do not imply that every real number is a root.",
+      "answer": "No, it does not follow (Ні).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says \"Не обов’язково\" (not necessarily). The student says \"No, it does not follow\", which means the same thing: the claimed conclusion is not necessarily true."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#5",
+      "solution": "Нехай опуклий $n$-кутник має внутрішні кути $\\alpha_1,\\alpha_2,\\dots,\\alpha_n$ (у градусах).\n\n**Оцінка.** Багатокутник опуклий, тому $\\alpha_i<180$. Кожне $\\alpha_i$ є цілим числом, отже $\\alpha_i\\le 179$. Сума внутрішніх кутів $n$-кутника дорівнює $180(n-2)$, тому\n$$180(n-2)=\\alpha_1+\\alpha_2+\\dots+\\alpha_n\\le 179n,$$\nзвідки $n\\le 360$.\n\n(Те саме видно із зовнішніх кутів: кожен із них не менший за $1^\\circ$, а їх сума дорівнює $360^\\circ$.)\n\n**Приклад.** Правильний $360$-кутник є опуклим, і кожен його кут дорівнює\n$$\\frac{180^\\circ\\cdot(360-2)}{360}=179^\\circ,$$\nтобто цілому числу градусів.\n\nОтже, найбільша можлива кількість вершин дорівнює $360$.",
+      "answer": "360",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 360."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#6",
+      "solution": "The chord $AD$ starts at $A$, so it bisects $\\angle A$. By the angle bisector theorem, $\\dfrac{AB}{AC}=\\dfrac{BL}{LC}=\\dfrac12$. Let $AB=x$ and $AC=2x$.\n\nSince $\\angle BAD=\\angle CAD$, the arcs $BD$ and $DC$ are equal, so $BD=CD$.\n\nDrop the perpendicular $DN$ to the line $AB$. By inscribed angles, $\\angle CBD=\\angle BCD=\\frac{\\angle A}{2}$, so $\\angle ABD=\\angle B+\\frac{\\angle A}{2}$ and $\\angle ACD=\\angle C+\\frac{\\angle A}{2}$. Since $AC>AB$, we have $\\angle B>\\angle C$, hence $\\angle ABD>\\angle ACD$. The quadrilateral $ABDC$ is cyclic, so $\\angle ABD+\\angle ACD=180^\\circ$. Therefore $\\angle ABD>90^\\circ>\\angle ACD$. Thus $N$ lies on the extension of $AB$ beyond $B$, while $M$ lies on the segment $AC$.\n\nThe right triangles $AND$ and $AMD$ share the hypotenuse $AD$ and have equal angles at $A$. So they are congruent, giving $AN=AM$ and $DN=DM$.\n\nThe right triangles $BND$ and $CMD$ have $BD=CD$ and $DN=DM$. So they are congruent, giving $BN=CM$.\n\nHence $AM=AN=AB+BN=AB+MC$. Also $AM=AC-MC$. Therefore\n$$MC=\\frac{AC-AB}{2}=\\frac{x}{2},\\qquad AM=AC-MC=\\frac{3x}{2}.$$\n\nConsequently, $AM:MC=3:1$.",
+      "answer": "$\\dfrac{AM}{MC}=3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the ratio AM/MC equals 3. The only difference is LaTeX formatting (\\dfrac versus \\frac)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#7",
+      "solution": "Place the cube so that the centres of the unit cubes are the points $(x,y,z)$ with $x,y,z\\in\\{1,2,\\dots,n\\}$.\n\n**Counting the interesting lines.** Let a line pass through $n$ centres $P_1,\\dots,P_n$, listed in their order on the line. Along a line, each coordinate is either constant or strictly monotone. If a coordinate is not constant, its values at $P_1,\\dots,P_n$ are $n$ distinct numbers from $\\{1,\\dots,n\\}$ in monotone order. So they are $1,2,\\dots,n$ or $n,n-1,\\dots,1$.\n\nThus each coordinate has $n+2$ options: one of the $n$ constants, increasing, or decreasing. Conversely, take any choice of options for the three coordinates, except the $n^3$ choices where all three are constant. It gives $n$ distinct collinear centres, because $P_{i+1}-P_i$ is the same nonzero vector for all $i$.\n\nNo line contains more than $n$ centres, since a non-constant coordinate takes different values at different points. Each line is obtained exactly twice, once for each direction of traversal. Hence the number of interesting lines is\n$$N=\\frac{(n+2)^3-n^3}{2}=3n^2+6n+4.$$\n\n**Can $N$ be a power of 2?**\n\n* If $n$ is odd, then $N$ is odd and $N>1$, so $N$ is not a power of 2.\n* If $n$ is even, $n=2k$ with $k\\ge 1$, then $N=12k^2+12k+4=4\\,(3k(k+1)+1)$. Since $k(k+1)$ is even, the number $3k(k+1)+1$ is odd, and it is at least $7$. So $N$ has an odd divisor greater than $1$ and is not a power of 2.\n\nTherefore there is no $n>1$ for which the number of interesting lines is a power of 2.",
+      "answer": "No, there is no such $n>1$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer says the sought cube does not exist. The student says there is no such n>1, which is the same nonexistence conclusion, with n presumably denoting the cube's size parameter. The condition n>1 appears to be the problem's own restriction and does not change the meaning."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "Перше число дорівнює \\(240\\cdot\\frac{15}{100}=36\\). Для другого числа \\(x\\) маємо \\(\\frac{3}{4}x=27\\), оскільки \\(75\\%=\\frac{3}{4}\\). Звідси \\(x=27\\cdot\\frac{4}{3}=36\\).",
+      "answer": "Обидва числа дорівнюють 36.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states only that the two numbers are equal. The student also specifies that their common value is 36, which does not follow from equality alone."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "Work backward. On day three, the last 30 pages were one quarter of the pages remaining after day two, so \\(30/0.25=120\\) pages remained after day two. Before the extra 20 pages were read that day, \\(120+20=140\\) pages remained, which was 70% of the amount left after day one. Thus \\(140/0.7=200\\) pages remained after day one. Similarly, \\(200+16=216\\) pages were 80% of the whole book, so the book contained \\(216/0.8=270\\) pages.",
+      "answer": "270 pages",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“270 сторінок” means “270 pages,” so both the number and the unit match."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "The boy takes \\(14300/65=220\\) steps. Write the ratio of the girl's step length to his as \\(p/q\\) in lowest terms; it is rational because their footfalls coincide. His \\(k\\)-th footfall matches one of hers exactly when \\(kq/p\\) is an integer, that is, when \\(p\\mid k\\). Thus \\(20p\\le 220<21p\\), forcing \\(p=11\\). Her step length is therefore \\(715/q\\) cm, and every positive \\(q\\) not divisible by \\(11\\) gives exactly the required 20 matches. If her step is a whole number of centimeters, then \\(q\\mid 715=5\\cdot11\\cdot13\\), leaving lengths \\(11,55,143,715\\) cm. Of these, \\(55\\) cm is the natural choice for an ordinary walking step, but it is not uniquely forced.",
+      "answer": "Likely intended: \\(55\\,\\mathrm{cm}\\). All lengths allowed by the data: \\(\\displaystyle\\left\\{\\frac{715}{q}\\,\\mathrm{cm}:q\\in\\mathbb Z_{>0},\\ 11\\nmid q\\right\\}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference allows only 11 cm or 55 cm, but the student's set also includes 715 cm when q = 1."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "Для нумерації сторінок від 1 до 999 потрібно \\(9\\cdot1+90\\cdot2+900\\cdot3=2889\\) цифр. Залишається \\(3389-2889=500\\) цифр, яких вистачає рівно на \\(500/4=125\\) чотирицифрових номерів, починаючи з 1000. Отже, остання сторінка має номер \\(999+125=1124\\).",
+      "answer": "1124 сторінки",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers mean 1124 pages. The different noun endings do not change the quantity or unit."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Let $a=f(0)$. Setting $x=0$ gives\n$$f(y+a)=a f(y)+3-2a. \\tag{1}$$\nIf $a=0$, then $f(y)=3$ for all $y$, which fails the original equation. Thus $a\\ne0$. Setting $y=0$ in the original equation and comparing with (1) applied at $x^2$ yields\n$$a f(x^2)=2a+(x+a-2)f(x). \\tag{2}$$\nAt $x=1$, (2) gives $f(1)=2a$. Also, (1) gives $f(a)=a^2-2a+3$ and, on taking $y=1-a$, $f(1-a)=(4a-3)/a$.\n\nFor $x+y=1$, the left-hand arguments in the equations for $(x,y)$ and $(y,x)$ are equal. Equating their right-hand sides and cancelling the common product gives\n$$(x-2)f(x)=(y-2)f(y).$$\nTaking $x=a$, $y=1-a$ and substituting the values above gives\n$$a(a-2)(a^2-2a+3)+(a+1)(4a-3)=0,$$\nso\n$$(a-1)(a^3-3a^2+8a+3)=0.$$\nThe cubic has no rational root: by the rational root theorem its only possible rational roots are $\\pm1,\\pm3$, and none is a root. Hence $a=1$.\n\nNow (1) and (2) become\n$$f(x+1)=f(x)+1,\\qquad f(x^2)=2+(x-1)f(x).$$\nSet $g(x)=f(x)-x-1$. Then $g$ is 1-periodic and the second relation gives $g(x^2)=(x-1)g(x)$. For any $q\\in\\mathbb Q$, choose a nonzero integer $n$ such that $2nq\\in\\mathbb Z$. Periodicity and the relation applied at $q$ and $q+n$ imply\n$$(q-1)g(q)=g(q^2)=g((q+n)^2)=(q+n-1)g(q+n)=(q+n-1)g(q).$$\nThus $ng(q)=0$, so $g(q)=0$. Therefore $f(x)=x+1$ for every rational $x$.\n\nFinally, for this function both sides of the original equation equal $x^2+xy+y+2$, so it is indeed a solution.",
+      "answer": "$f(x)=x+1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same function, f(x)=x+1."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Позначимо \\(a=BC,\\ b=CA,\\ p=\\cos\\gamma,\\ q=\\sin\\gamma,\\ r=\\cos2\\gamma\\) та виберемо координати \\(C=(0,0),\\ A=(b,0),\\ B=(ap,aq)\\). Рівняння описаного кола: \\(x^2+y^2-bx+\\frac{bp-a}{q}y=0\\). На висоті з \\(A\\), заданій як \\((b,0)+t(-q,p)\\), другим перетином із колом є \\(A_1\\) при \\(t=(ap-br)/q\\). Тому, оскільки \\(A_2\\in BC\\) і \\(A_1A_2\\parallel CA\\), маємо \\(A_2=\\frac{p(ap-br)}{q^2}(p,q)\\). На прямій висоти з \\(B\\), тобто \\(x=ap\\), ординати перетинів із колом дорівнюють \\(aq\\) та \\(\\frac{p(ap-b)}q\\), отже \\(B_1=(ap,\\frac{p(ap-b)}q)\\). Умова \\(B_1B_2\\parallel BC\\), де \\(B_2\\in CA\\), дає \\(B_2=(\\frac{p(bp-ar)}{q^2},0)\\). Звідси \\(M=(\\frac{p(a+2bp)}2,\\frac{p(ap-br)}{2q})\\), а проєкції \\(A_3,B_3\\) мають координати \\(A_3=bp(p,q)\\), \\(B_3=(ap,0)\\). Отже, \\(B_3-M=\\frac p2(a-2bp,-\\frac{ap-br}{q})\\) та \\(A_3-M=\\frac p2(-a,\\frac{b-ap}{q})\\). Позначимо \\(D=a^2+b^2-2abp=AB^2>0\\). Безпосередньо обчислюючи скалярний добуток і визначник цих векторів, дістаємо \\((B_3-M)\\cdot(A_3-M)=\\frac{p^2rD}{4q^2}\\) та \\(\\det(B_3-M,A_3-M)=-\\frac{p^3D}{2q}\\). Якщо \\(\\theta=\\angle B_3MA_3\\), то \\(\\cot\\theta=\\frac{(B_3-M)\\cdot(A_3-M)}{|\\det(B_3-M,A_3-M)|}=\\frac{r}{2pq}=\\cot2\\gamma\\). Оскільки \\(0<\\theta<\\pi\\) і \\(0<2\\gamma<\\pi\\), маємо \\(\\theta=2\\gamma\\).",
+      "answer": "\\angle B_3MA_3=2\\gamma",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student states that the angle \\(\\angle B_3MA_3\\) equals \\(2\\gamma\\), matching the reference value."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "Reducing modulo \\(p\\), the condition is equivalent to every \\(a\\in\\mathbb F_p\\) being a sum of two cubes. Indeed, once \\(a\\equiv x^3+y^3\\pmod p\\), for any integer \\(n\\equiv a\\pmod p\\) we can take \\(z=(n-x^3-y^3)/p\\).\n\nIf \\(p\\equiv2\\pmod3\\), cubing permutes \\(\\mathbb F_p\\), so every residue is a cube. For \\(p=3\\), \\(x^3\\equiv x\\pmod3\\), so it works as well.\n\nNow suppose \\(p\\equiv1\\pmod3\\). Let \\(\\chi\\) be a nontrivial multiplicative character of order \\(3\\), extended by \\(\\chi(0)=0\\), and put \\(\\bar\\chi=\\chi^2\\). The number of cube roots of \\(t\\) is \\(r(t)=1+\\chi(t)+\\bar\\chi(t)\\). For \\(a\\ne0\\), let \\(N(a)=\\sum_u r(u)r(a-u)\\), the number of pairs \\((x,y)\\) with \\(x^3+y^3=a\\). Define \\(J=\\sum_t\\chi(t)\\chi(1-t)\\). Expanding and substituting \\(u=at\\) gives\n\\[\nN(a)=p-2+\\bar\\chi(a)J+\\chi(a)\\bar J.\n\\]\nHere the two mixed Jacobi sums are \\(-1\\): for example, substituting \\(v=t/(1-t)\\) gives \\(\\sum_t\\chi(t)\\bar\\chi(1-t)=-\\chi(-1)=-1\\), since \\(-1\\) is a cube.\n\nAlso \\(|J|=\\sqrt p\\). To see this, for a nontrivial multiplicative character \\(\\psi\\), set \\(G(\\psi)=\\sum_x\\psi(x)e^{2\\pi i x/p}\\). The substitutions \\(x=ty\\) and \\(s=x+y\\) give \\(|G(\\psi)|^2=p\\) and \\(G(\\chi)^2=J G(\\chi^2)\\), respectively; hence \\(|J|=\\sqrt p\\). Consequently \\(N(a)\\ge p-2-2\\sqrt p>0\\) for \\(p\\ge13\\). Thus all such primes work (and zero is represented by \\(0^3+0^3\\)).\n\nThe only prime \\(p\\equiv1\\pmod3\\) below \\(13\\) is \\(7\\). Its cubes modulo \\(7\\) are \\(\\{0,1,6\\}\\), whose pairwise sums omit \\(3\\) and \\(4\\), so \\(7\\) does not work.",
+      "answer": "\\{p\\text{ prime}:p\\ne 7\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the set of all prime numbers except 7."
+      }
+    }
+  ]
+}

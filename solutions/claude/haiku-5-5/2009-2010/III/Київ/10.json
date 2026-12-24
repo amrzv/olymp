@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "Let the number be \\overline{abcd} with a,d\\ge 1 (so that the reversed number \\overline{dcba} is also four-digit). Then \\overline{abcd}-\\overline{dcba}=999(a-d)+90(b-c)=9\\,|111x+10y| with x=a-d, y=b-c. Since the difference is at most 9\\cdot 978=8802, it has at most four digits, and it is always divisible by 9, so its digit sum is divisible by 9. Four fives would give digit sum 20 plus possibly a fourth digit; a four-digit number 5555 has digit sum 20, not divisible by 9, and any four-digit number with four 5s is 5555, so four 5s are impossible. Three 5s require the fourth digit to make the digit sum divisible by 9: 15+t\\equiv0 \\pmod 9 gives t=3, so the candidates are 3555, 5355, 5535, 5553. Dividing by 9 gives 395, 595, 615, 617. We need 111x+10y=\\pm M with |x|\\le 8, |y|\\le 9. Modulo 10 this forces x\\equiv \\pm M \\pmod{10}, i.e. x\\equiv 5 (mod 10) for M=395 or 595 and x\\equiv 5 for 615 and 617 gives x\\equiv 7 for 617 and 5 for 615, checking: 595: x=5, y=4 works, so 5355 is attained. Example: 6511-1156=5355, which has three digits 5. Hence the maximum number of fives is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states the maximum number of digit 5 is three (example 6621 - 1266 = 5355), and the student's answer is 3. These denote the same numerical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "Let a=x+1 and b=x-1. The left side is \\sum_{k=0}^{5} a^{5-k}b^{k}, which is the geometric sum (a^6-b^6)/(a-b) whenever a\\neq b. Here a-b=2\\neq 0, so the equation is equivalent to a^6=b^6, i.e. (x+1)^6=(x-1)^6. Hence (x+1)^6-(x-1)^6=0 with (x+1)-(x-1)=2\\neq0 always. Since u^6=v^6 means u=\\pm v, we get x+1=x-1 (impossible) or x+1=-(x-1), which gives x=0. Check: for x=0, the terms are 1-1+1-1+1-1=0. So the real solution is x=0. Over the complex numbers, write x+1=\\omega(x-1) with \\omega^6=1, \\omega\\neq1. Then x=\\frac{1+\\omega}{\\omega-1}=-i\\cot(\\pi k/6) for \\omega=e^{i\\pi k/3}, k=1,\\dots,5. This gives x=-i\\sqrt3, -i/\\sqrt3, 0, i/\\sqrt3, i\\sqrt3. This matches the degree-5 polynomial, whose leading coefficient is 6. Thus the real answer is x=0 and the complex answers are 0, \\pm i\\sqrt3, \\pm i/\\sqrt3.",
+      "answer": "x=0 (the only real solution). Over the complex numbers the full solution set is \\{0,\\ \\pm i\\sqrt{3},\\ \\pm\\frac{i}{\\sqrt{3}}\\}.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's primary answer is x=0 as the only real solution, which matches the reference. The added complex-number solution set is extra commentary, and since the reference lists only x=0, the problem is evidently over the reals. The student's main answer agrees with the reference, though the unrequested complex claim is a minor risk."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "Позначимо літери числами за модулем 3: $A=0$, $Б=1$, $В=2$. Тоді хід додає $+1 \\pmod 3$ до значень у двох сусідніх клітинках. Оскільки клітинки розфарбовано у шаховому порядку, кожна пара сусідніх клітинок складається з однієї чорної і однієї білої. Початкова дошка: на чорних клітинках стоїть $A=0$, на білих $Б=1$. Потрібна дошка: на чорних клітинках $Б=1$, на білих $A=0$.\n\nНеобхідність. Розглянемо інваріант $S=\\sum_{\\text{чорні}} x-\\sum_{\\text{білі}} x \\pmod 3$. Хід додає $+1$ до однієї чорної та однієї білої клітинки, тому $S$ не змінюється. Початково $S\\equiv 0\\cdot B-1\\cdot W=-W$, де $B$ і $W$ — кількості чорних і білих клітинок. Для протилежної дошки $S'\\equiv 1\\cdot B-0\\cdot W=B$. Отже, $B\\equiv -W \\pmod 3$, тобто $B+W=mn\\equiv 0 \\pmod 3$.\n\nДостатність. Нехай $3\\mid mn$. Кількість ходів по кожній парі сусідніх клітинок можна вважати лишком за модулем 3 (додавання 3 ходів по одній парі не змінює дошку, тому лишки можна взяти невід'ємними). Нехай $x_e\\in\\mathbb{Z}_3$ — кількість ходів на ребрі $e$ сітки. Потрібно, щоб для кожної вершини $v$ сума $x_e$ за ребрами, що її містять, дорівнювала $d_v$, де $d_v=1$ для чорних і $d_v=-1$ для білих вершин. Для цього зведемо до дерева: візьмемо остовне дерево сітки і коренем оберемо будь-яку вершину. Обробляючи вершини від листків до кореня, однозначно визначаємо значення на ребрі до батька. Рівняння в корені виконується автоматично завдяки тотожності $\\sum_v s_v\\sum_{e\\ni v}x_e=0$ (де $s_v=\\pm1$ для чорних/білих вершин; кожне ребро дає внесок $x_e-x_e=0$). Ця тотожність дає умову $\\sum_v s_v d_v=B+W=mn\\equiv 0 \\pmod 3$, яка виконується. Отже, потрібний розв'язок існує, і ходи можна виконати.\n\nПриклад: дошка $1\\times 3$ (клітинки $A\\,Б\\,A$) переходить у $Б\\,A\\,Б$ двома ходами: на першій парі і на другій парі клітинок.",
+      "answer": "Такі дошки існують тоді й лише тоді, коли $mn$ ділиться на $3$, тобто коли принаймні одне з чисел $m$ або $n$ кратне $3$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states the condition mn divisible by 3. The student states boards exist iff mn is divisible by 3, and clarifies this means at least one of m or n is a multiple of 3, which is equivalent since 3 is prime. The meaning matches despite the Ukrainian wording."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "Let there be b boys and g girls. Since there are three times fewer boys than girls, g = 3b, so the total is n = 4b. Around a circular table there are n adjacent pairs. Let d be the number of different-gender pairs and s the number of same-gender pairs. The condition s = 2d together with s + d = n gives d = n/3 and s = 2n/3.\n\nGoing around the circle, the number of different-gender pairs equals twice the number of maximal boy-blocks (each boy block is bordered by two girl-girl transitions, so the boundary count is even). Hence d = 2k, where k ≥ 1 is the number of boy-blocks. Therefore n/3 = 2k, so n = 6k. Combined with n = 4b, n must be divisible by lcm(4, 6) = 12. Since b ≥ 1 (if there were no boys, there would be no different-gender pairs, contradicting d = n/3 > 0), we get n ≥ 12.\n\nAn example with n = 12 works: b = 3 boys and g = 9 girls, arranged as B G G G G B G G G G G (in a circle), i.e. two boy-blocks of sizes 1 and 2 and two girl-blocks of sizes 4 and 5. Then there are 4 different-gender adjacent pairs and 8 same-gender pairs, so same = 2 × different. The minimum is therefore 12 children.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is 12 children (\"12 дітей\"), and the student's answer is 12. The numerical value matches; the unit word in the reference is only a language/formatting difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "Нехай числа n, n+1, …, n+15. Сума S = 16n+120 = 8(2n+15), де 2n+15 непарне, тож S ≡ 8 (mod 16). Добуток P = n(n+1)…(n+15) = 16!·C(n+15,16) ділиться на 16!, отже P ≡ 0 (mod 16). Пункт 1: для n=55 маємо S = 1000 (числа 55–70), а P містить множники 5^4 і 2^k з великим k, тому P ділиться на 1000. Отже останні три цифри обох чисел — 000, і співпадання можливе. Пункт 2: якщо співпадають останні чотири цифри, то P ≡ S (mod 10000). Оскільки 16 | 10000, це дає P ≡ S (mod 16), тобто 0 ≡ 8 (mod 16) — протиріччя. Тому останні чотири цифри не можуть співпасти.",
+      "answer": "1) Так, могло (наприклад, числа 55–70: обидва результати закінчуються на 000). 2) Ні, не могло.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same verdicts: part 1 yes (could), part 2 no (could not). The student adds an example for part 1, which does not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "Encode each programmer by the vector of team labels (0 or 1) over the rounds. Two programmers are in different teams in some round exactly when their vectors differ in some coordinate. So the condition is that all 2010 vectors are distinct.\n\nLower bound: with k rounds there are only 2^k distinct vectors. Since 2^{10}=1024<2010, at least 11 rounds are needed.\n\nConstruction with 11 rounds: take all 2048 vectors in {0,1}^{11}. Each coordinate has 1024 ones. Remove 38 vectors forming 19 complementary pairs (v and its complement). Each complementary pair contributes exactly one 1 to each coordinate, so the removed 38 vectors contain 19 ones in each coordinate. The remaining 2010 distinct vectors therefore have exactly 1024-19=1005 ones and 1005 zeros in each coordinate. Thus each round splits the programmers into two teams of 1005, and every pair is separated in some round.\n\nHence the minimum number of rounds is 11.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is '11 раундів' (11 rounds) and the student answer is '11'. The numerical value is identical; the unit word 'раундів' is just a unit label, so the answers denote the same result."
+      }
+    }
+  ]
+}

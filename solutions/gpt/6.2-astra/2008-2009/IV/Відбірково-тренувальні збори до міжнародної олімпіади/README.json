@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Putting the fractions over a common denominator, the absolute value becomes \\(E=\\frac{|(a-b)(b-c)(a-c)|}{(a+b)(b+c)(a+c)}\\). This is symmetric, so assume \\(a\\ge b\\ge c\\). If two sides coincide, then \\(E=0\\).\n\nFor \\(a>b>c\\), the factors \\(\\frac{a-b}{a+b}\\) and \\(\\frac{a-c}{a+c}\\) both increase strictly with \\(a\\). Thus replacing \\(a\\) by \\(b+c>a\\) gives the strict bound\n\\[E<\\frac{bc(b-c)}{(2b+c)(b+c)(b+2c)}=\\frac{x(1-x^2)}{9-x^2}=:f(x),\\qquad x=\\frac{b-c}{b+c}\\in(0,1).\\]\nNow \\(f'(x)=\\frac{x^4-26x^2+9}{(9-x^2)^2}\\) changes sign from positive to negative at its only zero in \\((0,1)\\), namely \\(x_0=\\sqrt{13-4\\sqrt{10}}=2\\sqrt{2}-\\sqrt{5}\\). Hence the maximum is \\(f(x_0)=\\frac{8\\sqrt{2}-5\\sqrt{5}}{3}=\\frac{1}{8\\sqrt{2}+5\\sqrt{5}}\\).\n\nFor sharpness, fix \\(b=1+x_0\\) and \\(c=1-x_0\\), and let \\(a\\) approach \\(2=b+c\\) from below. Then \\(E\\to f(x_0)\\) through nondegenerate triangles, so no smaller \\(k\\) works.",
+      "answer": "\\frac{1}{8\\sqrt{2}+5\\sqrt{5}}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Multiplying the numerator and denominator by the conjugate 8√2 − 5√5 gives (8√2 − 5√5)/(128 − 125) = (8√2 − 5√5)/3, exactly the reference value."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#3",
+      "solution": "Suppose \\(n\\ge3\\), so either prescribed size gives at least three members. Any two members of \\(F\\) intersect, since they can be extended to a triple. Thus each of the \\(2^{n-1}\\) complementary pairs of subsets of \\(S\\) contains at most one member of \\(F\\). By the prescribed size, at most one such pair contains none.\n\nChoose a member \\(A\\) of minimum size. It is nonempty and proper. If \\(A=\\{x\\}\\), pairwise intersection forces every member to contain \\(x\\). Otherwise, for each \\(x\\in A\\), consider the complementary pair \\(A\\setminus\\{x\\},\\ (S\\setminus A)\\cup\\{x\\}\\). These pairs are distinct: only the first set in each is contained in \\(A\\). There are at least two pairs, so one contains a member of \\(F\\). Its first set is too small by minimality of \\(A\\); hence its second set \\(B\\) belongs to \\(F\\). Now \\(A\\cap B=\\{x\\}\\), so the triple condition forces every other member to contain \\(x\\) as well. This proves both parts.\n\nFor \\(n=1,2\\), there are at most two members. If repetitions in a triple are allowed, the conclusion follows directly for nonempty \\(F\\). If triples must be distinct, the condition is vacuous, and whenever the prescribed size is positive one may choose \\(F\\) to contain \\(\\varnothing\\). The sole size-zero case, part 2 with \\(n=1\\), has intersection \\(S\\) under the usual convention for an empty family of subsets of \\(S\\).",
+      "answer": "1. \\(\\displaystyle\\bigcap_{A\\in F}A\\ne\\varnothing\\). 2. No change: the intersection is still nonempty. If only distinct triples count, the exceptions to these guarantees are \\(n=1,2\\) in part 1 and \\(n=2\\) in part 2.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference says the answer does not change. Under the student's distinct-triples condition, however, n=1 is an exception in part 1 but not in part 2, so the guarantee changes in that case."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Setting \\(y=x\\) gives \\(f(x^{n+1})=x^n f(x)\\). Conversely, adding this identity for \\(x\\) and \\(y\\) recovers the original equation.\n\nPut \\(k=n+1>1\\) and \\(g(t)=e^{-t}f(e^t)\\). The one-variable identity becomes \\(g(kt)=g(t)\\), which leaves \\(g(0)=f(1)\\) unrestricted. Define \\(P_\\pm(u)=g(\\pm k^u)\\). Then \\(P_\\pm(u+1)=P_\\pm(u)\\), so both functions are \\(1\\)-periodic. For \\(t\\ne0\\), taking \\(u=\\log_k|t|\\) recovers \\(g(t)\\) from the function corresponding to the sign of \\(t\\). Substituting \\(t=\\ln x\\) gives the stated formula. Conversely, any such choice satisfies \\(g(kt)=g(t)\\) by periodicity, hence yields a solution.",
+      "answer": "\\[f(x)=\\begin{cases}xP_+(\\log_{n+1}(\\ln x)),&x>1,\\\\ c,&x=1,\\\\ xP_-(\\log_{n+1}(-\\ln x)),&0<x<1,\\end{cases}\\] where \\(c\\in\\mathbb R\\) is arbitrary and \\(P_+,P_-:\\mathbb R\\to\\mathbb R\\) are independently chosen arbitrary \\(1\\)-periodic functions.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Taking both periodic functions identically zero and c=1 gives f(2)=0 and f(1)=1. For f(x)=ax, the first value forces a=0, contradicting the second."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "Let \\(n=(p-1)/2\\) and work in \\(\\mathbb F_p\\). The squares \\(1^2,\\ldots,n^2\\) are distinct, since no two of \\(1,\\ldots,n\\) are negatives of each other modulo \\(p\\). By Fermat's little theorem, each square is a root of \\(X^n-1\\). Thus \\(\\prod_{k=1}^n(X-k^2)=X^n-1\\), and evaluating at \\(X=-1\\) gives \\[\\prod_{a\\in A}a=1-(-1)^n.\\]\nSuppose \\(A=B\\). Since \\(2\\in B\\), we have \\(p\\nmid g\\), so every element of \\(B\\) is nonzero. The product above is therefore nonzero, forcing \\(n\\) to be odd and \\(\\prod_{a\\in A}a=2\\). Also, \\(|B|=|A|=n\\), so the powers defining \\(B\\) are distinct. Hence \\[4=\\left(\\prod_{b\\in B}b\\right)^2=g^{n(n+1)}=(g^{p-1})^{(n+1)/2}=1\\quad\\text{in }\\mathbb F_p.\\] Thus \\(p\\mid 3\\), so \\(p=3\\). Conversely, for \\(p=3\\), taking \\(g=2\\) gives \\(A=B=\\{2\\}\\).",
+      "answer": "\\(p=3\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that p equals 3."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#9",
+      "solution": "(1) Every strictly increasing map \\(h:\\mathbb N\\to\\mathbb N\\) satisfies \\(h(n)\\ge n\\). Suppose a Spanish pair exists. Since \\(g=\\mathrm{id}\\) would give \\(f(x)<f(x)\\), there is some \\(a\\) with \\(g(a)>a\\). Thus the iterates \\(g^k(a)\\) form a strictly increasing, unbounded sequence of integers.\n\nThe defining inequality implies \\(f(g^{2k}(x))<g^k(f(x))\\) for every \\(k\\ge1\\): the case \\(k=1\\) is given, and the induction step follows by applying the defining inequality at \\(g^{2k}(x)\\) and then using monotonicity of \\(g\\). Choose \\(k\\ge1\\) with \\(f(a)\\le g^k(a)\\). Then\n\\[g^{2k}(a)\\le f(g^{2k}(a))<g^k(f(a))\\le g^{2k}(a),\\]\na contradiction.\n\n(2) Write \\(x_{a,b}=a-1/b\\). These points are ordered lexicographically by \\((a,b)\\): the block with index \\(a\\) lies in \\([a-1,a)\\), and within it the points increase with \\(b\\). Define\n\\[f(x_{a,b})=x_{a+1,b},\\qquad g(x_{a,b})=x_{a,b+3^a}.\\]\nBoth maps are strictly increasing in this order. Moreover, since \\(2\\cdot3^a<3^{a+1}\\),\n\\[f(g(g(x_{a,b})))=x_{a+1,b+2\\cdot3^a}<x_{a+1,b+3^{a+1}}=g(f(x_{a,b})).\\]\nThus these maps form a Spanish pair.",
+      "answer": "(1) No. (2) Yes.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers deny existence in (1) and affirm existence in (2)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#11",
+      "solution": "Let \\(t_i\\) be the \\(m\\)-th largest entry in row \\(i\\), so an entry in that row is yellow exactly when it is at least \\(t_i\\). Choose the set \\(S\\) of \\(m\\) rows with the largest thresholds \\(t_i\\).\n\nIn each column, pair the nonblue entries in \\(S\\) with the blue entries outside \\(S\\). These groups have equal size: the column has exactly \\(m\\) entries in \\(S\\) and exactly \\(m\\) blue entries. In each pair, the blue entry is larger than its partner and its row threshold is lower. Thus if its partner is yellow, the blue entry is yellow as well. Matching the blue entries in \\(S\\) to themselves, we obtain a distinct doubly colored entry for every yellow entry in \\(S\\). Since each of the \\(m\\) chosen rows has \\(m\\) yellow entries, there are at least \\(m^2\\) doubly colored cells.\n\nFor equality, set \\(a_{ij}=(i-1)n+j\\). The yellow cells occupy the last \\(m\\) columns and the blue cells the last \\(m\\) rows, so their intersection has exactly \\(m^2\\) cells.",
+      "answer": "m^2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote m squared; only the math formatting differs."
+      }
+    }
+  ]
+}

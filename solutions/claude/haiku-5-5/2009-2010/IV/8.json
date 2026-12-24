@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/8.md#1",
+      "solution": "Обозначимо $A=n^2-10n+23$, $B=n^2-9n+31$, $C=n^2-12n+46$. Для парного $n$ число $C=(n-6)^2+10$ парне, а $C\\ge 10$, тому $C$ не може бути простим, бо простим парним є лише $2$. Отже, $n$ непарне. Тоді $A=(n-5)^2-2$ має парність $n^2+1$, тобто $A$ парне при непарному $n$. Оскільки $A$ просте і парне, маємо $A=2$, тобто $n^2-10n+21=0$, звідки $n=3$ або $n=7$. Перевірка: при $n=3$: $A=2$, $B=13$, $C=19$ (усі прості). При $n=7$: $A=2$, $B=17$, $C=11$ (усі прості). Отже, підходять лише $n=3$ і $n=7$.",
+      "answer": "$n=3$ и $n=7$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same set of values: n=3 and n=7. The student's answer uses Russian 'и' (and) instead of a comma, which is only a language/notation difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#2",
+      "solution": "Let the numbers be a_1,\\dots,a_n. For n\\ge 7 it is impossible: the five three-term sums starting at positions 1,2,3,4,5 are all positive, so their total P=(a_1+a_2+a_3)+(a_2+a_3+a_4)+(a_3+a_4+a_5)+(a_4+a_5+a_6)+(a_5+a_6+a_7)>0. The three five-term sums starting at positions 1,2,3 are all negative, so N=(a_1+\\dots+a_5)+(a_2+\\dots+a_6)+(a_3+\\dots+a_7)<0. Comparing coefficients, both P and N equal a_1+2a_2+3a_3+3a_4+3a_5+2a_6+a_7, so P=N, a contradiction. Hence n\\le 6. For n=6 an example is 3,-5,3,3,-5,3: every three consecutive sum equals 1>0, and the two five-term sums are 3-5+3+3-5=-1 and -5+3+3-5+3=-1, both negative. So the largest n is 6.",
+      "answer": "n_max = 6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same value n = 6; the student's 'n_max = 6' is just a notational variant of 'n = 6'."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#4",
+      "solution": "Розглянемо випадки за значенням $k$. Для $k\\ge 2$: за біномом Ньютона $(n+1)^n=\\sum_{i=0}^{n}\\binom{n}{i}n^i=1+n\\cdot n+\\sum_{i\\ge2}\\binom{n}{i}n^i\\equiv 1 \\pmod{n^2}$. Праву частину $2n^k+3n+1$ при $k\\ge2$ маємо $\\equiv 3n+1 \\pmod{n^2}$. Тому $3n\\equiv 0 \\pmod{n^2}$, тобто $n\\mid 3$, звідки $n\\in\\{1,3\\}$. Для $n=1$ маємо $2\\ne 6$, розв'язків немає. Для $n=3$: $4^3=64=2\\cdot 3^k+10$, отже $3^k=27$, $k=3$. Для $k=1$: рівняння $(n+1)^n=5n+1$. При $n=1$ маємо $2\\ne6$, при $n=2$ маємо $9\\ne 11$, а при $n\\ge3$ лівa частина $\\ge 1+n^2+\\binom{n}{2}n^2>5n+1$, тож розв'язків немає. Якщо $k=0$ (лише при включенні нуля до натуральних): $(n+1)^n=3n+3$, тобто $(n+1)^{n-1}=3$, звідки $n=2$. У стандартному розумінні натуральних чисел (від 1) єдиний розв'язок: $n=3$, $k=3$.",
+      "answer": "$(n,k)=(3,3)$ (якщо 0 вважати натуральним числом, ще розв'язок $(n,k)=(2,0)$)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer gives the single solution n=k=3. The student gives (3,3) but adds an extra solution (n,k)=(2,0) if 0 is considered natural. The student's answer thus includes an additional conditional solution not in the reference, so the solution sets differ under that convention, making them not equivalent as stated."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#5",
+      "solution": "Позначимо периметр через 3 і параметризуємо контур координатою s по модулю 3: A↔0, B↔1, C↔2. Бігун 1 стартує з A (s=0) і рухається зі швидкістю v1, бігун 2 стартує з B (s=1) зі швидкістю v2, бігун 3 стартує з C (s=2) зі швидкістю v3. Положення в момент t: x1=v1 t, x2=1+v2 t, x3=2+v3 t (mod 3). Усі три збігаються в одній точці тоді й лише тоді, коли x1≡x2≡x3 (mod 3). Умови: (v1−v2)t−1∈3ℤ та (v2−v3)t−1∈3ℤ.\n\n1) Для v1=2008, v2=2009, v3=2010 при t=2: x1=4016≡2, x2=1+4018=4019≡2, x3=2+4020=4022≡2 (mod 3). Отже всі троє одночасно в точці C (s=2). Відповідь: так.\n\n2) Нехай a=v1−v2, b=v2−v3 (обидва ненульові), g=НСД(a,b), (a,b)=g(p,q), НСД(p,q)=1. Умови: t(a,b)∈(1,1)+3ℤ². Тоді s=tg задовольняє s(p,q)∈(1,1)+3ℤ²; оскільки НСД(p,q)=1, s є цілим числом n (за Безу s=x·(sp)+y·(sq)). Отже потрібне ціле n≥0 з np≡nq≡1 (mod 3). Це можливо тоді й лише тоді, коли p≡q≢0 (mod 3). Для швидкостей 1, 2, 4: a=−1, b=−2, g=1, p=−1≡2, q=−2≡1 (mod 3), p≢q, тож умова не виконується. Пряма перевірка: x1≡x2 дає t∈{−1+3j}, а x2≡x3 дає −2t−1∈3ℤ, тобто 2t=3m−1, t=(3m−1)/2; разом 6k−2=3m−1, тобто 6k−1=3m, що неможливо. Отже троє ніколи не зустрічаються в одній точці одночасно, і це не є обов'язковим.",
+      "answer": "1) Так, зустрінуться (у вершині C через час t=2). 2) Ні, не обов'язково (контрприклад: швидкості 1, 2, 4 — троє ніколи не опиняться в одній точці одночасно).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference says (1) necessarily, (2) not necessarily. Student says (1) yes, they meet (necessarily, at vertex C at t=2), and (2) no, not necessarily, with a counterexample. The conclusions match in both parts; the extra justification does not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#6",
+      "solution": "Zeros never help: a zero adds no new block sums, so a minimal n has only nonzero digits. Each block of adjacent digits gives one sum, and a k-digit number has at most k(k+1)/2 blocks. For 1,...,10 to be covered, the digit 1 must occur, and 10 must be a block sum.\n\nFor k=4 (all 10 blocks needed, so all distinct and the total equals 10), the digit 9 must be a block of three digits. That forces a digit 1 at an end, say the digits are 1,a,b,c with a+b+c=9 and a,b,c distinct, at least 2, and different from 1. The only such triple is {2,3,4}. Checking all six orders, a duplicate value always appears (for example 1+a equals b or c, or 9-a equals 10-c), so k=4 is impossible. Numbers with at most 3 nonzero digits have at most 6 block sums, so they are also impossible.\n\nFor k=5, a number with a zero has only 4 nonzero digits, which is impossible by the same argument, so all digits are nonzero. Starting with 1,1,1 (since 10xxx and 11 0xx are excluded and 112xx is larger), write the number as 111bc. Its block sums include 1,2,3, b, c, 1+b, 2+b, 3+b, b+c, 1+b+c, 2+b+c, 3+b+c.\n\n- If b=1, the values 5 through 10 must come from {c, 1+c, 2+c, 3+c, 4+c}, which has only five values for six needed, so this fails.\n- If b=2, the values 6 through 10 must come from {c, 2+c, 3+c, 4+c, 5+c}. This set has a gap at c+1, while {6,...,10} has none, so this fails.\n- If b=3, the values 7 through 10 must come from {c, 3+c, 4+c, 5+c, 6+c}, which forces c=4.\n\nThe number 11134 has digits 1,1,1,3,4 and its block sums are: singles 1,3,4; pairs 2,4,2,7; triples 3,5,8; quadruples 6,9; total 10. These cover 1 through 10, so 11134 works and is the smallest candidate.",
+      "answer": "11134",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the number 11134, which are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#7",
+      "solution": "Let d=(a,b), a=dx, b=dy with (x,y)=1, so [a,b]=dxy. The condition becomes d^2x+d^2xy^2=d^2(x^2+y^2), i.e. x+xy^2=x^2+y^2. This factors as (x-1)(y^2-x)=0. If x=y^2, coprimality forces y=1 and then x=1 as well. So the condition is x=1, meaning a=d divides b. Conversely, if a|b then [a,b]=b and a·a+b·b=a^2+b^2, so the condition holds exactly when a|b. Hence (a,b)=a. Using the standard identity (2010^m-1,2010^n-1)=2010^{(m,n)}-1, we get (2010^a-1,2010^b-1)=2010^{(a,b)}-1=2010^a-1.",
+      "answer": "2010^{a}-1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer 2010^a-1 and the student's answer 2010^{a}-1 are the same expression, differing only in LaTeX brace formatting."
+      }
+    }
+  ]
+}

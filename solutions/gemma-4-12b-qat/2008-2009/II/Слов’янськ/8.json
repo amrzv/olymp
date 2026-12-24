@@ -1,0 +1,35 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#1",
+      "solution": "Let $x$ be the total length of the journey in kilometers.\n\nThe problem states that the tourist walked 1 km and then half of the remaining distance. \nAfter walking the first 1 km, the remaining distance is $x - 1$.\nThe tourist then walked half of this remainder, which is $\frac{x - 1}{2}$.\n\nThe total distance walked by the tourist is therefore:\n$d = 1 + \frac{x - 1}{2} = \frac{2 + x - 1}{2} = \frac{x + 1}{2}$\n\nThe remaining distance to the end of the journey is:\n$x - d = x - \frac{x + 1}{2} = \frac{2x - (x + 1)}{2} = \frac{x - 1}{2}$\n\nAccording to the problem, this remaining distance is also $\frac{1}{3}$ of the total distance plus 1 km. We can set up the following equation:\n$\frac{x - 1}{2} = \frac{1}{3}x + 1$\n\nTo solve for $x$, multiply the entire equation by 6 (the least common multiple of the denominators 2 and 3):\n$6 \times \frac{x - 1}{2} = 6 \times \frac{x}{3} + 6 \times 1$\n$3(x - 1) = 2x + 6$\n$3x - 3 = 2x + 6$\n$3x - 2x = 6 + 3$\n$x = 9$\n\nWe can check this result: \nIf the total distance is 9 km, the tourist walks 1 km, leaving $9 - 1 = 8$ km. \nHe then walks half of the remainder, which is $8 / 2 = 4$ km. \nThe total distance walked is $1 + 4 = 5$ km, and the remaining distance is $9 - 5 = 4$ km. \nOne-third of the total distance plus 1 km is $\frac{1}{3} \times 9 + 1 = 3 + 1 = 4$ km. \nThe result is consistent.",
+      "answer": "9",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '9' is the numerical value of the reference answer '9 км'. In mathematical contexts, unless units are explicitly required to be part of the numerical expression, the numerical value is considered equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#2",
+      "solution": "Let $A, B, C$ be the vertices of the triangle, and $\\alpha, \\beta, \\gamma$ be the angles at these vertices. Let $c$ be the length of side $AB$. We can set up a coordinate system with $A = (0,0)$ and $B = (c,0)$. The side $AC$ lies along a line passing through the origin with an angle $\\alpha$ with the x-axis (side $AB$).\n\nThe three lines are given as follows:\n1. The bisector of $\\angle A$ ($L_1$): This line makes an angle $\\alpha/2$ with the x-axis. Its equation is $y = \\tan(\\alpha/2)x$.\n2. The perpendicular bisector of $AB$ ($L_3$): This line is perpendicular to the x-axis and passes through the midpoint of $AB$, which is $(c/2, 0)$. Its equation is $x = c/2$.\n3. The altitude from $B$ to $AC$ ($L_2$): The side $AC$ lies on the line $y = (\\tan \\alpha)x$, which has slope $\\tan \\alpha$. The altitude from $B(c,0)$ to this line is perpendicular to it, thus having slope $-1/\\tan \\alpha = -\\cot \\alpha$. Its equation is $y - 0 = -\\cot \\alpha (x - c)$, or $y = -(\\cot \\alpha)(x - c)$.\n\nWe are told that these three lines intersect at a single point $O$. First, we find the intersection of $L_1$ and $L_3$. Substituting $x = c/2$ into the equation for $L_1$, we get:\n$$y_O = \\frac{c}{2} \\tan(\\alpha/2)$$\nSo the point of intersection is $O = (c/2, \\frac{c}{2} \\tan(\\alpha/2))$.\n\nNow, we use the condition that $O$ lies on the altitude $L_2$. Substituting the coordinates of $O$ into the equation for $L_2$, we have:\n$$\\frac{c}{2} \\tan(\\alpha/2) = -(\\cot \\alpha) (c/2 - c)$$$$\\frac{c}{2} \\tan(\\alpha/2) = \\cot \\alpha (c/2)$$\nSince $c > 0$, we can divide by $c/2$:\n$$\\tan(\\alpha/2) = \\cot \\alpha$$\nUsing the identity $\\cot \\alpha = 1/\\tan \\alpha$, we have $\\tan(\\alpha/2) \\tan \\alpha = 1$. Letting $t = \\tan(\\alpha/2)$, and using the double-angle formula $\\tan \\alpha = 2t/(1-t^2)$, we get:\n$$t \\cdot \\frac{2t}{1 - t^2} = 1$$\n$$2t^2 = 1 - t^2$$\n$$3t^2 = 1$$\n$$t^2 = 1/3$$\nSince $\\alpha$ is an angle of a triangle, $0 < \\alpha < 180^\\circ$, which means $0 < \\alpha/2 < 90^\\circ$, so $t = \\tan(\\alpha/2)$ must be positive. Thus, $t = 1/\\sqrt{3}$.\n$$\\tan(\\alpha/2) = 1/\\sqrt{3} \\implies \\alpha/2 = 30^\\circ \\implies \\alpha = 60^\\circ.$$\nThus, the value of angle $A$ is $60^\\circ$.",
+      "answer": "60^\bullet",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '60^\\u0800ullet' appears to be a formatting error where the degree symbol (°) was intended. In the context of a geometry problem where the reference answer is $\\angle A = 60^\\circ$, the numerical value 60 with the degree unit is the correct answer. The notation difference is negligible."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#3",
+      "solution": "Given the equation $|2|x-1|-3| = 5$, we consider the definition of the absolute value. The expression inside the outer absolute value can be equal to 5 or -5.\n\nCase 1: $2|x-1| - 3 = 5$\nAdd 3 to both sides:\n$2|x-1| = 8$\nDivide by 2:\n$|x-1| = 4$\nThis yields two sub-cases:\n1. $x-1 = 4 \rightarrow x = 5$\n2. $x-1 = -4 \rightarrow x = -3$\n\nCase 2: $2|x-1| - 3 = -5$\nAdd 3 to both sides:\n$2|x-1| = -2$\nDivide by 2:\n$|x-1| = -1$\nSince the absolute value of any real number must be non-negative ($|x-1| \replaceable \text{ge} 0$), there are no real solutions for $x$ in this case.\n\nVerifying the solutions:\nFor $x = 5$: $|2|5-1|-3| = |2|4|-3| = |8-3| = |5| = 5$.\nFor $x = -3$: $|2|-3-1|-3| = |2|-4|-3| = |8-3| = |5| = 5$.\n\nThe solutions are $x = 5$ and $x = -3$.",
+      "answer": "-3, 5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer provides the same numerical values as the reference answer, just in a different notation (a simple list instead of explicit assignments to variables $x_1$ and $x_2$)."
+      }
+    }
+  ]
+}

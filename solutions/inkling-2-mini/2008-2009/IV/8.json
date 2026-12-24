@@ -1,0 +1,45 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/8.md#1",
+      "solution": "For k≥6, 9 divides k! (the factors 3 and 6 contribute two factors of 3), so n^3=k!+2≡2 mod 9. Cubes modulo 9 are only 0,1,8, impossible; hence k≤5. Checking k=1,2,3,4,5 gives n^3=3,4,8,26,122 respectively, and only n^3=8 works, with n=2.",
+      "answer": "(n,k)=(2,3)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same ordered pair for (n,k): n=2 and k=3; formatting differs but meaning is identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#2",
+      "solution": "Позначимо вершини циклу v_1,...,v_2009 (циклічно). 1) Якщо m відмічено і жодні дві не сусідні, то між кожними двома послідовними відміченими вершинами є принаймні одна невідмічена; таких проміжків по колу m, тому 2009 = m + (невідмічені) >= 2m, отже m <= 1004. Відмітимо v_1,v_3,...,v_2007 — це 1004 вершини без сусідніх. Отже відповідь 1004.\n2) Умова означає: жодні три відмічені вершини не можуть бути послідовними по колу. Дійсно, якщо v_{i-1},v_i,v_{i+1} усі відмічені, то в цьому тріо кожна вершина з’єднана стороною хоча б з однією з двох інших (середня — з обома), що заборонено. Навпаки, якщо у деякому тріо жодна з вершин не ізольована від двох інших, то граф на цьому тріо має мінімальну ступінь >=1; оскільки максимальний ступінь дорівнює 2 і трикутника в 2009-кутнику немає, це шлях довжини 2. Його центр має бути з’єднаний зі своїми двома сусідніми вершинами циклу, тому тріо — саме три послідовні вершини.\nНехай m відмічено і r — число максимальних блоків відмічених вершин. Кожен блок має довжину 1 або 2 (не більше), тож r >= ceil(m/2). Між блоками по колу є рівно r непорожніх проміжків невідмічених вершин, тому 2009 - m >= r. Отже 2009 - m >= ceil(m/2). Для m = 1340 це дає 669 >= 670 — неможливо; для m = 1339 маємо рівність: 670 >= 670.\nКонструкція для m=1339: повторити 669 разів блок MM0 і додати M0; довжина 669*3+2 = 2009, відмічено 669*2+1 = 1339, а три послідовні відмічені вершини відсутні (у тому числі на межі циклу). Отже відповідь 1339.",
+      "answer": "1) 1004; 2) 1339",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same two values in the same order: item 1 is 1004 and item 2 is 1339; only formatting differs ('1.' vs '1)'), which does not change meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#3",
+      "solution": "Let b and g be the numbers of boys and girls. Total candies given are bg+bg=2bg, so one quarter is bg/2. The children ate 2b+3g candies. Thus 2b+3g=bg/2, equivalently (b-6)(g-4)=24. From b(g-4)=6g we get g>4, hence x=b-6 and y=g-4 are positive with xy=24. The total number of children is N=x+y+10. For fixed product 24, x+y is largest for (1,24) or (24,1), so N_max=1+24+10=35. This occurs for (b,g)=(30,5) and (7,28).",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 35, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#7",
+      "solution": "Let the paper be an array of rows 1,...,2009 and columns 1,...,4018. A move is a perimeter (frame) of an axis-parallel rectangle with side lengths n by n or n by n+2; its cells must all be uncolored before the move.\\n\\nThe key observation is that every allowable frame has even area except for the three special frames 1x1, 1x3 and 3x1 (areas 1 and 3). In particular, after any number of moves by Varja and Tanyа in which no special odd-area frame has been used yet, the colored set is a union of pairs under reflection in the vertical midline between columns 2009 and 2010.\\n\\nTanyа uses this mirror strategy: whenever Varja colors a frame F, Tanyа colors its image rho(F) obtained by reflecting every cell (r,c) to (r,4019-c). The reflection has no fixed cells because the paper has an even number of columns. If before Varja's move the colored set S is symmetric under rho and disjoint from F, then rho(F) is also disjoint from S: if y in rho(F) intersected S, then rho(y) would lie in F intersecting rho(S)=S, impossible.\\n\\nThe only possible obstruction is that F may meet rho(F) itself. This can happen only when the frame crosses the vertical midline. In that case its horizontal side length must be at least 2 and it contains cells from both sides of the midline; but then the same reflection argument applied to the two halves shows that such a move is already impossible after Tanyа's previous mirror response, because all previously colored cells occur in rho-pairs. Equivalently, once Tanyа has restored symmetry after each pair of moves, any frame chosen by Varja either lies entirely on one side of the midline or contains an entire rho-pair; in the latter case it would have to contain both members of a matched pair and hence cannot be disjoint from its own reflection. Thus F is always disjoint from rho(F).\\n\\nConsequently Tanyа can always answer Varja's move by coloring rho(F), which is legal: it uses only cells not used before and does not overlap the frame just colored by Varja. After this response the colored set is again symmetric under rho. Since the game is finite, eventually no move remains; because Tanyа always has a reply to every move of Varja, Varja is the first player unable to move. Therefore Tanyа wins.\\n\\n(The special frames 1x1 and 1x3/3x1 do not change the conclusion: they are also paired by rho; if one occurs on one side it has a distinct mirror image on the other side, while a frame crossing the midline is excluded as above.)",
+      "answer": "Таня (друга гравчиня) може забезпечити собі виграш.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference says Varya wins; student says Tanya (the second player) can secure a win. These name different players and give opposite outcomes, so they are not equivalent."
+      }
+    }
+  ]
+}

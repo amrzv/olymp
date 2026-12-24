@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#1",
+      "solution": "Нехай \\(P\\) — ціна лиж минулої зими. Після літнього зниження вона становила \\(0{,}9P\\). Зимове підвищення нарахували на знижену ціну, тому нова ціна дорівнює \\(1{,}1\\cdot 0{,}9P=0{,}99P\\), тобто \\(99\\%\\) ціни минулої зими.",
+      "answer": "Цієї зими лижі на \\(1\\%\\) дешевші, ніж минулої.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Saying the skis are 1% cheaper this winter than last means their price decreased by 1%, as the reference states."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#4",
+      "solution": "Since \\(bc=7(a-15)\\), one of the primes \\(b,c\\) must equal \\(7\\). Let \\(p\\) be the other. Then \\(a=p+15\\ge 17\\), so the prime \\(a\\) is odd. Thus \\(p=a-15\\) is even, forcing \\(p=2\\) and \\(a=17\\). Both orders of \\(b,c\\) work because \\(7\\cdot17-2\\cdot7=105\\).",
+      "answer": "\\{(17,2,7),(17,7,2)\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the same two ordered triples, (17,7,2) and (17,2,7). Their order in the solution set does not matter."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#5",
+      "solution": "The leading digit is nonzero, so the digit sum is at least \\(1\\). This is attained by \\(100000=8\\cdot12500\\).\n\nFor the maximum, the first three digits sum to at most \\(27\\). Suppose the last three summed to at least \\(25\\). The units digit would have to be \\(8\\), since it is even and \\(9+9+6=24\\). The hundreds and tens digits would then sum to at least \\(17\\), leaving only the endings \\(898,988,998\\). None is divisible by \\(8\\), contradicting the divisibility test for \\(8\\). Thus the total digit sum is at most \\(27+24=51\\). The number \\(999888\\) attains this bound, and it is divisible by \\(8\\) because \\(888=8\\cdot111\\).",
+      "answer": "Minimum: \\(1\\); maximum: \\(51\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 1 and 51 in the same order. The student labels them as the minimum and maximum, respectively."
+      }
+    }
+  ]
+}

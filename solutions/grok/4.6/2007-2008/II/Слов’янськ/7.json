@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "Початкова ціна батона дорівнює \\(P=1{,}5\\) грн. Після послідовного підвищення на \\(5\\%\\) та на \\(6\\%\\) і подальшого зниження на \\(11\\%\\) нова ціна дорівнює\n\\[\nP\\cdot 1{,}05\\cdot 1{,}06\\cdot 0{,}89.\n\\]\nОбчислюємо множник:\n\\[\n1{,}05\\cdot 1{,}06=1{,}113,\\qquad 1{,}113\\cdot 0{,}89=0{,}99057\\neq 1.\n\\]\nОтже нова ціна \\(1{,}5\\cdot 0{,}99057=1{,}485855\\neq 1{,}5\\) грн, тобто ціна змінилася (зменшилася).",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference says the quantity changed and decreased; the student only answered yes. Those are not the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "Three-digit natural numbers range from 100 to 999. We seek those n satisfying n \\equiv 3 \\pmod{8}, i.e., n = 8k + 3 for some integer k.\n\nThe inequalities 100 \\le 8k + 3 \\le 999 rearrange to 13 \\le k \\le 124. The number of integers k in this closed interval is 124 - 13 + 1 = 112.\n\n(The corresponding numbers run from 107 to 995 in steps of 8, which is an arithmetic progression of the same length.)",
+      "answer": "112",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 112, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Let A, G and F denote the sets of students studying English, German and French respectively. The given data are |A|=28, |G|=30, |F|=42, |A\\cap G|=8, |A\\cap F|=10, |G\\cap F|=5 and |A\\cap G\\cap F|=3 (pairwise intersections include the triple intersection).\n\nThe exclusive regions of the Venn diagram are then\nonly English: |A|-|A\\cap G|-|A\\cap F|+|A\\cap G\\cap F|=28-8-10+3=13,\nonly German: |G|-|A\\cap G|-|G\\cap F|+|A\\cap G\\cap F|=30-8-5+3=20,\nonly French: |F|-|A\\cap F|-|G\\cap F|+|A\\cap G\\cap F|=42-10-5+3=30.\n\nBy inclusion-exclusion,\n|A\\cup G\\cup F|=|A|+|G|+|F|-|A\\cap G|-|A\\cap F|-|G\\cap F|+|A\\cap G\\cap F|=28+30+42-8-10-5+3=80.\nHence the number of students studying none of the three languages is 100-80=20.",
+      "answer": "13, 30, 20; 20",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference assigns specific counts to specific categories (13 only English, 20 only German, 30 only French, 20 none). The student lists 13, 30, 20; 20, which does not match those labeled values (30 and 20 are swapped relative to German vs French). Unlabeled or reordered numbers are not the same mathematical result as the labeled assignment."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "Нехай \\(x\\) — кількість правильно розв’язаних задач, \\(y\\) — кількість неправильно розв’язаних задач. Тоді \\(x,y\\) — невід’ємні цілі числа, \\(x+y\\le 20\\) і\n\\[8x-5y=13.\\]\nЗвідси \\(5y\\equiv -13\\pmod{8}\\), тобто \\(5y\\equiv 3\\pmod{8}\\). Оскільки \\(5\\cdot 5\\equiv 1\\pmod{8}\\), маємо \\(y\\equiv 15\\equiv 7\\pmod{8}\\), отже \\(y=8k+7\\) для цілого \\(k\\ge 0\\). Підстановка дає \\(x=5k+6\\).\nУмова \\(x+y\\le 20\\) перетворюється на \\(13k+13\\le 20\\), звідки \\(k=0\\). Тоді \\(x=6\\), \\(y=7\\) (і кількість нерозв’язуваних задач дорівнює \\(7\\)). Кількість задач, які учень спробував розв’язати, дорівнює \\(x+y=13\\). Інших невід’ємних цілих розв’язків немає.",
+      "answer": "13",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that 13 problems were attempted, of which 6 were solved correctly and 7 incorrectly. The student answer is only the number 13 and does not include or match that full result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "The equation is equivalent to \\(x(a-1)=a+1\\). For \\(a=1\\) there are no solutions. For natural numbers \\(a\\ge 2\\) we obtain\n\\[x=\\frac{a+1}{a-1}=1+\\frac{2}{a-1}.\\]\nLet \\(d=a-1\\). Then \\(d\\) is a positive integer and \\(x=1+2/d\\). For the unique root \\(x\\) to be an even integer it is necessary that \\(d\\) divide \\(2\\), so \\(d=1\\) or \\(d=2\\).\n- If \\(d=1\\) then \\(a=2\\) and \\(x=3\\) (odd).\n- If \\(d=2\\) then \\(a=3\\) and \\(x=2\\) (even).\nThus the only natural value of \\(a\\) for which the root is even is \\(a=3\\).\n(The same conclusion is reached by writing \\(x=2m\\) for an integer \\(m\\) and requiring that \\(a=1+2/(2m-1)\\) be a natural number: the only odd divisor of \\(2\\) that yields a natural \\(a\\) is \\(2m-1=1\\), giving again \\(a=3\\).)",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states a=3 and the student gives the same numerical value 3; these denote the same result for the unknown."
+      }
+    }
+  ]
+}

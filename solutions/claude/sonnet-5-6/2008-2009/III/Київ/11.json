@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "Let $x=\\sqrt{2008}$ and $y=\\sqrt{2009}$, so $x<y$. Denote the first number by $A$ and the second by $B$:\n$$A=\\sqrt{2008+y}+\\sqrt{2009+x},\\qquad B=\\sqrt{2008+x}+\\sqrt{2009+y}.$$\n\nBoth numbers are positive, so it is enough to compare their squares:\n$$A^2=4017+x+y+2\\sqrt{(2008+y)(2009+x)},$$\n$$B^2=4017+x+y+2\\sqrt{(2008+x)(2009+y)}.$$\n\nThe terms outside the roots are equal, so we only need to compare the expressions under the roots:\n$$(2008+y)(2009+x)-(2008+x)(2009+y)=(2008x+2009y)-(2009x+2008y)=y-x.$$\n\nSince $y-x=\\sqrt{2009}-\\sqrt{2008}>0$, we have $A^2>B^2$. As $A,B>0$, it follows that $A>B$.",
+      "answer": "$\\sqrt{2008+\\sqrt{2009}}+\\sqrt{2009+\\sqrt{2008}}\\;>\\;\\sqrt{2008+\\sqrt{2008}}+\\sqrt{2009+\\sqrt{2009}}$ (the first number is greater)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say the first number is greater. The student's explicit inequality is also mathematically correct: the two sides' squares have equal sums of radicands, and the cross term on the left is larger because (a-b)(√a-√b) > 0."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "Necessity. If $3\\pi$ is a period of $f$, then $f(3\\pi)=f(0)=0$. On the other hand,\n$$f(3\\pi)=\\cos 3\\pi n\\cdot \\sin\\frac{2009\\cdot 3\\pi}{n^2}=(-1)^n\\sin\\frac{6027\\pi}{n^2}.$$\nHence $\\sin\\dfrac{6027\\pi}{n^2}=0$, so $\\dfrac{6027}{n^2}$ must be an integer.\n\nSince $6027=3\\cdot 2009=3\\cdot 7^2\\cdot 41$, the only squares of natural numbers that divide $6027$ are $1$ and $49$. Therefore only $n=1$ or $n=7$ are possible.\n\nSufficiency. We check that both values work for every real $x$.\n\nFor $n=1$ we have $f(x)=\\cos x\\,\\sin 2009x$, and\n$$f(x+3\\pi)=\\cos(x+3\\pi)\\,\\sin(2009x+6027\\pi)=(-\\cos x)(-\\sin 2009x)=f(x).$$\n\nFor $n=7$ we have $f(x)=\\cos 7x\\,\\sin 41x$, and\n$$f(x+3\\pi)=\\cos(7x+21\\pi)\\,\\sin(41x+123\\pi)=(-\\cos 7x)(-\\sin 41x)=f(x).$$\n\nSo $3\\pi$ is a period of $f$ exactly when $n=1$ or $n=7$.",
+      "answer": "$n=1$ or $n=7$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same solution set for n: exactly 1 and 7. Only the notation differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "Пронумеруємо рядки та стовпчики числами $1,\\dots,2009$. Центральна клітинка має координати $(1005,1005)$, а відстань (ходами короля) від клітинки $(i,j)$ до неї дорівнює $\\max(|i-1005|,|j-1005|)$. У правильному заповненні число $1$ стоїть рівно один раз у кожному рядку та в кожному стовпчику.\n\n**Оцінка.** Нехай відстань до найближчої одиниці не менша за $503$. Тоді в центральному квадраті $1005\\times1005$ (усі клітинки на відстані не більше $502$ від центра) одиниць немає. Тому в кожному з $1005$ рядків, що перетинають цей квадрат, одиниця стоїть в одному з $2009-1005=1004$ стовпчиків поза квадратом. За принципом Діріхле два з цих рядків мають одиницю в одному стовпчику, що неможливо. Отже, відстань не перевищує $502$.\n\n**Приклад.** У клітинку $(i,j)$ запишемо число $a_{ij}\\in\\{1,\\dots,2009\\}$, для якого $a_{ij}\\equiv j-i-1002 \\pmod{2009}$. При фіксованому $i$ (або фіксованому $j$) ці числа пробігають усі остачі за модулем $2009$, тому заповнення правильне.\n\nДалі, $a_{ij}=1$ тоді й лише тоді, коли $j-i\\equiv 1003 \\pmod{2009}$, тобто $j-i=1003$ або $j-i=-1006$. Якщо клітинка лежить на відстані не більше $501$ від центра, то $504\\le i,j\\le 1506$, звідки $|j-i|\\le 1002$. Отже, одиниці в ній немає.\n\nВодночас $a_{503,1506}=1$, і ця клітинка лежить на відстані $502$ від центра. Тому найбільше можливе значення відстані дорівнює $502$.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 502."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/11.md#1",
+      "solution": "The triple $(0,0,0)$ is always a solution, so we need the values of $a$ for which no other solution exists.\n\n**Reduction.** From the first equation, $y=-(x+z)$. Then\n$$xy+yz=y(x+z)=-(x+z)^2.$$\nSo the second equation becomes\n$$-(x+z)^2+axz=0 \\iff x^2+(2-a)xz+z^2=0.$$\nEvery solution $(x,z)$ of this equation gives exactly one solution $(x,-(x+z),z)$ of the system, and vice versa.\n\n**Case $z=0$.** The equation gives $x^2=0$, so $x=0$ and then $y=0$. This is only the trivial solution.\n\n**Case $z\\neq 0$.** Put $t=x/z$. The equation becomes\n$$t^2+(2-a)t+1=0.$$\n- If this has a real root $t_0$, then $(t_0z,\\,-(t_0+1)z,\\,z)$ is a solution for every $z$. That gives infinitely many solutions.\n- If it has no real root, there is no solution with $z\\neq0$.\n\n**Condition.** The quadratic has no real roots exactly when its discriminant is negative:\n$$(2-a)^2-4<0 \\iff |a-2|<2 \\iff 0<a<4.$$\n\n**Boundary check.**\n- For $a=0$ the equation is $(x+z)^2=0$, giving solutions $(x,0,-x)$ for all $x$.\n- For $a=4$ it is $(x-z)^2=0$, giving solutions $(x,-2x,x)$ for all $x$.\n\nBoth boundary values give infinitely many solutions, so they are excluded.\n\nTherefore the system has the unique solution $(0,0,0)$ exactly when $0<a<4$.",
+      "answer": "$a\\in(0;4)$, тобто $0<a<4$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same open interval: (0;4) is just the semicolon notation for (0,4), which is the same as 0<a<4."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#2",
+      "solution": "Let P(S) denote the product of the elements of a subset S. There are C(10,4) = 210 four-element subsets.\n\n1) A symmetry. The set M is exactly the set of divisors of 48, so x \\mapsto 48/x maps M bijectively onto itself. Hence S = \\{a,b,c,d\\} \\mapsto S' = \\{48/a,48/b,48/c,48/d\\} is a bijection (an involution) on the four-element subsets, and P(S') = 48^4/P(S). Therefore P(S) > 48^2 = 2304 if and only if P(S') < 2304. So the number of subsets with product > 2304 equals the number with product < 2304.\n\n2) Comparison with 2009. Since 2009 < 2304:\n- every subset with P \\ge 2304 has P > 2009;\n- every subset with P < 2009 has P < 2304.\nSubsets with P = 2304 exist, for example \\{1,6,8,48\\}. Hence\nN(P>2009) \\ge N(P>2304) + N(P=2304) > N(P>2304) = N(P<2304) \\ge N(P<2009).\nSo subsets with product greater than 2009 are more numerous.\n\n3) Exact counts. Every product has the form 2^a 3^b with b \\le 4. The power of 3 counts the elements chosen from \\{3,6,12,24,48\\}.\n- The number 2009 = 7^2 \\cdot 41 is not of this form, so no subset has product exactly 2009.\n- The only numbers 2^a 3^b in the interval (2009, 2304) are 2048 = 2^{11} and 2187 = 3^7. Neither is attainable: four distinct powers of 2 from M give at most 2^{10}, and b \\le 4.\n- The product 2304 = 2^8 \\cdot 3^2 requires two elements from \\{3,6,12,24,48\\} and two from \\{1,2,4,8,16\\}, with total exponent of 2 equal to 8. Counting the pairs of exponent sums gives 1+1+4+4+4+1+1 = 16 such subsets.\n\nBy the symmetry in step 1, (210-16)/2 = 97 subsets have product < 2304. Since no product lies in [2009, 2304), all 97 of these have product < 2009. The remaining 97 + 16 = 113 subsets have product > 2009.",
+      "answer": "There are more subsets whose product is greater than 2009: 113 such subsets, against 97 with product less than 2009.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer says there are more sets whose product of elements exceeds 2009. The student reaches the same conclusion. The extra counts (113 vs 97) could not be checked without the problem statement, but they are consistent with the conclusion."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#4",
+      "solution": "Note that $x^2+y^2+z^2=2t^2$, so the condition reads $2P(t)+2P(xy+yz+zx)=P(2t^2)$. The zero polynomial clearly satisfies it.\n\n**An infinite family of admissible quadruples.** For an integer $n\\ge 2$ put\n$x=1,\\quad y=n^2,\\quad z=(n+1)^2,\\quad t=n^2+n+1.$\n\n- Since $1<n^2<n^2+n+1<(n+1)^2$, these are pairwise distinct natural numbers.\n- $\\gcd(x,y,z,t)=1$ because $x=1$.\n- $1+n^4+(n+1)^4=2n^4+4n^3+6n^2+4n+2=2(n^2+n+1)^2=2t^2$.\n- $xy+yz+zx=n^2+(n+1)^2+n^2(n+1)^2=n^4+2n^3+3n^2+2n+1=t^2$.\n\nHence the condition gives $2P(t)+2P(t^2)=P(2t^2)$ for the infinitely many values $t=n^2+n+1$. So the polynomial\n$Q(X)=2P(X)+2P(X^2)-P(2X^2)$\nhas infinitely many roots and is identically zero.\n\n**Solving $Q\\equiv 0$.** Let $d=\\deg P$ with leading coefficient $a\\ne 0$.\n\n- If $d\\ge 1$: the term $2P(X)$ has degree $d<2d$, so the coefficient of $X^{2d}$ in $Q$ is $a(2-2^d)$. This must vanish, so $d=1$.\n- But for $P=aX+b$ we get $Q(X)=(2aX+2b)+(2aX^2+2b)-(2aX^2+b)=2aX+3b$. This forces $a=0$, a contradiction.\n- Therefore $P\\equiv c$ is constant. Then $Q=2c+2c-c=3c=0$, so $c=0$.\n\nThus the only polynomial satisfying the condition is the zero polynomial.",
+      "answer": "P(x)\\equiv 0",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer gives three polynomials: P(x)=x, P(x)=0 and P(x)=-2. The student gives only P(x)≡0, so the solutions P(x)=x and P(x)=-2 are missing."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#5",
+      "solution": "Subtract 1 from both sides of each equation. Since $2t^3+t-3=(t-1)(2t^2+2t+3)$ and $t^3-1=(t-1)(t^2+t+1)$, the system becomes\\n$(x-1)a(x)=(y-1)b(y)$, $(y-1)a(y)=(z-1)b(z)$, $(z-1)a(z)=(x-1)b(x)$,\\nwhere $a(t)=t^2+t+1$ and $b(t)=2t^2+2t+3$.\\n\\nFor every real $t$ we have $a(t)=(t+\\tfrac12)^2+\\tfrac34>0$ and $b(t)-a(t)=t^2+t+2=(t+\\tfrac12)^2+\\tfrac74>0$. Hence $b(t)>a(t)>0$.\\n\\nMultiply the three equations and put $P=(x-1)(y-1)(z-1)$:\\n$P\\,a(x)a(y)a(z)=P\\,b(x)b(y)b(z)$, so $P\\,[a(x)a(y)a(z)-b(x)b(y)b(z)]=0$.\\n\\nThe bracket is strictly negative because $0<a(t)<b(t)$. Therefore $P=0$, so one of the variables equals 1.\\n\\nSuppose $x=1$. The first equation gives $(y-1)b(y)=0$. Since $b(y)>0$, we get $y=1$. The second equation then gives $(z-1)b(z)=0$, so $z=1$.\\n\\nIf instead $y=1$, the second equation gives $z=1$ and then the third gives $x=1$. If $z=1$, the third equation gives $x=1$ and then the first gives $y=1$.\\n\\nCheck: $1=2\\cdot1+1-2$ holds, so all three equations are satisfied.\\n\\nThus the only real solution is $x=y=z=1$.",
+      "answer": "$(x,y,z)=(1,1,1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the single solution x=1, y=1, z=1; only the notation differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#6",
+      "solution": "Let k=|m|. As m runs over \\mathbb{Z}, k runs over all nonnegative integers. So the condition is equivalent to f(nk)+f(n(k+2))=2f(n(k+1)) for all n\\in\\mathbb{Z} and all k\\ge 0. This can be rewritten as f(n(k+2))-f(n(k+1))=f(n(k+1))-f(nk).\n\nNecessity. Take n=1. Then f(k+2)-f(k+1)=f(k+1)-f(k) for all k\\ge 0. Hence f(0),f(1),f(2),\\dots is an arithmetic progression, so f(x)=a+bx for x\\ge 0, where a=f(0) and b=f(1)-f(0)\\in\\mathbb{Z}.\n\nTake n=-1. Then f(-k-2)-f(-k-1)=f(-k-1)-f(-k) for all k\\ge 0. Hence f(0),f(-1),f(-2),\\dots is an arithmetic progression, so f(x)=a+cx for x\\le 0, where c=f(0)-f(-1)\\in\\mathbb{Z}.\n\nSufficiency. Let f have this form with arbitrary integers a,b,c; it is integer-valued. Fix n and k\\ge 0. If n\\ge 0, the numbers nk, n(k+1), n(k+2) are all \\ge 0. If n<0, they are all \\le 0. On each half-line f(x)=a+sx with s=b or s=c, and the two formulas agree at x=0. Therefore f(nk)+f(n(k+2))=2a+sn(2k+2)=2(a+sn(k+1))=2f(n(k+1)), so the identity holds. For example, f(x)=|x| works.\n\nHence the solutions are exactly the functions that are affine on x\\ge 0 and on x\\le 0 with a common value a at 0, with independent integer slopes b and c.",
+      "answer": "f(x)=\\begin{cases}a+bx, & x\\ge 0,\\\\ a+cx, & x<0,\\end{cases}\\quad \\text{where } a,b,c\\in\\mathbb{Z} \\text{ are arbitrary}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same family: a piecewise-linear function with one integer constant term and two independent integer slopes, one for positive arguments and one for negative arguments. The letters are relabelled: the student's a corresponds to the reference's b, and the student's b, c correspond to the reference's a, c. At 0 both forms give the constant term, so the families coincide."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#8",
+      "solution": "Treat the cities as vertices and the roads as edges of a simple connected graph $G$ with $n$ vertices and every degree at least $m$. The King needs a path that visits every vertex exactly once, i.e. a Hamiltonian path.\n\n**Lower bound: if $n\\le 2m+1$, a Hamiltonian path exists.**\n\nLet $P=v_1v_2\\dots v_k$ be a longest path, and suppose $k<n$. Then $k\\le 2m$.\n\nBecause $P$ is longest, every neighbour of $v_1$ and of $v_k$ lies on $P$. Define\n- $A=\\{i\\in\\{1,\\dots,k-1\\}: v_1v_{i+1}\\in E\\}$,\n- $B=\\{i\\in\\{1,\\dots,k-1\\}: v_iv_k\\in E\\}$.\n\nThen $|A|=\\deg v_1\\ge m$ and $|B|=\\deg v_k\\ge m$. Both sets lie in a set of $k-1\\le 2m-1$ elements, so they share some index $i$.\n\nThis gives the cycle $v_1v_2\\dots v_i\\,v_kv_{k-1}\\dots v_{i+1}v_1$, which passes through all $k$ vertices of $P$.\n\nSince $G$ is connected and $k<n$, some vertex $w\\notin P$ is adjacent to some vertex $v_j$ of this cycle. Start at $w$, step to $v_j$, and go once around the cycle. This is a path with $k+1$ vertices, contradicting the maximality of $P$. Hence $k=n$, and a Hamiltonian path exists.\n\nTherefore, if the tour is impossible, $n\\ge 2m+2$.\n\n**Example with $2m+2$ cities.**\n\nSplit the cities into a group $X$ of $m$ cities and a group $Y$ of $m+2$ cities. Join every city of $X$ to every city of $Y$, and add no other roads; this is the graph $K_{m,m+2}$.\n- Degrees are $m+2$ in $X$ and $m$ in $Y$, so each is at least $m$.\n- The graph is connected.\n- Any route alternates between $X$ and $Y$, so it visits at most $|X|+1=m+1$ cities of $Y$. Since $m+1<m+2$, no route visits all cities exactly once.\n\n**Conclusion.** The smallest possible number of cities is $2m+2$.",
+      "answer": "$2m+2$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same expression, 2m+2. The extra proof text in the reference does not change the final value."
+      }
+    }
+  ]
+}

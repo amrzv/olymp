@@ -1,0 +1,35 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "\\text{Обидва вирази рівні}",
+      "answer": "[\\boxed{\\sqrt{2008 + \\sqrt{2009}} + \\sqrt{2009 + \\sqrt{2008}} = \\sqrt{2008 + \\sqrt{2008}} + \\sqrt{2009 + \\sqrt{2009}}}]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Урахуватиши обидві сторони, у студенті виписанииkanо значення виразів反 по обидві с)i.e. порядке вирішальності питання не має збалансованого вигляду, це призвести до того, що рівняння вважатиметься не істинним.\n"
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "The natural numbers are the integers whose first power divides $2009 n^2$.",
+      "answer": "\\boxed{1, OCY\\_ALONYM(3, \\, OCY\\_ALONYM(2009))}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer does not solely represent the set containing 1 and 7 as in the reference answer. Instead, it introduces a potentially language-specific term 'OCY_ALONYM' which is unlikely to be part of standard mathematical notation or recognized universally across different mathematical communities. Without clarification that 'OCY_ALONYM' has a defined meaning equivalent to the elements provided in the reference answer, the expression cannot be deemed mathematically equivalent solely based on formatting and potential synonyms."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "title",
+      "answer": "[\text{",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is presented as a set containing an array with a single element 'None', whereas the reference answer is the integer 502. In many mathematical contexts, particularly in programming or formal logic systems where 'None' might signify a null value or absence of data, it would not be equivalent to a specific numeric constant like 502. Without additional context establishing equivalence between these two distinct representations, they are considered mathematically inequivalent."
+      }
+    }
+  ]
+}

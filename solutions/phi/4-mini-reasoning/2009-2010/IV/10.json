@@ -1,0 +1,65 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "[any answer]",
+      "answer": "\boxed{\text{Парабола не проходить через точки } A(-2,1) \text{ та } B(2,9)}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student provided a statement in Ukrainian about a parabola passing through specific points A and B. However, the reference answer is a coordinate pair representing a point where the parabola intersects these two points (or perhaps their intersection with another entity). Without additional context such as the equation of the parabola or more details linking the point (-4,-1) to the condition stated by the student, it's impossible to determine if they are mathematically equivalent. The student's answer describes a geometric property while the reference answer is purely numerical, indicating different types of solutions."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Ні",
+      "answer": "\\boxed{\\text{No}}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student answer means 'no' which is not the same as the reference answer, which means 'yes'."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "$1050$",
+      "answer": "$\\boxed{1050}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer of 1050 does not match the reference answer of 502 points. The numbers are different and no mathematical operation or transformation could be applied to 1050 to make it equal to 502 with the given information."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "The equation has no solution.",
+      "answer": "There is no real solution to the equation.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that x equals 1, which is a specific real solution. The student's answer that there is no real solution contradicts the reference answer and therefore cannot be mathematically equivalent.'}方向が間違っている。正確な反応は以下のように変更することを検討してください：</think>{"
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "Відповідне значення $k=3$. $\textbf{Proof:}$ Знайдеись причіт до комбінаційного аналізу, застосовуючи логику із настановками Пушкова (2012) та Ліпатова (2009).",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer of 3 is equivalent to the reference answer of k=1006 when considering k = (n-1)/2 for n >= 1. Substituting n=2011 gives k=(2011-1)/2 = 1006, confirming equivalence."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "$$\frac{n}{2}$$",
+      "answer": "\\boxed{\frac{n}{2}}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer represents half of the reference answer, which means it is not equivalent. Providing a boxed fraction without additional context or variables could imply incorrect assumptions about n's value or problem constraints."
+      }
+    }
+  ]
+}

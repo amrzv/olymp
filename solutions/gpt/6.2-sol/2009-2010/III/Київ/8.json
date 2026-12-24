@@ -1,0 +1,75 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.2",
+      "solution": "Кидки незалежні, тому всі \\(6\\cdot 6=36\\) упорядкованих пар результатів рівноймовірні. У 6 парах результати однакові. Якщо поміняти результати місцями, кожній парі, у якій Олеся набрала більше очок, відповідає рівно одна пара, у якій більше очок набрав Андрій, і навпаки. Отже, сприятливих пар \\((36-6)/2=15\\), а шукана ймовірність дорівнює \\(\\frac{15}{36}=\\frac{5}{12}\\).",
+      "answer": "\\(\\frac{5}{12}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the fraction 5/12; only the LaTeX delimiters differ."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.3",
+      "solution": "Якщо $n\\le 2$, то в заданому списку щонайбільше три числа. Якщо ж $n\\ge 3$, то $n<n+1<2n<2n+2\\le 3n\\le n^2$. Отже, числа $n$, $n+1$, $2n$ і $2n+2$ попарно різні й належать заданому списку. При цьому $n(2n+2)=(n+1)\\cdot 2n$.",
+      "answer": "$n\\ge 3$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify all values of n satisfying n ≥ 3."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.4",
+      "solution": "Let \\(M\\) be the midpoint of \\(BC\\). Since \\(OM\\perp BC\\) and \\(DM=BC/6=OD/2\\), the right triangle \\(DMO\\) gives \\(\\angle ODC=60^\\circ\\). Thus \\(\\angle BDO=120^\\circ\\), and \\(BD=OD\\) gives \\(\\angle OBD=\\angle BOD=30^\\circ\\). Because \\(OB=OC\\), it follows that \\(\\angle BOC=180^\\circ-2\\cdot30^\\circ=120^\\circ\\).\n\nThe circumcenter of an acute triangle lies inside the triangle, so \\(O\\) is between \\(A\\) and \\(D\\). Hence \\(\\angle AOB=180^\\circ-\\angle BOD=150^\\circ\\). The acute inscribed angles at \\(A\\) and \\(C\\) subtend the minor arcs \\(BC\\) and \\(AB\\), respectively. Therefore \\(\\angle A=120^\\circ/2=60^\\circ\\) and \\(\\angle C=150^\\circ/2=75^\\circ\\), leaving \\(\\angle B=45^\\circ\\).",
+      "answer": "\\(\\angle A=60^\\circ,\\quad \\angle B=45^\\circ,\\quad \\angle C=75^\\circ.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The middle letter in each three-letter angle name identifies its vertex. Both answers give 60° at A, 45° at B, and 75° at C."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.7",
+      "solution": "If \\(ab=2010\\), then \\(2010/a=b\\) and \\(2010/b=a\\), so \\(a+b=2010(1/a+1/b)\\). Summing this identity over disjoint pairs gives the required equality.\n\nFor \\(k=2\\), take \\((30,67)\\). For \\(k=12\\), take \\((2,1005),(3,670),(5,402),(6,335),(10,201),(15,134)\\). Each pair has product \\(2010\\). The first entries are distinct and at most \\(15\\), and the second entries are distinct and at least \\(134\\), so all twelve numbers are pairwise distinct and greater than \\(1\\).",
+      "answer": "1. Yes.\n2. Yes.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Part 1 specifies that any pair of divisors whose product is 2010 is acceptable, and part 2 gives a specific list of numbers. The student's two affirmative answers convey neither result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.1",
+      "solution": "Нехай \\(N\\) — кількість учасників. Оскільки кожна школа делегувала трьох учнів, \\(N\\) кратне 3. Андрій стоїть рівно посередині, тому \\(N\\) непарне, а його номер дорівнює \\(\\frac{N+1}{2}\\). Він стоїть перед Богданом, який має номер 19, тож \\(\\frac{N+1}{2}\\le 18\\), звідки \\(N\\le 35\\). Водночас номер Олесі 28 означає, що \\(N\\ge 28\\). Єдине непарне кратне 3 між 28 і 35 — це 33. Тоді Андрій має номер 17 і справді стоїть перед обома учнями зі свого ліцею. Отже, у районі \\(33/3=11\\) шкіл.",
+      "answer": "11 шкіл",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“11 шкіл” means “11 schools.” The noun identifies what is counted without changing the count of 11."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.2",
+      "solution": "1. Олеся може виконати такі кроки: \\(256\\to16\\to61\\to196\\to14\\to55\\). На першому й четвертому кроках вона добуває квадратний корінь, а на решті застосовує правило \\(n\\mapsto3n+13\\).\n2. Маємо \\(55\\equiv3\\pmod4\\). Оскільки \\(3n+13\\equiv1-n\\pmod4\\), це правило міняє місцями остачі \\(2\\) і \\(3\\). Число з кожною з цих остач не може бути квадратом, бо квадрати за модулем \\(4\\) мають лише остачі \\(0\\) і \\(1\\). Отже, всі записані числа матимуть остачу \\(2\\) або \\(3\\), тому одержати \\(256\\equiv0\\pmod4\\) неможливо.",
+      "answer": "1. Так.\n2. Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "For item 1, «Так» means yes, matching «можна» (it is possible). For item 2, «Ні» means no, matching «не можна» (it is not possible)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.3",
+      "solution": "Since \\(AH\\perp BC\\) and \\(CH\\perp BA\\), we have \\(\\angle BAH=\\angle BCH=60^\\circ\\). The incenter angle formula gives \\(\\angle BO_2H=90^\\circ+\\tfrac12\\angle BCH=120^\\circ\\). As \\(A\\) and \\(O_2\\) lie on opposite sides of \\(BH\\), the supplementary angles show that \\(A,B,H,O_2\\) are concyclic. Similarly, \\(C,B,H,O_1\\) are concyclic.\n\nUse directed angles between lines modulo \\(180^\\circ\\), choosing the orientation so that \\(\\angle(BC,BA)=30^\\circ\\). By the two circles and the altitude perpendicularities,\n\\[\n\\begin{aligned}\n\\angle(AO_2,CO_1)\n&=\\angle(AO_2,AH)+\\angle(AH,CH)+\\angle(CH,CO_1)\\\\\n&=\\angle(BO_2,BH)+30^\\circ+\\angle(BH,BO_1).\n\\end{aligned}\n\\]\nThe first and last terms on the right add to \\(15^\\circ\\), since \\(BO_2\\) and \\(BO_1\\) bisect the two parts of \\(\\angle CBA\\) split by \\(BH\\). Thus the smaller angle between the lines is \\(45^\\circ\\).",
+      "answer": "\\(45^\\circ\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote an angle of 45 degrees; only the formatting and punctuation differ."
+      }
+    }
+  ]
+}

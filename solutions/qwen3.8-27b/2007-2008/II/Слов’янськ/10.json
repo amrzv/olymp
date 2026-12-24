@@ -1,0 +1,35 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "Якщо k=1, то квадратний член зникає, і рівняння стає лінійним: 5x+8=0, тому воно має рівно один корінь. Якщо k ≠ 1, то рівняння квадратне. Квадратне рівняння має рівно один корінь тоді й лише тоді, коли його дискримінант дорівнює нулю. Обчислимо дискримінант: D=(k+4)^2-4(k-1)(k+7)=k^2+8k+16-4(k^2+6k-7)=-3k^2-16k+44. Покладемо D=0: -3k^2-16k+44=0, тобто 3k^2+16k-44=0. Розв'язок: k=(-16±28)/6, звідки k=2 або k=-22/3. Обидва ці значення не дорівнюють 1, тому вони дають квадратне рівняння з подвійним коренем. Отже, шукані значення: k=1, k=2, k=-22/3.",
+      "answer": "k \\in \\left\\{ -\\frac{22}{3}, 1, 2 \\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer contains the term 2m, while the student's answer contains 2. These are not mathematically equivalent unless m = 1, which is not stated."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "Область визначення: x^2 - x \\ge 0, тобто x(x-1) \\ge 0, отже x \\in (-\\infty,0] \\cup [1,\\infty). На цій області \\sqrt{x^2-x} \\ge 0. Якщо \\sqrt{x^2-x} > 0, то нерівність еквівалентна x^2 - x - 2 \\ge 0, тобто (x+1)(x-2) \\ge 0, звідки x \\le -1 або x \\ge 2. Перетинання з областю визначення дає (-\\infty,-1] \\cup [2,\\infty). Окрім того, при x=0 і x=1 корінь дорівнює 0, тому весь вираз дорівнює 0; ці точки також є розв'язками. Отже, розв'язок: (-\\infty,-1] \\cup \\{0,1\\} \\cup [2,\\infty).",
+      "answer": "(-\\infty,-1] \\cup \\{0,1\\} \\cup [2,\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference includes all real numbers x \\le 1, while the student's set omits numbers in (-1,0) such as -0.5, so the sets are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "Маємо x+y+z=3 та x^2+y^2+z^2=3. Обчислимо\n(x-1)^2+(y-1)^2+(z-1)^2 = x^2+y^2+z^2 - 2(x+y+z) + 3 = 3 - 2\\cdot 3 + 3 = 0.\nДля дійсних чисел сума квадратів дорівнює нулю тоді і лише тоді, коли кожен квадрат дорівнює нулю. Тому x-1=0, y-1=0, z-1=0, отже x=y=z=1.",
+      "answer": "(1, 1, 1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives x = 1, y = 1, z = 1, which is the same ordered triple as the student's (1, 1, 1)."
+      }
+    }
+  ]
+}

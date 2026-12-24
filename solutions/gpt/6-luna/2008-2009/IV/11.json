@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/11.md#1",
+      "solution": "From the first equation, set \\(z=-x-y\\). The second equation then becomes\n\\[\ny^2+a xy+a x^2=0.\n\\]\nIf \\(x=0\\), this forces \\(y=0\\), and hence \\(z=0\\). For \\(x\\ne0\\), divide by \\(x^2\\) and let \\(t=y/x\\). A nonzero solution exists exactly when \\(t^2+at+a=0\\) has a real root, which occurs when its discriminant \\(a^2-4a=a(a-4)\\) is nonnegative. Thus the origin is the unique solution precisely when \\(a(a-4)<0\\).",
+      "answer": "\\(0<a<4\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a is strictly between 0 and 4."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#2",
+      "solution": "Усі елементи \\(M\\) мають лише прості дільники \\(2\\) і \\(3\\), тоді як \\(2009=7^2\\cdot41\\), тож рівності добутку \\(2009\\) не буває. Усього є \\(\\binom{10}{4}=210\\) підмножин.\n\nНехай \\(x\\) — найбільший елемент підмножини, \\(y\\) — найбільший із трьох інших, а \\(a<b<y\\) — два решта. Умова добутку \\(>2009\\) набуває вигляду \\(ab>2009/(xy)\\). Перебір пар \\(a,b\\in M\\), менших за \\(y\\), дає такі ненульові кількості допустимих пар: для \\(x=12\\) — \\(1\\) при \\(y=8\\); для \\(x=16\\) — \\(8\\) при \\(y=12\\) і \\(2\\) при \\(y=8\\); для \\(x=24\\) — \\(18,10,4\\) при \\(y=16,12,8\\) відповідно; для \\(x=48\\) — \\(28,20,13,7,2\\) при \\(y=24,16,12,8,6\\) відповідно. Якщо \\(x\\le8\\), добуток не перевищує \\(8\\cdot6\\cdot4\\cdot3=576\\).\n\nОтже, підмножин із добутком більшим за \\(2009\\) є \\(1+10+32+70=113\\), а з меншим — \\(210-113=97\\).",
+      "answer": "Більше підмножин із добутком більшим за \\(2009\\): \\(113\\) проти \\(97\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that there are more subsets whose elements have product greater than 2009. The student adds counts (113 versus 97), which support the same conclusion."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#4",
+      "solution": "Let \\(S=\\{(u,v,w)\\in\\mathbb R^3:u^2+v^2+w^2=2\\}\\). If a rational point \\(p=(u,v,w)\\in S\\) has positive, pairwise distinct coordinates, none equal to \\(1\\), then admissible rational points of \\(S\\) approach it. Indeed, put \\(h=(v,-u,0)\\); for positive rational \\(\\varepsilon\\), set \\(V=h+\\varepsilon p\\) and \\(r_\\varepsilon=p-\\frac{2(p\\cdot V)}{V\\cdot V}V\\). Since \\(h\\cdot p=0\\) and \\(p\\cdot p=2\\), direct calculation gives \\(r_\\varepsilon\\cdot r_\\varepsilon=2\\). Also \\(p\\cdot V=2\\varepsilon\\), so \\(r_\\varepsilon\\ne p\\), while \\(r_\\varepsilon\\to p\\). For small enough \\(\\varepsilon\\), all the strict inequalities are preserved. Clearing denominators of each such rational point and dividing by the gcd gives a primitive tuple \\((x,y,z,t)\\) with \\((x/t,y/t,z/t)=r_\\varepsilon\\). Infinitely many distinct points yield tuples with unbounded \\(t\\), so we can take a sequence with \\(t\\to\\infty\\).\n\nUse this for \\(p_1=(3/7,5/7,8/7)\\) and \\(p_2=(4/9,5/9,11/9)\\), which correspond to the admissible primitive tuples \\((3,5,8,7)\\) and \\((4,5,11,9)\\). For a sequence approaching \\(p=(u,v,w)\\), write \\(s=xy+yz+zx\\). Then \\(s/t^2\\to q(p)=uv+vw+wu\\). In particular, \\(q(p_1)=79/49\\) and \\(q(p_2)=119/81\\), which are distinct.\n\nSuppose \\(P\\) is nonzero of degree \\(d\\ge1\\), with leading coefficient \\(a\\). The condition and \\(x^2+y^2+z^2=2t^2\\) give \\(2P(t)+2P(s)=P(2t^2)\\). Along either sequence, divide by \\(t^{2d}\\) and take the limit. Since \\(P(t)/t^{2d}\\to0\\), this yields \\(2a q(p)^d=a2^d\\), hence \\(q(p)^d=2^{d-1}\\). This cannot hold for both distinct positive values \\(q(p_1)\\) and \\(q(p_2)\\). Thus no nonzero polynomial of positive degree works.\n\nIf \\(P\\equiv c\\) is constant, the valid tuple \\((3,5,8,7)\\) gives \\(4c=c\\), so \\(c=0\\). The zero polynomial satisfies the condition.",
+      "answer": "\\(P(x)\\equiv 0\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives three solutions, P(x)=x, P(x)=0, and P(x)=-2. The student's answer gives only P(x)≡0, omitting two valid solutions."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#5",
+      "solution": "Subtracting consecutive equations gives\n\\[\n\\begin{aligned}\nx^3-y^3&=\\bigl(2(y^2+yz+z^2)+1\\bigr)(y-z),\\\\\ny^3-z^3&=\\bigl(2(z^2+zx+x^2)+1\\bigr)(z-x),\\\\\nz^3-x^3&=\\bigl(2(x^2+xy+y^2)+1\\bigr)(x-y).\n\\end{aligned}\n\\]\nEach factor in parentheses is positive. Since the cube function is strictly increasing, these identities imply that \\(x-y\\), \\(y-z\\), and \\(z-x\\) all have the same sign. Their sum is zero, so all three are zero. Thus \\(x=y=z=t\\). Substitution yields \\((t-1)(t^2+t+2)=0\\); the quadratic is positive for real \\(t\\), hence \\(t=1\\).",
+      "answer": "\\((x,y,z)=(1,1,1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x, y, and z are all equal to 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#6",
+      "solution": "Let $k=|m|$. Since $k$ can be any nonnegative integer, for each fixed $n\\in\\mathbb Z$ the sequence $a_k=f(nk)$ satisfies $a_k+a_{k+2}=2a_{k+1}$ for all $k\\ge0$. Its consecutive differences are constant, so $f(nk)=f(0)+k(f(n)-f(0))$. Taking $n=1$ and $n=-1$ determines $f$ on the nonnegative and nonpositive integers, respectively. Thus, with $A=f(0)$, $a=f(1)-A$, and $b=f(-1)-A$, we obtain the stated form. Conversely, for such a function, $f(nk)=A+k(f(n)-A)$ for every $n\\in\\mathbb Z$ and $k\\ge0$, so the required equation holds.",
+      "answer": "\\(f(x)=\\begin{cases}A+a x,&x\\ge0,\\\\ A+b|x|,&x\\le0,\\end{cases}\\quad A,a,b\\in\\mathbb Z.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The formulas agree on nonzero integers after relabeling the parameters, but the reference specifies positive and negative integers and does not define the value at 0, while the student includes 0 and assigns it the value A."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#8",
+      "solution": "Нехай система доріг — зв’язний простий граф \\(G\\) на \\(n\\) вершинах, причому \\(\\delta(G)\\ge m\\). Покажемо, що за \\(n\\le 2m+1\\) у ньому обов’язково є шлях, який проходить через усі вершини.\n\nВізьмемо найдовший шлях \\(P=v_1\\ldots v_k\\). Припустімо, що \\(k<n\\). Через зв’язність є ребро від вершини поза \\(P\\) до вершини на \\(P\\), тоді як зовнішня вершина не може бути суміжною з \\(v_1\\) чи \\(v_k\\), бо шлях можна було б подовжити. Якщо \\(v_1v_k\\) — ребро, то воно замикає \\(P\\) у цикл. Інакше визначимо\n\\[\nA=\\{i\\in\\{1,\\ldots,k-1\\}:v_1v_{i+1}\\in E(G)\\},\\qquad\nB=\\{i\\in\\{1,\\ldots,k-1\\}:v_iv_k\\in E(G)\\}.\n\\]\nУсі сусіди кінців шляху лежать на \\(P\\), тому \\(|A|+|B|=d(v_1)+d(v_k)\\ge 2m\\ge n-1\\ge k\\). Оскільки обидві множини містяться в множині з \\(k-1\\) індексів, вони перетинаються. Для \\(i\\in A\\cap B\\) ребра шляху разом із ребрами \\(v_1v_{i+1}\\) та \\(v_iv_k\\) утворюють цикл через усі вершини \\(P\\). В обох випадках зовнішнє ребро до цього циклу дає шлях через зовнішню вершину та всі вершини \\(P\\), що суперечить максимальності \\(P\\). Отже, \\(k=n\\), і граф має потрібний шлях. Тому для графа без такого шляху необхідно \\(n\\ge 2m+2\\).\n\nМежа досягається на повному двочастковому графі \\(K_{m,m+2}\\). Він зв’язний, має \\(2m+2\\) вершин і мінімальний степінь \\(m\\). Будь-який шлях у двочастковому графі чергує частки, тож кількості вершин із них відрізняються не більш ніж на \\(1\\); у \\(K_{m,m+2}\\) різниця дорівнює \\(2\\), отже пройти всі вершини одним шляхом неможливо.",
+      "answer": "\\(2m+2\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same value, 2m+2."
+      }
+    }
+  ]
+}

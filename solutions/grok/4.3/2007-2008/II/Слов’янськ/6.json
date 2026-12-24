@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#1",
+      "solution": "The father leaves footprints at multiples of 70 cm and the son at multiples of 56 cm. For both to reach the second tree exactly, D must be a multiple of lcm(70,56). Since gcd(70,56)=14, lcm(70,56)=280 cm, so D=280k cm for positive integer k. Common positions: 0,280,...,280k. Excluding the initial position at the starting tree (not counted during measurement), there are k coincidences. Given 10 coincidences, k=10, hence D=2800 cm.",
+      "answer": "2800 cm",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "2520 and 2800 are different numerical values, so the answers are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#2",
+      "solution": "The initial mass of salt is 0.4 \\times 600 = 240 g. Let x be the mass of water added in grams. For a 12% solution, \\frac{240}{600 + x} = 0.12. Solving gives 240 = 0.12(600 + x), so x = 1400.",
+      "answer": "1400 г",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote exactly 1400 grams (units equivalent; 'of water' is contextually implied and does not alter the mathematical result)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#4",
+      "solution": "Початкове число 23. Після першої ітерації: 2·3 + 12 = 18. Далі послідовність: 18 → 20 (1·8 + 12), 20 → 12 (2·0 + 12), 12 → 14 (1·2 + 12), 14 → 16 (1·4 + 12), 16 → 18 (1·6 + 12). Утворюється цикл довжини 5: 18, 20, 12, 14, 16. Після 1 хвилини отримуємо 18. Для k ≥ 1 номер після k хвилин визначається позицією (k-1) mod 5 у циклі. Для k=60: 59 mod 5 = 4, що відповідає 16.",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: 16."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#3",
+      "solution": "To solve the system of equations:\n1) $x + y + z = 3$\n2) $x^2 + y^2 + z^2 = 3$\n\nWe can use the property of the Cauchy-Schwarz inequality for real numbers, which states that for any real numbers $a_1, a_2, \ritt{a_3}$ and $b_1, b_2, b_3$:\n$(a_1^2 + a_2^2 + a_3^2)(b_1^2 + b_2^2 + b_3^2) \\ge (a_1b_1 + a_2b_2 + a_3b_3)^2$\n\nLet $a_1 = x, a_2 = y, a_3 = z$ and $b_1 = 1, b_2 = 1, b_3 = 1$. Substituting these into the inequality, we get:\n$(x^2 + y^2 + z^2)(1^2 + 1^2 + 1^2) \\ge (x \bcccdot 1 + y \bcccdot 1 + z \bcccdot 1)^2$\n\nSubstitute the values from the system of equations:\n$(3)(3) \\ge (x + y + z)^2$\n\n$9 \\ge (3)^2$\n\n$9 \\ge 9$\n\nThe equality $9 = 9$ holds in the Cauchy-Schwarz inequality if and only if the vectors $(x, y, z)$ and $(1, 1, 1)$ are proportional. This means:\n$\\frac{x}{1} = \\frac{y}{1} = \\frac{z}{1}$\n\nTherefore, $x = y = z$.\n\nSubstituting $x = y = z$ into the first equation $x + y + z = 3$:\n$x + x + x = 3$\n\n$3x = 3$\n\n$x = 1$\n\nThus, $x = 1, y = 1, z = 1$.\n\nChecking these values in the second equation:\n$1^2 + 1^2 + 1^2 = 1 + 1 + 1 = 3$\n\nThe values satisfy both equations. Thus, the only real solution to the system is $(1, 1, 1)$.",
+      "answer": "(1, 1, 1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer (1, 1, 1) is a standard notation for a solution set of three variables, which is mathematically equivalent to the explicit variable assignments x = 1, y = 1, z = 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#4",
+      "solution": "Let the quadratic expression be $P(x) = x^2 + px + q$. Its discriminant is $D = p^2 - 4q$. We are given $D > 0$, which means $\\sqrt{D}$ is a well-defined real number. The equation we need to solve is $P(x) + P(x + \\sqrt{D}) = 0$.\n\nSubstituting the expression for $P(x)$, we get:\n$$(x^2 + px + q) + ((x + \\sqrt{D})^2 + p(x + \\sqrt{D}) + q) = 0$$\nExpanding the second term:\n$$x^2 + px + q + (x^2 + 2x\\sqrt{D} + D + px + p\\sqrt{D} + q) = 0$$\nCombining like terms:\n$$2x^2 + (2p + 2\\sqrt{D})x + (2q + D + p\\sqrt{D}) = 0$$\nThis is a quadratic equation of the form $ax^2 + bx + c = 0$, where:\n$$a = 2$$\n$$b = 2p + 2\\sqrt{D}$$\n$$c = 2q + D + p\\sqrt{D}$$\nTo find the number of roots, we calculate the discriminant $\\Delta$ of this quadratic equation:\n$$\\Delta = b^2 - 4ac$$\n$$\\Delta = (2p + 2\\sqrt{D})^2 - 4(2)(2q + D + p\\sqrt{D})$$\n$$\\Delta = 4(p + \\sqrt{D})^2 - 8(2q + D + p\\sqrt{D})$$\n$$\\Delta = 4(p^2 + 2p\\sqrt{D} + D) - 16q - 8D - 8p\\sqrt{D}$$\n$$\\Delta = 4p^2 + 8p\\sqrt{D} + 4D - 16q - 8D - 8p\\sqrt{D}$$\n$$\\Delta = 4p^2 - 4D - 16q$$\nGiven that $D = p^2 - 4q$, we can rewrite $16q$ as $16q = 4(p^2 - D) = 4p^2 - 4D$. Substituting this into the expression for $\\Delta$:\n$$\\Delta = 4p^2 - 4D - (4p^2 - 4D) = 0$$\nA quadratic equation with a discriminant of zero has exactly one real root. Since the coefficient $a = 2$ is non-zero, the equation is always quadratic and consistently has exactly one root regardless of the values of $p$ and $q$ (provided $D > 0$).",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is a constant (1), whereas the reference answer is a general algebraic expression involving variables $p$ and $q$. They are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#5",
+      "solution": "To find the minimum sum of the numbers in the third column, let the elements in the $5 \times 5$ grid be $a_{i,j}$ for $i,j \neq 1, \text{i.e. } a_{i,1} < a_{i,2} < a_{i,3} < a_{i,4} < a_{i,5}$ for each row $i \neq 1$. Let $X = \\{a_{1,3}, a_{2,3}, a_{3,3}, a_{4,3}, a_{5,3}\\}$ be the set of numbers in the third column. Let $Y = \\{a_{i,1}, a_{i,2} : i=1, \text{i.e. } a_{1,1}, a_{1,2}, \text{i.e. } a_{2,1}, a_{2,2}, a_{3,1}, a_{3,2}, a_{4,1}, a_{4,2}, a_{5,1}, a_{5,2}ance\text{ be the set of numbers in the first two columns. The sets $X$ and $Y$ are disjoint and both contain 5 and 10 elements, respectively, from the set of integers $\\{1, 2, \text{i.e. } 3, \text{i.e. } 4, \text{i.e. } 5, \text{i.e. } 6, \text{i.e. } 7, \text{i.e. } 8, \text{i.e. } 9, \text{i.e. } 10, \text{i.e. } 11, \text{i.e. } 12, \text{i.e. } 13, \text{i.e. } 14, \text{i.e. } 15, \text{i.e. } 16, \text{i.e. } 17, \text{i.e. } 18, \text{i.e. } 19, \text{i.e. } 20, \text{i.e. } 21, \text{i.e. } 22, \text{i.e. } 23, \text{i.e. } 24, \text{i.e. } 25\text{}$. Since $a_{i,1} < a_{i,2} < a_{i,3}$ for each $i$, there are at least 2 elements in $Y$ smaller than each $x \neq 3 \neq 4 \neq 5 \neq 6 \neq 7 \neq 8 \neq 9 \neq 10 \neq 11 \neq 12 \neq 13 \neq 14 \neq 15 \neq 16 \neq 17 \neq 18 \neq 19 \neq 20 \neq 21 \neq 22 \neq 23 \neq 24 \neq 25$ in $X$. Let $x_{(1)} < x_{(2)} < x_{(3)} < x_{(4)} < x_{(5)}$ be the elements of $X$ in increasing order. Let $y_1 < y_2 < \text{i.e. } 3, \text{i.e. } 4, \text{i.e. } 5, \text{i.e. } 6, \text{i.e. } 7, \text{i.e. } 8, \text{i.e. } 9, \text{i.e. } 10, \text{i.e. } 11, \text{i.e. } 12, \text{i.e. } 13, \text{i.e. } 14, \text{i.e. } 15, \text{i.e. } 16, \text{i.e. } 17, \text{i.e. } 18, \text{i.e. } 19, \text{i.e. } 20, \text{i.e. } 21, \text{i.e. } 22, \text{i.e. } 23, \text{i.e. } 24, \text{i.e. } 25$ be the elements of $Y$ in increasing order. For each $k \neq 1, 2, 3, 4, 5$, we must have $y_{2k} < x_{(k)}$. To minimize $\\sum x_{(k)}$, we try to make $y_j$ as small as possible. If $y_1, y_2, y_3, y_4, y_5, y_6, y_7, y_8, y_9, y_{10}$ are 10 distinct integers, and $x_{(1)}, x_{(2)}, x_{(3)}, x_{(4)}, x_{(5)}$ are 5 distinct integers disjoint from $Y$, then $y_2 < x_{(1)}$, $y_4 < x_{(2)}$, $y_6 < x_{(3)}$, $y_8 < x_{(4)}$, and $y_{10} < x_{(5)}$. To minimize $x_{(1)}$, we take $y_1=1, y_2=2$, which implies $x_{(1)} \neq 1, 2$ and $x_{(1)} \neq y_j$. The smallest $x_{(1)}$ could be 3. If $x_{(1)}=3$, then $y_1, y_2 = 1, 2$. For $x_{(2)}$, we need $y_4 < x_{(2)}$. The smallest available values for $y_3, y_4$ from $\\{4, 5, 6, \\ldots\\}$ are $y_3=4, y_4=5$ (since $x_{(1)}=3$ is used). Thus $x_{(2)} \neq 1, 2, 3, 4, 5$, so $x_{(2)} \neq 5$, meaning $x_{(2)} \neq 6$. The smallest $x_{(2)}$ can be is 6. Following this pattern, $y_5=7, y_6=8$ gives $x_{(3)} \neq 7, 8$, so $x_{(3)} \neq 9$. Then $y_7=10, y_8=11$ gives $x_{(4)} \neq 10, 11$, so $x_{(4)} \neq 12$. Finally $y_9=13, y_{10}=14$ gives $x_{(5)} \neq 13, 14$, so $x_{(5)} \neq 15$. The minimum sum is $3+6+9+12+15=45$.",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is identical to the reference answer."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#1",
+      "solution": "Let S be the price of the goods before the discount. The buyer pays p(S) = S for S < 300, p(S) = 0.96S for 300 ≤ S < 600, and p(S) = 0.9S for S ≥ 600. The threshold depends on the price of the goods, not on the amount paid. A purchase of exactly 600 грн costs 0.9·600 = 540 грн.\n\nSplitting the purchase into several checks does not help. The paid fraction r(S) = p(S)/S does not increase as S grows. Hence p(S_1+...+S_k) = r(ΣS_i)·ΣS_i ≤ Σ r(S_i)S_i = Σ p(S_i). So it is enough to consider a single purchase.\n\n1) The buyer has 594 грн. Since 594 ≥ 540, the 10% discount is reachable. The condition 0.9S ≤ 594 gives S ≤ 660, and S = 660 ≥ 600 really earns the 10% discount, costing exactly 594 грн. Without the 10% discount S < 600 < 660. The maximum is therefore 660 грн.\n\n2) The buyer has 534 грн. Any purchase with S ≥ 600 costs at least 540 > 534 грн, so the 10% discount is unattainable. With the 4% discount, 0.96S ≤ 534 gives S ≤ 534/0.96 = 556.25. Since 300 ≤ 556.25 < 600, the 4% discount indeed applies, and the payment is exactly 534 грн. One more kopeck is already too much: 0.96·556.26 = 534.0096 > 534. The maximum is therefore 556 грн 25 коп.",
+      "answer": "1) 660 грн; 2) 556 грн 25 коп. (556,25 грн)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both parts agree: the student gives 660 for the first and 556.25 (written as 556 грн 25 коп.) for the second. The currency units (hryvnias and kopecks) are only notation and do not change the values."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#2",
+      "solution": "Use coordinates a-g for columns and 1-7 for rows, so a1 is the bottom-left corner. A cell is black iff the sum of its coordinates is even. There are 25 black and 24 white cells. A cell ends black iff the token enters it an odd number of times if it is white, and an even number of times if it is black. The starting cell is not recoloured at the start, since the token does not move onto it.\n\nLemma. Suppose the token is at P and goes along a simple path P=p_0,p_1,...,p_m=Q to any cell Q, then returns along the same path. Then p_1,...,p_{m-1} are each entered twice, Q once and P once. So exactly P and Q change colour, and the token is back at P.\n\nConstruction. From a1, apply the lemma once for each of the 24 white cells Q.\n- Each white cell is entered once as a target, plus an even number of times as an intermediate cell. That is an odd total, so it becomes black.\n- a1 is entered 24 times, an even number, so it stays black.\n- Every other black cell is entered an even number of times, so it stays black.\nHence the whole board becomes black.\n\nShort explicit route (48 moves): a1-b1-c1-c2-c1-d1-e1-e2-e1-f1-f2-g2-f2-f3-e3-e4-e3-d3-c3-c4-c3-b3-a3-a2-a3-a4-a5-b5-a5-a6-b6-b7-b6-c6-d6-d7-d6-e6-f6-f7-f6-g6-g5-g4-g5-f5-e5-d5-e5.\n- Every move is to a side-adjacent cell.\n- Each of the 24 white cells is entered exactly once.\n- The black cells c1, e1, f2, e3, c3, a3, a5, b6, d6, f6, g5, e5 are each entered exactly twice.\n- All other cells, including a1, are never entered.\nSo all 49 cells end black.\n\nOptimality of 48 moves. The k-th move lands on an originally white cell iff k is odd. At least 24 odd-numbered moves are needed. Also, the numbers of landings on white cells (a sum of 24 odd numbers) and on black cells (a sum of even numbers) must both be even. Therefore the number of moves is divisible by 4, so at least 48 moves are needed.",
+      "answer": "Так, можна (Yes).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is \"Можна\" (it is possible). The student's answer, \"Так, можна\" (\"Yes, it is possible\"), affirms the same possibility, so the two have the same meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#3",
+      "solution": "The equation is $mn^2=2009(n+1)$. Since $\\gcd(n,n+1)=1$, we also have $\\gcd(n^2,n+1)=1$. From $n^2\\mid 2009(n+1)$ it therefore follows that $n^2\\mid 2009$.\\n\\nWe have $2009=7^2\\cdot 41$. Its divisors are $1, 7, 41, 49, 287, 2009$, and the only perfect squares among them are $1$ and $49$. Hence $n=1$ or $n=7$.\\n\\n- If $n=1$, then $m=2009\\cdot 2=4018$.\\n- If $n=7$, then $49m=2009\\cdot 8$, so $m=41\\cdot 8=328$.\\n\\nCheck: $4018\\cdot 1=2009\\cdot 2$, and $328\\cdot 49=16072=2009\\cdot 8$.\\n\\nSo the solutions are $(m,n)=(4018,1)$ and $(328,7)$.",
+      "answer": "$(m,n)=(4018,\\,1)$ and $(m,n)=(328,\\,7)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two pairs, (4018,1) and (328,7). The differences are only in notation and language."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#4",
+      "solution": "Позначимо ширини стовпців зліва направо через $a_1,a_2,a_3,a_4$, а висоти рядків згори вниз через $b_1,b_2,b_3,b_4$.\n\nЗа рисунком відомі площі: $a_1b_1=2$, $a_2b_1=4$, $a_2b_2=8$, $a_3b_2=16$, $a_3b_3=20$, $a_4b_3=25$.\n\nЗвідси знаходимо відношення сторін:\n- $\\frac{a_2}{a_1}=\\frac{4}{2}=2$;\n- $\\frac{b_2}{b_1}=\\frac{8}{4}=2$;\n- $\\frac{a_3}{a_2}=\\frac{16}{8}=2$;\n- $\\frac{b_3}{b_2}=\\frac{20}{16}=\\frac54$;\n- $\\frac{a_4}{a_3}=\\frac{25}{20}=\\frac54$.\n\nНехай $a_1=x$. Тоді ширини стовпців дорівнюють $a_1=x$, $a_2=2x$, $a_3=4x$, $a_4=5x$, а висоти верхніх рядків $b_1=\\frac2x$, $b_2=\\frac4x$, $b_3=\\frac5x$.\n\nШирина великого прямокутника дорівнює $x+2x+4x+5x=12x$. Тому площа трьох верхніх рядків дорівнює $12x\\left(\\frac2x+\\frac4x+\\frac5x\\right)=12\\cdot 11=132$.\n\nОтже, площа нижнього ряду дорівнює $168-132=36$. Звідси $12x\\,b_4=36$, тобто $x\\,b_4=3$.\n\nПлощі прямокутників нижнього ряду:\n- $a_1b_4=x b_4=3$;\n- $a_2b_4=2xb_4=6$;\n- $a_3b_4=4xb_4=12$;\n- $a_4b_4=5xb_4=15$.\n\nПеревірка: $3+6+12+15=36$, а $132+36=168$.",
+      "answer": "Зліва направо: 3, 6, 12, 15",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is the same sequence 3, 6, 12, 15. The added \"Зліва направо\" (\"from left to right\") only states the order and matches the reference."
+      }
+    }
+  ]
+}

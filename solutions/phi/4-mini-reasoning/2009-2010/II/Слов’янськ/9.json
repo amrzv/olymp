@@ -1,0 +1,45 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "12\biggl(\tan \frac{\tau}{8}\biggr)^2",
+      "answer": "12\\sqrt{2}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is 12 times the square of incorrect value of $\frac{5}{\rho}$ which can be calculated using reference answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "-3, 0, 1, 1, 3/2",
+      "answer": "[\boxed{-3}, \boxed{0}, \\boxed{1}, \\boxed{\frac{3}{2}}]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer does not match the reference answer. The third value is 1 in the reference, but it is 3/2 (or 1.5) for the student. Two other values are different."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "[\boxed{1}, \boxed{\frac{-1 - i \\/ 2 \\\text{Піб}}}, \boxed{\frac{-1 + i \\/ 2 \\\text{пиб}}}, \\boxed{\frac{-1 + \\/ 2i \\\text{п}}, (-1 - 2i)}]",
+      "answer": "[\boxed{1}, \boxed{\frac{-1 + \\/ ivi}{2}}, \boxed{\frac{-1 - \\/ iv}{2}}, \boxed{\frac{-1 \\/ 2 \\\text{i} + 1}{2}}, \boxed{\frac{-1 \\/ 2 \\\text{i} - 1}{2}}]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer includes five roots, whereas the reference is a polynomial set to zero. The boxed answers include complex numbers suggesting solutions to an equation, while the reference shows factors of a polynomial expression."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "60^\text{o}",
+      "answer": "60 ^\bullet{}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer of '60 ◯' is incomplete and does not specify which angle or the value to which it should correspond. The reference answer provides a specific angle measurement for angle ACB. Additionally, the symbol '◯' might be interpreted as a placeholder or ambiguous notation rather than a defined mathematical term, further contributing to the discrepancy between the two answers."
+      }
+    }
+  ]
+}

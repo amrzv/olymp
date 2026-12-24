@@ -1,0 +1,55 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "Початкова ціна  $P_{0}=1{,}5$ грн.  Після першого підвищення\n$P_{1}=P_{0}\times1,05=1,5\times1,05=1,575$ грн,\nпісля другого\n$P_{2}=P_{1}\times1,06=1,575\times1,06=1,6695$ грн.\nПісля зниження на $11\\%$\n$$P_{3}=P_{2}\times0,89=1,6695\times0,89=1,485855\\;{\rm грн}\\approx1,49\\;{\rm грн}.$$\nМножник загальної зміни\n$$k=1,05\\times1,06\\times0,89=1,113\\times0,89=0,99057<1,$$\nтобто\n$$P_{3}=kP_{0}=0,99057\\times1,5\\approx1,486\\;{\rm грн}<P_{0}.$$ \nЗниження становить\n$$\triangle P=P_{0}-P_{3}=1,5\bigl(1-k\bigr)\\approx1,5\\times0,00943\\approx0,014\\;{\rm грн}\\approx1{,}4\\;{\rm коп},$$\nтобто номінально ціна стала дещо меншою, $1$ грн $48$–$49$ коп.\nЗокрема ціла частина в гривнях залишається $1$ грн; округлено до копійок це $\text{$\rm 1{,}49$ грн}$ замість $\text{$\rm 1{,}50$ грн}$, тобто реальне зменшення $\text{$\rm \thicksim0{,}01$–$0{,}02$ грн}$.",
+      "answer": "$P_{final}=1{,}5\\times1{,}05\\times1{,}06\\times0{,}89\\approx1{,}486\\text{ грн}\\approx1{,}49\\text{ грн}<1{,}50\\text{ грн},$ тобто ціна фактично зменшилась приблизно на $0{,}014\\text{ грн}\\approx1{,}4\\text{ коп}$; ціла частина в гривнях залишається $1\\text{ грн}$. З округленням до копійок це $1\\text{ грн }49\\text{ коп}$ замість $1\\text{ грн }50\\text{ коп}$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference says the price changed and decreased. Student’s computation shows P_final ≈ 1.486 грн ≈ 1.49 грн < 1.50 грн, i.e. a real decrease of about 0.014 грн, with rounding to 1 грн 49 коп instead of 1 грн 50 коп. Both statements convey that the price is lower than before, i.e. it changed by decrease."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "Тризначне число $n$ має вигляд $100\\le n\\le 999$ і $n\\equiv3\\pmod 8$, тобто $n=8k+3$.\n\nНайменший $k$ з $8k+3\\ge100$:\n$8k\\ge97\\Rightarrow k\\ge13$, $k_{min}=13$, $n_{min}=8\\cdot13+3=107$.\n\nНайбільший $k$ з $8k+3\\le999$:\n$8k\\le996\\Rightarrow k\\le124$, $k_{max}=124$, $n_{max}=8\\cdot124+3=995$.\n\nКількість значень $k$:\n$N=k_{max}-k_{min}+1=124-13+1=112$.\n\nОтже, чисел $107,115,\\dots ,995$ рівно 112.",
+      "answer": "112",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the numerical value 112, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Нехай $E,G,F$ – множини учнів, що вивчають відповідно англійську, німецьку, французьку.  Позначимо \n$a$ – лише $E$, $b$ – лише $G$, $c$ – лише $F$, \n$d=E\backslash F\backslash G$, $e=E\backslash G\backslash F$, $f=G\backslash E\backslash F$, $g=E\backslash G\backslash F$.\n\n$$|E|=a+d+e+g=28,\tag{1}$$ $$|G|=b+d+f+g=30,\tag{2}$$ $$|F|=c+e+f+g=42,\tag{3}$$\n$$|E\backslash G|=d+g=8,\tag{4}$$ $$|E\backslash F|=e+g=10,\tag{5}$$ $$|G\backslash F|=f+g=5,\tag{6}$$ $$g=3.$$\n\nЗ (4)–(6)\n$d=8-g=8-3=5$, \n$e=10-g=10-3=7$, \n$f=5-g=5-3=2$.\n\nТоді з (1)–(3)\n$a=28-d-e-g=28-5-7-3=13$, \n$b=30-d-f-g=30-5-2-3=20$, \n$c=42-e-f-g=42-7-2-3=30$.\n\nВсього вивчають хоча б одну мову\n$N_{1}=a+b+c+d+e+f+g=13+20+30+5+7+2+3=80$.\n\nОтже учнів, що не вивчають жодної з трьох мов,\n$N_{0}=100-N_{1}=100-80=20$.\n",
+      "answer": "Лише англійську 13 учнів, лише німецьку 20 учнів, лише французьку 30 учнів. Вивчають хоча б одну мову 80 учнів, жодної мови не вивчають 100-80=20 учнів.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same numbers for the three \"only\" categories: 13 only English, 20 only German, 30 only French, and 20 students study no language. The student's additional statement \"study at least one language 80, 100-80=20\" is consistent with the 20 no-language figure under the usual total of 100 students, so the mathematical content coincides with the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "Нехай $x$ — кількість правильно розв’язаних задач, $y$ — кількість неправильно розв’язаних, $z$ — не бралися. Тоді\n$x+y+z=20,\n8x-5y=13,\n x,y,z\ne 0.$\n\n$8x=13+5y\ra 8x\beq 13 \bmod 5\ra 3x\beq3\bmod5\ra x\beq1\bmod5.$\n\nПокладемо $x=1+5k$, $k\beq0$.\n$8(1+5k)-5y=13\ra 8+40k-5y=13\ra5y=40k-5\ra y=8k-1.$\n\n$y\beq0\ra 8k-1\beq0\ra k\beq1.$\n\nДля $k=1$:\n$x=1+5=6,\n y=8-1=7,\n x+y=13,\n z=20-13=7.$\n\n$8x-5y=48-35=13$.\nДля $k\beq2$ маємо $x+y=13k\beq26>20$, отже інших допустимих розв’язків немає.\n\nСпробовано $x+y=6+7=13$ задач, з них $6$ правильних і $7$ неправильних.",
+      "answer": "13 задач спробовано, зокрема 6 правильно і 7 неправильно",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both statements describe the same quantitative result: 13 problems were attempted, with 6 solved correctly and 7 solved incorrectly. The wording differs slightly – \"Учень спробував вирішувати 13 задач, з яких розв’язав 6 правильно і 7 неправильно\" vs \"13 задач спробовано, зокрема 6 правильно і 7 неправильно\" – but the numbers and the meaning are identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "ax=a+x+1, a≠1, дає x(a-1)=a+1, тобто\nx=\\frac{a+1}{a-1}=1+\\frac{2}{a-1}.\\nНехай x=2k\\in\\mathbb Z. Тоді\n2k=\\frac{a+1}{a-1}\\iff a(2k-1)=2k+1\\iff a=\\frac{2k+1}{2k-1}=1+\\frac{2}{2k-1}.\nОтже 2k-1\\mid 2. При k\\in\\mathbb N\\) маємо 2k-1>0, 2k-1\\in\\{1,2\\}.\\n2k-1=1\\Rightarrow k=1,\\;a=\\frac{3}{1}=3,\\;x=2.\\n2k-1=2 дає нецілий k. При a>1 маємо a-1\\mid2, тобто a-1=1,2, що дає x=3 та x=2. Єдине парне ціле значення кореня отримується при a=3, x=2. Для a=1 рівняння не має розв’язку.",
+      "answer": "a = 3, тоді x = 2 — єдиний парний (цілий) корінь",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer asserts only a = 3. The student answer asserts a = 3 and additionally asserts that x = 2 is the unique even integer root. The two statements have different mathematical content, so they do not denote the same result."
+      }
+    }
+  ]
+}

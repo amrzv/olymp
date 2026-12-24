@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6-astra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "Якщо \\(x\\ge1\\), то рівняння набуває вигляду \\(x^2+3x-10=(x+5)(x-2)=0\\). Із коренів \\(-5\\) і \\(2\\) умову \\(x\\ge1\\) задовольняє лише \\(2\\).\nЯкщо \\(x<1\\), то маємо \\(x^2-3x-4=(x-4)(x+1)=0\\). Із коренів \\(4\\) і \\(-1\\) умову \\(x<1\\) задовольняє лише \\(-1\\).\nОтже, сума всіх коренів дорівнює \\(2+(-1)=1\\).",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers equal 1."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "Область визначення: \\(x\\ne0\\). Для таких \\(x\\) маємо \\(\\frac{x^2+3x}{x}=x+3\\). Оскільки \\(\\sqrt{18}=3\\sqrt{2}\\), нерівність рівносильна\n\\[x+3<\\sqrt{2}(x+3)\\iff(\\sqrt{2}-1)(x+3)>0.\\]\nЧисло \\(\\sqrt{2}-1\\) додатне, тому \\(x>-3\\). Виключаючи \\(x=0\\), отримуємо \\(x\\in(-3,0)\\cup(0,+\\infty)\\).",
+      "answer": "\\(x\\in(-3,0)\\cup(0,+\\infty)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same set: all real x > -3 except x = 0."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Нехай \\(M\\) — середина \\(AC\\). Тоді \\(AM=AC/2=AB\\). Оскільки \\(AE\\) — бісектриса, маємо \\(\\angle BAE=\\angle EAM\\). Отже, трикутники \\(ABE\\) та \\(AME\\) рівні за двома сторонами й кутом між ними.\n\nВодночас трикутник \\(AEC\\) рівнобедрений, бо \\(AE=EC\\). Тому його медіана \\(EM\\) є висотою, тобто \\(EM\\perp AC\\). З рівності трикутників отримуємо\n\\[\n\\angle ABC=\\angle ABE=\\angle AME=90^\\circ.\n\\]\nТепер \\(\\sin C=AB/AC=1/2\\), звідки \\(\\angle C=30^\\circ\\), а \\(\\angle A=60^\\circ\\).\n\nНавпаки, для трикутника з такими кутами \\(AC=2AB\\), а його бісектриса задовольняє \\(\\angle EAC=\\angle ACE=30^\\circ\\), тому \\(AE=EC\\). Отже, знайдені кути справді підходять.",
+      "answer": "\\(\\angle A=60^\\circ,\\quad \\angle B=90^\\circ,\\quad \\angle C=30^\\circ.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same angles: A = 60°, B = 90°, and C = 30°."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "За кожної операції кожне старе число входить у два нових, тому сума подвоюється: \\((b+c)+(c+a)+(a+b)=2(a+b+c)\\).\nОтже, після \\(n\\) операцій сума дорівнює \\((1+2+3)\\cdot2^n=6\\cdot2^n\\). Вона не ділиться на \\(5\\), тоді як \\(3\\,000\\,000\\) ділиться на \\(5\\). Тому отримати таку суму неможливо.",
+      "answer": "Ні, не може.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers mean “No”; the student’s addition “it cannot” simply reinforces the same negative response."
+      }
+    }
+  ]
+}

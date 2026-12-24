@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#1",
+      "solution": "Нехай ціна лиж минулої зими дорівнює \\(P\\). Влітку її знизили на 10\\%, тому нова ціна стала \\(0{,}9P\\). Взимку її підняли на 10\\%, тобто помножили на \\(1{,}1\\). Отримана ціна цієї зими:\n\\[0{,}9P\\cdot 1{,}1=0{,}99P.\\]\nОтже, ціна цієї зими становить 99\\% від ціни минулої зими, тобто на 1\\% нижча.",
+      "answer": "на 1\\% нижча",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same result: the price is 1% lower (decreased by 1%). The student phrasing is a shorter paraphrase of the reference, not a different quantity or condition."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#4",
+      "solution": "The equation can be rewritten as $bc=7(a-15)$. Since $a$, $b$ and $c$ are primes (hence positive integers greater than $1$), the product $bc$ is positive, so $a>15$. Thus $a\\ge 17$ and $n:=a-15\\ge 2$ is a positive integer for which $a=n+15$ is prime and $7n$ is a product of two primes.\n\nThe only positive integers of the form $7n$ that are products of two (not necessarily distinct) primes arise in the following two situations:\n- $n$ is prime (then $7n$ is a product of the two primes $7$ and $n$);\n- $n=7$ (then $7n=7^2$).\n\nIn the second case $a=22$, which is not prime. Hence necessarily $n=q$ is prime, $a=q+15$ is prime, and $\\{b,c\\}=\\{7,q\\}$.\n\nIf $q$ is an odd prime then $a=q+15$ is even and at least $18$, so $a$ cannot be prime. The only remaining possibility is the even prime $q=2$, which yields the prime $a=17$. Consequently $\\{b,c\\}=\\{2,7\\}$, and the only ordered triples are $(a,b,c)=(17,2,7)$ and $(17,7,2)$.\n\nBoth triples satisfy the original equation, and the preceding analysis shows that there are no others.",
+      "answer": "(17,2,7),\\ (17,7,2)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two ordered triples, (17,7,2) and (17,2,7). Differences are only punctuation (commas vs. semicolons) and listing order, which do not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#5",
+      "solution": "Число є шестицифровим тоді й лише тоді, коли його можна записати у вигляді $\\overline{ABCDEF}$, де $A\\in\\{1,\\dots,9\\}$ і $B,C,D,E,F\\in\\{0,\\dots,9\\}$. Оскільки $1000\\equiv0\\pmod{8}$, таке число ділиться на $8$ тоді й лише тоді, коли трицифрове число $\\overline{DEF}$ (допускаючи провідні нулі) ділиться на $8$.\n\nМінімальна сума цифр. Найменша можлива сума цифр шестицифрового числа взагалі дорівнює $1$ (число $100000$). Останні три цифри цього числа утворюють $000$, яке ділиться на $8$. Отже, мінімум досягається і дорівнює $1$.\n\nМаксимальна сума цифр. Перші три цифри можна взяти рівними $999$ (сума $27$). Залишається максимізувати суму $D+E+F$ за умови, що $\\overline{DEF}\\equiv0\\pmod{8}$. Числа з сумою цифр $27$, $26$ і $25$ (тобто $999$, $998$, $989$, $899$, $997$, $979$, $799$, $988$, $898$, $889$) не діляться на $8$. Натомість число $888$ має суму цифр $24$ і ділиться на $8$. Таким чином, максимальна сума останніх трьох цифр дорівнює $24$, а максимальна сума всіх шести цифр дорівнює $27+24=51$ (наприклад, число $999888$).",
+      "answer": "1 і 51",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Student answer \"1 і 51\" is Ukrainian for \"1 and 51\", the same pair of values as the reference \"1; 51.\""
+      }
+    }
+  ]
+}

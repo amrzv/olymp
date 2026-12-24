@@ -1,0 +1,85 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.1",
+      "solution": "The expressions \\frac{x}{|x|} and \\frac{|y|}{y} are defined only for \\(x\\neq 0\\) and \\(y\\neq 0\\). They equal \\(\\operatorname{sign}(x)=\\pm 1\\) and \\(\\operatorname{sign}(y)=\\pm 1\\) respectively. Thus the left-hand side of the equation takes one of the three values \\(2\\), \\(0\\) or \\(-2\\), which forces\n\\[y\\in\\{1,0,-1\\}.\\]\nThe value \\(y=0\\) is excluded by the domain, so the only admissible possibilities are\n\\[y=1\\qquad\\text{or}\\qquad y=-1.\\]\n\n- If \\(y=1>0\\), then \\(\\operatorname{sign}(y)=1\\) and the equation reduces to \\(\\operatorname{sign}(x)+1=2\\), hence \\(\\operatorname{sign}(x)=1\\), i.e., \\(x>0\\). Every point of the open half-line \\(y=1\\), \\(x>0\\) satisfies the original equation.\n- If \\(y=-1<0\\), then \\(\\operatorname{sign}(y)=-1\\) and the equation reduces to \\(\\operatorname{sign}(x)-1=-2\\), hence \\(\\operatorname{sign}(x)=-1\\), i.e., \\(x<0\\). Every point of the open half-line \\(y=-1\\), \\(x<0\\) satisfies the original equation.\n\nNo other points lie on the graph. Consequently the solution set is precisely the union of these two rays.",
+      "answer": "\\{(x,1)\\mid x>0\\}\\cup\\{(x,-1)\\mid x<0\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same set: the open horizontal rays consisting of points (x,1) for x>0 and (x,-1) for x<0. Language/notation differences (Ukrainian prose + figure vs. set notation) do not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.2",
+      "solution": "Розглянемо прямокутник розміром $2010\\times 11$. Послідовно знімаємо шари товщиною 1, чергуючи кольори, починаючи із жовтого.\n\nШар 1 (жовтий, межа $2010\\times 11$): $2\\cdot 2010+2\\cdot 11-4=4038$.\nЗалишок: $2008\\times 9$.\n\nШар 2 (блакитний, межа $2008\\times 9$): $2\\cdot 2008+2\\cdot 9-4=4030$.\nЗалишок: $2006\\times 7$.\n\nШар 3 (жовтий, межа $2006\\times 7$): $2\\cdot 2006+2\\cdot 7-4=4022$.\nЗалишок: $2004\\times 5$.\n\nШар 4 (блакитний, межа $2004\\times 5$): $2\\cdot 2004+2\\cdot 5-4=4014$.\nЗалишок: $2002\\times 3$.\n\nШар 5 (жовтий, межа $2002\\times 3$): $2\\cdot 2002+2\\cdot 3-4=4006$.\nЗалишок: $2000\\times 1$.\n\nШар 6 (блакитний, увесь залишок $2000\\times 1$): $2000$.\n\nЖовті клітини (шари 1, 3, 5): $4038+4022+4006=12066$.\nБлакитні клітини (шари 2, 4, 6): $4030+4014+2000=10044$.\n\nПеревірка: $12066+10044=2010\\cdot 11=22110$.",
+      "answer": "12066 жовтих, 10044 блакитних",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both state 12066 yellow (жовтих) and 10044 blue (блакитних); only word order differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.3",
+      "solution": "The function is defined for real values precisely when \\(x \\in [0,1]\\). Rewrite\n\\[y = x^{2009/2} + (1-x)^{1005}.\\]\nFor every \\(t \\in [0,1]\\) and every exponent \\(c \\ge 1\\) one has \\(t^c \\le t\\), with equality if and only if \\(t \\in \\{0,1\\}\\). Consequently\n\\[x^{2009/2} \\le x, \\qquad (1-x)^{1005} \\le 1-x,\\]\nand therefore\n\\[y \\le x + (1-x) = 1.\\]\nEquality holds simultaneously in both inequalities only at the endpoints \\(x=0\\) and \\(x=1\\), where \\(y=1\\). For every \\(x \\in (0,1)\\) the inequality is strict, so \\(0 < y < 1\\).\n\nThus the only integer value that \\(y\\) can attain is \\(1\\), and this occurs precisely at \\(x=0\\) and \\(x=1\\).",
+      "answer": "x=0, x=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same two values x=0 and x=1. The reference is Ukrainian phrasing ('At/for x=0 and x=1') while the student lists them directly; they denote the identical solution set."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.6",
+      "solution": "Place $BC$ on the $x$-axis with $B$ at $(0,0)$ and $C$ at $(3,0)$ (so that $BC=3$ and the given equal lengths equal $1$). Then $D$ is at $(1,0)$. The circumcenter $O$ lies on the perpendicular bisector of $BC$, so $O=(1.5,k)$. The condition $OD=1$ yields\n$$\\sqrt{(1.5-1)^2+k^2}=1\\implies k=\\frac{\\sqrt{3}}{2}$$\n(the positive root is taken because the triangle is acute). Thus $O=(1.5,\\sqrt{3}/2)$ and the circumradius is $R=\\sqrt{3}$.\n\nThe point $A$ is the second intersection of the line $DO$ with the circumcircle. Parametrizing the line shows\n$$A=\\Bigl(\\frac{3+\\sqrt{3}}{2},\\frac{3+\\sqrt{3}}{2}\\Bigr).$$\nThe side lengths are then\n$$AB=\\sqrt{6+3\\sqrt{3}},\\qquad AC=\\sqrt{6},\\qquad BC=3.$$\nThe law of cosines gives\n$$\\cos B=\\frac{\\sqrt{2}}{2}\\implies\\angle B=45^\\circ,$$\n$$\\cos C=\\frac{\\sqrt{6}-\\sqrt{2}}{4}\\implies\\angle C=75^\\circ.$$\nHence $\\angle A=60^\\circ$. All three angles are acute, as required.",
+      "answer": "\\angle A=60^\\circ,\\ \\angle B=45^\\circ,\\ \\angle C=75^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assign the same measures to the same triangle angles: A/BAC=60°, B/ABC=45°, C/ACB=75°. Language and notation differences are immaterial."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.7",
+      "solution": "Let \\(m=n-2010\\). Then \\(m>0\\) and \\(n=m+2010\\). The given condition is equivalent to\n\\[\n\\gcd(n+k,2010+k)=1\\qquad\\text{for all }k=1,2,\\dots,m.\n\\]\nBut\n\\[\n\\gcd(n+k,2010+k)=\\gcd(m+(2010+k),2010+k)=\\gcd(m,2010+k),\n\\]\nso the condition becomes\n\\[\n\\gcd(m,2010+k)=1\\qquad\\text{for all }k=1,2,\\dots,m.\n\\]\nIn other words, \\(m\\) is coprime to each of the \\(m\\) consecutive integers\n\\[\n2011,2012,\\dots,2010+m.\n\\]\nIf \\(m=1\\), then the single value \\(k=1\\) satisfies\n\\[\n\\gcd(1,2011)=1,\n\\]\nand the condition holds. Thus \\(n=2011\\) works.\n\nNow suppose \\(m>1\\). Let \\(p\\) be any prime divisor of \\(m\\). Then necessarily \\(p\\le m\\). Any sequence of \\(m\\ge p\\) consecutive integers contains a multiple of \\(p\\). Hence there exists an index \\(k\\in\\{1,2,\\dots,m\\}\\) such that \\(p\\) divides \\(2010+k\\), which forces\n\\[\n\\gcd(m,2010+k)\\ge p>1.\n\\]\nThis contradicts the required condition. Therefore no integer \\(m>1\\) is admissible, and the only solution is \\(n=2011\\).",
+      "answer": "2011",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 2011."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.1",
+      "solution": "Нехай записано 16 послідовних натуральних чисел $n,n+1,\\dots,n+15$ ($n\\ge 1$). Їхня сума дорівнює\n$$S=16n+120=8(2n+15),$$\nа добуток — $P=n(n+1)\\cdots(n+15)$.\n\nСеред будь-яких 16 послідовних цілих чисел є рівно одне, кратне 16, і ще кілька парних, тому $v_2(P)\\ge 4$ і $P\\equiv 0\\pmod{16}$. З іншого боку,\n$$2n+15$$ завжди непарне, отже $S\\equiv 8\\pmod{16}$.\nТаким чином $P\\not\\equiv S\\pmod{16}$ для будь-якого $n$. Зокрема $P\\not\\equiv S\\pmod{10000}$, тобто чотири останні цифри ніколи не збігаються. Це дає відповідь «ні» на друге запитання.\n\nДля модуля $1000=8\\cdot 125$ перешкоди за модулем 16 немає. Серед 16 послідовних чисел завжди є принаймні три, кратні 5, тому $v_5(P)\\ge 3$. Разом із $v_2(P)\\ge 3$ отримуємо $P\\equiv 0\\pmod{1000}$. Залишається розв’язати\n$$S\\equiv 0\\pmod{1000}\\iff 16n+120\\equiv 0\\pmod{1000}.$$\nПісля ділення на 8 це еквівалентно $2n+15\\equiv 0\\pmod{125}$, або $2n\\equiv 110\\pmod{125}$. Множення на обернений до 2 елемент (який дорівнює 63) дає $n\\equiv 55\\pmod{125}$. Отже при $n=125m+55$ ($m\\ge 0$) маємо $P\\equiv S\\equiv 0\\pmod{1000}$, тобто три останні цифри збігаються. Це дає відповідь «так» на перше запитання.",
+      "answer": "1. так\\n2. ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give yes (так) for part 1 and no (ні) for part 2; the reference merely elaborates with ‘могло/не могло’, which does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.2",
+      "solution": "Розглянемо величину $m(n)=2n+13$. Операція $n\\mapsto 3n+13$ множить $m$ на $3$. Якщо $n=k^2$, то операція видобування кореня замінює $m(n)=2k^2+13$ на $m(k)=2k+13$.\n\n1. З 256 можна отримати 55:\n$$256\\xrightarrow{\\sqrt{\\phantom{a}}}16\\xrightarrow{3\\cdot+13}61\\xrightarrow{3\\cdot+13}196\\xrightarrow{\\sqrt{\\phantom{a}}}14\\xrightarrow{3\\cdot+13}55.$$\nОтже, відповідь на перше питання — так.\n\n2. Для 55 маємо $m(55)=123=3\\cdot41$. Під дією операції $n\\mapsto 3n+13$ кратність 41 зберігається. Покажемо, що видобувати корінь із чисел, досяжних з 55, неможливо. Після $k$ застосувань лінійної операції отримуємо число $n_k$ з $m(n_k)=3^k\\cdot123$. Якщо $n_k=s^2$, то\n$$2s^2+13=3^k\\cdot123,$$\nзвідки $2s^2+13\\equiv0\\pmod{41}$, або $s^2\\equiv14\\pmod{41}$. Символ Лежандра $\\bigl(\\frac{14}{41}\\bigr)=-1$, тому квадратичних лишків немає і жодне $n_k$ не є повним квадратом. Таким чином, з 55 досяжні лише числа\n$$n_k=3^k\\cdot55+\\frac{13}{2}(3^k-1)\\qquad(k\\ge0).$$\nПослідовність строго зростає і $n_0=55\\ne256$. Рівняння $n_k=256$ також не має цілих розв’язків (воно еквівалентне $123\\cdot3^k=525$). Крім того, $m(256)=525$ не ділиться на 41, тоді як для всіх досяжних з 55 чисел $41\\mid m(n)$. Отже, 256 недостижне, відповідь на друге питання — ні.",
+      "answer": "1. так; 2. ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers convey the same yes/no judgments: можна and так both mean affirmative/possible, while не можна and ні both mean negative/impossible. Language and wording differences do not affect equivalence."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.3",
+      "solution": "Since $\\angle B=30^\\circ$ and $\\triangle ABC$ is acute, it follows that $\\angle A=\\alpha>60^\\circ$ and $\\angle C=\\gamma>60^\\circ$ with $\\alpha+\\gamma=150^\\circ$. The orthocenter is denoted $H$. The angles of $\\triangle ABH$ are $\\angle HAB=60^\\circ$, $\\angle ABH=\\gamma-60^\\circ$ and $\\angle AHB=180^\\circ-\\gamma$. The angles of $\\triangle CBH$ are $\\angle BCH=60^\\circ$, $\\angle CBH=\\alpha-60^\\circ$ and $\\angle BHC=180^\\circ-\\alpha$.\n\nThe desired angle is independent of the specific values of $\\alpha$ and $\\gamma$. It therefore suffices to compute the angle in the isosceles case $\\alpha=\\gamma=75^\\circ$. In this case the angles of both $\\triangle ABH$ and $\\triangle CBH$ are $60^\\circ$, $15^\\circ$ and $105^\\circ$.\n\nPlace $H$ at the origin and align $BH$ with the positive $y$-axis, taking $B=(0,1)$. The rays $HA$ and $HC$ then lie at angles $195^\\circ$ and $-15^\\circ$ respectively. The side-length ratios in $\\triangle ABH$ yield\n$$AH=CH=\\frac{2\\sin 15^\\circ}{\\sqrt{3}}.$$\nThe resulting coordinates are\n$$A=s(-\\cos 15^\\circ,-\\sin 15^\\circ),\\qquad C=s(\\cos 15^\\circ,-\\sin 15^\\circ),$$\nwhere $s=2\\sin 15^\\circ/\\sqrt{3}$. The incenter formula then gives\n$$O_1=(-p,q),\\qquad O_2=(p,q)$$\nwith\n$$p=\\frac{s\\cos 15^\\circ}{d},\\qquad q=\\frac{s(1-\\sin 15^\\circ)}{d},\\qquad d=1+\\sqrt{2}.$$\n\nThe direction vectors of the lines $AO_2$ and $CO_1$ are of the form $(u,v)$ and $(-u,v)$ respectively, where the slope ratio satisfies\n$$\\frac{v}{u}=\\sqrt{2}-1.$$\nHence each line makes an angle of $22.5^\\circ$ with the horizontal. The formula for the angle $\\psi$ between two lines of slopes $m$ and $-m$ yields\n$$\\tan\\psi=1,$$\nso $\\psi=45^\\circ$.\n\nThus the angle between $AO_2$ and $CO_1$ is $45^\\circ$.",
+      "answer": "45^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the angle measure 45 degrees; differences are only in LaTeX/dollar-sign formatting, which are ignored."
+      }
+    }
+  ]
+}

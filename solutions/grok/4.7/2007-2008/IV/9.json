@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/9.md#1",
+      "solution": "The equation $x^2+(y-4)^2=1$ describes the circle of radius $1$ centered at $(0,4)$. Hence $y\\in[3,5]$, so $y>0$ and $|y|=y$. The expression therefore simplifies to $|x|+y$.\n\nBy the Cauchy--Schwarz inequality,\n\\[\n|x|+(y-4)\\le\\sqrt{2}\\sqrt{x^2+(y-4)^2}=\\sqrt{2},\n\\]\nwith equality at the point $\\bigl(\\frac{\\sqrt{2}}{2},4+\\frac{\\sqrt{2}}{2}\\bigr)$ (and its reflection across the $y$-axis). Consequently\n\\[\n|x|+y\\le4+\\sqrt{2}.\n\\]\nOn the other hand,\n\\[\n|x|+(y-4)\\ge y-4\\ge-1,\n\\]\nso $|x|+y\\ge3$, with equality at the point $(0,3)$. Both bounds are attained on the circle, and therefore the minimum value of $|x|+|y|$ is $3$ and the maximum value is $4+\\sqrt{2}$.",
+      "answer": "3, 4+\\sqrt{2}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student lists the two values 3 and 4+\\sqrt{2}, which are exactly the minimum and maximum given in the reference (in that order). The numerical results therefore denote the same mathematical outcome."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#2",
+      "solution": "Consider squares of the numbers. The operation acts on squares by (x,y,z)mapsto(-x+2y+2z,2x-y+2z,2x+2y-z). This multiplies the sum of squares by 3 and the deviations from the mean by -3. Starting from squares 9,19,22, the square triples obtainable after k steps are therefore exactly {9,19,22}*3^k (k even) and {34,43,73}*3^(k-1) (k odd). The first target has squares {2,4,6}*3^2007. These ratios 2:4:6 match neither 9:19:22 nor 34:43:73, and the sum of squares 12*3^2007 equals 50*3^k for no integer k>=0. The second target has squares {4,13,33}*3^2008. The sum of squares equals 50*3^k only for k=2008, but then the squares would have to be {9,19,22}*3^2008, and {4,13,33} does not equal {9,19,22}. Hence neither target is reachable.",
+      "answer": "1. Ні; 2. Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that in both points the answer is negative (\"не можна\"). The student likewise answers \"Ні\" for item 1 and item 2, so the mathematical results agree."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#5",
+      "solution": "The condition that \\(f(n)=n^3+2009n^2+27n\\) ends in the digit 3 is equivalent to \\(f(n)\\equiv 3\\pmod{10}\\). Checking all residue classes modulo 10 shows that this holds if and only if \\(n\\equiv 7\\pmod{10}\\).\n\nThus write \\(n=10m+7\\). Reducing the expression for \\(f(n)\\) modulo 1000 (using \\(2009\\equiv 9\\pmod{1000}\\)) and expanding yields\n\\[\nf(n)\\equiv 973\\pmod{1000}.\n\\]\n(The coefficients of \\(m\\) and of \\(m^2\\) are both multiples of 1000 and therefore vanish.) Consequently every such value of \\(f(n)\\) ends in the digits 973, so the hundreds digit is 9 and the tens digit is 7.",
+      "answer": "9, 7",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the single integer 97, whereas the student's answer \"9, 7\" denotes two separate values (9 and 7), which are not the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#6",
+      "solution": "For any natural numbers a and b, the value (a-b)/(a+b) cannot be a natural number. If (a-b)/(a+b)=m for some natural number m\\ge1, then a-b=m(a+b)\\ge a+b, which implies -b\\ge b, so b\\le0, a contradiction. Hence it is impossible to add any new numbers to the board. Only the initially written numbers can appear, but a finite number of them cannot include every natural number. Therefore no such n exists.",
+      "answer": "no such n exists",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the sets {1,2} or {1,3}, while the student asserts that no such n exists. These are contradictory results, not equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#8",
+      "solution": "A column has 4 cells and thus admits exactly 2^4=16 possible 2-colorings. All of the grids under consideration must have pairwise distinct first columns, so at most 16 grids are possible. The same upper bound follows from any other fixed row or column position.\n\nThe bound is realized by the following explicit family. Index the grids by vectors x=(x_1,x_2,x_3,x_4) in {0,1}^4 and let the grid belonging to x have rows\n(x_1,x_2,x_3,x_4),\n(x_2,x_1,x_4,x_3),\n(x_3,x_4,x_1,x_2),\n(x_4,x_3,x_2,x_1).\nEach of these four maps x |-> row is a coordinate permutation and therefore bijective, so the 16 grids have distinct rows in every row position. The four columns of the same grid are precisely the four vectors listed above (in a different order); consequently each map x |-> column is likewise bijective, and the grids have distinct columns in every column position.\n\nThus 16 grids are attainable and the maximum is exactly 16.",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 16, so they denote the same mathematical result."
+      }
+    }
+  ]
+}

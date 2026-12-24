@@ -1,0 +1,35 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "1. **Область допустимих значень (ОДЗ):** Знаменник дробу не повинен дорівнювати нулю, тому $x \\neq 0$.\n\n2. **Аналіз множників:**\nВираз $\\left|\\frac{x-5}{x}\\right| \\ge 0$ для всіх $x \\neq 0$.\nДобуток $\\left|\\frac{x-5}{x}\\right|(x^2-x-12) \\le 0$ можливий у двох випадках:\n- Перший множник дорівнює нулю: \n  $$\\left|\\frac{x-5}{x}\\right| = 0 \\implies x - 5 = 0 \\implies x = 5$$\n  При $x = 5$ ліва частина дорівнює $0 \\le 0$, отже, $x = 5$ є розв'язком.\n\n- Перший множник строго додатний $\\left|\\frac{x-5}{x}\\right| > 0$ (тобто $x \\neq 5$ та $x \\neq 0$). Тоді нерівність зводиться до:\n  $$x^2 - x - 12 \\le 0$$\n  Розкладемо на множники:\n  $$(x+3)(x-4) \\le 0 \\implies x \\in [-3, 4]$$\n\n3. **Врахування ОДЗ та об'єднання розв'язків:**\nЗ проміжку $[-3, 4]$ виключаємо $x = 0$, що дає $x \\in [-3, 0) \\cup (0, 4]$.\nДодаючи окрему точку $x = 5$, отримуємо остаточну множину розв'язків:\n$$x \\in [-3, 0) \\cup (0, 4] \\cup \\{5\\}$$",
+      "answer": "[-3, 0) \\cup (0, 4] \\cup \\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer specifies the exact same set of numbers as the reference answer, differing only in notation (comma vs. semicolon as interval delimiter and omission of \"x \\in\")."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "We can rewrite the given equation by completing squares:\n\\[\nx^4 - 2x^2\\sin y + 1 = 0 \\iff (x^2 - 1)^2 + 2x^2(1 - \\sin y) = 0.\n\\]\nFor all real numbers $x$ and $y$, we have $(x^2 - 1)^2 \\ge 0$, $2x^2 \\ge 0$, and $1 - \\sin y \\ge 0$. Thus, the left-hand side is a sum of two non-negative terms. The sum equals zero if and only if both terms are simultaneously zero:\n\\[\n\\begin{cases}\n(x^2 - 1)^2 = 0, \\\\\n2x^2(1 - \\sin y) = 0.\n\\end{cases}\n\\]\nFrom the first equation, we get $x^2 = 1$, which gives $x = \\pm 1$. \nSubstituting $x^2 = 1$ into the second equation yields $1 - \\sin y = 0$, or $\\sin y = 1$, which implies $y = \\frac{\\pi}{2} + 2\\pi k$ for $k \\in \\mathbb{Z}$.",
+      "answer": "x = \\pm 1, \\quad y = \\frac{\\pi}{2} + 2\\pi k, \\quad k \\in \\mathbb{Z}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student expresses the two values of x (-1 and 1) compactly as \\pm 1 with the same corresponding values for y, which denotes the exact same solution set."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Let $t = 2x + 1$, which gives $x = \\frac{t - 1}{2}$. Substituting this into the given equation, we obtain:\n\\[\nf(t) = 4\\left(\\frac{t - 1}{2}\\right)^2 + 14\\left(\\frac{t - 1}{2}\\right) = (t - 1)^2 + 7(t - 1) = t^2 + 5t - 6.\n\\]\nTo find the roots of $f(x) = 0$, we solve the quadratic equation:\n\\[\nx^2 + 5x - 6 = 0.\n\\]\nFactoring the quadratic, we get:\n\\[\n(x + 6)(x - 1) = 0,\n\\]\nwhich yields the real roots $x_1 = -6$ and $x_2 = 1$.\nBy Vieta's formulas (or by direct addition), the sum of these roots is:\n\\[\nx_1 + x_2 = -6 + 1 = -5.\n\\]",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the number -5."
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/11.md#1",
+      "solution": "**Пошук центра.** Знайдемо точку, у якій обидва вирази в дужках дорівнюють нулю:\n$$x+y+4=0,\\qquad x-y+2=0.$$\nДодавши рівняння, маємо $2x+6=0$, звідки $x=-3$, $y=-1$. Доведемо, що $C(-3,-1)$ є центром симетрії фігури $F$.\n\n**Доведення симетрії.** Нехай $M(x,y)\\in F$. Точка $M'(x',y')$, симетрична $M$ відносно $C$, має координати $x'=-6-x$, $y'=-2-y$. Тоді\n$$x'+y'+4=-8-x-y+4=-(x+y+4),$$\n$$x'-y'+2=-6-x+2+y+2=-(x-y+2).$$\nПісля піднесення до квадрата знаки зникають, тому\n$$9(x'+y'+4)^2+4(x'-y'+2)^2=9(x+y+4)^2+4(x-y+2)^2=36,$$\nтобто $M'\\in F$. Отже, симетрія відносно $C$ переводить фігуру $F$ в себе, і $C(-3,-1)$ є її центром симетрії.\n\n**Єдиність.** Фігура $F$ непорожня: наприклад, $(-2,0)\\in F$, бо $9\\cdot 2^2+4\\cdot 0^2=36$. Вона також обмежена: з рівняння випливає $|x+y+4|\\le 2$ і $|x-y+2|\\le 3$, тому $x$ та $y$ обмежені. Якби існував інший центр симетрії $C_1\\ne C$, то композиція симетрій відносно $C$ і $C_1$, тобто паралельне перенесення на ненульовий вектор $2\\overrightarrow{CC_1}$, переводила б $F$ в себе. Застосовуючи це перенесення багаторазово до точки фігури, ми отримали б точки $F$ як завгодно далеко від початку координат, що суперечить обмеженості. Отже, центр симетрії єдиний: $(-3,-1)$.\n\n**Зауваження.** У змінних $u=x+y+4$, $v=x-y+2$ рівняння набуває вигляду $\\frac{u^2}{4}+\\frac{v^2}{9}=1$, тобто фігура є еліпсом із центром у точці $u=v=0$.",
+      "answer": "$(-3,\\,-1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same point (-3, -1); the reference merely adds the Ukrainian description 'coordinates of the center of symmetry of the figure', which does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#2",
+      "solution": "Введемо координати так, щоб дошка була квадратом $[0,n]\\times[0,n]$, а вузли мали цілі координати. Ідея: першим ходом перший гравець малює многокутник, що розрізає дошку на дві симетричні частини, а далі відповідає симетрично.\n\n1) $n=2k+1$ непарне. Перший хід — паралелограм з послідовними вершинами $(k,n),\\ (k,n-1),\\ (k+1,0),\\ (k+1,1)$. Дві його сторони вертикальні, мають довжину $1$ і лежать на відстані $1$ одна від одної, тому площа дорівнює $1$ (при $n=1$ це одинична клітинка). Він симетричний відносно центра дошки $O\\left(\\frac n2,\\frac n2\\right)$. Паралелограм опуклий і має точки на нижній та верхній сторонах дошки, тому кожна горизонталь $y=c$, $0\\le c\\le n$, перетинає його по відрізку (можливо, виродженому в точку). Отже, решта дошки розпадається на ліву і праву частини, які симетрія відносно $O$ міняє місцями.\n\n2) $n=2k$ парне. Перший хід — неопуклий чотирикутник з послідовними вершинами $B(k,n),\\ C(k-1,0),\\ D(k,n-1),\\ A(k+1,0)$. Він складається з трикутників $BCD$ і $BDA$, які лежать по різні боки від спільної сторони $BD$ довжини $1$ і мають проведені до неї висоти $1$. Тому його площа $\\frac12+\\frac12=1$. Він симетричний відносно прямої $x=k$. Решта дошки розпадається на три частини: ліву (ліворуч від відрізка $BC$), праву (праворуч від відрізка $BA$) і внутрішню (під ламаною $CDA$). Внутрішня частина лежить у смузі $k-1<x<k+1$, тому всі її вузли лежать на одній прямій $x=k$, і жодного многокутника в ній намалювати не можна. Ліва і права частини симетричні одна одній відносно прямої $x=k$.\n\nСтратегія. Кожен наступний многокутник є зв'язною фігурою без спільних точок з першим, тому він цілком лежить або в лівій, або в правій частині. На кожен хід $P$ другого гравця перший відповідає многокутником $P'$, симетричним до $P$ (відносно $O$ для непарного $n$, відносно прямої $x=k$ для парного). Такий хід завжди можливий:\n\n— симетрія переводить дошку і множину вузлів у себе, тому $P'$ лежить на дошці, має вершини у вузлах і площу $1$;\n\n— $P'$ лежить не в тій частині, що $P$, тому не має спільних точок ні з $P$, ні з першим многокутником;\n\n— перед ходом другого гравця весь малюнок симетричний. Якби $P'$ мав спільну точку з раніше намальованим многокутником $Q$, то $P$ мав би спільну точку із симетричним йому $Q'$, який теж уже був намальований, а це суперечить правилам.\n\nГра скінченна, бо многокутники площі $1$ не мають спільних точок і їх не більше ніж $n^2$. Перший гравець завжди має хід у відповідь, тому не зможе походити саме другий. Отже, при будь-якому $n$ виграє перший гравець.",
+      "answer": "Перший гравець (при будь-якому $n$)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the first player wins; the student's answer also names the first player, adding that this holds for any n, which is consistent with the reference's unconditional statement."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#3",
+      "solution": "The idea is to show that the graph of $P$ is symmetric about the point $\\left(-\\frac12, 0\\right)$.\n\n**Step 1. Functional equation.** For all integers $n \\ge 2$ we have $P(n)-P(n-1)=n^{2008}$. The polynomials $P(x)-P(x-1)$ and $x^{2008}$ agree at infinitely many points, so for all real $x$\n$$P(x)-P(x-1)=x^{2008}. \\quad (1)$$\n\n**Step 2. Values at $0$ and $-1$.** Putting $x=1$ in (1) gives $P(0)=P(1)-1=0$. Putting $x=0$ gives $P(-1)=P(0)-0=0$.\n\n**Step 3. Symmetry.** Let $Q(x)=P(x)+P(-x-1)$. Then $Q(x-1)=P(x-1)+P(-x)$. Applying (1) at $x$ and at $-x$, we get\n$$Q(x)-Q(x-1)=\\bigl[P(x)-P(x-1)\\bigr]-\\bigl[P(-x)-P(-x-1)\\bigr]=x^{2008}-(-x)^{2008}=0,$$\nsince the exponent $2008$ is even. Hence $Q(n)=Q(0)=P(0)+P(-1)=0$ for all natural $n$. The polynomial $Q$ has infinitely many roots, so $Q\\equiv 0$, that is, $P(-x-1)=-P(x)$ for all $x$.\n\n**Step 4. Conclusion.** Putting $x=-\\frac12$ gives $P\\left(-\\frac12\\right)=-P\\left(-\\frac12\\right)$, so $P\\left(-\\frac12\\right)=0$.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states that P_2008(-1/2) = 0, so the final value is 0, which is exactly the student's answer of 0."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#4",
+      "solution": "Let $P(x,y)$ denote the equation $f(f(x)y+x)=xf(y)+f(x)$.\n\nStep 1: $f(0)=0$. From $P(0,y)$ we get $f(f(0)y)=f(0)$ for all $y$. If $f(0)\\neq 0$, then $f(0)y$ takes every real value, so $f$ is a constant $c\\neq 0$. The equation then becomes $c=xc+c$ for all $x$, which forces $c=0$, a contradiction. Hence $f(0)=0$. Therefore $t=0$ is a solution of $f(t)=-t$, and by condition 2 it is the only one.\n\nStep 2: the case where $f(a)=0$ for some $a\\neq 0$. Then $P(a,y)$ gives $f(a)=af(y)+f(a)$, so $af(y)=0$ for all $y$. Hence $f\\equiv 0$.\n\nStep 3: the case where $f(x)\\neq 0$ for all $x\\neq 0$. Let $c=f(1)\\neq 0$. Then $P(1,y)$ gives $f(cy+1)=f(y)+c$ for all $y$. If $c\\neq 1$, take $y_0=\\frac{1}{1-c}$, for which $cy_0+1=y_0$. This gives $f(y_0)=f(y_0)+c$, so $c=0$, a contradiction. Hence $c=1$ and $f(y+1)=f(y)+1$ for all $y$. Putting $y=-1$ gives $0=f(0)=f(-1)+1$, so $f(-1)=-1$.\n\nNow $P(x,-1)$ gives $f(x-f(x))=xf(-1)+f(x)=-x+f(x)=-(x-f(x))$. So $t=x-f(x)$ satisfies $f(t)=-t$. By Step 1 the only such $t$ is $0$, so $f(x)=x$ for every real $x$.\n\nVerification.\nFor $f\\equiv 0$: both sides of the equation equal $0$, and $f(t)=-t$ becomes $0=-t$, whose only solution is $t=0$.\nFor $f(x)=x$: both sides equal $xy+x$, and $t=-t$ has only the solution $t=0$.\n\nBoth functions satisfy conditions 1 and 2, so the solutions are exactly $f(x)=0$ and $f(x)=x$.",
+      "answer": "$f(x)=0$ for all $x\\in\\mathbb{R}$; $f(x)=x$ for all $x\\in\\mathbb{R}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two functions on the real numbers: the zero function and the identity function f(x)=x. The Ukrainian 'або' means 'or', and the student's semicolon-separated list denotes the same solution set."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#6",
+      "solution": "Lower bound. Suppose some city A has outgoing roads to at most two different cities. Hold the carnival in those cities (if there are fewer than two, add other cities different from A to make two). Then every road leaving A is blocked, so the residents of A cannot reach any other open city, which contradicts the condition. Hence every city has at least 3 outgoing roads. Each road leaves exactly one city, so the number of roads is at least $3\\cdot 669 = 2007$.\n\nExample with 2007 roads. Place the cities on a circle, number them $0,1,\\dots,668$, and from each city $i$ build one-way roads to $i+1,\\ i+2,\\ i+3$ (mod 669). This gives exactly $3\\cdot 669 = 2007$ roads.\n\nLet any two cities be closed. For any open city $i$, at least one of the cities $i+1, i+2, i+3$ is open, since only two are closed. The first open one among them is the next open city after $i$ on the circle, and there is a direct road to it from $i$. So from every open city one can drive directly to the next open city on the circle. Repeating this, one goes around the circle and visits all 667 open cities. Therefore any open city can be reached from any other, and the condition holds.\n\nThus the minimum number of roads is 2007.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same integer, 2007."
+      }
+    }
+  ]
+}

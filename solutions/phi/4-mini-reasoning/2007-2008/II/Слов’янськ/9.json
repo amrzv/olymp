@@ -1,0 +1,45 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "8",
+      "answer": "8",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 1, while the student's answer is 8. These values are numerically different and do not represent mathematical equivalence."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "-1 \\textless x \\leqslant 2\\sqrt{2}-1",
+      "answer": "\boxed{-1 < x \\leqslant 2\tsqrt{2}-1}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer includes the endpoint 2√2−1, which is not in the reference interval due to exclusion of 0. Additionally, the intervals' bounds differ (−3 vs. −1), leading to a distinct solution set."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "$\boxed{60^\\circ}$",
+      "answer": "$A=\frac{|B-C|}{2}, \nu=45^{\\circ}+C, B+C=135^{\\circ}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer provides equations involving angles A, B, C, which are functionally different from the reference answer. The reference answer states specific angle measures, while the student’s answer defines relationships between the angles. Without additional context, these cannot be considered equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Yes",
+      "answer": "It is possible for the sum to reach 3,000,000",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer incorrectly claims that reaching a sum of 3,000,000 is possible, while the reference answer states it is not. These positions are contradictory, confirming mathematical inequivalence."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#1",
+      "solution": "Let S be the total price of the goods before the discount. The buyer pays S if S < 300, 0.96·S if 300 ≤ S < 600, and 0.9·S if S ≥ 600.\n\n1) He has 594 UAH. The discount never exceeds 10%, so the payment is at least 0.9·S. Hence 0.9·S ≤ 594, i.e. S ≤ 660. For S = 660 (which is ≥ 600) the 10% discount applies and he pays 0.9·660 = 594 exactly. So the maximum is 660 UAH.\n\n2) He has 534 UAH. If S ≥ 600, he would pay at least 0.9·600 = 540 > 534, which is impossible. So S < 600, the discount is at most 4%, and the payment is at least 0.96·S. Hence 0.96·S ≤ 534, i.e. S ≤ 534/0.96 = 556.25. For S = 556.25 (which is ≥ 300) he pays 0.96·556.25 = 534 exactly. So the maximum is 556.25 UAH.\n\nSplitting into several purchases does not help: each separate purchase gets a discount no larger than the bound used above (10% in case 1; 4% in case 2, since no single purchase can reach 600), so the same upper bounds on the total hold.",
+      "answer": "1) 660 грн; 2) 556.25 грн (556 грн 25 коп.)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 660 for part 1 and 556.25 for part 2; the student's added currency units (грн) do not change the values."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#2",
+      "solution": "Number the cells along a \"snake\" path: $v_0$ is the lower-left corner; go along the bottom row to its right end, step up, go along the second row to its left end, step up, and so on. This lists all 49 cells as $v_0,v_1,\\dots,v_{48}$, with consecutive cells adjacent by a side. Adjacent cells have opposite colours and $v_0$ is black, so $v_i$ is black for even $i$ and white for odd $i$.\n\nManoeuvre. Suppose the chip stands on $v_{4k}$ and the cells $v_{4k+1},v_{4k+2},v_{4k+3},v_{4k+4}$ still have their initial colours (white, black, white, black). Make the 8 moves\n$$v_{4k}\\to v_{4k+1}\\to v_{4k+2}\\to v_{4k+3}\\to v_{4k+2}\\to v_{4k+3}\\to v_{4k+4}\\to v_{4k+3}\\to v_{4k+4}.$$\nThe chip lands on $v_{4k+1}$ once, on $v_{4k+2}$ twice, on $v_{4k+3}$ three times, on $v_{4k+4}$ twice, and on no other cell. Hence the white cells $v_{4k+1},v_{4k+3}$ become black, the black cells $v_{4k+2},v_{4k+4}$ remain black, nothing else changes, and the chip is now on $v_{4k+4}$.\n\nSince $48=4\\cdot 12$, perform this manoeuvre successively for $k=0,1,\\dots,11$ (96 moves in total). The chip travels from $v_0$ to $v_{48}$. Every white cell $v_1,v_3,\\dots,v_{47}$ is recoloured an odd number of times, and every black cell an even number of times ($v_0$ zero times). Therefore all cells of the board end up black. So the answer is yes.",
+      "answer": "Так, можна (yes, it is possible).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that it is possible ('Можна' = 'Так, можна' = yes, it is possible)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#3",
+      "solution": "Since \\gcd(n^2,n+1)=1 (any common prime divisor of n^2 and n+1 would divide both n and n+1), and n^2 divides 2009(n+1), it follows that n^2 \\mid 2009 = 7^2\\cdot 41. The only perfect squares dividing 7^2\\cdot 41 are 1 and 49, so n=1 or n=7.\n\nIf n=1: m = 2009\\cdot 2 = 4018.\n\nIf n=7: 49m = 2009\\cdot 8, so m = 41\\cdot 8 = 328.\n\nCheck: 4018\\cdot 1^2 = 4018 = 2009\\cdot 2 and 328\\cdot 49 = 16072 = 2009\\cdot 8. Hence the solutions are (m,n)=(4018,1) and (328,7).",
+      "answer": "(m,n)=(4018,1)\\ \\text{and}\\ (m,n)=(328,7)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two ordered pairs, (4018, 1) and (328, 7); the differences are only in notation and language."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#4",
+      "solution": "Let the column widths (left to right) be x_1, x_2, x_3, x_4 and the row heights (top to bottom) be y_1, y_2, y_3, y_4. The figure gives: x_1y_1 = 2, x_2y_1 = 4, x_2y_2 = 8, x_3y_2 = 16, x_3y_3 = 20, x_4y_3 = 25.\n\nDividing pairs of areas that share a side: x_2/x_1 = 4/2 = 2, y_2/y_1 = 8/4 = 2, x_3/x_2 = 16/8 = 2, y_3/y_2 = 20/16 = 5/4, x_4/x_3 = 25/20 = 5/4. Hence x_2 = 2x_1, x_3 = 4x_1, x_4 = 5x_1, and y_2 = 2y_1, y_3 = (5/2)y_1.\n\nThe total width is x_1 + 2x_1 + 4x_1 + 5x_1 = 12x_1, so the first column has area 168/12 = 14. Its top three cells have areas x_1y_1 = 2, x_1y_2 = 4, x_1y_3 = 5, so the bottom-left cell has area x_1y_4 = 14 - 2 - 4 - 5 = 3.\n\nThe other bottom-row cells are then x_2y_4 = 2·3 = 6, x_3y_4 = 4·3 = 12, x_4y_4 = 5·3 = 15.\n\nCheck: the row sums are 2+4+8+10 = 24, 4+8+16+20 = 48, 5+10+20+25 = 60, 3+6+12+15 = 36, and 24+48+60+36 = 168.",
+      "answer": "3, 6, 12, 15 (from left to right)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer lists the same values 3, 6, 12, 15 in the same order; the added note 'from left to right' does not change the meaning."
+      }
+    }
+  ]
+}

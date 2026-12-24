@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.2",
+      "solution": "For each prime p let x_n = v_p(a_n). Since lcm/gcd has valuation max − min, we get x_n = |x_{n-1} − x_{n-2}|. Two facts are used throughout. First, gcd(x_n, x_{n+1}) does not change along the sequence. Second, if x_n = 0 then the sequence continues as (0,g,g,0,g,g,…) with g = x_{n-1}. Also 560 ≡ 2, 1600 ≡ 1 and 2007 ≡ 0 (mod 3).\n\nSince 560 = 2^4·5·7 and 1600 = 2^6·5^2, the required valuations at indices 560 and 1600 are: p=2: (4,6); p=5: (1,2); p=7: (1,0); all other primes: (0,0).\n\nOther primes: x_560 = 0 forces zeros only at indices ≡ 560 (mod 3), unless g = 0. Since 1600 ≢ 560 (mod 3), we need g = 0, so the sequence is identically 0 from index 559 on. Hence v_p(a_2007) = 0.\n\np=7: x_1600 = 0, so x_1599 = x_1601 = g = gcd(x_560, x_561), which divides x_560 = 1. So g = 1. Since 2007 ≡ 1600+2 (mod 3), x_2007 = g = 1.\n\np=5: put x_561 = c. When gcd is 1, exactly one of every three consecutive terms is even, so c is odd. The sequence is 1, c, c−1, 1, c−2, c−3, 1, … with the value at index 562+3k equal to c−2k−1. Index 1600 = 562+3·346 requires c−693 = 2, so c = 695. Then x_1599 = 3, x_1600 = 2, x_1601 = 1, x_1602 = 1, x_1603 = 0, and from then on the sequence is 0,1,1 periodic with zeros at indices ≡ 1 (mod 3). Since 2007 ≡ 0 (mod 3), x_2007 = 1.\n\np=2: let d = gcd(x_560, x_561). Then d | 4 and d | 6, so d ∈ {1,2}. Divide the sequence by d to get y with gcd 1; its parity pattern then has period 3.\n- If d = 1, then y_560 = 4 and y_1600 = 6 are both even, but 560 ≢ 1600 (mod 3). This is impossible.\n- So d = 2, with y_560 = 2 and y_1600 = 3. Put y_561 = c (odd). Then y_{560+3k} = 2, y_{561+3k} = c−4k, y_{562+3k} = c−4k−2.\n- The value 3 at index 1600 = 562+3·346 requires c − 1386 = 3, so c = 1389. (The pattern 2,3,1,… puts 3 at an index ≡ 0 (mod 3), so it cannot give y_1600 = 3.)\n- Then y_1599 = 5, y_1600 = 3, y_1601 = 2, y_1602 = 1, y_1603 = 1, y_1604 = 0, and from then on the sequence is 0,1,1 periodic with zeros at indices ≡ 2 (mod 3). Since 2007 ≡ 0 (mod 3), y_2007 = 1, so x_2007 = 2 and v_2(a_2007) = 1.\n\nExistence: the sequence can be extended backwards by x_{n-1} = x_n + x_{n+1}, so such a sequence exists. Therefore a_2007 = 2·5·7 = 70, and this is the only possible value.",
+      "answer": "70",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer gives a_{2007} = 140, while the student's answer is 70. These are different values, so they are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.3",
+      "solution": "Візьмемо $n/m=1393/985$. Числа 1393 і 985 взаємно прості, оскільки $1393^2-2\\cdot 985^2=-1$, а $m=985\\le 2009$.\n\nЗ рівності $2\\cdot985^2=1393^2+1$ випливає, що $1393/985<\\sqrt2$. Тому $\\frac{1393k}{985}<k\\sqrt2$, і $[\\frac{nk}{m}]\\le[k\\sqrt2]$.\n\nПрипустимо, що нерівність строга для деякого $k\\le2009$. Тоді існує ціле $N$ з $\\frac{1393k}{985}<N\\le k\\sqrt2$. Позначимо $r=985N-1393k$, тоді $r\\ge1$ — ціле.\n\nУмова $N<k\\sqrt2$ (рівність неможлива, бо $\\sqrt2$ ірраціональне) дає $N^2<2k^2$. Помножимо на $985^2$: $(1393k+r)^2<2\\cdot985^2k^2=(1393^2+1)k^2$.\n\nЗвідси $2\\cdot1393kr+r^2<k^2$. Отже, $k^2>2786kr\\ge2786k$, тобто $k>2786$. Це суперечить $k\\le2009$.\n\nОтже, $[\\frac{nk}{m}]=[k\\sqrt2]$ для всіх $k=1,\\dots,2009$, і така пара існує.",
+      "answer": "Так, існує, наприклад $(m;n)=(985;1393)$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say yes, such a pair exists. The student adds an example (985; 1393). The problem statement isn't given, so I can't check the example, but it doesn't contradict the reference's final answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.4",
+      "solution": "Case n = 3 (any m ≥ 3). Fill row 1 and row 3 with the number 2 and row 2 with the number -3. Every 2×2 square contains two cells of row 2 and two cells from row 1 or row 3, so its sum is 2·2 − 2·3 = −2 < 0. Every 3×3 square contains three cells from each row, so its sum is 3·(2 − 3 + 2) = 3 > 0. So all pairs (3; m) work.\n\nCase n ≥ 4. Then m ≥ 4, so the table contains a 4×4 sub-table. Take the sum of all four 3×3 squares inside it. Each corner cell is counted once, each non-corner edge cell twice, and each of the 4 central cells four times. Now take the sum of all nine 2×2 squares inside it. A corner cell lies in 1 such square, a non-corner edge cell in 2, and a central cell in 4. The two weightings coincide cell by cell, so the sum of the four 3×3 sums equals the sum of the nine 2×2 sums. The left side is positive, being a sum of four positive numbers, and the right side is negative, being a sum of nine negative numbers. This is a contradiction, so no such filling exists when n ≥ 4.",
+      "answer": "(3;m) for every natural m ≥ 3, and no pairs with n ≥ 4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the same family of pairs (3, m) with m ≥ 3. The added remark that no pairs with n ≥ 4 exist is consistent with the reference, since the first coordinate must then be 3. The answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#3.2",
+      "solution": "Notation. Let F = 2(1+a²)(1+b²)(1+c²) − (1+abc)(1+a)(1+b)(1+c). We must show F ≥ 0.\n\nStep 0 (inversion symmetry and reduction). For a,b,c>0, replacing (a,b,c) by (1/a,1/b,1/c) divides both sides of the original inequality by abc. So the inequality is invariant under this substitution. Moreover, we may assume that some two of the variables, call them a,b, satisfy ab ≤ 1. If one variable is 0, take it as a. Otherwise order a ≤ b ≤ c. If ab > 1, then bc ≥ ab > 1, and after inversion the pair (1/b,1/c) has product < 1. Let c be the remaining variable.\n\nStep 1 (F as a quadratic in c). Put x=ab, σ=a+b, A=(1+a²)(1+b²)=(1−x)²+σ², B=(1+a)(1+b)=1+σ+x, m=1+x, n=1−x. Then F = G(c) = (2A−Bx)c² − Bm·c + (2A−B).\n\nStep 2 (leading coefficient). Since 5t²−4t+1>0, we have 1+t² ≥ (4/5)(1+t) and 1+t² ≥ (4/5)t(1+t) for t ≥ 0. Hence A ≥ (16/25)B and A ≥ (16/25)Bx. Therefore 2A > Bx, and also 4A > B(1+x)=Bm.\n\nStep 3 (discriminant). The discriminant of G is D = B²m² − 4(2A−Bx)(2A−B) = −Q, where Q = 16A² − 8ABm − B²n² = (4A−Bm)² − 2B²(1+x²). Since 4A > Bm, Q ≥ 0 is equivalent to 4A − Bm ≥ B√(2(1+x²)). By AM-GM, √(2(1+x²)) ≤ (3x²+2x+3)/(2m). So it suffices to prove H := 8mA − BK ≥ 0, where K = 5x²+6x+5. Explicitly, H(σ) = 8mσ² − Kσ + m(3x²−22x+3), for σ ≥ 2y, where y=√x ∈ [0,1].\n\nStep 4 (H ≥ 0). Put σ=2y+d with d ≥ 0. Then H = 8m d² + (32my−K)d + H(2y). A direct computation gives H(2y) = 3y⁶−10y⁵+13y⁴−12y³+13y²−10y+3 = (y−1)⁴(3y²+2y+3) ≥ 0.\n- If 32my ≥ K, then H ≥ H(2y) ≥ 0.\n- Otherwise, let φ(y)=32y+32y³−K. For y ∈ [0,1], φ'(y) = 32+96y²−20y³−12y ≥ 96y² ≥ 0, so φ is increasing. Also φ(1/6) ≈ 0.31 > 0. Hence the second case forces y < 1/6. Then 0 < K−32my ≤ K < 5.2, so (K−32my)² < 27.1. On the other hand, 32m·H(2y) ≥ 32·(5/6)⁴·3 > 46. So the discriminant of H as a quadratic in d is negative, and H > 0.\nThus Q ≥ 0, so D ≤ 0. With a positive leading coefficient, G(c) ≥ 0 for all real c, i.e. F ≥ 0. This proves the inequality.\n\nStep 5 (equality). Suppose F=0. Since G has positive leading coefficient, G(c) ≥ −D/(4(2A−Bx)) ≥ 0, so equality forces D=0, hence Q=0 and H=0. In the second case of Step 4, H>0, so we are in the first case with H(2y)=0, which gives y=1, i.e. x=1. Then H = 16σ²−16σ−32 = 16(σ−2)(σ+1) = 0 gives σ=2, so a=b=1. Then A=B=4 and G(c)=4(c−1)², so c=1. The reductions in Step 0 map (1,1,1) to itself, so in all cases equality holds only for a=b=c=1. At that point both sides equal 1, so equality is indeed attained.",
+      "answer": "Inequality holds for all a,b,c ≥ 0; equality holds only when a=b=c=1.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that equality is attained at a=b=c=1. The student also says the inequality holds for all a,b,c ≥ 0 and that equality holds only at that point. The reference says nothing about the domain, so this extra detail does not contradict it, and \"only\" is the natural reading of the reference. The final answers agree."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#4.1",
+      "solution": "The statement appears garbled; I read it as $1324+279^m+5^n$ being a $k$-th power, which is the standard version of this problem.\n\n**k = 2 is impossible.** Suppose $1324+279^m+5^n$ is a perfect square.\n- Mod 4: $1324\\equiv0$, $279^m\\equiv(-1)^m$, $5^n\\equiv1$. The sum is $\\equiv 1+(-1)^m$. If $m$ is even this is $2$, not a square, so $m$ must be odd.\n- Mod 5 with $m$ odd: $1324\\equiv4$, $279^m\\equiv(-1)^m\\equiv4$, and $5^n\\equiv0$. The sum is $\\equiv 8\\equiv3$, which is not a quadratic residue mod 5. Contradiction.\n\n**k = 3 works.** Take $m=1$, $n=3$: $1324+279+125=1728=12^3$.\n\nThe smallest such $k$ is therefore $3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is k = 3 and the student's answer is 3. They give the same value for k, so they are equivalent."
+      }
+    }
+  ]
+}

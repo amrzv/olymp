@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "By the triangle inequality, both \\(2|x|=|(x+y)+(x-y)|\\) and \\(2|y|=|(x+y)-(x-y)|\\) are at most \\(|x+y|+|x-y|=1\\). Thus \\(x,y\\in[-\\tfrac12,\\tfrac12]\\). On this interval, \\(f(t)=t^2-6t=(3-t)^2-9\\) is decreasing, so \\[ -\\frac{11}{2}=2f(\\tfrac12)\\le f(x)+f(y)\\le 2f(-\\tfrac12)=\\frac{13}{2}. \\] The lower bound is attained at \\((\\tfrac12,\\tfrac12)\\) and the upper bound at \\((-\\tfrac12,-\\tfrac12)\\); both pairs satisfy the given constraint.",
+      "answer": "\\(\\min=-\\frac{11}{2},\\quad \\max=\\frac{13}{2}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same minimum, -11/2, and the same maximum, 13/2."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "Let \\(M\\) be the midpoint of \\(CL\\). Since \\(BC=BL\\), the bisector \\(BQ\\) passes through \\(M\\) perpendicular to \\(DC\\). Also, \\(Q\\) lies on the same side of \\(DC\\) as \\(K\\), opposite \\(B\\), so \\(M\\) lies between \\(B\\) and \\(Q\\). In right triangle \\(DMQ\\), we therefore have \\(\\angle MQD=\\alpha\\) and \\(\\angle MDQ=\\tfrac12\\angle CDK\\). Thus \\(\\angle CDK=\\pi-2\\alpha\\).\n\nAssume the intended base of \\(CDK\\) is \\(CK\\). Then \\(\\angle DCK=\\alpha\\), so \\(\\angle BAD=\\pi-\\alpha\\). Since \\(BL=BC=AD\\) and \\(DK=DC=AB\\), the quadrilaterals \\(ABLD\\) and \\(ADKB\\) are isosceles trapezoids. Their symmetries give \\(\\angle BAL=\\angle ABD\\) and \\(\\angle KAD=\\angle ADB\\). These two angles sum to \\(\\pi-\\angle BAD=\\alpha<\\angle BAD\\). Hence the interior rays \\(AL\\) and \\(AK\\) enclose \\(\\angle LAK=\\angle BAD-\\alpha=\\pi-2\\alpha\\). The extended sine rule gives \\(R=KL/(2\\sin\\angle LAK)=a/(2\\sin(2\\alpha))\\).\n\nThe missing base matters. For example, take \\(C=(0,0), D=(2,0), B=(-1,1), K=(1,-1), L=(-2,0)\\), so \\(A=(1,1)\\). Here \\(BC=BL\\), but \\(CK=DK\\), making \\(CD\\) the base. We have \\(\\angle CDK=\\pi/4\\), hence \\(\\alpha=3\\pi/8\\), while \\(\\sin\\angle LAK=3/\\sqrt{10}\\) gives \\(R/a=\\sqrt{10}/6\\). The \\(CK\\)-base construction with \\(\\angle DCK=3\\pi/8\\) instead gives \\(R/a=1/\\sqrt{2}\\), and both figures can be scaled to the same prescribed \\(a\\).",
+      "answer": "\\(\\displaystyle R=\\frac{a}{2\\sin(2\\alpha)}\\) if the omitted base is \\(CK\\); the radius is not uniquely determined as written.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The formulas coincide, but the reference gives a definite radius without qualification. The student gives that radius only if the omitted base is CK and says it is not uniquely determined as written."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "Suppose an increasing geometric progression with ratio \\(r>1\\) contains \\(m\\ge2\\) elements of \\(A\\), denoted by \\(x_1<\\cdots<x_m\\) at indices \\(n_1<\\cdots<n_m\\). Since \\(r^{n_i-n_1}=x_i/x_1\\) is rational, there is a least positive integer \\(d\\) with \\(r^d\\) rational. Each \\(n_i-n_1\\) is divisible by \\(d\\): otherwise its remainder \\(s\\) upon division by \\(d\\) would satisfy \\(0<s<d\\) and \\(r^s\\) would also be rational. Thus the indices are spaced at least \\(d\\) apart, so \\(k=(n_m-n_1)/d\\ge m-1\\).\n\nWrite \\(r^d=a/b\\) in lowest terms. Since \\(a>b\\ge1\\), we have \\(a\\ge2\\). The fraction \\(x_m/x_1=a^k/b^k\\) is in lowest terms on the right, so \\(a^k\\mid x_m\\). Hence \\(2^{m-1}\\le a^k\\le x_m\\le2008<2^{11}\\), giving \\(m\\le11\\). The progression \\(1,2,4,\\ldots\\) attains the bound: its eleven terms from \\(2^0\\) through \\(2^{10}=1024\\) all lie in \\(A\\).",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the integer 11."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "Let \\(N\\) denote the given number. Completing the cube gives \\(N+27=(n+3)^3+2000n^2\\). Since \\(N\\) ends in 3, \\(10\\mid N+27\\), so \\(10\\mid(n+3)^3\\). Thus both primes 2 and 5 divide \\(n+3\\), giving \\(10\\mid n+3\\) and hence \\(1000\\mid(n+3)^3\\). Since \\(2000n^2\\) is also divisible by 1000, the identity yields \\(N\\equiv-27\\equiv973\\pmod{1000}\\).",
+      "answer": "Hundreds digit: 9; tens digit: 7.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "In 97, 9 is the tens digit and 7 is the ones digit. The student places both digits one position too far to the left."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "Let an empty rectangle span \\(h\\) rows and \\(w\\) columns. The colored cells in those \\(h\\) rows must occupy distinct columns among the \\(10-w\\) columns outside the rectangle. Hence \\(h+w\\le 10\\), so its area satisfies \\(hw\\le (h+w)^2/4\\le 25\\). Coloring the ten cells on the main diagonal leaves the upper-right \\(5\\times5\\) block empty, attaining the bound.",
+      "answer": "25",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 25."
+      }
+    }
+  ]
+}

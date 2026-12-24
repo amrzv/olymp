@@ -1,0 +1,15 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/11.md#1",
+      "solution": "Since \\(f(0)=b/d=1\\), we have \\(b=d\\ne 0\\). From \\(f(1)=0\\), the numerator at \\(x=1\\) vanishes, so \\(a=-b=-d\\). Thus \\(f(2)=3\\) gives \\(-d=3(2c+d)\\), hence \\(c=-2d/3\\). Substituting at \\(x=3\\) yields \\(f(3)=\\frac{-3d+d}{-2d+d}=2\\).",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives 2, exactly the value the reference assigns to f(3)."
+      }
+    }
+  ]
+}

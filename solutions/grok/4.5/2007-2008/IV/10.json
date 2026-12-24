@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "The constraint $|x+y|+|x-y|=1$ is equivalent to $\\max(|x|,|y|)=1/2$. Thus the feasible set is the boundary of the square with vertices $(\\pm 1/2,\\pm 1/2)$.\n\nRewrite the objective as\n$$x^2-6x+y^2-6y=(x-3)^2+(y-3)^2-18.$$\nIt therefore suffices to find the extreme values of the squared Euclidean distance from the point $(3,3)$ to the square boundary.\n\nEvaluating on each side of the square shows that the squared distance attains its minimum value $25/2$ at the vertex $(1/2,1/2)$ and its maximum value $49/2$ at the vertex $(-1/2,-1/2)$. Consequently the objective attains the values\n$$\\frac{25}{2}-18=-\\frac{11}{2},\\qquad\\frac{49}{2}-18=\\frac{13}{2}.$$\n\n(The same extremes are recovered by the change of variables $u=x+y$, $v=x-y$ with $|u|+|v|=1$, which reduces the objective to a quadratic function of a single real variable on the interval $[-1,1]$.)",
+      "answer": "$-\\dfrac{11}{2}$, $\\dfrac{13}{2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Student gives the same min and max values (-11/2 and 13/2) as the reference; omission of explicit min/max labels and the expression does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "Let $\\angle DAB=\\beta$. The conditions that $K$ lies on the ray opposite $\\overrightarrow{CB}$ and that $\\triangle CDK$ is isosceles with base $CK$ force $\\beta>90^\\circ$ (so that the analogous condition on $L$ is simultaneously satisfiable). Consequently $\\angle ABC=180^\\circ-\\beta$, $\\angle BCD=\\beta$ and $\\angle CDA=180^\\circ-\\beta$. Direct angle chasing in $\\triangle CBL$ and $\\triangle CDK$ then yields\n\\[\n\\angle CBL=\\angle CDK=2\\beta-180^\\circ.\n\\]\nThe angle bisector of $\\angle CBL$ is perpendicular to $AB$, while the angle bisector of $\\angle CDK$ is perpendicular to $AD$. Their intersection $Q$ therefore satisfies\n\\[\n\\angle BQD=180^\\circ-\\beta.\n\\]\nThe given datum $\\angle BQD=\\alpha$ forces $\\beta=180^\\circ-\\alpha$.\n\nPlace the parallelogram in the coordinate plane with $A$ at the origin, $B=(b,0)$ and $D=(d\\cos\\beta,d\\sin\\beta)$. Substituting $\\beta=180^\\circ-\\alpha$ produces the explicit positions\n\\[\nL=(b+d\\cos\\alpha,\\,d\\sin\\alpha),\\qquad\nK=(-b\\cos 2\\alpha-d\\cos\\alpha,\\,d\\sin\\alpha+b\\sin 2\\alpha).\n\\]\nA routine distance computation shows $AL=AK$ and\n\\[\nKL=2\\,AL\\,\\cos\\alpha.\n\\]\nHence $AL=AK=a/(2\\cos\\alpha)$. The apex angle of isosceles triangle $ALK$ is $180^\\circ-2\\alpha$, so the circumradius is\n\\[\nR=\\frac{KL}{2\\sin(180^\\circ-2\\alpha)}=\\frac{a}{2\\sin 2\\alpha}.\n\\]",
+      "answer": "\\dfrac{a}{2\\sin 2\\alpha}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both expressions denote the identical quantity a/(2 sin(2 alpha)); differences are only in LaTeX fraction commands and whitespace."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "Any increasing geometric progression consisting of positive integers must have a rational common ratio \\(r = p/q > 1\\) where \\(p, q\\) are coprime positive integers with \\(p > q \\geq 1\\). Any finite sequence of \\(k\\) terms in such a progression can therefore be written in the form\n\\[\nm q^{k-1},\\quad m q^{k-2}p,\\quad \\dots,\\quad m p^{k-1}\n\\]\nfor some positive integer \\(m\\). In particular the largest term is at least \\(p^{k-1}\\). Since \\(p \\geq 2\\),\n\\[\np^{k-1} \\geq 2^{k-1}.\n\\]\nIf \\(k = 12\\), then the largest term is at least \\(2^{11} = 2048 > 2008\\), which is impossible. Hence no geometric progression of length 12 can lie entirely inside \\(A\\).\n\nOn the other hand the sequence of powers of 2\n\\[\n1,2,4,\\dots,2^{10} = 1024\n\\]\nconsists of 11 terms, all belonging to \\(A\\). Consequently the maximal possible number of common elements is exactly 11.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: the number 11."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "The number in question is \\(m = n^3 + 2009n^2 + 27n\\). The condition that the decimal representation of \\(m\\) ends with the digit 3 means that \\(m \\equiv 3 \\pmod{10}\\).\n\nWorking modulo 10, we have\n\\[m \\equiv n^3 + 9n^2 + 7n \\pmod{10}.\\]\nChecking all possible last digits \\(d = 0, \\dots, 9\\) of \\(n\\) shows that the congruence holds if and only if \\(d = 7\\). Thus \\(n \\equiv 7 \\pmod{10}\\), so we may write \\(n = 10k + 7\\) for some integer \\(k \\ge 0\\).\n\nIt remains to determine the last three digits of \\(m\\). Working modulo 1000 we have\n\\[m \\equiv n^3 + 9n^2 + 27n \\pmod{1000}.\\]\nSubstitute \\(n = 10k + 7\\):\n\\begin{align*}\n(10k + 7)^3 &\\equiv 100k^2 + 470k + 343,\\\\\n9(10k + 7)^2 &\\equiv 900k^2 + 260k + 441,\\\\\n27(10k + 7) &\\equiv 270k + 189\n\\pmod{1000}.\n\\end{align*}\nAdding these contributions yields\n\\[k^2\\text{-coefficient } 1000 \\equiv 0, \\qquad k\\text{-coefficient } 1000 \\equiv 0,\\]\nand constant term\n\\[343 + 441 + 189 = 973.\\]\nHence \\(m \\equiv 973 \\pmod{1000}\\) for every such \\(n\\). In particular, the hundreds digit of \\(m\\) is 9 and the tens digit is 7.",
+      "answer": "9, 7",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference is the single integer 97; student answer is the pair of integers 9 and 7. These denote different mathematical results."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "The colored cells correspond to a permutation matrix: exactly one colored cell in each row and each column. Consider an arbitrary axis-aligned rectangle consisting of $h$ consecutive rows and $w$ consecutive columns that contains no colored cell. The $h$ colored cells lying in the chosen rows must then occupy $h$ distinct columns outside the chosen block of $w$ columns. Consequently\n\\[\nh\\le 10-w\\qquad\\text{i.e.}\\qquad h+w\\le 10.\n\\]\nThe product $hw$ subject to this linear constraint is maximized when $\\{h,w\\}=\\{5,5\\}$, giving the upper bound\n\\[\nhw\\le 5\\cdot 5=25.\n\\]\n(The same bound holds for every other admissible pair $(h,w)$: $4\\cdot 6=24$, $3\\cdot 7=21$, etc.)\n\nThe bound is attained. Place colored cells at positions $(i,i)$ for $i=1,\\dots,10$ (the identity permutation). The $5\\times 5$ block formed by rows $1$--$5$ and columns $6$--$10$ contains no colored cell and has area $25$. Therefore the largest empty-rectangle area that can occur is exactly $25$.",
+      "answer": "25",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical number 25; they denote the same mathematical result."
+      }
+    }
+  ]
+}

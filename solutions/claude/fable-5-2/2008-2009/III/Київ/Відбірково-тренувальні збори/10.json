@@ -1,0 +1,55 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.2",
+      "solution": "For a prime $p$ put $x_n=v_p(a_n)$. The $p$-exponent of $[u,v]/(u,v)$ is $\\max-\\min$, hence $x_n=|x_{n-1}-x_{n-2}|$. Facts: (1) $M_n=\\max(x_n,x_{n+1})$ is non-increasing, because $x_{n+2}\\le\\max(x_n,x_{n+1})$; (2) $\\gcd(x_n,x_{n+1})$ does not depend on $n$, since $\\gcd(x_{n+1},|x_{n+1}-x_n|)=\\gcd(x_{n+1},x_n)$; (3) if $x_n=0$, $x_{n+1}=c$, the sequence continues $0,c,c,0,c,c,\\dots$ with period 3. We have $560=2^4\\cdot5\\cdot7$, $1600=2^6\\cdot5^2$, $1600=562+3\\cdot346$, $2007=1605+3\\cdot134$.\\n\\nCase $p\\notin\\{2,5,7\\}$: $x_{560}=0$, $x_{561}=d$, so by (3) $x_{562+3k}=d$; thus $0=x_{1600}=d$, all later terms vanish and $x_{2007}=0$.\\n\\nCase $p=7$: $x_{1600}=0$; let $x_{1601}=c$. By (2) $c=\\gcd(x_{1600},x_{1601})=\\gcd(x_{560},x_{561})$ divides $x_{560}=1$, so $c=1$. By (3) $x_{1601+3j}=x_{1602+3j}=1$, so $x_{2007}=x_{1602+3\\cdot135}=1$.\\n\\nLemma. If $x_{560}=a>0$ and $x_{1600}=b>a$, then $x_{1599}=a+b$. Proof. Let $t=x_{561}$. We show by induction that $x_{560+3k}=a$ and $x_{561+3k}=t-2ka>a$ for $k=0,\\dots,346$. For $k=0$: $\\max(a,t)=M_{560}\\ge M_{1599}\\ge b>a$, so $t>a$. If the claim holds for some $k\\le345$ with $s=t-2ka>a$, then $x_{562+3k}=s-a$, $x_{563+3k}=a$, $x_{564+3k}=|s-2a|$. Since $563+3k\\le1598$, $\\max(a,|s-2a|)=M_{563+3k}\\ge M_{1599}\\ge b>a$, so $|s-2a|>a$; as $s-2a>-a$, this gives $s-2a>a$, i.e. $x_{560+3(k+1)}=a$ and $x_{561+3(k+1)}=t-2(k+1)a>a$. For $k=346$: $x_{1598}=a$, $x_{1599}=t-692a>a$, so $b=x_{1600}=x_{1599}-a$, i.e. $x_{1599}=a+b$ (and $t=b+693a$). $\\square$\\n\\nCase $p=5$: $a=1$, $b=2$: $x_{1599}=3$, $x_{1600}=2$, then $1,1,0,1,1,0,\\dots$, i.e. $x_{1603}=0$, $x_{1604}=x_{1605}=1$ with period 3, so $x_{2007}=x_{1605}=1$.\\n\\nCase $p=2$: $a=4$, $b=6$: $x_{1599}=10$, $x_{1600}=6$, $x_{1601}=4$, $x_{1602}=2$, $x_{1603}=2$, $x_{1604}=0$, $x_{1605}=2$, $x_{1606}=2,\\dots$ with period 3, so $x_{2007}=x_{1605}=2$.\\n\\nHence necessarily $a_{2007}=2^2\\cdot5\\cdot7=140$.\\n\\nExistence: take $a_{560}=560$, $a_{561}=2^{2778}\\cdot5^{695}\\cdot7^{693}$. The exponents then evolve as $x_{560+3k}=a$, $x_{561+3k}=t-2ka$, $x_{562+3k}=t-(2k+1)a$ for $k\\le346$, giving at $n=1600$ the exponents $2778-693\\cdot4=6$, $695-693=2$, $693-693=0$, i.e. $a_{1600}=1600$. Backwards one may put $a_{n-2}=a_{n-1}a_n$. So the value 140 is attained and it is the only possible one.",
+      "answer": "140",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the value 140 for a_{2007}; the student's answer simply omits the label."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.3",
+      "solution": "Yes. Take $m=985$, $n=1393$ (a convergent of $\\sqrt2$ from below).\n\n1) $n^2-2m^2=1940449-1940450=-1$. Hence $\\gcd(m,n)=1$, $m\\le 2009$, and $n<m\\sqrt2$, i.e. $\\frac nm<\\sqrt2$.\n\n2) Since $\\frac{nk}{m}<k\\sqrt2$, we have $\\left[\\frac{nk}{m}\\right]\\le[k\\sqrt2]$ for every natural $k$. Suppose that for some $k\\le 2009$ the inequality is strict, and let $j=[k\\sqrt2]$. Then $\\frac{nk}{m}<j<k\\sqrt2$ (the right inequality is strict because $\\sqrt2$ is irrational). From $nk<jm$ with integers we get $jm-nk\\ge1$, so $j\\ge\\frac{nk+1}{m}$, and therefore $k\\sqrt2>\\frac{nk+1}{m}$, i.e. $k(m\\sqrt2-n)>1$.\n\n3) But $m\\sqrt2-n=\\frac{2m^2-n^2}{m\\sqrt2+n}=\\frac{1}{m\\sqrt2+n}<\\frac1{2n}=\\frac1{2786}$, because $m\\sqrt2>n$. Hence $k>2786>2009$, a contradiction.\n\nTherefore $\\left[\\frac{1393k}{985}\\right]=[k\\sqrt2]$ for all $k=1,2,\\ldots,2009$, so the required pair exists: $(m;n)=(985;1393)$.",
+      "answer": "Так, існує: наприклад, $(m;n)=(985;1393)$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that such an object exists (\"Так, існує\"). The student additionally gives a concrete example, which does not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.4",
+      "solution": "**Example for $n=3$, any $m\\ge 3$.** Fill rows 1 and 3 entirely with $2$ and row 2 entirely with $-3$. Every $2\\times 2$ square contains two cells of row 2 and two cells of row 1 or row 3, so its sum is $2\\cdot 2+2\\cdot(-3)=-2<0$. Every $3\\times 3$ square consists of three full columns of height 3, so its sum is $3\\cdot(2-3+2)=3>0$. Hence all pairs $(3;m)$, $m\\ge 3$, work.\n\n**Impossibility for $n\\ge 4$.** If $m\\ge n\\ge 4$, the table contains a $4\\times 4$ subtable, so it suffices to show that a $4\\times 4$ table cannot be filled as required.\n\nIn a $4\\times 4$ table, add up the sums of all nine $2\\times 2$ squares. The cell in row $i$, column $j$ is counted $r_i c_j$ times, where $r_i$ is the number of pairs of adjacent rows containing row $i$, and similarly for $c_j$; thus $(r_1,r_2,r_3,r_4)=(c_1,c_2,c_3,c_4)=(1,2,2,1)$.\n\nNow add up the sums of all four $3\\times 3$ squares. The cell $(i,j)$ is counted $r'_i c'_j$ times, where $r'_i$ is the number of triples of consecutive rows containing row $i$; again $(r'_1,\\dots,r'_4)=(c'_1,\\dots,c'_4)=(1,2,2,1)$.\n\nSo both totals equal the same weighted sum of the entries, with weights\n$$\\begin{pmatrix}1&2&2&1\\\\2&4&4&2\\\\2&4&4&2\\\\1&2&2&1\\end{pmatrix}.$$\nBut the first total is a sum of nine negative numbers, hence negative, while the second is a sum of four positive numbers, hence positive. This is a contradiction.\n\n**Answer:** exactly the pairs $(3;m)$ with $m\\ge 3$.",
+      "answer": "$(n;m)=(3;m)$, where $m\\ge 3$ is any natural number (i.e. $n=3$, $m\\ge 3$ arbitrary)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the pairs with first component 3 and second component m, for any natural m >= 3; the difference is only in language and notation."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#3.2",
+      "solution": "1) For every $x\\ge 0$ the following identity holds: $2(1+x^2)^3-(1+x^3)(1+x)^3 = x^6-3x^5+3x^4-2x^3+3x^2-3x+1=(x-1)^4(x^2+x+1)\\ge 0$. Hence $\\left(\\frac{1+x^2}{1+x}\\right)^3\\ge \\frac{1+x^3}{2}$, with equality only for $x=1$. 2) By AM-GM, $a^3+b^3+c^3\\ge 3abc$ and $a^3b^3+b^3c^3+c^3a^3\\ge 3a^2b^2c^2$, so $(1+a^3)(1+b^3)(1+c^3)=1+(a^3+b^3+c^3)+(a^3b^3+b^3c^3+c^3a^3)+a^3b^3c^3\\ge 1+3abc+3a^2b^2c^2+a^3b^3c^3=(1+abc)^3$. 3) Multiplying the inequalities of step 1 for $x=a,b,c$ (all sides are positive) and then using step 2: $\\left(\\frac{(1+a^2)(1+b^2)(1+c^2)}{(1+a)(1+b)(1+c)}\\right)^3\\ge \\frac{(1+a^3)(1+b^3)(1+c^3)}{8}\\ge\\left(\\frac{1+abc}{2}\\right)^3$. Taking cube roots gives the required inequality. Equality: it forces equality in each of the three inequalities of step 1 (their sides are positive), i.e. $a=b=c=1$; conversely, for $a=b=c=1$ both sides equal $1$. Therefore equality holds only when $a=b=c=1$.",
+      "answer": "$a=b=c=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both state that equality holds at a=b=c=1; the student's answer gives the same condition."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#4.1",
+      "solution": "Remark on the statement: as printed, the expression $1324+279m+5$ does not contain $n$ at all, although $n$ is mentioned. The exponents were evidently lost, so I solve the problem for $N=1324+279^m+5^n$. (Read literally, $1324+279m+5=3(443+93m)$ with $443+93m\\equiv 2\\pmod 3$, so the number is divisible by $3$ but not by $9$ and is never a $k$-th power with $k\\ge 2$; under that reading no such $k$ would exist.) Solution for $N=1324+279^m+5^n$. First, $N$ is never a perfect square. If $m$ is even: $1324\\equiv 0$, $279^m\\equiv(-1)^m=1$, $5^n\\equiv 1\\pmod 4$, so $N\\equiv 2\\pmod 4$, while squares are $0$ or $1$ modulo $4$. If $m$ is odd: $1324\\equiv -1$, $279^m\\equiv(-1)^m=-1$, $5^n\\equiv 0\\pmod 5$, so $N\\equiv -2\\equiv 3\\pmod 5$, while squares are $0,1,4$ modulo $5$. Hence $k=2$ is impossible and $k\\ge 3$. On the other hand, for $m=1$, $n=3$ we get $1324+279+125=1728=12^3$, so $k=3$ is attained. Therefore the smallest $k$ is $3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer 3 is the same value as the reference k = 3."
+      }
+    }
+  ]
+}

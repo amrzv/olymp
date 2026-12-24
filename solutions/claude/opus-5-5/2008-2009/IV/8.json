@@ -1,0 +1,45 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/8.md#1",
+      "solution": "We need $n^3 = k! + 2$.\n\n1) Case $k\\ge 6$. Then $9 \\mid k!$, so $n^3 \\equiv 2 \\pmod 9$. We check which residues cubes can have modulo 9. If $3\\mid n$, then $n^3\\equiv 0$. Otherwise $n\\equiv \\pm1,\\pm2,\\pm4 \\pmod 9$. Since $1^3=1$, $2^3=8\\equiv -1$ and $4^3=64\\equiv 1$, every cube is $\\equiv 0$ or $\\pm1 \\pmod 9$. The residue $2$ never occurs, so there are no solutions with $k\\ge 6$.\n\n2) Case $k\\le 5$. We check each value directly:\n- $k=1$: $n^3=3$, which is not a cube.\n- $k=2$: $n^3=4$, which is not a cube.\n- $k=3$: $n^3=8$, so $n=2$.\n- $k=4$: $n^3=26$, which is not a cube since $27=3^3$.\n- $k=5$: $n^3=122$, which is not a cube since $125=5^3$.\n\nCheck: $2^3-2=6=3!$.\n\nTherefore the only pair is $n=2$, $k=3$.",
+      "answer": "$(n,k)=(2,3)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student writes the pair (n,k)=(2,3), which gives exactly n = 2 and k = 3, the same as the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#2",
+      "solution": "Label the vertices A_1, ..., A_{2009} in cyclic order. Two vertices are joined by a side exactly when they are neighbours on this cycle.\n\n1) Each side contains at most one marked vertex. Each vertex is an endpoint of exactly 2 sides. Hence 2m \\le 2009, so m \\le 1004.\nThe marking A_1, A_3, ..., A_{2007} uses 1004 vertices. No two of them are adjacent: A_{2007} and A_1 are separated by A_{2008} and A_{2009}. So the maximum is 1004.\n\n2) First reformulate the condition. Suppose three marked vertices each have a neighbour among the other two. Then the graph they induce has no isolated vertex. With only one edge, the third vertex would be isolated, so there are at least two edges. Two sides sharing a vertex means the three vertices are consecutive. Conversely, three consecutive marked vertices violate the condition. So the condition is equivalent to: no three consecutive vertices are all marked.\n\nUpper bound: consider the 2009 triples of consecutive vertices (A_i, A_{i+1}, A_{i+2}). Each contains at most 2 marked vertices, and each vertex lies in exactly 3 of these triples. Hence 3m \\le 2\\cdot 2009 = 4018, so m \\le 1339.\n\nConstruction: leave unmarked A_3, A_6, ..., A_{2007} (669 vertices) and A_{2009}; mark all others. That gives 2009 - 670 = 1339 marked vertices. Going around the cycle, the runs of marked vertices between unmarked ones are A_1A_2, then A_{3k+1}A_{3k+2}, then A_{2008} alone. No run has length 3, so the condition holds. The maximum is 1339.",
+      "answer": "1) 1004; 2) 1339",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 1004 for part 1 and 1339 for part 2, so they agree in both parts. Only the formatting differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#3",
+      "solution": "Let the class have $b$ boys and $g$ girls.\n\n**Counting the candies.** Each boy gave every girl one candy, which gives $bg$ candies „Білочка”. Each girl gave every boy one candy, which gives $bg$ candies „Караван”. So $2bg$ candies were given in total.\n\nEach boy received $g$ candies and ate 2 of them. Each girl received $b$ candies and ate 3 of them. So $2b+3g$ candies were eaten. This requires $g\\ge 2$ and $b\\ge 3$.\n\n**The equation.** The eaten candies are a quarter of all gifts:\n$$2b+3g=\\frac{2bg}{4}=\\frac{bg}{2}\\iff bg-4b-6g=0\\iff (b-6)(g-4)=24.$$\n\n**Sign of the factors.** If both factors were negative, then $b\\le5$ and $g\\le3$. With $b\\ge3$ and $g\\ge2$ this gives $(6-b)(4-g)\\le 3\\cdot 2=6<24$, which is impossible. Hence both factors are positive.\n\n**Maximising.** Write $b-6=d$ and $g-4=\\frac{24}{d}$, where $d$ is a positive divisor of $24$. Then\n$$b+g=10+d+\\frac{24}{d}.$$\nThe divisor pairs $(d,\\tfrac{24}{d})$ give the following totals:\n- $(1,24)$ or $(24,1)$: $b+g=35$;\n- $(2,12)$ or $(12,2)$: $b+g=24$;\n- $(3,8)$ or $(8,3)$: $b+g=21$;\n- $(4,6)$ or $(6,4)$: $b+g=20$.\n\nThe maximum is $35$.\n\n**Check.** Take $b=7$, $g=28$. The gifts total $2\\cdot7\\cdot28=392$. The eaten candies total $7\\cdot2+28\\cdot3=98=392/4$. Each boy received 28 candies and each girl received 7, so the eating is possible.\n\nThe case $b=30$, $g=5$ also works: $300$ candies were given and $60+15=75=300/4$ were eaten.\n\nTherefore at most 35 children could be in the class.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 35, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#7",
+      "solution": "Нехай аркуш має 2009 рядків і 4018 стовпців. Зауважимо, що 4018 = 2011 + 2007.\n\n**Перший хід Варі.** Варя зафарбовує рамку прямокутника 2009×2011 (тобто n = 2009), що займає стовпці 1–2011. Незафарбованими лишаються дві частини:\n- A — внутрішність рамки, прямокутник 2007×2009 (рядки 2–2008, стовпці 2–2010);\n- B — смуга праворуч, прямокутник 2009×2007 (стовпці 2012–4018).\n\nЖодна клітина з A не має спільної сторони з клітиною з B, бо стовпці A не перевищують 2010, а стовпці B не менші за 2012.\n\n**Кожна наступна рамка лежить цілком в A або цілком у B.** Кожна рамка — зв'язна множина клітин: кільце, або для n = 1, 2 суцільний прямокутник 1×1, 1×3, 2×2, 2×4. Вона не перетинає першу рамку, тому лежить в одній із частин A чи B. Рамка лежить у прямокутній частині тоді й лише тоді, коли там лежить весь її прямокутник. Отже, гра розпадається на дві незалежні гри: на прямокутнику 2007×2009 і на прямокутнику 2009×2007.\n\n**Відповідність між частинами.** Відображення φ(r,c) = (c−1, r+2010) (транспонування разом зі зсувом) бієктивно переводить A в B. Межу прямокутника a×b в A воно переводить у межу прямокутника b×a в B. Тому дозволена рамка переходить у дозволену: n×n — у n×n, а n×(n+2) — у (n+2)×n.\n\n**Стратегія Варі.** Якщо Таня фарбує рамку G в A, Варя фарбує φ(G) в B. Якщо Таня фарбує G у B, Варя фарбує φ⁻¹(G) в A.\n\nПісля кожного ходу Варі зберігається інваріант: зафарбована частина B є образом φ зафарбованої частини A. Тому відповідь Варі завжди можлива:\n- вона лежить в іншій частині, ніж G, отже не перетинає G;\n- вона не перетинає попередніх рамок, бо G їх не перетинала, а за інваріантом зафарбоване в обох частинах відповідає одне одному.\n\nКожен хід зафарбовує хоча б одну клітину, тому гра скінченна. Варя завжди має відповідь, отже першою не зможе походити Таня. Останню рамку зафарбує Варя.\n\n**Відповідь:** виграє Варя.",
+      "answer": "Варя (перший гравець) може забезпечити собі виграш.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that Varya wins. The student's added note that she is the first player does not change the result."
+      }
+    }
+  ]
+}

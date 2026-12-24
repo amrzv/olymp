@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/11.md#1",
+      "solution": "Let $M=\\max(3a^2+2b,\\;3b^2+2a)$. The larger of two numbers is not less than their arithmetic mean, so $$M\\ge\\frac{(3a^2+2b)+(3b^2+2a)}{2}=\\frac{(3a^2+2a)+(3b^2+2b)}{2}.$$ Completing the square gives $3x^2+2x=3\\left(x+\\tfrac13\\right)^2-\\tfrac13$. Therefore $$M\\ge\\frac32\\left[\\left(a+\\tfrac13\\right)^2+\\left(b+\\tfrac13\\right)^2\\right]-\\frac13\\ge-\\frac13.$$ For $M=-\\tfrac13$, both inequalities must be equalities, and the second one is an equality only when $a=b=-\\tfrac13$. Check: for $a=b=-\\tfrac13$ we have $3a^2+2b=3b^2+2a=\\tfrac13-\\tfrac23=-\\tfrac13$, so indeed $M=-\\tfrac13$. Hence the smallest value of the larger number is $-\\tfrac13$, and it is attained only at $a=b=-\\tfrac13$.",
+      "answer": "$a=b=-\\dfrac{1}{3}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state a = b = -1/3; the only difference is LaTeX formatting (\\frac versus \\dfrac)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#2",
+      "solution": "**Case $k\\ge 3$.** Here $2^{2k+1}$ is divisible by $8$, and $9\\cdot 2^k$ is also divisible by $8$. Therefore\n$$n^2=2^{2k+1}+9\\cdot 2^k+5\\equiv 5 \\pmod 8.$$\nThis is impossible, because a square leaves only the remainders $0$, $1$ or $4$ modulo $8$. So there are no solutions with $k\\ge 3$.\n\n**Case $k\\le 2$.** We check each value directly:\n\n- $k=0$: $2+9+5=16=4^2$, so $n=4$.\n- $k=1$: $8+18+5=31$, which is not a perfect square.\n- $k=2$: $32+36+5=73$, which is not a perfect square.\n\nHence the only solution in non-negative integers is $k=0$, $n=4$.",
+      "answer": "$(k,n)=(0,4)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives k=0 and n=4, and the student's ordered pair (k,n)=(0,4) states exactly the same values with the same assignment to variables."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#4",
+      "solution": "Here $x,y$ are taken to be real. Let $\\alpha=x+y$, $p=xy$ and $S_k=x^k+y^k$.\n\n**1. $n\\ge 4$ is impossible.** Suppose $S_2,S_3,S_4\\in\\mathbb Q$.\n\n• Since $S_4=S_2^2-2p^2$, we get $p^2\\in\\mathbb Q$.\n\n• We have $\\alpha^2=S_2+2p$ and $S_3=\\alpha^3-3p\\alpha=\\alpha(S_2-p)$. Squaring the second equality gives\n$$S_3^2=(S_2+2p)(S_2-p)^2=S_2^3-3S_2p^2+2p^3,$$\nso $p^3\\in\\mathbb Q$.\n\n• Since $p^2,p^3\\in\\mathbb Q$, it follows that $p\\in\\mathbb Q$ (if $p\\ne 0$, then $p=p^3/p^2$; the case $p=0$ is clear).\n\nNow in $S_3=\\alpha(S_2-p)$ the numbers $S_3$ and $S_2-p$ are rational, while $\\alpha$ is irrational. Hence $S_2-p=0$, that is, $x^2-xy+y^2=0$. For real $x,y$ this gives $x=y=0$, so $\\alpha=0$, a contradiction. Therefore $n\\le 3$.\n\n**2. $n=3$ is possible.** Take $x=7-8\\sqrt7$ and $y=28+2\\sqrt7$. Then $\\alpha=35-6\\sqrt7$ is irrational, while\n$$x^2+y^2=(497-112\\sqrt7)+(812+112\\sqrt7)=1309,$$\n$$x^3+y^3=(9751-4760\\sqrt7)+(24304+4760\\sqrt7)=34055.$$\n\nHence the largest such $n$ is $3$.\n\n*Remark.* The assumption that $x,y$ are real matters: if complex numbers were allowed, one could reach $n=4$, for example with $x,y=\\frac{\\sqrt3\\pm i}{2}$.",
+      "answer": "$n=3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state n = 3, which is identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#5",
+      "solution": "Let $S_N=1+2+\\dots+N=\\dfrac{N(N+1)}{2}$, and let $M$ be the sum of the numbers that have a $-$ sign in front of them. Then the value of the expression is $E=S_N-2M$. Therefore, for any choice of signs:\n\n* $E\\le S_N$;\n* $E$ has the same parity as $S_N$.\n\n**1) $E=2010$.**\n\nWe need $S_N\\ge 2010$. Since $S_{62}=1953<2010$, it follows that $N\\ge 63$.\n\nFor $N=63$ we have $S_{63}=2016$, so we need $M=\\dfrac{2016-2010}{2}=3$. It is enough to put a minus before $3$:\n$$1+2-3+4+5+\\dots+63=2016-6=2010.$$\nHence the smallest value is $N=63$.\n\n**2) $E=2011$.**\n\nAgain we need $S_N\\ge 2011$, so $N\\ge 63$. However, $S_{63}=2016$ and $S_{64}=2080$ are even, while $2011$ is odd. So $N=63$ and $N=64$ are impossible.\n\nFor $N=65$ we have $S_{65}=2145$, so we need $M=\\dfrac{2145-2011}{2}=67=2+65$. Put minuses before $2$ and $65$:\n$$1-2+3+4+\\dots+64-65=2145-134=2011.$$\nHence the smallest value is $N=65$.",
+      "answer": "1) $N=63$; 2) $N=65$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same values for the corresponding parts: part 1 is N=63 and part 2 is N=65. Only the formatting differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#7",
+      "solution": "Let $P(x,y)$ denote the equation $f(x+f(x+2y))=f(2x)+f(2y)$.\n\n**1. Non-negative even arguments.** $P(0,y)$ gives $f(f(2y))=f(2y)+2$. We have $f(0)=2$, and if $f(2k)=2k+2$, then $f(2k+2)=f(f(2k))=f(2k)+2=2k+4$. By induction, $f(2k)=2k+2$ for all $k\\ge 0$.\n\n**2. Negative even arguments.** For $k\\ge 0$, $P(2k,-k)$ gives $f(2k+f(0))=f(4k)+f(-2k)$, that is, $2k+4=(4k+2)+f(-2k)$. So $f(-2k)=-2k+2$. Hence $f(n)=n+2$ for every even $n$.\n\n**3. Odd arguments.** Let $x,m$ be any odd integers and take $y=\\frac{m-x}{2}\\in\\mathbb Z$. Since $2x$ and $m-x$ are even, $P(x,y)$ gives\n$$f(x+f(m))=(2x+2)+(m-x+2)=x+m+4.\\qquad(\\ast)$$\n\nSuppose $f(m)$ is even for some odd $m$. As $x$ runs over all odd integers, $z=x+f(m)$ also runs over all odd integers. So $(\\ast)$ gives $f(z)=z-f(m)+m+4$ for every odd $z$. Setting $z=m$ yields $f(m)=2m+4-f(m)$, so $f(m)=m+2$. This number is odd, a contradiction.\n\nTherefore $f(m)$ is odd for every odd $m$. Then $x+f(m)$ is even, so by the result for even arguments $f(x+f(m))=x+f(m)+2$. Comparing this with $(\\ast)$ gives $f(m)=m+2$.\n\nThus $f(n)=n+2$ for all $n\\in\\mathbb Z$.\n\n**Check.** $f(x+f(x+2y))=f(2x+2y+2)=2x+2y+4$ and $f(2x)+f(2y)=(2x+2)+(2y+2)=2x+2y+4$. Also $f(0)=2$. So this function satisfies both conditions, and it is the only one.",
+      "answer": "$f(x)=x+2$ for all $x\\in\\mathbb{Z}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the same function, f(n) = n + 2; only the variable name differs (k vs. x). The student's explicit domain of all integers is consistent with the reference's use of k, which conventionally denotes an integer, and the reference states no conflicting domain."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#8",
+      "solution": "Let $\\langle i,j\\rangle$ $(j\\ge i+2)$ denote the operation that exchanges the pair in positions $i,i+1$ with the pair in positions $j,j+1$.\n\n**Invariant.** $\\langle i,j\\rangle$ is a product of two transpositions of positions, $(i\\,j)(i+1\\,j+1)$. It is therefore an even permutation, so the parity of the number of inversions never changes. The increasing row has $0$ inversions and the decreasing row has $\\frac{n(n-1)}{2}$.\n\n**1) $n=2009$.** Here $\\frac{2009\\cdot 2008}{2}=2009\\cdot 1004$ is even, so both monotone rows are even. The row $2,1,3,4,\\dots,2009$ has exactly one inversion, so it can never be made monotone.\n\n**2) $n=2010$.** Here $\\frac{2010\\cdot 2009}{2}=1005\\cdot 2009$ is odd, so the two monotone rows have different parities. It suffices to show that every even permutation of positions can be produced. Then every row can be turned into the monotone row of the same parity.\n\n**Step 1.** Apply $\\langle i,i+2\\rangle$ and then $\\langle i+1,i+3\\rangle$:\n$(x_i,x_{i+1},x_{i+2},x_{i+3},x_{i+4})\\to(x_{i+2},x_{i+3},x_i,x_{i+1},x_{i+4})\\to(x_{i+2},x_{i+1},x_{i+4},x_{i+3},x_i).$\nThis is a 3-cycle on positions $i,i+2,i+4$, and doing it twice gives the inverse.\n\n3-cycles on consecutive triples of a list generate all even permutations of that list. (We can put the required elements in place one by one from left to right, moving each left by 1 or 2 places. The last two are then correct by parity.) Hence we can perform any even permutation of the odd positions $O=\\{1,3,\\dots,2009\\}$ without moving the others, and any even permutation of the even positions $E=\\{2,4,\\dots,2010\\}$ without moving the others.\n\n**Step 2.** Apply $\\langle 1,4\\rangle$, then the 3-cycle of Step 1 on positions $1,3,5$, then $\\langle 1,4\\rangle$ again:\n$(x_1,x_2,x_3,x_4,x_5)\\to(x_4,x_5,x_3,x_1,x_2)\\to(x_3,x_5,x_2,x_1,x_4)\\to(x_1,x_4,x_2,x_3,x_5).$\nThe result is a 3-cycle $\\gamma$ on positions $2,3,4$.\n\n**Step 3.** Every operation is reversible, so we can conjugate $\\gamma$ by the permutations from Step 1. Since $|E|=1005\\ge 4$, even permutations of $E$ can send positions $2,4$ to any two distinct even positions $a,b$, leaving position $3$ fixed. Even permutations of $O$ can then send $3$ to any odd position $c$, leaving $a,b$ fixed. So we obtain the 3-cycles (in both directions) on every triple $\\{a,b,c\\}$ with $a,b\\in E$ and $c\\in O$.\n\nIn particular, we have the 3-cycles on $\\{2,4,c\\}$ for every odd $c$. Those on $\\{2,4,x\\}$ with $x$ even are already given by Step 1. Thus we have all 3-cycles on $\\{2,4,x\\}$, $x\\ne 2,4$, and these generate the whole alternating group $A_{2010}$.\n\nHence for $n=2010$ a monotone row can always be obtained: increasing if the initial permutation is even, decreasing if it is odd. $\\blacksquare$",
+      "answer": "1) $n=2009$: no, not always. 2) $n=2010$: yes, always.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student answers \"no, not always\" for part 1 and \"yes, always\" for part 2, which matches the reference \"не завжди\" (not always) and \"завжди\" (always). The labels n=2009 and n=2010 only identify the two parts and do not conflict with the reference."
+      }
+    }
+  ]
+}

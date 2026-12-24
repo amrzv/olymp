@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.1-sol",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "15% від 240 становлять \\(\\frac{15}{100}\\cdot240=36\\).\nНехай друге число дорівнює \\(x\\). Тоді \\(\\frac{75}{100}x=27\\), звідки \\(x=27\\cdot\\frac{100}{75}=36\\).\nОтже, ці числа рівні.",
+      "answer": "Числа рівні: обидва дорівнюють \\(36\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states only that the two numbers are equal; the student additionally asserts that their common value is 36, which is not specified by the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "Розв’яжемо задачу з кінця. Останні 30 сторінок становили \\(1-0{,}75=0{,}25\\) залишку перед третім днем. Отже, після другого дня залишалося \\(30:0{,}25=120\\) сторінок.\n\nПеред другим днем залишалося \\((120+20):(1-0{,}3)=200\\) сторінок.\n\nТому загальна кількість сторінок у книзі дорівнювала \\((200+16):(1-0{,}2)=270\\).",
+      "answer": "270 сторінок",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 270 pages; the final period does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "Рахуємо збіги слідів після старту. Хлопчик зробив \\(14300:65=220\\) кроків.\n\nНехай до першого збігу хлопчик робить \\(a\\) кроків, а дівчинка — \\(b\\). Тоді \\(65a=\\ell b\\) і \\(\\gcd(a,b)=1\\), інакше збіг відбувся б раніше. Спільні сліди повторюються через кожні \\(a\\) кроків хлопчика, тому\n\\[\n\\left\\lfloor\\frac{220}{a}\\right\\rfloor=20\n\\quad\\Longrightarrow\\quad\n\\frac{220}{21}<a\\le11.\n\\]\nОтже, \\(a=11\\), звідки\n\\[\n\\ell=\\frac{715}{b}\\text{ см},\\qquad 11\\nmid b.\n\\]\nНавпаки, кожна така довжина дає спільні сліди саме через кожні \\(715\\) см, тобто рівно 20 збігів на заданій відстані.\n\nНаприклад, підходять як \\(55\\) см (\\(b=13\\)), так і \\(\\frac{715}{12}\\) см (\\(b=12\\)). Навіть якщо додатково вимагати цілої кількості сантиметрів, можливі \\(11,55,143,715\\) см. Тому очікувана відповідь \\(55\\) см є можливою, але з наведених умов не випливає однозначно.",
+      "answer": "Однозначно визначити неможливо. Усі можливі довжини: \\(\\displaystyle \\ell\\in\\left\\{\\frac{715}{n}\\,\\text{см}:n\\in\\mathbb Z_{>0},\\ 11\\nmid n\\right\\}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference allows only 11 cm or 55 cm. The student's set includes these but also many other lengths, such as 715 cm when n = 1."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "Для нумерації сторінок від 1 до 999 потрібно \\(9+90\\cdot2+900\\cdot3=2889\\) цифр. Залишається \\(3389-2889=500\\) цифр, яких вистачає на \\(500:4=125\\) сторінок із чотирицифровими номерами. Отже, у роботі \\(999+125=1124\\) сторінки.",
+      "answer": "1124 сторінки",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 1124 pages; the grammatical variation does not change the meaning."
+      }
+    }
+  ]
+}

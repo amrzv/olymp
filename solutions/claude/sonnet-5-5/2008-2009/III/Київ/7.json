@@ -1,0 +1,45 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#1",
+      "solution": "Нехай S — вартість товарів до знижки.\n\n1) Є 594 грн. Якщо S<600, то платимо не більше за 0,96·S<576 грн, тобто куплено менше ніж на 600 грн. Якщо S≥600, платимо 0,9·S≤594, звідси S≤660. При S=660 платимо рівно 594 грн. Отже, найбільша сума 660 грн.\n\n2) Є 534 грн. Якщо S≥600, то платимо щонайменше 0,9·600=540>534 грн — неможливо. Отже S<600. Якщо 300≤S<600, то 0,96·S≤534, звідси S≤556,25, і це значення підходить (556,25<600; платимо 534 грн). Без знижки (S<300) купити можна менше. Отже, найбільша сума 556,25 грн.",
+      "answer": "1) 660 грн; 2) 556,25 грн",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answers 660 and 556,25 (decimal comma) match the reference values 660 and 556.25. The added currency unit (грн) does not change the numerical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#2",
+      "solution": "Позначимо (i,j) — клітину в рядку i, стовпці j. Чорні клітини — це ті, де i+j парне; їх 25, білих — 24. Фішка перефарбовує клітину щоразу, коли заходить у неї. Початкова клітина (1,1) при старті не перефарбовується.\n\nЕлементарна операція («екскурсія»). Нехай фішка стоїть у клітині x, а y — сусідня клітина. Хід x→y→x перефарбовує рівно x та y, а фішка повертається в x.\n\nПобудова.\n1) Обходимо дошку «змійкою» (гамільтоновим шляхом) з (1,1): (1,1),(1,2),…,(1,7),(2,7),…,(2,1),(3,1),… Кожна клітина, крім стартової, перефарбовується один раз. Усі білі клітини стають чорними, а всі чорні, крім (1,1), — білими.\n\n2) Лишилося повернути в чорний колір 24 чорні клітини, окрім (1,1), і не змінити решту. Розіб'ємо ці 24 клітини на пари, що мають спільну білу сусідню клітину:\n(1,3)-(1,5); (1,7)-(2,6); (2,2)-(2,4); (3,1)-(3,3); (3,5)-(3,7); (4,2)-(4,4); (4,6)-(5,7); (5,1)-(5,3); (5,5)-(6,6); (6,2)-(6,4); (7,1)-(7,3); (7,5)-(7,7).\nУ парах з одного рядка спільний сусід — біла клітина між ними. У діагональних парах спільним сусідом беремо будь-яку з двох білих клітин, що їх з'єднують.\n\n3) Під час змійкового обходу, коли фішка стоїть у чорній клітині x з пари (x,x') зі спільним білим сусідом w, робимо екскурсію x→w→x. Це перефарбовує x і w. Для x' робимо те саме, коли фішка стоїть у x'. Тоді кожна чорна клітина з пар перефарбована ще раз і знову чорна. Біла клітина w перефарбована двічі, тобто повернулась у початковий стан (чорний після кроку 1). Інші клітини не змінились.\n\nУ підсумку всі клітини чорні. Отже, перефарбувати всю дошку в чорний колір можна.",
+      "answer": "Так, можна.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer \"Можна\" means \"It is possible\". The student's \"Так, можна\" means \"Yes, it is possible\". Both give the same affirmative answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#3",
+      "solution": "Since gcd(n,n+1)=1 and n^2 divides 2009(n+1), we get n^2 | 2009 = 7^2·41. The square divisors of 2009 are 1 and 49, so n=1 or n=7. For n=1: m = 2009·2 = 4018. For n=7: 49m = 2009·8, so m = 41·8 = 328. Check: 328·49 = 16072 = 2009·8. Both pairs work.",
+      "answer": "(m,n)=(4018,1) and (328,7)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two ordered pairs, (4018, 1) and (328, 7). The student only adds the variable names (m,n) and uses commas instead of semicolons, which does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#4",
+      "solution": "Let the column widths from left to right be a_1,...,a_4 and the row heights from top to bottom be b_1,...,b_4. The known areas are: a_1b_1=2, a_2b_1=4, a_2b_2=8, a_3b_2=16, a_3b_3=20, a_4b_3=25.\n\nFrom the first two, a_2=2a_1. From a_2b_1=4 and a_2b_2=8, b_2=2b_1. From a_2b_2=8 and a_3b_2=16, a_3=2a_2=4a_1. From a_3b_2=16 and a_3b_3=20, b_3=(5/4)b_2=2.5b_1. From a_3b_3=20 and a_4b_3=25, a_4=(5/4)a_3=5a_1.\n\nPut a=a_1 and b=b_1, so ab=2. Then the widths are a, 2a, 4a, 5a with total 12a. The first three heights are b, 2b, 2.5b with total 5.5b.\n\nThe total area is 12a(5.5b+b_4)=168. Since 12ab=24, this gives 5.5+b_4/b=7, so b_4=1.5b.\n\nThe bottom-row areas are a_i·b_4=1.5b·a_i: 1.5ab=3, 3ab=6, 6ab=12, 7.5ab=15.\n\nCheck: 3+6+12+15=36, and the total area is 24·7=168, as required.",
+      "answer": "3,\\ 6,\\ 12,\\ 15",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same four values: 3, 6, 12, 15. The student's version only adds LaTeX spacing (\\ ), which does not change the meaning."
+      }
+    }
+  ]
+}

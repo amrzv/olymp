@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#1",
+      "solution": "The product of the three digits of a three-digit number must be a prime number. The only way for a product of three digits (each between 0 and 9) to be prime is if exactly two of the digits equal 1 and the remaining digit is a prime digit (necessarily one of 2, 3, 5 or 7). Consequently every admissible number is a permutation of the multiset \\{1,1,p\\} for some p\\in\\{2,3,5,7\\}.\n\nThe complete list of such numbers, written in descending order, is\n\n711, 511, 311, 211, 171, 151, 131, 121, 117, 115, 113, 112.\n\nIt remains only to test the primality of each candidate N and of its digit reversal. The first two entries fail:\n\n711 = 3·237,\n511 = 7·73.\n\nThe next entry, 311, is itself prime and its reversal 113 is also prime. The product of its digits is 3, which is prime. Hence 311 satisfies all three required conditions. Every larger candidate has already been shown to be composite, so 311 is the largest solution.",
+      "answer": "311",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: the integer 311."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#3",
+      "solution": "Одержане число $N$ є конкатенацією квадратів $1^2,\\dots,2009^2$ у деякому порядку. Оскільки $10\\equiv 1\\pmod{9}$, маємо $N\\equiv\\sum_{k=1}^{2009}k^2\\pmod{9}$ незалежно від порядку.\n\nОбчислимо цю суму за модулем 9. Маємо $2009=9\\cdot 223+2$, тому серед чисел від 1 до 2007 кожний залишок $0,1,\\dots,8$ зустрічається рівно 223 рази, а далі йдуть залишки 1 і 2. Квадрати залишків за модулем 9 дають\n$$0^2\\equiv 0,\\ 1^2\\equiv 1,\\ 2^2\\equiv 4,\\ 3^2\\equiv 0,\\ 4^2\\equiv 7,\\ 5^2\\equiv 7,\\ 6^2\\equiv 0,\\ 7^2\\equiv 4,\\ 8^2\\equiv 1.$$\nСума квадратів залишків у одному повному циклі дорівнює $6\\pmod{9}$. Тоді\n$$223\\cdot 6\\equiv 6\\pmod{9},$$\nі з урахуванням двох додаткових доданків отримуємо\n$$\\sum_{k=1}^{2009}k^2\\equiv 6+1+4\\equiv 2\\pmod{9}.$$\nОтже, $N\\equiv 2\\pmod{9}$.\n\nКвадрати цілих чисел за модулем 9 можуть бути лише $0,1,4,7$. Оскільки $2$ не є квадратичним залишком за модулем 9, число $N$ не може бути повним квадратом.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both are Ukrainian negatives meaning \"no\"/\"cannot\" (\"Не може\" = cannot/it is not possible; \"ні\" = no), so they denote the same mathematical conclusion."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#4",
+      "solution": "Розглянемо множину всіх одиничних ребер сітки $7\\times 7$. Гра триває у дві фази. Поки жоден одиничний квадрат не має трьох зафарбованих сторін, обидва гравці змушені додавати лише такі ребра, після яких кожен квадрат як і раніше містить не більше двох зафарбованих сторін (будь-який хід, що створює квадрат із трьома сторонами, дозволяє суперникові негайно зафарбувати четверту сторону і виграти). Отже, перша фаза — це звичайна гра на незалежних множинах комплексу «не більше двох ребер на грань», у якій перемагає той, хто робить останній допустимий хід.\n\nДругий гравець застосовує стратегію симетрії відносно повороту на $180^\\circ$ навколо центра великого квадрата. Цей поворот розбиває всі $112$ ребер на $56$ пар і не залишає нерухомих ребер. Єдиний інваріантний квадрат — центральний; його протилежні сторони утворюють дві пари. Якщо поточна зафарбована множина $I$ інваріантна і незалежна, а перший гравець додає ребро $e$, то парне ребро $e'$ також можна додати: єдиний квадрат, який може містити обидва ребра пари, — центральний, і додавання протилежної пари переводить його з $0$ ребер у рівно $2$ (що дозволено). Для решти квадратів симетрія зберігає незалежність. Отже, другий гравець завжди відповідає парним ребром, підтримуючи інваріантність. Узята множина завжди є об’єднанням цілих пар, тому має парну потужність. Коли незалежних ходів більше немає, останній безпечний хід зробив другий гравець.\n\nПісля цього перший гравець змушений створити квадрат із трьома сторонами. Другий гравець зафарбовує четверту сторону цього квадрата і перемагає.\n\nСтратегія симетрії працює на всьому протязі безпечної фази, тому другий гравець завжди виграє.",
+      "answer": "другий гравець",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the second player (the one who moves second); they are equivalent in meaning across Ukrainian phrasing."
+      }
+    }
+  ]
+}

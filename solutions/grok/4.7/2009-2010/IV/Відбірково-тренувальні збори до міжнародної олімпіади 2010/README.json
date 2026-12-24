@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.1",
+      "solution": "Label the players $0,1,\\dots,n-1$ with $n=2010$, so that each player passes a card to the player of next-higher index (modulo $n$). Let $r_i\\in\\{0,1,2\\}$ be the number of red cards held by player $i$. The sum of all $r_i$ equals $n$ at every moment. The configuration in which $r_i=1$ for every $i$ is invariant, and the process terminates precisely when this configuration is reached.\n\nThe update rule is\n\\[r_i'=\\mathbf{1}_{r_i=2}+\\mathbf{1}_{r_{i-1}\\ge1}.\\]\nConsequently a player holds two red cards after a round only if the same player already held two red cards. The positions occupied by doubles (players with two red cards) are therefore stationary until those doubles disappear. Empties (players with zero red cards) propagate one step in the positive direction each round and are deleted, together with a double, precisely when an empty stands immediately before that double.\n\nThus empties behave as particles moving at speed $1$ while doubles remain fixed; an empty and a double annihilate upon contact. Each annihilation removes exactly one empty and one double.\n\nSuppose an empty were still present after $n-1$ rounds. Tracing its trajectory backwards shows that it originated at some position $s$ and successfully traversed every other position. Every double must therefore have been annihilated by time $n-2$. Equality of the numbers of empties and doubles would then imply that no empty remained at time $n-2$, a contradiction. Hence every initial configuration reaches the terminal state in at most $n-1$ rounds.\n\nThe bound is attained by placing a single empty at position $0$, a single double at position $n-1$ and exactly one red card with each remaining player. The empty advances one step per round and first stands immediately before the double after $n-2$ rounds; the next round annihilates the pair and produces the all-singles configuration. Exactly $n-1$ rounds therefore occur.\n\nSince $n=2010$, the maximum is $2009$.",
+      "answer": "2009",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 2009 and therefore denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.3",
+      "solution": "The functional equation is\n\\[f(xf(x+y))=f(yf(x))+x^2\\qquad\\forall x,y\\in\\mathbb{R}.\\]\n\nSetting \\(x=0\\) yields \\(f(0)=f(yf(0))\\) for all \\(y\\). The constant functions fail to satisfy the equation, so necessarily \\(f(0)=0\\).\n\nSetting \\(y=0\\) yields \\(f(xf(x))=x^2\\). Setting \\(y=-x\\) then yields \\(f(-xf(x))=-x^2\\). In particular, if \\(f(a)=0\\), then \\(a^2=f(0)=0\\), so \\(a=0\\).\n\nThe relation \\(f(xf(z))=f((z-x)f(x))+x^2\\) holds for all \\(x,z\\). Thus if \\(f(a)=f(b)\\), it follows that\n\\[f((a-x)f(x))=f((b-x)f(x))\\]\nfor all \\(x\\). Taking \\(x=a\\) forces \\((b-a)f(a)=0\\). Combined with the fact that \\(f\\) vanishes only at the origin, this shows that \\(f\\) is injective. Since the identity \\(f(xf(x))=x^2\\) and the relation \\(f(-xf(x))=-x^2\\) together show that every real number lies in the image of \\(f\\), the map \\(f\\) is bijective.\n\nInjectivity applied to \\(f(xf(x))=f((-x)f(-x))\\) immediately yields that \\(f\\) is odd.\n\nLet \\(c=f(1)\\). Then \\(f(c)=1\\). The general identity \\(f^{-1}(y^2)=yf(y)\\) with \\(y=c\\) forces \\(c^2=1\\), so \\(c=\\pm1\\).\n\nCase \\(c=1\\). Substituting \\(x=-1\\) produces\n\\[f(f(y-1))=f(y)-1.\\]\nSubstituting \\(x=1\\) produces the auxiliary relation \\(f(f(z))=f(z-1)+1\\). Combining these identities yields \\(f(x+2)=f(x)+2\\) for all \\(x\\), and therefore \\(f(2)=2\\). Now substitute \\(x=2\\):\n\\[f(2f(y+2))=f(2y)+4.\\]\nThe translation relation simplifies the left-hand side to \\(f(2f(y))+4\\), so \\(f(2f(y))=f(2y)\\). Injectivity forces \\(f(y)=y\\).\n\nCase \\(c=-1\\). An analogous computation, beginning with the substitutions \\(x=\\pm1\\), produces the translation relation \\(f(x+2)=f(x)-2\\) (and therefore \\(f(2)=-2\\)). Substituting \\(x=2\\) and invoking injectivity together with oddness now forces \\(f(y)=-y\\).\n\nBoth functions satisfy the original equation by direct inspection. Thus they are the only solutions.",
+      "answer": "f(x)=x,\\ f(x)=-x",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same two functions, f(x)=x and f(x)=-x; the Ukrainian 'та' and the comma are equivalent ways of listing them."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.1",
+      "solution": "Нехай $BC=a$, $CA=b$, $AB=c$, $\\angle BAC=\\alpha$, $\\angle ABC=\\beta$, $\\angle ACB=\\gamma$. За теоремою синусів $b=a\\sin\\beta/\\sin\\alpha$, $c=a\\sin\\gamma/\\sin\\alpha$ і $h=a\\sin\\beta\\sin\\gamma/\\sin\\alpha$. Нерівність еквівалентна\n\\[\n\\sin\\beta+\\sin\\gamma\\ge\\sin\\alpha\\cos\\alpha+2\\sin\\alpha\\sin\\beta\\sin\\gamma.\n\\]\nОскільки $\\beta+\\gamma=\\pi-\\alpha$, покладемо $\\delta=(\\beta-\\gamma)/2$ (тоді $|\\delta|<\\pi/2-\\alpha/2$). Маємо\n\\[\n\\sin\\beta+\\sin\\gamma=2\\cos(\\alpha/2)\\cos\\delta,\n\\]\nа також\n\\[\n2\\sin\\beta\\sin\\gamma=\\cos 2\\delta+\\cos\\alpha.\n\\]\nПідстановка та спрощення (з використанням $\\sin\\alpha=2\\sin(\\alpha/2)\\cos(\\alpha/2)$) зводять нерівність до\n\\[\n\\cos\\delta\\ge\\sin(\\alpha/2)\\,(2\\cos\\alpha+\\cos 2\\delta).\n\\]\nНехай $\\varphi=\\alpha/2\\in(0,\\pi/2)$, $s=\\sin\\varphi$ і $u=\\cos\\delta$. Тоді $u\\in(s,1]$ і остання нерівність еквівалентна $f(u)\\ge0$, де\n\\[\nf(u)=-2su^2+u+4s^3-s.\n\\]\nФункція $f$ увігнута, тому на $[s,1]$ її мінімум досягається на кінці проміжку. Безпосередня перевірка дає\n\\[\nf(s)=2s^3\\ge0,\\qquad f(1)=4s^3-3s+1\\ge0\n\\]\n(останній многочлен невід'ємний на $[0,1]$, бо його мінімум на цьому відрізку дорівнює нулю). Отже, $f(u)\\ge0$, і вихідна нерівність доведена.\n\nРівність має місце тоді й лише тоді, коли $f(u)=0$. Це трапляється лише при $s=1/2$ і $u=1$, тобто при $\\alpha=\\pi/3$ і $\\delta=0$. Тоді $\\beta=\\gamma=\\pi/3$, і трикутник рівносторонній. Для кожного рівностороннього трикутника рівність справді досягається (пряма перевірка). Таким чином, рівність виконується тоді й лише тоді, коли трикутник рівносторонній, і такі трикутники існують.",
+      "answer": "Так, рівність виконується тоді й лише тоді, коли трикутник рівносторонній.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference only states that equality is attained for an equilateral triangle (a sufficient condition). The student asserts a biconditional (equality holds if and only if the triangle is equilateral) and prefixes it with an affirmative \"Yes\". These are not the same mathematical claim."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.2",
+      "solution": "We first prove that \\(a_1=1\\) for every sequential sequence \\((a_n)\\). Assume for contradiction that \\(a_m<a_1\\) for some \\(m>1\\). Then \\(a_{km}<a_k\\) for all natural \\(k\\). Setting \\(k=m^{j-1}\\) for each integer \\(j\\ge1\\) produces the infinite descending chain \\(a_1>a_m>a_{m^2}>a_{m^3}>\\cdots\\) of natural numbers, which is impossible. Thus \\(a_1<a_m\\) for all \\(m>1\\), so \\(a_1=1\\). Therefore no sequential sequence satisfies \\(a_n\\neq n\\) for all \\(n\\ge1\\).\n\nNext, let \\(\\sigma\\) be any permutation of the primes. Define \\(\\varphi:\\mathbb{N}\\to\\mathbb{N}\\) by \\(\\varphi(1)=1\\) and \\(\\varphi(\\prod p^{v_p(n)})=\\prod\\sigma(p)^{v_p(n)}\\). This \\(\\varphi\\) is bijective and completely multiplicative. The sequence \\(a_n=\\varphi(n)\\) is a permutation of the naturals, and \\(a_n<a_m\\) if and only if \\(\\varphi(n)<\\varphi(m)\\) if and only if \\(\\varphi(kn)<\\varphi(km)\\) if and only if \\(a_{kn}<a_{km}\\), because \\(\\varphi(kn)=\\varphi(k)\\varphi(n)\\) and multiplication by the positive integer \\(\\varphi(k)\\) preserves order. Hence \\((a_n)\\) is sequential.\n\nChoosing \\(\\sigma\\) to swap 2 and 3 (fixing all other primes) yields a sequential sequence with \\(a_2=3\\neq2\\), different from the identity. This proves part 1.\n\nFor part 2, let \\(p_1<p_2<p_3<\\cdots\\) be the primes. Define a bijection \\(\\rho\\) from \\(\\mathbb{Z}\\) to the set of primes by \\(\\rho(0)=p_1\\), \\(\\rho(k)=p_{2k}\\) for \\(k>0\\) and \\(\\rho(-k)=p_{2k+1}\\) for \\(k>0\\). Let \\(\\sigma(\\rho(j))=\\rho(j+1)\\) for all \\(j\\in\\mathbb{Z}\\). Then \\(\\sigma\\) has a single infinite orbit. The induced \\(\\varphi\\) satisfies \\(\\varphi(n)\\neq n\\) for all \\(n\\ge2\\): equality would force all prime valuations of \\(n\\) to be equal and positive, so every prime would divide \\(n\\), which is impossible. Thus \\(a_n=\\varphi(n)\\) is sequential and satisfies \\(a_n\\neq n\\) for all \\(n\\ge2\\).\n\nHence sequential sequences with the property in part 2 exist, while those with the property in part 3 do not.",
+      "answer": "1. exist; 2. yes; 3. no",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives only parts 2 and 3 as yes and no. The student matches those two parts but also includes a distinct answer for part 1 (\"exist\"), so the overall results are not the same."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.3",
+      "solution": "Cinderella can prevent overflow indefinitely by maintaining the invariant that the water amounts \\(x_1,\\dots,x_5\\) (indexed modulo 5) always satisfy \\(x_i+x_{i+2}\\le 1\\) for every \\(i\\) before the stepmother's turn, and moreover that at least one pair of adjacent buckets is empty. The invariant holds initially (all buckets empty).\n\nThe inequalities imply every \\(x_i\\le 1\\). Consequently, after the stepmother adds a total of 1 litre it is impossible for any bucket to contain strictly more than 2 litres. It remains only to check that Cinderella can always restore the invariant.\n\nSuppose the invariant holds and, without loss of generality, \\(x_1=x_2=0\\) (so the relevant inequalities reduce to \\(x_4\\le 1\\) and \\(x_3+x_5\\le 1\\)). Write \\(a=x_3\\), \\(c=x_5\\). For an arbitrary distribution \\(y\\) of 1 litre the two quantities \\(y_1+y_3\\) and \\(y_2+y_5\\) cannot both strictly exceed their respective slacks \\(1-a\\) and \\(1-c\\), because those slacks sum to at least 1. Hence at least one of the following holds:\n- \\(y_1+y_3\\le 1-a\\), in which case emptying buckets 4 and 5 leaves a configuration satisfying all five inequalities and possessing an adjacent empty pair;\n- \\(y_2+y_5\\le 1-c\\), in which case emptying buckets 3 and 4 does the same.\n\n(The same argument applies, after a rotation, to every other adjacent empty pair.) Thus Cinderella has a reply that restores the invariant. By induction the invariant persists forever, so the stepmother never produces a volume strictly larger than 2 litres.\n\nTherefore the stepmother cannot achieve her aim.",
+      "answer": "Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers express the same negative conclusion. The reference elaborates 'No, will not be able to,' while the student states 'No'; the extra words do not alter the denoted result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#4.3",
+      "solution": "",
+      "answer": "Unknown",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "\"Не існує\" asserts non-existence, whereas \"Unknown\" only indicates that the answer is not known. These are not mathematically equivalent."
+      }
+    }
+  ]
+}

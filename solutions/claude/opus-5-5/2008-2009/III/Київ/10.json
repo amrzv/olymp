@@ -1,0 +1,25 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#2",
+      "solution": "1) The answer is no. Take a = c = 2 and b = d = 4. Then ab = bc = cd = da = 8 = 2^3, so all four products are cubes. However, a = 2 is not a cube.\n\n2) The answer is yes.\n\nFix a prime p. Let x_1, x_2, x_3, x_4, x_5 be the exponents of p in a, b, c, d, e. A natural number is a cube exactly when every prime appears in it with exponent divisible by 3. The conditions on the products therefore give\nx_1+x_2 ≡ 0, x_2+x_3 ≡ 0, x_3+x_4 ≡ 0, x_4+x_5 ≡ 0, x_5+x_1 ≡ 0 (mod 3).\n\nTake the alternating sum of these five expressions:\n(x_1+x_2) − (x_2+x_3) + (x_3+x_4) − (x_4+x_5) + (x_5+x_1) = 2x_1.\nThe right side is therefore ≡ 0 (mod 3), so 2x_1 ≡ 0 (mod 3). Since gcd(2,3) = 1, this gives x_1 ≡ 0 (mod 3).\n\nThe conditions are invariant under the cyclic shift a→b→c→d→e→a. Hence the same argument shows x_2, x_3, x_4, x_5 ≡ 0 (mod 3).\n\nThis holds for every prime p, so each of a, b, c, d, e has all prime exponents divisible by 3. Therefore each of them is a perfect cube.\n\nThe argument fails for four numbers because there the alternating sum telescopes to 0 rather than 2x_1. That is why the counterexample in part 1 exists.",
+      "answer": "1) No, not necessarily. 2) Yes, necessarily.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says (1) no, not necessarily, and (2) yes, necessarily. The student's answer says exactly the same in English for both parts, so the two answers agree."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#3",
+      "solution": "Place the square as $[0,2009]^2$. Let $\\sigma$ be the central symmetry about its centre $O=(1004.5,1004.5)$. Then $O$ is the centre of the central cell $Q=[1004,1005]^2$.\n\n**Properties of $\\sigma$.**\n- $\\sigma$ maps unit segments of the grid to unit segments of the same direction.\n- No segment is fixed. The midpoint of a segment has one integer coordinate, while both coordinates of $O$ are non-integer.\n- Suppose a cell contains both $s$ and $\\sigma(s)$. These segments have the same direction, so they are opposite sides of the cell. The cell's centre is then the midpoint of their midpoints, which is $O$. Hence the cell is $Q$.\n\n**Strategy of the second player.**\n- If the first player's move created a cell with 3 coloured sides, colour its fourth side and win.\n- Otherwise, colour $\\sigma(s)$, where $s$ is the segment the first player just coloured.\n\n**Invariant.** After each move of the second player (while the game continues), the set of coloured segments is centrally symmetric and every cell has at most 2 coloured sides. This holds at the start.\n\nAssume it holds with coloured set $X$ before the first player's move.\n- There is no 3-sided cell, so the first player cannot complete a cell.\n- If his move creates a 3-sided cell, the second player wins at once.\n- Otherwise, $\\sigma(s)$ is uncolored, because $X=\\sigma(X)$, $s\\notin X$ and $\\sigma(s)\\ne s$. So the move $\\sigma(s)$ is legal.\n\nNow check the cells after this reply.\n- A cell not containing $\\sigma(s)$: its count is unchanged, so it is $\\le 2$.\n- A cell $C\\ne Q$ containing $\\sigma(s)$: it does not contain $s$. Its count is $|\\partial C\\cap X|+1=|\\partial\\sigma(C)\\cap X|+1$. This equals the count of $\\sigma(C)$ after the first player's move, which is $\\le 2$.\n- The cell $Q$: its sides split into $\\sigma$-pairs, so $|\\partial Q\\cap X|$ is even. After the first player's move $Q$ had $|\\partial Q\\cap X|+1\\le 2$ sides, so $|\\partial Q\\cap X|=0$. After the reply $Q$ has exactly 2 sides.\n\nSo the invariant is preserved.\n\n**Conclusion.** The first player can never complete a cell. The game is finite and must end, since once all segments are coloured every cell is complete. Therefore the first fully coloured cell is always produced by the second player, and the second player wins.",
+      "answer": "The second player wins.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says 'the one who moves second' (wins), which matches 'The second player wins.'"
+      }
+    }
+  ]
+}

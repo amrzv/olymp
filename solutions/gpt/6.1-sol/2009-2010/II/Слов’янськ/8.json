@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.1-sol",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#1",
+      "solution": "Нехай зараз братові \\(b\\) років, а сестрі — \\(s\\). За умовою,\n\\[\n\\frac{b+5}{s+5}=\\frac87,\\qquad b-1=2(s-1).\n\\]\nІз другого рівняння \\(b=2s-1\\). Підставляємо в перше:\n\\[\n7(2s+4)=8(s+5),\\qquad 14s+28=8s+40.\n\\]\nОтже, \\(6s=12\\), тому \\(s=2\\), а \\(b=3\\).",
+      "answer": "Братові — 3 роки, сестрі — 2 роки.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the brother is 3 years old and the sister is 2 years old."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#4",
+      "solution": "Одноцифрові числа займають 9 місць, а двоцифрові — \\(90\\cdot2=180\\). Отже, шукана цифра стоїть на \\(2009-9-180=1820\\)-му місці серед цифр трицифрових чисел.\nОскільки \\(1820=3\\cdot606+2\\), потрібно пропустити 606 трицифрових чисел і взяти другу цифру наступного числа. Це число \\(100+606=706\\), друга цифра якого — \\(0\\).",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference identifies the digit 0, which is exactly the student's answer."
+      }
+    }
+  ]
+}

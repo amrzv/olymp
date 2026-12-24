@@ -1,0 +1,65 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/11.md#1",
+      "solution": "Отже, ми можемо штучно дострокувати систему рівностей, де замінуємо $x$ у рівнях $3a^2+2b=y$ та $3b^2+2a=y$: $3a^2-3b^2=0$, де $y=3(a^2-b^2)=(a+b)(3a-b)$. Задавши $x=y$, отримаємо $a+b=0$ та $a=b$. У такому випадку, ми можемо замінити $a$ на $b$ та отримати $2a^2=0$, де $a=b=0",
+      "answer": "Отже, для найменшої кількості $3a^2+2b$ і $3b^2+2a$ необхідно замінити $a$ на $b$, коли $x=y$, а тоді отримаємо $2a^2=0$, де $a=b=0$, таким чином $y=0",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's reasoning incorrectly concludes that the minimum occurs when a equals b and both are zero. However, this does not necessarily yield the smallest value for $3a^2+2b$ and $3b^2+2a$; it only shows where they intersect at (0,0). To find the actual values of $a$ and $b$ that minimize these expressions simultaneously when x=y, one would need to set up a system of equations or use calculus."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#2",
+      "solution": "Перевіртемо всі значення $k$ від $0$ до бесконтрольної точки. Значність $n$ може знайтися від $1$ до $5$, що немає відношення до 3. Для того, щоб знайти рівняння, напишемо рівняння в вигляді $2^k(4+9)+5=n^2$ та розрахуємо це для $k=0,1,2,3,4,5$. Вияляємо, що рівняння $n^2 = 16, 61, 125, 221, 369, 585$ відповідно до значень $k=0,1,2,3,4,5$.",
+      "answer": "[(2,4), (3,5)]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference solution specifies a single value for k and n while the student provides two pairs. Without further context or information about how these pairs relate to k and n, we cannot determine mathematical equivalence."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#4",
+      "solution": "$\\alpha = -1$",
+      "answer": "-1",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that $n=3$, whereas the student provided a single number '-1'. These are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#5",
+      "solution": "Для першого умова, для $N=5$ можемо поставить знаки таким чином: $1+2-3+4+5=17$. Для умови número два, це неможливо, осімно, що не існує число, що поділяється на 21.",
+      "answer": "1. 5; 2. неможливе",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives two different numerical values for N (63 and 65), while the student provides a single value of 5 without any context. The second part 'неможливе' translates to 'impossible', which is not equivalent in this mathematical sense."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#7",
+      "solution": "solution = \"f(x) = x\"\nfinal_answer = \"$f(x) = x$\"",
+      "answer": "final_answer = \"$f(x) = x$\"",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer defines the function f as $f(k)=k+2$, which means for every input k, the output is two more than k. The student's answer states that $f(x) = x$, implying that each input equals its own value without any alteration."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#8",
+      "solution": "{\n \"solution\": \"Для $n=2009$, рішення є незгаudesno. Для $n=2010$ решение є.\",\n \"final_answer\": [\"нет\"]\n}",
+      "answer": "No, it is not possible for both cases. For n = 2009, the answer is yes; however, for n = 2010, there's no solution (no). The final answer in LaTeX format would be: \"\\\\[\n\\text{No, it is not possible for both cases.} \\\\]\".",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    }
+  ]
+}

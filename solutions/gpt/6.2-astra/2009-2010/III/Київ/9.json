@@ -1,0 +1,85 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.1",
+      "solution": "The equation requires \\(x\\ne0\\) and \\(y\\ne0\\). The two fractions are the signs of \\(x\\) and \\(y\\), respectively. If the signs differ, their sum is zero, forcing \\(y=0\\), which is excluded. If both are positive, the equation reduces to \\(y=1\\); if both are negative, it reduces to \\(y=-1\\). Thus the graph consists of a horizontal ray extending right from \\((0,1)\\) and a horizontal ray extending left from \\((0,-1)\\), with both endpoints excluded.",
+      "answer": "\\(\\{(x,1):x>0\\}\\cup\\{(x,-1):x<0\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same two open rays: y = -1 for x < 0 and y = 1 for x > 0, with x = 0 excluded."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.2",
+      "solution": "Зовнішній шар прямокутника \\(a\\times b\\), де \\(a,b\\ge 2\\), містить \\(2a+2b-4\\) клітини: чотири кутові клітини не слід рахувати двічі. Після зняття шару обидва розміри зменшуються на 2, тому кількості клітин у перших п’яти шарах спадають з кроком 8: \\(4038, 4030, 4022, 4014, 4006\\). Шостий шар — це смужка розміром \\(2000\\times 1\\). Отже, у непарних шарах маємо \\(4038+4022+4006=12066\\) жовтих клітин, а в парних — \\(4030+4014+2000=10044\\) блакитних.",
+      "answer": "Жовтих — 12066, блакитних — 10044.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 12066 yellow and 10044 light blue. The dashes are only punctuation."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.3",
+      "solution": "The square roots require \\(0\\le x\\le 1\\). For \\(0<x<1\\), raising either \\(x\\) or \\(1-x\\) to a power greater than one strictly decreases it. Hence \\(0<y=x^{2009/2}+(1-x)^{1005}<x+(1-x)=1\\), so \\(y\\) is not an integer. At both endpoints, \\(y=1\\).",
+      "answer": "\\{0,1\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same two values of x: 0 and 1."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.6",
+      "solution": "Since the triangle is acute, its circumcenter \\(O\\) lies inside it. Thus \\(D\\) lies on segment \\(BC\\), and \\(O\\) lies between \\(A\\) and \\(D\\). Let \\(M\\) be the midpoint of \\(BC\\). Then \\(DM=BC/6=OD/2\\). Since \\(OM\\perp BC\\), the right triangle \\(DMO\\) gives \\(\\angle ODM=60^\\circ\\). Hence \\(\\angle BDO=120^\\circ\\), and \\(BD=OD\\) yields \\(\\angle DBO=\\angle BOD=30^\\circ\\).\n\nNow \\(OB=OC\\) and \\(\\angle OBC=30^\\circ\\), so \\(\\angle BOC=120^\\circ\\). Also, rays \\(OA\\) and \\(OD\\) are opposite, so \\(\\angle AOB=150^\\circ\\). The acute inscribed angles subtending chords \\(BC\\) and \\(AB\\) are therefore \\(\\angle A=60^\\circ\\) and \\(\\angle C=75^\\circ\\), leaving \\(\\angle B=45^\\circ\\).\n\nFor existence, choose \\(D\\) as above. Since \\(DM<BD\\), one can choose \\(O\\) on the perpendicular bisector of \\(BC\\) with \\(OD=BD\\). Taking \\(A\\) on ray \\(DO\\) beyond \\(O\\) with \\(OA=OB\\) makes \\(O\\) the interior circumcenter of \\(ABC\\), as required.",
+      "answer": "\\((\\angle A,\\angle B,\\angle C)=(60^\\circ,45^\\circ,75^\\circ)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The middle letter identifies each angle’s vertex, so the reference gives ∠A = 60°, ∠B = 45°, and ∠C = 75°, exactly as in the student’s tuple."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.7",
+      "solution": "Let \\(d=n-2010\\). As \\(k\\) runs from \\(1\\) to \\(d\\), the values \\(2010+k\\) are \\(d\\) consecutive integers, so one is divisible by \\(d\\). For that \\(k\\), \\(\\gcd(n+k,2010+k)=\\gcd(d,2010+k)=d\\). The coprimality condition therefore forces \\(d=1\\). Conversely, for \\(n=2011\\) the only pair is \\(2012,2011\\), which is coprime because its entries are consecutive.",
+      "answer": "2011",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the integer 2011."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.1",
+      "solution": "Any 16 consecutive integers contain eight even numbers and at least three multiples of 5. Their product is therefore divisible by both \\(2^8\\) and \\(5^3\\), hence by \\(1000\\).\n\n1. For the integers from 55 through 70, the sum is \\(8(55+70)=1000\\). Thus both the sum and the product end in 000.\n\n2. If the first integer is \\(n\\), the sum is \\(16n+120\\equiv 8\\pmod{16}\\), whereas the product is divisible by 16. Matching last four digits would imply congruence modulo \\(10000\\), and hence modulo 16 since \\(16\\mid 10000\\). This is impossible.",
+      "answer": "1. Yes. 2. No.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says “yes, it could” for part 1 and “no, it could not” for part 2, matching the student’s “Yes” and “No,” respectively."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.2",
+      "solution": "1. Take the square root of \\(256\\) to obtain \\(16\\). Applying \\(n\\mapsto 3n+13\\) twice gives \\(61\\) and then \\(196=14^2\\). Taking the square root gives \\(14\\), and \\(3\\cdot14+13=55\\).\n\n2. Modulo \\(4\\), we have \\(3n+13\\equiv 1-n\\), so this rule swaps the residues \\(2\\) and \\(3\\). Neither residue is possible for a square. Thus, starting from \\(55\\equiv3\\pmod4\\), every number written is congruent to \\(2\\) or \\(3\\) modulo \\(4\\), and the square-root rule never applies. Since \\(256\\equiv0\\pmod4\\), it cannot be obtained.",
+      "answer": "1. Yes. 2. No.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“Можна” means “it can be done” (Yes), and “не можна” means “it cannot be done” (No). Both numbered answers match."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.3",
+      "solution": "Let \\(\\alpha=\\angle BAC\\) and \\(\\gamma=\\angle BCA\\), so \\(\\alpha+\\gamma=150^\\circ\\). Since \\(AH\\perp BC\\) and \\(CH\\perp AB\\), we have \\(\\angle BAH=\\angle BCH=60^\\circ\\).\n\nThe incenter formula gives \\(\\angle BO_2H=90^\\circ+\\tfrac12\\angle BCH=120^\\circ\\). This is supplementary to \\(\\angle BAH\\), and \\(A,O_2\\) lie on opposite sides of \\(BH\\), so \\(B,A,H,O_2\\) are concyclic. Similarly, \\(B,C,H,O_1\\) are concyclic. Equal inscribed angles and the bisectors at \\(H\\) now give\n\\[\\angle BAO_2=\\angle BHO_2=\\tfrac12\\angle BHC=90^\\circ-\\tfrac\\alpha2,\\qquad \\angle BCO_1=\\angle BHO_1=\\tfrac12\\angle BHA=90^\\circ-\\tfrac\\gamma2.\\]\nSince both incenters lie inside \\(ABC\\), it follows that\n\\[\\angle O_2AC+\\angle ACO_1=(\\alpha-\\angle BAO_2)+(\\gamma-\\angle BCO_1)=\\tfrac32(\\alpha+\\gamma)-180^\\circ=45^\\circ.\\]\nThis sum is the exterior angle at the intersection of \\(AO_2\\) and \\(CO_1\\) in the triangle they form with \\(AC\\). Since it is acute, it is the requested angle.",
+      "answer": "45^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote an angle of 45 degrees."
+      }
+    }
+  ]
+}

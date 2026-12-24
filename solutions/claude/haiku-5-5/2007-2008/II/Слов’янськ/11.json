@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "Область визначення: під коренем має бути невід'ємний вираз, тому $2 - x - x^2 \\ge 0$, тобто $x^2 + x - 2 \\le 0$, або $(x+2)(x-1) \\le 0$. Отже, $-2 \\le x \\le 1$. Добуток дорівнює нулю тоді й лише тоді, коли хоча б один множник дорівнює нулю, за умови, що вираз визначений. Розглянемо два випадки. 1) $\\sqrt{2 - x - x^2} = 0$: це означає $2 - x - x^2 = 0$, тобто $x = 1$ або $x = -2$. Обидва значення належать області визначення. 2) $\\cos x = 0$: тоді $x = \\frac{\\pi}{2} + k\\pi$, $k \\in \\mathbb{Z}$. Потрібно $-2 \\le x \\le 1$. Для $k = 0$ маємо $x = \\frac{\\pi}{2} \\approx 1.57 > 1$, не підходить. Для $k = -1$ маємо $x = -\\frac{\\pi}{2} \\approx -1.57$, що належить $[-2, 1]$, підходить. Для $k = -2$ маємо $x = -\\frac{3\\pi}{2} \\approx -4.71 < -2$, не підходить. Для інших $k$ значення ще далі від відрізка, тому не підходять. Отже, з $\\cos x = 0$ отримуємо лише $x = -\\frac{\\pi}{2}$. Об'єднуючи обидва випадки, маємо розв'язки $x = -2$, $x = -\\frac{\\pi}{2}$, $x = 1$.",
+      "answer": "$x \\in \\left\\{-2,\\ -\\frac{\\pi}{2},\\ 1\\right\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives the solution set {-2, -π/2, 1}. The student writes x ∈ {-2, -π/2, 1}, which denotes the same set of values; the membership notation is only a formatting difference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "Перепишемо нерівність у вигляді (x^2-3x-3)^2 > (x^2+7x-13)^2, що рівносильно добутку (a^2-b^2)>0 для a=x^2-3x-3, b=x^2+7x-13. Маємо a-b = -10x+10 = -10(x-1), a+b = 2x^2+4x-16 = 2(x-2)(x+4). Тоді нерівність набуває вигляду -10(x-1)·2(x-2)(x+4) > 0, тобто -20(x-1)(x-2)(x+4) > 0, або (x-1)(x-2)(x+4) < 0. Нулі множника: x=-4, x=1, x=2. Знаки: при x<-4 добуток від'ємний; при -4<x<1 додатний; при 1<x<2 від'ємний; при x>2 додатний. Отже, розв'язок: x<-4 або 1<x<2. Цілі числа на інтервалі (1,2) відсутні, тому цілі розв'язки – це цілі x<-4, тобто x≤-5. Найбільший із них: x=-5. Перевірка: при x=-5 маємо |25+15-3|=37 і |25-35-13|=23, 37>23, виконується. При x=-4: |16+12-3|=25 і |16-28-13|=25, рівність, тобто -4 не є розв'язком.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer x = -5 and the student's answer -5 denote the same value; the student simply omitted the variable name, which is a formatting difference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "Rewrite the condition: x^2 - 10x + y^2 - 2y + 1 = 0 is equivalent to (x-5)^2 + (y-1)^2 = 25. So the points (x,y) lie on the circle with center (5,1) and radius 5. Since x is in the denominator, x ≠ 0. Set k = y/x, so the points lie on the line y = kx. The value k is attained exactly when the line y = kx meets the circle. The extreme values of k correspond to tangent lines through the origin. The distance from the center (5,1) to the line kx - y = 0 must equal 5: |5k - 1|/√(k^2+1) = 5, which gives (5k-1)^2 = 25(k^2+1), so 25k^2 - 10k + 1 = 25k^2 + 25, hence -10k = 24 and k = -12/5. The other tangent through the origin is the vertical line x = 0 (tangent at (0,1)), which gives no value of y/x. Points on the circle with x > 0 have y/x unbounded above (near (0,1), y/x → +∞), and the lower bound is attained at the tangency point. The foot of the perpendicular from (5,1) to the line 12x + 5y = 0 is (5,1) - (65/169)(12,5) = (5/13, -12/13). Check: (5/13 - 5)^2 + (-12/13 - 1)^2 = (3600 + 625)/169 = 25, so this point lies on the circle. At this point y/x = (-12/13)/(5/13) = -12/5. Hence the minimum of y/x is -12/5.",
+      "answer": "-\\frac{12}{5}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "-2.4 is the decimal form of -24/10 = -12/5, so the reference and student answers denote the same number."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "Let E be the intersection of the diagonals, and set AE = a, BE = b, CE = c, DE = d, with \\angle AEB = \\theta (so \\angle DEC = \\theta as well, and \\sin\\angle BEC = \\sin\\angle AED = \\sin\\theta). The area conditions give [ABE] = \\tfrac12 ab\\sin\\theta = 1 and [DCE] = \\tfrac12 cd\\sin\\theta = 1, so ab\\sin\\theta = 2 and cd\\sin\\theta = 2. Hence abcd\\sin^2\\theta = 4. The remaining triangles have areas [BCE] = \\tfrac12 bc\\sin\\theta and [ADE] = \\tfrac12 ad\\sin\\theta, so [ABCD] = 2 + \\tfrac12\\sin\\theta\\,(bc+ad). By AM-GM, bc + ad \\ge 2\\sqrt{abcd} = \\dfrac{4}{\\sin\\theta}, so \\sin\\theta(bc+ad) \\ge 4 and therefore [ABCD] \\ge 4. Since [ABCD] \\le 4, equality holds throughout: [ABCD] = 4 and bc = ad. From ab = cd (both equal 2/\\sin\\theta) and bc = ad, dividing gives a/c = c/a, so a = c, and then b = d. Thus E is the common midpoint of both diagonals, so ABCD is a parallelogram. In a parallelogram opposite sides are equal, so BC = AD = 3. (Conversely, a parallelogram with AD = 3 has area 4 and triangles ABE, DCE of area 1 each, so the configuration is consistent.)",
+      "answer": "BC = 3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the length BC equals 3; the student's answer is just the same result without the LaTeX formatting."
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "The initial terms of the left-hand side follow the pattern of a geometric series with first term \\(-1\\) and common ratio \\(-2\\). The sum of the first \\(n+1\\) terms is therefore \\(\\dfrac{(-2)^{n+1}-1}{3}\\). The right-hand side is the partial geometric series \\(\\dfrac{4^{2011}-1}{3}\\). Equating both sides yields \\((-2)^{n+1}=4^{2011}\\). But \\(4^{2011}=(-2)^{4022}\\), and the powers of \\(-2\\) are pairwise distinct, so \\(n+1=4022\\), hence \\(n=4021\\). This is the unique solution.",
+      "answer": "4021",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same numerical result 4021; the reference merely labels it as the value of n, which does not change the mathematical content."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "The successive layers painted by the given process are the outer shells of the cubes of side lengths 11, 9, 7, 5, 3 and 1. These shells are pairwise disjoint and their union consists of every unit cube of the large cube. Each shell receives either yellow or blue paint. Consequently the yellow unit cubes together with the blue unit cubes comprise the entire cube, so their total number is 11^3 = 1331.",
+      "answer": "1331",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference reports two separate counts (485 blue cubes and 846 yellow cubes). The student reports only the single number 1331, which equals their sum but is not the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "None of the variables can be zero, as substitution yields the contradiction 1=0. Hence x,y,z>0. Each equation rewrites as (xy-1)^2=x(x-y) and cyclically for the other pairs. Thus x-y=(xy-1)^2/x>=0, and similarly y-z>=0, z-x>=0. Adding these three relations gives 0 on the left and a sum of three non-negative terms on the right, so each term is zero. Therefore xy=yz=zx=1 and x=y=z, which forces x=y=z=1. This triple satisfies the system and is the unique non-negative solution.",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x, y, and z are all equal to 1; the tuple notation is equivalent to the chained equality."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "Each programmer may be associated with a vector in \\{0,1\\}^m whose i-th coordinate records the team to which the programmer is assigned in round i. Two programmers are placed in different teams in at least one round if and only if their vectors differ. Consequently at least 2010 distinct vectors are required, so m\\ge11 (since 2^{10}=1024<2010\\le2048=2^{11}).\\n\\nThe bound is realized by an explicit construction. The hypercube \\{0,1\\}^{11} partitions into 1024 pairs of complementary vectors. Select any 19 of these pairs (38 vectors) and discard them. Each complementary pair contributes exactly one 0 and one 1 to every coordinate, so the discarded set contains exactly 19 zeros in each coordinate. The remaining 2010 vectors therefore contain exactly 1024-19=1005 zeros in each coordinate. Assigning these vectors to the 2010 programmers yields, in every round, two teams of size 1005, and every pair of programmers receives distinct vectors, hence is separated at least once.\\n\\nThus the minimal number of rounds is exactly 11.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same numerical result of 11; the Ukrainian word for rounds is descriptive and does not change the mathematical value."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "Let d=mn-1. The identity m^3(n^3-1)+(m^3-1)=(m^2 n^2+mn+1)d shows that d divides n^3-1 if and only if d divides m^3-1. Thus m^3\\equiv 1\\pmod{d}. Combined with mn\\equiv 1\\pmod{d} this yields both n\\equiv m^2\\pmod{d} and m\\equiv n^2\\pmod{d}.\n\nIn particular d\\le m^3-1, so n\\le m^2, and likewise m\\le n^2. Hence there exist integers l,p\\ge 0 such that\nn=(m^2+l)/(ml+1),\\qquad m=(n^2+p)/(pn+1).\nIf l\\ge 1 then n\\le m-1; if p\\ge 1 then m\\le n-1. Both cannot hold simultaneously, so either l=0 or p=0.\n\n- l=0 gives n=m^2. Then d=m^3-1 divides n^3-1=m^6-1.\n- p=0 gives m=n^2. Then d=n^3-1 divides n^3-1.\n\nThese pairs are distinct for integers k\\ge 2, and every such pair satisfies the original divisibility condition. Thus they exhaust all solutions.",
+      "answer": "(m,n)=(k,k^2) and (m,n)=(k^2,k) for integers k\\ge 2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same set of pairs of natural numbers: (k,k^2) and (k^2,k) for every integer k>=2 (equivalently, every natural number k>1). The resulting pairs coincide exactly, with no extras or omissions."
+      }
+    }
+  ]
+}

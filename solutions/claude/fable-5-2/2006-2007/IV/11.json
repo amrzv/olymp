@@ -1,0 +1,55 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/11.md#1",
+      "solution": "Let u = x+y+4 and v = x-y+2, so the figure F is the set of points (x,y) with 9u^2+4v^2=36. The natural candidate for the center is the point where u=v=0, i.e. x+y=-4, x-y=-2, which gives O(-3,-1).\n\nProof that O is a center of symmetry. The symmetry about O sends (x,y) to (x',y') = (-6-x, -2-y). Then x'+y'+4 = -(x+y+4) = -u and x'-y'+2 = -(x-y+2) = -v. Hence 9(x'+y'+4)^2+4(x'-y'+2)^2 = 9u^2+4v^2, so (x,y) lies in F if and only if its image (x',y') lies in F. Thus F is mapped onto itself by the symmetry about O, i.e. O(-3,-1) is a center of symmetry of F.\n\nUniqueness. F is nonempty (for example (-2,0) lies in F, since 9*4+0=36) and bounded: from the equation |u| <= 2 and |v| <= 3, while x = (u+v-6)/2 and y = (u-v-2)/2. If F had another center of symmetry O' different from O, the composition of the symmetries about O and O' would be a translation by the nonzero vector 2*OO' mapping F onto itself. Then together with any point P the figure would contain all points P + 2n*OO' for n = 1,2,3,..., contradicting boundedness. Therefore the center of symmetry is unique: (-3,-1).",
+      "answer": "(-3, -1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the point (-3, -1) as the center of symmetry; the student's answer just omits the descriptive wording."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#2",
+      "solution": "Put the nodes at $(i,j)$, $0\\le i,j\\le n$, and let $\\ell$ be the diagonal $y=x$.\n\nIf $n=1$, the first player draws the only cell and wins. Let $n\\ge 2$.\n\n**First move.** The first player draws the non-convex quadrilateral $Q$ with consecutive vertices $B(0,0)$, $A(n-1,n)$, $D(1,1)$, $C(n,n-1)$. It is the union of triangles $BDA$ and $BDC$, which lie on opposite sides of $\\ell$ and share the side $BD$. Each has area $\\tfrac12|1\\cdot n-1\\cdot(n-1)|=\\tfrac12$, so $Q$ has area $1$. Also $Q$ is symmetric with respect to $\\ell$.\n\n**Claim.** A polygon $P$ with vertices at nodes, lying in the board and having no common point with $Q$, does not meet $\\ell$.\n\nProof. Let $E=(n,n)$. The segments $DA$ and $DC$ cut off from the board the convex quadrilateral $N=DCEA$, whose sides $CE$ and $EA$ lie on the border of the board. The part of $\\ell$ inside the board that is not in $Q$ is the segment $DE$ without $D$, and it lies in $N$. Suppose $P$ contains a point of $\\ell$. Since $P$ is connected, stays in the board and does not touch $DA$ or $DC$, it lies entirely in $N$ and avoids $DA\\cup DC$. On $N$ we have $-1\\le x-y\\le 1$, with $x-y=1$ only at $C$ and $x-y=-1$ only at $A$ (check the vertices $D,C,E,A$). Hence the nodes of $N$ are $A$, $C$ and $(j,j)$, $1\\le j\\le n$. So all vertices of $P$ are among the collinear points $(j,j)$, $2\\le j\\le n$, which is impossible. $\\square$\n\n**Strategy.** By the claim, every polygon drawn after $Q$ lies strictly on one side of $\\ell$. Whenever the second player draws a polygon $P$, the first player draws its mirror image $P^*$ in $\\ell$. This is legal:\n- $P^*$ has unit area and vertices at nodes of the board;\n- before each move of the second player the picture is symmetric in $\\ell$ ($Q$ is symmetric, the other polygons come in mirror pairs), so if $P^*$ met a drawn polygon, $P$ would meet its mirror image, which is also drawn;\n- $P^*$ does not meet $P$, since they lie strictly on opposite sides of $\\ell$.\n\nThus the first player always has a reply. The game is finite, because there are finitely many nodes and each polygon uses its own nodes. Therefore the second player is the one who eventually cannot move.\n\n**Answer:** the first player wins for every $n$.",
+      "answer": "The first player (the one who starts) wins for every $n$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the first player wins; the student's 'for every n' is consistent with the reference's unconditional statement."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#3",
+      "solution": "Since $P(n)-P(n-1)=n^{2008}$ for all integers $n\\ge 2$, the polynomials $P(x)-P(x-1)$ and $x^{2008}$ agree at infinitely many points, so $P(x)-P(x-1)=x^{2008}$ for all real $x$.\n\nPutting $x=1$: $P(0)=P(1)-1=0$. Putting $x=0$: $P(-1)=P(0)-0^{2008}=0$.\n\nLet $Q(x)=P(x)+P(-x-1)$. Replacing $x$ by $-x$ in the identity gives $P(-x)-P(-x-1)=(-x)^{2008}=x^{2008}$. Hence\n$$Q(x)-Q(x-1)=\\bigl[P(x)-P(x-1)\\bigr]-\\bigl[P(-x)-P(-x-1)\\bigr]=x^{2008}-x^{2008}=0.$$\nSo $Q(x)=Q(x-1)$ for all $x$, which means the polynomial $Q$ takes the value $Q(0)$ at every integer and is therefore constant: $Q\\equiv Q(0)=P(0)+P(-1)=0$.\n\nThus $P(-x-1)=-P(x)$ for all $x$. Setting $x=-\\tfrac12$ gives $P\\left(-\\tfrac12\\right)=-P\\left(-\\tfrac12\\right)$, so $P\\left(-\\tfrac12\\right)=0$.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states P_{2008}(-1/2) = 0, and the student's answer is 0, which is the same value."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#4",
+      "solution": "Let $P(x,y)$ denote the equality $f(f(x)y+x)=xf(y)+f(x)$.\n\n1) $P(0,y)$ gives $f(f(0)y)=f(0)$. If $f(0)\\neq 0$, then $f(0)y$ runs over all reals, so $f\\equiv c=f(0)$ is constant; substituting into the equation gives $c=xc+c$ for all $x$, hence $c=0$, a contradiction. So $f(0)=0$. Therefore $t=0$ is a solution of $f(t)=-t$, and by condition 2 it is the only one.\n\n2) Suppose $f(b)=0$ for some $b\\neq 0$. Then $P(b,y)$ gives $f(b)=bf(y)+f(b)$, so $f(y)=0$ for all $y$. The function $f\\equiv 0$ satisfies the equation ($0=0$), and $f(t)=-t$ becomes $0=-t$, which has the unique solution $t=0$. So $f\\equiv 0$ is a solution.\n\n3) Otherwise $f(x)=0$ only for $x=0$. Let $a=f(-1)$. Then $P(-1,-1)$ gives $f(-a-1)=-a+a=0$, hence $-a-1=0$, i.e. $f(-1)=-1$. Now $P(x,-1)$ gives $f(x-f(x))=-x+f(x)=-(x-f(x))$. Thus $t=x-f(x)$ is a solution of $f(t)=-t$, so by condition 2 we get $x-f(x)=0$ for every $x$, i.e. $f(x)=x$. Check: $f(xy+x)=xy+x=xf(y)+f(x)$, and $t=-t$ has the unique solution $t=0$.\n\nAnswer: $f(x)=0$ for all $x$, and $f(x)=x$ for all $x$.",
+      "answer": "f(x)\\equiv 0 \\quad\\text{and}\\quad f(x)=x \\ \\text{for all } x\\in\\mathbb{R}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same two solutions: the zero function and the identity function f(x)=x on the reals. The student's 'and' lists the two solutions, equivalent to the reference's 'або' (or)."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#6",
+      "solution": "Model the country as a directed graph on 669 vertices; the condition says that after deleting any two vertices the remaining graph is strongly connected.\n\nLower bound. Suppose some city A has at most 2 outgoing roads. Hold the carnival in the cities to which these roads lead (if there are fewer than two such cities, add arbitrary other cities different from A to make two). Then every road leaving A is closed, while A is one of the remaining 667 cities, so its residents cannot reach any other city — a contradiction. Hence every city has at least 3 outgoing roads. Each road leaves exactly one city, so the number of roads is at least 3·669 = 2007.\n\nExample with 2007 roads. Number the cities 0, 1, ..., 668 and build roads from city i to cities i+1, i+2, i+3 (indices mod 669). This gives exactly 3·669 = 2007 distinct one-way roads. If any two cities are closed, then for every open city i the nearest open city in the increasing cyclic direction is one of i+1, i+2, i+3 (at most two of these are closed), and there is a road from i to it. Moving each time to the nearest open city in this direction, one passes through all 667 open cities in cyclic order, so from any open city one can reach any other open city.\n\nTherefore the minimum number of roads is 2007.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 2007."
+      }
+    }
+  ]
+}

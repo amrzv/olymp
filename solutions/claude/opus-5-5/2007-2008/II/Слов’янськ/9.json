@@ -1,0 +1,45 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "Split into two cases according to the sign of $x-1$.\n\nCase $x \\ge 1$: here $|x-1| = x-1$, so $x^2 + 3x - 3 - 7 = 0$, i.e. $x^2 + 3x - 10 = 0$. This factors as $(x+5)(x-2)=0$, giving $x=2$ or $x=-5$. Only $x=2$ satisfies $x \\ge 1$.\n\nCase $x < 1$: here $|x-1| = 1-x$, so $x^2 - 3x + 3 - 7 = 0$, i.e. $x^2 - 3x - 4 = 0$. This factors as $(x-4)(x+1)=0$, giving $x=4$ or $x=-1$. Only $x=-1$ satisfies $x < 1$.\n\nCheck: for $x=2$, $4 + 3\\cdot 1 - 7 = 0$; for $x=-1$, $1 + 3\\cdot 2 - 7 = 0$.\n\nSo the roots are $2$ and $-1$, and their sum is $2 + (-1) = 1$.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference and the student's answer are the number 1, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "Domain: $x\\neq 0$.\n\nFor $x\\neq 0$ we have $\\frac{x^2+3x}{x}=\\frac{x(x+3)}{x}=x+3$.\n\nAlso $\\sqrt{18}=3\\sqrt2$, so the right-hand side is $3\\sqrt2+\\sqrt2x=\\sqrt2(x+3)$.\n\nThe inequality becomes\n$x+3<\\sqrt2(x+3)$,\nwhich is equivalent to\n$(\\sqrt2-1)(x+3)>0$.\n\nSince $\\sqrt2-1>0$, this gives $x+3>0$, i.e. $x>-3$.\n\nCombining with the domain $x\\neq0$ gives $x\\in(-3;0)\\cup(0;+\\infty)$.\n\nChecks:\n- At $x=-1$: the left side is $2$ and the right side is $2\\sqrt2$, so the inequality holds.\n- At $x=-3$: both sides equal $0$, so the strict inequality fails.\n- At $x=-4$: the left side is $-1$ and the right side is $-\\sqrt2$, so the inequality fails.",
+      "answer": "$x\\in(-3;0)\\cup(0;+\\infty)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set, (-3,0) ∪ (0,+∞). The only difference is notation: the student uses semicolons as interval separators instead of commas."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Let $\\angle BAC=2\\alpha$, so the bisector $AE$ gives $\\angle BAE=\\angle EAC=\\alpha$.\n\nStep 1. Since $AE=EC$, triangle $AEC$ is isosceles with base $AC$. Hence $\\angle ECA=\\angle EAC=\\alpha$, i.e. $\\angle C=\\alpha$.\n\nStep 2. Let $D$ be the midpoint of $AC$. Then $AD=\\frac{AC}{2}=AB$.\n\nStep 3. Triangles $ABE$ and $ADE$ are congruent by SAS: $AB=AD$, $AE$ is common, and $\\angle BAE=\\angle DAE=\\alpha$. Therefore $\\angle ABE=\\angle ADE$.\n\nStep 4. In the isosceles triangle $AEC$, the median $ED$ to the base is also an altitude. So $\\angle ADE=90^\\circ$, and hence $\\angle B=\\angle ABE=90^\\circ$.\n\nStep 5. The angle sum gives $2\\alpha+90^\\circ+\\alpha=180^\\circ$, so $\\alpha=30^\\circ$.\n\nStep 6 (check by the law of sines). $\\frac{AC}{AB}=\\frac{\\sin B}{\\sin C}=\\frac{\\sin 3\\alpha}{\\sin\\alpha}=3-4\\sin^2\\alpha$. Setting this equal to $2$ gives $\\sin\\alpha=\\frac12$, so again $\\alpha=30^\\circ$.\n\nTherefore $\\angle A=60^\\circ$, $\\angle B=90^\\circ$, $\\angle C=30^\\circ$.",
+      "answer": "\\angle A=60^\\circ,\\ \\angle B=90^\\circ,\\ \\angle C=30^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The two answers agree exactly: ∠A = 60°, ∠B = 90° and ∠C = 30°. They differ only in LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Let the numbers at the vertices be $a, b, c$, with sum $S = a+b+c$. In a triangle, the two neighbours of each vertex are the other two vertices. So one operation turns $(a,b,c)$ into $(b+c,\\; a+c,\\; a+b)$. The new sum is $2(a+b+c) = 2S$, so every operation doubles the sum.\n\nAt the start the sum is $1+2+3 = 6$. After $n$ operations it equals $6\\cdot 2^n = 3\\cdot 2^{n+1}$. The only prime divisors of this number are $2$ and $3$, so it is never divisible by $5$.\n\nHowever, $3000000 = 3\\cdot 2^6\\cdot 5^6$ is divisible by $5$. Equivalently, $3000000/6 = 500000 = 2^5\\cdot 5^6$ is not a power of $2$, since $2^{18} = 262144 < 500000 < 524288 = 2^{19}$.\n\nTherefore the sum can never equal $3000000$.",
+      "answer": "No, it cannot.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference 'Ні' is Ukrainian for 'No', and the student answers 'No, it cannot.' Both give the same negative answer."
+      }
+    }
+  ]
+}

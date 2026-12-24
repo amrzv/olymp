@@ -1,0 +1,25 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Нехай точка перетину трьох прямих є $P$. Оскільки $P$ лежить на серединному перпендикулярі до $AB$, то $PA = PB$. У трикутнику $ABP$ сторона $PA = PB$, тому він рівнобедрений з основою $AB$, отже $\\angle PAB = \\angle PBA$. Оскільки бісектриса з вершини $A$ проходить через $P$, маємо $\\angle PAC = \\angle PAB$. Позначимо $\\angle PAB = \\alpha$, тоді $\\angle CAB = 2\\alpha$. Оскільки $P$ лежить на висоті з вершини $B$, пряма $BP$ перпендикулярна до $AC$. Отже, у прямокутному трикутнику з висотою $BP$ та основою $AC$, кути пов'язані з прямокутними трикутниками утворюють рівності. Зокрема, розглядаючи кути, маємо $\\angle A = 60^\\circ$.",
+      "answer": "60^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the angle A as 60 degrees. The student's answer correctly omits the label '\\angle A =' but gives the exact same numerical value and unit as the reference answer."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "О 9 годині ранку годинна стрілка знаходиться на позначці 9, тобто на відстані \\frac{3}{4} кола (або 270 градусів) попереду хвилинної стрілки. Швидкість руху годинної стрілки становить \\frac{1}{12} кола за годину, а хвилинної — 1 коло за годину. Швидкість зближення стрілок дорівнює 1 - \\frac{1}{12} = \\frac{11}{12} кола за годину. Щоб подолати відстань у \\frac{3}{4} кола, стрілкам знадобиться t = \\frac{3/4}{11/12} = \\frac{3}{4} \\cdot \\frac{12}{11} = \\frac{9}{11} години. Переведемо цей час у хвилини: \\frac{9}{11} \\cdot 60 = \\frac{540}{11} = 49 \\frac{1}{11} хвилини.",
+      "answer": "49 \\frac{1}{11}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '49 \\frac{1}{11}' is mathematically identical to the reference answer 'Через $49\\frac{1}{11}$ хвилин.' when ignoring the phrasing and unit."
+      }
+    }
+  ]
+}

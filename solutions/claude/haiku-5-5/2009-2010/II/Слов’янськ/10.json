@@ -1,0 +1,35 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "The expression is defined for x\\neq 0. Since \\left|\\frac{x-5}{x}\\right|\\ge 0, the inequality holds exactly when the product is at most zero. Factor x^2-x-12=(x-4)(x+3). Case 1: the absolute value is zero, i.e. x=5, and the inequality becomes 0\\le 0, which holds. Case 2: the quadratic is zero, i.e. x=4 or x=-3, and the product is 0, which holds (both are allowed since x\\neq0). Case 3: the absolute value is positive (x\\neq 5) and the quadratic is negative, so -3<x<4 with x\\neq 0 (and x\\neq 5 automatically). Combining: x\\in[-3,0)\\cup(0,4]\\cup\\{5\\}.",
+      "answer": "x\\in[-3,0)\\cup(0,4]\\cup\\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same solution set: x in [-3, 0) union (0, 4] union {5}. The only differences are the semicolon versus comma as interval separator, which is a formatting difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "Let $x_1,x_2$ be the roots of $x^2-ax+a-1=0$. By Vieta's formulas, $x_1+x_2=a$ and $x_1x_2=a-1$. Then $x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2=a^2-2(a-1)=a^2-2a+2=(a-1)^2+1$. The discriminant is $D=a^2-4(a-1)=(a-2)^2\\ge 0$, so the roots are real for every $a$, and the expression is valid for all real $a$. The minimum of $(a-1)^2+1$ is attained at $a=1$, where the sum of squares equals $1$. Check: for $a=1$ the equation is $x^2-x=0$ with roots $0$ and $1$, and $0^2+1^2=1$.",
+      "answer": "a=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer a=1 and the student's answer a=1 are identical in meaning, differing only in formatting (spacing/italics)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "Нехай N — кількість книжок, N ≤ 5000. Умова «по 6, по 7, по 5 — залишається одна книга» означає N ≡ 1 (mod 6), N ≡ 1 (mod 7), N ≡ 1 (mod 5). Оскільки 5, 6, 7 попарно взаємно прості, N ≡ 1 (mod 210), тобто N = 210k + 1. Умова «по 11 — без залишку» дає N ≡ 0 (mod 11). Оскільки 210 ≡ 1 (mod 11), маємо 210k + 1 ≡ k + 1 ≡ 0 (mod 11), тобто k ≡ 10 (mod 11). Значення k = 10 дає N = 2101; k = 21 дає N = 4411; k = 32 дає N = 6721 > 5000, що не підходить. Перевірка: 2101 = 11·191, 4411 = 11·401, обидва числа при діленні на 5, 6, 7 дають остачу 1. Отже, розв'язки: 2101 та 4411.",
+      "answer": "2101 або 4411 книжок",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two values, 2101 and 4411 books; the reference's 'або ж' and the student's 'або' are just stylistic variants of 'or'."
+      }
+    }
+  ]
+}

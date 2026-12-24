@@ -1,0 +1,66 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/10.md#1",
+      "solution": "Let $P(x)=ax^2+4(a+1)x+4a+1$ and $Q(x)=(4a+1)x^2+4(a+1)x+a$. Both have the same reduced discriminant $D/4=4(a+1)^2-a(4a+1)=7a+4$.\n\n1) Degenerate cases. For $a=0$: $PQ=(4x+1)\\,x\\,(x+4)$, which is negative at $x=-5$. For $a=-\\tfrac14$: $PQ=\\left(-\\tfrac{x^2}{4}+3x\\right)\\left(3x-\\tfrac14\\right)$, which is negative at $x=100$. Neither value works.\n\n2) $a\\le -\\tfrac47$. Then $a<0$, $4a+1<0$ and $D\\le 0$, so $P(x)\\le 0$ and $Q(x)\\le 0$ for all real $x$. Hence $P(x)Q(x)\\ge 0$ for all $x$, and all such $a$ work.\n\n3) $a>-\\tfrac47$, $a\\ne 0$, $a\\ne-\\tfrac14$. Then $D>0$, so $P$ and $Q$ are quadratics, each with two distinct real roots and each changing sign at each of its roots. If some root of one trinomial were not a root of the other, it would be a simple root of $PQ$, so $PQ$ would change sign there and the inequality would fail nearby. Therefore the root sets coincide and $Q=cP$ for some constant $c$. Comparing the coefficients of $x$: $4(a+1)=4c(a+1)$, and $a\\ne-1$ because $a>-\\tfrac47$, so $c=1$. Then $4a+1=a$, i.e. $a=-\\tfrac13$. This value satisfies $a>-\\tfrac47$, and for it $P=Q$, so $PQ=P^2\\ge 0$ for all $x$. It works.\n\nAnswer: $a\\in\\left(-\\infty;-\\tfrac47\\right]\\cup\\left\\{-\\tfrac13\\right\\}$.",
+      "answer": "$a\\in\\left(-\\infty;\\,-\\dfrac{4}{7}\\right]\\cup\\left\\{-\\dfrac{1}{3}\\right\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set: the interval (-∞, -4/7] together with the single point -1/3; only notation (semicolon vs comma) differs."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#2",
+      "solution": "Let $b=AC$, $c=AB$.\n\n1) $AP=AQ$. Since $P$ lies on line $BB_1$, we have $PB_1\\perp AC$, so $PB_1$ is the altitude to the hypotenuse in the right triangle $APC$ ($\\angle APC=90^\\circ$). Hence $AP^2=AB_1\\cdot AC$. Similarly $AQ^2=AC_1\\cdot AB$. Because $AB_1=c\\cos A$ and $AC_1=b\\cos A$, we get $AP^2=AQ^2=bc\\cos A$. Put $AP=AQ=d$.\n\n2) In a right triangle with legs $x,y$ and hypotenuse $z$ the inradius is $r=\\frac{x+y-z}{2}$. So the equality of the inradii of $APC$ and $AQB$ gives $d+PC-b=d+QB-c$, i.e.\n$$b-PC=c-QB.\\quad (1)$$\n\n3) By the Pythagorean theorem $b^2-PC^2=d^2=c^2-QB^2$, i.e.\n$$(b-PC)(b+PC)=(c-QB)(c+QB).\\quad (2)$$\nSince $b-PC>0$ (the hypotenuse is longer than a leg), dividing (2) by (1) gives\n$$b+PC=c+QB.\\quad (3)$$\n\nAdding (1) and (3) yields $2b=2c$, so $AC=AB$.\n\nTherefore the triangle $ABC$ is necessarily isosceles, with $AB=AC$.",
+      "answer": "Так, обов'язково: $AB = AC$ (yes, the triangle must be isosceles).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that triangle ABC must be isosceles. The student additionally specifies AB = AC, which is consistent with the reference and does not contradict it."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#3",
+      "solution": "Place the board as the square $S=[0,n]^2$, so the grid nodes are the integer points. (1) First move. The first player draws the quadrilateral $D$ with consecutive vertices $(0,0),(n,n-1),(1,1),(n-1,n)$. For $n=1$ this is the whole unit square and the first player wins at once. For $n\\ge 2$ it is a non-convex 'arrow' symmetric about the diagonal $y=x$, and by the shoelace formula its area is $\\frac12\\big(0+(n\\cdot 1-1\\cdot(n-1))+(1\\cdot n-(n-1)\\cdot 1)+0\\big)=1$. (2) Structure of the rest of the board. The outer sides of $D$ are the segments from $(0,0)$ to $(n,n-1)$ and from $(0,0)$ to $(n-1,n)$, each joining a corner of $S$ to a point on its boundary. Hence $S\\setminus D$ splits into three mutually separated parts: $A$ (the part below the line $ny=(n-1)x$), $B$ (the part above the line $nx=(n-1)y$), and $C$, the inside of the arrow, i.e. the kite with vertices $(1,1),(n,n-1),(n,n),(n-1,n)$ without its two sides that belong to $D$. A polygon is connected and may not touch $D$, so every later polygon lies entirely in $A$, in $B$, or in $C$. (3) No polygon fits in $C$. Let $(k,m)$ be a node in $C$ with $m\\le k$; then $2\\le k\\le n$ and the point lies strictly above the line through $(1,1)$ and $(n,n-1)$, i.e. $(n-1)(m-1)>(n-2)(k-1)$. Since $(n-2)(k-1)-(n-1)(k-2)=n-k\\ge 0$, we get $(n-1)(m-1)>(n-1)(k-2)$, so $m>k-1$ and $m=k$. By symmetry the same holds for $m\\ge k$. Thus all nodes of $C$ lie on the diagonal $y=x$; they are collinear, so no polygon with vertices at nodes can be drawn in $C$. (4) Strategy. Every later polygon therefore lies wholly in $A$ or wholly in $B$, and $A$ and $B$ are mirror images in the line $y=x$. The first player answers each polygon $P$ of the second player with its mirror image $P^*$ in this line. By induction the picture is symmetric about $y=x$ before each move of the second player. If $P$ is legal and lies, say, in $A$, then $P^*$ lies in $B$, so $P\\cap P^*=\\emptyset$; and $P^*$ does not meet earlier polygons, because $P$ does not meet their mirror images, which are again earlier polygons. So $P^*$ is a legal move (unit area, vertices at nodes) and symmetry is restored. (5) Conclusion. The first player always has a reply. The game is finite, since disjoint polygons use different nodes and there are only $(n+1)^2$ nodes. Hence it is the second player who eventually cannot move: the first player wins for every $n$.",
+      "answer": "The first player (the one who moves first) wins for every $n$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the first player wins; the student's 'for every n' is consistent with the reference's unconditional statement."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#4",
+      "solution": "Let $P(x,y)$ denote the given equation. Steps 1–3 use only the values $0,\\pm1$, so they hold for both $X=\\mathbb{Z}$ and $X=\\mathbb{Q}$.\n\n1) $P(x,0)$: $f(x)+f(-1)=(f(x)+1)(f(0)+1)$, i.e. $f(0)f(x)=f(-1)-f(0)-1$. If $f(0)\\ne 0$, then $f$ is a constant $c$ with $2c=(c+1)^2$, i.e. $c^2+1=0$, impossible. Hence $f(0)=0$ and $f(-1)=1$.\n\n2) $P(-1,-1)$: $f(-2)+f(0)=4$, so $f(-2)=4$. $P(1,-1)$: $f(0)+f(-2)=2(f(1)+1)$, so $f(1)=1$.\n\n3) $P(x,1)$: $f(x+1)+f(x-1)=2f(x)+2$. (1)\n\nCase $X=\\mathbb{Z}$. From $f(0)=0$, $f(1)=1$ and (1), induction in both directions gives $f(n)=n^2$: if $f(n)=n^2$ and $f(n-1)=(n-1)^2$, then $f(n+1)=2n^2+2-(n-1)^2=(n+1)^2$, and symmetrically downward.\n\nCase $X=\\mathbb{Q}$. As above, $f(n)=n^2$ for all integers $n$. $P(x,-1)$ gives $f(x-1)+f(-x-1)=2f(x)+2$; comparing with (1), $f(x+1)=f(-(x+1))$ for all $x$, so $f$ is even.\n\nLet $S_n=f(x+n)+f(x-n)$. Then $S_0=2f(x)$, $S_1=2f(x)+2$, and adding (1) at the points $x+n$ and $x-n$ gives $S_{n+1}+S_{n-1}=2S_n+4$. By induction, $S_n=2f(x)+2n^2$ for all integers $n\\ge 0$. (2)\n\nFor an integer $n\\ge1$, $P(x,n)$ gives $f(x+n)+f(nx-1)=(n^2+1)(f(x)+1)$, and $P(-x,n)$ with evenness gives $f(x-n)+f(nx+1)=(n^2+1)(f(x)+1)$. Adding these and using (2) and (1) at the point $nx$ (so $f(nx+1)+f(nx-1)=2f(nx)+2$):\n$2f(x)+2n^2+2f(nx)+2=2(n^2+1)(f(x)+1)$, hence $f(nx)=n^2f(x)$.\n\nFor $x=p/q$ with $p\\in\\mathbb{Z}$, $q\\in\\mathbb{N}$: $q^2f(p/q)=f(p)=p^2$, so $f(p/q)=(p/q)^2$.\n\nCheck: $(x+y)^2+(xy-1)^2=x^2+y^2+x^2y^2+1=(x^2+1)(y^2+1)$, so $f(x)=x^2$ satisfies the equation.\n\nTherefore in both cases the unique solution is $f(x)=x^2$.",
+      "answer": "1. $f(x)=x^2$ for all $x\\in\\mathbb{Z}$. 2. $f(x)=x^2$ for all $x\\in\\mathbb{Q}$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives f(x)=x^2 in both listed cases (over the integers and over the rationals), which is the same function as the reference answer f(x)=x^2."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#5",
+      "solution": "The expression is defined only for x ≠ 0. Put t = \\frac{x}{x^2+1}. Since x^2+1 \\ge 2|x|, we have 0 < |t| \\le \\frac12 < \\frac{\\pi}{2}, and t has the same sign as x. The inequality becomes\n\\sin t + \\frac{\\cos t}{t} \\ge 0.\nFor |t| \\le \\frac12 we have \\cos t > 0, and \\sin t has the same sign as t.\n\n1) If x > 0, then t \\in (0, \\tfrac12], so \\sin t > 0 and \\frac{\\cos t}{t} > 0. The left-hand side is positive, so the inequality holds.\n\n2) If x < 0, then t \\in [-\\tfrac12, 0), so \\sin t < 0 and \\frac{\\cos t}{t} < 0. The left-hand side is negative, so the inequality fails.\n\nHence the solution set is x > 0.",
+      "answer": "x \\in (0, +\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The interval (0, +\\infty) is exactly the set of x with x > 0, so the answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#6",
+      "solution": "Lower bound. Each city must have at least 3 outgoing roads. Suppose some city A has at most 2 outgoing roads. Hold the carnival in the cities at the ends of these roads (adding arbitrary cities other than A if there are fewer than two). Then no open road leaves A, so residents of A cannot reach any of the other 666 open cities, a contradiction. Hence every city has out-degree at least 3, and the number of roads is at least 3·669 = 2007.\n\nExample with 2007 roads. Number the cities 0, 1, …, 668 and place them on a circle. From each city i build roads to i+1, i+2, i+3 (mod 669). This gives 3·669 = 2007 one-way roads. Suppose any two cities are closed. For an open city i, at least one of i+1, i+2, i+3 is open, and the first open one among them is exactly the next open city in the cyclic order (at most two closed cities are skipped). The road from i to it is open, since both its ends are open. Thus from every open city one can drive to the next open city around the circle, and so, going around the circle, reach every other open city. The condition is satisfied.\n\nTherefore the minimum number of roads is 2007.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 2007."
+      }
+    }
+  ],
+  "model_date": "2026-11-09"
+}

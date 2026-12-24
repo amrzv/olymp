@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/11.md#1",
+      "solution": "Нехай s=sin α, c=cos 3α. Функція f(x)=|x-1/2|+|x-s| має мінімум |1/2-s|. Якщо s≠1/2, то при c<|1/2-s| розв'язків немає, при c=|1/2-s| розв'язками є весь відрізок між 1/2 та s (нескінченно багато), при c>|1/2-s| є рівно два розв'язки. Отже, єдиний розв'язок можливий лише при s=1/2. Тоді рівняння має вигляд 2|x-1/2|=c, і єдиний розв'язок буде тільки при c=0, тоді x=1/2. Умова sin α=1/2 дає α=π/6+2πk або α=5π/6+2πk. Перевірка: при α=π/6 маємо cos(π/2)=0, при α=5π/6 маємо cos(5π/2)=0, тож умова c=0 виконується в обох випадках.",
+      "answer": "\\alpha=\\frac{\\pi}{6}+2\\pi k\\ \\text{або}\\ \\alpha=\\frac{5\\pi}{6}+2\\pi k,\\ k\\in\\mathbb{Z};\\ x=\\frac12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives x = 1/2 with α = (-1)^n π/6 + πn. For even n=2k this gives π/6 + 2πk, and for odd n=2k+1 it gives -π/6 + π + 2πk = 5π/6 + 2πk. The student's two families are exactly these, with x = 1/2, so the answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#2",
+      "solution": "Нехай a=f(y) і t=x+1. Тоді f(a+2+x)=f(a+1+t) та f(a−x)=f(a+1−t), тому умова набуває вигляду f(a+1+t)+f(a+1−t)=y·a·t для всіх t.\n\nЛіва частина не змінюється при заміні t на −t, а права змінює знак. Отже y·a·t=−y·a·t для всіх t, тобто y·f(y)=0 для кожного y. Звідси f(y)=0 при y≠0.\n\nНехай c=f(0). Підставимо y=1. Тоді a=f(1)=0, і рівність дає f(1+t)+f(1−t)=0 для всіх t. При t=1 маємо f(2)+f(0)=0. Оскільки f(2)=0, отримуємо c=0.\n\nОтже f(y)=0 для всіх y. Перевірка: обидві частини початкової рівності дорівнюють 0, тож f≡0 підходить.",
+      "answer": "f(x)=0\\text{ для всіх }x\\in\\mathbb{R}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer states f(x)=0 for all real x (the Ukrainian text means \"for all x\"), which is the same as the reference answer f(x)=0, the zero function. The only difference is that the student specifies the domain as the reals, which is the natural reading."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#4",
+      "solution": "Покладемо x=a^2, y=b^2, z=c^2. Достатньо вказати нескінченну сім'ю розв'язків; для повноти нижче також пояснено, звідки вона береться.\n\nНехай s,t — взаємно прості натуральні числа, h=s+t і g^2=s^2+st+t^2 для деякого натурального g. Покладемо a=gs, b=gt, c=gh.\n\nЧисла s,t,h попарно взаємно прості (бо (s,t)=1 і h=s+t). Тому (a^2,b^2)=(b^2,c^2)=(c^2,a^2)=g^2. Отже, права частина дорівнює g^6.\n\nНСК: [a^2,b^2]=g^2s^2t^2, [b^2,c^2]=g^2t^2h^2, [c^2,a^2]=g^2h^2s^2.\n\nЗ тотожності s^2t^2+(s+t)^2(s^2+t^2)=(s^2+st+t^2)^2 отримуємо, що ліва частина дорівнює g^2(s^2+st+t^2)^2=g^2·g^4=g^6. Рівність виконується.\n\nПриклад: s=3, t=5, g=7, тобто (a,b,c)=(21,35,56). Тоді (a^2,b^2)=(b^2,c^2)=(c^2,a^2)=49, а НСК дорівнюють 11025, 78400, 28224. Їх сума 117649=49^3.\n\nНескінченність сім'ї: пара s=m^2-n^2, t=2mn+n^2, g=m^2+mn+n^2 при m>n>0 задовольняє s^2+st+t^2=g^2. Для m=2, n=1 це дає (3,5,7). Різним парам (m,n) відповідають різні трійки (a,b,c).\n\nПоходження сім'ї: для прімітивної трійки (gcd(a,b,c)=g, a=ga') з p=(a'^2,b'^2), q=(b'^2,c'^2), r=(c'^2,a'^2) рівняння зводиться до uv+vw+wu=g^4 з u=s^2, v=t^2, w=h^2 попарно взаємно простими квадратами, тобто до s^2t^2+t^2h^2+h^2s^2=g^4. Розв'язки h=s+t дають саме наведену сім'ю.\n\nОтже, кількість розв'язків нескінченна.",
+      "answer": "Рівняння має нескінченно багато розв’язків у натуральних числах.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say there are infinitely many solutions. The student adds \"in natural numbers\", which is a domain the reference does not state. Since the problem statement is not given, this is most likely the intended domain, so the meaning is the same."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#5",
+      "solution": "Interpretation: we look for the largest number of consecutive terms of an increasing arithmetic progression that are all members of the sequence 1, 2, 3, 5, 8, 13, … (which is strictly increasing).\n\nExamples with 3 terms: 1, 2, 3; 1, 3, 5; 2, 5, 8.\n\nClaim: 4 terms are impossible.\n\nLemma. If a<b<c are consecutive AP terms, all in the sequence, and c=f_n, then b=f_{n-1} and a=f_{n-1}-f_{n-2}.\nProof. Since b<c, b=f_m with m≤n-1. Suppose m≤n-2. Then b≤f_{n-2}<f_n/2, because f_n=f_{n-1}+f_{n-2}>2f_{n-2}. Then a=2b-c<0, which is impossible since a is a term of the sequence and so is positive. Hence b=f_{n-1}, and a=2f_{n-1}-f_n=f_{n-1}-f_{n-2}. ∎\n\nNow suppose a<b<c<d are four consecutive AP terms, all in the sequence, with d=f_n.\n\nApplying the lemma to (b,c,d) gives c=f_{n-1} and b=f_{n-1}-f_{n-2}.\n\nApplying the lemma to (a,b,c) with c=f_{n-1} gives b=f_{n-2}.\n\nSo f_{n-2}=f_{n-1}-f_{n-2}, i.e. f_{n-1}=2f_{n-2}. For n≥4 this contradicts f_{n-1}=f_{n-2}+f_{n-3}, because f_{n-3}<f_{n-2}. For n=3 we get d=3, c=2, b=1, a=0, which is not a term. For n≤2 there are not enough smaller terms.\n\nThus 4 terms are impossible, and the maximum is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are 3, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#6",
+      "solution": "We read the problem as asking for the smallest possible number of flights whose closing can disconnect the network, minimised over all admissible networks (connected and regular).\n\n**n = 2008.** A bridge (a single flight whose closing disconnects the network) can exist, so the answer is 1, and it cannot be lower because at least one flight must be closed.\n\nConstruction: take k = 3. For any odd m ≥ 5, build a connected graph on m vertices in which every vertex has degree 3 except one vertex of degree 2.\n- Take a connected cubic graph on m−1 vertices (m−1 is even and ≥ 4, e.g. K4 for m = 5).\n- Subdivide one of its edges. The new vertex has degree 2 and all others have degree 3.\n\nTake such graphs with m = 5 and m = 2003 (5 + 2003 = 2008). Join their two degree-2 vertices by one flight. The result is connected and 3-regular, and that joining flight is a bridge. So closing 1 flight suffices.\n\n**n = 2007.** The degree k must be even, because k·n = 2·(number of flights) and n is odd.\n\nIn a graph with all degrees even, every cut (the set of edges between a vertex set S and its complement) has even size. To see this, sum the degrees over S: this equals 2·(edges inside S) plus the cut size, and the sum is even, so the cut size is even. Hence there is no bridge, and disconnecting needs at least 2 flights.\n\nTwo is achieved by a cycle through all 2007 cities, which is 2-regular and connected. Closing any 2 of its flights disconnects it. So the answer is 2.",
+      "answer": "1) 1; 2) 2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 1 for part 1 and 2 for part 2. Only the numbering format differs."
+      }
+    }
+  ]
+}

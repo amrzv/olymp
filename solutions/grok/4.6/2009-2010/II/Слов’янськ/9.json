@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Let \\(x=\\sqrt{11+6\\sqrt{2}}+\\sqrt{11-6\\sqrt{2}}\\). Then\n\\[x^{2}=(11+6\\sqrt{2})+(11-6\\sqrt{2})+2\\sqrt{(11+6\\sqrt{2})(11-6\\sqrt{2})}=22+2\\sqrt{121-72}=22+2\\sqrt{49}=22+14=36.\\]\nHence \\(x=6\\) (the positive root, as both square roots are positive).\n\nAlternatively, note that\n\\[(3+\\sqrt{2})^{2}=11+6\\sqrt{2},\\qquad(3-\\sqrt{2})^{2}=11-6\\sqrt{2},\\]\nso\n\\[\\sqrt{11+6\\sqrt{2}}=3+\\sqrt{2},\\qquad\\sqrt{11-6\\sqrt{2}}=3-\\sqrt{2}\\]\n(the positive values being taken). Adding these identities again yields \\(x=6\\).",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical numeric value 6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "Розглянемо рівняння $x(a-1)^2=(a+4)(a-1)$ з цілим параметром $a$ і шукаємо, при яких $a$ існує ціле $x$.\n\nЯкщо $a=1$, то обидві частини тотожно дорівнюють нулю, отже рівність виконується для будь-якого $x$ (зокрема цілого).\n\nЯкщо $a\\neq 1$, то $a-1\\neq 0$ і можна поділити обидві частини на $a-1$:\n$$x(a-1)=a+4\\qquad\\Leftrightarrow\\qquad x=\\frac{a+4}{a-1}.$$\nОскільки $a+4=(a-1)+5$, маємо\n$$x=1+\\frac{5}{a-1}.$$\nЧисло $x$ ціле тоді і лише тоді, коли $a-1$ ділить $5$. Ненульові цілі дільники числа $5$ — це $\\pm 1,\\pm 5$. Відповідні значення параметра:\n$$a-1=1\\Rightarrow a=2,\\quad a-1=-1\\Rightarrow a=0,\\quad a-1=5\\Rightarrow a=6,\\quad a-1=-5\\Rightarrow a=-4.$$\nДля кожного з них $x$ ціле.\n\nОтже, рівняння має цілі розв’язки precisely при $a\\in\\{-4,0,1,2,6\\}$.",
+      "answer": "$-4,0,1,2,6$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same five numbers -4, 0, 1, 2 and 6. Semicolons versus commas are only a list-separator convention and do not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "The polynomial \\(x^5+x+1\\) has no rational roots by the rational-root theorem (the only candidates \\(\\pm 1\\) fail). Hence it has no linear factors over \\(\\mathbb{Q}\\). The only possible non-trivial factorization over \\(\\mathbb{Z}\\) is therefore into a quadratic and a cubic. Expanding\n\\[(x^2+ax+b)(x^3+cx^2+dx+e)\\]\nand equating coefficients with \\(x^5+x+1\\) yields the system\n\\[be=1,\\quad ae+bd=1,\\quad e+ad+bc=0,\\quad d+ac+b=0,\\quad a+c=0.\\]\nThe integer solutions of \\(be=1\\) are \\((b,e)=(\\pm 1,\\pm 1)\\). The pair \\(b=e=1\\) together with \\(c=-a\\) produces the quadratic equation \\(a^2+a-2=0\\), whose root \\(a=1\\) satisfies the remaining equations and gives\n\\[x^5+x+1=(x^2+x+1)(x^3-x^2+1).\\]\n(The other sign pair yields a quadratic with negative discriminant and is discarded.) Both factors are irreducible over \\(\\mathbb{Q}\\): the quadratic is the third cyclotomic polynomial, and the cubic has no rational roots.",
+      "answer": "(x^2+x+1)(x^3-x^2+1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The two answers are the same product of polynomials; the only differences are LaTeX delimiters and spacing, which do not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Let $AC=BC=x$ and $\\angle ACB=\\gamma$. Then $\\angle BAC=\\angle ABC=90^\\circ-\\gamma/2$. Let $\\theta=\\gamma/2$, so the base is $AB=2x\\sin\\theta$. The median $CC_1$ (which is also an altitude) has length $CC_1=x\\cos\\theta$.\n\nThe length $t$ of the angle bisector $AA_1$ is given by\n\\[t^2=bc\\bigl(1-(a/(b+c))^2\\bigr),\\]\nwhere $a=BC=x$, $b=AC=x$ and $c=AB=2x\\sin\\theta$. This simplifies to\n\\[t^2=\\frac{8x^2\\sin^2\\theta(1+\\sin\\theta)}{(1+2\\sin\\theta)^2}.\\]\nThe given condition $t=2\\,CC_1$ therefore yields\n\\[\\frac{2\\sin^2\\theta(1+\\sin\\theta)}{(1+2\\sin\\theta)^2}=\\cos^2\\theta.\\]\nSetting $u=\\sin\\theta$ produces the cubic equation\n\\[4u^3+2u^2-3u-1=0,\\]\nwhich factors as $(u+1)(4u^2-2u-1)=0$. The only root in $(0,1)$ is $u=(1+\\sqrt5)/4$. Hence $\\sin\\theta=\\cos36^\\circ$, so $\\theta=54^\\circ$ and $\\gamma=108^\\circ$.\n\n(The resulting triangle has angles $36^\\circ,36^\\circ,108^\\circ$, and direct substitution confirms that the length relation holds.)",
+      "answer": "108^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same degree measure 108°. The reference merely labels it as \\angle ACB; that extra identification is a difference of notation, not of the mathematical result."
+      }
+    }
+  ]
+}

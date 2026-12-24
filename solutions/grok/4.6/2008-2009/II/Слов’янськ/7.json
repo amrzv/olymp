@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#1",
+      "solution": "The points M(-2,3) and B(-2,6) share the same x-coordinate, so MB is vertical of length 3. The points B(-2,6) and A(6,6) share the same y-coordinate, so BA is horizontal of length 8. Thus angle MB A is a right angle. Completing the parallelogram (in fact rectangle) with consecutive vertices M-B-A-K requires the diagonals to bisect each other, so the midpoint of MA equals the midpoint of BK. This yields K(6,3). Equivalently, K has the same x-coordinate as A and the same y-coordinate as M. The side lengths of MBAK are therefore 8 and 3, and the area is 24.",
+      "answer": "K(6;3),\\ 24",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give point K as (6;3) and the numerical value 24 for the area. Notation, the area label S_MBAK, and units are formatting only and do not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#2",
+      "solution": "The squirrel makes a round trip of length \\(2s\\) (empty to the nut at speed \\(5\\,\\mathrm{m/s}\\), loaded back to the hollow at speed \\(3\\,\\mathrm{m/s}\\)). The given time is \\(20\\,\\mathrm{min}=1200\\,\\mathrm{s}\\), so\n\\[\n\\frac{s}{5}+\\frac{s}{3}=1200\\implies s\\cdot\\frac{8}{15}=1200\\implies s=2250\\,\\mathrm{m}.\n\\]\nThe total distance run is therefore \\(2s=4500\\,\\mathrm{m}\\).",
+      "answer": "4500 \\, \\mathrm{m}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same quantity, 4500 meters. The reference uses the Cyrillic abbreviation м for meters; the student uses the SI symbol m in LaTeX. Formatting, punctuation, and language of the unit do not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#3",
+      "solution": "Позначимо множини учнів, що вивчають англійську, німецьку та французьку мови, через \\(A\\), \\(G\\) та \\(F\\) відповідно. За умовою\n\\(|A|=28\\), \\(|G|=30\\), \\(|F|=42\\),\n\\(|A\\cap G|=8\\), \\(|A\\cap F|=10\\), \\(|G\\cap F|=5\\),\n\\(|A\\cap G\\cap F|=3\\)\n(парні перетини включають тих, хто вивчає всі три мови).\n\nКількість учнів, що вивчають лише дві мови:\n\\(|A\\cap G|-|A\\cap G\\cap F|=5\\),\n\\(|A\\cap F|-|A\\cap G\\cap F|=7\\),\n\\(|G\\cap F|-|A\\cap G\\cap F|=2\\).\n\nТоді лише англійську вивчають\n\\(|A|-5-7-3=13\\)\nучнів, лише німецьку —\n\\(|G|-5-2-3=20\\)\nучнів, лише французьку —\n\\(|F|-7-2-3=30\\)\nучнів.\n\nЗа принципом включень-виключень\n\\(|A\\cup G\\cup F|=28+30+42-8-10-5+3=80\\).\nОтже, жодної мови не вивчають \\(100-80=20\\) учнів.",
+      "answer": "13, 30, 20; 20",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states the four counts 13 (English only), 20 (German only), 30 (French only) and 20 (none). The student reports the same four numbers as 13, 30, 20; 20, i.e. the same multiset with the three single-language figures merely listed in a different order. Ordering of a solution set and unlabeled vs. labeled format are to be ignored, so the mathematical result is the same."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#5",
+      "solution": "This is the misère subtraction game on a pile of $n=18$ objects in which a player may remove $1$, $2$ or $3$ objects and the player who takes the last object loses.\n\nA position $m\\ge 1$ is a losing position precisely when $m\\equiv 1\\pmod{4}$ (i.e., $m=1,5,9,13,17,\\dots$). Indeed:\n- from $m=1$ the only legal move takes the last pencil and loses;\n- from any other residue class one can always move to a position congruent to $1$ modulo $4$ (take $1$, $2$ or $3$ accordingly);\n- from a position congruent to $1$ modulo $4$ every legal move leaves a position not congruent to $1$ modulo $4$.\n\nSince $18\\equiv 2\\pmod{4}$, the first player wins by moving at once to the losing position $17$ (take one pencil). Thereafter, if the second player removes $k\\in\\{1,2,3\\}$ pencils, the first player removes $4-k$ pencils, restoring a position congruent to $1$ modulo $4$. The same reply is always possible and never takes the last pencil; the second player is finally left with a single pencil and loses.",
+      "answer": "First player takes 1, then always replies with $4-k$ (where $k$ is opponent's last take).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same winning strategy: first player takes 1 initially, then always answers with 4 minus the opponent's last take (1->3, 2->2, 3->1). Language and compactness differences do not change the meaning."
+      }
+    }
+  ]
+}

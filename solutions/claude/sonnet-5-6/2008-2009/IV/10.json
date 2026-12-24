@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/10.md#1",
+      "solution": "Квадрат числа має ті самі прості дільники, що й саме число. Тому Альоша отримає всі прості дільники чисел $200,201,\\ldots,900$.\n\nУ Варі $n^2-1=(n-1)(n+1)$, тому її число дорівнює $(199\\cdot 200\\cdot\\ldots\\cdot 899)\\cdot(201\\cdot 202\\cdot\\ldots\\cdot 901)$. Отже, вона отримає всі прості дільники чисел від $199$ до $901$.\n\nАльоша. Нехай $p\\le 900$ — просте число. Якщо $p\\le 701$, то серед $701$ послідовного числа $200,\\ldots,900$ є кратне $p$. Якщо $701<p\\le 900$, то саме $p$ є серед цих чисел. Прості числа, більші за $900$, не ділять жодного з цих множників. Отже, в Альоші це в точності всі прості числа, не більші за $900$.\n\nВаря. Нехай $p\\le 900$ — просте число. Якщо $p\\le 701$, то серед $701$ послідовного числа $199,\\ldots,899$ є кратне $p$. Якщо $p>701$, то $p\\le 899$ (бо $900$ складене), і саме $p$ є серед цих чисел. Усі множники Варі не перевищують $901$, тому єдиним простим дільником, більшим за $900$, могло б бути саме число $901$. Але $901=17\\cdot 53$ складене. Отже, у Варі це також в точності всі прості числа, не більші за $900$.\n\nТаким чином, набори простих дільників збігаються, а їхня кількість у кожного дорівнює кількості простих чисел до $900$, тобто $154$.",
+      "answer": "Ні в кого: у Альоші та Варі вийдуть однакові числа (по 154 різні прості дільники).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the two resulting numbers are equal, so neither is larger. The student's parenthetical about each having 154 distinct prime divisors is supplementary detail that does not contradict the reference conclusion."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#2",
+      "solution": "Занумеруємо стовпчики зліва направо, а рядки знизу вгору числами $1,\\ldots,2009$. Позначимо $(x;y)$ поле в стовпчику $x$ і рядку $y$. Кінь стартує з $(1;1)$.\n\nДостатньо побудувати шлях коня з $2009$ полів ($2008$ ходів), у якому всі номери стовпчиків різні й усі номери рядків різні. Тоді кожен хід веде на ще не пофарбоване поле, а наприкінці пофарбованими будуть усі стовпчики й рядки.\n\n**Блоки $4\\times4$.** Для $t=0,4,8,\\ldots,2000$ (це $501$ блок) кінь проходить поля\n$$(t+1;t+1)\\to(t+2;t+3)\\to(t+4;t+2)\\to(t+3;t+4).$$\nЗсуви $(1;2)$, $(2;-1)$, $(-1;2)$ є ходами коня. У блоці кожен зі стовпчиків і рядків з номерами $t+1,\\ldots,t+4$ використано рівно один раз. З поля $(t+3;t+4)$ кінь ходить на $(t+5;t+5)$ (зсув $(2;1)$), тобто на початок наступного блоку.\n\n**Останній блок $5\\times5$.** Після $501$ блоку кінь потрапляє на поле $(2005;2005)$ і далі йде так:\n$$(2005;2005)\\to(2006;2007)\\to(2007;2009)\\to(2009;2008)\\to(2008;2006).$$\nЗсуви $(1;2)$, $(1;2)$, $(2;-1)$, $(-1;-2)$ також є ходами коня. Стовпчики й рядки з номерами від $2005$ до $2009$ використано по одному разу.\n\nУсього маємо $501\\cdot 4+5=2009$ полів, причому кожен стовпчик і кожен рядок відвідано рівно один раз. Отже, всі $2008$ ходів допустимі, і після них уся шахівниця стане червоною.",
+      "answer": "Так, можна.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says \"Можна\" (\"It is possible\") and the student says \"Так, можна\" (\"Yes, it is possible\"). Both give the same affirmative answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#4",
+      "solution": "Let $P(x,y)$ denote the given equation.\n\n**1. $f$ is not constant.** If $f\\equiv c$, then $c=(c+\\frac12)^2$, so $c^2+\\frac14=0$, which is impossible.\n\n**2.** $P(x,-1)$ gives, for all $x$,\n$$f(f(-1))=\\left(f(x)+\\tfrac12\\right)\\left(f(-1)+\\tfrac12\\right).$$\nThe left side does not depend on $x$ and $f$ is not constant, so $f(-1)=-\\frac12$. The same equality then gives $f(f(-1))=0$, that is, $f(-\\frac12)=0$.\n\n**3.** $P(x,-\\frac12)$ gives $f\\left(\\frac x2\\right)=\\frac12\\left(f(x)+\\frac12\\right)$. Putting $x=0$ yields $f(0)=\\frac12$.\n\n**4.** $P(x,0)$ gives, for all $x$,\n$$f\\left(x+\\tfrac12\\right)=f(x)+\\tfrac12. \\qquad (1)$$\n\n**5. $f(t)=-\\frac12$ only when $t=-1$.** Suppose $f(t)=-\\frac12$ with $t\\ne -1$. Then $P(x,t)$ gives $f\\left((t+1)x-\\frac12\\right)=0$ for all $x$. Since $t+1\\ne 0$, the argument takes every real value, so $f\\equiv 0$, a contradiction.\n\n**6.** In $P(-1,y)$ we have $f(-1)+\\frac12=0$, hence\n$$f\\big(f(y)-y-1\\big)=0.$$\nBy $(1)$,\n$$f\\left(f(y)-y-\\tfrac32\\right)=0-\\tfrac12=-\\tfrac12.$$\nBy step 5, $f(y)-y-\\frac32=-1$. Therefore $f(y)=y+\\frac12$ for all $y$.\n\n**Check.** For $f(x)=x+\\frac12$, the left side is $f\\left(x+xy+y+\\frac12\\right)=xy+x+y+1$, and the right side is $(x+1)(y+1)$. They are equal.\n\nHence the only solution is $f(x)=x+\\frac12$.",
+      "answer": "$f(x)=x+\\frac{1}{2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both define the same function, which adds 1/2 to its argument. The only difference is the name of the variable (y versus x), which does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#5",
+      "solution": "Note that $a,b,c\\ne 0$. The given equalities imply\n$$a-b=\\frac1c-\\frac1b=\\frac{b-c}{bc},\\qquad b-c=\\frac1a-\\frac1c=\\frac{c-a}{ca},\\qquad c-a=\\frac1b-\\frac1a=\\frac{a-b}{ab}.$$\n\n**1) Arbitrary real numbers.** Multiply the three equalities:\n$$(a-b)(b-c)(c-a)=\\frac{(a-b)(b-c)(c-a)}{(abc)^2}.$$\nThe numbers are pairwise distinct, so $(a-b)(b-c)(c-a)\\ne 0$. Hence $(abc)^2=1$, that is, $abc=\\pm1$.\n\nBoth values are attained:\n- $(a,b,c)=\\left(2,-1,\\tfrac12\\right)$ gives $a+\\frac1b=b+\\frac1c=c+\\frac1a=1$ and $abc=-1$.\n- $(a,b,c)=\\left(-2,1,-\\tfrac12\\right)$ gives $a+\\frac1b=b+\\frac1c=c+\\frac1a=-1$ and $abc=1$.\n\n**2) Positive numbers.** Suppose $a,b,c>0$. Then $ab,bc,ca>0$. From the first equality, $a-b$ and $b-c$ have the same sign. From the second, $b-c$ and $c-a$ have the same sign. So the three nonzero numbers $a-b$, $b-c$, $c-a$ are either all positive or all negative. This is impossible, because\n$$(a-b)+(b-c)+(c-a)=0.$$\nTherefore no pairwise distinct positive numbers satisfy the condition, and in this case $abc$ takes no values.",
+      "answer": "1) $abc\\in\\{-1,\\,1\\}$; 2) no values: such positive numbers $a,b,c$ do not exist.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Part 1: the set {-1, 1} is the same as ±1. Part 2: the student says no such positive numbers a, b, c exist, which matches the reference answer «таких чисел не існує» (such numbers do not exist)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#6",
+      "solution": "Rewrite the equation as\n$$p(2p+1)=m^2-9=(m-3)(m+3).$$\nSince $p\\ge 2$, we have $m^2=2p^2+p+9\\ge 19$, so $m>3$ and both factors on the right are positive. Because $p$ is prime, $p\\mid m-3$ or $p\\mid m+3$.\n\n**Case 1:** $m-3=kp$ with $k\\in\\mathbb{N}$. Then $m+3=kp+6$. Cancelling $p$ gives\n$$k(kp+6)=2p+1 \\iff p(k^2-2)=1-6k.$$\nThe right side is negative, so $k^2<2$. Hence $k=1$, which gives $p=5$ and $m=8$.\n\n**Case 2:** $m+3=kp$ with $k\\in\\mathbb{N}$. Then $m-3=kp-6$. Cancelling $p$ gives\n$$k(kp-6)=2p+1 \\iff p(k^2-2)=6k+1.$$\nThe right side is positive, so $k\\ge 2$. Since $p\\ge 2$, we need $2(k^2-2)\\le 6k+1$, that is, $2k^2-6k-5\\le 0$. Hence $k\\le 3$.\n\n- For $k=2$ we get $2p=13$, so $p$ is not an integer.\n- For $k=3$ we get $7p=19$, so $p$ is not an integer.\n\nSo Case 2 has no solutions.\n\n**Check:** $2\\cdot 5^2+5+9=64=8^2$.\n\nTherefore the only solution is $p=5$, $m=8$.",
+      "answer": "$p=5,\\ m=8$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give p = 5 and m = 8; the only difference is formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#8",
+      "solution": "**Прямі кути.** Вписаний кут, що спирається на діаметр, прямий, тому $\\angle AEC=90^\\circ$ і $\\angle DOC=\\angle DFC=90^\\circ$.\n\nОскільки $AC$ — більша діагональ паралелограма, то $\\angle ADC>90^\\circ$. Тому точка $O$ лежить на відрізку $AC$, а точка $F$ — на продовженні сторони $AD$ за точку $D$.\n\n**Кути.** Оскільки $AB\\parallel CD$, то $\\angle ACD=\\angle BAC=45^\\circ$. З прямокутного трикутника $DOC$ маємо $\\angle ODC=45^\\circ$.\n\nТочки $D$ і $F$ лежать по один бік від прямої $AC$, тому вписані в $k_2$ кути, що спираються на хорду $OC$, рівні: $\\angle OFC=\\angle ODC=45^\\circ$. Тоді $\\angle AFO=\\angle AFC-\\angle OFC=90^\\circ-45^\\circ=45^\\circ$.\n\n**Сторони.** З прямокутного трикутника $AEC$, де $\\angle EAC=45^\\circ$:\n$$AE=\\frac{AC}{\\sqrt2}.$$\n\nЗа теоремою синусів у трикутнику $AOF$:\n$$\\frac{FO}{\\sin\\angle FAO}=\\frac{AO}{\\sin45^\\circ},\\qquad \\sin\\angle FAO=\\frac{b}{a\\sqrt2}.$$\n\nЗ прямокутного трикутника $AFC$:\n$$FC=AC\\cdot\\sin\\angle FAC=\\frac{AC\\cdot b}{a\\sqrt2}.$$\n\nОтже,\n$$\\frac{AE}{FC}=\\frac{a}{b}=\\frac{AO}{FO}.$$\n\n**Висновок.** Маємо $\\angle EAO=\\angle CFO=45^\\circ$ та $\\dfrac{AE}{FC}=\\dfrac{AO}{FO}$. Тому $\\triangle AOE\\sim\\triangle FOC$ з коефіцієнтом подібності $\\dfrac{a}{b}$. Звідси\n$$\\frac{S_{AOE}}{S_{COF}}=\\frac{a^2}{b^2}.$$",
+      "answer": "$\\dfrac{S_{AOE}}{S_{COF}}=\\dfrac{a^2}{b^2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's ratio a^2/b^2 is identical to the reference (a/b)^2. The label S_AOE/S_COF only names the quantity being computed."
+      }
+    }
+  ]
+}

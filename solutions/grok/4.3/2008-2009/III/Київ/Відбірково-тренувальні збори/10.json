@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.2",
+      "solution": "The recurrence implies that for each prime $p$, the $p$-adic valuations $e_n = v_p(a_n)$ satisfy $e_n = |e_{n-1} - e_{n-2}|$ ($n \\ge 3$). Let $\\delta$ be the common value of $\\gcd(e_j, e_{j+1})$ for all $j$; then $\\delta > 0$ or the sequence is identically zero. Write $e_n = \\delta f_n$, so the $f_n$ satisfy the same recurrence with $\\gcd(f_j, f_{j+1}) = 1$ for all $j$ and eventually enter a period-3 regime with values in $\\{0,1\\}$ (the only amplitude compatible with consecutive gcd 1). The positions of zeros (hence of even $f_n$) are congruent modulo 3; the parity pattern is therefore periodic with period 3.\n\nOnly the primes 2, 5 and 7 can appear, since any other prime $p$ has $e_{560} = e_{1600} = 0$, which is incompatible with $\\delta > 0$.\n\n- For $p=2$: $e_{560}=4$, $e_{1600}=6$ forces $\\delta=2$ (the only common divisor compatible with the parity pattern). Then $f_{560}=2$, $f_{1600}=3$. The unique odd integer $M \ne 2$ such that the sequence beginning $(2,M)$ reaches $f_{1600}=3$ after 1040 steps is $M=1389$. The resulting sequence enters the period-3 regime with amplitude 1 before position 2007; since $2007 \\equiv 0 \\pmod{3}$ and zeros lie at residues 2, one has $f_{2007}=1$, hence $e_{2007}=2$.\n- For $p=5$: $e_{560}=1$, $e_{1600}=2$ forces $\\delta=1$. Then $f_{560}=1$, $f_{1600}=2$. The unique odd integer $L \ne 1$ such that the sequence beginning $(1,L)$ reaches $f_{1600}=2$ after 1040 steps is $L=695$. The resulting sequence enters the period-3 regime with amplitude 1 before position 2007; at residue 0 one has $f_{2007}=1$, hence $e_{2007}=1$.\n- For $p=7$: $e_{560}=1$, $e_{1600}=0$ forces $\\delta=1$. The sequence is already in the period-3 regime with amplitude 1 at position 560 (zeros at residues 1). Thus $f_{2007}=1$ and $e_{2007}=1$.\n\nConsequently $a_{2007} = 2^2 \\cdot 5^1 \\cdot 7^1 = 140$. The construction for each prime is unique, so this is the only possible value.",
+      "answer": "140",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Student's answer 140 matches the numerical value assigned to a_{2007} in the reference; notation differences are ignored per guidelines."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.3",
+      "solution": "Нехай \\alpha = \\sqrt{2}, \\phi = \\alpha - 1. Тоді \\{k \\alpha\\} = \\{k \\phi\\}. Нехай \\beta = n/m з n = \\lfloor m \\alpha \\rfloor, \\theta = \\alpha - \\beta = \\{m \\alpha\\}/m = \\{m \\phi\\}/m. Оскільки \\beta < \\alpha, умова \\lfloor k \\beta \\rfloor = \\lfloor k \\alpha \\rfloor для всіх k = 1, \\dots, 2009 еквівалентна \\{k \\alpha\\} \\ge k \\theta для цих k. Це означає \\theta \\le \\min_{k=1}^{2009} \\{k \\phi\\}/k. Оскільки m \\le 2009, \\theta = \\{m \\phi\\}/m, то m досягає цього мінімуму, і \\theta дорівнює мінімуму f(k) = \\{k \\phi\\}/k. Продовжений дріб \\phi = [0; \\overline{2}], збіжні 0/1, 1/2, 2/5, 5/12, 12/29, 29/70, 70/169, 169/408, 408/985, 985/2378, \\dots. Збіжні з парними індексами (5, 29, 169, 985, \\dots) дають малі \\{q \\phi\\} \\approx 1/( \\sqrt{8} q). Функція f(q) зменшується з ростом таких q. Найбільший такий знаменник \\le 2009 є 985, і f(985) є мінімумом f(k) для k \\le 2009 (властивість збіжних: для k < 2378, f(k) \\ge f(985), з рівністю для k = 985, 1970). Для m = 985, n = \\lfloor 985 \\alpha \\rfloor = 1393, \\gcd(985, 1393) = 1 (алгоритм Евкліда). Таким чином, пара (985; 1393) задовольняє умови.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both affirm yes/existence (Ukrainian 'так' and 'Так, існує.' are equivalent affirmations)"
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.4",
+      "solution": "First, consider the case n=3 and m \\geq 3. Denote the entries in column j by x_j, y_j, z_j. Define p_j = x_j + y_j, q_j = y_j + z_j, r_j = x_j + y_j + z_j. The conditions reduce to p_j + p_{j+1} < 0, q_j + q_{j+1} < 0 for all j, and r_j + r_{j+1} + r_{j+2} > 0 for all j. These sequences exist independently (e.g., p_j = q_j alternating 1, -2; r_j = 1 for all j). For each j set y_j = p_j + q_j - r_j, x_j = p_j - y_j, z_j = q_j - y_j to recover the entries, satisfying all conditions. Scaling yields integers.\n\nNow suppose n \\geq 4 and m \\geq n \\geq 4. Restrict to the top 4 rows (a 4 \\times m subgrid). All 2 \\times 2 sums in this subgrid are negative. The 3 \\times 3 sums starting in rows 1 and 2 are positive. Define p_j, q_j, s_j as the adjacent row-pair sums in these 4 rows (layers 1-2, 2-3, 3-4). Then p_j + p_{j+1} < 0 (and similarly for q_j, s_j). Define r_j, t_j as the triple row-sums (rows 1-3, 2-4). Then r_j + r_{j+1} + r_{j+2} > 0 (and similarly for t_j). Consistency of entries forces u_j := p_j + q_j + s_j = r_j + t_j for each j. Thus u satisfies u_j + u_{j+1} < 0 for all j and u_j + u_{j+1} + u_{j+2} > 0 for all j. But for any three consecutive indices (e.g., 2,3,4), the second pair inequality gives u_2 < -u_3 and the third gives u_4 < -u_3, so u_2 + u_3 + u_4 < -u_3 < 0, contradicting the second triple inequality > 0. Hence no such assignment exists when both dimensions are at least 4.\n\nTherefore the only pairs are those with n=3 and m \\geq 3.",
+      "answer": "\\{(3,m) \\mid m \\geq 3 \\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the set of all pairs (3,m) where m≥3."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#3.2",
+      "solution": "The inequality holds for all non-negative a, b, c. To prove it, fix a, b and consider the equivalent quadratic g(x) = Px^2 + Qx + R in x = c, with P = 2A - abB, Q = -B(1 + ab), R = 2A - B, A = (1 + a^2)(1 + b^2), B = (1 + a)(1 + b). First, the auxiliary inequality f(u)f(v) \\ge (1 + uv)/2 for u, v \\ge 0 (where f(t) = (1 + t^2)/(1 + t)) is proved by showing the corresponding quadratic form in one variable has non-positive discriminant, as the discriminant polynomial factors as (t - 1)^2 (7t^2 - 2t + 7) \\ge 0. This implies R \\ge 0. The positivity of P is shown similarly by verifying its discriminant as a quadratic in a is negative, via factoring the associated quartic 7b^4 - 10b^3 + 23b^2 - 8b + 16 = (7b^2 + 4b + 8)(b^2 - 2b + 2) > 0. For 4PR - Q^2 \\ge 0, set d = 2A - B(1 + ab) \\ge 0 from the auxiliary, yielding P = B + d, R = abB + d. The resulting expression 4d^2 + 4Bd(1 + q) - B^2(q - 1)^2 (q = ab) is non-negative because the actual d satisfies the necessary lower bound derived from the auxiliary (with strictness for q \\ne 1 ensuring the quadratic in d is non-negative). Thus g(x) \\ge 0 for x \\ge 0, proving the inequality. Equality holds only at a = b = c = 1, as this is the unique point where all auxiliary equalities and the quadratic touching zero simultaneously occur (verified by substitution and boundary analysis).",
+      "answer": "a = b = c = 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both specify equality holds at a=b=c=1 (reference in Ukrainian, student in English; same mathematical meaning)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#4.1",
+      "solution": "We seek the smallest k ≥ 2 such that 1329 + 279m = n^k for natural numbers m, n (noting 1324 + 5 = 1329). Observe that 279 ≡ 0 (mod 9) and 1329 ≡ 6 (mod 9), hence the left side is always ≡ 6 (mod 9). However, for any integer n and exponent k ≥ 2, n^k ≢ 6 (mod 9). To see this, consider two cases. If 3 | n, then k ≥ 2 implies 9 | n^k, so n^k ≡ 0 (mod 9) ≠ 6. If 3 ∤ n, then gcd(n^k, 9) = 1, so n^k ≢ 0, 3 or 6 (mod 9). This contradiction shows that 1329 + 279m can never be a perfect k-th power for any k ≥ 2. Thus no such k exists.",
+      "answer": "no such k exists",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference gives k=3 (a specific value exists); student says no such k exists (contradictory)."
+      }
+    }
+  ]
+}

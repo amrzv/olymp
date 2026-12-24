@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "Початкова ціна: 1.5 грн. Множник: 1.05 \times 1.06 \times 0.89 = \\frac{21}{20} \times \\frac{53}{50} \times \\frac{89}{100} = \\frac{99057}{100000}. Нова ціна: 1.5 \times \\frac{99057}{100000} = \\frac{297171}{200000} = 1.485855 грн \\neq 1.5 грн. Отже, ціна змінилася.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference describes a change and decrease; student answer is merely 'yes', conveying different meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "Three-digit numbers range from 100 to 999. We seek n such that n ≡ 3 (mod 8), i.e., n = 8k + 3 for integer k. The smallest such n ≥ 100 occurs at k = 13, giving 107. The largest such n ≤ 999 occurs at k = 124, giving 995. The values of k range from 13 to 124 inclusive, so there are 124 - 13 + 1 = 112 such numbers.",
+      "answer": "112",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical (112)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Let g = |E intersect G intersect F| = 3. Then E and G only = 8-3=5, E and F only=10-3=7, G and F only=5-3=2. Only E: 28-5-7-3=13. Only G:30-5-2-3=20. Only F:42-7-2-3=30. Total at least one:13+20+30+5+7+2+3=80. None:100-80=20.",
+      "answer": "13 (only English), 30 (only French), 20 (only German), 20 (none)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assign identical values to the same categories: 13 only English, 20 only German, 30 only French, 20 none (ordering and language differ but meanings match exactly)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "Let x be the number of correctly solved problems and y the number incorrectly solved. Then x + y + z = 20 and 8x - 5y = 13, where x, y, z are non-negative integers. Solving 8x - 5y = 13 gives 5y ≡ 3 (mod 8), so y ≡ 7 (mod 8). The only feasible solution with x, y, z ≥ 0 and x + y ≤ 20 is y = 7, x = 6, z = 7. Thus the number attempted is x + y = 13.",
+      "answer": "13",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference is a full sentence stating a scenario with numbers 13 (attempted), 6 (correct), and 7 (incorrect); student's answer is solely the number 13. These do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "The equation rearranges to x = (a+1)/(a-1) = 1 + 2/(a-1). For a=1, the original equation is inconsistent and has no solution. For a>1 natural, x is an even integer only if a-1 is a positive divisor of 2 yielding even x. Divisors: a-1=1 gives a=2, x=3 (odd); a-1=2 gives a=3, x=2 (even).",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference states a=3; student gives 3, denoting the same value for a."
+      }
+    }
+  ]
+}

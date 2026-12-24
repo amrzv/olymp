@@ -1,0 +1,85 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "Let \\(a=x-y\\), \\(b=y-z\\), \\(c=z-x\\). Then \\(a+b+c=0\\) with \\(abc\\neq 0\\), the given condition is \\(S:=\\frac1a+\\frac1b+\\frac1c=\\frac32\\), and the target expression is \\(Q:=\\frac1{a^2}+\\frac1{b^2}+\\frac1{c^2}\\).\n\nThe algebraic identity\n\\[\nS^2=Q+2\\Bigl(\\frac1{ab}+\\frac1{bc}+\\frac1{ca}\\Bigr)\n\\]\nholds. The cross-term coefficient vanishes:\n\\[\n\\frac1{ab}+\\frac1{bc}+\\frac1{ca}=\\frac{a+b+c}{abc}=0.\n\\]\nHence \\(Q=S^2=\\frac94\\) whenever the original expression is defined.\n\n(The value is attained, e.g., by \\(a=1\\), \\(b=1\\), \\(c=-2\\).)",
+      "answer": "\\dfrac{9}{4}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same number 9/4; \\frac and \\dfrac are equivalent LaTeX fraction notations."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "П’ятицифрові числа зі строго зростаючими цифрами не можуть містити цифру 0 (інакше 0 опинився б на першому місці). Отже, треба вибрати 5 різних цифр із множини \\{1,2,\\dots,9\\} і розташувати їх у єдиному можливому порядку — зростаючому. Кількість таких чисел дорівнює \\binom{9}{5}=126.\n\nП’ятицифрові числа, у яких кожна цифра не перевищує 5 і цифри неспадні, також не можуть містити 0: якщо 0 входить до запису, то через неспадність він опиняється на першому місці, що суперечить п’ятицифровості. Отже, цифри беруться лише з множини \\{1,2,3,4,5\\} і утворюють неспадну 5-ку. Кількість неспадних 5-к із 5 можливих значень дорівнює числу сполучень із повтореннями \\binom{5+5-1}{5}=\\binom{9}{5}=126.\n\nОбидві множини мають однакову потужність.",
+      "answer": "однакова кількість (по 126)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assert that the quantities are equal. The student's extra parenthetical (126 each) is additional numeric detail that does not contradict or change that result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "Let \\(AC=b\\), \\(CM=x\\), so that \\(BM=b\\) and \\(BH=x\\). Denote \\(\\angle BAM=\\alpha\\), \\(\\angle ABC=\\beta\\) and \\(\\angle ACB=\\gamma\\). Then \\(\\angle BAC=\\alpha+30^\\circ\\).\n\nIn \\(\\triangle AMC\\) one has \\(\\angle MAC=30^\\circ\\) and \\(\\angle ACM=\\gamma\\), whence \\(\\angle AMC=150^\\circ-\\gamma\\). The law of sines yields\n\\[\nx=\\frac{b}{2\\sin(30^\\circ+\\gamma)}.\n\\]\n(The identity \\(\\sin(150^\\circ-\\gamma)=\\sin(30^\\circ+\\gamma)\\) was used.)\n\nThe points \\(B\\), \\(M\\), \\(C\\) being collinear, \\(\\angle AMB=30^\\circ+\\gamma\\). The distance from \\(B\\) to the line \\(AM\\) is \\(AB\\cdot\\sin\\alpha\\), so \\(x=AB\\cdot\\sin\\alpha\\). The law of sines in \\(\\triangle ABM\\) then gives the second expression\n\\[\nx=b\\sin(30^\\circ+\\gamma).\n\\]\nEquating the two formulae for \\(x\\) produces\n\\[\n\\sin^2(30^\\circ+\\gamma)=\\frac12.\n\\]\nHence \\(\\sin(30^\\circ+\\gamma)=\\sqrt2/2\\). Since \\(0<30^\\circ+\\gamma<180^\\circ\\),\n\\[\n30^\\circ+\\gamma=45^\\circ\\quad\\text{or}\\quad135^\\circ,\n\\]\nso \\(\\gamma=15^\\circ\\) or \\(\\gamma=105^\\circ\\).\n\nBoth values are geometrically realizable: the remaining angles of \\(\\triangle ABC\\) can be chosen positive, point \\(M\\) lies on the segment \\(BC\\), and the foot \\(H\\) lies on the line \\(AM\\). Direct coordinate verification (placing \\(A\\) at the origin and line \\(AM\\) along the positive abscissa) confirms that both configurations satisfy all stated conditions.",
+      "answer": "15^\\circ, 105^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same pair of angle measures, 15° and 105°. The Ukrainian word 'або' means 'or', so the reference is the set {15°, 105°}, matching the student's comma-separated list."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "Non-negative integers satisfy \\(3^n+4^m=5^k\\). The case \\(k=0\\) is impossible, as the left-hand side is at least \\(2\\). Always \\(m\\ge 1\\), since otherwise the left-hand side is even while the right-hand side is odd.\n\nModulo \\(3\\) one obtains two exhaustive cases.\n\nIf \\(n=0\\), then \\(k\\) is odd and \\(4^m+1=5^k\\). The \\(2\\)-adic valuation gives \\(v_2(5^k-1)=2+v_2(k)\\). Since \\(k\\) is odd this forces \\(m=1\\), hence \\(k=1\\). (Equivalently, for \\(m\\ge 2\\) one has \\(4^m+1\\equiv 1\\pmod8\\) while \\(5^k\\equiv 5\\pmod8\\) when \\(k\\) is odd.) Thus the only solution in this case is \\((n,m,k)=(0,1,1)\\).\n\nIf \\(n\\ge 1\\), then \\(k\\) is even, say \\(k=2l\\) with \\(l\\ge 1\\). The equation becomes a difference of squares:\n\\[\n(5^l-2^m)(5^l+2^m)=3^n.\n\\]\nThe two factors on the left are coprime positive odd integers (their difference is a power of \\(2\\) and both are odd), hence each is a power of \\(3\\):\n\\[\n5^l-2^m=3^a,\\qquad 5^l+2^m=3^b\n\\]\nwith \\(a+b=n\\) and \\(b>a\\ge 0\\). Subtracting yields\n\\[\n3^a(3^{b-a}-1)=2^{m+1}.\n\\]\nThe left-hand side is divisible by the odd integer \\(3^a\\), so necessarily \\(a=0\\). Consequently\n\\[\n5^l-2^m=1.\n\\]\nThe only solution of this last equation in integers \\(l\\ge 1\\), \\(m\\ge 1\\) is \\((l,m)=(1,2)\\). Indeed, if \\(l\\) is even and at least \\(2\\) then\n\\[\n(5^{l/2}-1)(5^{l/2}+1)=2^m,\n\\]\nso two powers of \\(2\\) differ by \\(2\\), which forces them to be \\(2\\) and \\(4\\), impossible for a power of \\(5\\). If \\(l\\) is odd and at least \\(3\\) then necessarily \\(m\\equiv 2\\pmod4\\) (last digits), hence \\(m\\ge 6\\), but then \\(2^m+1\\equiv 1\\pmod8\\) while \\(5^l\\equiv 5\\pmod8\\). The remaining pair \\((l,m)=(1,2)\\) recovers the solution \\((n,m,k)=(2,2,2)\\).\n\nThus the only solutions are \\((0,1,1)\\) and \\((2,2,2)\\).",
+      "answer": "(n,m,k)=(0,1,1),\\ (2,2,2)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same two triples (0,1,1) and (2,2,2); order, variable labels, and punctuation do not change the set of solutions."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "Let \\( m = n + 2008 n^2 \\). Then \\( m \\equiv 8n^2 + n \\pmod{100} \\), since \\( 2008 \\equiv 8 \\pmod{100} \\). The condition that \\( m \\) ends with the digit 4 is equivalent to \\( 8n^2 + n \\equiv 4 \\pmod{10} \\). Checking the possible last digits of \\( n \\) shows that this holds if and only if \\( n \\equiv 2 \\pmod{10} \\) or \\( n \\equiv 6 \\pmod{10} \\).\n\nWrite \\( n = 10k + d \\) with \\( d \\in \\{2,6\\} \\). Substituting and reducing modulo 100 yields\n\\[ m \\equiv 30k + 34 \\pmod{100} \\qquad (d=2),\n\\]\n\\[ m \\equiv 70k + 94 \\pmod{100} \\qquad (d=6).\n\\]\nAs \\( k \\) runs through the non-negative integers, each of these linear congruences produces every residue class modulo 100 that ends in the digit 4. Consequently every possibility\n\\[ 04,14,24,34,44,54,64,74,84,94\n\\]\noccurs as the last two digits of \\( m \\). The tens digit of \\( m \\) may therefore be any of the digits \\( 0,1,2,3,4,5,6,7,8,9 \\).",
+      "answer": "0,1,2,3,4,5,6,7,8,9",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference is the single number 8. The student listed the ten digits 0 through 9, which is a different mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "Усі початкові кількості камінців діляться на 7. Операції першого типу (заміна $b$ на $a+b$ або на $|a-b|$) зберігають кратність 7. Для операції другого типу маємо $k\\le 5$, отже $\\gcd(k,7)=1$. Оскільки 7 ділить суму вибраних купок, 7 ділить і середнє $n$. Таким чином, на кожному кроці всі кількості камінців кратні 7. Число 2008 не ділиться на 7, тому п’ять купок по 2008 камінців одержати неможливо.\n\nДля 2009 розділимо всі кількості на 7 і працюватимемо з набором $(6,10,15,66,287)$. Замінимо $15$ на $|15-10|=5$, а потім $6$ на $|6-5|=1$. Одержимо одиницю (усі купки додатні). Повторним відніманням одиниці зводимо решту купок до $1$ і отримуємо п’ять одиниць. Далі, залишаючи одну одиницю незмінною і додаючи її до іншої купки, збільшуємо цю купку до $1431$. Сума стає рівною $1435=5\\cdot 287$. Замінюємо всі п’ять купок їхнім середнім і отримуємо п’ять купок по $287$. Повертаючись до початкового масштабу (множення на 7), це дає п’ять купок по $2009$ камінців.\n\nОтже, відповідь: ні для 2008 і так для 2009.",
+      "answer": "1. ні; 2. так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers mean the same: item 1 is no/cannot, item 2 is yes/can. Ukrainian 'не можна'/'можна' match 'ні'/'так' in this yes-no possibility context."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "Place the quadrilateral in the coordinate plane with \\(D\\) at the origin \\((0,0)\\) and side \\(AD\\) along the positive \\(y\\)-axis. Then \\(A=(0,1)\\). Since \\(BD\\perp AD\\) and \\(\\angle ADB=90^\\circ\\), the point \\(B\\) lies on the positive \\(x\\)-axis. Triangle \\(ABD\\) is a \\(30^\\circ\\)-\\(60^\\circ\\)-\\(90^\\circ\\) triangle, so \\(BD=\\sqrt{3}\\) and \\(B=(\\sqrt{3},0)\\).\n\nThe remaining angle at \\(D\\) is \\(\\angle BDC=45^\\circ\\). Combined with the given \\(\\angle BCD=60^\\circ\\), triangle \\(BCD\\) has angles \\(75^\\circ\\), \\(60^\\circ\\) and \\(45^\\circ\\). The law of sines then yields \\(CD=(\\sqrt{6}+\\sqrt{2})/2\\). Consequently \\(C\\) lies at angle \\(-45^\\circ\\) from the positive \\(x\\)-axis, so\n\\[\nC=\\Bigl(\\frac{1+\\sqrt{3}}{2},-\\frac{1+\\sqrt{3}}{2}\\Bigr).\n\\]\nThe line \\(AC\\) is parametrized by\n\\[\n(x,y)=(1-u)(0,1)+u\\,C.\n\\]\nIt meets the \\(x\\)-axis (the line \\(BD\\)) when the \\(y\\)-coordinate vanishes, which occurs at the point\n\\[\nO=\\Bigl(\\frac{1}{\\sqrt{3}},0\\Bigr).\n\\]\nHence\n\\[\nDO=\\frac{1}{\\sqrt{3}},\\qquad OB=\\frac{2}{\\sqrt{3}},\n\\]\nand the required ratio is \\(DO:OB=1:2\\).\n\n(The configuration is a convex quadrilateral: all interior angles are less than \\(180^\\circ\\) and sum to \\(360^\\circ\\), and the sides do not intersect except at vertices. Direct verification of the remaining given angle at \\(C\\) via the dot product of vectors \\(\\overrightarrow{CB}\\) and \\(\\overrightarrow{CD}\\) recovers \\(\\cos 60^\\circ=1/2\\).)",
+      "answer": "1:2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same quantity one-half: the colon form 1:2 is standard ratio notation for the fraction 1/2."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "There are exactly \\(2^4=16\\) possible colourings of a row (or of a column) with two colours. Across \\(n\\) squares there are \\(4n\\) rows and \\(4n\\) columns, all of which must be pairwise distinct. Hence \\(4n\\le 16\\), so \\(n\\le 4\\).\n\nThe bound is attained by the following four matrices (red \\(=0\\), blue \\(=1\\)):\n\\[\n\\begin{pmatrix}\n1&0&0&0\\\\\n0&1&0&0\\\\\n0&0&1&0\\\\\n0&0&0&1\n\\end{pmatrix},\n\\quad\n\\begin{pmatrix}\n0&1&1&1\\\\\n1&0&1&1\\\\\n1&1&0&1\\\\\n1&1&1&0\n\\end{pmatrix},\n\\quad\n\\begin{pmatrix}\n0&0&0&0\\\\\n1&1&0&0\\\\\n1&0&1&0\\\\\n0&1&1&0\n\\end{pmatrix},\n\\quad\n\\begin{pmatrix}\n1&1&1&1\\\\\n1&0&0&1\\\\\n0&1&0&1\\\\\n0&0&1&1\n\\end{pmatrix}.\n\\]\nTheir sixteen rows are all distinct (hence every possible 4-tuple appears exactly once) and their sixteen columns are likewise all distinct. Therefore four squares are possible, which is optimal.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical numeric value 4."
+      }
+    }
+  ]
+}

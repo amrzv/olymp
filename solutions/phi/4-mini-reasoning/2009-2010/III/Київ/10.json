@@ -1,0 +1,65 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "-1",
+      "answer": "-1",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer (-1) does not express the requested maximum value of 5355 or any equivalent mathematical expression. It is an unrelated numerical value."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "-1 or 1",
+      "answer": "$\boxed{-1}$ and $\boxed{1}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer provides two values, -1 and 1, whereas the reference answer is a single value, 0. The equivalence does not hold as the sets of solutions are different."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "-1",
+      "answer": "\boxed{-1}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer represents the remainder when mn is divided by 3 (denoted by the ellipsis), while the student's answer is a single integer -1. While both are integers, they signify different mathematical results."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "-3",
+      "answer": "[\boxed{-3}]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is a positive integer denoting a quantity of children, while the student's answer is a negative integer. Hence, they are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "[\\",
+      "answer": "\\",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "У одній сітці точки \\(\frac{3}{5}\\) і \\(\\frac{7}{10}\\) мають однакове значення, оскільки їх відмічення на гілках \\(y = -x\\) та \\(y = 2x\\) обрамляють одну порожні зони у ту саму величину."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "4",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The students answer is too low compared to the key answer."
+      }
+    }
+  ]
+}

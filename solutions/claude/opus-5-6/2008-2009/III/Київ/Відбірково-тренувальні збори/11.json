@@ -1,0 +1,75 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#1.2",
+      "solution": "**Зведення.** Покладемо $g(n)=f(n)-2n$, тобто $f(n)=g(n)+2n$. Тоді\n$$f(f(n)-2n)=f(g(n))=g(g(n))+2g(n),\\qquad 2f(n)+n=2g(n)+5n.$$\nОтже, умова задачі рівносильна рівності $g(g(n))=5n$ для всіх $n\\in\\mathbb{Z}$. Достатньо побудувати таку функцію $g:\\mathbb{Z}\\to\\mathbb{Z}$.\n\n**Побудова.** Нехай $g(0)=0$. Кожне ціле $n\\neq 0$ єдиним чином записується як $n=5^k m$, де $k\\ge 0$, $m\\in\\mathbb{Z}$, $5\\nmid m$. Означимо\n$$g(5^k m)=\\begin{cases}5^k(m+1), & m\\equiv 1 \\text{ або } 3 \\pmod 5,\\\\ 5^{k+1}(m-1), & m\\equiv 2 \\text{ або } 4 \\pmod 5.\\end{cases}$$\n\n**Перевірка.**\n\n1) $g(g(0))=0=5\\cdot 0$.\n\n2) Якщо $m\\equiv 1$ або $3\\pmod 5$, то $m+1\\equiv 2$ або $4\\pmod 5$. Зокрема, $5\\nmid m+1$, тому діє другий рядок означення: $g(g(5^k m))=g(5^k(m+1))=5^{k+1}m=5\\cdot 5^k m$.\n\n3) Якщо $m\\equiv 2$ або $4\\pmod 5$, то $m-1\\equiv 1$ або $3\\pmod 5$. Зокрема, $5\\nmid m-1$, тому діє перший рядок означення: $g(g(5^k m))=g(5^{k+1}(m-1))=5^{k+1}m=5\\cdot 5^k m$.\n\nОтже, $g(g(n))=5n$ для всіх цілих $n$. Тоді функція $f(n)=g(n)+2n$ набуває цілих значень і задовольняє умову:\n$$f(f(n)-2n)=f(g(n))=g(g(n))+2g(n)=5n+2(f(n)-2n)=2f(n)+n.$$\nТаким чином, шукана функція існує.",
+      "answer": "Так, існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assert that such a function exists ('Так, існує'). The reference's explicit function is introduced only as an example ('наприклад'), so it is a supporting illustration and not part of the required result; the student's final conclusion agrees with the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.2",
+      "solution": "Позначимо $s=x+y+z$, $q=xy+yz+zx$, $S=(1+x+y)^2+(1+y+z)^2+(1+z+x)^2$.\n\nЗа нерівністю між середнім арифметичним і середнім геометричним та умовою $xyz\\ge 1$ маємо $$s\\ge 3\\sqrt[3]{xyz}\\ge 3,\\qquad q\\ge 3\\sqrt[3]{(xyz)^2}\\ge 3.$$ Рівність $s=3$ можлива лише тоді, коли $x=y=z$ і $xyz=1$, тобто при $x=y=z=1$.\n\n**Ліва нерівність.** Застосуємо нерівність $a^2+b^2+c^2\\ge \\frac{(a+b+c)^2}{3}$ до чисел $1+x+y$, $1+y+z$, $1+z+x$, сума яких дорівнює $3+2s$: $$S\\ge \\frac{(3+2s)^2}{3}\\ge \\frac{9^2}{3}=27.$$ Для рівності необхідно, щоб $s=3$, тобто $x=y=z=1$.\n\n**Права нерівність.** Оскільки $1+x+y=(1+s)-z$, $1+y+z=(1+s)-x$, $1+z+x=(1+s)-y$, то $$S=3(1+s)^2-2s(1+s)+(x^2+y^2+z^2)=s^2+4s+3+(s^2-2q)=2s^2+4s+3-2q.$$ Тому $$3s^2-S=s^2-4s-3+2q=(s-1)(s-3)+2(q-3)\\ge 0,$$ бо $s\\ge 3$ і $q\\ge 3$. Отже, $S\\le 3(x+y+z)^2$. Обидва доданки невід'ємні, тому для рівності необхідно, щоб $(s-1)(s-3)=0$ і $q=3$. Оскільки $s\\ge 3$, маємо $s=3$, тобто $x=y=z=1$.\n\n**Перевірка.** При $x=y=z=1$ маємо $S=3\\cdot 3^2=27$ і $3(x+y+z)^2=3\\cdot 9=27$, тож обидві нерівності перетворюються на рівності. Отже, рівність у кожній з них досягається лише при $x=y=z=1$. $\\blacksquare$",
+      "answer": "$x=y=z=1$ (для обох нерівностей)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that equality is attained at x = y = z = 1. The student's note 'for both inequalities' only clarifies where the equality case applies and does not change the values or contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.3",
+      "solution": "Necessity. Suppose $n=3k$. Then the table splits into $k^2$ disjoint $3\\times 3$ squares, each with a negative sum, so the total sum would be negative, a contradiction. Hence $3\\nmid n$.\n\nSufficiency. Let $3\\nmid n$ and write $n=3k+r$ with $r\\in\\{1,2\\}$, $k\\ge 0$.\n\nCase $k=0$ (that is, $n=1$ or $n=2$). The table contains no $3\\times 3$ square, so the condition on such squares holds vacuously. Writing $1$ in every cell gives a positive total.\n\nCase $k\\ge 1$. Number the rows and columns $1,2,\\dots,n$. Call a cell special if both its row number and its column number are divisible by $3$; there are exactly $k^2$ special cells. Write $-(8k^2+1)$ in each special cell and $k^2$ in every other cell.\n\nAmong any three consecutive rows exactly one has a number divisible by $3$, and the same holds for columns. So every $3\\times 3$ square contains exactly one special cell, and its sum is $8\\cdot k^2-(8k^2+1)=-1<0$.\n\nThe total sum of the table is $$k^2(n^2-k^2)-k^2(8k^2+1)=k^2\\,(n^2-9k^2-1).$$ Since $n\\ge 3k+1$, we have $n^2-9k^2-1\\ge (3k+1)^2-9k^2-1=6k>0$, so the total sum is positive.\n\nFor example, for $n=4$ we put $-9$ in cell $(3,3)$ and $1$ elsewhere: every $3\\times 3$ square has sum $-1$, and the total is $15-9=6>0$.\n\nThus the possible values are exactly the positive integers not divisible by $3$. (Remark: if one additionally requires the table to contain at least one $3\\times 3$ square, the trivial values $n=1,2$ are dropped, leaving $n\\ge 4$ with $3\\nmid n$.)",
+      "answer": "All positive integers $n$ not divisible by $3$ (i.e. $n \\neq 3k$, $k \\in \\mathbb{N}$)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says 'all n that are not multiples of 3', and the student says all positive integers n not divisible by 3. These describe the same set, with the student only making explicit the natural-number domain that is implicit in the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.4",
+      "solution": "For a prime $p$ let $v_n=v_p(a_n)$. The exponent of $p$ in an LCM is the maximum of the two exponents and in a GCD the minimum, so the recurrence becomes $v_n=|v_{n-1}-v_{n-2}|$ for each prime separately. Note that $560=2^4\\cdot5\\cdot7$, $1600=2^6\\cdot5^2$, and $560\\equiv2$, $1600\\equiv1$, $2007\\equiv0\\pmod 3$.\n\nFacts.\n(1) If $v_m=0$ and $v_{m+1}=d$, then from index $m$ on the sequence is $0,d,d,0,d,d,\\dots$ with period 3.\n(2) If two consecutive terms are both $\\le c$, then all later terms are $\\le c$.\n(3) $\\gcd(v_{n-1},v_n)=\\gcd(v_n,v_{n+1})$, so the gcd of neighbouring terms is constant.\n(4) If $v_{560}=c$ and $v_{1600}>c$, then $v_{1601}=c$. Indeed, suppose $v_m=c$ for some $560\\le m\\le1598$. By (2), $v_{m+1}>c$, since otherwise $v_{1600}\\le c$. Hence $v_{m+2}=v_{m+1}-c$ and $v_{m+3}=|v_{m+2}-v_{m+1}|=c$. Starting at $m=560$ and stepping by 3 we reach $1601=560+3\\cdot347$.\n\nExponents in $a_{2007}$.\n$p=2$: $v_{560}=4$, $v_{1600}=6$, so by (4) $v_{1601}=4$, and then $v_{1602}=2$, $v_{1603}=2$, $v_{1604}=0$. By (1), for $n\\ge1604$ we have $v_n=0$ when $n\\equiv2\\pmod3$ and $v_n=2$ otherwise. So $v_{2007}=2$.\n$p=5$: $v_{560}=1$, $v_{1600}=2$, so by (4) $v_{1601}=1$, and then $v_{1602}=1$, $v_{1603}=0$. For $n\\ge1603$ we have $v_n=0$ when $n\\equiv1\\pmod3$ and $v_n=1$ otherwise. So $v_{2007}=1$.\n$p=7$: $v_{560}=1$, so by (3) the gcd of neighbours is always 1 from there on. Since $v_{1600}=0$, we get $v_{1601}=1$, and from index 1600 the sequence is $0,1,1,0,1,1,\\dots$ with zeros exactly at $n\\equiv1\\pmod3$. So $v_{2007}=1$.\nOther $p$: $v_{560}=0$, so from index 560 the sequence is $0,d,d,0,d,d,\\dots$. Since $1600\\equiv562\\pmod3$, we get $d=v_{1600}=0$, hence $v_{2007}=0$.\n\nTherefore $a_{2007}=2^2\\cdot5\\cdot7=140$.\n\nExistence. Take $a_{560}=560$ and $a_{561}=2^{2778}\\cdot5^{695}\\cdot7$. Continue forward by the recurrence and backward by $a_{n-2}=a_{n-1}a_n$, which satisfies the recurrence because $[x,xy]/(x,xy)=xy/x=y$. For $0\\le j\\le346$ the exponents at indices $560+3j,\\ 561+3j,\\ 562+3j$ are: $4,\\ 2778-8j,\\ 2774-8j$ for $p=2$; $1,\\ 695-2j,\\ 694-2j$ for $p=5$; $1,\\ 1,\\ 0$ for $p=7$. At $j=346$ the last index is 1600 and the exponents of $2,5,7$ there are $6,2,0$, so $a_{1600}=2^6\\cdot5^2=1600$. Thus the value 140 is attained, and it is the only possible one.",
+      "answer": "140",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states a_{2007} = 140 and the student's answer is 140; both denote the same value, with only the variable label omitted."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#3.2",
+      "solution": "Оскільки $a,b,c\\ge 0$, знаменники додатні, тому нерівність рівносильна такій:\n$$2(1+a^2)(1+b^2)(1+c^2)\\ge(1+a)(1+b)(1+c)(1+abc).\\quad(1)$$\n\n**Крок 1.** Для кожного $x\\ge 0$ виконується\n$$2(1+x^2)^3\\ge(1+x)^3(1+x^3).\\quad(2)$$\nСправді,\n$$2(1+x^2)^3-(1+x)^3(1+x^3)=(2+6x^2+6x^4+2x^6)-(1+3x+3x^2+2x^3+3x^4+3x^5+x^6)$$\n$$=1-3x+3x^2-2x^3+3x^4-3x^5+x^6=(1-x)^4(1+x+x^2)\\ge 0.$$\nОскільки $1+x+x^2>0$, рівність у (2) досягається лише при $x=1$.\n\n**Крок 2.** Виконується нерівність\n$$(1+a^3)(1+b^3)(1+c^3)\\ge(1+abc)^3.\\quad(3)$$\nПісля розкриття дужок вона випливає з додавання двох нерівностей між середнім арифметичним і середнім геометричним: $a^3+b^3+c^3\\ge 3abc$ та $a^3b^3+b^3c^3+c^3a^3\\ge 3a^2b^2c^2$.\n\n**Крок 3.** Перемножимо нерівності (2) для $x=a$, $x=b$, $x=c$ (усі їхні частини додатні) і застосуємо (3):\n$$8\\left[(1+a^2)(1+b^2)(1+c^2)\\right]^3\\ge\\left[(1+a)(1+b)(1+c)\\right]^3(1+a^3)(1+b^3)(1+c^3)\\ge\\left[(1+a)(1+b)(1+c)(1+abc)\\right]^3.$$\nДобувши кубічний корінь, одержуємо (1), а отже, і початкову нерівність.\n\n**Випадок рівності.** Якщо в (1) маємо рівність, то обидві нерівності в ланцюжку кроку 3 є рівностями. Обидві частини (2) додатні, тому рівність у добутку можлива лише тоді, коли (2) є рівністю для кожного з чисел $a$, $b$, $c$, тобто при $a=b=c=1$. Навпаки, при $a=b=c=1$ обидві частини початкової нерівності дорівнюють $1$. Отже, рівність досягається лише при $a=b=c=1$.",
+      "answer": "$a=b=c=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says that equality is attained at a=b=c=1, and the student's answer gives the same condition a=b=c=1. The values are identical; the only difference is the accompanying Ukrainian wording."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.2",
+      "solution": "Позначимо дане рівняння через $P(x,y)$ і нехай $c=f(0)$.\n\nПеревірка. Якщо $f(x)=x$, то $(x+y)(x-y)=x^2-y^2$, тобто рівність виконується.\nНехай $f(0)=c$ і $f(x)=0$ при $x\\neq 0$. Тоді $t f(t)=0$ для всіх $t$, тож права частина завжди дорівнює $0$. При $c=0$ ліва частина теж дорівнює $0$. При $c\\neq 0$ ліва частина може бути ненульовою лише тоді, коли $x+y=0$ і $f(x)-y=0$, тобто $y=-x$ і $f(x)=-x$. Але при $x\\neq 0$ маємо $f(x)=0\\neq -x$, а при $x=0$ маємо $f(0)=c\\neq 0$. Отже, ліва частина завжди дорівнює $0$, і функція підходить для будь-якого $c$.\n\nЗагальні співвідношення.\n$P(0,y)$: $f(y)\\,(f(c-y)+y)=0$. (1)\n$P(x,0)$: $f(x)\\,(f(f(x))-x)=0$. (2)\n\nЛема. Якщо $y\\neq 0$ і $f(y)\\neq 0$, то $f(y)=y-c$.\nДоведення. З (1) маємо $f(c-y)=-y\\neq 0$. Застосуємо (1), узявши $c-y$ замість $y$: оскільки $f(c-y)\\neq 0$, то $f(y)=-(c-y)=y-c$.\n\nВипадок 1: $c\\neq 0$. Припустимо, що $f(y)\\neq 0$ для деякого $y\\neq 0$. За лемою $z=f(y)=y-c\\neq 0$, а з (2) $f(z)=f(f(y))=y\\neq 0$. Отже, лему можна застосувати до $z$: $f(z)=z-c=y-2c$. Звідси $y=y-2c$, тобто $c=0$ — суперечність. Тому $f(y)=0$ для всіх $y\\neq 0$, а $f(0)=c$.\n\nВипадок 2: $c=0$. За лемою $f(y)\\in\\{0,y\\}$ для кожного $y$ (для $y=0$ це також правильно). Припустимо, що існують $a\\neq 0$ і $b\\neq 0$ такі, що $f(a)=a$ і $f(b)=0$. З (1) при $y=a$ одержуємо $f(-a)=-a$. Тоді $P(b,a)$ дає $f(a+b)f(-a)=b\\cdot 0-a^2$, тобто $-a f(a+b)=-a^2$, звідки $f(a+b)=a\\neq 0$. Але $f(a+b)\\in\\{0,a+b\\}$, тому $a=a+b$ і $b=0$ — суперечність. Отже, або $f(x)=0$ для всіх $x$, або $f(x)=x$ для всіх $x$.\n\nТаким чином, усі розв'язки — це $f(x)=x$ та функції, для яких $f(x)=0$ при $x\\neq 0$ і $f(0)=c$, де $c$ — довільна дійсна стала (при $c=0$ це тотожний нуль).",
+      "answer": "$f(x)=x$ для всіх $x\\in\\mathbb{R}$; або $f(x)=\\begin{cases}c, & x=0,\\\\ 0, & x\\neq 0,\\end{cases}$ де $c$ — довільна дійсна стала",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two families: f(x)=x for all real x, or f equal to an arbitrary real constant at x=0 and 0 for x≠0. The only difference is the name of the constant (a vs c)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.3",
+      "solution": "Remark on the statement. As printed, the number is $1329+279m$, and $n$ does not occur in it. Since $1329+279m\\equiv 6\\pmod 9$, it is divisible by $3$ but not by $9$, so it is never a $k$-th power with $k\\ge 2$. Read literally, the problem has no solution. The exponent $n$ has evidently been lost, so I solve the problem for $N=1324+279m+5^n$.\n\nThe case $k=2$ is impossible. Suppose $N=x^2$. Note that $279=9\\cdot 31$.\n\n1) Modulo 3: $N\\equiv 1+(-1)^n$. If $n$ is even, then $x^2\\equiv 2\\pmod 3$, which is impossible. So $n$ is odd, $3\\mid x$, and hence $9\\mid N$.\n\n2) Modulo 9: $1324\\equiv 1$, so $5^n\\equiv -1\\equiv 8\\pmod 9$. The powers $5^1,5^2,\\dots$ modulo 9 are $5,7,8,4,2,1$ and then repeat with period 6, so $n\\equiv 3\\pmod 6$. In particular, $3\\mid n$.\n\n3) Modulo 31: $5^3=125\\equiv 1$, so $5^n\\equiv 1$, and $1324\\equiv 22$. Therefore $x^2\\equiv 23\\equiv -8\\equiv -16^2\\pmod{31}$, because $16^2=256\\equiv 8\\pmod{31}$. Dividing by $16^2$, we find that $-1$ is a quadratic residue modulo 31. This is false, since $31$ is a prime with $31\\equiv 3\\pmod 4$. Contradiction.\n\nThe case $k=3$ is possible. For $m=5$, $n=2$ we get $1324+279\\cdot 5+5^2=1324+1395+25=2744=14^3$.\n\nHence the smallest value is $k=3$.",
+      "answer": "$k=3$ (with the last term read as $5^n$)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give k = 3; the student's parenthetical note only clarifies how the problem statement was read and does not change the final value."
+      }
+    }
+  ]
+}

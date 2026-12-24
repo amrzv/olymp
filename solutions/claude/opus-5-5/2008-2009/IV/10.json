@@ -1,0 +1,65 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/10.md#1",
+      "solution": "Альошине число дорівнює $A=(200\\cdot 201\\cdots 900)^2$. Його прості дільники — це ті прості $p$, що ділять хоча б одне з чисел $200,\\dots,900$.\n\nПокажемо, що це рівно всі прості $p\\le 900$.\n- Якщо $200\\le p\\le 900$, то $p$ сам є одним із множників.\n- Якщо $p<200$, то серед $p$ послідовних чисел $200,\\dots,200+p-1\\le 399$ є кратне $p$.\n- Просте $p>900$ не ділить жодного числа з проміжку.\n\nВаріне число дорівнює\n$B=\\prod_{n=200}^{900}(n^2-1)=\\prod_{n=200}^{900}(n-1)(n+1)=(199\\cdot 200\\cdots 899)\\cdot(201\\cdot 202\\cdots 901)$.\nЙого прості дільники — це прості, що ділять хоча б одне з чисел $199,200,\\dots,901$.\n- Серед цих чисел є всі числа $200,\\dots,900$, тому $B$ ділиться на кожне просте $p\\le 900$.\n- Відносно $A$ додалися лише числа $199$ і $901$. Але $199$ — просте, менше за $900$. Також $901=17\\cdot 53$, а обидва множники менші за $900$.\n- Просте $p>901$ не ділить жодного числа $\\le 901$.\n\nОтже, множина простих дільників $B$ також збігається з множиною всіх простих $p\\le 900$.\n\nМножини простих дільників у Альоші й Варі однакові, тому кількості рівні. Кожен отримує $\\pi(900)=168-14=154$: від $\\pi(1000)=168$ віднімаємо 14 простих між 900 і 1000 (це 907, 911, 919, 929, 937, 941, 947, 953, 967, 971, 977, 983, 991, 997).",
+      "answer": "Однаково: обидва отримують одне й те саме число (154 різних простих дільники).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer says the two numbers are equal, and the student also concludes they are equal. The student's extra figure of 154 distinct prime divisors cannot be checked without the problem statement. It does not contradict the core conclusion."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#2",
+      "solution": "Пронумеруємо стовпчики та рядки числами 1,…,2009 від лівого нижнього кута. Кінь стоїть на полі (1,1); стовпчик 1 і рядок 1 червоні.\n\nФарбуються лише цілі стовпчики та рядки. Тому поле (x,y) червоне тоді й лише тоді, коли пофарбовано стовпчик x або рядок y. Отже, кінь може стати на поле, якщо його стовпчик і його рядок ще не пофарбовані.\n\n**Цикл з чотирьох ходів.** Нехай кінь стоїть на (a,a). Розглянемо ходи\n(a,a) → (a+1,a+2) → (a+3,a+1) → (a+2,a+3) → (a+4,a+4).\n\nЗміщення відповідно дорівнюють (1,2), (2,−1), (−1,2), (2,1). Це звичайні ходи коня.\n\nЗа цикл кінь стає:\n- у стовпчики a+1, a+3, a+2, a+4;\n- у рядки a+2, a+1, a+3, a+4.\n\nУ межах циклу всі ці номери різні і всі більші за a.\n\n**Застосування.** Виконаємо цикл послідовно для a = 1, 5, 9, …, 2005, тобто 502 рази. Це можливо, бо 2009 = 1 + 4·502, тому всі поля лежать на дошці.\n\nЗа ці 2008 ходів кінь відвідує кожен зі стовпчиків 2,…,2009 рівно один раз. Так само він відвідує кожен з рядків 2,…,2009 рівно один раз. До стовпчика 1 і рядка 1 він не повертається.\n\nОтже, у момент кожного ходу стовпчик і рядок поля приземлення ще не пофарбовані. Тому поле не червоне, і хід дозволений.\n\n**Результат.** Після останнього ходу кінь стоїть на (2009,2009). Усі стовпчики 1,…,2009 червоні, тож кожне поле дошки червоне.\n\nВідповідь: так, можна.",
+      "answer": "Так, можна: кінь, повторюючи 502 рази цикл з 4 ходів $(a,a)\\to(a+1,a+2)\\to(a+3,a+1)\\to(a+2,a+3)\\to(a+4,a+4)$, фарбує всю дошку.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is \"Можна\" (\"It is possible\"). The student also answers \"Так, можна\" (\"Yes, it is possible\") and adds a construction. Both give the same affirmative final answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#4",
+      "solution": "Let $P(x,y)$ denote the given equation. (1) There are no constant solutions: $f\\equiv c$ would give $c=(c+\\frac12)^2$, i.e. $c^2+\\frac14=0$, which is impossible. (2) $P(x,-1)$ gives $f(f(-1))=(f(x)+\\frac12)(f(-1)+\\frac12)$. The left side does not depend on $x$. If $f(-1)\\ne-\\frac12$, then $f$ would be constant, which is impossible. Hence $f(-1)=-\\frac12$, and therefore $f(-\\frac12)=f(f(-1))=0$. (3) $P(0,-\\frac12)$ gives $f(0)=(f(0)+\\frac12)\\cdot\\frac12$, so $f(0)=\\frac12$. (4) $P(x,0)$ gives $f(x+\\frac12)=f(x)+\\frac12$ for all $x$. (5) Suppose $f(y_0)=-\\frac12$. Then $P(x,y_0)$ gives $f(x(1+y_0)-\\frac12)=0$ for all $x$. If $y_0\\ne-1$, the argument $x(1+y_0)-\\frac12$ runs over all of $\\mathbb R$, so $f\\equiv0$, a contradiction. Thus $f(y)=-\\frac12\\iff y=-1$. Now if $f(a)=0$, then by (4) $f(a-\\frac12)=-\\frac12$, so $a-\\frac12=-1$, i.e. $a=-\\frac12$. Hence $-\\frac12$ is the unique zero of $f$. (6) $P(-1,y)$ gives $f(f(y)-y-1)=(f(-1)+\\frac12)(f(y)+\\frac12)=0$. Therefore $f(y)-y-1=-\\frac12$, i.e. $f(y)=y+\\frac12$ for all $y$. (7) Check: $f(x+xy+y+\\frac12)=x+xy+y+1=(x+1)(y+1)=(f(x)+\\frac12)(f(y)+\\frac12)$. So the unique solution is $f(x)=x+\\frac12$.",
+      "answer": "f(x)=x+\\frac{1}{2}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same function, f(t) = t + 1/2. They differ only in the name of the variable, which does not change the result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#5",
+      "solution": "Let $t$ be the common value. Since $1/a$, $1/b$ and $1/c$ appear in the condition, $a,b,c\\neq 0$. Clearing denominators gives\n$ab+1=tb,\\quad bc+1=tc,\\quad ca+1=ta.$\n\nMultiply the second equation by $a$: $abc+a=t\\cdot ca=t(ta-1)$. Hence $abc=(t^2-1)a-t$.\n\nMultiply the third equation by $b$: $abc+b=t\\cdot ab=t(tb-1)$. Hence $abc=(t^2-1)b-t$.\n\nSubtracting gives $(t^2-1)(a-b)=0$. Since $a\\neq b$, we get $t^2=1$, and therefore $abc=-t\\in\\{1,-1\\}$.\n\n(Equivalently, $a-b=\\frac{b-c}{bc}$, $b-c=\\frac{c-a}{ca}$ and $c-a=\\frac{a-b}{ab}$. Multiplying these and cancelling the nonzero product $(a-b)(b-c)(c-a)$ gives $(abc)^2=1$.)\n\n1) Both values occur.\n- For $t=1$, take $(a,b,c)=(2,-1,\\tfrac12)$. Then $2-1=-1+2=\\tfrac12+\\tfrac12=1$ and $abc=-1$. In general this case is the family $(a,\\frac{1}{1-a},\\frac{a-1}{a})$.\n- For $t=-1$, take $(a,b,c)=(1,-\\tfrac12,-2)$. Then $1-2=-\\tfrac12-\\tfrac12=-2+1=-1$ and $abc=1$. In general this case is the family $(a,-\\frac{1}{1+a},-\\frac{1+a}{a})$.\n\nSo $abc=\\pm1$.\n\n2) Suppose $a,b,c>0$. Then $t=a+\\frac1b>0$, so $t=1$ and $abc=-t=-1<0$, which is a contradiction.\n\nAnother way to see this: the relations $a-b=\\frac{b-c}{bc}$ and $b-c=\\frac{c-a}{ca}$, with positive denominators, show that the nonzero numbers $a-b$, $b-c$, $c-a$ all have the same sign. But their sum is $0$, which is impossible.\n\nTherefore no pairwise distinct positive numbers satisfy the condition, and the product $abc$ cannot take any value in this case.",
+      "answer": "1) $abc\\in\\{-1,\\,1\\}$; 2) no possible values: there are no pairwise distinct positive reals satisfying the condition.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Part 1: the reference's ±1 is the same set as the student's {-1, 1}. Part 2: the reference says \"such numbers do not exist\" (Ukrainian), and the student says no such pairwise distinct positive reals exist, which means the same thing. Both parts agree."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#6",
+      "solution": "Rewrite the equation as $m^2-9=2p^2+p$, i.e. $(m-3)(m+3)=p(2p+1)$.\n\nSince $p\\ge 2$, we have $m^2\\ge 8+2+9=19$, so $m\\ge 5$. Hence both factors $m-3$ and $m+3$ are positive. Because $p$ is prime, $p\\mid m-3$ or $p\\mid m+3$.\n\nCase 1: $m-3=kp$ with an integer $k\\ge 1$. Then $m+3=kp+6$, and dividing by $p$ gives $k(kp+6)=2p+1$.\n- If $k\\ge 2$, the left side is at least $2(2p+6)=4p+12>2p+1$, which is impossible.\n- If $k=1$, then $p+6=2p+1$, so $p=5$ and $m=8$.\n\nCase 2: $m+3=kp$ with an integer $k\\ge 1$. Then $m-3=kp-6$, and dividing by $p$ gives $k(kp-6)=2p+1$, i.e. $p(k^2-2)=6k+1$.\n- $k=1$: $-p=7$, impossible.\n- $k=2$: $2p=13$, impossible.\n- $k=3$: $7p=19$, impossible.\n- $k\\ge 4$: since $p\\ge 2$, we would need $2(k^2-2)\\le 6k+1$, i.e. $2k(k-3)\\le 5$. But for $k\\ge 4$ we have $2k(k-3)\\ge 8$, a contradiction.\n\nSo Case 2 gives no solutions.\n\nCheck: $2\\cdot 25+5+9=64=8^2$.\n\nTherefore the only solution is $p=5$, $m=8$.",
+      "answer": "$p=5,\\ m=8$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the identical values p = 5 and m = 8; the only difference is spacing in the formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#8",
+      "solution": "Interpret the points first. Since $AC$ is a diameter of $k_1$, $\\angle AEC=90^\\circ$. Since $DC$ is a diameter of $k_2$, $\\angle DOC=\\angle DFC=90^\\circ$. So $E$ is the foot of the perpendicular from $C$ to $AB$, $O$ is the foot of the perpendicular from $D$ to $AC$, and $F$ is the foot of the perpendicular from $C$ to $AD$.\n\nCoordinates. Put $A=(0,0)$ with $AB$ on the $x$-axis. Because $\\angle BAC=45^\\circ$, we can write $C=(s,s)$, $D=(q,s)$ and $B=(s-q,0)$.\n\nThe condition $AC>BD$ reads $2s^2>(2q-s)^2+s^2$. This is equivalent to $0<q<s$.\n\nThe three points are then:\n- $E=(s,0)$;\n- $O=\\left(\\tfrac{q+s}{2},\\tfrac{q+s}{2}\\right)$;\n- $F=\\lambda(q,s)$ with $\\lambda=\\dfrac{s(q+s)}{q^2+s^2}>0$.\n\nAreas.\n- $S_{AOE}=\\tfrac12\\cdot\\tfrac{q+s}{2}\\cdot s=\\dfrac{s(q+s)}{4}$.\n- For $COF$: $\\vec{CO}\\times\\vec{CF}=\\tfrac{q-s}{2}\\,\\lambda(s-q)$, so $S_{COF}=\\dfrac{\\lambda(s-q)^2}{4}=\\dfrac{s(q+s)(s-q)^2}{4(q^2+s^2)}$.\n\nHence $\\dfrac{S_{AOE}}{S_{COF}}=\\dfrac{q^2+s^2}{(s-q)^2}$.\n\nExpressing through $a$ and $b$.\n- $a=AO=\\dfrac{q+s}{\\sqrt2}$.\n- By the power of point $A$ with respect to $k_2$, $AO\\cdot AC=AF\\cdot AD$. Therefore $\\triangle AOF\\sim\\triangle ADC$, which gives $b=FO=DC\\cdot\\dfrac{AO}{AD}=a\\cdot\\dfrac{s-q}{\\sqrt{q^2+s^2}}$.\n- A direct check: $FO^2=\\dfrac{(q+s)^2(s-q)^2}{2(q^2+s^2)}$, which agrees.\n\nTherefore $\\dfrac{a^2}{b^2}=\\dfrac{q^2+s^2}{(s-q)^2}=\\dfrac{S_{AOE}}{S_{COF}}$.\n\nGeometric meaning. In fact $\\triangle AOE\\sim\\triangle FOC$ with similarity coefficient $a/b$:\n- Their angles at $A$ and $F$ are equal, because $\\angle OFC=\\angle ODC=90^\\circ-\\angle ACD=90^\\circ-\\angle BAC=45^\\circ=\\angle OAE$.\n- The adjacent sides are proportional: $OC/OE=FC/AE=FO/AO=\\dfrac{s-q}{\\sqrt{q^2+s^2}}$.\n\nNumerical check: with $q=1$, $s=3$ we get $S_{AOE}=3$, $S_{COF}=1.2$, and $a^2/b^2=8/3.2=2.5$, which matches $3/1.2$.",
+      "answer": "$\\dfrac{S_{AOE}}{S_{COF}}=\\dfrac{a^{2}}{b^{2}}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's ratio a^2/b^2 is the same as the reference (a/b)^2."
+      }
+    }
+  ]
+}

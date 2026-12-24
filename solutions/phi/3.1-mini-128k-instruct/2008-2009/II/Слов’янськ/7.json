@@ -1,0 +1,45 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#1",
+      "solution": "{\n \"solution\": \"Якщо п'ята $K$ є вершина прямокутника $MBAK$, то вони залежають від з'їздів $A$, $B$, $M$ і $K$ від рівняч Navarrete. Тому, значення координат $K$ можемо отримати за допомогою рівняння: \\\\[\\nK = (\\\\frac{mA + nB + oM}{m+n}, \\\\frac{ma + nb + mc}{m+n}),\\\\] де \\\\(m, n\\\\) є невід'ємними числами, що містять відповідну визначення \\\\(\\\\left[ \\\\begin{aligned} \\\\text{координата x}\\\\right] &: \\\\frac{ma + nb - 2n}{m+n} = c, \\\\\\\\ &\\\n\"final_answer\": \"9\"",
+      "answer": "$K=\\left(-2,\\\\frac{18-6}{3}=2\\\\right)$ \n\nПлоща прямокутного з цих точок: \\\\[\\n\\\\text{Площа} = |AB| \\\\times |AK| = (6-(-2)) \\\\times \\\\sqrt{(2)^2+(6-3)^2} = 8 \\\\times \\\\sqrt{10}=8\\\\sqrt{10}\\\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer does not provide the correct value for 'K', which should be a pair of coordinates like (-2, -3), and also incorrectly calculates the area as $8\\sqrt{10}$, while it is supposed to match the official reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#2",
+      "solution": "Білка потрапляє до дупла через 4 м.",
+      "answer": "$t = \\frac{d}{v_1 + v_2} = \\frac{20}{5 + 3} = 2.6667 \\text{ м}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is incorrect because it misrepresents the formula; 'v_1 + v_2' should be in parentheses to ensure proper division."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#3",
+      "solution": "Ви розпочали розв'язувати це через матрицю досягтих званих. Знайдемо загальну кількість учнів, що вивчають українську мову: \\(U = 100 - (28 + 30 + 42 - 8 - 10 - 5) = 39.\\) Загальна кількість, що вивчає не німецьку, ніçoсь і нічого: \\(N = 100 - (28 + 30 + 42 - 8 - 10 - 5).\\) Загальна кількість, що вивчає не німецьку, нічого: \\(M = U + 5.\\)",
+      "answer": "$U=39$, $N=27$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student has provided a set decomposition that matches the reference in terms of numbers: English only - 13 students ($U=13$), German only - 20 students ($N=27$), and neither language (20), resulting in $39$ total students."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#5",
+      "solution": "",
+      "answer": "-1",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer does not follow the given rule set for choosing trees based on opponent's choices and only provides a single number without context or rationale."
+      }
+    }
+  ]
+}

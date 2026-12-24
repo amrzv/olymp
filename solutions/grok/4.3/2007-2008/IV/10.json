@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "The given condition is equivalent to max(|x|,|y|)=1/2. The expression is (x-3)^2 + (y-3)^2 -18. On the boundary, the min of (x-3)^2+(y-3)^2 is 2*(5/2)^2=25/2 at (1/2,1/2), max 2*(7/2)^2=49/2 at (-1/2,-1/2). Hence min of expr is 25/2-18=-11/2, max 49/2-18=13/2.",
+      "answer": "\\left( -\\frac{11}{2}, \\frac{13}{2} \\right)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same min value -11/2 and max value 13/2 of the expression (student's ordered pair matches the reference's min/max assignment)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "Place C at the origin and align DC along the positive x-axis. The conditions that \\triangle CBL is isosceles with base CL (so CB = BL) and \\triangle CDK is isosceles with base DK (so CD = CK) determine the locations of L and K. The angle bisector of \\angle LBC is the line through B perpendicular to CD. The angle bisector of \\angle CDK passes through the intersection Q with the first bisector. The given angle \\angle BQD = \\alpha together with the isosceles conditions forces \\angle LAK = \\alpha in \\triangle ALK. By the extended law of sines in \\triangle ALK,\nR = \\frac{KL}{2\\sin\\angle LAK} = \\frac{a}{2\\sin\\alpha}.",
+      "answer": "\\frac{a}{2\\sin\\alpha}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference has denominator 2 sin(2α) while student has 2 sin(α); these are not equal since sin(2α) = 2 sin(α) cos(α) implies reference equals a/(4 sin(α) cos(α))."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "Let the common ratio be the rational number $r = p/q > 1$ where $p, q$ are coprime positive integers with $p > q \\geq 1$. Any geometric progression of length $k$ with integer terms must then have its first term divisible by $q^{k-1}$, so the first term is at least $q^{k-1}$ (taking the multiplier $m \to 1$). The last term is then at least $p^{k-1}$. Since $p \\geq 2$, it follows that the last term is at least $2^{k-1}$. Thus, for all $k$ terms to lie in $\\{1, 2, \\\\\\dots, 2008\\}$, we require $2^{k-1} \\\\\\leq 2008$. The largest such $k$ satisfies $k-1 = 10$ because $2^{10} = 1024 \\\\\\leq 2008$ while $2^{11} = 2048 > 2008$, yielding $k = 11$. This length is achieved by the progression $1, 2, 4, \\\\\\dots, 1024$. For $k = 12$, $p^{11} \\\\\\geq 2^{11} = 2048 > 2008$, which is impossible. Hence the maximum number of common elements is $M = 11$.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: 11."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "Let S = n^3 + 2009n^2 + 27n. Since 2009 ≡ 9 (mod 1000), we have S ≡ n^3 + 9n^2 + 27n (mod 1000). The condition S ≡ 3 (mod 10) holds precisely when n ≡ 7 (mod 10). Set n = 10k + 7. Substituting and expanding gives S = 1000k^3 + 3000k^2 + 3000k + 973, hence S ≡ 973 (mod 1000). Therefore the last three digits of S are 973, so the hundreds digit is 9 and the tens digit is 7.",
+      "answer": "9, 7",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference is the single number 97; student answer lists two separate numbers 9 and 7, which are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "Such colorings correspond to permutation matrices: cells (i, \\pi(i)) for i=1 to 10. An empty axis-aligned rectangle spans k consecutive rows and m consecutive columns with no painted cells, so its area is k \\cdot m. For any k consecutive rows the \\pi(i) occupy k distinct columns, hence at most 10-k columns are free; consequently m \\le 10-k and the area satisfies k \\cdot m \\le k(10-k). The quadratic k(10-k) attains its maximum value 25 at k=5. This bound is realized by the identity permutation: the five consecutive rows 1-5 map to the five consecutive columns 1-5, leaving the contiguous block of rows 1-5 and columns 6-10 empty (area 25). For every other k the product k(10-k) is at most 24. Therefore the largest attainable area of the maximal empty rectangle is exactly 25.",
+      "answer": "25",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: 25."
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#2",
+      "solution": "Cross-multiplying gives \\((a-b)(c+d)=(a+b)(c-d)\\), which simplifies to \\(ad=bc\\). Hence \\(abcd=(ad)(bc)=(ad)^2\\) is a perfect square. But \\(31^2<1000<32^2\\), so \\(1000\\) is not a perfect square.",
+      "answer": "No.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian “Ні” means “No,” so both answers express the same negative response."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#5",
+      "solution": "Call the common starting street horizontal. Color the intersections in checkerboard fashion, with the starting intersection black. After each block the color changes, and each turn switches the axis of travel. Thus both cyclists leave black intersections horizontally and white intersections vertically. On any given block they can therefore ride only in the same direction.\n\nMeasured from the first start, the first cyclist visits intersections at integer minutes and the second at half-integer minutes, so they cannot meet at an intersection. To meet inside a block, riding in the same direction at equal speed, they would have to enter it simultaneously. That too is impossible.\n\nIf “за ним” means only “later,” without requiring a common initial street, the cyclists can circle one square in opposite directions. After \\(9/4\\) minutes from the first start, their distances sum to \\(9/4+7/4=4\\) blocks, the perimeter of the square, so they meet.",
+      "answer": "No, if the second cyclist initially follows the first along the same street. If perpendicular starting directions are allowed, yes.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives an unconditional “No.” The student answers “No” for a same-street start but “Yes” if perpendicular starts are allowed."
+      }
+    }
+  ]
+}

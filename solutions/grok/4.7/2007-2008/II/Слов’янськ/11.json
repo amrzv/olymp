@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "The domain of the equation is determined by the condition \\(2-x-x^2\\ge 0\\), which is equivalent to \\(x^2+x-2\\le 0\\), or \\((x+2)(x-1)\\le 0\\). Thus \\(x\\in[-2,1]\\).\\n\\nWithin this interval the product vanishes if and only if at least one factor is zero.\\n\\nThe square root is zero precisely when \\(2-x-x^2=0\\), i.e., at the endpoints \\(x=-2\\) and \\(x=1\\), both of which lie in the domain.\\n\\nThe cosine vanishes at the points \\(x=\\frac{(2k+1)\\pi}{2}\\) (\\(k\\in\\mathbb{Z}\\)). The only such point belonging to \\([-2,1]\\) is \\(x=-\\frac{\\pi}{2}\\).\\n\\nHence the solution set is \\(\\{-2,-\\frac{\\pi}{2},1\\}\\).",
+      "answer": "\\{-2,-\\dfrac{\\pi}{2},1\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same unordered set of three numbers: -2, -π/2, and 1. Differences in braces, separators (semicolon vs comma), and fraction notation are purely notational."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "Set A=x^2-3x-3 and B=x^2+7x-13. The inequality |A|>|B| is equivalent to A^2>B^2, or (A-B)(A+B)>0. Direct computation yields A-B=-10(x-1) and A+B=2(x+4)(x-2), so -20(x-1)(x+4)(x-2)>0, which simplifies to (x+4)(x-1)(x-2)<0. The solution of this strict inequality is x<-4 or 1<x<2. The only integers in the solution set are those satisfying x<=-5, and the largest such integer is -5.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states the solution as the equality x=-5, while the student reports the value -5. These denote the same mathematical result (the solution value is -5); the difference is only notational."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "The given equation rewrites as \\((x-5)^2+(y-1)^2=25\\), the circle of radius 5 centered at \\((5,1)\\). Thus \\(x\\in(0,10]\\) (the value \\(x=0\\) makes the target expression undefined). Set \\(t=y/x\\) (so \\(y=tx\\)) and substitute to obtain the quadratic \\((1+t^2)x^2-(10+2t)x+1=0\\). Real roots exist precisely when the discriminant is non-negative, which simplifies to the condition \\(t\\ge-12/5\\). Equality holds for the point \\((5/13,-12/13)\\) on the circle, so the bound is attained and is therefore the minimum value of \\(y/x\\).",
+      "answer": "-\\dfrac{12}{5}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The decimal -2.4 equals the fraction -12/5, since 12/5 = 2.4."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "Let the diagonals of convex quadrilateral ABCD intersect at point E, and write k=BE/DE>0. The triangles ABE and ADE have equal heights from A to line BD, so their areas are in the ratio of bases BE and DE. Thus the area of ADE equals 1/k. Likewise, the triangles BCE and DCE have equal heights from C to line BD, so the area of BCE equals k. The area of ABCD is therefore 2+k+1/k. By the AM-GM inequality this quantity is at least 4, with equality if and only if k=1. The hypothesis that the area of ABCD does not exceed 4 forces equality throughout: the area equals 4 and k=1, so BE=DE and the areas of ADE and BCE are also equal to 1.\n\nThe vertical angles AEB and CED are equal. The area formulae for triangles ABE and DCE then yield AE/CE=DE/BE. Substituting BE=DE gives AE=CE. Thus the diagonals bisect each other, so ABCD is a parallelogram and opposite sides are equal. In particular BC=AD=3.\n\n(Alternatively, once AE=CE and BE=DE are known, the vertical angles AED and BEC together with SAS show that triangles AED and BEC are congruent, so again BC=AD=3.)",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that BC equals 3, and the student reports the value 3. These denote the same mathematical result (the quantity in question is 3)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#1",
+      "solution": "Декоративно розв'язане розв'язку за допомогою геометричного переважності, що виділяє дві швидкість збіжних шілків. Визначення відстань між двома точками, що збігаються через усі з них, це рівняння за формулою Герона.",
+      "answer": "$\\frac{70^2+56^2-\\sqrt{(70^2+56^2)(10^2)-(2*70*56)}{2*70}=49 см$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer does not simplify to the reference answer. The calculation appears incorrect and unrelated to finding a perimeter."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#2",
+      "solution": "Чимбить редицію, щорічно 600 грамів рідини з 40% солі, щоб вийшов 12% -й розчин цієї солі",
+      "answer": "$x = 500 \\text{ г}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#4",
+      "solution": "Утворити число 23, додати 12 до ним, отримаємо 35. Утворити експоненції 35 до степені 1, отримаємо \\(e^{35}\\). Утворити нову цифру, яку виразувати у вигляді локалізаційного коефіцієнту (потребуючи шляхом формування цифр 35) та видалити кореневим елемент. Застосувати поняття локалізації для визначення числа, що виявиться на дошчі через годину.",
+      "answer": "$e^{35}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student simplified the expression using properties of exponents correctly."
+      }
+    }
+  ]
+}

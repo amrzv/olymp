@@ -1,0 +1,25 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Let the vertices of the triangle be $A$, $B$, and $C$, and let $\\alpha$, $\\beta$, and $\\gamma$ be the angles at these vertices, respectively. We can set up a coordinate system with $A$ at the origin $(0, 0)$ and $B$ at the point $(c, 0)$, where $c$ is the length of side $AB$. In this coordinate system, the side $AB$ lies along the $x$-axis. The angle $\\alpha$ is the angle between the sides $AB$ and $AC$. Thus, the line $AC$ can be represented by the equation $y = (\\tan \\alpha) x$ (assuming $C$ is in the upper half-plane, which does not lose generality).\n\nWe are given three lines that intersect at a single point $P$:\n1. The bisector of the angle $\\alpha$ at vertex $A$: This line passes through the origin $(0, 0)$ and makes an angle of $\\alpha/2$ with the side $AB$ (the $x$-axis). Its equation is $y = (\\tan \\frac{\\alpha}{2}) x$.\n2. The perpendicular bisector of the side $AB$: This line passes through the midpoint of $AB$, which is $(c/2, 0)$, and is perpendicular to the $x$-axis. Its equation is $x = c/2$.\n3. The altitude from vertex $B$ to the side $AC$: This line passes through $B(c, 0)$ and is perpendicular to the line $AC$ ($y = (\\tan \\alpha) x$). The slope of $AC$ is $\\tan \\alpha$, so the slope of the altitude is $-\frac{1}{\\tan \\alpha} = -\\cot \\alpha$. Its equation is $y - 0 = -(\\cot \\alpha)(x - c)$, which simplifies to $y = -(\\cot \\alpha)(x - c)$.\n\nTo find the value of $\\alpha$, we find the intersection of the first two lines and then substitute it into the third equation. Substituting $x = c/2$ into the equation $y = (\\tan \\frac{\\alpha}{2}) x$ gives the point $P = (c/2, \\frac{c}{2} \\tan \\frac{\\alpha}{2})$. \nSince this point $P$ also lies on the third line, we substitute its coordinates into the equation of the altitude:\n$$\\frac{c}{2} \\tan \\frac{\\alpha}{2} = -(\\cot \\alpha)(c/2 - c)$$ \n$$\\frac{c}{2} \\tan \\frac{\\alpha}{2} = -(\\cot \\alpha)(-c/2)$$ \n$$\\frac{c}{2} \\tan \\frac{\\alpha}{2} = \\frac{c}{2} \\cot \\alpha$$ \n$$\\tan \\frac{\\alpha}{2} = \\cot \\alpha$$ \nSince $\\cot \\alpha = \\tan(90^\\circ - \\alpha)$, we have:\n$$\\frac{\\alpha}{2} = 90^\\circ - \\alpha$$ \n$$\\frac{3\\alpha}{2} = 90^\\circ$$ \n$$\\alpha = 60^\\circ$$ \nThus, the measure of angle $A$ is $60^\\circ$.",
+      "answer": "60^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '60^°' is mathematically equivalent to the reference answer '{\\angle A = 60\\u00b0}' as it provides the same measurement for the angle requested."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "To find the time it takes for the minute hand to catch the hour hand after 9:00, we can use the relative speeds of the hands.\n\n1. **Identify the speeds of the hands:**\n   - The minute hand moves $360^\text{o}$ in 60 minutes, so its speed $v_m = 6^\text{o}/\text{min}$.\n   - The hour hand moves $360^\text{o}$ in 12 hours (720 minutes), so its speed $v_h = \frac{360}{720} = 0.5^\text{o}/\text{min}$.\n   - The relative speed of the minute hand with respect to the hour hand is $v_{rel} = v_m - v_h = 6 - 0.5 = 5.5^\text{o}/\text{min}$.\n\n2. **Identify the initial positions at 9:00:**\n   - Let the 12 o'clock position be $0^\text{o}$.\n   - At 9:00, the minute hand is at $0^\text{o}$.\n   - At 9:00, the hour hand is at $9 \times 30^\text{o} = 270^\text{o}$.\n\n3. **Calculate the time to catch up:**\n   - The minute hand needs to cover the angular distance of $270^\text{o}$ relative to the hour hand to catch it.\n   - Using the formula $\text{Time} = \frac{\text{Distance}}{\text{Relative Speed}}$, we get:\n     $$t = \frac{270^\text{o}}{5.5^\text{o}/\text{min}} = \frac{270}{11/2} = \frac{540}{11} \text{ minutes.}$$\n\n4. **Conclusion:**\n   - $540/11 = 49\frac{1}{11}$ minutes.\n   - After 9:00, the minute hand will catch the hour hand in $\frac{540}{11}$ minutes.",
+      "answer": "\\frac{540}{11}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is the improper fraction form of the reference answer. 49 + 1/11 = (49 * 11 + 1) / 11 = (539 + 1) / 11 = 540/11. Both represent the same numerical value."
+      }
+    }
+  ]
+}

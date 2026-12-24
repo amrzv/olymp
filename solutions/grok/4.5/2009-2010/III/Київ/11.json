@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "The left-hand side is the partial sum of the geometric series with first term \\(a = -1\\) and common ratio \\(r = -2\\):\n\\[\nS = \\sum_{k=0}^{n} (-1)\\cdot(-2)^{k} = -\\sum_{k=0}^{n}(-2)^{k}.\n\\]\nThe closed form is\n\\[\nS = \\frac{(-2)^{n+1}-1}{3}.\n\\]\nThe right-hand side is the partial sum of the geometric series with first term \\(1\\) and common ratio \\(4\\):\n\\[\n\\sum_{m=0}^{2010}4^{m} = \\frac{4^{2011}-1}{3}.\n\\]\nEquating both sides yields the equation\n\\[\n(-2)^{n+1}-1 = 4^{2011}-1 \\iff (-2)^{n+1} = 4^{2011}.\n\\]\nSince the right-hand side is positive we must have \\(n+1\\) even. Moreover,\n\\[\n4^{2011} = (2^{2})^{2011} = 2^{4022},\n\\]\nso\n\\[\n|(-2)^{n+1}| = 2^{n+1} = 2^{4022} \\implies n+1 = 4022.\n\\]\nThus \\(n = 4021\\) (which is even, as required). Direct substitution confirms\n\\[\n(-2)^{4022} = 4^{2011}.\n\\]\nNo other natural number satisfies the equation.",
+      "answer": "4021",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same value 4021 (reference writes n=4021; student gives 4021 alone). Equivalent forms of the same result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "The $11\\times 11\\times 11$ cube is decomposed into six concentric cubic shells of odd side lengths $11,9,7,5,3,1$. These shells are coloured alternately yellow, blue, yellow, blue, yellow, blue.\n\nThe number of unit cubes belonging to a shell of side $k\\ge 3$ equals $k^3-(k-2)^3$; the innermost shell contributes $1$.\n\nYellow shells ($k=11,7,3$):\n\\[\n11^3-9^3=602,\\qquad 7^3-5^3=218,\\qquad 3^3-1^3=26.\n\\]\nSum: $602+218+26=846$.\n\nBlue shells ($k=9,5,1$):\n\\[\n9^3-7^3=386,\\qquad 5^3-3^3=98,\\qquad 1=1.\n\\]\nSum: $386+98+1=485$.\n\n(The two colours together exhaust the whole cube: $846+485=11^3=1331$.)",
+      "answer": "846 yellow, 485 blue",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same quantities: 485 blue (блакитних) cubes and 846 yellow (жовтих) cubes. Differences are only in language, order, and inclusion of intermediate sums."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "Rewrite each equation in the equivalent form\n\\[\n(xy-1)^2=x(x-y),\\qquad(yz-1)^2=y(y-z),\\qquad(zx-1)^2=z(z-x).\n\\]\nThe left-hand sides are nonnegative, so the right-hand sides satisfy\n\\[\nx(x-y)\\ge0,\\qquad y(y-z)\\ge0,\\qquad z(z-x)\\ge0.\n\\]\nSince any solution must in fact be strictly positive (if, say, \\(x=0\\), then the first rewritten equation becomes \\(1=0\\), a contradiction; the same holds for \\(y=0\\) or \\(z=0\\)), it follows that\n\\[\nx\\ge y,\\qquad y\\ge z,\\qquad z\\ge x.\n\\]\nThe only numbers satisfying the cyclic chain of inequalities are those with \\(x=y=z\\). Substituting \\(x=y=z=k\\ge0\\) into any of the original equations yields\n\\[\n(k^2-1)^2=0\\implies k=1.\n\\]\nThus the only nonnegative solution is \\((x,y,z)=(1,1,1)\\).\n\n(Direct substitution confirms that this triple satisfies the system.)",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x, y, and z are all equal to 1; the tuple notation is equivalent to the chained equalities."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "Each programmer may be identified with a binary vector of length $k$ (the number of rounds), where the $i$-th coordinate records the team to which the programmer is assigned in round $i$. For every pair of programmers to be separated in at least one round, these vectors must be pairwise distinct. Consequently at least $\\lceil\\log_2 2010\\rceil=11$ rounds are necessary, since $2^{10}=1024<2010$.\n\nIt remains only to verify that $k=11$ is also sufficient. The ambient space $\\{0,1\\}^{11}$ contains $2048$ vectors and is perfectly balanced: each coordinate takes the value $0$ (respectively $1$) on exactly $1024$ vectors. It is therefore enough to delete a set $S$ of $38$ vectors such that, in every coordinate, exactly $19$ members of $S$ equal $0$ and exactly $19$ equal $1$. The complementary pairing of the hypercube supplies such a set: the $1024$ pairs $\\{v,\\mathbf{1}+v\\}$ partition $\\{0,1\\}^{11}$, and each pair contributes one $0$ and one $1$ to every coordinate. Selecting any $19$ of these pairs yields a set $S$ of cardinality $38$ whose coordinate sums are all equal to $19$. The complementary set of $2010$ vectors is therefore balanced on every coordinate and consists of distinct vectors. Assigning programmers to these vectors realises a sequence of $11$ equitable bipartitions that separate every pair.\n\nHence the minimal number of rounds is exactly $11$.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number 11. The reference appends the Ukrainian word for “rounds,” which is merely contextual labeling of the same numeric result; the mathematical values match."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "The condition $mn-1\\mid n^{3}-1$ with $m,n>1$ is equivalent to $mn-1\\mid m^{3}-1$. Write\n\\[\n\\frac{m^{3}-1}{mn-1}=q\n\\]\nfor a positive integer $q$. Then $q\\equiv1\\pmod{m}$, so $q=1+sm$ for some integer $s\\ge0$. Solving for $n$ yields\n\\[\nn=\\frac{m^{2}+s}{sm+1}.\n]\nWhen $s=0$ one obtains $n=m^{2}$. Direct substitution confirms that every such pair satisfies the original divisibility.\n\nWhen $s\\ge1$ the auxiliary quantity $e:=sm+1$ must divide $s^{3}+1$. Writing $s^{3}+1=et$ one finds\n\\[\nn=\\frac{e+t-2}{s^{2}}.\n]\nThe relation $(e-1)(t-1)=s^{2}(s-n)$ forces either $t=1$ (hence $n=s$ and $m=s^{2}$) or $t\\ge2$ (hence $n<s$). The case $t=1$ recovers the pairs with $m=n^{2}$. For $t\\ge2$ set $r:=sn-m>0$. Then\n\\[\ns=\\frac{r^{2}-n}{rn-1}\n]\nwith the constraints $r>n^{2}$ and $r<s/2$. These two inequalities on $r$ are incompatible for all integers $n\\ge2$. Consequently no further solutions exist.\n\n(The two families are disjoint for $m,n>1$.) Thus the complete set of solutions consists of the pairs $(m,m^{2})$ and $(n^{2},n)$ for all integers $m,n>1$.",
+      "answer": "$(m,m^{2})$ and $(n^{2},n)$ for all integers $m,n>1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same set of pairs: (k,k^2) and (k^2,k) for integers/natural numbers k>1. Variable names and language differ but the mathematical meaning is identical."
+      }
+    }
+  ]
+}

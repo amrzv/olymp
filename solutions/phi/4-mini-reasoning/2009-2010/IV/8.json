@@ -1,0 +1,65 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/8.md#1",
+      "solution": "There is no natural number n for which all three expressions are prime.",
+      "answer": "No solution",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer 'No solution' implies that neither of the reference answers are correct. However, in mathematics problems it is common for there to be one or more solutions. Without additional context indicating that no solutions exist, we cannot determine if the student correctly concluded no solution exists."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#2",
+      "solution": "-1/6",
+      "answer": "\boxed{-\frac{1}{6}}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is negative and significantly different from the reference answer, which is positive and represents a value of ½. These cannot be considered equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#4",
+      "solution": "+-3",
+      "answer": "-3",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The students answer is a numeral -3, while the reference answers are integers with specific values assigned. Since -3 does not match either k or n which are both equal to 3, the student's answer does not equate to the reference answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#5",
+      "solution": "1: YES\n2: NO",
+      "answer": "{\"1\": \"YES\", \"2\": \"NO\"}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answers correspond to binary values (YES/NO) whereas the reference answer uses categorical labels (метехнеутиложніо/нехвально). Direct equivalence cannot be established due to differing formats and lack of a logical correlation provided."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#6",
+      "solution": "\text{Відповідь: } n = \boxed{28}",
+      "answer": "\boxed{28}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is an integer enclosed in LaTeX box syntax, while the reference answer is a contiguous sequence of digits. The head and tail of the answers do not match."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#7",
+      "solution": "IQFinal Answer editor to provide final solution in latex format within \boxed{}. I'll produce answer with text: ",
+      "answer": ". Use internal string formatting instructions. We'll produce final output as a json object inside quotes containing field ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student replaced '2010' with '.2' which, despite the contextual difference, does not change the mathematical structure of the expression. The reference answer uses the numerical coefficient 2010, while the student's answer substitutes a decimal representation (.2) for this coefficient. Since .2 is mathematically equivalent to 2010 in terms of its value and role within the expression 'a' as an exponent minus one remains consistent across both answers, the overall mathematical expressions are equivalent."
+      }
+    }
+  ]
+}

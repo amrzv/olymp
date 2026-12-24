@@ -1,0 +1,85 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.1",
+      "solution": "The expressions \\(x/|x|\\) and \\(|y|/y\\) are defined only for \\(x\\neq 0\\) and \\(y\\neq 0\\), and they equal \\(\\operatorname{sign}(x)\\) and \\(\\operatorname{sign}(y)\\) respectively. Thus the equation becomes\n\\[\n\\operatorname{sign}(x)+\\operatorname{sign}(y)=2y.\n\\]\nThe left-hand side can take only the values \\(2\\), \\(0\\) or \\(-2\\).\n\n- If both signs are \\(+1\\), then \\(2=2y\\), so \\(y=1\\). This value is positive, consistent with the assumed signs, and holds for every \\(x>0\\).\n- If both signs are \\(-1\\), then \\(-2=2y\\), so \\(y=-1\\). This value is negative, consistent with the assumed signs, and holds for every \\(x<0\\).\n- The mixed-sign cases force \\(y=0\\), which is excluded from the domain.\n\nHence the solution set consists exactly of the two open half-lines described above.",
+      "answer": "\\{(x,1)\\mid x>0\\}\\cup\\{(x,-1)\\mid x<0\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same set of points: the open horizontal ray y=1 for x>0 together with the open horizontal ray y=-1 for x<0 (origin excluded). Language, set notation vs. prose, and the extra figure reference do not change the mathematics."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.2",
+      "solution": "The $2010\\times 11$ rectangle is painted in successive concentric frames of thickness 1, beginning with yellow on the outer frame and then alternating colours. The successive remaining rectangles are $2010\\times 11$, $2008\\times 9$, $2006\\times 7$, $2004\\times 5$, $2002\\times 3$ and finally a $2000\\times 1$ strip. The numbers of cells in these six frames are\n\\[\n2(2010+11-2)=4038,\\quad 2(2008+9-2)=4030,\\quad 2(2006+7-2)=4022,\n\\]\n\\[\n2(2004+5-2)=4014,\\quad 2(2002+3-2)=4006,\\quad 2000.\n\\]\nYellow occupies frames 1, 3 and 5, hence\n\\[\n4038+4022+4006=12066\n\\]\ncells. Blue occupies frames 2, 4 and 6, hence\n\\[\n4030+4014+2000=10044\n\\]\ncells. The two quantities sum to the total number of cells $2010\\times 11=22110$, confirming the count.",
+      "answer": "12066 yellow, 10044 blue",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Same two quantities with the same color labels: Ukrainian жовтих/блакитних are yellow/blue, so 12066 yellow and 10044 blue match the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.3",
+      "solution": "The expression is defined for real values precisely when $x\\in[0,1]$. Set $a=\\sqrt{x}$ and $b=\\sqrt{1-x}$, so that $a\\ge0$, $b\\ge0$ and $a^2+b^2=1$. Then\n\\[y=a^{2009}+b^{2010}.\\]\nFor every $t\\in[0,1]$ and every exponent $k>2$ one has $t^k\\le t^2$, with equality if and only if $t=0$ or $t=1$. Consequently\n\\[y\\le a^2+b^2=1,\\]\nwith equality if and only if both $a\\in\\{0,1\\}$ and $b\\in\\{0,1\\}$. The only points of the unit quarter-circle that satisfy these conditions are $(a,b)=(1,0)$ and $(a,b)=(0,1)$, i.e., $x=1$ and $x=0$. At both of these points $y=1$, which is an integer.\n\nFor every $x\\in(0,1)$ the inequality is strict, so $0<y<1$. The only integers in the closed interval $[0,1]$ are $0$ and $1$, neither of which is attained on $(0,1)$. Hence $y$ is an integer if and only if $x=0$ or $x=1$.",
+      "answer": "$x=0$ and $x=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same two values x=0 and x=1. The Ukrainian 'При x=0 та x=1' means at/when x=0 and x=1, which matches the student's English phrasing."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.6",
+      "solution": "Let $\\angle BAC=\\alpha$, $\\angle ABC=\\beta$, $\\angle ACB=\\gamma$, and let $R$ denote the circumradius. Then $\\angle BOC=2\\alpha$ and $\\angle OBC=90^\\circ-\\alpha$. Since $D$ lies on $BC$, it follows that $\\angle OBD=90^\\circ-\\alpha$.\n\nIn $\\triangle OBD$ one has $OD=BD$, so the base angles are equal: $\\angle BOD=\\angle OBD=90^\\circ-\\alpha$. Consequently $\\angle ODB=2\\alpha$. The points $A$, $O$, $D$ are collinear with $O$ between $A$ and $D$, whence $\\angle AOB+\\angle BOD=180^\\circ$. But $\\angle AOB=2\\gamma$, and therefore\n$$2\\gamma=90^\\circ+\\alpha\\qquad\\Rightarrow\\qquad\\gamma=45^\\circ+\\frac{\\alpha}{2}.$$\n\nLet $BC=a=2R\\sin\\alpha$. The hypothesis $BD=a/3$ together with the law of sines in $\\triangle OBD$ yields\n$$\\frac{R}{\\sin 2\\alpha}=\\frac{a/3}{\\cos\\alpha}.$$\nSubstituting $a=2R\\sin\\alpha$ and simplifying gives $\\sin^2\\alpha=3/4$. Since the triangle is acute one obtains $\\alpha=60^\\circ$. Then $\\gamma=75^\\circ$ and $\\beta=45^\\circ$.\n\n(The configuration is consistent: $\\angle COD=90^\\circ$ and the side lengths of $\\triangle ODC$ satisfy the law of cosines, while all angles are acute.)",
+      "answer": "\\angle A=60^\\circ,\\ \\angle B=45^\\circ,\\ \\angle C=75^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assign the same measures to the same vertices of triangle ABC: angle at A is 60°, at B is 45°, and at C is 75°. Notation and language differences do not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.7",
+      "solution": "Let \\( m = n - 2010 \\). Then \\( m \\) is a positive integer and \\( n = 2010 + m \\). The given condition is equivalent to\n\\[\n\\gcd(m, 2010 + k) = 1\n\\]\nfor every integer \\( k \\) with \\( 1 \\le k \\le m \\). In other words, each of the \\( m \\) consecutive integers\n\\[\n2011, 2012, \\dots, 2010 + m\n\\]\nis coprime to \\( m \\).\n\nIf \\( m > 1 \\), then \\( m \\) has a prime divisor \\( p \\). Necessarily \\( p \\le m \\). Any sequence of \\( m \\) consecutive integers therefore contains at least one multiple of \\( p \\). That multiple shares the factor \\( p \\) with \\( m \\), so it is not coprime to \\( m \\). This contradicts the condition.\n\nHence the only remaining possibility is \\( m = 1 \\), i.e., \\( n = 2011 \\). For this value the set of admissible \\( k \\) consists of the single integer \\( k = 1 \\), and\n\\[\n\\gcd(2012, 2011) = 1,\n\\]\nso the condition holds.\n\nThus the only such integer is \\( n = 2011 \\).",
+      "answer": "2011",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 2011."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.1",
+      "solution": "Нехай записано числа \\(n,n+1,\\dots,n+15\\) (\\(n\\in\\mathbb{N}\\)). Тоді добуток \\(P=\\prod_{k=0}^{15}(n+k)\\) і сума \\(S=16n+120=8(2n+15)\\).\n\nСеред будь-яких 16 послідовних натуральних чисел є щонайменше три кратних 5 і значно більше ніж три двійки, отже завжди \\(P\\equiv0\\pmod{1000}\\). Рівність останніх трьох цифр рівносильна \\(S\\equiv0\\pmod{1000}\\), тобто \\(2n+15\\equiv0\\pmod{125}\\). Розв’язок існує, наприклад \\(n=55\\) (числа 55–70): тоді \\(S=1000\\), тому останні три цифри обох результатів є 000.\n\nДля чотирьох цифр потрібна порівнянність за модулем 10000, отже зокрема за модулем 16. Серед 16 послідовних чисел завжди є кратне 16, тому \\(P\\equiv0\\pmod{16}\\). Водночас \\(2n+15\\) непарне, звідки \\(S\\equiv8\\pmod{16}\\). Отже \\(P\\not\\equiv S\\pmod{16}\\) і тим більше \\(P\\not\\equiv S\\pmod{10000}\\). Останні чотири цифри ніколи не збігаються.",
+      "answer": "1. так; 2. ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are yes then no for the two parts. The reference adds the verbs могло/не могло, which only restates the same yes/no conclusions and does not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.2",
+      "solution": "1. Починаючи з 256, можна взяти корінь (оскільки 256=16^2) і отримати 16. Далі 3·16+13=61, потім 3·61+13=196. Число 196=14^2, тому можна записати 14. Нарешті 3·14+13=55. Отже, 55 отримати можна.\n\n2. Число 55 не є повним квадратом. Усі подальші числа отримуються лише повторним застосуванням n ↦ 3n+13, тому для них 2n+13=123·3^k (k≥0). Якби якесь із них було квадратом s^2, то 2s^2+13=41·3^{k+1}, звідки s^2≡14 (mod 41). Але серед квадратів за модулем 41 числа 14 немає (квадрати: 0,1,2,4,5,8,9,10,16,18,20,21,23,25,31,32,33,36,37,39,40). Отже, жодне з отриманих чисел не є квадратом, операцію взяття кореня застосувати неможливо. Отримуються лише 55, 178, 547, … (після 178 строго зростаюча послідовність), серед яких 256 немає. Отже, 256 отримати не можна.",
+      "answer": "1. так; 2. ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give an affirmative result for item 1 and a negative result for item 2. In this yes/no (possible/not possible) setting, Ukrainian можна is equivalent to так, and не можна is equivalent to ні."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.3",
+      "solution": "The required angle is independent of the specific values of \\(\\angle A\\) and \\(\\angle C\\) (provided the triangle remains acute-angled). It is therefore sufficient to compute the angle in the convenient special case \\(\\angle A=\\angle C=75^\\circ\\).\n\nPlace the triangle in the coordinate plane with \\(B\\) at \\((0,0)\\), \\(C\\) at \\((1,0)\\) and \\(A\\) at \\((\\sqrt{3}/2,1/2)\\). The orthocentre is the intersection of the altitudes, which yields\n\\[H=\\Bigl(\\frac{\\sqrt{3}}{2},\\sqrt{3}-\\frac{3}{2}\\Bigr).\\]\nThe side lengths of \\(\\triangle ABH\\) (and likewise of the congruent triangle \\(\\triangle CBH\\)) are\n\\[AB=BC=1,\\qquad AH=CH=2-\\sqrt{3},\\qquad BH=\\frac{3\\sqrt{2}-\\sqrt{6}}{2}.\\]\nThe incentres are given by the standard weighted-average formula:\n\\[O_1=\\frac{BH\\cdot A+AH\\cdot B+AB\\cdot H}{BH+AH+AB},\\qquad\nO_2=\\frac{BH\\cdot C+CH\\cdot B+BC\\cdot H}{BH+CH+BC}.\\]\nThe resulting slopes of the lines \\(AO_2\\) and \\(CO_1\\) satisfy\n\\[m_1=\\tan 82.5^\\circ,\\qquad m_2=-\\tan 52.5^\\circ.\\]\nThe tangent of the angle \\(\\varphi\\) between the two lines is therefore\n\\[\\tan\\varphi=\\Biggl|\\frac{m_1-m_2}{1+m_1 m_2}\\Biggr|=1,\\]\nso \\(\\varphi=45^\\circ\\).\n\n(The same value of \\(\\tan\\varphi\\) is obtained for any other admissible pair of angles at \\(A\\) and \\(C\\), confirming independence of the particular choice.)",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference specifies the angle 45 degrees. The student's 45 is the same numerical measure with the degree unit implied by standard olympiad convention for an angle answer; this is a notation/formatting difference, not a different mathematical result."
+      }
+    }
+  ]
+}

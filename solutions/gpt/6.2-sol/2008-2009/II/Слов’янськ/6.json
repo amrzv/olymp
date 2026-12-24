@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#1",
+      "solution": "Перше число дорівнює \\(\\frac{15}{0{,}05}=300\\), а друге — \\(\\frac{16}{0{,}08}=200\\). Отже, перше число більше на \\(300-200=100\\).",
+      "answer": "Перше число більше за друге на 100.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference specifies the numbers as 300 and 200. The student's difference of 100 is correct for that pair, but it does not uniquely determine the two numbers."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#2",
+      "solution": "До 11:00 пасажирський поїзд проїхав \\(54\\cdot 2=108\\) км. Швидкий поїзд скорочує відстань між ними на \\(72-54=18\\) км за годину, тож наздожене пасажирський через \\(108/18=6\\) годин після свого відправлення. За цей час він проїде \\(72\\cdot 6=432\\) км від станції \\(A\\).",
+      "answer": "\\(432\\ \\text{км}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the same distance, 432 km. The reference specifies that it is measured from station A."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#4",
+      "solution": "Щоб розподілити всі запаси порівну, кількість подарунків має бути спільним дільником чисел 320, 240 і 200. Вона ділить різницю \\(240-200=40\\), тож не може перевищувати 40. Оскільки \\(240=40\\cdot6\\), \\(320=40\\cdot8\\), а \\(200=40\\cdot5\\), можна скласти рівно 40 однакових подарунків.",
+      "answer": "40 подарунків; у кожному — 6 цукерок, 8 горіхів і 5 пряників.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 40 gifts, each containing 8 nuts, 6 candies, and 5 gingerbread cookies. The items are simply listed in a different order."
+      }
+    }
+  ]
+}

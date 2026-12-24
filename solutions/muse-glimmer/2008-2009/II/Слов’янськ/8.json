@@ -1,0 +1,35 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#1",
+      "solution": "Нехай повна довжина шляху $S$ км. Після першого кілометра залишилося $S-1$ км, половина решти $\\frac{S-1}{2}$ км. Пройдено $1+\\frac{S-1}{2}$ км, залишилося $S-\\Bigl(1+\\frac{S-1}{2}\\Bigr)=\\frac{S-1}{2}$ км. За умовою залишок дорівнює $\\frac13 S+1$ км:\n\n$$\\frac{S-1}{2}=\\frac{S}{3}+1$$.\n\n$3(S-1)=2S+6\\;\\Longrightarrow\\;3S-3=2S+6\\;\\Longrightarrow\\;S=9$.\n\nПеревірка: пройдено $1+(9-1)/2=5$ км, залишилось $4$ км $=9/3+1$.",
+      "answer": "$9\\text{ км}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same quantitative result: the length is 9 km. The reference phrasing 'Довжина всього шляху становить 9 км' and the student's '$9\\text{ км}$' denote the identical value with the same unit, so they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#2",
+      "solution": "Нехай $P$ - спільна точка трьох прямих. $P$ належить серединному перпендикуляру до $AB$, отже $PA=PB$. $AP$ - бісектриса $\triangle ABC$, тому $\tangle PAB=\tangle PAC=A/2$.\n\nУ рівнобедреному $\triangle APB$ з $PA=PB$ маємо $\tangle PBA=\tangle PAB=A/2$.\n\nНехай $BH\bot AC$ - висота з $B$. $P$ лежить на $BH$, отже $\tangle PBA$ - це кут між $BA$ і лінією, перпендикулярною до $AC$. У $\triangle ABH$ $\tangle BAH=A$, $\tangle AHB=90^{\rm o}$, звідки\n$\tangle ABH = 90^{\rm o}-A$ в орієнтованому значенні.\n\nОтже $A/2 =\tangle PBA = 90^{\rm o}-A$. Звідси\n$\\frac{3A}{2}=90^{\rm o}$, $A=60^{\rm o}$.\n\nВ аналітичних координатах $A(0,0),B(c,0),C(d\\cos A,d\\sin A)$ серединний перпендикуляр $x=c/2$, бісектриса $y=\\tan(A/2)x$, висота $y=\\cot A\\,(x-c)$. Перетин дає $\\tan(A/2)=\\cot A$, тобто $A/2=90^{\\rm o}-A\\pmod{180^{\\rm o}}$, що при $0<A<180^{\\rm o}$ дає $A=60^{\\rm o}$.",
+      "answer": "$60^{\\circ}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same numerical value for the angle, 60 degrees. The reference writes it as ∠A = 60° and the student writes 60°, which is the same mathematical result for angle A; the label is implicit."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#3",
+      "solution": "Нехай $t=|x-1|\triangleq t\ne 0$.  Тоді $t\ne0$ і \n\n$|2t-3|=5$.\n\n$2t-3=5$ або $2t-3=-5$, звідки $2t=8$ або $2t=-2$.\n\n$ t=4$ допустиме, $t=-1<0$ - не допустиме, бо $t=|x-1|\ne0$.\n\nОтже $|x-1|=4$. \n\n$x-1=4\ne x=5$ або $x-1=-4\ne x=-3$.\n\nПеревірка: $|2|5-1|-3|=|2\\cdot4-3|=5$, $|2|-3-1|-3|=|2\\cdot4-3|=5$.\n",
+      "answer": "x=-3\\;\\text{або}\\;x=5,\\;\\text{тобто}\\;\\{-3,5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference gives the two roots x1 = -3 and x2 = 5. Student states x = -3 or x = 5, i.e. the set {-3,5}. Both denote the same solution set {-3,5}, only notation and language differ."
+      }
+    }
+  ]
+}

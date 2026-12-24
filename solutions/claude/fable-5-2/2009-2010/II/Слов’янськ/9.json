@@ -1,0 +1,45 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Note that 11+6\\sqrt2 = 9+6\\sqrt2+2 = (3+\\sqrt2)^2 and 11-6\\sqrt2 = 9-6\\sqrt2+2 = (3-\\sqrt2)^2. Since 3+\\sqrt2>0 and 3-\\sqrt2>0, we get \\sqrt{11+6\\sqrt2}+\\sqrt{11-6\\sqrt2} = (3+\\sqrt2)+(3-\\sqrt2) = 6. Check: the square of the sum equals 22+2\\sqrt{121-72} = 22+2\\cdot 7 = 36, and the sum is positive, so it equals 6.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 6, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "If a = 1, the equation becomes 0·x = 0, which holds for every x, so it has integer solutions.\n\nIf a ≠ 1, divide by (a-1)^2 ≠ 0: x = \\frac{a+4}{a-1} = 1 + \\frac{5}{a-1}. This is an integer exactly when (a-1) divides 5, i.e. a-1 ∈ {1, -1, 5, -5}, so a ∈ {2, 0, 6, -4}.\n\nCheck: a=2 gives x=6; a=0 gives x=-4; a=6 gives x=2; a=-4 gives x=0.\n\nHence a ∈ {-4, 0, 1, 2, 6}.",
+      "answer": "a \\in \\{-4,\\ 0,\\ 1,\\ 2,\\ 6\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same set of values: -4, 0, 1, 2, 6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "Додамо і віднімемо $x^2$:\n$x^5+x+1=(x^5-x^2)+(x^2+x+1)=x^2(x^3-1)+(x^2+x+1)=x^2(x-1)(x^2+x+1)+(x^2+x+1)=(x^2+x+1)(x^3-x^2+1).$\n\nПеревірка: $(x^2+x+1)(x^3-x^2+1)=x^5-x^4+x^2+x^4-x^3+x+x^3-x^2+1=x^5+x+1$.\n\nДалі над раціональними числами множники не розкладаються: $x^2+x+1$ має від'ємний дискримінант, а кубічний многочлен $x^3-x^2+1$ не має раціональних коренів (можливі лише $\\pm1$, але значення в цих точках дорівнюють $1$ та $-1$), тому він незвідний над $\\mathbb{Q}$.",
+      "answer": "$x^5+x+1=(x^2+x+1)(x^3-x^2+1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the same factorization (x^2+x+1)(x^3-x^2+1), merely also stating the original polynomial x^5+x+1, which indeed equals this product."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Позначимо $\\angle CAB=\\angle CBA=2\\alpha$, де $0<2\\alpha<90^\\circ$. Оскільки $AC=BC$, медіана $CC_1$ є також висотою і бісектрисою, тому $\\angle C_1CB=90^\\circ-2\\alpha$.\n\nНехай $D$ — середина відрізка $BA_1$. Тоді $C_1D$ — середня лінія трикутника $ABA_1$, отже $C_1D\\parallel AA_1$ і $C_1D=\\tfrac12 AA_1=CC_1$.\n\nТому трикутник $CC_1D$ рівнобедрений ($C_1D=C_1C$), і $\\angle C_1DC=\\angle C_1CD=90^\\circ-2\\alpha$.\n\nЗ іншого боку, у трикутнику $ABA_1$ маємо $\\angle A_1AB=\\alpha$, $\\angle B=2\\alpha$, тому $\\angle AA_1B=180^\\circ-3\\alpha$. Через паралельність $C_1D\\parallel AA_1$ отримуємо $\\angle C_1DB=180^\\circ-3\\alpha$, а суміжний кут $\\angle C_1DC=3\\alpha$.\n\nОтже, $3\\alpha=90^\\circ-2\\alpha$, звідки $\\alpha=18^\\circ$. Тоді $\\angle A=\\angle B=36^\\circ$ і $\\angle ACB=180^\\circ-4\\alpha=108^\\circ$.\n\nПеревірка (при $AB=2$): $CC_1=\\tan 36^\\circ$, а за теоремою синусів $AA_1=\\dfrac{2\\sin 36^\\circ}{\\sin 54^\\circ}=2\\tan 36^\\circ=2CC_1$.",
+      "answer": "$108^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the angle as 108 degrees; the student's answer simply omits the label of the angle."
+      }
+    }
+  ]
+}

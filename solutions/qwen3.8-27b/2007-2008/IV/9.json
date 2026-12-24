@@ -1,0 +1,55 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/9.md#1",
+      "solution": "Оскільки x^2+(y-4)^2=1, то y\\in[3,5], отже |y|=y. Нехай t=|x|\\in[0,1]. Тоді (y-4)^2=1-t^2, тому y=4\\pm\\sqrt{1-t^2}. Для нижньої гілки маємо |x|+|y|=t+4-\\sqrt{1-t^2}\\ge 4-1=3, бо \\sqrt{1-t^2}\\le1; рівність досягається при t=0, y=3. Для верхньої гілки маємо t+4+\\sqrt{1-t^2}. За нерівністю Коші-Буняковського t+\\sqrt{1-t^2}\\le\\sqrt{(1+1)(t^2+1-t^2)}=\\sqrt2, причому рівність виконується при t=\\sqrt{1-t^2}, тобто t=1/\\sqrt2. Отже найбільше значення дорівнює 4+\\sqrt2. Нижня гілка дає значення не більше 5, а 5<4+\\sqrt2. Тому найменше значення 3, найбільше значення 4+\\sqrt2.",
+      "answer": "Min: 3, Max: 4+\\sqrt{2}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's minimum and maximum values match the reference values exactly: 3 and 4+\\sqrt{2}."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#2",
+      "solution": "Let x=a^2, y=b^2, z=c^2 and S=x+y+z. One step gives\nx' = -x+2y+2z = 2S-3x,\ny' = 2x-y+2z = 2S-3y,\nz' = 2x+2y-z = 2S-3z.\nHence S' = 3S, so after n steps the sum of squares is 3^n times the initial sum.\n\nAlso, applying the step twice gives\nx'' = 2S' - 3x' = 6S - 3(2S-3x) = 9x,\nand similarly y''=9y, z''=9z. Thus every even number of steps multiplies the squared triple by a power of 9, and every odd number of steps multiplies the one-step image by a power of 9.\n\nInitially (x,y,z)=(9,19,22), S=50. After one step:\n(x,y,z) -> (2*50-27, 2*50-57, 2*50-66) = (73,43,34).\nTherefore any reachable squared triple is, up to permutation,\n3^{2k}{9,19,22} or 3^{2k}{73,43,34}.\n\n1) The target squared triple is 3^{2007}{2,4,6}, whose sum is 12*3^{2007}. But every reachable squared triple has sum 50*3^n. Since v_2(12*3^{2007})=2 while v_2(50*3^n)=1, this is impossible.\n\n2) The target squared triple is 3^{2008}{4,13,33}, whose sum is 50*3^{2008}. If it were reachable, it would have to be obtained after n=2008 steps. Since 2008 is even, the squared triple would have to be 3^{2008}{9,19,22}, up to permutation. But {4,13,33} is not the same multiset as {9,19,22}. Thus this is also impossible.",
+      "answer": "1) Ні; 2) Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that in both points it is not possible, which corresponds to the student's answers 'No' to both points."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#5",
+      "solution": "Нехай P(n)=n^3+2009n^2+27n. Оскільки остання цифра числа 3, маємо P(n)≡3 (mod 10). Модуль 10 маємо 2009≡9 та 27≡7, отже P(n)≡n^3+9n^2+7n (mod 10). Для n≡0,1,2,3,4,5,6,7,8,9 (mod 10) значення цього виразу дорівнюють відповідно 0,7,8,9,6,5,2,3,4,1; єдиний випадок, коли остання цифра 3, — n≡7 (mod 10). Тому n=10k+7. Тепер знайдемо P(n) mod 1000. Оскільки 2009≡9 (mod 1000), P(n)≡(10k+7)^3+9(10k+7)^2+27(10k+7) (mod 1000). Обчислимо: (10k+7)^3=1000k^3+2100k^2+1470k+343≡100k^2+470k+343; 9(10k+7)^2=900k^2+1260k+441≡900k^2+260k+441; 27(10k+7)=270k+189. Додаючи, отримуємо 1000k^2+1000k+973≡973 (mod 1000). Отже число завжди закінчується на 973: цифра сотень 9, цифра десятків 7.",
+      "answer": "9 та 7",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the single number 97, while the student's answer lists two separate numbers, 9 and 7, so they are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#6",
+      "solution": "За умовою, на дошці спочатку записані натуральні числа, тобто додатні цілі. Нехай a,b — будь-які два раніше записані числа. Оскільки a,b > 0, маємо\n\n-1 < \\frac{a-b}{a+b} < 1.\n\nТобто значення дробу завжди лежить у відкритому інтервалі (-1,1). Єдиним цілим числом, яке може бути в цьому інтервалі, є 0, і воно отримується лише за a=b. Якщо натуральними вважаються лише додатні цілі числа, то жодне таке дробове значення не є натуральним; якщо ж 0 рахується натуральним, то можна отримати лише 0, а жодного додатного натурального числа отримати неможливо.\n\nОтже, записана у завданні процедура не дозволяє отримати всі натуральні числа з жодного початкового набору натуральних чисел. Тому задана ситуація неможлива.",
+      "answer": "Такого n не існує; записаних початкових чисел, за зазначеним правилом, отримати всі натуральні неможливо.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer asserts that the solution set is {1,2} or {1,3}, while the student's answer states that no such n exists and that obtaining all natural numbers is impossible. These are contradictory mathematical conclusions."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#8",
+      "solution": "Кожний стовпчик складається з 4 клітинок, тому існує 2^4=16 можливих забарвлень стовпчика. За умовою перші стовпчики будь-яких двох квадратиків різні, отже квадратиків не може бути більше 16.\n\nПобудуємо 16 квадратиків. Нехай a, b, c, d — довільні кольори. Для кожної з 16 четвірок (a,b,c,d) зафарбуємо квадратик так, щоб рядки були:\na b c d\nb c d a\nc d a b\nd a b c.\n\nЯкщо дві такі четвірки різні, то відповідні рядки квадратиків також різні: кожен рядок є одним і тим самим циклічним зсувом початкової четвірки, а застосувавши зворотний циклічний зсув, ми отримаємо знову початкову четвірку. Аналогічно, j-й стовпчик є тим самим циклічним зсувом, тому відповідні стовпчики теж різні. Отже, 16 квадратиків існують, а максимум дорівнює 16.",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are exactly the same numerical value, 16."
+      }
+    }
+  ]
+}

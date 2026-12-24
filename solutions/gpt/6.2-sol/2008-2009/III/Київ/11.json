@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "Позначимо \\(a=2008+\\sqrt{2008}\\) і \\(b=2008+\\sqrt{2009}\\). Тоді \\(a<b\\), а різниця першого й другого чисел дорівнює\n\\[\n(\\sqrt{a+1}-\\sqrt a)-(\\sqrt{b+1}-\\sqrt b)\n=\\frac{1}{\\sqrt{a+1}+\\sqrt a}-\\frac{1}{\\sqrt{b+1}+\\sqrt b}>0,\n\\]\nбо обидва знаменники додатні, а перший менший за другий.",
+      "answer": "Перше число більше за друге.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say that the first number is greater than the second. The student makes the implied comparison explicit."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "Якщо \\(3\\pi\\) є періодом, то \\(f(3\\pi)=f(0)=0\\). Оскільки \\(\\cos(3\\pi n)=(-1)^n\\ne 0\\), маємо \\(\\sin(6027\\pi/n^2)=0\\). Отже, \\(m=6027/n^2\\) — ціле число. З розкладу \\(6027=3\\cdot 7^2\\cdot 41\\) випливає, що \\(n^2\\mid 6027\\) лише для \\(n=1\\) і \\(n=7\\).\n\nДля обох значень \\(n\\) і \\(m\\) непарні. При заміні \\(x\\) на \\(x+3\\pi\\) аргументи косинуса й синуса збільшуються відповідно на \\(3n\\pi\\) і \\(m\\pi\\). Тому обидва множники змінюють знак, а їхній добуток не змінюється.",
+      "answer": "\\(\\{1,7\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give 1 and 7 as the only possible values of n. The semicolon and comma are just different set separators."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "Index the rows and columns from \\(-1004\\) to \\(1004\\), with the center at \\((0,0)\\). The king distance to \\((i,j)\\) is \\(\\max(|i|,|j|)\\): each coordinate changes by at most one per move, and diagonal moves followed by straight moves attain this bound.\n\nThe \\(1005\\) rows with \\(|i|\\le 502\\) contain their 1s in distinct columns. Only \\(1004\\) columns have \\(|j|>502\\), so at least one of these 1s has \\(|j|\\le 502\\). Thus the nearest 1 is at distance at most \\(502\\).\n\nTo attain the bound, put \\(1+((j-i-1004)\\bmod 2009)\\) in cell \\((i,j)\\), taking the least nonnegative remainder. Each row and column runs through all residues, so the filling is proper. A cell containing 1 has \\(j-i\\equiv 1004\\pmod{2009}\\), hence \\(j-i=1004\\) or \\(-1005\\). Therefore \\(2\\max(|i|,|j|)\\ge |j-i|\\ge 1004\\), so every 1 is at distance at least \\(502\\).",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same integer, 502."
+      }
+    }
+  ]
+}

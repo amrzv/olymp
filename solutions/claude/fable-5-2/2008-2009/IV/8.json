@@ -1,0 +1,45 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/8.md#1",
+      "solution": "Check small values of $k$: for $k=1,2,3,4,5,6$ we get $k!+2 = 3, 4, 8, 26, 122, 722$. Among these only $8=2^3$ is a perfect cube (since $1<3<4<8$, $8<26<27$, $64<122<125$, $512<722<729$). This gives $n=2$, $k=3$.\n\nFor $k\\ge 7$ the number $k!$ is divisible by $7$, so we would need $n^3\\equiv 2 \\pmod 7$. But cubes modulo 7 take only the values $0,1,6$: indeed $0^3\\equiv 0$, $1^3\\equiv 1$, $2^3\\equiv 1$, $3^3\\equiv 6$, $4^3\\equiv 1$, $5^3\\equiv 6$, $6^3\\equiv 6 \\pmod 7$. Hence there are no solutions for $k\\ge 7$.\n\nTherefore the only pair is $n=2$, $k=3$ (check: $2^3-2=6=3!$).",
+      "answer": "$n=2,\\ k=3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state n = 2 and k = 3; they differ only in formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#2",
+      "solution": "Number the vertices 1,2,...,2009 around the polygon. Let m be the number of marked vertices and u = 2009 - m the number of unmarked ones.\n\n1) If no two marked vertices are adjacent, then the vertex immediately following (clockwise) each marked vertex is unmarked, and different marked vertices give different unmarked vertices. Hence m \\le u = 2009 - m, so m \\le 1004. Example: mark vertices 1,3,5,...,2007 (1004 vertices); no two are adjacent, since vertices 2008 and 2009 lie between 2007 and 1. Answer: 1004.\n\n2) The condition is equivalent to: no three consecutive vertices are all marked. Indeed, if three consecutive vertices A,B,C are marked, each of them is joined by a side to one of the others, so the condition fails. Conversely, if three marked vertices are not three consecutive vertices, then at most one of the three pairs is joined by a side (two such pairs would share a vertex and the three vertices would be consecutive), and the vertex outside that pair is joined to neither of the other two.\n\nUpper bound: u \\ge 1, otherwise all vertices are marked. The u unmarked vertices cut the cycle into u (possibly empty) runs of consecutive marked vertices, each of length at most 2. Hence m \\le 2u = 2(2009 - m), so 3m \\le 4018 and m \\le 1339.\n\nExample: 2009 = 3\\cdot 669 + 2. Leave unmarked the vertices 3,6,9,...,2007 and the vertex 2009 (670 vertices), and mark all the others (1339 vertices). The runs of marked vertices are {1,2},{4,5},...,{2005,2006},{2008}, each of length at most 2, so no three consecutive vertices are marked. Answer: 1339.",
+      "answer": "1) 1004; 2) 1339",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 1004 for part 1 and 1339 for part 2; only formatting differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#3",
+      "solution": "Нехай у класі $b$ хлопчиків і $g$ дівчаток. Усього подаровано $bg+bg=2bg$ цукерок, а з'їдено $2b+3g$. За умовою\n$$2b+3g=\\frac{2bg}{4}\\iff bg-4b-6g=0\\iff (b-6)(g-4)=24.$$\nЯкщо обидва множники від'ємні, то $-5\\le b-6\\le -1$ і $-3\\le g-4\\le -1$, тому добуток не перевищує $15<24$ — неможливо. Отже, обидва множники додатні: $b-6=d$, $g-4=\\frac{24}{d}$, де $d$ — натуральний дільник числа 24. Тоді\n$$b+g=10+d+\\frac{24}{d}.$$\nДля $d\\in\\{1,2,3,4,6,8,12,24\\}$ сума $d+\\frac{24}{d}$ дорівнює відповідно $25,14,11,10,10,11,14,25$, тобто найбільше значення дорівнює 25 (при $d=1$ або $d=24$). Отже, $b+g\\le 35$.\nРівність досягається: $(b,g)=(7,28)$ або $(30,5)$. Перевірка для $(7,28)$: подаровано $2\\cdot 7\\cdot 28=392$ цукерки, з'їдено $2\\cdot 7+3\\cdot 28=98=392/4$; кожен хлопчик отримав $28\\ge 2$ цукерок, кожна дівчинка — $7\\ge 3$, тож ситуація можлива. Для $(30,5)$: подаровано 300, з'їдено $60+15=75=300/4$.\nВідповідь: 35 дітей.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 35; they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#7",
+      "solution": "Number the rows $1,\\dots,2009$ and the columns $1,\\dots,4018$. A rectangle $n\\times(n+2)$ may be placed in either orientation (the statement fixes no orientation, and the argument uses this).\n\nFirst move. Varya paints the frame of the $2009\\times 2011$ rectangle ($n=2009$) occupying rows $1..2009$ and columns $1..2011$. The unpainted cells now form two rectangles:\n- $A$: the interior of the frame, rows $2..2008$, columns $2..2010$, of size $2007\\times 2009$;\n- $B$: rows $1..2009$, columns $2012..4018$, of size $2009\\times 2007$.\n\nThey are separated by the painted column $2011$. Every frame is a side-connected set of cells, so each later frame lies entirely in $A$ or entirely in $B$.\n\nCorrespondence. The map $\\varphi(i,j)=(j-1,\\;i+2010)$ is a congruence of $A$ onto $B$ (reflection in a diagonal followed by a translation). It sends $n\\times n$ frames to $n\\times n$ frames and $n\\times(n+2)$ frames to $(n+2)\\times n$ frames, so admissible frames go to admissible frames, and disjoint frames go to disjoint frames.\n\nStrategy. Whenever Tanya paints a frame $F\\subset A$, Varya paints $\\varphi(F)\\subset B$; whenever Tanya paints $F\\subset B$, Varya paints $\\varphi^{-1}(F)\\subset A$. After each of Varya's moves the painted part of $B$ is exactly the $\\varphi$-image of the painted part of $A$. Hence if Tanya's move was legal, the corresponding frame in the other rectangle is also free, and Varya's reply is legal.\n\nThe game is finite and Varya always has a reply, so Varya paints the last frame and wins.",
+      "answer": "Варя (the first player, Varya) can guarantee a win.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that Varya (Варя) wins the game; the student's answer is just an English paraphrase."
+      }
+    }
+  ]
+}

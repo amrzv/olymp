@@ -1,0 +1,65 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "Let the number be $\\overline{abcd}$. Since its reversal $\\overline{dcba}$ must also be a four-digit number, $a,d\\ge 1$.\n\n**The difference.**\n$$\\overline{abcd}-\\overline{dcba}=(1000a+100b+10c+d)-(1000d+100c+10b+a)=999(a-d)+90(b-c).$$\nTwo facts follow:\n1. The difference is divisible by $9$.\n2. Its absolute value is at most $999\\cdot 8+90\\cdot 9=8802$, since $|a-d|\\le 8$ and $|b-c|\\le 9$. So it has at most four digits.\n\n**Upper bound.** For the absolute value to contain four fives it would have to equal $5555$. Its digit sum is $20$, which is not divisible by $9$, so $5555$ is not a multiple of $9$. This is impossible, so there are at most three fives.\n\n**Three fives are achievable.** A four-digit multiple of $9$ with three fives has its fourth digit $e$ satisfying $15+e\\equiv 0\\pmod 9$, so $e=3$. The candidates are $3555, 5355, 5535, 5553$.\n\nTake $5355=9\\cdot 595$. Setting $111(a-d)+10(b-c)=595$ gives the solution $a-d=5$, $b-c=4$.\n\nFor example, $7512-2157=5355$ (also $6401-1046=5355$). Similarly $6601-1066=5535$.\n\nHence the maximum number of digits $5$ is $3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states the maximum is three digits 5, and the student's answer of 3 gives the same maximum. The example in the reference is only an illustration."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "Let $a=x+1$ and $b=x-1$. Then $a-b=2\\neq 0$.\n\n**Rewrite the left side.** It equals $a^5+a^4b+a^3b^2+a^2b^3+ab^4+b^5$. Using $(a-b)(a^5+a^4b+\\dots+b^5)=a^6-b^6$, we get\n$$\\text{LHS}=\\frac{a^6-b^6}{a-b}=\\frac{(x+1)^6-(x-1)^6}{2}.$$\nSince $a-b=2\\neq 0$ for every $x$, the equation is equivalent to $(x+1)^6=(x-1)^6$.\n\n**Real solutions.** For real $x$ this means $|x+1|=|x-1|$, which holds only for $x=0$.\n\nThe same result follows from expanding: $(x+1)^6-(x-1)^6=4x(3x^4+10x^2+3)$, so\n$$\\text{LHS}=2x(3x^2+1)(x^2+3).$$\nThe factors $3x^2+1$ and $x^2+3$ are positive for all real $x$, so the only real root is $x=0$.\n\n**Check.** At $x=0$: $1-1+1-1+1-1=0$. ✓\n\n**Remark.** Over $\\mathbb{C}$ there are four further roots, $x=\\pm i\\sqrt3$ and $x=\\pm \\frac{i}{\\sqrt3}$. The answer below assumes the usual olympiad setting of real numbers.\n\nAnswer: $x=0$.",
+      "answer": "$x = 0$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state x = 0; they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "Encode A=0, Б=1, В=2 modulo 3. A move adds 1 (mod 3) to the numbers in two cells that share a side.\n\nNecessity. Let $X$ be the set of cells that initially contain A, and $Y$ the set that initially contain Б. Because the letters form a checkerboard, two cells sharing a side always lie in different sets. Consider\n$$S=\\sum_{c\\in X}v(c)-\\sum_{c\\in Y}v(c) \\pmod 3.$$\nEach move adds 1 to one cell of $X$ and 1 to one cell of $Y$, so $S$ never changes.\n- Initially $S\\equiv 0\\cdot|X|-1\\cdot|Y|=-|Y|$.\n- In the target position every cell of $X$ holds Б and every cell of $Y$ holds A, so $S\\equiv |X|-0=|X|$.\n\nHence $|X|\\equiv -|Y|$, i.e. $mn=|X|+|Y|\\equiv 0 \\pmod 3$. Since 3 is prime, $3\\mid m$ or $3\\mid n$.\n\nSufficiency. Assume without loss of generality that $3\\mid n$; otherwise $3\\mid m$ and the same argument works with columns. Cut each row into $1\\times 3$ strips. Each strip reads either АБА or БАБ. Moves inside one strip do not affect any other strip, so each strip can be handled separately.\n- For АБА, use each of the two dominoes of the strip once: АБА → БВА → БАБ.\n- For БАБ, use each domino twice: БАБ → ВББ → АВБ → ААВ → АБА.\n\nAfter treating every strip, every A has become Б and every Б has become A. This takes finitely many moves.\n\nTherefore the inverted board can be obtained exactly when $3\\mid mn$.",
+      "answer": "Exactly when $3\\mid mn$, i.e. when $m$ or $n$ is divisible by $3$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference condition is that mn is divisible by 3. The student's answer states 3 | mn, which is the same condition. Since 3 is prime, this is equivalent to m or n being divisible by 3."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "Let there be $b$ boys. Then there are $3b$ girls, so the total number of children is $n=4b$.\n\nAt a round table with $n\\ge 3$ children there are exactly $n$ pairs of neighbours. Let $d$ be the number of mixed-gender neighbouring pairs. The condition says the number of same-gender pairs is $2d$. Hence $n = d + 2d = 3d$.\n\nSo $n$ is divisible by $3$ and, since $n=4b$, also by $4$. Therefore $n$ is divisible by $12$, which gives $n\\ge 12$.\n\nAn arrangement with $n=12$ exists (3 boys, 9 girls). Going around the table: B B G G G G B G G G G G.\n\n- Mixed pairs: (2,3), (6,7), (7,8) and (12,1), so $d=4$.\n- Same-gender pairs: one B–B pair plus $3+4$ G–G pairs, giving $8 = 2\\cdot 4$.\n\nThus the minimum number of children is $12$.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is \"12 дiтей\" (12 children), and the student answered 12. The values are the same, and the missing unit word does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "Нехай на дошці записано числа $n, n+1, \\dots, n+15$, де $n\\ge 1$. Позначимо добуток через $P$, а суму через $S$. Тоді $S = 16n+120 = 8(2n+15)$.\n\n1) Серед будь-яких 16 послідовних чисел є щонайменше три кратні 5 і вісім парних. Тому $5^3\\cdot 2^3 = 1000$ ділить $P$, тобто добуток завжди закінчується на 000. Отже, потрібно, щоб $1000 \\mid S$, тобто $125 \\mid 2n+15$. Це рівносильно $n \\equiv 55 \\pmod{125}$. Візьмемо $n=55$: числа $55, 56, \\dots, 70$ мають суму $S = 16\\cdot 55+120 = 1000$, а їхній добуток кратний 1000. Останні три цифри в обох результатах дорівнюють 000. Отже, відповідь: так.\n\n2) Серед 16 послідовних чисел вісім парних, чотири кратні 4, два кратні 8 і одне кратне 16. Тому $2^{15} \\mid P$, зокрема $P \\equiv 0 \\pmod{16}$. Водночас $S = 16(n+7)+8 \\equiv 8 \\pmod{16}$. Якби останні чотири цифри збігалися, то $10^4 \\mid P-S$, а отже й $16 \\mid P-S$. Але $P-S \\equiv -8 \\pmod{16}$, тобто різниця на 16 не ділиться. Це суперечність, тому таке неможливо.\n\nНаприклад, для чисел 55–70 добуток закінчується на 0000, а сума дорівнює 1000: останні три цифри збігаються, а останні чотири — ні.",
+      "answer": "1) Так, могло. Наприклад, для чисел 55, 56, …, 70 сума дорівнює 1000, а добуток закінчується на 000. 2) Ні, не могло.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say 1) yes, it could and 2) no, it could not. The student's extra example does not change the final answers."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "Encode each programmer by a binary string of length k: the i-th bit is 0 if in round i the programmer was in the first team, and 1 if in the second. Two programmers were in different teams in some round exactly when their strings differ.\n\nLower bound. All 2010 strings must be pairwise distinct. There are only 2^k binary strings of length k, so 2^k \\ge 2010. Since 2^{10}=1024<2010, we need k \\ge 11.\n\nConstruction with 11 rounds. The 2^{11}=2048 strings of length 11 split into 1024 pairs of complementary strings (s and the string obtained from s by flipping every bit). Choose any 1005 of these pairs (possible since 1005 \\le 1024) and assign the resulting 2010 distinct strings to the programmers. In round i, put programmers whose i-th bit is 0 into one team and those whose i-th bit is 1 into the other. In every coordinate, each complementary pair contributes exactly one 0 and one 1. Hence each team has exactly 1005 members in every round. Since all strings are distinct, any two programmers differ in some bit, so they were in different teams in that round.\n\nTherefore the minimum number of rounds is 11.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is \"11 раундів\" (11 rounds), and the student's answer is 11. Both give the same number, so they are equivalent."
+      }
+    }
+  ]
+}

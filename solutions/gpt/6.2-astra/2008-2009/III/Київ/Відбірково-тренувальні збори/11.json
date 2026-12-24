@@ -1,0 +1,75 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#1.2",
+      "solution": "Write \\(f(n)=2n+g(n)\\). The given equation becomes \\(2g(n)+g(g(n))=2g(n)+5n\\), so it suffices to arrange \\(g(g(n))=5n\\). Set \\(g(n)=-n\\) for \\(n\\ge 0\\) and \\(g(n)=-5n\\) for \\(n<0\\). Each nonzero input changes sign at every application, so applying \\(g\\) twice multiplies it by \\((-1)(-5)=5\\). Also \\(g(0)=0\\). Thus \\(f(n)=2n+g(n)=2|n|-n\\) works for every integer.",
+      "answer": "Yes: \\(f(n)=2|n|-n\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "For n > 0, the student's formula gives 2|n| - n = n, whereas the reference gives -n. Thus the functions differ."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.2",
+      "solution": "Let \\(s=x+y+z\\), \\(q=xy+yz+zx\\), and let \\(T\\) denote the sum of the three squares. By AM–GM, \\(s\\ge 3(xyz)^{1/3}\\ge 3\\) and \\(q\\ge 3(xyz)^{2/3}\\ge 3\\).\n\nFor the lower bound, Cauchy–Schwarz gives \\[T\\ge \\frac{(3+2s)^2}{3}\\ge 27.\\] For the upper bound, expanding and factoring yields \\[3s^2-T=(s-3)(s-1)+2(q-3)\\ge 0.\\]\nEquality in either bound requires \\(s=3\\). Then equality must hold in \\(s\\ge 3(xyz)^{1/3}\\ge 3\\), so \\(x=y=z=1\\). Conversely, this triple attains both bounds.",
+      "answer": "Equality in either bound occurs exactly at \\((x,y,z)=(1,1,1)\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same equality case: (x,y,z) = (1,1,1) means x = y = z = 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.3",
+      "solution": "If \\(3\\mid n\\), the table can be partitioned into disjoint \\(3\\times3\\) squares. Their sums are all negative, so the total is negative as well.\n\nConversely, let \\(n=3q+r\\) with \\(r\\in\\{1,2\\}\\). Fill every row with the first \\(n\\) terms of the repeating pattern \\((q+1,0,-q-2)\\). Every three consecutive terms sum to \\(-1\\), so every \\(3\\times3\\) square has sum \\(-3\\). Each row consists of \\(q\\) complete triples followed by \\(q+1\\) and possibly a zero. Its sum is therefore \\(-q+(q+1)=1\\), giving a positive table total of \\(n\\). This also covers \\(n=1,2\\), when the square condition is vacuous.",
+      "answer": "\\(\\{n\\in\\mathbb Z_{>0}:3\\nmid n\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "As written, the reference does not restrict n to positive integers. For example, -1 is not a multiple of 3 but is excluded from the student's set. The answers would match if n were understood to be positive."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.4",
+      "solution": "Fix a prime $p$ and put $u_n=v_p(a_n)$. Taking valuations gives $u_{n+2}=|u_{n+1}-u_n|$, so no later term exceeds $\\max(u_n,u_{n+1})$. Also, if $s=u_n$ and $t=u_{n+1}$, then $u_{n+3}=\\bigl||s-t|-t\\bigr|=s$ whenever $t=0$ or $t\\ge s$.\n\nFor odd $p$, we have $u_{560}\\in\\{0,1\\}$ since $560=2^4\\cdot5\\cdot7$. For either value of $s$, every nonnegative integer $t$ satisfies $t=0$ or $t\\ge s$. Thus $u_{560}$ repeats every three indices, giving $u_{1601}=u_{560}$ since $1601-560=3\\cdot347$.\n\nFor $p=2$, we have $u_{560}=4$ and $u_{1600}=6$. For $n=560,563,\\ldots,1598$, if $u_n=4$, the bound on later terms forces $u_{n+1}\\ge6$, so $u_{n+3}=4$. Induction gives $u_{1601}=4$. Hence $a_{1601}=a_{560}=560$.\n\nThe pair $(a_{1600},a_{1601})=(1600,560)$ is attainable: for any positive $X,Y$, the block $XY^2,Y,XY,X,Y$ obeys the recurrence. Thus the pair can be extended backward in blocks of three past index $0$, keeping $560$ at every third index back from $1601$, in particular at index $560$.\n\nNow the recurrence gives $(a_{1602},\\ldots,a_{1606})=(140,4,35,140,4)$. The pair $(140,4)$ repeats after three steps, so the sequence repeats thereafter with period three. Since $2007-1602=405$ is divisible by $3$, we obtain $a_{2007}=140$.",
+      "answer": "140",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives 140, exactly the value the reference assigns to the 2007th term."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#3.2",
+      "solution": "Set \\(x=\\frac{a-1}{a+1},\\ y=\\frac{b-1}{b+1},\\ z=\\frac{c-1}{c+1}\\), and let \\(D=(1+a)(1+b)(1+c)>0\\). Then \\(1+x^2=\\frac{2(1+a^2)}{(1+a)^2}\\), with analogous identities for \\(y,z\\). Also,\n\\[\\frac{4(1+abc)}{D}=\\frac{(1+x)(1+y)(1+z)+(1-x)(1-y)(1-z)}{2}=1+xy+yz+zx.\\]\nThus multiplying the original inequality by \\(8/D\\) gives the equivalent inequality\n\\[(1+x^2)(1+y^2)(1+z^2)\\ge 1+xy+yz+zx.\\]\nThe left side is at least \\(1+x^2+y^2+z^2\\), and this is at least the right side because\n\\[x^2+y^2+z^2-xy-yz-zx=\\tfrac12\\bigl((x-y)^2+(y-z)^2+(z-x)^2\\bigr)\\ge0.\\]\nEquality in the second bound requires \\(x=y=z\\), while equality in the first requires \\(x^2y^2=y^2z^2=z^2x^2=0\\). Both hold exactly when \\(x=y=z=0\\), that is, \\(a=b=c=1\\).",
+      "answer": "\\((a,b,c)=(1,1,1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The tuple (1,1,1) states exactly the reference equality condition a = b = c = 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.2",
+      "solution": "Let \\(c=f(0)\\). Setting \\(y=0\\) and \\(x=0\\), respectively, shows that whenever \\(f(t)\\ne0\\), we have \\(f(f(t))=t\\) and \\(f(c-t)=-t\\). If also \\(t\\ne0\\), then \\(f(c-t)\\ne0\\), so applying the second identity at \\(c-t\\) gives \\(f(t)=t-c\\).\n\nSuppose \\(f(a)\\ne0\\) for some \\(a\\ne0\\). Since \\(f(f(a))=a\\ne0\\), the rule just proved applies at both \\(a\\) and \\(f(a)\\). Thus \\(a=f(f(a))=f(a)-c=a-2c\\), so \\(c=0\\). Consequently \\(f(t)\\in\\{0,t\\}\\) for every \\(t\\), and \\(f(a)=a\\). If some \\(b\\ne0\\) had \\(f(b)=0\\), substituting \\((x,y)=(a,b)\\) would give \\(f(a+b)f(a-b)=a^2\\ne0\\). Both factors must equal their arguments, yielding \\(a^2=(a+b)(a-b)=a^2-b^2\\), a contradiction. Hence \\(f(t)=t\\) everywhere, which satisfies the equation by the difference of squares.\n\nOtherwise \\(f\\) vanishes away from \\(0\\), so the right-hand side is identically zero. If \\(c=0\\), the equation holds trivially. If \\(c\\ne0\\), a nonzero left-hand side would require both \\(x+y=0\\) and \\(f(x)=y\\), hence \\(f(x)=-x\\). This is impossible: at \\(x=0\\) we have \\(f(0)=c\\ne0\\), and elsewhere \\(f(x)=0\\ne-x\\). Thus every \\(c\\in\\mathbb R\\) works.",
+      "answer": "\\(f(x)=x\\quad\\text{or}\\quad f(x)=\\begin{cases}c,&x=0,\\\\0,&x\\ne0,\\end{cases}\\quad c\\in\\mathbb R.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give either the identity function or a function that is zero for every nonzero x and takes an arbitrary real value at x = 0. The parameters a and c differ only in name."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.3",
+      "solution": "For every \\(m\\), we have \\(1324+279m+5\\equiv 1329\\equiv 6\\pmod 9\\). Thus the expression is divisible by \\(3\\) but not by \\(9\\). If it equaled \\(n^k\\) for some \\(k\\ge 2\\), then \\(3\\mid n^k\\) would imply \\(3\\mid n\\), and hence \\(9\\mid n^k\\), a contradiction.",
+      "answer": "No such \\(k\\) exists.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that k = 3 is a solution, while the student states that no such k exists."
+      }
+    }
+  ]
+}

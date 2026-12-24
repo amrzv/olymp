@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "Якщо \\(k=1\\), рівняння стає лінійним: \\(5x+8=0\\), тож має єдиний корінь. Якщо \\(k\\ne1\\), воно є квадратним і має єдиний корінь тоді й лише тоді, коли дискримінант дорівнює нулю:\n\\[\n(k+4)^2-4(k-1)(k+7)=-3k^2-16k+44=0.\n\\]\nЗвідси \\(k=2\\) або \\(k=-\\frac{22}{3}\\).",
+      "answer": "\\(k\\in\\left\\{1,\\,2,\\,-\\frac{22}{3}\\right\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives 2m as a value, while the student gives 2. These are not generally equivalent; the other listed values agree."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "Для визначеності потрібно, щоб \\(x^2-x\\ge 0\\), тобто \\(x\\le 0\\) або \\(x\\ge 1\\). Оскільки квадратний корінь невід’ємний, добуток невід’ємний, коли \\(x^2-x=0\\) або \\(x^2-x-2\\ge 0\\). Перша умова дає \\(x=0,1\\), а друга, бо \\(x^2-x-2=(x-2)(x+1)\\), дає \\(x\\le -1\\) або \\(x\\ge 2\\).",
+      "answer": "\\((-\u0000\\infty,-1]\\cup\\{0,1\\}\\cup[2,+\\infty)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference includes every real number less than or equal to 1, while the student's answer omits numbers in (-1,0) and (0,1)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "Для дійсних чисел за нерівністю Коші—Буняковського маємо\n\\[\nx^2+y^2+z^2\\geq \\frac{(x+y+z)^2}{3}=3.\n\\]\nОскільки за умовою сума квадратів дорівнює 3, у нерівності настає рівність, а отже, \\(x=y=z\\). З умови \\(x+y+z=3\\) отримуємо \\(x=y=z=1\\).",
+      "answer": "\\((x,y,z)=(1,1,1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify x = 1, y = 1, and z = 1."
+      }
+    }
+  ]
+}

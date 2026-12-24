@@ -1,0 +1,35 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Digits must appear in nondecreasing order, and letters in nondecreasing alphabetical order. Equal symbols may not be at distance 1 or 2. Let the string split into alternating maximal blocks of digits (m blocks) and letters (n blocks), with |m-n|<=1. Let S_D be the number of same-digit adjacent pairs in the digit subsequence (each must be separated by a letter block of length >=2), and S_L the analogous number for letters. Then D = S_D + k_D with k_D<=10 distinct digits, and L = S_L + k_L with k_L<=33 distinct letters. Each such separating block has length >=2, which gives L >= n+S_D, so S_D <= L-n <= S_L+33-n. Also S_D <= m-1 <= n, so 2S_D <= S_L+33 <= 42, giving S_D<=21. Also D >= m+S_L gives m <= S_D+10-S_L, and with m-1>=S_D this gives S_L<=9. Hence D+L <= 31+42 = 73 (more precisely S_D+S_L+43 <= 73). Construction: take 22 digit blocks and 21 letter blocks in the pattern D L D ... D. Digits 0..9 with multiplicities (4,3,3,3,3,3,3,3,3,3) give 31 digits split into 22 blocks, nine of length 2 at the positions where the letter blocks must be separated. The 42 letters are sorted, with nine letters doubled, arranged as 21 pairs of distinct increasing letters, with the doubled letters straddling the pair boundaries at the positions matching the length-2 digit blocks. All constraints are then satisfied, giving a string of length 31+42 = 73.",
+      "answer": "73",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are 73, which are identical values."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Verification: if f(x)=2x, then the left side is f(x+f(y)) = 2(x+2y) = 2x+4y, and the right side is f(x+y)+f(y) = 2(x+y)+2y = 2x+4y, so the equation holds. Uniqueness (outline, not fully rigorous here): write the equation as f(x+f(y)) - f(x+y) = f(y) > 0, so f is strictly larger at x+f(y) than at x+y whenever f(y) > y. If f(y1)=f(y2) with y1<y2, the equation forces f(t+d)=f(t) for d=y2-y1 and all t>y1. Combining this periodicity with the shift relation f(t+c-y)=f(t)+c (where c=f(y)) gives a contradiction when (c-y)/d is rational, since a positive value would have to equal itself after a nontrivial integer combination of shifts. Ruling out the irrational case and the remaining steps need a more careful argument, which I have not fully written out. The conclusion, consistent with the known result for this problem, is that f is injective and eventually linear with f(x)=2x, the only solution with values in R+.",
+      "answer": "f(x) = 2x for all x > 0 (this is the only solution).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is f(x) = 2x with no domain restriction stated, while the student restricts to x > 0. Since the reference presumably refers to functions on all reals (or the same domain as the problem), the explicit domain 'for all x > 0' differs in meaning from the reference's unrestricted form, so the answers are not clearly equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#8",
+      "solution": "Setting m=n=... gives monotonicity: since f(f(n)) ≥ 1, the condition with (m+n, m) gives f(m+n) ≥ f(m), so f is nondecreasing. The identity f(n)=n satisfies the condition with f(2008)=2008. For the other values, take f_s(n)=max(1, n−s) with integer s ≥ 0. Check: if n ≤ s+1 then f(f(n))=1, so the condition reduces to f(m+n) ≥ f(m), true by monotonicity. If n > s+1 then f(f(n))=max(1, n−2s) =: h ≤ n. If m ≤ s, the right side is h ≤ n−s+... which is at most the left side max(1, m+n−s). If m > s, the right side is (m−s)+h−1 ≤ m−s+n−1 < m+n−s. So every f_s works. Then f_s(2008)=2008−s for 0 ≤ s ≤ 2007, which gives every value from 1 to 2008. The matching upper bound f(n) ≤ n for every admissible f (so that no value above 2008 occurs) is the step I did not fully prove here; it is the part of the argument that rules out values larger than 2008. Note that the constant function f≡1 also satisfies the condition and gives 1, consistent with the list.",
+      "answer": "f(2008) can take exactly the values 1, 2, ..., 2008 (i.e. any integer k with 1 ≤ k ≤ 2008).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the set {1, 2, ..., 2009}, while the student's answer is {1, 2, ..., 2008}. The sets differ: the student omits 2009, so the meanings are not the same."
+      }
+    }
+  ]
+}

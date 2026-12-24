@@ -1,0 +1,35 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#1",
+      "solution": "Нехай $x$ км — довжина всього шляху. Після того як турист пройшов $1$ км, решта шляху становила $x - 1$ км. Пройшовши половину цієї решти, він залишив до кінця шляху другу її половину, тобто $\\frac{1}{2}(x - 1)$ км. За умовою задачі до кінця залишилося $\\frac{1}{3}$ всього шляху та ще $1$ км, тобто $\\frac{1}{3}x + 1$ км. Складемо рівняння: $\\frac{1}{2}(x - 1) = \\frac{1}{3}x + 1$. Помножимо обидві частини на $6$: $3(x - 1) = 2x + 6$, звідки $3x - 3 = 2x + 6$, отже $x = 9$. Перевірка: якщо весь шлях становить $9$ км, то після $1$ км залишається $8$ км, половина решти дорівнює $4$ км, і до кінця залишається $4$ км; водночас $\\frac{1}{3} \\cdot 9 + 1 = 4$ км. Таким чином, довжина всього шляху дорівнює $9$ км.",
+      "answer": "9 км",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the exact same mathematical value and unit, 9 km (9 км). The reference answer expresses the result in a full sentence, while the student provides it concisely."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#2",
+      "solution": "Let $P$ be the common intersection point of the internal angle bisector from vertex $A$, the altitude from vertex $B$, and the perpendicular bisector of side $AB$, and let $\\alpha = \\angle BAC \\in (0^\\circ, 180^\\circ)$. First, $P$ cannot lie on the line $AB$: the perpendicular bisector of $AB$ intersects $AB$ only at its midpoint $M$, while the angle bisector of $\\angle A$ intersects $AB$ only at $A \\neq M$. Hence $\\triangle PAB$ is non-degenerate. Since $P$ lies on the perpendicular bisector of $AB$, we have $PA = PB$, so $\\triangle PAB$ is isosceles with base angles $\\angle PAB = \\angle PBA < 90^\\circ$. On the line containing the internal angle bisector of $\\angle A$, points on the open internal bisector ray satisfy $\\angle XAB = \\frac{\\alpha}{2} < 90^\\circ$, whereas points on the opposite open ray satisfy $\\angle XAB = 180^\\circ - \\frac{\\alpha}{2} > 90^\\circ$. Since $\\angle PAB < 90^\\circ$, $P$ must lie on the open internal bisector ray of $\\angle A$. In particular, $P$ lies on the same side of line $AB$ as vertex $C$, and $\\angle PBA = \\angle PAB = \\frac{\\alpha}{2}$. Now let $H$ be the foot of the altitude from $B$ to line $AC$, so $P$ lies on line $BH$. We consider three cases for $\\alpha$: (1) If $\\alpha = 90^\\circ$, then $BA \\perp AC$, so the altitude from $B$ is line $AB$, contradicting $P \\notin AB$. (2) If $\\alpha > 90^\\circ$, then $H$ must lie on the open ray opposite to ray $AC$ (since $\\angle AHB = 90^\\circ$ cannot coexist with $\\angle BAH \\ge 90^\\circ$). Thus $H$ and $C$ lie on opposite sides of line $AB$, and therefore $P$ and $H$ lie on opposite sides of line $AB$. Since $P, B, H$ are collinear with $B \\in AB$, point $B$ lies strictly between $P$ and $H$, so rays $BP$ and $BH$ are opposite and $\\angle PBA + \\angle HBA = 180^\\circ$. However, $\\angle PBA = \\frac{\\alpha}{2} < 90^\\circ$ and $\\angle HBA < 90^\\circ$ in right triangle $ABH$, so $\\angle PBA + \\angle HBA < 180^\\circ$, a contradiction. (3) If $\\alpha < 90^\\circ$, then $H$ lies on the open ray $AC$, so $H$ lies on the same side of line $AB$ as $C$ and hence as $P$. Since $P$ and $H$ lie on the same line through $B$ and on the same side of line $AB$, rays $BP$ and $BH$ coincide, yielding $\\angle HBA = \\angle PBA = \\frac{\\alpha}{2}$. On the other hand, in right triangle $ABH$, $\\angle HBA = 90^\\circ - \\alpha$. Equating the two gives $\\frac{\\alpha}{2} = 90^\\circ - \\alpha$, so $\\frac{3\\alpha}{2} = 90^\\circ$ and $\\alpha = 60^\\circ$. Such a triangle exists (for instance, in an equilateral triangle $ABC$, $\\angle A = 60^\\circ$ and all three lines intersect at its center). Therefore, $\\angle A = 60^\\circ$.",
+      "answer": "60^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same angle measure of 60 degrees (60^\\circ). Omitting the label '\\angle A =' and the LaTeX math delimiters in the student's answer is a notational and formatting difference rather than a mathematical discrepancy."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#3",
+      "solution": "To solve the equation $|2|x - 1| - 3| = 5$, we apply the definition of absolute value, which gives two cases: $2|x - 1| - 3 = 5$ or $2|x - 1| - 3 = -5$. In the first case, adding $3$ to both sides gives $2|x - 1| = 8$, so $|x - 1| = 4$. This yields $x - 1 = 4$ or $x - 1 = -4$, hence $x = 5$ or $x = -3$. In the second case, adding $3$ to both sides gives $2|x - 1| = -2$, so $|x - 1| = -1$, which has no solutions since the absolute value is always non-negative ($|x - 1| \\ge 0$). Checking both roots in the original equation confirms $|2|5 - 1| - 3| = |8 - 3| = 5$ and $|2|-3 - 1| - 3| = |8 - 3| = 5$. Therefore, the solutions are $x = -3$ and $x = 5$.",
+      "answer": "-3, 5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two numerical values, -3 and 5; omitting the root labels x_1 and x_2 is purely a notational difference."
+      }
+    }
+  ]
+}

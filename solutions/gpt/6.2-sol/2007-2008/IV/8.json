@@ -1,0 +1,85 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "Позначимо \\(a=x-y\\), \\(b=y-z\\), \\(c=z-x\\). Тоді \\(a+b+c=0\\), а оскільки \\(abc\\ne 0\\), маємо \\[\\frac{1}{ab}+\\frac{1}{bc}+\\frac{1}{ca}=\\frac{a+b+c}{abc}=0.\\] Тому при піднесенні заданої суми до квадрата попарні добутки в сумі дають нуль, і \\[\\frac{1}{a^2}+\\frac{1}{b^2}+\\frac{1}{c^2}=\\left(\\frac{1}{a}+\\frac{1}{b}+\\frac{1}{c}\\right)^2=\\frac{9}{4}.\\] Це значення досягається при \\((x,y,z)=(2,1,0)\\), бо \\(1+1-\\frac{1}{2}=\\frac{3}{2}\\).",
+      "answer": "\\(\\frac{9}{4}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the fraction 9/4; only the LaTeX delimiters differ."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "В обох випадках нулів бути не може: якщо нуль є, то через порядок цифр він стоїть на початку. Число першого виду однозначно визначається вибором п’яти різних цифр із \\(1,\\ldots,9\\), тому таких чисел \\(\\binom{9}{5}=126\\).\n\nЯкщо \\(1\\le a_1\\le\\cdots\\le a_5\\le5\\) — цифри числа другого виду, то \\(b_i=a_i+i-1\\) утворюють строго зростаючу послідовність від \\(b_1\\ge1\\) до \\(b_5\\le9\\). І навпаки, від цифр числа першого виду віднімаємо відповідно \\(0,1,2,3,4\\): послідовність стає неспадною, її перша цифра не менша за \\(1\\), а остання не більша за \\(5\\). Отже, ця відповідність є взаємно однозначною.",
+      "answer": "Порівну: по \\(126\\) чисел кожного виду.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference says only that the counts are equal. The student also claims that each count is 126, which does not follow from the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "Let \\(\\gamma=\\angle ACB\\) and \\(\\theta=\\angle BMA\\). Since \\(M\\) lies strictly between \\(B\\) and \\(C\\), the exterior angle theorem in \\(ACM\\) gives \\(\\theta=30^\\circ+\\gamma\\).\n\nThe distance from \\(B\\) to the line \\(AM\\) is \\(BH=BM\\sin\\theta=AC\\sin\\theta\\), even if \\(\\theta\\) is obtuse. By the sine rule in \\(ACM\\),\n\\[\\frac{CM}{AC}=\\frac{\\sin 30^\\circ}{\\sin(180^\\circ-\\theta)}=\\frac{1}{2\\sin\\theta}.\\]\nThus \\(BH=CM\\) implies \\(\\sin^2\\theta=\\tfrac12\\). Since \\(0^\\circ<\\theta<180^\\circ\\), we have \\(\\theta=45^\\circ\\) or \\(135^\\circ\\), giving \\(\\gamma=15^\\circ\\) or \\(105^\\circ\\).\n\nBoth values occur: for either \\(\\gamma\\), construct \\(ACM\\) with angles \\(30^\\circ\\) at \\(A\\) and \\(\\gamma\\) at \\(C\\), then extend \\(CM\\) past \\(M\\) to \\(B\\) so that \\(BM=AC\\). The same formulas give \\(BH=CM=AC/\\sqrt{2}\\).",
+      "answer": "\\(15^\\circ\\) or \\(105^\\circ\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 15° or 105°; the Ukrainian word «або» means “or.”"
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "Якщо $m=0$, ліва частина парна, а права непарна. Також $k\\ge1$, бо ліва частина більша за $1$.\n\nЯкщо $n=0$, то за модулем $3$ маємо $5^k\\equiv 2\\pmod{3}$, отже $k$ непарне. Якби $m\\ge2$, то за модулем $8$ мали б $5^k\\equiv1\\pmod{8}$, хоча $5^k\\equiv5\\pmod{8}$ для непарного $k$. Тому $m=1$ і $k=1$.\n\nНехай $n\\ge1$. За модулем $4$ дістаємо $3^n\\equiv1\\pmod{4}$, а за модулем $3$ — $5^k\\equiv1\\pmod{3}$. Отже, $n=2a$ і $k=2b$ для деяких додатних цілих $a,b$. Тоді\n$$(5^b-3^a)(5^b+3^a)=2^{2m}.$$\nОбидва множники — додатні парні степені двійки. Їхня різниця $2\\cdot3^a$ не ділиться на $4$, тому менший множник дорівнює $2$, а більший — $2^{2m-1}$. Звідси\n$$3^a=2^{2m-2}-1=(2^{m-1}-1)(2^{m-1}+1).$$\nОскільки $m\\ge2$, ці множники додатні й непарні. Вони відрізняються на $2$, тому взаємно прості. Їхній добуток є степенем трійки, отже менший множник дорівнює $1$. Тому $m=2$, звідки $3^a=3$ і $5^b=3^a+2=5$. Отже, $n=k=2$.\n\nОбидві трійки задовольняють рівняння: $1+4=5$ і $9+16=25$.",
+      "answer": "$(n,m,k)\\in\\{(0,1,1),(2,2,2)\\}$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the same two triples, (2, 2, 2) and (0, 1, 1). The order in which they are listed does not matter."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "Take $n=10k+2$ for $k=0,1,\\ldots,9$. Since $2008\\equiv 8\\pmod{100}$, we get $n+2008n^2\\equiv (10k+2)+8(10k+2)^2\\equiv 4+10(3+3k)\\pmod{100}$. Thus the units digit is always $4$, while the tens digit is the remainder of $3+3k$ modulo $10$. Since $3$ is coprime to $10$, these remainders run through all ten digits, so the tens digit is not uniquely determined.",
+      "answer": "$0,1,2,3,4,5,6,7,8,9$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives only 8, while the student's answer lists all ten integers from 0 to 9."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "1. Спочатку кількість камінців у кожній купці кратна \\(7\\). Додавання та взяття модуля різниці зберігають цю властивість. При усередненні \\(k\\) купок їхня сума \\(nk\\) також кратна \\(7\\). Оскільки \\(1\\le k\\le5\\), число \\(k\\) не ділиться на \\(7\\), тому \\(n\\) кратне \\(7\\). Отже, отримати купки по \\(2008\\) камінців неможливо, бо \\(2008\\) не кратне \\(7\\).\n\n2. Спочатку замінюємо \\(105\\) на \\(105-70=35\\), а потім \\(42\\) на \\(42-35=7\\). Маємо купки з \\(7,70,35,462,2009\\) камінцями, їхня сума дорівнює \\(2583\\). Не змінюючи купки із \\(7\\) камінцями, додаємо по \\(7\\) до іншої купки \\((5\\cdot2009-2583)/7=1066\\) разів. Тепер сума дорівнює \\(5\\cdot2009\\), тож усереднення всіх п’яти купок дає по \\(2009\\) камінців у кожній.",
+      "answer": "1. Ні.\n2. Так.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say no for item 1 ('Ні' matches 'не можна') and yes for item 2 ('Так' matches 'можна')."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "Reflect \\(A\\) across \\(BD\\) to \\(A'\\). Then \\(D\\) is the midpoint of \\(AA'\\), and \\(\\angle BAA'=\\angle BA'A=60^\\circ\\), so \\(ABA'\\) is equilateral.\n\nSince \\(AC\\) crosses \\(BD\\), the points \\(A'\\) and \\(C\\) lie on the same side of \\(BD\\). The equality \\(\\angle BA'D=\\angle BCD=60^\\circ\\) shows that \\(B,D,A',C\\) are concyclic. As \\(\\angle BDA'=90^\\circ\\), the center of this circle is the midpoint \\(M\\) of \\(BA'\\).\n\nRay \\(DB\\) lies inside \\(\\angle ADC\\), so \\(\\angle BDC=135^\\circ-90^\\circ=45^\\circ\\). Thus the central angle \\(\\angle BMC\\) is \\(90^\\circ\\), which puts \\(C\\) on the perpendicular bisector \\(AM\\) of \\(BA'\\). Therefore \\(O\\) is the intersection of the medians \\(AM\\) and \\(BD\\) of triangle \\(ABA'\\). The centroid divides \\(BD\\) in the ratio \\(BO:OD=2:1\\), so \\(DO:OB=1:2\\).",
+      "answer": "\\(1:2\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ratio 1:2 has the value 1 divided by 2, which is 1/2."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "Позначимо кольори числами \\(0\\) і \\(1\\). Є лише \\(2^4=16\\) різних рядків, а кожен квадратик має чотири рядки. Отже, квадратиків не може бути більше ніж \\(16/4=4\\).\n\nВізьмемо одиничну матрицю \\(I_4\\), матрицю \\(B=\\begin{pmatrix}0&0&0&0\\\\0&0&1&1\\\\0&1&0&1\\\\0&1&1&0\\end{pmatrix}\\) і ще дві матриці, отримані з них заміною \\(0\\) на \\(1\\) і \\(1\\) на \\(0\\).\n\nРядки \\(I_4\\) та її доповнення — це всі послідовності з однією та трьома одиницями відповідно. Рядки \\(B\\) — усі послідовності з парною кількістю одиниць, що починаються з \\(0\\). Заміна кольорів зберігає парність кількості одиниць, тому рядки доповнення \\(B\\) — усі такі послідовності, що починаються з \\(1\\). Отже, усі 16 рядків різні. Оскільки всі чотири матриці симетричні, їхні стовпчики збігаються з відповідними рядками й також попарно різні.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number 4."
+      }
+    }
+  ]
+}

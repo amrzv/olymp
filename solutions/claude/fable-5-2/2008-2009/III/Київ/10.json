@@ -1,0 +1,25 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#2",
+      "solution": "1) No. Counterexample: $a=c=2$, $b=d=4$. Then $ab=bc=cd=da=8=2^3$ are all cubes, but neither $2$ nor $4$ is a cube of a natural number. 2) Yes. Fix a prime $p$ and let $\\alpha,\\beta,\\gamma,\\delta,\\varepsilon$ be the exponents of $p$ in the prime factorizations of $a,b,c,d,e$. Since $ab,bc,cd,de,ea$ are cubes, the sums $\\alpha+\\beta$, $\\beta+\\gamma$, $\\gamma+\\delta$, $\\delta+\\varepsilon$, $\\varepsilon+\\alpha$ are all divisible by $3$. Hence $2\\alpha=(\\alpha+\\beta)-(\\beta+\\gamma)+(\\gamma+\\delta)-(\\delta+\\varepsilon)+(\\varepsilon+\\alpha)$ is divisible by $3$, and since $\\gcd(2,3)=1$, we get $3\\mid\\alpha$. The condition is cyclically symmetric, so likewise $3$ divides $\\beta,\\gamma,\\delta,\\varepsilon$. As this holds for every prime $p$, every prime enters each of $a,b,c,d,e$ with exponent divisible by $3$, i.e. each of the five numbers is a cube of a natural number. (Equivalently, $a^2=\\dfrac{(ab)(cd)(ea)}{(bc)(de)}$ is a cube of a rational number, which forces $a$ to be a cube.)",
+      "answer": "1) No (ні, не обов'язково). 2) Yes (так, обов'язково).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state: part 1 — no, not necessarily; part 2 — yes, necessarily. They agree in meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#3",
+      "solution": "Let O be the centre of the square. Since 2009 is odd, O is the centre of the central cell K. The central symmetry about O maps the grid onto itself, and no unit segment is mapped to itself (O is not the midpoint of any segment). So all segments split into pairs (e, e') of symmetric segments. If e and e' are both sides of one cell C, they are also both sides of the symmetric cell C'; two different cells share at most one side, so C = C' = K.\n\nStrategy of the second player: if after the first player's move some cell has three coloured sides, colour its fourth side and win; otherwise colour the segment e' symmetric to the segment e just coloured by the first player.\n\nInvariant: after every move of the second player (and at the start) the colouring is centrally symmetric and every cell has at most 2 coloured sides.\n\nProof by induction. Suppose the invariant holds before the first player colours e. By symmetry e' is uncoloured and e' ≠ e, so the reply e' is available. If after e some cell has 3 coloured sides, the second player wins at once. Otherwise every cell has at most 2 coloured sides after e. After e' is coloured the colouring is symmetric again. A cell that does not have e' as a side is unchanged, so it has at most 2 coloured sides. Let C have e' as a side.\n- If C ≠ K, then e is not a side of C. By symmetry, the number of coloured sides of C after e' equals the number of coloured sides of C' (which has side e) after e, and this is at most 2.\n- If C = K, then before e the number of coloured sides of K was even (its sides form two symmetric pairs) and at most 2. It could not be 2, since then after e the cell K would have 3 coloured sides, which was excluded. So it was 0 and is now 2.\nThus the invariant is preserved.\n\nConsequently, before each move of the first player no cell has three coloured sides, so the first player can never complete a cell and never wins. The game is finite (at most 2·2009·2010 moves) and must produce a winner, because once all segments are coloured every cell is completed. Therefore the second player wins.",
+      "answer": "The second player (the one who moves second) wins.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the player who moves second wins; the difference is only language."
+      }
+    }
+  ]
+}

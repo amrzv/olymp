@@ -1,0 +1,35 @@
+{
+  "model": "gemini-helium",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#1",
+      "solution": "Позначимо перше число через $x$, а друге — через $y$. За умовою задачі $5\\%$ від першого числа дорівнюють $15$, отже $0{,}05x = 15$, звідки $x = \\frac{15}{0{,}05} = \\frac{1500}{5} = 300$. Аналогічно, $8\\%$ від другого числа дорівнюють $16$, отже $0{,}08y = 16$, звідки $y = \\frac{16}{0{,}08} = \\frac{1600}{8} = 200$. Порівняємо знайдені числа: $300 > 200$, тому перше число більше за друге. Знайдемо різницю: $300 - 200 = 100$. Перевірка: $5\\%$ від $300$ становить $300 \\cdot 0{,}05 = 15$, а $8\\%$ від $200$ становить $200 \\cdot 0{,}08 = 16$. Отже, перше число більше за друге на $100$.",
+      "answer": "Перше число більше на 100",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer gives the exact values of both numbers (300 and 200) and concludes that the first is greater than the second. The student's answer only states that the first number is greater by 100. Although this is implied by 300 and 200, it omits both specific values and does not uniquely determine them. Judging purely on the answers themselves, they are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#2",
+      "solution": "Позначимо через $x$ (у км) відстань від станції $A$, на якій швидкий поїзд наздожене пасажирський (де пасажирський поїзд повинен пропустити швидкий, рухаючись із заданою швидкістю до моменту обгону). Оскільки пасажирський поїзд вирушив о $9$ годині ранку, а швидкий — об $11$ годині, пасажирський поїзд перебував у дорозі на $11 - 9 = 2$ години довше за швидкий. Час руху пасажирського поїзда до цієї точки становить $\\frac{x}{54}$ год, а швидкого — $\\frac{x}{72}$ год. Складемо рівняння: $\\frac{x}{54} - \\frac{x}{72} = 2$. Найменше спільне кратне чисел $54$ і $72$ дорівнює $216$. Помножимо обидві частини рівняння на $216$: $4x - 3x = 432$, звідки $x = 432$. Перевірка: за перші $2$ години пасажирський поїзд проїхав $54 \\cdot 2 = 108$ км. Різниця швидкостей поїздів дорівнює $72 - 54 = 18$ км/год, тому швидкий поїзд наздожене пасажирський через $108 : 18 = 6$ годин після свого відправлення (о $17$ годині). За цей час швидкий поїзд подолає $72 \\cdot 6 = 432$ км, а пасажирський за $2 + 6 = 8$ годин також подолає $54 \\cdot 8 = 432$ км. Отже, пасажирський поїзд повинен пропустити швидкий на відстані $432$ км від станції $A$.",
+      "answer": "432 км",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states the result as a full sentence containing problem context (that the passenger train must let the fast train pass at a distance of 432 km from station A), while the student gives only the concise numerical value and unit (432 km). Both match in value and unit with no conflicting information, so omitting the contextual sentence phrasing is non-substantive."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#4",
+      "solution": "Щоб розкласти всі горіхи, цукерки та пряники порівну без остачі в однакові подарунки, кількість подарунків має бути спільним дільником чисел $320$, $240$ і $200$. Отже, найбільша можлива кількість подарунків дорівнює їхньому найбільшому спільному дільнику НСД$(320, 240, 200)$. Розкладемо числа на прості множники: $320 = 2^6 \\cdot 5$, $240 = 2^4 \\cdot 3 \\cdot 5$, $200 = 2^3 \\cdot 5^2$. Спільними простими множниками є $2$ і $5$ з найменшими показниками степеня $3$ і $1$ відповідно, тому НСД$(320, 240, 200) = 2^3 \\cdot 5 = 8 \\cdot 5 = 40$. (Будь-який спільний дільник чисел $240$ і $200$ ділить їхню різницю $240 - 200 = 40$, тобто не перевищує $40$, а саме число $40$ ділить усі три числа.) Отже, найбільша кількість однакових подарунків становить $40$. Тоді в кожному подарунку буде: $240 : 40 = 6$ цукерок, $320 : 40 = 8$ горіхів і $200 : 40 = 5$ пряників. Перевірка: $40 \\cdot 6 = 240$, $40 \\cdot 8 = 320$, $40 \\cdot 5 = 200$.",
+      "answer": "40 подарунків; по 6 цукерок, 8 горіхів і 5 пряників",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the exact same mathematical result: 40 gifts, each containing 8 nuts (горіхів), 6 candies (цукерок), and 5 gingerbread cookies (пряників). The differences are merely phrasing, omission of the restated problem setup, and the order of items in the list."
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/10.md#1",
+      "solution": "Let f(x)=ax^2+4(a+1)x+4a+1 and g(x)=(4a+1)x^2+4(a+1)x+a. Both have the same quarter-discriminant: 4(a+1)^2-a(4a+1)=7a+4.\\n\\n1) a<-4/7. Then a<0, 4a+1<0 and 7a+4<0, so f(x)<0 and g(x)<0 for all x. Hence fg>0 everywhere, and every such a works.\\n\\n2) a=-4/7. Then f(x)=-\\frac17(2x-3)^2 and g(x)=-\\frac17(3x-2)^2. So fg=\\frac1{49}(2x-3)^2(3x-2)^2\\ge 0, and a=-4/7 works.\\n\\n3) a>-4/7. Here a+1\\ne 0, so neither f nor g is identically zero. The polynomial h=fg is non-negative on \\mathbb R only if every real root of h has even multiplicity.\\n- a=0: h=(4x+1)\\,x\\,(x+4) has simple roots, so h changes sign. Fails.\\n- a=-1/4: f=x(3-x/4) and g=3x-1/4, so h has the simple roots 0, 12 and 1/12. Fails.\\n- Otherwise f and g are genuine quadratics with positive discriminant, so each has two distinct simple real roots. Each root of f must also be a root of g, and vice versa, for its multiplicity in h to be even. Hence f and g have the same roots, i.e. g=\\lambda f. Comparing the x-coefficients 4(a+1)=\\lambda\\cdot 4(a+1) with a+1\\ne0 gives \\lambda=1. Then 4a+1=a, so a=-1/3, which indeed satisfies a>-4/7. For a=-1/3 we get f=g=-\\frac13(x^2-8x+1), so h=f^2\\ge0, and a=-1/3 works.\\n\\nTherefore the inequality holds for all real x exactly when a\\le -4/7 or a=-1/3.",
+      "answer": "a \\in \\left(-\\infty,\\,-\\frac{4}{7}\\right] \\cup \\left\\{-\\frac{1}{3}\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The two answers describe the identical set: (-∞, -4/7] together with the single point -1/3. They differ only in LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#2",
+      "solution": "Let $b=AC$, $c=AB$ and $\\angle A=\\alpha$.\n\n1. Show that $AP=AQ$. The line $BB_1$ is perpendicular to $AC$ at $B_1$. So in the right triangle $APC$ (right angle at $P$), $B_1$ is the foot of the altitude from $P$ to the hypotenuse $AC$. The leg–projection relation gives $AP^2=AB_1\\cdot AC=(c\\cos\\alpha)\\,b$. In the same way, in the right triangle $AQB$, $C_1$ is the foot of the altitude from $Q$, so $AQ^2=AC_1\\cdot AB=(b\\cos\\alpha)\\,c$. Hence $AP=AQ=d$ with $d^2=bc\\cos\\alpha$. Also $d<b$ and $d<c$, because $d$ is a leg of right triangles whose hypotenuses are $b$ and $c$.\n\n2. Write the two inradii. A right triangle with legs $x,y$ and hypotenuse $z$ has inradius $\\frac{x+y-z}{2}$. Triangle $APC$ has legs $d$ and $\\sqrt{b^2-d^2}$ and hypotenuse $b$. Triangle $AQB$ has legs $d$ and $\\sqrt{c^2-d^2}$ and hypotenuse $c$. Therefore\n$r_1=\\frac{d+\\sqrt{b^2-d^2}-b}{2}$ and $r_2=\\frac{d+\\sqrt{c^2-d^2}-c}{2}$.\n\n3. Use the condition $r_1=r_2$. It is equivalent to $g(b)=g(c)$, where\n$g(x)=x-\\sqrt{x^2-d^2}=\\frac{d^2}{x+\\sqrt{x^2-d^2}}$ for $x\\ge d$.\nThe denominator strictly increases with $x$, so $g$ is strictly decreasing and therefore injective. Hence $b=c$, i.e. $AB=AC$.\n\nSo the triangle $ABC$ is necessarily isosceles, with $AB=AC$.",
+      "answer": "Yes, it must be isosceles: $AB=AC$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says triangle ABC is isosceles (\"рівнобедрений\"), and the student says it must be isosceles. Specifying AB=AC is consistent with the usual setup and adds no contradiction, so the answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#3",
+      "solution": "Place coordinates so that the nodes are $(x,y)$ with $0\\le x,y\\le n$. The game is finite, since the polygons are disjoint and each has area 1, so there are at most $n^2$ moves. It therefore suffices to give the first player a strategy that always leaves him a legal move.\n\n**Case 1: $n=2a+1$ is odd.** The first move is the parallelogram $P$ with vertices $(a,0),(a+1,n-1),(a+1,n),(a,1)$.\n- Its area is $|\\det((1,n-1),(0,1))|=1$.\n- Its centre, the midpoint of $(a,0)$ and $(a+1,n)$, is $(n/2,n/2)$, the centre of the board, so $P$ is centrally symmetric about that point.\n- $P$ touches the bottom side at $(a,0)$ and the top side at $(a+1,n)$. Hence the board minus $P$ falls into exactly two parts: one containing the left side and one containing the right side.\n- The central symmetry $\\sigma(x,y)=(n-x,n-y)$ maps nodes to nodes, fixes $P$, and swaps the two parts.\n\nEvery later polygon is connected and avoids $P$, so it lies entirely in one part. When the second player draws $X$, the first player draws $\\sigma(X)$. This is legal:\n- it is a unit-area polygon with vertices at nodes;\n- it avoids $P=\\sigma(P)$;\n- it lies in the other part, so it avoids $X$;\n- before $X$ the set of drawn polygons other than $P$ was $\\sigma$-symmetric and $X$ avoided it, so $\\sigma(X)$ avoids it too.\n\n**Case 2: $n=2c$ is even.** The first move is the non-convex quadrilateral (an arrowhead) $P=ARCD$ with $A(c-1,0)$, $R(c,n-1)$, $C(c+1,0)$, $D(c,n)$.\n- Its area is $S_{ACD}-S_{ARC}=n-(n-1)=1$. All four edges are primitive vectors and there are no interior nodes, so this is a valid unit polygon.\n- $P$ is symmetric with respect to the line $x=c$.\n- The notch $ARC$ is enclosed by the edges $AR$, $RC$ of $P$ and by the side $AC$, which lies on the edge of the board. The only nodes in the notch are $(c,j)$, which are collinear. So no polygon can be drawn inside the notch.\n- The triangle $ACD$ (that is, $P$ together with its notch) runs from the bottom side to the top side. Therefore every later polygon lies entirely to the left or entirely to the right of it.\n\nWhen the second player draws $X$, the first player draws its mirror image in the line $x=c$. By exactly the same argument as in Case 1, this move is always legal.\n\nIn both cases the first player always has an answer, so the second player is the one who eventually cannot move.",
+      "answer": "The first player wins for every $n$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer \"виграє перший гравець\" means \"the first player wins\". The student says the first player wins for every n, which states the same result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#4",
+      "solution": "Let $P(x,y)$ denote the equation. \\n\\n**Verification.** For $f(x)=x^2$ the equation holds, because $(x+y)^2+(xy-1)^2=x^2y^2+x^2+y^2+1=(x^2+1)(y^2+1)$.\\n\\n**Common steps (valid for $X=\\mathbb{Z}$ and $X=\\mathbb{Q}$).**\\n\\n$P(x,0)$ expands to $f(x)+f(-1)=f(x)f(0)+f(x)+f(0)+1$, so $f(x)f(0)=f(-1)-f(0)-1$ for all $x$. If $f(0)\\ne0$, then $f\\equiv c$ is constant. Then $2c=(c+1)^2$, i.e. $c^2+1=0$, which has no real solution. Hence $f(0)=0$ and $f(-1)=1$.\\n\\n- $P(-1,-1)$ gives $f(-2)+f(0)=4$, so $f(-2)=4$.\\n- $P(1,-1)$ gives $f(0)+f(-2)=2(f(1)+1)$, so $f(1)=1$.\\n- $P(x,1)$ gives $f(x+1)+f(x-1)=2f(x)+2$. Call this (*).\\n\\n**Case 1: $X=\\mathbb{Z}$.** Relation (*) together with $f(0)=0$ and $f(1)=1$ determines $f(n)$ for all integers $n$, by induction both upward and downward. The function $n^2$ satisfies (*) and these initial values, so $f(n)=n^2$. It was verified above.\\n\\n**Case 2: $X=\\mathbb{Q}$.** The steps above apply, so $f(n)=n^2$ for every $n\\in\\mathbb{Z}$.\\n\\n- $P(x,-1)$ gives $f(x-1)+f(-x-1)=2f(x)+2$. Comparing with (*) yields $f(x+1)=f(-x-1)$, so $f$ is even.\\n- Put $g(x)=f(x)-x^2$. By the identity above, $g(x+y)+g(xy-1)=(x^2+1)g(y)+(y^2+1)g(x)+g(x)g(y)$.\\n- $g$ is even, $g(n)=0$ for $n\\in\\mathbb{Z}$, and (*) becomes $g(x+1)+g(x-1)=2g(x)$.\\n- Hence for fixed $x$ the sequence $k\\mapsto g(x+k)$, $k\\in\\mathbb{Z}$, is arithmetic, so $g(x+n)+g(x-n)=2g(x)$ for all $n\\in\\mathbb{Z}$.\\n\\nSet $y=n$ and $y=-n$ (with $n\\in\\mathbb{Z}$, so $g(\\pm n)=0$):\\n- $g(x+n)+g(nx-1)=(n^2+1)g(x)$;\\n- $g(x-n)+g(nx+1)=(n^2+1)g(x)$, using $g(-nx-1)=g(nx+1)$.\\n\\nAdd these, using $g(x+n)+g(x-n)=2g(x)$ and $g(nx-1)+g(nx+1)=2g(nx)$. This gives $2g(x)+2g(nx)=2(n^2+1)g(x)$, so $g(nx)=n^2g(x)$.\\n\\nFor $x=p/q$ with $q\\in\\mathbb{N}$, take $n=q$: $0=g(p)=q^2g(p/q)$. Thus $g\\equiv0$ on $\\mathbb{Q}$, i.e. $f(x)=x^2$.\\n\\nIn both cases the unique solution is $f(x)=x^2$.",
+      "answer": "1) $X=\\mathbb{Z}$: only $f(x)=x^2$; 2) $X=\\mathbb{Q}$: only $f(x)=x^2$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify f(x)=x^2 as the unique solution. The student states this separately for the domains Z and Q, which agrees with the reference."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#5",
+      "solution": "The expression is defined only for $x\\neq 0$. Put $t=\\dfrac{x}{x^2+1}$, so $\\dfrac{x^2+1}{x}=\\dfrac1t$.\n\nBecause $x^2+1\\ge 2|x|$, we get $0<|t|\\le \\tfrac12$. The sign of $t$ equals the sign of $x$.\n\nThe inequality becomes\n$$\\sin t+\\frac{\\cos t}{t}\\ge 0 \\iff \\frac{t\\sin t+\\cos t}{t}\\ge 0.$$\n\nFor $0<|t|\\le\\tfrac12<\\tfrac{\\pi}{2}$:\n- $\\cos t>0$;\n- $t$ and $\\sin t$ have the same sign, so $t\\sin t>0$.\n\nHence the numerator $t\\sin t+\\cos t$ is strictly positive. The inequality therefore holds exactly when $t>0$, which means $x>0$.\n\nDirect check:\n- For $x>0$, both terms $\\sin t$ and $\\tfrac{1}{t}\\cos t$ are positive, so the sum is positive.\n- For $x<0$, both terms are negative, so the sum is negative.\n\nAnswer: $x\\in(0,+\\infty)$.",
+      "answer": "$x\\in(0,+\\infty)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The inequality $x > 0$ and the interval $x \\in (0,+\\infty)$ describe the same set, so the two answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#6",
+      "solution": "Treat cities as vertices and roads as directed arcs. The condition says: after deleting any two vertices, the remaining 667 vertices still form a strongly connected digraph.\n\nLower bound. Take any city A and let N(A) be the set of cities reachable from A by a single road. Suppose |N(A)| ≤ 2. Hold the carnival in two cities (other than A) that together contain all of N(A). Then no open road leaves A. But there are 666 other open cities that A must be able to reach, which is a contradiction. Hence every city has at least 3 outgoing roads. Each road leaves exactly one city, so the number of roads is at least 3·669 = 2007.\n\nConstruction. Number the cities 0, 1, …, 668 around a circle. For each i, build roads i→i+1, i→i+2 and i→i+3 (indices taken mod 669). These are 3·669 = 2007 distinct roads.\n\nSuppose any two cities are closed. List the remaining 667 cities in cyclic order. Between two consecutive remaining cities there are at most 2 closed cities. So the next remaining city is 1, 2 or 3 steps ahead, and a road leads to it. Therefore the remaining cities lie on a directed cycle, and one can travel from any of them to any other.\n\nThus the minimum number of roads is 2007.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are exactly 2007, so they are identical."
+      }
+    }
+  ],
+  "model_date": "2026-09-22"
+}

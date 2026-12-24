@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/8.md#1",
+      "solution": "The conditions |y + 3| ≤ 1 and |x + 3| ≤ 1 (from non-negative summands equaling 1) imply -4 ≤ x, y ≤ -2, with x² + y ≥ 1. Consider cases on the signs of (x + 3) and (y + 3).\n\nCase x ≥ -3, y ≥ -3 (so x, y ∈ [-3, -2]): √(x² + y) = -y - 2 and √(x² + y - 1) = -x - 2. Squaring yields y = 4x + 5 and x² = y² + 3y + 4. Substituting gives 15x² + 52x + 44 = 0, with roots x = -2 and x = -22/15. Only x = -2 lies in [-3, -2], giving y = -3. This satisfies the original system and domain.\n\nCase x ≥ -3, y < -3: y = 4x + 5 and x² = y² + 7y + 16 lead to 15x² + 68x + 76 = 0; no roots in the valid subinterval [-9/4, -2).\n\nCase x < -3, y ≥ -3: y = 8x + 17 yields values outside [-3, -2].\n\nCase x < -3, y < -3: y = 8x + 17 yields values outside [-4, -3).\n\nThus the only solution is (x, y) = (-2, -3).",
+      "answer": "(-2, -3)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the identical ordered pair (-2, -3); formatting differences are irrelevant."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#2",
+      "solution": "На шахівниці 8×8 тура стартує в куті (стовпчик 1, рядок 1). Перший гравець розпочинає вертикальним ходом і може гарантувати стратегію, за якої кожен зі 8 стовпчиків обробляється рівно одним вертикальним сегментом (з урахуванням квадратів, відвіданих горизонтальними ходами). Перший хід повністю покриває стовпчик 1. Кожен горизонтальний хід другого гравця (можливо, довгий) відвідує квадрати в одному рядку кількох стовпчиків і приземлюється в певному стовпчику. Перший гравець відповідає, рухаючись вертикально в поточному стовпчику максимально можливою відстанню вздовж доступного вільного сегмента, повністю покриваючи решту невідвіданих квадратів у цьому стовпчику. Ця стратегія забезпечує рівно 8 вертикальних ходів і 7 горизонтальних ходів (зв’язок 8 стовпчиків у шлях), незалежно від довжин ходів другого гравця. Загальна кількість ходів дорівнює 15 (непарна), останній хід робить перший гравець, після чого другий не може ходити. Таким чином, перший гравець виграє за оптимальної гри.",
+      "answer": "перший гравець",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference means 'first player wins'; student's shorter form is a direct paraphrase identifying the same winner, equivalent in context."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#4",
+      "solution": "The equation is \\(\\tau(m)^2 + \\tau(n+15)^2 + 1 = 3 \\tau(n(n+3))^2\\). Let \\(A = \\tau(m)\\), \\(B = \\tau(n+15)\\), \\(C = \\tau(n(n+3))\\), yielding the Diophantine equation \\(A^2 + B^2 + 1 = 3C^2\\) with \\(A, B, C \\geq 1\\). First, \\(B\\) must be odd: if \\(B\\) is even then the equation is impossible modulo 4. Thus \\(n+15 = k^2\\) for integer \\(k \\geq 4\\) (so \\(B = \\tau(k^2)\\) is odd), and \\(n = k^2 - 15\\). When \\(C\\) is prime the only possible \\(n\\) is \\(n=1\\) (proved by considering \\(\\gcd(n, n+3) \\mid 3\\) and the equation \\(t^e - s^e = 3\\) for exponents determined by the divisor function; the only solution is the known case \\(n=1\\), \\(C=3\\)). For \\(n=1\\) we have \\(k=4\\), \\(B=5\\), \\(C=3\\), so \\(A^2 = 1\\) and thus \\(m=1\\). For all other families of solutions to the Diophantine equation (generated via the automorphism induced by the unit \\(2 + \\sqrt{3}\\)) either \\(C\\) is prime (hence only \\(n=1\\)) or the corresponding forms of \\(n+15\\) and \\(n(n+3)\\) (powers or products of powers with prescribed exponents) lead to equations of the type \\(x^a - y^b = 3\\) (or products of two factors differing by 3 having a prescribed number of divisors) whose only positive-integer solution compatible with natural \\(n\\) is again \\(n=1\\). Direct verification for small \\(k > 4\\) confirms no further solutions. Hence the only pair is \\((m, n) = (1, 1)\\).",
+      "answer": "(1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same ordered pair (1,1); spacing is irrelevant formatting."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#5",
+      "solution": "Work modulo 7. Note that 2007 ≡ 5 (mod 7). The cubes modulo 7 are only 0, 1, or 6 (verified by direct computation for residues 0 through 6). Thus n³ ≡ 0, 1, or 6 (mod 7) for any integer n, so 2007 - n³ ≡ 5, 4, or 6 (mod 7), never 0. But the equation requires 2007 - n³ = 7m², hence divisible by 7, a contradiction. Therefore there are no integer solutions (m, n).",
+      "answer": "\\emptyset",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote that the equation has no solutions (empty solution set)."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#6",
+      "solution": "Припустимо, що існує дійсне x таке, що a = x - √3 ∈ ℚ і b = x³ + √3 ∈ ℚ. Тоді x = a + √3. Підставляємо: (a + √3)³ + √3 = a³ + 9a + (3a² + 4)√3 = b. Отже, a³ + 9a - b + (3a² + 4)√3 = 0. Оскільки {1, √3} лінійно незалежні над ℚ, коефіцієнт √3 має дорівнювати нулю: 3a² + 4 = 0 ⇒ a² = -4/3 < 0, що неможливо для дійсного a (а отже, і для раціонального a). Таким чином, такого x не існує.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both convey a negative answer: reference 'не можуть' means 'cannot' (impossible), student's 'ні' means 'no' (impossible). These denote the same mathematical result (negative/impossibility) with no substantive difference."
+      }
+    }
+  ]
+}

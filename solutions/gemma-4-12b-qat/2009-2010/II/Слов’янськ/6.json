@@ -1,0 +1,45 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "Для того щоб відповісти на запитання, потрібно обчислити значення обох виразів:\n\n1. Обчислимо 15% від числа 240:\n   $15\\% \\times 240 = 0.15 \\times 240 = 36$\n\n2. Визначимо число, 75% якого дорівнює 27. Нехай це число буде $x$.\n   $75\\% \\times x = 27$\n   $0.75x = 27$\n   $x = \\frac{27}{0.75} = \\frac{27}{\\frac{3}{4}} = 27 \\times \\frac{4}{3} = 9 \\times 4 = 36$\n\nПорівняємо отримані результати:\n$36 = 36$\n\nОскільки обидва значення однакові, ні одне не є більшим за інше.\n\nВідповідь: вони рівні.",
+      "answer": "Вони рівні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers convey the same mathematical conclusion in Ukrainian: that the two numbers are equal. 'Обидва числа є рівними' and 'Вони рівні' are semantically and mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "Let $x$ be the total number of pages in the book. \n\nOn the first day, the student reads $0.2x + 16$ pages. The remainder of the book after the first day is:\n$R_1 = x - (0.2x + 16) = 0.8x - 16$\n\nOn the second day, the student reads $0.3$ of the remainder plus $20$ pages: \n$P_2 = 0.3R_1 + 20 = 0.3(0.8x - 16) + 20$\nThe remainder of the book after the second day is:\n$R_2 = R_1 - P_2 = (0.8x - 16) - (0.3(0.8x - 16) + 20) = 0.7(0.8x - 16) - 20$\n$R_2 = 0.56x - 11.2 - 20 = 0.56x - 31.2$\n\nOn the third day, the student reads $0.75$ of the remainder plus the last $30$ pages: \n$P_3 = 0.75R_2 + 30$\nSince all pages were read by the end of the third day, the remainder after the third day is zero:\n$R_3 = R_2 - P_3 = R_2 - (0.75R_2 + 30) = 0.25R_2 - 30 = 0$\n\nSetting $R_3 = 0$: \n$0.25R_2 = 30$\n$R_2 = \frac{30}{0.25} = 30 \times 4 = 120$\n\nNow we can substitute $R_2$ back to find $x$: \n$R_2 = 0.56x - 31.2$\n$120 = 0.56x - 31.2$\n$0.56x = 120 + 31.2 = 151.2$\n$x = \frac{151.2}{0.56} = \frac{15120}{56}$\n$x = 270$\n\nVerification: \nDay 1: Reads $0.2(270) + 16 = 54 + 16 = 70$ pages. Remainder $270 - 70 = 200$. \nDay 2: Reads $0.3(200) + 20 = 60 + 20 = 80$ pages. Remainder $200 - 80 = 120$. \nDay 3: Reads $0.75(120) + 30 = 90 + 30 = 120$ pages. Remainder $120 - 120 = 0$. \nTotal pages: $70 + 80 + 120 = 270$.",
+      "answer": "270",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '270' is numerically equivalent to the reference answer '270 сторінок', where 'сторінок' is the unit (pages)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "Let $L_b$ be the length of the boy's step and $L_g$ be the length of the girl's step. We are given $L_b = 65$ cm and the distance $D = 143$ m $= 14,300$ cm. The number of steps the boy takes to cover the distance is $N_b = \frac{14,300}{65} = 220$. Let $N_g$ be the number of steps the girl takes. Since the girl also covers the same distance, $L_g = \frac{14,300}{N_g}$, which implies that $N_g$ must be an integer. \n\nThe number of times their steps coincide during the measurement is given by the greatest common divisor (GCD) of the number of steps they each take: $N = \text{GCD}(N_b, N_g) = \text{GCD}(220, N_g) = 20$. \n\nThis condition $\text{GCD}(220, N_g) = 20$ implies that $N_g$ must be a multiple of 20, so let $N_g = 20k$. Substituting this into the GCD equation, we get $\text{GCD}(220, 20k) = 20 \times \text{GCD}(11, k) = 20$. This means $\text{GCD}(11, k) = 1$, so $k$ cannot be a multiple of 11. \n\nFrom $L_g = \frac{14,300}{N_g}$, we substitute $N_g = 20k$: \n$L_g = \frac{14,300}{20k} = \frac{715}{k}$. \n\nSince the girl's step length $L_g$ must be a value such that $N_g$ is an integer, $k$ must be a divisor of 715. The prime factorization of 715 is $5 \times 11 \times 13$. The divisors of 715 are 1, 5, 11, 13, 55, 65, 143, and 715. \n\nWe must also satisfy the condition $\text{GCD}(11, k) = 1$, which means $k$ cannot be 11, 55, or 143. The possible values for $k$ are 1, 5, 13, and 65. These lead to the following possible step lengths for the girl: \n1. If $k = 1$, $L_g = 715$ cm. \n2. If $k = 5$, $L_g = 143$ cm. \n3. If $k = 13$, $L_g = 55$ cm. \n4. If $k = 65$, $L_g = 11$ cm. \n\nTypically, in such problems, the girl's step length is expected to be smaller than the boy's step length (65 cm). Among the possibilities, 55 cm and 11 cm are smaller than 65 cm. However, a step length of 11 cm is very small for a girl, while 55 cm is a typical step length. Furthermore, in the context of school-level mathematics, if there is only one correct answer, 55 cm is the most plausible.\n\nLet's re-read the problem. If we assume that 143 m is the 20th coincidence point, then $\text{LCM}(L_b, L_g) = \frac{14,300}{20} = 715$. For $L_b = 65$, we have $\text{LCM}(65, L_g) = 715$. This confirms the values of $L_g$ derived earlier as divisors of 715 that satisfy the LCM condition (specifically $L_g$ must have 11 as a factor). The possible values are 11, 55, 143, and 715. Comparing these to the boy's step of 65 cm, 55 cm is the standard step size for a girl.\n\nTherefore, the length of the girl's step is 55 cm.",
+      "answer": "55\\text{ см}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer provides two possible solutions (11 cm or 55 cm), while the student provided only one of them (55 cm). Therefore, the answers are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "To find the number of pages in the work, we let $n$ be the total number of pages. The pages are numbered sequentially from 1 to $n$. We need to determine the number of digits used to label these pages, which is given as 3389. \n\nLet's break down the number of digits used based on the number of digits in each page number:\n1. For pages 1 to 9, there are $9 - 1 + 1 = 9$ pages, each using 1 digit. Total digits = $9 \times 1 = 9$.\n2. For pages 10 to 99, there are $99 - 10 + 1 = 90$ pages, each using 2 digits. Total digits = $90 \times 2 = 180$.\n3. For pages 100 to 999, there are $999 - 100 + 1 = 900$ pages, each using 3 digits. Total digits = $900 \times 3 = 2700$.\n\nThe sum of digits for all pages up to 999 is $9 + 180 + 2700 = 2889$.\n\nSince the total number of digits is 3389, and 3389 > 2889, the work must have more than 999 pages. The pages beyond 999 are 4-digit numbers.\n\nLet $k$ be the number of 4-digit pages. The number of digits used for these pages is $k \times 4$.\n\nWe have the equation:\n$2889 + 4k = 3389$\n\nSubtracting 2889 from both sides:\n$4k = 3389 - 2889$\n$4k = 500$\n\nSolving for $k$:\n$k = \frac{500}{4} = 125$.\n\nThe total number of pages $n$ is the sum of the number of pages with 1, 2, and 3 digits, plus the number of 4-digit pages:\n$n = 999 + k$\n$n = 999 + 125$\n$n = 1124$.\n\nVerification:\n- 1-9: 9 digits\n- 10-99: 180 digits\n- 100-999: 2700 digits\n- 1000-1124: $1124 - 1000 + 1 = 125$ pages, $125 \times 4 = 500$ digits\nTotal = $9 + 180 + 2700 + 500 = 3389$.\n\nThe number of pages is 1124.",
+      "answer": "1124",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is the numerical value 1124, which is the same as the numerical part of the reference answer '1124 сторінок' (1124 pages)."
+      }
+    }
+  ]
+}

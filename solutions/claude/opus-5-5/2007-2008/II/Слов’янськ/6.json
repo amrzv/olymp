@@ -1,0 +1,35 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#1",
+      "solution": "Відстань рахуємо від першого дерева. Сліди батька лежать на відстанях, кратних 70 см, а сліди сина — на відстанях, кратних 56 см. Отже, сліди збігаються в точках, відстань до яких є спільним кратним чисел 70 і 56, тобто кратна їхньому НСК.\n\nМаємо 70 = 2·5·7 і 56 = 2^3·7. Тоді НСК(70, 56) = 2^3·5·7 = 280 см.\n\nЗначить, сліди збігаються на відстанях 280, 560, 840, … см від першого дерева. Саму точку старту не рахуємо, бо там слідів немає.\n\nВідстань вимірювали кроками, тому вважаємо, що кожен уклав її цілим числом кроків. Тоді вона кратна і 70, і 56, тобто кратна 280. Отже, останній збіг слідів припадає на друге дерево.\n\nДесять збігів — це точки 280·1, 280·2, …, 280·10. Звідси відстань між деревами дорівнює 10·280 = 2800 см = 28 м.\n\nПеревірка: батько робить 2800 : 70 = 40 кроків, син — 2800 : 56 = 50 кроків.",
+      "answer": "28 м",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 2520 cm, which equals 25.2 m. The student's answer of 28 m equals 2800 cm, so the two values differ."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#2",
+      "solution": "Маса солі в початковій рідині: $0{,}4 \\cdot 600 = 240$ г. При додаванні води маса солі не змінюється.\n\nНехай треба додати $x$ г води. Тоді маса нового розчину дорівнює $600 + x$ г, а сіль має становити 12% від неї:\n$$0{,}12\\,(600 + x) = 240 \\;\\Rightarrow\\; 600 + x = 2000 \\;\\Rightarrow\\; x = 1400.$$\n\nПеревірка: $240 / 2000 = 0{,}12$, тобто 12%.\n\nОтже, треба додати 1400 г (1,4 кг) води.",
+      "answer": "1400 г",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 1400 grams; the reference just adds 'of water' in Ukrainian, which is the same quantity."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#4",
+      "solution": "Write the first few steps. Each step replaces the number by (product of its digits) + 12.\n\n- 23 → 2·3+12 = 18 (after 1 minute)\n- 18 → 1·8+12 = 20 (after 2 minutes)\n- 20 → 2·0+12 = 12 (after 3 minutes)\n- 12 → 1·2+12 = 14 (after 4 minutes)\n- 14 → 1·4+12 = 16 (after 5 minutes)\n- 16 → 1·6+12 = 18 (after 6 minutes)\n\nThe number 18 appears again, so from minute 1 onward the values repeat with period 5: 18, 20, 12, 14, 16, 18, ...\n\nHence 16 is on the board after 5, 10, 15, ... minutes, that is, after every multiple of 5 minutes. Since 60 = 5·12, after one hour the board shows 16.",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 16, so they are identical."
+      }
+    }
+  ]
+}

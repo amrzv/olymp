@@ -1,0 +1,65 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "Let the number be N = \\overline{abcd} and its reversal M = \\overline{dcba} (both four-digit, so a, d \\ne 0).\n\nUpper bound. N and M have the same digit sum, so N \\equiv M \\pmod 9 and |N-M| is divisible by 9. Also |N-M| < 10000, so it has at most four digits. For it to contain four digits 5 it would have to equal 5555, but 5555 has digit sum 20 and is not divisible by 9. Hence |N-M| contains at most three digits 5.\n\nExample. N = 6401, M = 1046: 6401 - 1046 = 5355, which contains three digits 5.\n\nTherefore the maximum number of digits 5 is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states the maximum is three digits 5 (with an example); the student's answer is 3, which is the same result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "Let $a=x+1$, $b=x-1$, so $a-b=2$. The left-hand side equals\n$$a^5+a^4b+a^3b^2+a^2b^3+ab^4+b^5=\\frac{a^6-b^6}{a-b}=\\frac{a^6-b^6}{2}.$$\nNow $a^6-b^6=(a^2-b^2)(a^4+a^2b^2+b^4)$, where $a^2-b^2=4x$ and\n$$a^4+a^2b^2+b^4=(a^2+b^2)^2-a^2b^2=4(x^2+1)^2-(x^2-1)^2=(x^2+3)(3x^2+1).$$\nHence the equation is equivalent to\n$$2x(x^2+3)(3x^2+1)=0.$$\nFor real $x$ we have $x^2+3>0$ and $3x^2+1>0$, so the only real solution is $x=0$. Check: $1-1+1-1+1-1=0$.\n(Over the complex numbers the equation would also have the roots $x=\\pm i\\sqrt3$ and $x=\\pm \\frac{i}{\\sqrt3}$.)",
+      "answer": "x = 0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state x = 0; they differ only in LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "Закодуємо букви лишками за модулем 3: A = 0, Б = 1, В = 2. Тоді хід — це додавання 1 (mod 3) до чисел у двох сусідніх клітинах.\n\nНеобхідність. Пофарбуємо дошку в шаховому порядку так, щоб спочатку в чорних клітинах стояла A (0), а в білих — Б (1). Нехай $S_b$ і $S_w$ — суми чисел у чорних і білих клітинах, $B$ і $W$ — кількості чорних і білих клітин. Сусідні клітини мають різний колір, тому кожен хід збільшує і $S_b$, і $S_w$ на 1, отже $S_b-S_w \\pmod 3$ — інваріант. Спочатку $S_b-S_w=-W$, а в потрібній позиції (у чорних 1, у білих 0) $S_b-S_w=B$. Отже, потрібно $B\\equiv -W \\pmod 3$, тобто $B+W=mn\\equiv 0\\pmod 3$. Оскільки 3 — просте, це означає, що $3\\mid m$ або $3\\mid n$. (Зокрема, для дошки $1\\times1$ ходів немає і умова не виконується.)\n\nДостатність. Нехай, наприклад, $3\\mid n$ (випадок $3 \\mid m$ аналогічний). Розріжемо дошку на смужки $1\\times 3$ з клітинами $x,y,z$ поспіль. У кожній смужці стоїть або А Б А, або Б А Б.\n\n- Смужка А Б А, тобто $(0,1,0)$: один хід на парі $(x,y)$ і один хід на парі $(y,z)$ дають $(0,1,0)\\to(1,2,0)\\to(1,0,1)$, тобто Б А Б.\n- Смужка Б А Б, тобто $(1,0,1)$: два ходи на парі $(x,y)$ і два ходи на парі $(y,z)$ дають $(1,0,1)\\to(0,2,1)\\to(0,1,0)$, тобто А Б А.\n\nЗробивши це в кожній смужці, отримаємо дошку з протилежним розташуванням букв.\n\nВідповідь: це можливо тоді й лише тоді, коли хоча б одне з чисел $m$, $n$ ділиться на 3.",
+      "answer": "Тоді й лише тоді, коли $mn$ ділиться на 3, тобто коли принаймні одне з чисел $m$, $n$ ділиться на $3$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both state the condition that mn is divisible by 3; the student's added remark (at least one of m, n divisible by 3) is an equivalent restatement since 3 is prime."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "Нехай хлопчиків b, тоді дівчаток 3b, а всього дітей n = 4b, тобто n ділиться на 4. За круглим столом пар сусідів рівно n. Нехай d — кількість різностатевих пар; тоді одностатевих пар 2d, і n = 3d, отже n ділиться на 3. Крім того, при обході кола стать змінюється парну кількість разів (ми повертаємось до початкової дитини), тому d парне, і n = 3d ділиться на 6. Оскільки n ділиться на 4 і на 6, то n ділиться на 12, отже n ≥ 12.\n\nПриклад для n = 12 (3 хлопчики, 9 дівчаток), розсадка по колу: Х Д Д Д Д Х Х Д Д Д Д Д. Різностатевих пар 4 (на межах чотирьох блоків), одностатевих: 3 + 1 + 4 = 8 = 2·4. Умову виконано.\n\nОтже, мінімальна кількість дітей дорівнює 12.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is 12 children and the student's answer is 12; the numeric value is the same, and the unit word is only a label."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "Let the numbers be $n, n+1, \\dots, n+15$, with sum $S$ and product $P$. Then $S = 16n+120 = 8(2n+15)$.\n\nAmong 16 consecutive integers there are 8 even numbers, 4 of which are multiples of 4, so $2^{12} \\mid P$; in particular $16 \\mid P$. There are also at least three multiples of 5, so $125 \\mid P$. Hence $1000 \\mid P$ and $16 \\mid P$.\n\n1) Yes. Take $n = 55$, i.e. the numbers $55, 56, \\dots, 70$. Then $S = 16\\cdot 55 + 120 = 1000$, and $P$ is divisible by $1000$. Both results end in $000$.\n\n2) No. If the last four digits coincided, then $10000 \\mid P - S$, hence $16 \\mid P - S$. Since $16 \\mid P$, this would give $16 \\mid S = 8(2n+15)$. But $2n+15$ is odd, so $S$ is divisible by 8 and not by 16, a contradiction.",
+      "answer": "1) Yes (так, могло); 2) No (ні, не могло).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state: part 1 — yes, it could; part 2 — no, it could not. They agree in meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "Позначимо в кожному раунді команди числами 0 і 1. Після k раундів кожному програмісту відповідає двійковий рядок довжини k: i-й символ — номер його команди в i-му раунді.\n\nОцінка. Два програмісти хоча б раз були в різних командах тоді й лише тоді, коли їхні рядки різні. Отже, усі 2010 рядків мають бути попарно різними, тому 2^k \\ge 2010. Оскільки 2^{10} = 1024 < 2010, маємо k \\ge 11.\n\nПриклад для k = 11. Усі 2^{11} = 2048 двійкових рядків довжини 11 розбиваються на 1024 пари взаємно доповняльних рядків (x, \\bar{x}), де \\bar{x} отримано з x заміною всіх 0 на 1 і навпаки. Виберемо довільні 1005 таких пар і роздамо отримані 2010 різних рядків програмістам. У кожній позиції один рядок пари має 0, а інший 1, тому в кожному раунді рівно 1005 програмістів у команді 0 і рівно 1005 у команді 1, тобто команди рівні. Усі рядки різні, тож кожні два програмісти принаймні в одному раунді були в різних командах.\n\nОтже, мінімальна кількість раундів дорівнює 11.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says 11 rounds; the student answered 11. Same numeric value, the unit word is merely omitted."
+      }
+    }
+  ]
+}

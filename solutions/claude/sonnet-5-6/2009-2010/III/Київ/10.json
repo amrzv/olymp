@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "Нехай дане число $\\overline{abcd}$, де $a\\ne 0$ і $d\\ne 0$, бо обидва числа чотирицифрові. Тоді $$|\\overline{abcd}-\\overline{dcba}|=|999(a-d)+90(b-c)|.$$\n\n**Оцінка.** Числа $999$ і $90$ діляться на $9$, тому модуль різниці теж ділиться на $9$. Крім того, він менший за $10000$, тобто має не більше чотирьох цифр. Отже, чотири п'ятірки могли б бути лише в числі $5555$. Але сума його цифр дорівнює $20$ і не ділиться на $9$. Тому п'ятірок не більше трьох.\n\n**Приклад.** Візьмемо $a-d=5$ і $b-c=4$, наприклад число $6401$. Тоді $6401-1046=5355$, і в цьому записі є три цифри $5$.\n\nОтже, найбільша можлива кількість цифр $5$ дорівнює $3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states that the maximum number of digits 5 is three (with the example 6621 - 1266 = 5355). The student's answer, 3, gives the same value. The example only illustrates that the maximum is attained."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "Let $a=x+1$ and $b=x-1$, so $a-b=2$. The left-hand side is $a^5+a^4b+a^3b^2+a^2b^3+ab^4+b^5$, and\n$$(a-b)(a^5+a^4b+a^3b^2+a^2b^3+ab^4+b^5)=a^6-b^6.$$\nSince $a-b=2\\ne 0$, the equation is equivalent to\n$$(x+1)^6=(x-1)^6.$$\nFor real $x$ this means $|x+1|=|x-1|$. The case $x+1=x-1$ is impossible, so $x+1=-(x-1)$, which gives $x=0$.\n\nCheck: for $x=0$ the left-hand side is $1-1+1-1+1-1=0$.\n\nRemark on complex roots: the left-hand side equals\n$$\\frac{(x+1)^6-(x-1)^6}{2}=6x^5+20x^3+6x=2x(3x^2+1)(x^2+3).$$\nSo the other four roots are $x=\\pm\\dfrac{i}{\\sqrt3}$ and $x=\\pm i\\sqrt3$, none of which is real.",
+      "answer": "$x=0$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state x = 0; they are identical apart from trivial spacing."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "Encode the letters modulo 3: A $=0$, Б $=1$, В $=2$. One move adds $1 \\pmod 3$ to each of two neighbouring cells.\n\nColour the board like a chessboard: white cells are those that initially contain A, and black cells are those that initially contain Б. Let there be $w$ white and $b$ black cells, so $w+b=mn$.\n\nNecessity. Let $S=(\\text{sum over white cells})-(\\text{sum over black cells}) \\pmod 3$. Neighbouring cells have different colours, so every move increases both sums by $1$ (modulo 3), and $S$ does not change.\n\nInitially $S=0\\cdot w-1\\cdot b=-b$. In the required final position the white cells contain Б and the black cells contain A, so $S=w$. Hence $w\\equiv -b \\pmod 3$, that is, $mn=w+b\\equiv 0 \\pmod 3$.\n\nSufficiency. Let $3\\mid mn$. Since $3$ is prime, $3\\mid m$ or $3\\mid n$, so the board can be cut into $1\\times 3$ strips (all horizontal or all vertical). Each strip reads either АБА or БАБ. Number its cells 1, 2, 3.\n\n• For АБА, make one move on cells (1,2) and then one on cells (2,3): АБА → БВА → БАБ.\n\n• For БАБ, make two moves on cells (1,2) and then two on cells (2,3): БАБ → ВББ → АВБ → ААВ → АБА.\n\nThus every strip gets the opposite letters without affecting the other strips, so the whole board is reversed. Therefore the required position can be obtained if and only if $mn$ is divisible by $3$. $\\blacksquare$",
+      "answer": "$3\\mid mn$, that is, exactly when at least one of the numbers $m$, $n$ is divisible by $3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The notation $mn\\vdots 3$ means that $mn$ is divisible by 3, which is the same as $3\\mid mn$. The student's added remark that at least one of $m$, $n$ is divisible by 3 is equivalent because 3 is prime."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "**Setup.** Let there be $b$ boys and $3b$ girls, so there are $n=4b$ children. Around a round table there are exactly $n$ pairs of neighbours.\n\nLet $d$ be the number of neighbouring pairs of different sex. Then the number of same-sex pairs is $2d$, so $n=d+2d=3d$.\n\n**Parity.** Going once around the table, the sex changes exactly at each mixed pair. After a full circle we return to the starting sex, so the number of changes $d$ is even.\n\n**Lower bound.** Since $n=3d$ with $d$ even, $n$ is divisible by $6$. Since $n=4b$, $n$ is also divisible by $4$. Hence $n$ is divisible by $12$, so $n\\ge 12$.\n\n**Example with 12 children** ($3$ boys and $9$ girls). Let B denote a boy and G a girl, and seat them in this order around the table:\n\nB G G G G B B G G G G G (the last girl sits next to the first boy).\n\nThe mixed pairs are those in positions $(1,2)$, $(5,6)$, $(7,8)$ and $(12,1)$, so there are $4$ of them. The same-sex pairs number $12-4=8=2\\cdot 4$, as required.\n\nTherefore the minimum number of children at the table is $12$.",
+      "answer": "$12$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is \"12 children\" and the student's answer is 12. The value is the same, and omitting the unit word \"children\" does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "Let the numbers be $n, n+1, \\dots, n+15$ with $n\\ge 1$. Their sum is $S=16n+120=8(2n+15)$ and their product is $P=n(n+1)\\cdots(n+15)$.\n\nKey fact: $P=16!\\cdot\\binom{n+15}{16}$, so $P$ is divisible by $16!=2^{15}\\cdot 3^{6}\\cdot 5^{3}\\cdot 7^{2}\\cdot 11\\cdot 13$. In particular, $P$ is divisible by $1000=2^3\\cdot 5^3$ and by $16$.\n\n1) Three digits: yes. $P$ always ends in $000$, so it suffices that $S$ also ends in $000$. Take the numbers $55, 56, \\dots, 70$. Then $S=\\frac{(55+70)\\cdot 16}{2}=1000$, so both results end in $000$.\n\n2) Four digits: no. If $P$ and $S$ had the same last four digits, then $10000 \\mid P-S$. Since $10000=16\\cdot 625$, this gives $16\\mid P-S$. But $16\\mid P$, while $S=8(2n+15)$ is $8$ times an odd number, so $S\\equiv 8 \\pmod{16}$. Hence $P-S\\equiv 8 \\pmod{16}$, a contradiction.",
+      "answer": "1) Yes, it is possible. 2) No, it is impossible.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says \"yes, it could\" for part 1 and \"no, it could not\" for part 2. The student answers \"Yes, it is possible\" and \"No, it is impossible\", which have the same meaning in the same order."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "Позначимо команди в кожному раунді числами 0 та 1. Тоді після $k$ раундів кожному програмісту відповідає послідовність із $k$ нулів та одиниць, тобто номери команд, у яких він був. Два програмісти хоча б в одному раунді були в різних командах тоді й лише тоді, коли їхні послідовності різні.\n\n**Оцінка.** Усі 2010 послідовностей мають бути різними, а всього послідовностей довжини $k$ є $2^k$. Тому $2^k\\ge 2010$. Оскільки $2^{10}=1024<2010$, то $k\\ge 11$.\n\n**Приклад для $k=11$.** Є $2^{11}=2048$ послідовностей довжини 11. Вони розбиваються на 1024 пари протилежних послідовностей (одну отримують з іншої заміною всіх нулів на одиниці, а одиниць на нулі). Виберемо будь-які 1005 таких пар і роздамо ці 2010 послідовностей програмістам. Нехай $i$-й член послідовності визначає команду програміста в $i$-му раунді. Тоді:\n\n1. Усі послідовності різні, тому кожні два програмісти хоча б в одному раунді опиняться в різних командах.\n2. У кожному раунді з кожної пари протилежних послідовностей рівно одна має на відповідному місці 0 і рівно одна має 1. Тому в кожній команді рівно по 1005 учасників.\n\nОтже, найменша кількість раундів дорівнює **11**.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is \"11 rounds\" and the student's answer is 11. The numerical value is the same, and omitting the unit word \"rounds\" does not change the meaning."
+      }
+    }
+  ]
+}

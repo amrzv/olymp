@@ -1,0 +1,75 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#1.2",
+      "solution": "Визначимо \\(g:\\mathbb{Z}\\to\\mathbb{Z}\\) формулою\n\\[\ng(n)=\n\\begin{cases}\n-n & \\text{якщо }n\\ge 0,\\\\\n-5n & \\text{якщо }n<0.\n\\end{cases}\n\\]\nБезпосередня перевірка дає \\(g(g(n))=5n\\) для всіх \\(n\\in\\mathbb{Z}\\). Покладемо \\(f(n)=g(n)+2n\\), тобто\n\\[\nf(n)=\n\\begin{cases}\nn & \\text{якщо }n\\ge 0,\\\\\n-3n & \\text{якщо }n<0.\n\\end{cases}\n\\]\nТоді \\(f:\\mathbb{Z}\\to\\mathbb{Z}\\) і для довільного \\(n\\) маємо\n\\[\nf(f(n)-2n)=g(g(n))+2g(n)=5n+2g(n)=2(g(n)+2n)+n=2f(n)+n.\n\\]\nОтже, така функція існує.\n(Ту саму тотожність можна перевірити безпосередньою підстановкою окремо для \\(n\\ge 0\\) і для \\(n<0\\).)",
+      "answer": "Так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference affirms existence and supplies a concrete piecewise function, while the student only answers \"Так\". These do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.2",
+      "solution": "Let \\(S=x+y+z\\) and \\(P=xy+yz+zx\\). Let \\(E=\\sum(1+x+y)^2\\). By Cauchy-Schwarz, \\(E\\ge\\frac{(2S+3)^2}{3}\\). By AM-GM and \\(xyz\\ge1\\), \\(S\\ge3\\), so \\(E\\ge27\\), with equality iff \\(x=y=z=1\\).\nExpansion yields \\(E=2S^2+4S-2P+3\\), hence \\(3S^2-E=f\\) where \\(f=S^2-4S+2P-3\\). Let \\(k=(xyz)^{1/3}\\ge1\\) and \\(x=ka\\), \\(y=kb\\), \\(z=kc\\) with \\(abc=1\\). Then \\(f=k^2f'+(k-1)(4kS'+3(k+1))\\), so \\(f\\ge0\\) if the analogous \\(f'\\ge0\\), and \\(f=0\\) forces \\(k=1\\) and \\(f'=0\\).\nFor \\(xyz=1\\), set \\(t=xy\\), \\(s=x+y\\ge2\\sqrt{t}\\) (equality iff \\(x=y\\)), \\(z=1/t\\). Then \\(f=s^2+4(t^{-1}-1)s+(t^{-2}-4t^{-1}+2t-3)\\). With \\(s_0=2\\sqrt{t}\\), \\(f(s)-f(s_0)=(s-s_0)\\bigl(s+s_0+4(t^{-1}-1)\\bigr)\\ge0\\), since the second factor is at least \\(4(t^{3/2}-t+1)/t>0\\) (the minimum of \\(w^3-w^2+1\\) for \\(w\\ge0\\) is \\(23/27>0\\)). Equality iff \\(s=s_0\\).\nThen \\(x=y\\), \\(z=1/x^2\\) and \\(f=N(x)/x^4\\) where \\(N(x)=(x-1)^2(x+1)(6x^3-2x^2+x+1)\\) (matching the expanded form obtained by clearing denominators). For \\(r(x)=6x^3-2x^2+x+1\\), \\(r'(x)=18x^2-4x+1\\) has negative discriminant, so \\(r'>0\\) and \\(r(x)>1\\). Thus \\(N(x)\\ge0\\) with equality iff \\(x=1\\). Hence \\(f\\ge0\\) for product 1, with equality only at \\(x=y=z=1\\).\nTherefore \\(f\\ge0\\) in general, with equality precisely when \\(x=y=z=1\\), so \\(E\\le3S^2\\) with the same equality case. The inequality holds, and equality is attained if and only if \\(x=y=z=1\\).",
+      "answer": "\\(x=y=z=1\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same mathematical condition x=y=z=1 (the reference merely adds the Ukrainian phrase that equality is attained there)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.3",
+      "solution": "Such an \\(n\\times n\\) table of integers exists if and only if \\(3\\nmid n\\).\n\nFirst suppose \\(3\\mid n\\), so \\(n=3t\\) for some positive integer \\(t\\). Partition the table into the \\(t^2\\) disjoint blocks obtained by grouping rows and columns into consecutive triples. Each block is a \\(3\\times 3\\) square whose entries sum to a negative number, and these blocks cover every cell of the table exactly once. Therefore the sum of all entries of the table equals the sum of \\(t^2\\) negative numbers, hence is negative, a contradiction.\n\nConversely, suppose \\(3\\nmid n\\). Let \\(t=\\lfloor n/3\\rfloor\\) and \\(c=t+1\\), and define\n\\[x_k=\\begin{cases}c&\\text{if }3\\nmid k,\\\\-1-2c&\\text{if }3\\mid k.\\end{cases}\\]\nAny three consecutive terms of this sequence sum to \\(-1\\) (verified by examining the three possible residues of the starting index modulo \\(3\\); the claim is vacuous if \\(n<3\\)). Moreover the total sum \\(\\sigma=\\sum x_k\\) satisfies \\(\\sigma=1>0\\) when \\(n=3t+1\\) and \\(\\sigma=t+2>0\\) when \\(n=3t+2\\).\n\nThe table with entries \\(a_{i,j}=x_i+x_j\\) then has total sum \\(2n\\sigma>0\\). If \\(n<3\\) there are no \\(3\\times 3\\) subsquares, so the remaining condition holds vacuously. If \\(n\\ge 3\\), the sum of the entries in the \\(3\\times 3\\) subsquare whose upper-left corner is at position \\((p,q)\\) equals \\(3(U_p+U_q)=-6<0\\), where \\(U_r\\) denotes the sum of three consecutive terms of \\((x_k)\\) beginning at index \\(r\\).\n\nThus such a table exists precisely for those positive integers \\(n\\) not divisible by \\(3\\).",
+      "answer": "all positive integers \\(n\\) not divisible by \\(3\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference describes all n that are not multiples of 3, with no domain stated. The student answer instead describes only the positive integers not divisible by 3. These do not denote the same set in general, since the unspecified domain of n could be larger (for example all integers)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.4",
+      "solution": "The relation implies that the exponents \\(e_n=v_p(a_n)\\) satisfy \\(e_n=|e_{n-1}-e_{n-2}|\\). For each prime the gcd \\(d\\) of any two consecutive exponents is constant (and divides every exponent). The sequence of exponents eventually reaches 0 and is thereafter periodic of period 3 with values in \\(\\{0,d\\}\\).\n\nFor every prime \\(p\\neq2,5,7\\) one has \\(e_{560}=e_{1600}=0\\). The relation \\(e_{560}=0\\) forces the sequence to be periodic of period 3 already from index 560 onward, with zeros precisely in the residue class \\(560\\equiv2\\pmod{3}\\). But \\(1600\\equiv1\\pmod{3}\\), so the value \\(e_{1600}=0\\) forces \\(d=0\\). Thus all such exponents vanish, and in particular \\(e_{2007}=0\\). Hence \\(a_{2007}=2^x5^y7^z\\).\n\nFor \\(p=7\\) one has \\(e_{560}=1\\) and \\(e_{1600}=0\\). Then \\(d\\mid1\\) and the vanishing at index 1600 forces \\(d=1\\), so the sequence is periodic of period 3 from index 1600 onward with zeros precisely when the index is \\(\\equiv1\\pmod{3}\\). Since \\(2007\\equiv0\\pmod{3}\\) it follows that \\(z=1\\). (Such sequences exist, e.g., the purely periodic one.)\n\nFor \\(p=5\\) one has \\(e_{560}=1\\) and \\(e_{1600}=2\\), so \\(d=1\\). The only sequence of exponents beginning \\(1,b\\) that takes the value 2 at distance 1040 is the sequence with \\(b=695\\). Its first zero occurs at relative index 1043, after which the sequence is periodic of period 3 with zeros precisely in the class \\(\\equiv2\\pmod{3}\\). Since the relative index 1447 satisfies \\(1447\\equiv1\\pmod{3}\\), one obtains \\(y=1\\).\n\nFor \\(p=2\\) one has \\(e_{560}=4\\) and \\(e_{1600}=6\\). Write \\(x_0=4\\), \\(x_1=b\\). Whenever \\(b\\ge8k+4\\) the closed form\n\\[x_{3k}=4,\\qquad x_{3k+1}=b-8k,\\qquad x_{3k+2}=b-8k-4\\]\nholds. For \\(k=346\\) this yields \\(x_{1040}=b-2772\\) as soon as \\(b\\ge2772\\), so the value 6 occurs precisely for \\(b=2778\\). If \\(b<2772\\) then \\(k_{\\max}=\\lfloor(b-4)/8\\rfloor\\le345\\). At the index \\(m=3k_{\\max}\\) one has two consecutive terms each at most 4, and therefore every subsequent term is at most 4. In particular \\(x_{1040}\\le4\\). Thus the only possibility is \\(b=2778\\). For this value one has \\(d=2\\), the first zero occurs at relative index 1044, and the sequence is thereafter periodic of period 3 with non-zero value 2. The relative index 1447 lies in a non-zero slot, so \\(x=2\\).\n\nConsequently the only possible value is \\(2^2\\cdot5\\cdot7=140\\). (The corresponding next exponents may be chosen independently for each prime and the sequences of exponents may be extended backwards to index 0 by always selecting the additive pre-image, producing a legitimate sequence of natural numbers.)",
+      "answer": "140",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same mathematical result: the value 140 (explicitly assigned to a_{2007} in the reference)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#3.2",
+      "solution": "For \\(x\\geq 0\\), \\(\\frac{1+x^2}{1+x}=\\frac{1+x}{2}+\\frac{(x-1)^2}{2(1+x)}\\). Set \\(u_x=\\frac{1+x}{2}\\), \\(v_x=\\frac{(x-1)^2}{2(1+x)}\\geq 0\\). Then \\(\\prod(u+v)\\geq u_au_bu_c+u_au_bv_c+u_au_cv_b+u_bu_cv_a\\), the remaining terms of the expansion being nonnegative. The right-hand side equals \\(\\frac{Q}{8}\\left(1+\\sum_{\\mathrm{cyc}}\\left(\\frac{a-1}{a+1}\\right)^2\\right)\\) where \\(Q=(1+a)(1+b)(1+c)\\), since \\(u_au_bv_c=\\frac{Q}{8}\\left(\\frac{c-1}{c+1}\\right)^2\\). Thus it suffices to prove the auxiliary inequality \\(Q\\left(1+\\sum_{\\mathrm{cyc}}\\left(\\frac{a-1}{a+1}\\right)^2\\right)\\geq 4(1+abc)\\). Substitute \\(x=\\frac{a-1}{a+1}\\in[-1,1)\\) (and likewise \\(y,z\\)), so \\(a=\\frac{1+x}{1-x}\\) and \\(1+a=\\frac{2}{1-x}\\). This yields \\(Q=\\frac{8}{(1-x)(1-y)(1-z)}\\) and \\(abc=\\frac{(1+x)(1+y)(1+z)}{(1-x)(1-y)(1-z)}\\). Multiplying the auxiliary inequality by the positive quantity \\((1-x)(1-y)(1-z)\\) produces the equivalent form \\(2(1+x^2+y^2+z^2)\\geq(1-x)(1-y)(1-z)+(1+x)(1+y)(1+z)\\). The right-hand side equals \\(2+2(xy+yz+zx)\\), so the inequality reduces to \\(x^2+y^2+z^2\\geq xy+yz+zx\\), or \\(\\frac{1}{2}\\sum_{\\mathrm{cyc}}(x-y)^2\\geq 0\\), which is true. Equality holds in the original inequality precisely when \\(x=y=z\\) and all terms containing two or more factors of \\(v\\) vanish (i.e., \\(v_av_b=v_bv_c=v_cv_a=0\\)). These conditions force \\(a=b=c=1\\). Direct substitution confirms that equality is attained at this point.",
+      "answer": "a=b=c=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same condition a=b=c=1. The Ukrainian phrase only frames that equality holds there and does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.2",
+      "solution": "Substituting y=0 yields f(x)f(f(x))=xf(x), so f(x)=0 or f(f(x))=x for every x. Substituting x=0 yields f(y)f(c-y)=-yf(y) where c=f(0), so f(y)=0 or f(c-y)=-y for every y. Substituting y=f(x) then yields c f(x+f(x))=0 for every x. If c=0, the second relation becomes f(y)=0 or f(-y)=-y. Whenever f(y)\neq0 one has f(-y)=-y\neq0, and the same relation at the point -y forces f(y)=y. Thus f takes only the values 0 and id. The zero set S of any such f is symmetric about 0 and contains 0. Both the zero function and the identity satisfy the original equation by direct inspection. If S contained a nonzero point a and failed to contain some b, the original equation at x=a, y=b would force f(a+b)=b and therefore a=0, a contradiction. Hence the only solutions with c=0 are the zero function and f(x)=x. If c\neq0, then f(x+f(x))=0 and f(c)=0. Whenever f(y)\neq0 one has f(c-y)=-y; if also y\neq0 then f(c-y)\neq0, so f(f(c-y))=c-y, i.e., f(-y)=c-y\neq0, and repeating the argument at -y produces f(y)=y+c. Thus every nonzero value of f equals the argument plus c, which in particular forces f(-c)=0. If some a\neq0 satisfied f(a)\neq0, then f(a)=a+c and f(-a)=c-a. The original equation at x=-c would become f(y-c)f(-y)=-yf(y); setting y=a would force f(a-c)=a(a+c)/(a-c). The right-hand side is neither 0 nor a, contradicting the form of f. Hence f vanishes at every nonzero point. For each such function (arbitrary value c at 0) the right-hand side of the original equation is identically zero, while the left-hand side equals c^{2} only if f(x)=-x for some x, which never occurs; thus the left-hand side is identically zero as well, and these functions work. Combining both cases, the solutions are precisely the identity and all functions that vanish off {0}.",
+      "answer": "the identity function f(x)=x and all functions with f(x)=0 for all x other than 0 (f(0) arbitrary)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same collection of functions: the identity f(x)=x, together with every function that vanishes for all x\\neq0 and takes an arbitrary real value at 0."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.3",
+      "solution": "Let \\( N = 1324 + 279m + 5 = 1329 + 279m \\). Observe that \\( 1329 \\equiv 6 \\pmod{9} \\) and \\( 279 \\equiv 0 \\pmod{9} \\), so \\( N \\equiv 6 \\pmod{9} \\). Hence \\( 3 \\mid N \\) but \\( 9 \\nmid N \\). Assume \\( N = n^k \\) for natural numbers \\( n \\) and \\( k \\geq 2 \\). Then \\( 3 \\mid n \\), so \\( 3^k \\mid N \\). Since \\( k \\geq 2 \\), it follows that \\( 9 \\mid N \\), a contradiction. Therefore, no such natural number \\( k \\) exists.",
+      "answer": "no such k exists",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that k equals 3, while the student claims that no such k exists. These are contradictory mathematical conclusions."
+      }
+    }
+  ]
+}

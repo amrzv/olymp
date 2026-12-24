@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/8.md#1",
+      "solution": "Find all natural numbers n and k satisfying n^3 - 2 = k!.\nThis means n^3 = k! + 2.\nConsider k >= 4. Since 4 divides k!, n^3 is congruent to 2 modulo 4.\nNo perfect cube is congruent to 2 modulo 4, since the cube of an even natural number is congruent to 0 modulo 4, and the cube of an odd natural number is congruent to 1 or 3 modulo 4.\nThis contradiction implies there are no solutions for k >= 4.\nChecking the cases k = 1, 2, 3:\nk = 1 gives n^3 = 3, not a cube.\nk = 2 gives n^3 = 4, not a cube.\nk = 3 gives n^3 = 8 = 2^3, so n = 2, which satisfies the original equation because 8 - 2 = 6 = 3!.\nHence, the only pair is (2, 3).",
+      "answer": "(2, 3)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference assigns the values n=2 and k=3. The student's ordered pair (2,3) denotes the same assignment in the conventional order (n,k), matching the given equivalence example of an ordered pair and explicit variable assignments."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#2",
+      "solution": "The sides of the convex 2009-gon form the cycle graph \\(C_{2009}\\).\n\n1. The condition requires a maximum independent set. Double-counting the 2009 consecutive pairs shows that if \\(m\\) vertices are marked then \\(2m\\le 2009\\), so \\(m\\le 1004\\). The bound is realized by taking 1004 vertices with no two consecutive.\n\n2. Three vertices of the cycle induce a subgraph with no isolated vertex if and only if they are consecutive. Consequently the stated condition holds precisely when no three marked vertices are consecutive. Double-counting the 2009 windows of three consecutive vertices shows that if \\(m\\) vertices are marked then \\(3m\\le 4018\\), so \\(m\\le 1339\\). The bound is realized by 669 blocks of two consecutive marked vertices and one block of a single marked vertex, all separated by single unmarked vertices.",
+      "answer": "1. 1004; 2. 1339",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers report the same two numerical results in the same order: 1004 and 1339. Differences are only punctuation and spacing."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#3",
+      "solution": "Let there be \\(b\\) boys and \\(g\\) girls, where \\(b,g\\) are positive integers. The total number of candies given is \\(2bg\\). Each boy eats 2 candies and each girl eats 3 candies, so the total number eaten is \\(2b+3g\\). This equals one quarter of all candies given, hence \\(2b+3g=bg/2\\). Rearrangement yields \\((b-6)(g-4)=24\\). The conditions that each child eats no more candies than received force \\(b\\ge 3\\) and \\(g\\ge 2\\). The integer pairs \\((b-6,g-4)\\) of positive divisors of 24 are the only ones producing valid \\(b,g\\); the corresponding values of \\(b+g\\) are 35, 24, 21 and 20. Thus the maximum is 35 (attained at \\((b,g)=(7,28)\\) and \\((30,5)\\)).",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 35, which are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#7",
+      "solution": "The board is of size \\(n\\times 2n\\) with \\(n=2009\\geq 3\\). Varya begins by selecting the frame of the rectangle of size \\(n\\times(n+2)\\) occupying rows \\(1\\) through \\(n\\) and columns \\(1\\) through \\(n+2\\). (This frame is legal, and all of its cells lie on the board.) The cells removed by this frame form a complete barrier separating the board into two independent regions: the inner rectangle of size \\((n-2)\\times n\\) and the complementary rectangle of size \\(n\\times(n-2)\\). These two regions admit no legal frame that meets both of them, so the position that remains is the disjoint sum of two identical games (identical up to transposition, which preserves the set of legal frames). The sum of any impartial game with itself is a second-player win under optimal play, by the mirroring strategy that answers every move in one component with the transposed move in the other component. Consequently the position left by Varya’s opening move is a loss for Tanya. Thereafter Varya simply follows the mirroring strategy and therefore makes the last move of the game.",
+      "answer": "Варя",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify Varya as the winner; the shorter form denotes the same result as the full statement."
+      }
+    }
+  ]
+}

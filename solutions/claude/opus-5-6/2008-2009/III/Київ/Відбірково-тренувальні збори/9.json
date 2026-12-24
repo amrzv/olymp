@@ -1,0 +1,75 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#1.4",
+      "solution": "**Оцінка.** Сума двох різних натуральних чисел не менша за $1+2=3$. Тому проста сума обов'язково непарна, тобто один її доданок парний, а інший непарний. Нехай серед шести чисел рівно $k$ непарних. Тоді пар «парне + непарне» рівно $k(6-k)=9-(k-3)^2\\le 9$. Отже, простих сум не більше ніж 9, і «Дехто» (10 простих чисел) не міг сказати правду.\n\n**Приклад для 9 («Хтоде»).** Візьмемо числа $1, 7, 11, 6, 30, 60$. Суми непарних чисел із парними:\n$1+6=7,\\ 7+6=13,\\ 11+6=17$;\n$1+30=31,\\ 7+30=37,\\ 11+30=41$;\n$1+60=61,\\ 7+60=67,\\ 11+60=71$.\nУсі 9 сум прості (і навіть різні). Решта 6 сум є сумами чисел однакової парності, тому вони парні й більші за 2, тобто складені. Отже, простих сум рівно 9.\n\n**Приклад для 8 («Будьде»).** Візьмемо числа $1, 7, 11, 6, 30, 18$. Суми з числами 6 і 30, як і вище, прості: $7, 13, 17, 31, 37, 41$. Далі, $1+18=19$ і $11+18=29$ прості, а $7+18=25$ складене. Решта 6 сум парні й більші за 2, тому складені. Отже, простих сум рівно 8.\n\n**Висновок.** Правду могли сказати «Хтоде» або «Будьде», а «Дехто» не міг. Для одного й того самого набору чисел правдивим може бути лише одне з цих двох тверджень, бо кількість простих сум визначена однозначно.",
+      "answer": "«Хтоде» та «Будьде»",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says that „Хтоде” and „Будьде” can be telling the truth while „Дехто” is mistaken. The student names exactly „Хтоде” and „Будьде”, which is naturally read as those who can be right, implicitly excluding „Дехто”. The two answers identify the same result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.1",
+      "solution": "Покажемо, що пара $(m;n)=(985;1393)$ задовольняє умову.\n\n1) Основна оцінка. Маємо $1393^2=1940449$, $2\\cdot 985^2=1940450$, тобто $2\\cdot 985^2-1393^2=1$. Тому числа $985$ і $1393$ взаємно прості (їхній спільний дільник ділить $1$), $985\\le 2009$, $\\frac{1393}{985}<\\sqrt2$ і, оскільки $985\\sqrt2>1393$,\n$$\\sqrt2-\\frac{1393}{985}=\\frac{2\\cdot 985^2-1393^2}{985(985\\sqrt2+1393)}=\\frac{1}{985(985\\sqrt2+1393)}<\\frac{1}{985\\cdot 2786}.$$\n\n2) Лема. Якщо $a,k$ — натуральні числа і $\\frac{1393}{985}<\\frac{a}{k}<\\sqrt2$, то $k>2786$.\nДоведення. Число $985a-1393k$ ціле й додатне, тому $\\frac{a}{k}-\\frac{1393}{985}=\\frac{985a-1393k}{985k}\\ge\\frac{1}{985k}$. З іншого боку, ця різниця менша за $\\sqrt2-\\frac{1393}{985}<\\frac{1}{985\\cdot 2786}$. Отже, $k>2786$.\n\n3) Перевірка умови. Нехай $1\\le k\\le 2009$ і $a=[k\\sqrt2]$. Оскільки $\\sqrt2$ ірраціональне, $a<k\\sqrt2<a+1$, зокрема $\\frac{a}{k}<\\sqrt2$. За лемою нерівність $\\frac{a}{k}>\\frac{1393}{985}$ неможлива, бо $k\\le 2009<2786$. Тому $\\frac{a}{k}\\le\\frac{1393}{985}<\\sqrt2$, звідки $a\\le\\frac{1393k}{985}<k\\sqrt2<a+1$. Отже, $\\left[\\frac{1393k}{985}\\right]=a=[k\\sqrt2]$ для всіх $k=1,2,\\ldots,2009$. Таким чином, шукана пара існує.\n\nЗауваження (єдиність). Нехай $(m;n)$ — довільна пара, що задовольняє умову. При $k=m$ маємо $n=[m\\sqrt2]<m\\sqrt2$, тобто $\\frac{n}{m}<\\sqrt2$. При $k=985$ маємо $\\left[\\frac{985n}{m}\\right]=[985\\sqrt2]=1393$ (бо $1393^2<2\\cdot 985^2<1394^2$), тобто $\\frac{n}{m}\\ge\\frac{1393}{985}$. Строга нерівність за лемою дала б $m>2786$, що суперечить умові $m\\le 2009$. Отже, $\\frac{n}{m}=\\frac{1393}{985}$, і через взаємну простоту $(m;n)=(985;1393)$ — єдина така пара.",
+      "answer": "Так, існує: $(m;n)=(985;1393)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 'Yes, it exists'. The student additionally gives a specific example (985; 1393), which supports the existence claim and does not contradict the reference answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.2",
+      "solution": "**Case $n \\ge 4$ (so also $m \\ge 4$): impossible.** Suppose such a table exists. Take any $4 \\times 4$ square formed by four consecutive rows and four consecutive columns, with entries $a_{ij}$, $1 \\le i,j \\le 4$. Let $(w_1,w_2,w_3,w_4)=(1,2,2,1)$ and $S=\\sum_{i,j=1}^{4} w_i w_j a_{ij}$.\n\n1) Add the sums of all nine $2\\times 2$ squares inside this $4\\times 4$ square. Row $i$ belongs to exactly $w_i$ of the pairs of consecutive rows $\\{1,2\\},\\{2,3\\},\\{3,4\\}$, and the same holds for columns. So the cell $(i,j)$ is counted $w_i w_j$ times, and the total equals $S$. Every $2\\times2$ sum is negative, hence $S<0$.\n\n2) Add the sums of all four $3\\times 3$ squares inside this $4\\times 4$ square. Row $i$ belongs to exactly $w_i$ of the triples $\\{1,2,3\\},\\{2,3,4\\}$, and the same holds for columns. So the cell $(i,j)$ is again counted $w_i w_j$ times, and the total is the same number $S$. Every $3\\times3$ sum is positive, hence $S>0$.\n\nThis is a contradiction, so $n=3$.\n\n**Case $n=3$, any $m\\ge 3$: possible.** Write $2$ in every cell of the first and third rows and $-3$ in every cell of the second row.\n\n- Every $2\\times2$ square contains two cells of the middle row and two cells of one outer row, so its sum is $2\\cdot 2+2\\cdot(-3)=-2<0$.\n- Every $3\\times3$ square consists of three full columns, each with sum $2-3+2=1$, so its sum is $3>0$.\n\nTherefore the required pairs are exactly $(3;m)$ with $m\\ge 3$ an arbitrary natural number.",
+      "answer": "$(3; m)$ for every natural number $m \\ge 3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same set of pairs (3, m) with m ≥ 3. The student's explicit statement that m is a natural number matches the implicit integer domain of the reference, and the semicolon versus comma is only a notational difference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.4",
+      "solution": "Let a student's triple be $(a,b,c)$. Put $g=\\gcd(b,c)$, $b=gb_1$, $c=gc_1$, so $\\gcd(b_1,c_1)=1$.\n\n**Upper bound.**\n\nStep 1 gives $(a,\\,b_1,\\,c_1)$.\n\nStep 2: with $d=\\gcd(a,c_1)$ we get $(a/d,\\,b_1,\\,c_1/d)$.\n\nStep 3: we divide the first two numbers by $e=\\gcd(a/d,\\,b_1)$. Since $d\\mid c_1$ and $\\gcd(b_1,c_1)=1$, we have $\\gcd(d,b_1)=1$, hence $e=\\gcd(a,b_1)$. The final triple is $\\left(\\frac{a}{de},\\,\\frac{b_1}{e},\\,\\frac{c_1}{d}\\right)$.\n\nThe product is therefore\n$$P=\\frac{a\\,b_1c_1}{\\gcd(a,b_1)^2\\,\\gcd(a,c_1)^2}.$$\n\nThis expression does not change when $b$ and $c$ are swapped (then $b_1$ and $c_1$ are swapped as well). So the answer depends only on which of the three given numbers stands first. There are at most 3 choices for the first number, so there are at most 3 different answers.\n\n**Example with 3 different answers.** Take the numbers 6, 12, 18.\n\n- $(6,12,18)\\to(6,2,3)\\to(2,2,1)\\to(1,1,1)$, product $1$.\n- $(12,6,18)\\to(12,1,3)\\to(4,1,1)\\to(4,1,1)$, product $4$.\n- $(18,6,12)\\to(18,1,2)\\to(9,1,1)\\to(9,1,1)$, product $9$.\n\nThe three answers are different, so the bound is attained and the maximum is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 3, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#3.3",
+      "solution": "**Заміна.** Запишемо $a_i=2c_i-1$, де $c_i\\in\\{0,1\\}$. Це взаємно однозначна відповідність: $a_i=1\\iff c_i=1$, $a_i=-1\\iff c_i=0$. Оскільки $\\sum_{i=3}^{2008}2^i=2^{2009}-8$, задана рівність рівносильна такій:\n$$2\\sum_{i=3}^{2008}c_i2^i=2008+2^{2009}-8=2^{2009}+2000,\\quad\\text{тобто}\\quad \\sum_{i=3}^{2008}c_i2^i=2^{2008}+1000.$$\n\n**1. Знаходження чисел.** Маємо $1000=512+256+128+64+32+8=2^9+2^8+2^7+2^6+2^5+2^3$. Тому підходять $c_i=1$ при $i\\in\\{3,5,6,7,8,9,2008\\}$ і $c_i=0$ для решти $i$. Отже,\n$$a_3=1,\\ a_4=-1,\\ a_5=\\ldots=a_9=1,\\ a_{10}=\\ldots=a_{2007}=-1,\\ a_{2008}=1.$$\n\nПеревірка: $2^{2008}-(2^{10}+2^{11}+\\ldots+2^{2007})=2^{2008}-(2^{2008}-2^{10})=1024$, а $2^3-2^4+2^5+2^6+2^7+2^8+2^9=8-16+32+64+128+256+512=984$. Сума дорівнює $1024+984=2008$.\n\n**2. Єдиність.** Припустимо, що умову задовольняють два різні набори $(a_i)$ та $(a_i')$. Нехай $k$ — найменший індекс, для якого $a_k\\neq a_k'$. Тоді $a_k-a_k'=\\pm2$, а для всіх $i$ маємо $a_i-a_i'\\in\\{0,\\pm2\\}$. Віднімаючи рівності, отримуємо\n$$0=\\sum_{i=3}^{2008}(a_i-a_i')2^i=\\pm2^{k+1}+\\sum_{i=k+1}^{2008}(a_i-a_i')2^i.$$\nКожен доданок останньої суми ділиться на $2\\cdot2^{k+1}=2^{k+2}$ (при $k=2008$ ця сума порожня і дорівнює $0$). Отже, $2^{k+1}$ ділиться на $2^{k+2}$, що неможливо. Суперечність доводить, що числа $a_3,a_4,\\ldots,a_{2008}$ визначаються однозначно. (Інакше кажучи, $c_i$ — це цифри двійкового запису числа $2^{2008}+1000$, а такий запис єдиний.)",
+      "answer": "$a_3=1,\\ a_4=-1,\\ a_5=a_6=a_7=a_8=a_9=1,\\ a_{10}=a_{11}=\\ldots=a_{2007}=-1,\\ a_{2008}=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference splits the indices into two groups, {3,5,...,9,2008} and {4,10,...,2007}, and as printed gives both the value 1. That split would be pointless if the values were equal, so a minus sign appears to have been lost in the second group. The student's answer uses exactly the same grouping, with 1 for the first group and -1 for the second. As a consistency check, the student's signs give the sum of a_n*2^n for n=3 to 2008 equal to 2008, which suggests this is the intended result, though the problem statement is not given. Read literally, the reference would differ from the student on the second group, but with the evident typo corrected the answers are the same."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.1",
+      "solution": "The idea is to show modulo 7 that $3\\mid n$, and then compare $m$ with $2^{n/3}$.\n\n**Preliminaries.** Since $m^3+m^2$ is an integer, $2^n$ must be an integer, so $n\\ge 0$. Also $m^2(m+1)=2^n+16>0$, so $m\\ne 0$ and $m>-1$, that is, $m\\ge 1$.\n\n**Step 1: $3\\mid n$.** For $m\\equiv 0,1,2,3,4,5,6 \\pmod 7$ the value of $m^3+m^2$ modulo 7 is $0,2,5,1,3,3,0$ respectively, so it is never $4$ or $6$. On the other hand, $2^n+16\\equiv 2^n+2 \\pmod 7$ equals $3,4,6$ for $n\\equiv 0,1,2\\pmod 3$ respectively. Hence $n\\equiv 0\\pmod 3$, and we write $n=3k$ with $k\\ge 0$.\n\n**Step 2: bounding.** Let $x=2^k\\ge 1$. The equation becomes $m^3+m^2=x^3+16$.\n\nIf $m\\le x-1$, then $m^2(m+1)\\le (x-1)^2x<x^3<x^3+16$, a contradiction. So $m\\ge x$, and therefore $x^3+16=m^3+m^2\\ge x^3+x^2$. This gives $x^2\\le 16$, so $x\\in\\{1,2,4\\}$.\n\n**Step 3: remaining cases.** The function $f(m)=m^3+m^2$ is strictly increasing for $m\\ge 1$, and $f(2)=12$, $f(3)=36$, $f(4)=80$.\n\n- $x=1$: $f(m)=17$. Since $12<17<36$, there is no solution.\n- $x=2$: $f(m)=24$. Since $12<24<36$, there is no solution.\n- $x=4$: $f(m)=80$, so $m=4$. Here $k=2$ and $n=6$.\n\n**Check.** $4^3+4^2=80=2^6+16$.\n\nHence the only pair is $(m,n)=(4,6)$.",
+      "answer": "$(m,n)=(4,6)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state m = 4 and n = 6; the student's ordered pair notation (m,n)=(4,6) is only a formatting difference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.2",
+      "solution": "**Lower bound.** The sum of all ten numbers is $\\frac{(1+28)\\cdot 10}{2}=145$. Set aside the number $1$. The remaining nine numbers, read around the circle starting right after $1$, split into three triples of consecutive numbers with total sum $145-1=144=3\\cdot 48$. Hence at least one of these triples has sum at least $48$. Each such triple consists of a number together with its left and right neighbours, so $S\\ge 48$ for every arrangement.\n\n**Example.** Place the numbers around the circle in the order $1, 28, 16, 4, 19, 22, 7, 13, 25, 10$. The sums of three consecutive numbers are:\n\n$1+28+16=45$, $28+16+4=48$, $16+4+19=39$, $4+19+22=45$, $19+22+7=48$, $22+7+13=42$, $7+13+25=45$, $13+25+10=48$, $25+10+1=36$, $10+1+28=39$.\n\nThe largest of these is $48$, so $S=48$ is attained.\n\nTherefore the minimum possible value of $S$ is $48$.",
+      "answer": "48",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same integer, 48, so they are mathematically equivalent."
+      }
+    }
+  ]
+}

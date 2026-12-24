@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.2",
+      "solution": "If any of the units, tens, or hundreds digits of \\(n\\) is less than \\(9\\), adding \\(1\\), \\(10\\), or \\(100\\), respectively, increases the digit sum by one without a carry. The resulting number lies in the given interval, so \\(n\\) cannot have the largest digit sum. Thus \\(n\\) must end in \\(999\\), and hence \\(n\\ge 999\\).\n\nFor \\(n=999\\), the digit sum is \\(27\\). Every number from \\(899\\) to \\(998\\) has three digits not all equal to \\(9\\), so its digit sum is at most \\(26\\). Every number from \\(1000\\) to \\(1099\\) has digit sum at most \\(1+0+9+9=19\\). Thus \\(999\\) attains the strict maximum in its interval and is the smallest possible \\(n\\).",
+      "answer": "999",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers equal 999."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.3",
+      "solution": "Cut along a diagonal to obtain two congruent right triangles. Place them on opposite sides of a common long leg, with their right-angle vertices together. Their short legs form a straight base of length \\(20\\), giving an isosceles triangle. Joining them along a short leg instead gives an isosceles triangle with base \\(4020\\). These triangles have the same equal sides (the original hypotenuses) but different bases.\n\nFor two more possibilities, orient the rectangle with width \\(w\\) and height \\(h\\). Cut from the lower right corner to the midpoint of the top edge, then rotate the triangular piece through \\(180^\\circ\\) about that midpoint. It now lies above the rectangle: its vertical leg extends the left edge, and its hypotenuse continues the cut line. The assembled triangle is therefore right, with legs \\(w\\) and \\(2h\\). Taking either the long or the short side as the width gives leg pairs \\((2010,20)\\) and \\((10,4020)\\). These right triangles are distinct and both scalene, so all four triangles are pairwise noncongruent.",
+      "answer": "Yes.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“Так, могли” means “Yes, they could,” so the student gives the same affirmative answer. Figure 1 only illustrates it."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.4",
+      "solution": "Кожна фігурка займає 5 клітинок, тому у квадраті можна розмістити не більше ніж \\(\\lfloor 64/5\\rfloor=12\\) фігурок. Ця межа досяжна: на схемі однаковими літерами позначено клітинки однієї фігурки, а крапками — вільні клітинки.\n\\[\\begin{array}{l}\n\\mathtt{AACCEEGG}\\\\\n\\mathtt{BADCFEHG}\\\\\n\\mathtt{BADCFEHG}\\\\\n\\mathtt{BADCFEHG}\\\\\n\\mathtt{BBDDFFHH}\\\\\n\\mathtt{IIIIKKKK}\\\\\n\\mathtt{I..JK..L}\\\\\n\\mathtt{JJJJLLLL}\n\\end{array}\\]",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the same count: 12. The reference simply identifies the counted objects as figurines."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.1",
+      "solution": "Let \\(a\\) be Andriy's number. Since there are \\(a-1\\) students on each side of him, the total \\(N=2a-1\\) is odd. Bohdan, number 19, stands after Andriy, so \\(a\\le 18\\) and hence \\(N\\le 35\\). Olesya's number gives \\(N\\ge 28\\). Every school sent exactly three students, so \\(N\\) is a multiple of 3. The only odd multiple of 3 from 28 through 35 is 33, giving \\(33/3=11\\) schools. With 33 students, Andriy is number 17, before both Bohdan and Olesya as required.",
+      "answer": "11 schools",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the count 11; “schools” only identifies what is being counted."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.2",
+      "solution": "Each of the four corner triangles has only one side inside the original square. Each third of that side borders a distinct inner triangle, so the corner triangle has exactly three neighbors. The twelve inner triangles form a cyclic fan: each shares its two radial sides with its predecessor and successor, and its base borders one corner triangle. All other triangles meet it in at most a point, so it too has exactly three neighbors.",
+      "answer": "Join consecutive side midpoints to form an inner square. Join its center to its four vertices and to the two trisection points of each of its sides. This gives \\(16\\) triangles.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The construction gives 12 triangles inside the midpoint square and 4 outside, for 16 total. But the reference does not specify what qualifies as “such a partition,” and Fig. 1 is missing, so equivalence cannot be verified from the supplied answers."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/8.md#1",
+      "solution": "We need the expressions A = n^2 - 10n + 23, B = n^2 - 9n + 31 and C = n^2 - 12n + 46 to all be prime numbers, where n is a natural number. Observe that C = (n-6)^2 + 10 >= 10 for all integer n. If n is even, then C is even (since n^2, 12n and 46 are all even) and C >= 10 > 2, hence C is composite. If n is odd, then A is even (n^2 and 23 odd, 10n even, odd - even + odd = even). Thus A can be prime only if A = 2. Solving n^2 - 10n + 23 = 2 gives n^2 - 10n + 21 = 0, so (n-3)(n-7) = 0, hence n = 3 or n = 7. For n = 3: A = 9 - 30 + 23 = 2, B = 9 - 27 + 31 = 13, C = 9 - 36 + 46 = 19, all prime. For n = 7: A = 49 - 70 + 23 = 2, B = 49 - 63 + 31 = 17, C = 49 - 84 + 46 = 11, all prime. For any other odd natural number, A is an even integer different from 2 and therefore not prime. Consequently, the only such natural numbers n are 3 and 7.",
+      "answer": "3, 7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same solution set for n, namely the values 3 and 7. The difference is only notational."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#2",
+      "solution": "Denote the numbers by \\(a_1,\\dots,a_n\\) and write \\(S_i=a_i+a_{i+1}+a_{i+2}>0\\) (\\(1\\le i\\le n-2\\)) together with \\(T_j=a_j+\\dots+a_{j+4}<0\\) (\\(1\\le j\\le n-4\\)).\n\nFirst, the length \\(n=6\\) is attainable: the explicit sequence \\(3,-5,3,3,-5,3\\) satisfies all four triple-sum inequalities and both quintuple-sum inequalities.\n\nNext, the length \\(n=7\\) is impossible. There are exactly five quantities \\(S_i\\) and three quantities \\(T_j\\), and the identity\n\\[\nS_1+S_2+S_3+S_4+S_5=T_1+T_2+T_3\n\\]\nholds identically (both sides equal \\(a_1+2a_2+3a_3+3a_4+3a_5+2a_6+a_7\\)). The left-hand side is positive while the right-hand side is negative, a contradiction.\n\nFinally, no larger length is possible either: if a sequence of length \\(n\\ge7\\) satisfied the stated conditions, then its initial segment of length 7 would satisfy the same conditions, which has just been ruled out.\n\nThus the maximal admissible \\(n\\) is 6.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same numerical result, n=6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#4",
+      "solution": "We consider natural numbers as positive integers n, k \\ge 1. The equation is equivalent to n^k = \\frac{(n+1)^n - 3n - 1}{2}.\n\nFor n \\ge 4 this expression lies strictly between n^n and n^{n+1}, so it cannot be an integer power of n.\n\nThe upper bound holds because \\left(1 + \\frac{1}{n}\\right)^n < 3 < 2n for n \\ge 2, whence (n+1)^n < 2n^{n+1} and therefore (n+1)^n - 3n - 1 < 2n^{n+1}.\n\nFor the lower bound the binomial theorem yields (n+1)^n \\ge 2n^n + \\frac{n-1}{2}n^{n-1}, so (n+1)^n - 2n^n \\ge \\frac{n-1}{2}n^{n-1}. The quantity \\frac{n-1}{2}n^{n-1} exceeds 4n when n \\ge 4, since the inequality rearranges to (n-1)n^{n-2} > 8 and the left side is at least 3\\cdot16 = 48. As 4n > 3n + 1 it follows that (n+1)^n - 2n^n > 3n + 1, and the expression therefore exceeds n^n.\n\nHence there are no solutions for n \\ge 4.\n\nDirect evaluation of the remaining cases shows: for n=1 the expression equals -1 (not a power of 1); for n=2 it equals 1 (not a positive power of 2); for n=3 it equals 27 = 3^3, so k=3 works.\n\nThe only solution is therefore n=3, k=3.",
+      "answer": "(n, k)=(3, 3)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that n=3 and k=3; the ordered-pair notation is equivalent to the chained equality."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#5",
+      "solution": "Model the perimeter as a circle of length 3, with coordinate s modulo 3 oriented in the common direction of motion. The given initial directions are realized by starting the First at position 0, the Third at position 1 and the Second at position 2. The positions at time t are then v1*t, 2+v2*t and 1+v3*t modulo 3. These coincide if and only if there exist integers k and m such that (v1-v2)*t=3*k+2 and (v1-v3)*t=3*m+1.\n\nFor the speeds 2008, 2009 and 2010 the value t=1 satisfies both equations, since 2008=3*669+1, 2009=3*669+2 and 2010=3*670, so all three positions are congruent to 1 modulo 3. Thus the runners meet.\n\nThe meeting need not occur for arbitrary distinct natural speeds. For the speeds 10, 1 and 4 the equations would require 9*t=3*k+2 and 6*t=3*m+1. Multiplying by 2 and 3 respectively yields 18*t=6*k+4=9*m+3, hence 9*m-6*k=1. The left side is divisible by 3 while the right side is not, a contradiction. These runners therefore never meet, so the answer to the second question is negative.",
+      "answer": "1. yes; 2. no",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that case 1 holds necessarily/obligatorily and case 2 does not necessarily hold. The student's \"yes\"/\"no\" does not express the same modal claims: \"no\" is not equivalent to \"not necessarily.\""
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#6",
+      "solution": "A number with at most 3 digits has at most 6 blocks of consecutive digits and therefore cannot realize 10 distinct positive sums. A number with exactly 4 digits has 10 blocks. A zero digit produces the sum 0 and leaves at most 9 positive sums. If every digit is positive and the total sum S satisfies S\neq10, then either every block sum is <10 or the full sum exceeds 10, again leaving at most 9 block sums in {1,…,10}. If S=10 the sum of all block sums equals 40+2(b+c) and must also equal 55, which forces the non-integral value b+c=7.5. Thus at least 5 digits are required.\n\nThe number 11134 realizes every integer from 1 to 10:\n1=1,\n2=1+1,\n3=1+1+1,\n4=4,\n5=1+1+3,\n6=1+1+1+3,\n7=3+4,\n8=1+3+4,\n9=1+1+3+4,\n10=1+1+1+3+4.\nHence the minimal such n is at most 11134. Every smaller candidate is a 5-digit integer whose digits (1,b,c,d,e) are lexicographically smaller than (1,1,1,3,4). In every case the set of consecutive-digit sums fails to contain {1,…,10}:\n- b=0: all block sums lie in a set of at most 10 explicitly listed values. The total T=1+c+d+e cannot be 10 (direct inspection of the admissible values of c shows that a repetition or an out-of-range entry is unavoidable) and every other possibility for T leaves at most 9 sums inside {1,…,10}.\n- b=1, c=0: at most 9 possible positive block sums.\n- b=1, c=1, d=0: at most 7 possible block sums.\n- b=1, c=1, d=1: the six integers 5 through 10 must be supplied by a set of size at most 5.\n- b=1, c=1, d=2: the integers 1 through 5 already appear among the first four digits, so {6,…,10} must equal the 5-element set {e,e+2,e+3,e+4,e+5}; the only candidate e=6 produces a different set.\n- b=1, c=1, d=3, e≤3: the total sum of the digits is at most 9, so 10 is impossible.\nAll 5-digit integers smaller than 11134 fall into one of the cases above. Therefore 11134 is the smallest natural number with the required property.",
+      "answer": "11134",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 11134."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#7",
+      "solution": "Let d=(a,b). Write a=d*m, b=d*n where m,n are natural numbers satisfying (m,n)=1. Then [a,b]=d*m*n. Substituting yields d^2*m*(1+n^2)=d^2*(m^2+n^2). Dividing by d^2>0 gives m*(1+n^2)=m^2+n^2, so m+m*n^2-m^2-n^2=0. This rewrites as m*(1-m)+n^2*(m-1)=m*(1-m)-n^2*(1-m)=(1-m)*(m-n^2)=0. Therefore m=1 or m=n^2. The case m=n^2 with (m,n)=1 forces n=1 and m=1. Hence m=1, so a divides b. Thus 2010^a-1 divides 2010^b-1, and (2010^a-1,2010^b-1)=2010^a-1.",
+      "answer": "2010^{a}-1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same expression: 2010 raised to the power a, minus 1. The only differences are LaTeX delimiters and optional braces around the exponent."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#1",
+      "solution": "The product of the three digits of a three-digit number is prime if and only if two of the digits are equal to 1 and the remaining digit is a prime (hence one of 2, 3, 5, 7). Consequently the only candidates are the twelve numbers\n\n211, 311, 511, 711,\n112, 113, 115, 117,\n121, 131, 151, 171.\n\nAmong them the largest that is itself prime and whose reverse is also prime is 311 (its reverse is 113). Both 311 and 113 are prime, and the product of their digits equals 3, which is prime. All larger candidates fail to be prime.",
+      "answer": "311",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 311."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#3",
+      "solution": "Нехай \\(N\\) — число, отримане конкатенацією квадратів \\(1^2,\\dots,2009^2\\) у довільному порядку. Тоді \\(N\\equiv s\\pmod9\\), де \\(s\\) — сума всіх цифр числа \\(N\\). Сума цифр кожного \\(k^2\\) порівнянна з \\(k^2\\) за модулем 9, отже \\(s\\equiv\\sum_{k=1}^{2009}k^2\\pmod9\\).\n\nЗа формулою суми квадратів\n\\[\\sum_{k=1}^{n}k^2=\\frac{n(n+1)(2n+1)}{6}\\]\nпри \\(n=2009\\). Оскільки \\(2009\\equiv2\\pmod9\\), маємо\n\\[2009\\cdot2010\\cdot4019/6=2009\\cdot335\\cdot4019\\equiv2\\cdot2\\cdot5=20\\equiv2\\pmod9.\\]\n(Альтернативно: 223 повних циклів по 9 послідовних доданків дають суму \\(\\equiv6\\pmod9\\), а додатки для \\(k\\equiv1,2\\pmod9\\) дають ще \\(+5\\), разом знову \\(\\equiv2\\pmod9\\).)\n\nТаким чином \\(N\\equiv2\\pmod9\\). Квадрати цілих чисел за модулем 9 можуть бути лише \\(0,1,4,7\\). Отже \\(N\\) не може бути повним квадратом незалежно від порядку конкатенації.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both are Ukrainian negative answers to a possibility-type question: \"Не може\" means \"cannot/it is not possible\" and \"ні\" means \"no.\" They denote the same mathematical conclusion of impossibility."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#4",
+      "solution": "Розглянемо поворот на \\(180^\\circ\\) навколо центра виділеного квадрата \\(7\\times 7\\). Цей поворот є інволюцією на множині всіх одиничних ребер, що не має нерухомих ребер (середина жодного ребра не збігається з центром). Отже, ребра розбиваються на пари.\n\nДругий гравець завжди відповідає ребром, симетричним до щойно зафарбованого першим гравцем. Поки обидва гравці зафарбовують лише «безпечні» ребра (тобто такі, після яких жодна одинична клітинка не має трьох жовтих сторін), ця відповідь завжди можлива і теж безпечна. Єдина інваріантна клітинка — центральна; її сторони розбиті на дві пари протилежних ребер, і взяття такої пари дає рівно дві сторони, що дозволено. Жодна інша клітинка не містить одночасно ребро і його образ, тому хід першого не збільшує число жовтих сторін у клітинках, інцидентних образу, і образ залишається безпечним.\n\nЯкщо в якийсь момент перший гравець зафарбовує небезпечне ребро (деяка клітинка отримує три сторони), другий негайно зафарбовує четверту сторону цієї клітинки і виграє. Якщо ж перший завжди грає безпечно, то завдяки парності симетрії другий робить останній безпечний хід. Після цього перший змушений створити тристоронню клітинку, і другий завершує її, виграючи.\n\nОтже, за правильної гри виграє другий гравець.",
+      "answer": "другий гравець",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the second player (the one who moves second) as the result; they are the same mathematical conclusion, only phrased differently."
+      }
+    }
+  ]
+}

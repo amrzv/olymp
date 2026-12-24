@@ -1,0 +1,85 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "Let \\(a = x-y\\), \\(b = y-z\\), \\(c = z-x\\), so \\(a+b+c=0\\) and \\(\\frac{1}{a}+\\frac{1}{b}+\\frac{1}{c}=\\frac{3}{2}\\). Let \\(s=a+b\\), so \\(c=-s\\) and \\(p=ab=\\frac{2s^2}{3s+2}\\). Then \\(\\frac{1}{a^2}+\\frac{1}{b^2}=\\frac{9s^2-4}{4s^2}\\), and adding \\(\\frac{1}{s^2}\\) yields \\(\\frac{9}{4}\\). The value is constantly \\(\\frac{9}{4}\\) whenever \\(a,b,c\\) are real and nonzero (which requires the discriminant \\(3s^2(s-2)/(3s+2)\\geq 0\\) with \\(s\\neq 0\\) and \\(3s+2\\neq 0\\)).",
+      "answer": "\\dfrac{9}{4}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the identical fraction 9/4."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "Перший тип: строго зростаючі п'ятицифрові числа — вибір 5 різних цифр з 1-9 (0 неможливо без ведучого нуля), кожна комбінація дає одне число: \\binom{9}{5}. Другий тип: неспадні послідовності цифр 0-5, але без ведучого нуля — еквівалентно неспадним послідовностям з {1,2,3,4,5}: \\binom{5+5-1}{5}=\\binom{9}{5}. Отже обидва типи мають по \\binom{9}{5} чисел.",
+      "answer": "кількість однакова",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both phrases convey that the quantities are equal/same (reference specifies 'of numbers' but contextually identical to student's 'quantity is the same')."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "Place A at (0,0) and align line AM with the positive x-axis. Let AC = b = 1 without loss of generality. Then C = (\\sqrt{3}/2, \\pm 1/2) (two symmetric cases). Let M = (m, 0). Let BH = CM = d, so B = (p, \\pm d) with the sign chosen so that M lies between B and C. Collinearity of B, M, C and BM = 1 yield the equation 16s^4 + 8s^2 - 3 = 0 where s = \\sqrt{3}/2 - m, with positive solution s^2 = 1/4. Thus m = (\\sqrt{3} \\mp 1)/2 and d = \\sqrt{2}/2. The resulting coordinate pairs for B give \\cos\\gamma = (\\sqrt{6} + \\sqrt{2})/4 or \\cos\\gamma = -(\\sqrt{6} - \\sqrt{2})/4, so \\gamma = 15^\\circ or 105^\\circ. Both configurations satisfy M on segment BC, BM = AC, BH \\perp AM (on the line), BH = CM and \\angle MAC = 30^\\circ.",
+      "answer": "15^\\\\,^{\\\\circ} \\text{ or } 105^\\\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the angles 15° or 105°, with 'або' and 'or' being equivalent terms."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "Розв'яжемо рівняння $3^n + 4^m = 5^k$ у невід'ємних цілих $n,m,k$.\n\nСпочатку зауважимо, що $m=0$ неможливе: для $m=0$ маємо $3^n + 1 \not\te 5^k \bmod 4$, оскільки $3^n + 1 \te 0$ або $2 \bmod 4$, а $5^k \te 1 \bmod 4$.\n\nОтже $m \te 1$. Тоді $3^n \te 5^k \bmod 4$, тож $(-1)^n \te 1 \bmod 4$, тобто $n$ парне. Нехай $n=2l$ з $l \te 0$. Рівняння стає $(3^l)^2 + (2^m)^2 = 5^k$.\n\nДля $k=0$ ліва частина $\te 2 > 1$, неможливо. Для $k=1$ маємо $3^n + 4^m = 5$, що дає єдиний розв'язок $(n,m,k)=(0,1,1)$.\n\nПрипустимо $k \te 2$. Тоді $n \te 2$ (бо для $n=0$ маємо $5^k - 1 = 4^m$, або $5^k - 2^{2m}=1$; єдиний розв'язок $k=1,m=1$ уже знайдено). Оскільки $n \te 2$, за модулем 9 маємо $k \te 0,2,4 \bmod 6$, отже $k$ парне.\n\nНехай $k=2q$ з $q \te 1$. Тоді $5^k - 2^{2m} = 3^n$, або $5^q - 2^m)(5^q + 2^m) = 3^n$. Фактори є степенями 3: $3^{n_1}, 3^{n_2}$ ($n_2 > n_1$, $n_1 + n_2 = n$). Тоді $3^{n_2} - 3^{n_1} = 2^{m+1}$, отже $3^{n_1}(3^{n_2-n_1}-1)=2^{m+1}$. Оскільки 3 не ділить 2, маємо $n_1=0$, тож $3^{n_2} - 1 = 2^{m+1}$, або $3^{n_2} - 2^{m+1} = 1$.\n\nЗа теоремою Мігайлеску єдиний розв'язок у натуральних степенях, що відрізняються на 1, — це $3^2 - 2^3 = 1$. Тоді $n_2=2$, $m+1=3$ (тобто $m=2$), $n=2$, $q=1$ (з $5^q - 2^m =1$), отже $k=2$. Це дає розв'язок $(2,2,2)$.\n\nТаким чином, єдиними розв'язками є $(0,1,1)$ та $(2,2,2)$.",
+      "answer": "(0,1,1), (2,2,2)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both list the same two triples; order of solution set is irrelevant per guidelines."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "Let m = n + 2008 n^2. Since 2008 ≡ 8 mod 100, m ≡ 8n^2 + n mod 100. The condition m ≡ 4 mod 10 holds precisely when n ≡ 2 or 6 mod 10. For n = 10t + 2, m ≡ 30t + 34 mod 100. As 30t mod 100 runs over all multiples of 10, m mod 100 runs over all numbers of the form 10k + 4 for k = 0 to 9. Similarly for n = 10t + 6, m ≡ 70t + 94 mod 100, yielding the same set. Hence the tens digit can be any from 0 to 9.",
+      "answer": "0,1,2,3,4,5,6,7,8,9",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference is single value 8; student lists 0-9 (ten distinct values); meanings differ."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "All pile sizes remain multiples of the initial gcd 7 under the first two operations, as these replace pairs with linear combinations preserving multiples of 7. The third operation also preserves this property. Thus all achievable sizes are multiples of 7. Since 2008 ≢ 0 (mod 7), five piles of 2008 stones is impossible.\n\nFor 2009, divide all quantities by 7 to obtain the equivalent problem with initial piles 6, 10, 15, 66, 287 and target five piles of 287. The first two operations allow arbitrary integer linear combinations on pairs (via repeated sums and differences), generating all residues modulo 287. The third operation permits equalizing any k piles whose total is exactly nk. By using sums with the existing 287-pile, the total sum can be increased by arbitrary multiples of 287 together with adjustments of size at most 66; since gcd(1,287)=1 the total sum can be made exactly 5·287=1435. The five-pile third operation then equalizes all piles to 287. Hence the target is reachable.",
+      "answer": "1. no; 2. yes",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference 'не можна' (cannot/no) for 1 and 'можна' (can/yes) for 2 match student's 'no' and 'yes' in meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "In quadrilateral ABCD, ∠ADB=90° (BD⊥AD), so ∠BDC=45°. △ABD is 30°-60°-90° (∠BAD=60°, ∠ABD=30°). △BCD has ∠CBD=75°, ∠BCD=60°, ∠BDC=45°. Place D at (0,0), A at (p,0), B at (0,p√3). By law of sines in △BCD, CD=p(√6+√2)/2 and C is at (-p(√3+1)/2, p(√3+1)/2). Line AC intersects BD (x=0) at (0, p√3/3). Thus DO=p√3/3, OB=2p√3/3, ratio 1:2.",
+      "answer": "1:2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "1:2 denotes the ratio equivalent to the fraction 1/2"
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "The possible colorings of rows (or columns) are the 16 binary 4-tuples. Thus at most 4 grids are possible, as each uses 4 distinct rows and 4 distinct columns. To achieve 4, partition the 16 vectors into odd- and even-weight subsets (each of size 8) and construct two grids on each subset as follows.\n\nOdd-weight grids:\n- Rows and columns both equal to the set of weight-1 vectors, realized by the identity matrix.\n- Rows and columns both equal to the set of weight-3 vectors, realized by the matrix whose rows are 0111, 1011, 1101, 1110 (any ordering yields the same column set).\n\nEven-weight grids:\n- Rows: 0000, 1100, 1010, 0110 arranged as\n  0000\n  1100\n  1010\n  0110\n  (columns: 0110, 0101, 0011, 0000).\n- Rows: 1111, 0011, 0101, 1001 arranged as\n  1111\n  0011\n  0101\n  1001\n  (columns: 1001, 1010, 1100, 1111).\n\nThe four row sets are pairwise disjoint and cover all 16 vectors; likewise for the four column sets. Hence exactly 4 grids satisfy the conditions.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both are exactly the number 4."
+      }
+    }
+  ]
+}

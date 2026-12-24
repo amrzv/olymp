@@ -1,0 +1,85 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "Let $a=x-y$, $b=y-z$, $c=z-x$. These are nonzero (they appear in denominators) and $a+b+c=0$.\n\nThen\n$$\\left(\\frac1a+\\frac1b+\\frac1c\\right)^2=\\frac1{a^2}+\\frac1{b^2}+\\frac1{c^2}+2\\left(\\frac1{ab}+\\frac1{bc}+\\frac1{ca}\\right)=\\frac1{a^2}+\\frac1{b^2}+\\frac1{c^2}+\\frac{2(a+b+c)}{abc}.$$\nSince $a+b+c=0$, the last term vanishes, so\n$$\\frac1{(x-y)^2}+\\frac1{(y-z)^2}+\\frac1{(z-x)^2}=\\left(\\frac32\\right)^2=\\frac94.$$\n\nSuch numbers do exist: for $x=2$, $y=1$, $z=0$ we get $\\frac11+\\frac11+\\frac1{-2}=\\frac32$, and the expression equals $1+1+\\frac14=\\frac94$.\n\nHence the only possible value is $\\frac94$.",
+      "answer": "\\frac{9}{4}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, \\frac{9}{4}; only the formatting differs."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "Let $A$ be the set of five-digit numbers $\\overline{a_1a_2a_3a_4a_5}$ with $a_1<a_2<a_3<a_4<a_5$. The leading digit is nonzero, so $1\\le a_1$ and $a_5\\le 9$.\n\nLet $B$ be the set of five-digit numbers $\\overline{b_1b_2b_3b_4b_5}$ with $b_1\\le b_2\\le b_3\\le b_4\\le b_5\\le 5$. Again $b_1\\ge 1$.\n\nDefine $f:A\\to B$ by $b_i=a_i-(i-1)$, i.e. $(a_1,a_2,a_3,a_4,a_5)\\mapsto(a_1,\\,a_2-1,\\,a_3-2,\\,a_4-3,\\,a_5-4)$.\n\nThe image lies in $B$: since $a_{i+1}\\ge a_i+1$, we get $b_{i+1}=a_{i+1}-i\\ge a_i-(i-1)=b_i$; also $b_1=a_1\\ge 1$ and $b_5=a_5-4\\le 5$.\n\nThe inverse map $a_i=b_i+(i-1)$ sends $B$ to $A$: $a_{i+1}=b_{i+1}+i>b_i+(i-1)=a_i$, $a_1=b_1\\ge 1$, and $a_5=b_5+4\\le 9$.\n\nHence $f$ is a bijection and $|A|=|B|$. Each number in $A$ corresponds to a 5-element subset of $\\{1,\\dots,9\\}$ written in increasing order, so $|A|=|B|=\\binom{9}{5}=126$.\n\nTherefore there are equally many numbers of both kinds, 126 each.",
+      "answer": "Equally many (порівну): there are $\\binom{9}{5}=126$ numbers of each kind.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the quantities of numbers are equal; the student says there are equally many of each kind (with the extra detail of 126 each), which is the same conclusion."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "Let $K$ be the foot of the perpendicular from $C$ to line $AM$. Since $\\angle MAC=30^\\circ$, the right triangle $AKC$ gives $CK=\\tfrac12 AC=\\tfrac12 BM$.\n\nPoints $H$ and $K$ are the projections of $B$ and $C$ onto line $AM$, and $M$ lies between $B$ and $C$, so $M$ lies between $H$ and $K$. Hence the right triangles $BHM$ and $CKM$ have equal acute angles at $M$ (vertical angles); call this angle $\\varphi$. Then $BH=BM\\sin\\varphi$ and $CK=CM\\sin\\varphi$, so\n$$BH\\cdot CM=BM\\cdot CK=\\tfrac12 BM^2.$$\nSince $BH=CM$, we get $BH^2=\\tfrac12 BM^2$, so $\\sin\\varphi=\\dfrac{BH}{BM}=\\dfrac{1}{\\sqrt2}$ and $\\varphi=45^\\circ$.\n\nThus the angle between lines $AM$ and $BC$ is $45^\\circ$, which means $\\angle AMC=45^\\circ$ or $\\angle AMC=135^\\circ$. In triangle $AMC$,\n$$\\angle ACB=180^\\circ-30^\\circ-\\angle AMC\\in\\{105^\\circ,\\;15^\\circ\\}.$$\n\nBoth cases occur. Take a triangle $AMC$ with $\\angle A=30^\\circ$ and $\\angle M=45^\\circ$ (respectively $135^\\circ$). By the law of sines, $CM=AC\\cdot\\dfrac{\\sin30^\\circ}{\\sin\\angle AMC}=\\dfrac{AC}{\\sqrt2}$ in either case. Place $B$ on ray $CM$ beyond $M$ with $BM=AC$. Then $BH=BM\\sin45^\\circ=\\dfrac{AC}{\\sqrt2}=CM$, so all conditions hold, with $\\angle ACB=105^\\circ$ (respectively $15^\\circ$).\n\nAnswer: $\\angle ACB=105^\\circ$ or $\\angle ACB=15^\\circ$.",
+      "answer": "$105^\\circ$ or $15^\\circ$ (both cases are possible)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two possible values, 15° and 105°; only the order and language differ."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "1) If k=0, the right side is 1 while the left side is at least 2 — impossible. If m=0, then 3^n+1 is even while 5^k is odd — impossible. Hence m\\ge 1, k\\ge 1.\n\n2) Case n=0: 1+4^m=5^k. If m\\ge 2, then modulo 8 we get 5^k\\equiv 1, so k is even, and then 5^k\\equiv 1 \\pmod 3, while 1+4^m\\equiv 2 \\pmod 3 — a contradiction. So m=1, which gives 5^k=5, k=1. Solution: (0,1,1).\n\n3) Case n\\ge 1 (and m\\ge 1, k\\ge 1). Modulo 3: 4^m\\equiv 5^k, i.e. 1\\equiv(-1)^k, so k=2l. Modulo 4: 3^n\\equiv 5^k\\equiv 1, i.e. (-1)^n\\equiv 1, so n=2p with p\\ge 1. Then\n(5^l-3^p)(5^l+3^p)=2^{2m},\nso 5^l-3^p=2^a, 5^l+3^p=2^b with 0\\le a<b, a+b=2m. Subtracting: 2\\cdot 3^p=2^a(2^{b-a}-1), where 2^{b-a}-1 is odd, hence a=1 and b=2m-1. Thus 3^p=2^{2m-2}-1=(2^{m-1}-1)(2^{m-1}+1). Both factors are powers of 3 that differ by 2, so they are 1 and 3, giving m=2, p=1. Then 5^l=3^p+2=5, so l=1. Solution: (n,m,k)=(2,2,2), and indeed 9+16=25.\n\nAnswer: (n,m,k)=(0,1,1) and (2,2,2).",
+      "answer": "(n,m,k)=(0,1,1) \\text{ and } (n,m,k)=(2,2,2)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set of two triples, (0,1,1) and (2,2,2); only the ordering and labeling differ."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "Remark on the statement. For the expression exactly as printed, $n+2008n^2$, the tens digit is not determined: $n=2$ gives 8034 and $n=12$ gives 289164 (in general $n=10k+2$ gives a number congruent to $30k+34$ modulo 100, so every digit occurs). I therefore assume the formula is a misprint of $N=n^2+2008n$, a known type of olympiad problem for which the answer is unique; the answer 8 below is for that reading.\n\nSolution for $N=n^2+2008n$. Write $N=(n+1004)^2-1004^2=(n+1004)^2-1008016$. If $N$ ends in 4, then $(n+1004)^2=N+1008016$ ends in 0. Hence $n+1004$ is divisible by 2 and by 5, i.e. by 10, so $(n+1004)^2$ is divisible by 100 and ends in 00. Therefore $N\\equiv 0-16\\equiv 84 \\pmod{100}$: the number ends in 84, and its tens digit is 8. Such $n$ exist, e.g. $n=6$ gives $N=36+12048=12084$.",
+      "answer": "8",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 8."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "All initial pile sizes are multiples of 7: 42 = 7·6, 70 = 7·10, 105 = 7·15, 462 = 7·66, 2009 = 7·287.\n\nInvariant: every pile size stays divisible by 7. For the first two operations: if 7 | a and 7 | b, then 7 | (a+b) and 7 | |a−b|. For the third operation: there are always exactly 5 piles, so k ≤ 5 and gcd(k,7) = 1; the chosen piles have total nk divisible by 7, hence 7 | n.\n\n1) 2008 = 7·286 + 6 is not divisible by 7, so five piles of 2008 stones cannot be obtained.\n\n2) It is possible. Explicit sequence:\n- Piles 70 and 105 (a = 70, b = 105): replace by 70 and |70−105| = 35.\n- Piles 35 and 42 (a = 35, b = 42): replace by 35 and |35−42| = 7.\nNow the piles are 7, 70, 35, 462, 2009.\n- Using the pile a = 7, any other pile b can be replaced by b+7. Do this repeatedly: 70 → 2002 (276 times), 35 → 2009 (282 times), 462 → 2016 (222 times).\nNow the piles are 7, 2002, 2009, 2016, 2009.\n- Piles 2002 and 7 (a = 2002, b = 7): replace by 2002 and 2002+7 = 2009.\nNow the piles are 2009, 2002, 2009, 2016, 2009.\n- Take k = 2 piles 2002 and 2016: their total is 4018 = 2·2009, so replace them by two piles of 2009.\nAll five piles now contain 2009 stones.",
+      "answer": "1) No, it is impossible to get five piles of 2008. 2) Yes, it is possible to get five piles of 2009.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says part 1 is not possible and part 2 is possible; the student says part 1 is impossible and part 2 is possible. The verdicts agree in both parts."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "Since $BD\\perp AD$, we have $\\angle ADB=90^\\circ$, so $\\angle BDC=135^\\circ-90^\\circ=45^\\circ$. In triangle $ABD$: $\\angle ABD=30^\\circ$. In triangle $BCD$: $\\angle CBD=180^\\circ-60^\\circ-45^\\circ=75^\\circ$. Hence $\\angle ABC=30^\\circ+75^\\circ=105^\\circ$.\n\nLet $AD=1$. Then $AB=2$ and $BD=\\sqrt3$. By the law of sines in triangle $BCD$: $\\frac{BD}{\\sin 60^\\circ}=2$, so $BC=2\\sin45^\\circ=\\sqrt2$ and $CD=2\\sin75^\\circ$.\n\nTriangles $ADC$ and $ABC$ share the base $AC$, and their heights from $D$ and $B$ are in the ratio $DO:OB$ (because $O$ is the intersection of $BD$ with $AC$). Therefore\n$$\\frac{DO}{OB}=\\frac{S_{ADC}}{S_{ABC}}=\\frac{\\tfrac12\\cdot AD\\cdot DC\\cdot\\sin135^\\circ}{\\tfrac12\\cdot AB\\cdot BC\\cdot\\sin105^\\circ}=\\frac{\\tfrac12\\cdot1\\cdot2\\sin75^\\circ\\cdot\\tfrac{\\sqrt2}{2}}{\\tfrac12\\cdot2\\cdot\\sqrt2\\cdot\\sin75^\\circ}=\\frac12.$$\n\nCoordinate check: $D=(0,0)$, $A=(1,0)$, $B=(0,\\sqrt3)$, $C=\\left(-\\tfrac{\\sqrt3+1}{2},\\tfrac{\\sqrt3+1}{2}\\right)$. Line $AC$ meets $BD$ (the line $x=0$) at $O=(0,\\tfrac{1}{\\sqrt3})$, so $DO=\\tfrac1{\\sqrt3}$, $OB=\\tfrac2{\\sqrt3}$.\n\nThus $DO:OB=1:2$.",
+      "answer": "$DO:OB = 1:2$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's ratio DO:OB = 1:2 denotes the same value as the reference answer \\frac{1}{2}, assuming the reference is the same ratio DO:OB."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "Answer: 4.\n\nUpper bound. A row of 4 cells can be coloured in 2^4 = 16 ways. With k squares there are 4k rows, all of which must be different, so 4k ≤ 16 and k ≤ 4.\n\nExample with 4 squares (0 = red, 1 = blue; rows are listed from top to bottom, each read left to right):\n\nA: 0000 / 1111 / 0011 / 0101\nB: 1001 / 1000 / 1011 / 1010\nC: 0111 / 0010 / 0110 / 1101\nD: 1110 / 1100 / 0001 / 0100\n\nRows: the 16 rows listed are exactly the 16 binary words of length 4, each occurring once (A: 0000, 1111, 0011, 0101; B: 1001, 1000, 1011, 1010; C: 0111, 0010, 0110, 1101; D: 1110, 1100, 0001, 0100).\n\nColumns (each read top to bottom, columns taken left to right):\nA: 0100, 0101, 0110, 0111\nB: 1111, 0000, 0011, 1010\nC: 0001, 1011, 1110, 1001\nD: 1100, 1101, 1000, 0010\nThese are again all 16 binary words of length 4, each occurring once.\n\nSo all rows are pairwise different and all columns are pairwise different. Hence 4 squares are possible, and by the bound this is the maximum.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 4, so they are identical."
+      }
+    }
+  ]
+}

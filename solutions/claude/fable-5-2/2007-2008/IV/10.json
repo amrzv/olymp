@@ -1,0 +1,55 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "By the triangle inequality, $1=|x+y|+|x-y|\\ge |(x+y)+(x-y)|=2|x|$ and $1=|x+y|+|x-y|\\ge |(x+y)-(x-y)|=2|y|$. Hence $|x|\\le \\frac12$ and $|y|\\le \\frac12$.\n\nWrite the expression as $f(x)+f(y)$, where $f(t)=t^2-6t=(t-3)^2-9$. The function $f$ is strictly decreasing for $t\\le 3$, in particular on $[-\\frac12,\\frac12]$. Therefore, for $t\\in[-\\frac12,\\frac12]$, $$-\\frac{11}{4}=f\\left(\\tfrac12\\right)\\le f(t)\\le f\\left(-\\tfrac12\\right)=\\frac{13}{4}.$$ Adding these bounds for $t=x$ and $t=y$ gives $$-\\frac{11}{2}\\le x^2-6x+y^2-6y\\le \\frac{13}{2}.$$\n\nBoth bounds are attained at points satisfying the condition: for $x=y=\\frac12$ we have $|x+y|+|x-y|=1+0=1$ and the value is $\\frac14-3+\\frac14-3=-\\frac{11}{2}$; for $x=y=-\\frac12$ we have $|x+y|+|x-y|=1+0=1$ and the value is $\\frac14+3+\\frac14+3=\\frac{13}{2}$.\n\nSo the minimum is $-\\frac{11}{2}$ and the maximum is $\\frac{13}{2}$.",
+      "answer": "Minimum: $-\\frac{11}{2}$ (at $x=y=\\frac12$); maximum: $\\frac{13}{2}$ (at $x=y=-\\frac12$)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the same minimum -11/2 and maximum 13/2 as the reference; the extra information about where the extrema are attained is consistent with those values."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "Let $\\theta=\\angle ABC=\\angle ADC$. By the condition, $DC=DK$ (base $CK$) and $BC=BL$ (base $CL$). Since $AB\\parallel CD$ and $AD\\parallel BC$, we get $\\angle DCK=\\angle BCL=\\theta$; these are base angles of isosceles triangles, so $\\theta<90^\\circ$ and $\\angle CDK=\\angle CBL=180^\\circ-2\\theta$.\\n\\n1) $\\alpha=\\theta$. The bisector from the apex of an isosceles triangle is also its altitude and median, so $DQ\\perp BK$ at the midpoint $N$ of $CK$, and $BQ\\perp DL$ at the midpoint $M$ of $CL$. In right triangle $BMC$, $\\angle MBC=90^\\circ-\\theta$ is acute, and $M$ lies on the opposite side of line $BK$ from $D$. Hence ray $BM$ meets the perpendicular $DN$ to $BK$ at a point $Q$ with $N$ between $D$ and $Q$, and from right triangle $BNQ$: $\\angle BQD=\\angle BQN=90^\\circ-\\angle NBQ=\\theta$. Thus $\\theta=\\alpha$.\\n\\n2) $AK=AL=BD$. Points $A$ and $K$ lie on opposite sides of line $DC$, so $\\angle ADK=\\angle ADC+\\angle CDK=\\theta+(180^\\circ-2\\theta)=180^\\circ-\\theta=\\angle DAB$. With the common side $AD$ and $DK=DC=AB$ this gives $\\triangle ADK=\\triangle DAB$, so $AK=BD$. Similarly, $A$ and $L$ lie on opposite sides of line $BC$, so $\\angle ABL=\\angle ABC+\\angle CBL=180^\\circ-\\theta=\\angle BAD$; $AB$ is common and $BL=BC=AD$, so $\\triangle ABL=\\triangle BAD$ and $AL=BD$.\\n\\n3) $KL=2BD\\cos\\alpha$. From right triangles $DNC$ and $BMC$: $CK=2CN=2CD\\cos\\theta$, $CL=2CM=2CB\\cos\\theta$, and $\\angle KCL=\\angle DCB$ (vertical angles). Hence $\\triangle CKL\\sim\\triangle CDB$ with ratio $2\\cos\\theta$, so $a=KL=2BD\\cos\\alpha$, i.e. $BD=\\dfrac{a}{2\\cos\\alpha}$.\\n\\n4) Triangle $ALK$ is isosceles with $AK=AL=\\dfrac{a}{2\\cos\\alpha}$ and base $KL=a$, so $\\cos\\angle AKL=\\dfrac{a/2}{AK}=\\cos\\alpha$, i.e. $\\angle AKL=\\alpha$. By the law of sines, $R=\\dfrac{AL}{2\\sin\\angle AKL}=\\dfrac{a}{4\\sin\\alpha\\cos\\alpha}=\\dfrac{a}{2\\sin 2\\alpha}$.",
+      "answer": "R=\\dfrac{a}{2\\sin 2\\alpha}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same expression a/(2 sin 2α); the student's only adds the label R."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "Example: the progression $1,2,4,\\dots,2^{10}=1024$ (ratio 2) has 11 terms in $A$, so $M\\ge 11$. Upper bound: let $b_k=bq^k$ be an increasing geometric progression with $M\\ge 2$ terms in $A$; then $b>0$, $q>1$. Let these terms be $b_{k_1}<b_{k_2}<\\dots<b_{k_M}$ with $k_1<\\dots<k_M$. Since $q^{k_2-k_1}=b_{k_2}/b_{k_1}$ is rational, there is a least positive integer $d$ with $q^d\\in\\mathbb{Q}$. For each $i$ the number $q^{k_i-k_1}=b_{k_i}/b_{k_1}$ is rational; writing $k_i-k_1=ds_i+t_i$ with $0\\le t_i<d$ gives $q^{t_i}=q^{k_i-k_1}/(q^d)^{s_i}\\in\\mathbb{Q}$, so $t_i=0$ by minimality of $d$. Hence $k_i-k_1=ds_i$ with integers $0=s_1<s_2<\\dots<s_M$, so $s_M\\ge M-1$. Write $q^d=m/n$ in lowest terms, $m>n\\ge 1$, so $m\\ge 2$. Then $b_{k_M}=b_{k_1}m^{s_M}/n^{s_M}$ is an integer and $\\gcd(m,n)=1$, so $n^{s_M}\\mid b_{k_1}$ and therefore $b_{k_M}=\\frac{b_{k_1}}{n^{s_M}}\\,m^{s_M}\\ge m^{s_M}\\ge 2^{M-1}$. Since $b_{k_M}\\le 2008<2048=2^{11}$, we get $M-1\\le 10$, i.e. $M\\le 11$. Together with the example, $M=11$.",
+      "answer": "M = 11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer M = 11 gives the same value as the reference answer 11; the variable label is just notation."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "Let $N=n^3+2009n^2+27n$. Since $(n+3)^3=n^3+9n^2+27n+27$, we have $N=(n+3)^3-27+2000n^2$. The last digit of $N$ is 3, so $N\\equiv 3 \\pmod{10}$, which gives $(n+3)^3\\equiv 30\\equiv 0 \\pmod{10}$. Hence $(n+3)^3$ is divisible by the primes 2 and 5, so $n+3$ is divisible by 2 and by 5, i.e. $10\\mid n+3$. Therefore $1000\\mid (n+3)^3$, and also $1000\\mid 2000n^2$, so $N\\equiv -27\\equiv 973 \\pmod{1000}$. Since $N>0$, its last three digits are $973$. Check: $n=7$ gives $N=343+98441+189=98973$. Thus the hundreds digit is 9 and the tens digit is 7.",
+      "answer": "Hundreds digit: $9$; tens digit: $7$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the digits 9 and 7 in order (hundreds, then tens), which reads as the digit pair 97 in the reference. The student's explicit labelling suggests the problem asked for these two digits, so the answers are consistent, though this cannot be confirmed without the problem statement."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "Upper bound. Suppose a rectangle with no painted cells occupies $a$ rows and $b$ columns. Those $a$ rows contain exactly $a$ painted cells, which lie in $a$ distinct columns, and none of these columns can be among the $b$ columns of the rectangle. Hence $a \\le 10-b$, i.e. $a+b\\le 10$, and the area satisfies $ab \\le \\left(\\frac{a+b}{2}\\right)^2 \\le 25$.\n\nExample. Paint the cells $(i,\\,i+5)$ for $i=1,\\dots,5$ and $(i,\\,i-5)$ for $i=6,\\dots,10$ (row, column). Each row and each column contains exactly one painted cell, and the $5\\times 5$ square formed by rows $1$–$5$ and columns $1$–$5$ contains no painted cell. Its area is $25$.\n\nTherefore the largest possible value of the area of the maximal empty rectangle is $25$.",
+      "answer": "25",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 25."
+      }
+    }
+  ]
+}

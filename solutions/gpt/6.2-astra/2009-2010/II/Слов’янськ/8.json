@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#1",
+      "solution": "Нехай рік тому сестрі було $x$ років, а братові — $2x$ років. Через п’ять років від сьогодні, тобто через шість років від того моменту, відношення віку брата до віку сестри становитиме $(2x+6):(x+6)=8:7$. Тому $7(2x+6)=8(x+6)$, звідки $6x=6$ і $x=1$. Отже, зараз братові $2x+1=3$ роки, а сестрі $x+1=2$ роки.",
+      "answer": "Братові — 3 роки, сестрі — 2 роки.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the brother is 3 years old and the sister is 2 years old."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#4",
+      "solution": "Числа від 1 до 99 займають \\(9+2\\cdot90=189\\) позицій. Оскільки \\(2009-189=1820=3\\cdot606+2\\), то після 606 повних тризначних чисел треба взяти другу цифру наступного числа. Це число \\(100+606=706\\), а його друга цифра — 0.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the digit 0. The parenthetical sequence only illustrates its position."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/8.md#1",
+      "solution": "Запишемо рівність у вигляді $n^3 = k! + 2$.\n\nВипадок $k \\ge 4$. Число $k!$ ділиться на $4$, тому $n^3 = k! + 2$ дає остачу $2$ при діленні на $4$. Зокрема, $n^3$ парне, отже, і $n$ парне. Але тоді $n^3$ ділиться на $8$, а тому й на $4$, що суперечить остачі $2$. Отже, при $k \\ge 4$ розв'язків немає.\n\nВипадок $k \\le 3$. Перевіримо всі значення:\n1) $k = 1$: $n^3 = 3$. Оскільки $1^3 < 3 < 2^3$, натуральних розв'язків немає.\n2) $k = 2$: $n^3 = 4$. Оскільки $1^3 < 4 < 2^3$, натуральних розв'язків немає.\n3) $k = 3$: $n^3 = 8$, звідки $n = 2$.\n\nПеревірка: $2^3 - 2 = 6 = 3!$. Отже, єдиною парою є $n = 2$, $k = 3$.",
+      "answer": "$(n, k) = (2, 3)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state n = 2 and k = 3; the ordered pair (n, k) = (2, 3) is just a different notation for the same single solution."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#2",
+      "solution": "Позначимо вершини по колу $A_1, A_2, \\dots, A_{2009}$ (індекси беремо за модулем $2009$), а кількість відмічених вершин — $k$.\n\n**Пункт 1.**\n\nОцінка. Кожна з $2009$ сторін має не більше одного відміченого кінця, а кожна вершина є кінцем рівно двох сторін. Тому $2k \\le 2009$, тобто $k \\le 1004$.\n\nПриклад. Відмітимо $A_2, A_4, \\dots, A_{2008}$. Це $1004$ вершини, і жодні дві з них не є сусідніми.\n\n**Пункт 2.**\n\nПокажемо, що умова рівносильна такій: немає трьох послідовних відмічених вершин.\n\n- Якщо відмічено $A_{i-1}, A_i, A_{i+1}$, то кожна з них з’єднана стороною принаймні з однією з двох інших, тож умову порушено.\n- Навпаки, нехай для деяких трьох відмічених вершин умову порушено, тобто кожна з них сусідня принаймні з однією з двох інших. Одна сторона містить лише дві з цих вершин, тому серед них є щонайменше дві пари сусідніх. Дві різні пари з трьох вершин мають спільну вершину. Вона сусідня з обома іншими, отже, ці три вершини послідовні.\n\nОцінка. Розглянемо $2009$ трійок послідовних вершин $(A_i, A_{i+1}, A_{i+2})$. У кожній з них не більше двох відмічених вершин, а кожна вершина входить рівно в три трійки. Тому $3k \\le 2 \\cdot 2009 = 4018$, звідки $k \\le 1339$.\n\nПриклад. Не відмічаємо вершини $A_3, A_6, \\dots, A_{2007}$ (їх $669$) та $A_{2009}$, а всі інші відмічаємо. Відмічено $2009 - 670 = 1339$ вершин. Вони розбиваються на групи послідовних вершин $(A_1, A_2), (A_4, A_5), \\dots, (A_{2005}, A_{2006}), (A_{2008})$, відокремлені невідміченими вершинами. Отже, трьох послідовних відмічених вершин немає, і умова виконується.\n\nТаким чином, найбільші кількості дорівнюють $1004$ у пункті 1 та $1339$ у пункті 2.",
+      "answer": "1) $1004$; 2) $1339$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 1004 for part 1 and 1339 for part 2; the only differences are in formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#3",
+      "solution": "Нехай у класі $m$ хлопчиків і $d$ дівчаток. Подаровано $md$ цукерок «Білочка» і $md$ цукерок «Караван», тобто всього $2md$. З'їдено $2m+3d$ цукерок. За умовою $2m+3d=\\frac14\\cdot 2md$, звідки $md-4m-6d=0$, або $(m-6)(d-4)=24$.\n\nКожен хлопчик отримав $d$ цукерок і з'їв 2 з них, тому $d\\ge 2$. Кожна дівчинка отримала $m$ цукерок і з'їла 3 з них, тому $m\\ge 3$. Якби обидва множники були від'ємними, то $|m-6|\\le 3$ і $|d-4|\\le 2$, тож їхній добуток не перевищував би $6<24$, що неможливо. Отже, $a=m-6$ і $b=d-4$ є натуральними числами, причому $ab=24$.\n\nОцінка. З нерівності $(a-1)(b-1)\\ge 0$ маємо $a+b\\le ab+1=25$. Тому $m+d=a+b+10\\le 35$.\n\nПриклад. Нехай $m=30$, $d=5$. Тоді подаровано $2\\cdot 30\\cdot 5=300$ цукерок, а з'їдено $2\\cdot 30+3\\cdot 5=75=\\frac{300}{4}$. Умови $d\\ge 2$ і $m\\ge 3$ виконано. (Підходить також $m=7$, $d=28$: подаровано 392, з'їдено 98.)\n\nОтже, найбільша можлива кількість дітей у класі дорівнює 35.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same integer, 35, so they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#7",
+      "solution": "Varya, who moves first, wins: she splits the board into two congruent empty parts and then copies Tanya's moves. (Frames may be placed in either orientation.)\n\n**First move.** Varya takes $n=2009$ and paints the frame of the $2009\\times 2011$ rectangle that occupies the full height $2009$ and columns $1,\\dots,2011$. The unpainted cells form two rectangles:\n- $A$, inside the frame, of size $(2009-2)\\times(2011-2)=2007\\times 2009$;\n- $B$, outside the frame, of size $2009\\times(4018-2011)=2009\\times 2007$.\n\nSo $A$ and $B$ are congruent: there is a motion $\\varphi$ (a $90^\\circ$ rotation followed by a translation) that maps $A$ onto $B$, cells to cells.\n\n**Every later frame lies entirely in $A$ or entirely in $B$.** Any frame is a connected set of cells, where neighbouring cells share a side: it is either a closed ring of cells or one of the solid rectangles $1\\times1$, $2\\times2$, $1\\times3$, $2\\times4$. The cells of $A$ lie in columns $2,\\dots,2010$ and the cells of $B$ lie in columns $2012,\\dots,4018$. Column $2011$ is completely painted, so no cell of $A$ is adjacent to a cell of $B$. Hence a new frame, which contains no painted cells, cannot contain cells of both $A$ and $B$.\n\n**Copying strategy.** Varya keeps the following invariant: after each of her moves, the painted cells of $A$ and the painted cells of $B$ correspond to each other under $\\varphi$. After the first move this holds, since both $A$ and $B$ are empty.\n\nSuppose Tanya paints a frame $F$ in $A$. Then $\\varphi(F)$ is a frame of the same permitted size and lies in $B$. By the invariant all its cells are unpainted, because Tanya's move changed only $A$. Varya paints $\\varphi(F)$. If Tanya paints $F$ in $B$, Varya similarly paints $\\varphi^{-1}(F)$ in $A$. In both cases the invariant is restored.\n\nThus Varya can answer every move of Tanya. The board is finite, so the game ends, and the player left without a move is Tanya. Therefore Varya paints the last frame and wins.",
+      "answer": "Varya (Варя), the first player",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that Varya wins, and the student's answer names Varya as the winner. The added descriptor 'the first player' only identifies her role and does not contradict the reference."
+      }
+    }
+  ]
+}

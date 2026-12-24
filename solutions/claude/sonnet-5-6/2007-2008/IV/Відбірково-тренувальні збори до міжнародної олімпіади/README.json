@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Let the row contain $D$ digits and $L$ letters. The conditions say that the digits, read from left to right, are non-decreasing, and the letters are non-decreasing in alphabetical order. So equal digits are consecutive in the digit subsequence. Let $r$ be the number of pairs of neighbouring equal digits in that subsequence, and $s$ the same number for letters. Then $D\\le 10+r$ and $L\\le 33+s$.\n\nBetween the two digits of such a pair there are no other digits, but there must be at least two symbols. So they are separated by a block of at least 2 letters. Likewise, the two letters of a repeated letter pair are separated by a block of at least 2 digits.\n\nSplit the row into maximal blocks of digits and maximal blocks of letters.\n\n1) Bound for letters. Let $m$ be the number of digit blocks (if there are no digits, the length is at most 33). Each repeated digit pair uses its own letter block lying between two digit blocks, so $r\\le m-1$. Each repeated letter pair needs its own digit block of length at least 2, so $D\\ge m+s\\ge r+1+s$. Together with $D\\le 10+r$ this gives $s\\le 9$. Hence $L\\le 42$.\n\n2) Bound for digits. Each repeated digit pair needs its own letter block of length at least 2, so $2r\\le L\\le 42$. Thus $r\\le 21$ and $D\\le 31$.\n\nTherefore $D+L\\le 73$.\n\nExample with 73 symbols:\n0аб01бв12вг23гґ34ґд45де56еє67єж78жз89зи9ії9йк9лм9но9пр9ст9уф9хц9чш9щь9юя9\n\nIt has 31 digits and 42 letters (all 33 letters, 9 of them twice). Both orders are respected, and any two equal symbols have at least two symbols between them.",
+      "answer": "73",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 73."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "**Step 1: $f(y)>y$ for every $y>0$.**\nSuppose $f(y)<y$ and put $x=y-f(y)>0$. Then $x+f(y)=y$, so the equation reads $f(y)=f(x+y)+f(y)$. This gives $f(x+y)=0$, which is impossible.\nSuppose $f(y)=y$. Then the equation reads $f(x+y)=f(x+y)+y$, so $y=0$, which is also impossible.\n\n**Step 2: reformulation.** Let $g(y)=f(y)-y>0$. Then\n$$f(x+f(y))=x+y+g(y)+g\\big(x+y+g(y)\\big),$$\n$$f(x+y)+f(y)=x+y+g(x+y)+y+g(y).$$\nHence $g(x+y+g(y))=g(x+y)+y$. Setting $t=x+y$, we get\n$$g(t+g(y))=g(t)+y\\qquad (t>y>0).\\quad (\\ast)$$\n\n**Step 3: $g$ is injective.** Let $g(a)=g(b)$ and take $t>\\max(a,b)$. By $(\\ast)$,\n$$g(t)+a=g(t+g(a))=g(t+g(b))=g(t)+b,$$\nso $a=b$.\n\n**Step 4: $g$ is additive.** Let $u,v>0$ and $t>u+v$. Applying $(\\ast)$ twice gives\n$$g(t+g(u)+g(v))=g(t+g(u))+v=g(t)+u+v.$$\nApplying it once gives\n$$g(t+g(u+v))=g(t)+u+v.$$\nBy injectivity, $t+g(u)+g(v)=t+g(u+v)$, that is, $g(u+v)=g(u)+g(v)$.\n\n**Step 5: conclusion.** Since $g$ is additive and positive, it is strictly increasing: $g(u+v)=g(u)+g(v)>g(u)$. Additivity gives $g(q)=q\\,g(1)$ for every positive rational $q$. For any $x>0$ and positive rationals $p<x<q$ we have $p\\,g(1)<g(x)<q\\,g(1)$. Letting $p,q\\to x$ yields $g(x)=cx$, where $c=g(1)>0$.\n\nSubstituting into $(\\ast)$ gives $c(t+cy)=ct+y$, so $c^2=1$, and hence $c=1$. Therefore $g(x)=x$ and $f(x)=2x$.\n\n**Check:** $f(x+f(y))=f(x+2y)=2x+4y$, and $f(x+y)+f(y)=2(x+y)+2y=2x+4y$.\n\nSo the only such function is $f(x)=2x$.",
+      "answer": "$f(x)=2x$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same function, f(x) = 2x; they differ only in spacing."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#8",
+      "solution": "Here $\\mathbb N=\\{1,2,3,\\dots\\}$.\n\n**1. $f$ is non-decreasing.** Since $f(f(n))\\ge 1$, the condition gives $f(m+n)\\ge f(m)$.\n\n**2. Key observation.** If $f(n)>n$, put $m=f(n)-n\\in\\mathbb N$. Then $f(f(n))\\ge f(f(n)-n)+f(f(n))-1$, so $f(f(n)-n)=1$.\n\n**3. Upper bound: $f(n)\\le n+1$ for all $n$.** Suppose $f(a)=b\\ge a+2$ for some $a$. Since $b>a$, monotonicity gives $f(f(a))=f(b)\\ge f(a)=b$. Hence $f(m+a)\\ge f(m)+b-1$ for all $m$. By induction on $k$,\n$$f(ka)\\ge k(b-1)+1\\ge ka+k+1.$$\nThus $f(ka)>ka$, and by step 2, $f(f(ka)-ka)=1$. Since $f(ka)-ka\\ge k+1$ and $f$ is non-decreasing, $f(k+1)=1$ for every $k$. Choosing $k\\ge a$ gives $f(a)\\le f(k+1)=1$, which contradicts $f(a)=b\\ge 3$. Therefore $f(2008)\\le 2009$.\n\n**4. Every value $1,\\dots,2009$ occurs.**\n\n(a) For $v\\in\\{1,\\dots,2008\\}$ let $d=2008-v\\ge 0$ and $f(n)=\\max(1,n-d)$, so $f(2008)=v$. Here $f(f(n))=\\max(1,n-2d)$, so we need\n$$f(m+n)\\ge \\max(1,m-d)+\\max(1,n-2d)-1.$$\nIf one of the two maxima equals $1$, the right side equals the other one, which does not exceed $\\max(1,m+n-d)=f(m+n)$. If both exceed $1$, the right side is $m+n-3d-1<m+n-d\\le f(m+n)$.\n\n(b) For the value $2009$ let $f(n)=n+1$ if $2008\\mid n$, and $f(n)=n$ otherwise. If $2008\\mid n$ then $2008\\nmid n+1$, so always $f(f(n))=f(n)$. Writing $f(n)=n+e(n)$ with $e(n)\\in\\{0,1\\}$, the condition becomes $e(m+n)\\ge e(m)+e(n)-1$. If $e(m)=e(n)=1$, then $2008\\mid m+n$, so $e(m+n)=1$. Otherwise the right side is $\\le 0$. So the condition holds, and $f(2008)=2009$.\n\nHence the possible values of $f(2008)$ are exactly the integers from $1$ to $2009$.",
+      "answer": "$f(2008)\\in\\{1,2,3,\\dots,2009\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the same set of values, the integers from 1 to 2009 inclusive. The student writes it as the set of possible values of f(2008), which matches the reference list 1, 2, …, 2009."
+      }
+    }
+  ]
+}

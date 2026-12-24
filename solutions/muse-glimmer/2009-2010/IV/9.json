@@ -1,0 +1,55 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/9.md#1",
+      "solution": "Для $a_k=\bigsum_{i=1}^{k}(-1)^{i+1}/i$ маємо\n$a_{2n+1}=a_{2n-1}-1/(2n)+1/(2n+1)<a_{2n-1}$,\n$a_{2n}=a_{2n-2}+1/(2n-1)-1/(2n)>a_{2n-2}$,\n$a_{2n}=a_{2n-1}-1/(2n)<a_{2n-1}$.\nТому\n$a_{1}>a_{3}>a_{5}>\\dots>a_{2009}>\tfrac12\bigl(\tfrac12+\tfrac12\bigr)$,\n$a_{2}<a_{4}<a_{6}<\\dots<a_{2010}$,\nі $a_{2n}<a_{2n-1}$ для всіх $n$. В szczególności\n$a_{2010}=a_{2009}-1/2010<a_{2009}$, отже\n$\forall n,m:\thinspace a_{2n}<a_{2m-1}$.\n\nОтже при впорядкуванні за зростанням спочатку йдуть усі парні\nчасткові суми, потім усі непарні.\n\nПарні суми в порядку зростання:\n$a_{2}<a_{4}<\\dots<a_{2k}<\\dots<a_{2010}$, $k=1\\dots 1005$.\nНепарні суми в порядку зростання:\n$a_{2009}<a_{2007}<\\dots<a_{2j+1}<\\dots<a_{1}$.\n\nТому перші $1005$ місць займають $a_{2k}$, $k=1\\dots1005$,\nа місця $1006\\dots2010$ – $a_{2009-2(j-1)}$, $j=1\\dots1005$.\n\n$1000$-е найменше – $k=1000$ парне:\n$a_{2\\cdot1000}=a_{2000}=\\sum_{i=1}^{2000}(-1)^{i+1}/i$,\nтобто $1-\\tfrac12+\\tfrac13-\\dots-\\tfrac1{2000}$.\n\nМісце $2000=1005+995$. $j=995$-е непарне в зростанні є\n$a_{2009-2(j-1)}=a_{2011-2j}=a_{2011-1990}=a_{21}$,\nтобто $1-\\tfrac12+\\tfrac13-\\dots+\\tfrac1{21}$.\nЦе $11$-й елемент з кінця, $a_{2\\cdot11-1}$.",
+      "answer": "1000-е місце займає парна часткова сума $a_{2000}=1-\\frac12+\\frac13-\\frac14+\\dots-\\frac1{2000}$. 2000-е місце займає непарна часткова сума $a_{21}=1-\\frac12+\\frac13-\\dots+\\frac1{21}$, тобто 11-й з найбільших, $a_{2\\cdot11-1}$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference lists the two partial sums a_{2000} and a_{21}. The student's answer identifies the 1000-th place with the even partial sum a_{2000}=1-1/2+1/3-...-1/2000 and the 2000-th place with the odd partial sum a_{21}=1-1/2+1/3-... +1/21 = a_{2·11-1}. These are exactly the same mathematical objects a_{2000} and a_{21} as in the reference, only described in Ukrainian with additional ordering information. The meaning is equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#2",
+      "solution": "Нехай $Q=H^{2}$, $H$ – многочлен, $H\ne 0$.  Після першого зведення радикалів маємо для кореня $x_{0}$\n$$\\sqrt{R(x_{0})}=P(x_{0})^{2}+2P(x_{0})\\sqrt{Q(x_{0})},\\qquad P(x_{0})+\\sqrt{Q(x_{0})}\\le 0 ,$$а отже на множині коренів\n$$\\sqrt{R}=P(P+2\\sqrt Q),\\qquad R=P^{2}\\bigl(P+2\\sqrt Q\\bigr)^{2}. $$ \nЗвідси $P\\sqrt Q$ є многочленом на нескінченній множині, отже $Q$ є повним квадратом і $H$ не змінює знака; після заміни $H\\to -H$ можна вважати $H\\ge 0$ і $\\sqrt Q= H$. Тоді\n$$R=P^{2}(P+2H)^{2}\\ge 0,\\qquad \\sqrt{R}=|P(P+2H)|.$$\nНа коренях $P+H+\\sqrt{H^{2}+|P(P+2H)|}=0$, тобто\n$$P+H\\le 0,\\qquad P(P+2H)\\ge 0,$$що разом дає $P\\le -2H$.  І навпаки, якщо $P\\le -2H$, то\n$$P+H+\\sqrt{H^{2}+P(P+2H)}=P+H+|P+H|=0,$$тобто корені рівняння співпадають з множиною\n$$\\{x\\in\\mathbf R\\;:\\;P(x)\\le -2H(x)\\},$$а $Q=H^{2}\\ge 0$, $R=P^{2}(P+2H)^{2}\\ge 0$.\n\nОтже нескінченна множина коренів є рівносильною існуванню многочленів $H\\ge0$ і $P$ з $P\\le -2H$ на нескінченній множині.  Наприклад\n$$Q(x)\\equiv 1,\\qquad H(x)\\equiv1,\\qquad P(x)=x^{2}-3,$$ \n$$R(x)=P(x)^{2}\bigl(P(x)+2H(x)\bigr)^{2}=(x^{2}-3)^{2}(x^{2}-1)^{2}\\ge0.$$\nТоді $\\sqrt{Q}=1$ і\n$$\\sqrt{R}=|P(P+2)|,\\qquad P+1+\\sqrt{1+\\sqrt R}=0\\iff P\\le-2,$$тобто $x^{2}-3\\le-2\\iff |x|\\le1$. Рівняння має нескінченну, навіть цілу, множину коренів $[-1,1]$, але, наприклад, при $x=2$ маємо $P+\\sqrt Q+\\sqrt{Q+\\sqrt R}=4\\ne0$. Те саме дає $Q=x^{4},\\;H=x^{2},\\;P(x)=x^{4}-3x^{2}$ з коренями $|x|\\le1$.  Отже нескінченність коренів не означає тотожної рівності, зокрема не означає, що кожне дійсне число є коренем.",
+      "answer": "Ні, загалом не випливає. Наприклад $Q\\equiv1$, $P(x)=x^{2}-3$, $R(x)=(x^{2}-3)^{2}(x^{2}-1)^{2}$ дає нескінченну множину коренів $\\{|x|\\le1\\}$, але $x=2$ не є коренем.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference answer \"Не обов’язково\" means the statement is not necessarily true. The student's answer \"Ні, загалом не випливає\" also asserts that the implication does not hold in general, and gives an explicit counterexample. Both denote the same mathematical conclusion that the property is not necessary/does not follow in general."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#5",
+      "solution": "Для опуклого $n$-кутника сума внутрішніх кутів дорівнює $(n-2)180^{\rm o}$ і сума зовнішніх кутів дорівнює $360^{\rm o}$. Нехай $e_i=180^{\rm o}-\text{внутр}_{i}$ – зовнішній кут при $i$-й вершині. Для опуклого багатокутника $1^{\rm o}\nleqslant e_i\nleqslant 179^{\rm o}$ і $e_i$ ціле, бо внутрішній кут цілий. Тоді\n$$\n \textstyle \begin{aligned}\n \text{тоді}\\[2mm]\n \textstyle \textstyle \textstyle \textstyle \textstyle \textstyle \textstyle \textstyle \textstyle \textstyle \textstyle \textstyle",
+      "answer": "360",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the numerical value 360, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#6",
+      "solution": "Позначимо $\\widehat{BAC}=2\\alpha$. Тоді $\\widehat{BAD}=\\widehat{DAC}=\\alpha$ і дуга $BD=\\text{дуга }DC=2\\alpha$. Тому дуга $BC=4\\alpha$ і $\\widehat{BAC}=\\tfrac12\\,\text{дуга }BC$.\n\nЗ порядку $A,B,D,C$ на колі\n$\\widehat{ABC}=\\tfrac12\\big(\\widehat{AB}+\\widehat{BD}+\\widehat{DC}\\big)$,\n$\\widehat{ACB}=\\tfrac12\\big(\\widehat{AB}+\\widehat{BD}\\big)$, звідки $\\beta-\\gamma=\\alpha$.\n\nЗ $2\\alpha+\\beta+\\gamma=180^{\\circ}$ отримуємо $2\\beta+\\alpha=180^{\\circ}$, тобто\n$\\beta =90^{\\circ}-\\alpha/2$,\\qquad \\gamma =\\beta-\\alpha =90^{\\circ}-3\\alpha/2$.\n\nЗа теоремою бісектриси $AB/AC=BL/LC=1/2$, а за синусами\n$\\displaystyle\\frac{AB}{AC}=\\frac{\\sin\\gamma}{\\sin\\beta}=\\frac12$, тобто\n$\\frac{\\sin(\\beta-\\alpha)}{\\sin\\beta}=\\frac12$.\n\nЗ $\\beta=90^{\\circ}-\\alpha/2$ маємо\n$\\displaystyle\\frac{\\cos 3\\alpha/2}{\\cos \\alpha/2}=\\frac12$.\nПокладемо $t=\\alpha/2$, тоді $4\\cos^{2}t-3=\\tfrac12$, звідки\n$\\cos^{2}t=\\tfrac78$, $\\sin^{2}t=\\tfrac18$.\n\nУ $\\triangle ADC$ $\\widehat{DAC}=\\alpha$, $\\widehat{ACD}=\\beta-\\alpha$ і $DM\\perp AC$. Тому\n$AM=AD\\cos\\alpha$, $CM=CD\\cos(\\beta-\\alpha)$ і за синусами в $\\triangle ADC$\n$\\displaystyle\\frac{AD}{CD}=\\frac{\\sin(\\beta-\\alpha)}{\\sin\\alpha}$.\nОтже\n$\\frac{AM}{MC}=\\frac{AD}{CD}\\frac{\\cos\\alpha}{\\cos(\\beta-\\alpha)}\n     =\\frac{\\tan(\\beta-\\alpha)}{\\tan\\alpha}$.\n\nТепер $\\beta-\\alpha=90^{\\circ}-3t$, $\\alpha=2t$, $\\cos3t=\\tfrac12\\cos t$, $\\sin3t=\\tfrac52\\sin t$, $\\cos2t=\\tfrac34$.\nТоді\n$\\tan(\\beta-\\alpha)=\\cot3t=\\frac{\\cos t}{5\\sin t}$, \n$\\tan\\alpha=\\tan2t=\\frac{8}{3}\\sin t\\cos t$, звідки\n$\\displaystyle\\frac{AM}{MC}=\\frac{\\tfrac15\\cot t}{\\tfrac83\\sin t\\cos t}=\\frac3{40}\\frac1{\\sin^{2}t}$.\nОскільки $\\sin^{2}t=1/8$, отримуємо\n$\\displaystyle\\frac{AM}{MC}=\\frac3{40}\\cdot 8=\\frac35$.\n",
+      "answer": "3/5",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states the ratio AM/MC equals 3, i.e. AM/MC = 3. The student's answer gives the value 3/5. 3 ≠ 3/5, so the two stated numerical values for the ratio are different and not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#7",
+      "solution": "Нехай центри кубиків – решітка $\\{1,\\dots ,n\\}^3$.  Для прямої з примітивним напрямком $(a,b,c)$ кількість її точок у кубі $k$ задовольняє $|a|(k-1)\\le n-1$, $|b|(k-1)\\le n-1$, $|c|(k-1)\\le n-1$.  Для $k=n$ одержуємо $|a|,|b|,|c|\\le1$, тобто $(a,b,c)\\in\\{-1,0,1\\}^3\\setminus\\{0\\}$.\n\n* $(\\pm1,0,0)$ і перестановки: $3n^{2}$ осей паралельних ребрам куба;\n* напрямок з двома ненульовими компонентами, напр. $(\\pm1,\\pm1,0)$: фіксована третя координата $1\\dots n$ і один діагональний відрізок на кожній грані.  $3$ виборів фіксованої координати $\\times2$ діагоналі $\\times n$ граней $=6n$ прямих;\n* напрямок $(\\pm1,\\pm1,\\pm1)$: $4$ просторових діагоналей куба.\n\nОтже\n$$N(n)=3n^{2}+6n+4=3(n+1)^{2}+1.$$\nПозначимо $m=n+1>2$.  Тоді $N(n)=2^{k}$ означає\n$$3m^{2}+1=2^{k}.$$\n$2^{k}\\equiv1\\pmod3$, отже $k$ парне, $k=2t$. Тоді $3m^{2}=2^{2t}-1=(2^{t}-1)(2^{t}+1)$ і $\\gcd(2^{t}-1,2^{t}+1)=1$.  Отже, з точністю до порядку,\n$$2^{t}-1=s^{2},\\qquad 2^{t}+1=3r^{2}$$або\n$$2^{t}-1=3s^{2},\\qquad 2^{t}+1=r^{2},$$ $m=rs$.\nДля $t\\ge3$ маємо $2^{t}\\equiv0\\pmod8$, тому $2^{t}-1\\equiv7\\pmod8$, а квадрат $\\equiv0,1,4\\pmod8$.  Отже $2^{t}-1$ не може бути ні квадратом, ні $3$ раз квадратом, бо $3s^{2}\\equiv7\\pmod8$ дає $s^{2}\\equiv5\\pmod8$, неможливо.  Залишається $t=1$, тобто $2^{t}-1=1$, $2^{t}+1=3$, $m=1$.  Це дає $n=0$.\nДля $n>1$ маємо $m\\ge3$ і $3m^{2}+1$ ніколи не є степенем $2$.  Зокрема $N(n)=3n^{2}+6n+4>2$ і $N(n)\\equiv1\\pmod3$, а $2^{k}\\equiv1\\pmod3$ лише при парному $k$, що призводить до неможливої системи вище.  Отже $N(n)$ ніколи не є $2^{k}$ при $n>1$; єдиний розв'язок $3m^{2}+1=2^{k}$ – це $m=1$, $k=2$.\nТому цікавих прямих $3n^{2}+6n+4$ і жодне $n>1$ не робить цю кількість степенем двійки.",
+      "answer": "Ні. Кількість цікавих прямих дорівнює $N(n)=3n^{2}+6n+4=3(n+1)^{2}+1$, і $N(n)=2^{k}$ має єдиний розв'язок $n=0$. При $n>1$ число $N(n)$ ніколи не є степенем числа $2$, тож такого $n>1$ не існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Обидві відповіді стверджують відсутність шуканого об'єкта. Довідкова відповідь 'Шуканого кубика не існує' означає, що потрібного n>0 немає. Студентська відповідь дає те саме заключення: N(n)=2^k має лише вироджений розв'язок n=0, а при n>1, а отже й при допустимому n>0, значення N(n)=3n²+6n+4=3(n+1)²+1 ніколи не є степенем двійки, тобто такого n не існує. Семантично це 'Ні' / 'не існує'."
+      }
+    }
+  ]
+}

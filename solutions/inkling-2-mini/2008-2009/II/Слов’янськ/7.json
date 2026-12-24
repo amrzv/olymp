@@ -1,0 +1,45 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#1",
+      "solution": "MB is vertical (x=-2) and BA is horizontal (y=6), so MB ⟂ BA. In rectangle MBAK, the line through M parallel to BA meets the line through A parallel to MB at K. Hence y_K=3 and x_K=6, so K(6;3). Also MB=|6-3|=3 and BA=|6-(-2)|=8, therefore S=MB·BA=3·8=24.",
+      "answer": "K(6;3), S=24",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same point K with coordinates (6,3) (semicolon vs comma is just coordinate-separator notation) and the same area value 24; the omitted subscript MBAK and unit phrase are formatting/language differences, not a substantive change in meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#2",
+      "solution": "Нехай x — відстань від дупла до горіха в один бік. Без горіха білка долає її за x/5 с, з горіхом — за x/3 с. За умовою x/5+x/3=20\\cdot60=1200, тому (8/15)x=1200, x=2250 м. Всього вона пробігає 2x=4500 м.",
+      "answer": "4500 м",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same value with the same unit (4500 meters); the trailing period in the reference is just punctuation and does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#3",
+      "solution": "Нехай E, G, F — множини учнів, які вивчають англійську, німецьку і французьку відповідно; t=3. За стандартною інтерпретацією парні числа включають трьохмовних учнів. Лише англійську: |E|-|E∩G|-|E∩F|+t = 28-8-10+3=13. Лише французьку: |F|-|F∩E|-|F∩G|+t = 42-10-5+3=30. Лише німецьку: |G|-|G∩E|-|G∩F|+t = 30-8-5+3=20. За включенням і виключенням, учнів хоча б з однією мовою: 28+30+42-(8+10+5)+3=80; тому без жодної мови: 100-80=20.",
+      "answer": "Лише англійську — 13 учнів; лише французьку — 30 учнів; лише німецьку — 20 учнів; не вивчають жодної мови — 20 учнів",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same counts: English-only 13, German-only 20, French-only 30, and 20 students studying no language; only the order of listing differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#5",
+      "solution": "Позиція з n олівцями програшна для того, хто ходить, якщо n ≡ 1 (mod 4). База: при n=1 єдиний хід — взяти останній олівець і програти; при n=2,3,4 можна залишити іншому 1 олівець (взявши відповідно 1,2,3), тож це виграшні позиції. Індукція: якщо n ≡ 1 (mod 4), будь-який хід k∈{1,2,3} лишає n−k ≡ 0,3,2 (mod 4), які за припущенням виграшні для наступного гравця; отже позиція програшна. Якщо n не ≡ 1 (mod 4), можна обрати k∈{1,2,3} так, що n−k ≡ 1 (mod 4) і n−k ≥ 1; це виграшний хід. Оскільки 18 ≡ 2 (mod 4), перший гравець має взяти 1 олівець і залишити 17 ≡ 1 (mod 4). Далі після ходу другого k олівців він бере 4−k; за кожну пару ходів лишається на 4 менше, тому другий зрештою опиняється при 1 олівці й мусить взяти останній.",
+      "answer": "Спочатку взяти 1 олівець; далі після ходу другого k олівців брати 4−k",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same strategy: first move takes 1 pencil; after the second player takes k pencils (k=1,2,3), the first responds with 4−k. This gives exactly 3, 2, and 1 respectively for k=1,2,3, matching the reference bullet points one-for-one."
+      }
+    }
+  ]
+}

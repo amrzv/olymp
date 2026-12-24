@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/9.md#1",
+      "solution": "Let a_k = \\sum_{i=1}^{k}(-1)^{i+1}/i. Even-indexed terms increase: a_{2m+2}-a_{2m}=\\frac1{2m+1}-\\frac1{2m+2}>0. Odd-indexed terms decrease: a_{2m+1}-a_{2m-1}=\\frac1{2m+1}-\\frac1{2m}<0. Also a_{2m}<\\ln 2<a_{2k-1} for all m,k, since the even partial sums are below the limit and the odd partial sums are above it. Hence the increasing order is: first the even-indexed terms in increasing index order a_2<a_4<\\dots<a_{2010} (1005 numbers), then the odd-indexed terms in decreasing index order a_{2009}<a_{2007}<\\dots<a_1 (1005 numbers). 1) Position 1000 ≤ 1005 is in the first block, so it is a_{2000}. 2) Position 2000 = 1005 + j with j = 995 lies in the second block; the j-th odd term from the bottom is a_{2011-2j}, so the index is 2011-1990 = 21, giving a_{21}. Closed forms: \\sum_{k=1}^{2n}(-1)^{k+1}/k = H_{2n}-H_n and \\sum_{k=1}^{2n+1}(-1)^{k+1}/k = H_{2n+1}-H_n, so a_{2000}=H_{2000}-H_{1000} and a_{21}=H_{21}-H_{10}.",
+      "answer": "1)\\ a_{2000}=1-\\frac12+\\frac13-\\dots-\\frac1{2000}=H_{2000}-H_{1000};\\quad 2)\\ a_{21}=1-\\frac12+\\frac13-\\dots+\\frac1{21}=H_{21}-H_{10}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives the labels a_{2000} and a_{21}. The student uses the same labels and spells out the alternating sums, which is consistent with the reference. The student's closed forms are also correct: the alternating sum up to 2000 equals H_{2000} - H_{1000}, and the sum up to 21 equals H_{21} - H_{10}. The reference is terse, so this is a judgment that the student identified the same quantities."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#2",
+      "solution": "Розглянемо P(x)=-(1+\\sqrt{2})x, Q(x)=x^2, R(x)=x^4. Обидва Q і R невід'ємні при всіх дійсних x. Тоді \\sqrt{Q(x)}=|x| і \\sqrt{R(x)}=x^2, отже \\sqrt{Q(x)+\\sqrt{R(x)}}=\\sqrt{2x^2}=\\sqrt{2}\\,|x|. Рівняння набуває вигляду -(1+\\sqrt{2})x+(1+\\sqrt{2})|x|=0. Для x\\ge 0 це (1+\\sqrt{2})(|x|-x)=0, що виконується тотожно, тому всі x\\ge 0 є коренями, і їх нескінченно багато. Для x<0 маємо -(1+\\sqrt{2})x-(1+\\sqrt{2})x=-2(1+\\sqrt{2})x\\ne 0, тобто від'ємні числа не є коренями. Наприклад, при x=-1: P(-1)+1+\\sqrt{2}=1+\\sqrt{2}+1+\\sqrt{2}=2+2\\sqrt{2}\\ne 0. Отже, нескінченність коренів не означає, що кожне дійсне число є коренем.",
+      "answer": "Ні, не випливає. Контрприклад: P(x)=-(1+\\sqrt{2})x, Q(x)=x^2, R(x)=x^4; коренями є всі x\\ge 0, але, наприклад, x=-1 не є коренем.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer 'Не обов’язково' (not necessarily) matches the student's 'Ні, не випливає' (no, it does not follow). Both give the same conclusion. The student adds a counterexample, which I can't verify without the problem statement, but the final answer agrees with the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#5",
+      "solution": "Let the convex polygon have n vertices with interior angles \\alpha_i, each an integer number of degrees. Convexity gives 0 < \\alpha_i < 180, so each exterior angle \\beta_i = 180 - \\alpha_i is an integer with 0 < \\beta_i < 180. The exterior angles of any convex polygon sum to 360, so \\sum \\beta_i = 360. Since each \\beta_i is a positive integer, \\beta_i \\ge 1 and therefore 360 = \\sum \\beta_i \\ge n, giving n \\le 360. Equality is attained by the regular 360-gon: each exterior angle is 1°, so each interior angle is 179°, an integer. Check: the interior angle sum is 360\\cdot 179 = 64440 = (360-2)\\cdot 180. Hence the maximum number of vertices is 360.",
+      "answer": "360",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the number 360, so they are identical in meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#6",
+      "solution": "Let $b=AC$, $c=AB$. Since $AD$ bisects $\\angle A$, the angle bisector theorem gives $\\frac{BL}{LC}=\\frac{c}{b}=\\frac12$, so $b=2c$ and $b>c$. Since $D$ is the midpoint of arc $BC$ not containing $A$, $DB=DC$. Mark $P$ on segment $AC$ with $AP=AB=c$ (possible since $c<b$). Triangles $DAB$ and $DAP$ are congruent (common side $AD$, $AB=AP$, $\\angle DAB=\\angle DAP$), so $DP=DB=DC$. Hence triangle $DPC$ is isosceles, and the perpendicular from $D$ to $AC$ (which is the perpendicular from $D$ to $PC$) has foot $M$ at the midpoint of $PC$. Thus $PM=MC=\\frac{b-c}{2}$ and $AM=c+\\frac{b-c}{2}=\\frac{b+c}{2}$. Therefore $\\frac{AM}{MC}=\\frac{b+c}{b-c}=\\frac{3c}{c}=3$. (Check: with $B=(-0.6,-0.8)$, $C=(0.6,-0.8)$, $A=(-1,0)$, $D=(0,-1)$ one gets $AM/MC=3$.)",
+      "answer": "\\frac{AM}{MC}=3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that AM/MC = 3; the student's answer is identical in meaning to the reference, differing only in formatting (missing display delimiters)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#7",
+      "solution": "Нехай центри кубиків мають цілі координати $\\{0,\\dots,n-1\\}^3$. Пряма, що містить $n$ таких точок, має напрямний примітивний цілий вектор $v=(a,b,c)$. Оскільки $n$ точок лежать у кубі зі стороною $n-1$, кожна координата має $(n-1)|v_i|\\le n-1$, тобто $|v_i|\\le 1$. Отже, напрямки з точністю до знаку — це 13 векторів з $\\{-1,0,1\\}^3$. Для кожного з них рахуємо прямі, що містять рівно $n$ точок (тоді координата з ненульовою компонентою пробігає весь відрізок $0,\\dots,n-1$):\n- осьові напрямки (3 штуки): кожен дає $n^2$ прямих, разом $3n^2$;\n- напрямки типу $(1,\\pm1,0)$ і т.п. (6 штук): для кожної пари координат і кожного знаку фіксуємо третю координату, отримуємо $n$ прямих; разом $6n$;\n- просторові діагоналі $(1,\\pm1,\\pm1)$ (4 штуки): кожна дає рівно одну пряму; разом $4$.\nЗагальна кількість цікавих прямих: $N(n)=3n^2+6n+4$. (Перевірка: при $n=2$ маємо $28=\\binom{8}{2}$, що правильно, бо будь-які дві вершини куба $2\\times2\\times2$ задають пряму з рівно двома точками сітки.)\nТепер перевіримо, чи може $N(n)$ бути степенем двійки.\n- Якщо $n$ парне, $n=2m$, то $N=4+12m(m+1)$. Оскільки $m(m+1)$ парне, $12m(m+1)$ ділиться на $8$, отже $N\\equiv 4\\pmod 8$. Степінь двійки, що дає остачу $4$ за модулем $8$, — лише $4$. Але $N=4$ лише при $n=0$.\n- Якщо $n$ непарне, то $3n^2$ непарне, а $6n+4$ парне, тож $N$ непарне. Степінь двійки, що є непарною, — лише $1$. Але $N=1$ означає $(n+1)^2=0$, тобто $n=-1$.\nОтже для жодного $n>1$ кількість цікавих прямих не є степенем двійки.",
+      "answer": "Ні, такого $n>1$ не існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the sought cube does not exist; the student says no such n>1 exists. Both assert non-existence of the object in question, so they agree in meaning despite different languages and phrasing."
+      }
+    }
+  ]
+}

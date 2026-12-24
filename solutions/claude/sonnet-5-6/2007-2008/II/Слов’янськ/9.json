@@ -1,0 +1,45 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "Consider two cases according to the sign of $x-1$.\n\n**Case 1:** $x\\ge 1$. Then $|x-1|=x-1$, and the equation becomes $x^2+3x-10=0$. Its roots are $x=2$ and $x=-5$. Only $x=2$ satisfies $x\\ge 1$.\n\n**Case 2:** $x<1$. Then $|x-1|=1-x$, and the equation becomes $x^2-3x-4=0$. Its roots are $x=-1$ and $x=4$. Only $x=-1$ satisfies $x<1$.\n\n**Check:** $2^2+3\\cdot|2-1|-7=0$ and $(-1)^2+3\\cdot|-1-1|-7=0$.\n\nThe equation therefore has exactly two roots, $-1$ and $2$, and their sum is $-1+2=1$.",
+      "answer": "$1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer $1$ is the same value as the reference answer 1, differing only in LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "The domain is $x\\ne 0$. For such $x$ the left side simplifies: $\\frac{x^2+3x}{x}=x+3$. The right side factors: $\\sqrt{18}+\\sqrt{2}x=3\\sqrt{2}+\\sqrt{2}x=\\sqrt{2}(x+3)$. So on the domain the inequality is equivalent to $x+3<\\sqrt{2}(x+3)$, that is, $(\\sqrt{2}-1)(x+3)>0$. Since $\\sqrt{2}-1>0$, this means $x+3>0$, so $x>-3$. Excluding $x=0$, we get $x\\in(-3;0)\\cup(0;+\\infty)$.",
+      "answer": "$x\\in(-3;\\,0)\\cup(0;\\,+\\infty)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same set, (-3, 0) ∪ (0, +∞), with identical open endpoints. The only difference is the use of a semicolon rather than a comma as the interval separator."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Нехай $M$ — середина сторони $AC$. Оскільки $AC=2AB$, то $AM=MC=AB$.\n\n**1.** За умовою $AE=EC$, тому трикутник $AEC$ рівнобедрений з основою $AC$. Отже, $\\angle EAC=\\angle C$, а медіана $EM$ є також висотою: $EM\\perp AC$, тобто $\\angle AME=90^\\circ$.\n\n**2.** Розглянемо трикутники $ABE$ і $AME$. У них $AB=AM$, сторона $AE$ спільна, а $\\angle BAE=\\angle MAE$, бо $AE$ — бісектриса. Тому $\\triangle ABE=\\triangle AME$ за двома сторонами та кутом між ними. Звідси\n$$\\angle B=\\angle ABE=\\angle AME=90^\\circ.$$\n\n**3.** Оскільки $AE$ — бісектриса, то $\\angle A=2\\angle EAC=2\\angle C$. У прямокутному трикутнику $\\angle A+\\angle C=90^\\circ$, тому $3\\angle C=90^\\circ$. Отже, $\\angle C=30^\\circ$ і $\\angle A=60^\\circ$.\n\n**Перевірка.** У трикутнику з кутами $60^\\circ, 90^\\circ, 30^\\circ$ катет $AB$ лежить проти кута $30^\\circ$, тому $AC=2AB$. Крім того, $\\angle EAC=30^\\circ=\\angle C$, тому $AE=EC$. Обидві умови виконуються.",
+      "answer": "$\\angle A=60^\\circ,\\ \\angle B=90^\\circ,\\ \\angle C=30^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same angle values: A = 60°, B = 90°, C = 30°. They differ only in formatting."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Нехай у деякий момент у вершинах записано числа $a,\\ b,\\ c$, а їхня сума дорівнює $S=a+b+c$.\n\nУ трикутнику сусідами кожної вершини є дві інші вершини, тому після операції отримаємо числа $b+c,\\ c+a,\\ a+b$. Їхня сума дорівнює\n$$(b+c)+(c+a)+(a+b)=2(a+b+c)=2S,$$\nтобто кожна операція подвоює суму.\n\nПочаткова сума дорівнює $1+2+3=6$, тому після $n$ операцій сума дорівнює $6\\cdot 2^n$.\n\nПрипустимо, що $6\\cdot 2^n=3\\,000\\,000$. Тоді $2^n=500\\,000=2^5\\cdot 5^6$. Це неможливо, бо степінь двійки не ділиться на $5$.\n\nОтже, сума одержаних трьох чисел не може дорівнювати $3\\,000\\,000$.",
+      "answer": "Ні, не може.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are negative: the reference says \"No\" and the student says \"No, it cannot.\" The added words only restate the negation and do not change the meaning."
+      }
+    }
+  ]
+}

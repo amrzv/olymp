@@ -1,0 +1,75 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#1.4",
+      "solution": "Серед шести різних натуральних чисел рівно $k$ непарних (отже, $6-k$ парних). Сума двох чисел може бути простим (більшим за $2$) лише тоді, коли один доданок парний, а другий непарний. Отже, кількість простих парних сум не перевищує добутку $k(6-k)$. Можливі значення цього добутку:\n\\[\n\\begin{array}{c|ccccccc}\nk & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\\\\\hline\nk(6-k) & 0 & 5 & 8 & 9 & 8 & 5 & 0.\n\\end{array}\n\\]\nМаксимум дорівнює $9$, тому $10$ простих сум неможливо. Залишається перевірити досяжність $8$ і $9$.\n\nДля $9$ потрібні рівно три непарні та три парні числа, усі дев’ять «мішаних» сум яких прості. Приклад:\n\\[\n\\{3,9,15\\}\\quad\\text{і}\\quad\\{2,4,28\\}.\n\\]\nУсі дев’ять сум\n\\[\n5,7,31,11,13,37,17,19,43\n\\]\nє простими. Отже, твердження «Хтоде» можливе.\n\nДля $8$ достатньо взяти, наприклад, два непарні та чотири парні, усі вісім мішаних сум яких прості:\n\\[\n\\{3,5\\}\\quad\\text{і}\\quad\\{2,8,14,26\\}.\n\\]\nУсі вісім сум прості. (Можна також взяти три+три і зробити рівно одну з дев’яти сум складеною.) Отже, твердження «Будьде» також можливе.\n\nТаким чином, правду могли сказати лише «Хтоде» та «Будьде».",
+      "answer": "Хтоде і Будьде",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference fully states that Dekhto is wrong while Khtode and Budde may tell the truth. Student only lists the two names without the claim about Dekhto or any predicate, so the meanings are not the same."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.1",
+      "solution": "Нехай $\\alpha=\\sqrt{2}$ і $N=2009$. Розглянемо послідовність Фарея $\\mathcal{F}_N$ порядку $N$. Існує єдина пара сусідніх дробів $a/b$, $c/d\\in\\mathcal{F}_N$ (де $\\gcd(a,b)=\\gcd(c,d)=1$, $b,d\\le N$), для яких\n$$a/b<\\alpha<c/d$$\nі $bc-ad=1$. Зокрема, $a/b$ є найбільшим раціональним числом, що не перевищує $\\alpha$ і має знаменник, не більший за $N$. Покладемо $m=b$ і $n=a$. Тоді $m\\le N$, числа $m$ і $n$ взаємно прості та $n=\\lfloor m\\alpha\\rfloor$ (останнє випливає з максимальності $a/b$).\n\nПокажемо, що пара $(m;n)$ задовольняє потрібну рівність. Оскільки $n/m<\\alpha$, для кожного $k=1,\\dots,N$ маємо $\\lfloor kn/m\\rfloor\\le\\lfloor k\\alpha\\rfloor$. Рівність порушується тоді й лише тоді, коли існує ціле $l$ з\n$$k\\cdot(n/m)<l\\le k\\alpha,$$\nтобто коли дріб $l/k$ належить інтервалу $(n/m,\\alpha]$. Але за побудовою в цьому інтервалі немає жодного дробу зі знаменником $\\le N$. Отже,\n$$\\left\\lfloor\\frac{nk}{m}\\right\\rfloor=\\lfloor k\\sqrt{2}\\rfloor$$\nдля всіх $k=1,\\dots,N$.\n\nТаким чином, шукана пара існує.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirmatively state existence (Ukrainian 'Так, існує.' = 'Yes, it exists'; student 'так' = 'yes'). They denote the same mathematical conclusion."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.2",
+      "solution": "First consider the case \\(n=3\\) (with arbitrary \\(m\\ge 3\\)). Fill the table with identical columns whose entries are \\(2\\), \\(-3\\), \\(2\\). Every \\(2\\times 2\\) subtable then has sum \\(-2<0\\), while every \\(3\\times 3\\) subtable has sum \\(3>0\\). Thus every pair \\((3,m)\\) is realizable by integers.\n\nNow suppose \\(n\\ge 4\\) (hence also \\(m\\ge 4\\)). It is enough to derive a contradiction already on every \\(4\\times 4\\) subtable, since the sign conditions on the whole table restrict to the same sign conditions on any subtable. On a \\(4\\times 4\\) table the nine \\(2\\times 2\\) sums and the four \\(3\\times 3\\) sums satisfy the linear identity\n\\[\n\\sum S_{2\\times 2}=\\sum S_{3\\times 3}.\n\\]\n(The identity follows by comparing coefficients: both sides equal \\(\\sum_{i,j}\\rho_i\\rho_j a_{ij}\\) where \\(\\rho=(1,2,2,1)\\).) The left-hand side is strictly negative while the right-hand side is strictly positive, which is impossible.\n\nConsequently the only realizable pairs are those with \\(n=3\\).",
+      "answer": "(3,m)\\text{ for all integers }m\\ge 3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same set of pairs (3,m) for all m≥3 (with m understood as integers in context); language and minor wording differences are irrelevant."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.4",
+      "solution": "The final product obtained from an ordered triple \\((x,y,z)\\) depends only on the multiset of prime exponents of these three numbers. For each prime \\(p\\) with respective exponents \\(A,B,C\\), the contribution to the product is exactly the factor \\(p^{|A-|B-C||}\\). The expression \\(|A-|B-C||\\) is symmetric in the last two arguments, so the ordered triples \\((x,y,z)\\) and \\((x,z,y)\\) always produce identical products. Consequently at most three distinct products can arise, one for each choice of which of the three given numbers occupies the first position.\n\nThat three distinct values are attainable is shown by the concrete triple \\((24,54,6)\\). Direct execution of the algorithm yields\n\\[\n\\begin{align*}\n(24,54,6)&\\mapsto 24,\\\\\n(54,24,6)&\\mapsto 54,\\\\\n(6,24,54)&\\mapsto 6.\n\\end{align*}\n\\]\n(The three remaining permutations merely swap the last two entries and therefore repeat the same three products.) Hence the maximum number of distinct answers is exactly 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical numerical value 3."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#3.3",
+      "solution": "Rewrite the target equation by factoring out the common power of 2:\n\\[\\sum_{k=3}^{2008}a_k2^k=2008\\implies8\\sum_{k=0}^{2005}b_k2^k=2008,\\]\nwhere \\(b_k:=a_{k+3}\\) (so each \\(b_k=\\pm1\\)). This is equivalent to\n\\[\\sum_{k=0}^{2005}b_k2^k=251.\\]\nLet \\(S\\subset\\{0,1,\\dots,2005\\}\\) be the set of indices for which \\(b_k=-1\\). Then\n\\[\\sum_{k=0}^{2005}b_k2^k=(2^{2006}-1)-2T,\\]\nwhere \\(T=\\sum_{k\\in S}2^k\\). Setting the left-hand side equal to 251 yields\n\\[T=2^{2005}-126.\\]\nThe unique binary expansion of the right-hand side is\n\\[2^{2005}-126=2^1+\\sum_{k=7}^{2004}2^k.\\]\nConsequently\n\\[S=\\{1\\}\\cup\\{7,8,\\dots,2004\\}.\\]\nTranslating back to the original coefficients gives\n\\[a_m=-1\\quad\\text{precisely when }m=4\\text{ or }10\\le m\\le2007,\\]\nand\n\\[a_m=+1\\quad\\text{for }m\\in\\{3,5,6,7,8,9,2008\\}.\\]\nUniqueness follows at once from the uniqueness of the binary representation of \\(T\\).",
+      "answer": "a_i=1 for i\\in\\{3,5,6,7,8,9,2008\\},\\ a_i=-1 otherwise (i=4 and 10\\le i\\le2007); unique",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference sets both index groups equal to +1 (hence all a_3..a_2008 = 1). Student sets the first group to +1 and the complementary indices to -1. The assigned values therefore differ, so the answers are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.1",
+      "solution": "The equation is equivalent to\\n\\[m^2(m+1)-16=2^n.\\n\\nIf \\(n<0\\), then \\(2^n\\) is a positive proper fraction, so the right-hand side of the original equation is non-integral while the left-hand side is integral, which is impossible. Thus \\(n\\ge0\\). Then\\n\\[m^2(m+1)\\ge16.\\n\\nIf \\(m\\le-1\\), then \\(m+1\\le0\\), so \\(m^2(m+1)\\le0<16\\), a contradiction. Direct inspection shows that the values \\(m=0,1,2\\) likewise yield \\(m^2(m+1)<16\\). Hence \\(m\\ge3\\) and necessarily \\(n\\ge4\\) (for \\(0\\le n\\le3\\) one has \\(m^2(m+1)\\le24\\), but already for \\(m=3\\) the left side is \\(36\\)).\\n\\nRewrite the equation as\\n\\[m^2(m+1)=16(2^k+1),\\qquad k=n-4\\ge0.\\n\\nThe 2-adic valuation of the left side is therefore exactly 4. Since \\(m\\) and \\(m+1\\) are consecutive integers they are coprime, and two cases arise.\\n\\n**Case 1:** \\(m\\) is even. Then \\(m+1\\) is odd, so \\(2v_2(m)=4\\), i.e., \\(v_2(m)=2\\). Write \\(m=4t\\) with \\(t\\) odd and positive. Substitution yields\\n\\[t^2(4t+1)=2^k+1\\qquad\\Leftrightarrow\\qquad4t^3+t^2-1=2^k.\\n\\nModulo 8 one has \\(t\\) odd \\(\\Rightarrow\\) \\(4t^3\\equiv4\\pmod8\\) and \\(t^2\\equiv1\\pmod8\\), hence the left side is congruent to 4 modulo 8. The only power of 2 congruent to 4 modulo 8 is \\(2^2\\). Thus \\(k=2\\) and\\n\\[4t^3+t^2=5.\\n\\nThe only odd positive solution is \\(t=1\\) (already for \\(t\\ge3\\) the left side exceeds 5). Consequently \\(m=4\\), \\(k=2\\) and \\(n=6\\). Direct verification confirms that the pair \\((4,6)\\) works.\\n\\n**Case 2:** \\(m\\) is odd. Then \\(v_2(m+1)=4\\), so \\(m+1=16u\\) with \\(u\\) odd and positive, whence \\(m=16u-1\\ge15\\). Set \\(s=(m-1)/2=8u-1\\) (necessarily odd). Expanding the original equation produces\\n\\[4s^3+8s^2+5s-7=2^{n-1}.\\n\\nFor \\(s\\ge7\\) the left side is at least 1792, so \\(n-1\\ge8\\). Reducing modulo 8 shows that the left side is congruent to 0 modulo 8 if and only if \\(s\\equiv7\\pmod8\\). Write therefore \\(s=8p+7\\) with \\(p\\ge0\\). Substitution yields\\n\\[4s^3+8s^2+5s-7=8e,\\qquad e=256p^3+736p^2+705p+224,\\n\\nso\\n\\[2^{n-4}=e.\\n\\nThe quantity \\(e\\) is odd whenever \\(p\\) is odd. But an odd value greater than 1 cannot be a pure power of 2, and already for \\(p=0\\) one has \\(e=224=2^5\\cdot7\\). Hence \\(p\\) must be even: \\(p=2q\\). Substituting again produces\\n\\[e=2f,\\qquad f=1024q^3+1472q^2+705q+112,\\n\\nso\\n\\[2^{n-5}=f.\\n\\nThe same parity argument shows that \\(q\\) must be even. Repeating the process indefinitely forces the auxiliary parameter to be divisible by arbitrarily high powers of 2. The only integer satisfying that condition is the zero parameter, but the zero-parameter case always leaves a factor 7 and is therefore never a pure power of 2. If the original parameter is nonzero its 2-valuation is finite; after finitely many steps an odd parameter appears and the corresponding cofactor is an odd integer greater than 1, again a contradiction.\\n\\nThus there are no solutions for odd \\(m\\). The only integer solution is therefore the pair \\((m,n)=(4,6)\\).",
+      "answer": "(4,6)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ordered pair (4,6) denotes the same assignment m=4, n=6 as the reference, differing only in notation."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.2",
+      "solution": "The numbers are the arithmetic progression \\(1,4,7,10,13,16,19,22,25,28\\), whose total sum is \\(145\\). In any circular arrangement the ten triple sums add to \\(3\\times145=435\\), so their maximum \\(S\\) satisfies \\(S\\ge44\\). A sharper lower bound is obtained by examining the three largest entries \\(28,25,22\\) (and also \\(19\\)).\n\nIf any two of \\{28,25,22,19\\} lie at circular distance \\(1\\) or \\(2\\), they occupy a common triple. The smallest possible value of that triple is already\n\\[\n28+19+1=48,\\qquad25+22+1=48.\n\\]\nHence every arrangement with \\(S\\le47\\) forces\n\\[\n\\operatorname{dist}(28,25)\\ge3,\\quad\\operatorname{dist}(28,22)\\ge3,\\quad\\operatorname{dist}(28,19)\\ge3,\\quad\\operatorname{dist}(25,22)\\ge3.\n\\]\nPlacing \\(28\\) at position \\(1\\) therefore confines \\{25,22,19\\} to the five-arc \\{\\mathrm{4,5,6,7,8}\\}. Inside this arc the only pairs of positions at mutual distance at least \\(3\\) are (up to symmetry)\n\\[\n(4,7),\\ (4,8),\\ (5,8).\n\\]\nIn every case the remaining position for \\(19\\) lies at distance \\(1\\) or \\(2\\) from at least one of \\(25,22\\). The resulting common triple forces the two smallest remaining numbers \\(1\\) and \\(4\\) to occupy the adjacent “filler” places. The four numbers left for the four positions neighbouring \\(28\\) are then \\{7,10,13,16\\}. The only pair among them that sums to at most \\(19\\) (the budget allowed by a centre-\\(28\\) triple of size \\(\\le47\\)) is \\{7,10\\}. Consequently one of the triples centred next to \\(28\\) contains both \\(7\\) and \\(13\\), producing the sum\n\\[\n28+7+13=48>47.\n\\]\nAll configurations therefore satisfy \\(S\\ge48\\).\n\nThe bound is realised by the explicit arrangement\n\\[\n28,16,4,25,10,13,22,7,19,1\n\\]\n(whose ten consecutive triple sums are \\(45,48,45,39,48,45,42,48,27,48\\)). Thus the minimal possible value of \\(S\\) is exactly \\(48\\).",
+      "answer": "48",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 48."
+      }
+    }
+  ]
+}

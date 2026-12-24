@@ -1,0 +1,25 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#2",
+      "solution": "Work with the $p$-adic valuations for an arbitrary prime $p$. Write $v_p(a)=\\alpha$, $v_p(b)=\\beta$, etc. The hypothesis that the indicated pairwise products are cubes means that consecutive exponents sum to $0$ modulo $3$.\n\nFor four variables the system is\n$$\\alpha+\\beta\\equiv\\beta+\\gamma\\equiv\\gamma+\\delta\\equiv\\delta+\\alpha\\equiv0\\pmod3.$$\nIt is equivalent to $\\alpha\\equiv\\gamma$, $\\beta\\equiv\\delta$ and $\\alpha+\\beta\\equiv0\\pmod3$. The choice $\\alpha=1$, $\\beta=2$ (hence $\\gamma=1$, $\\delta=2$) satisfies the congruences but is not the zero class. Explicitly, $a=p$, $b=p^2$, $c=p$, $d=p^2$ works and none of the four numbers is a cube.\n\nFor five variables the system is\n$$\\alpha+\\beta\\equiv\\beta+\\gamma\\equiv\\gamma+\\delta\\equiv\\delta+\\varepsilon\\equiv\\varepsilon+\\alpha\\equiv0\\pmod3.$$\nSuccessive substitution yields $\\beta\\equiv-\\alpha$, $\\gamma\\equiv\\alpha$, $\\delta\\equiv-\\alpha$, $\\varepsilon\\equiv\\alpha$, and the closing equation becomes $2\\alpha\\equiv0\\pmod3$. Since $2$ is invertible modulo $3$, one obtains $\\alpha\\equiv0$, and therefore every exponent is $0$ modulo $3$. As the prime was arbitrary, each of $a,b,c,d,e$ is a cube.",
+      "answer": "1. No; 2. Yes",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference is Ukrainian for '1. no, not necessarily; 2. yes, necessarily.' Student '1. No; 2. Yes' conveys the same yes/no judgments; language and minor wording differences are ignored per equivalence rules."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#3",
+      "solution": "Гра відбувається на множині всіх одиничних ребер сітки $n\\times n$ (тут $n=2009$). Гравець виграє, лише коли після його ходу з’являється клітинка з усіма чотирма ребрами. Отже, хід, який доводить кількість ребер деякої клітинки рівно до $3$, одразу віддає перемогу суперникові (той добере четверте ребро). Тому обидва гравці завжди грають лише ходи, після яких у кожній клітинці залишається щонайбільше $2$ ребра, доки такі ходи можливі.\n\nМножина допустимих позицій — це всі набори ребер, у яких кожна одинична клітинка містить не більше двох ребер. Гра на цій множині відбувається за нормальним правилом: гравець, що робить останній допустимий хід, виграє вихідну гру (після цього суперник змушений створити першу трійку, а наступним ходом перший гравець її закриває).\n\nРозглянемо поворот сітки на $180^\\circ$ навколо її геометричного центра. Цей поворот є інволюцією без нерухомих ребер (середина жодного ребра не збігається з центром). Отже, усі ребра розбиваються на пари $\\{e,\\rho(e)\\}$.\n\nДругий гравець дотримується стратегії відповіді: щоразу, коли перший бере ребро $e$, другий бере $\\rho(e)$. Інваріант симетрії зберігається. Якщо хід $e$ був допустимим, то й $\\rho(e)$ допустимий:\n- для всіх клітинок, що не є центральною, $\\rho$ переводить їх у інші клітинки з тією самою поточною кількістю ребер;\n- центральна клітинка (існує лише при непарному $n$) інваріантна, і симетрія змушує кількість її ребер бути парною; тому ситуація, у якій взяття $e$ робить $\\rho(e)$ недопустимим, ніколи не виникає.\n\nУ кожній симетричній позиції множина ще доступних ходів також інваріантна відносно $\\rho$ і тому має парну потужність. Отже, другий гравець завжди має відповідь і ніколи не стикається з відсутністю ходу. Зокрема, він робить останній допустимий хід і виграє.\n\n(Стратегія працює для довільного $n\\ge 1$; значення $2009$ істотне лише тим, що воно непарне, але доведення охоплює й цей випадок.)",
+      "answer": "той, хто ходить другим",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical Ukrainian phrases meaning 'the one who moves/goes second,' differing only in capitalization and trailing punctuation, which do not affect meaning."
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "The terms before the last follow the pattern \\(-(-2)^k\\), but the last term is explicitly written as \\(+(-2)^n\\). Thus the left-hand side is \\(-\\sum_{k=0}^{n-1}(-2)^k+(-2)^n=\\frac{4(-2)^n-1}{3}\\). The right-hand side is \\(\\frac{4^{2011}-1}{3}\\), so the equality is equivalent to \\((-2)^n=4^{2010}=2^{4020}\\). Taking absolute values gives \\(n=4020\\), and this even value has the required positive sign.\n\nIf the last term were instead meant to continue the alternating pattern, it would be \\(-(-2)^n\\). That different equation would give \\((-2)^{n+1}=4^{2011}\\), hence \\(n=4021\\).",
+      "answer": "\\(n=4020\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives n = 4021, while the student gives n = 4020. These are different values."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "Removing the outer layer of a cube of side length \\(n\\ge 3\\) leaves a cube of side length \\(n-2\\), so the layer contains \\(n^3-(n-2)^3\\) unit cubes. The layers alternate in color, so the yellow layers correspond to side lengths \\(11,7,3\\). They contain \\((11^3-9^3)+(7^3-5^3)+(3^3-1^3)=846\\) cubes. Every remaining cube is blue, giving \\(11^3-846=485\\) blue cubes.",
+      "answer": "846 yellow cubes and 485 blue cubes (1331 in total).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 485 blue cubes and 846 yellow cubes. The student's total of 1331 is the correct sum of those counts."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "The equations can be rewritten as \\((xy-1)^2=x(x-y)\\), \\((yz-1)^2=y(y-z)\\), and \\((zx-1)^2=z(z-x)\\). None of \\(x,y,z\\) can be zero, since the corresponding identity would give \\(1=0\\). Thus all three variables are positive, and the nonnegative squares imply \\(x\\ge y\\ge z\\ge x\\). Hence \\(x=y=z\\), so the first identity gives \\(xy=1\\). Therefore \\(x=y=z=1\\), which satisfies all three equations.",
+      "answer": "\\(\\{(1,1,1)\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The singleton set {(1,1,1)} represents the unique solution x = y = z = 1."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "Позначимо команди в кожному раунді числами $0$ і $1$. Після $r$ раундів послідовність команд кожного програміста утворює двійковий рядок довжини $r$. Усі ці рядки мають бути різними, інакше двоє програмістів у кожному раунді були б в одній команді. Оскільки $2^{10}=1024<2010$, потрібно щонайменше $11$ раундів.\n\nРозіб’ємо всі $2^{11}$ двійкових рядків довжини $11$ на $1024$ пари: у кожній парі один рядок отримуємо з іншого, міняючи всі нулі на одиниці й навпаки. Виберемо $1005$ пар і призначимо кожному програмістові один із $2010$ вибраних рядків без повторень. У кожному раунді розподілимо учасників за відповідним бітом: кожна пара дає по одному учаснику в кожну команду, тож у командах буде по $1005$ осіб. Будь-які два призначені рядки різняться хоча б в одному біті, тому відповідні програмісти хоча б раз будуть у різних командах.",
+      "answer": "11 раундів",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 11 rounds. The final period does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "Let \\(d=mn-1\\). Since \\(mn\\equiv1\\pmod d\\), the congruence \\(n^3\\equiv1\\pmod d\\) implies \\(m^3\\equiv m^3n^3\\equiv1\\pmod d\\). Interchanging \\(m\\) and \\(n\\) gives the converse, so for \\(m,n>1\\) we may assume \\(m\\ge n\\).\n\nSet \\(q=(n^3-1)/(mn-1)\\). Reducing \\(q(mn-1)=n^3-1\\) modulo \\(n\\) gives \\(q\\equiv1\\pmod n\\). But \\(1\\le q\\le (n^3-1)/(n^2-1)=n+1/(n+1)<n+1\\), so \\(q=1\\) and \\(m=n^2\\). Conversely, \\(m=n^2\\) makes \\(mn-1=n^3-1\\), and symmetry gives the other family.\n\nIf \\(m=1\\) is allowed, then \\(mn-1=n-1\\) divides \\(n^3-1=(n-1)(n^2+n+1)\\) for every \\(n>1\\).",
+      "answer": "\\((m,n)=(k,k^2)\\) or \\((k^2,k)\\), where \\(k=2,3,\\ldots\\). If only \\(n\\) is required to exceed \\(1\\), also \\((m,n)=(1,k)\\) for every \\(k\\ge2\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The two main families agree, but the student conditionally adds (1,k) for every k ≥ 2. The reference does not include those pairs or state that alternative condition."
+      }
+    }
+  ]
+}

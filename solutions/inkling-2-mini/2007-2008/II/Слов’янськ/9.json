@@ -1,0 +1,45 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "Розглянемо випадки за знаком |x-1|. Якщо x\\ge 1, то рівняння стає x^2+3(x-1)-7=0, тобто x^2+3x-10=0; корені x=2 і x=-5, але лише x=2 задовольняє умову. Якщо x<1, то рівняння стає x^2+3(1-x)-7=0, тобто x^2-3x-4=0; корені x=4 і x=-1, але лише x=-1 задовольняє умову. Сума коренів: 2+(-1)=1.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 1, so they denote the identical mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "Domain requires x\\ne0. For x\\ne0, (x^2+3x)/x=x+3 and \\sqrt{18}=3\\sqrt2, so x+3<3\\sqrt2+\\sqrt2 x. Hence (1-\\sqrt2)x<3(\\sqrt2-1). Since 1-\\sqrt2<0, dividing reverses the inequality: x> -3. Together with x\\ne0, the solution is (-3,0)\\cup(0,\\infty).",
+      "answer": "x\\in(-3,0)\\cup(0,\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both express the same set: real x in (-3,0) union (0, infinity); +\\infty and \\infty denote the same endpoint."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Нехай a=BC,\\ b=CA,\\ c=AB. За умовою b=2c. За теоремою про бісектрису BE:EC=AB:AC=c:b=1:2, тому EC=\\frac{2a}{3}; отже AE=\\frac{2a}{3}. Формула довжини бісектриси з вершини A: AE^2=bc\\left(1-\\frac{a^2}{(b+c)^2}\\right). Покладемо a=xc. Тоді \\frac{4x^2c^2}{9}=2c^2\\left(1-\\frac{x^2}{9}\\right), звідки 4x^2=18-2x^2, x^2=3. За теоремою косинусів: a^2=b^2+c^2-2bc\\cos A, тобто 3c^2=5c^2-4c^2\\cos A, тому \\cos A=\\frac12 і A=60^\\circ. Далі \\cos B=\\frac{a^2+c^2-b^2}{2ac}=\\frac{3c^2+c^2-4c^2}{2\\sqrt3 c^2}=0, отже B=90^\\circ, і C=180^\\circ-60^\\circ-90^\\circ=30^\\circ.",
+      "answer": "\\angle A=60^\\circ,\\ \\angle B=90^\\circ,\\ \\angle C=30^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same angle measures: A = 60°, B = 90°, C = 30°; formatting differs only in LaTeX spacing."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Нехай S_k - сума трьох чисел після k операцій. Після однієї операції нові числа дорівнюють b+c, a+c і a+b, тому нова сума дорівнює (b+c)+(a+c)+(a+b)=2(a+b+c)=2S_k. Отже S_k=6*2^k. Якщо S_k=3000000, то 2^k=500000=2^5*5^6, що неможливо для цілого k (права частина містить множник 5). Тому сума не може дорівнювати 3000000.",
+      "answer": "Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are Ukrainian for \"No\"; the trailing period is just punctuation and does not change meaning."
+      }
+    }
+  ]
+}

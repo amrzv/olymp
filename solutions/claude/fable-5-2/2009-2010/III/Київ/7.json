@@ -1,0 +1,55 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.2",
+      "solution": "Let $S(m)$ denote the digit sum of $m$. Write $n = 100P + r$ with $0 \\le r \\le 99$ and $P \\ge 1$ (since $n > 100$).\n\n1) $n$ must end in 99. If $r \\ne 99$, then $m = 100P + 99$ satisfies $n < m \\le n + 99$, so $m$ is among the 201 numbers. Since $r \\le 98$ has digit sum less than 18, $S(m) = S(P) + 18 > S(P) + S(r) = S(n)$, a contradiction. Hence $n = 100P + 99$.\n\n2) $P$ must end in 9. The number $n + 100 = 100(P+1) + 99$ is in the list, with $S(n+100) = S(P+1) + 18$, while $S(n) = S(P) + 18$. If the last digit of $P$ is not 9, then $S(P+1) = S(P) + 1$, so $S(n+100) > S(n)$, a contradiction. Hence $P$ ends in 9, so $P \\ge 9$ and $n \\ge 999$. (Concretely, 199, 299, ..., 899 each fail because adding 100 increases the digit sum by 1.)\n\n3) $n = 999$ works. The list is $899, \\ldots, 1099$. The numbers $899, \\ldots, 998$ are three-digit numbers other than 999, so their digit sums are less than 27. The numbers $1000, \\ldots, 1099$ have digit sum at most $1 + 0 + 9 + 9 = 19 < 27$. So $S(999) = 27$ is the strictly largest digit sum among the 201 numbers.\n\nTherefore the smallest such $n$ is 999.",
+      "answer": "999",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 999."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.3",
+      "solution": "Answer: yes. Place the rectangle as A(0,0), B(2010,0), C(2010,10), D(0,10).\n\n1) Cut along DM, where M(2010,5) is the midpoint of BC. Rotate triangle DCM by 180° about M: C goes to B and D goes to D'(4020,0). Since M is the midpoint of DD' and A, B, D' are collinear, the trapezoid ABMD together with triangle MBD' forms triangle ADD' — a right triangle with legs 4020 and 10.\n\n2) Cut along BN, where N(1005,10) is the midpoint of CD. Rotate triangle BCN by 180° about N: C goes to D and B goes to B'(0,20). The trapezoid ABND together with triangle NDB' forms triangle ABB' — a right triangle with legs 2010 and 20.\n\n3) Cut along the diagonal AC, obtaining two congruent right triangles with legs 2010 and 10. Turn one of them over and join them along the leg of length 10 with the right angles adjacent: this gives the triangle with vertices (0,0), (4020,0), (2010,10) — isosceles with base 4020 and height 10.\n\n4) Make the same diagonal cut but join the two triangles along the leg of length 2010: this gives the triangle with vertices (0,0), (2010,10), (2010,-10) — isosceles with base 20 and height 2010.\n\nThese four triangles are pairwise non-congruent. Triangles 1 and 2 are right triangles with different shorter legs (10 and 20). Triangle 3 is obtuse: half of its apex angle has tangent 2010/10 = 201 > 1, so the apex angle exceeds 90°. Triangle 4 is acute: half of its apex angle has tangent 10/2010 < 1, so the apex angle is less than 90°, and the base angles of an isosceles triangle are always acute. So we have two different right triangles, one obtuse and one acute triangle — all four are pairwise different.\n\nHence the girls could obtain four pairwise different triangles.",
+      "answer": "Так, могли (Yes, they could).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 'Yes, they could' (Так, могли). The reference additionally points to example figures, but the final verdict is the same."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.4",
+      "solution": "Upper bound: each figure covers 5 cells and the board has 64 cells, so 13 figures would need 65 > 64 cells. Hence at most 12 figures can be placed.\n\nExample with 12 figures (same letter = one figure, dots = empty cells):\n\nA A A A B B B B\nA . . C B . . D\nC C C C D D D D\nE E G G I I K K\nF E H G J I L K\nF E H G J I L K\nF E H G J I L K\nF F H H J J L L\n\nThe top three rows contain 4 figures (A, B, C, D), each a horizontal row of 4 cells with its fifth cell in the middle row; 4 cells stay empty. The bottom 5 rows split into four 5x2 rectangles, each tiled by two figures (E,F), (G,H), (I,J), (K,L). Every piece consists of 4 cells in a line plus one cell attached sideways at an end, and all 12 are obtained from the given figure by rotations only (no reflections needed). The figures do not overlap, so 12 is attainable.\n\nTherefore the maximum number is 12.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the value 12; the reference just adds the unit word 'figures'."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.1",
+      "solution": "Let n be the number of schools; then there are 3n participants. Let Andriy have number k. There are k−1 participants before him and the same number after him, so 3n = 2k−1. In particular, 3n is odd.\n\nBogdan (number 19) stands after Andriy, so k ≤ 18 and hence 3n = 2k−1 ≤ 35. Olesia has number 28, so 3n ≥ 28.\n\nThe multiples of 3 in the interval [28, 35] are 30 and 33, and only 33 is odd. Therefore 3n = 33, n = 11.\n\nCheck: with 33 participants Andriy has number 17 (16 before him, 16 after him), and Bogdan (19th) and Olesia (28th) indeed stand after him. So there are 11 schools.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 11."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.2",
+      "solution": "Візьмемо квадрат $ABCD$ з вершинами $A(0,0)$, $B(5,0)$, $C(5,5)$, $D(0,5)$ і точки $S(2,1)$, $P(4,2)$, $Q(3,4)$, $R(1,3)$. Тоді $S$ — середина $AP$, $P$ — середина $BQ$, $Q$ — середина $CR$, $R$ — середина $DS$ (фігура переходить у себе при повороті на $90^\\circ$ навколо центра квадрата). Проведемо відрізки $AP$, $BQ$, $CR$, $DS$ і $PR$. Прямі: $AP$: $x-2y=0$; $CR$: $x-2y=-5$; $BQ$: $2x+y=10$; $DS$: $2x+y=5$. Отримуємо частини: $ABP=\\{y\\ge 0,\\ x-2y\\ge 0,\\ 2x+y\\le 10\\}$, $BCQ=\\{x\\le 5,\\ 2x+y\\ge 10,\\ x-2y\\ge -5\\}$, $CDR=\\{y\\le 5,\\ x-2y\\le -5,\\ 2x+y\\ge 5\\}$, $DAS=\\{x\\ge 0,\\ 2x+y\\le 5,\\ x-2y\\le 0\\}$ та квадрат $PQRS=\\{-5\\le x-2y\\le 0,\\ 5\\le 2x+y\\le 10\\}$, розрізаний діагоналлю $PR$ на трикутники $PQR$ і $RSP$. З нерівностей видно, що частини не перекриваються, усі лежать у квадраті, а сума площ $4\\cdot 5+2\\cdot\\tfrac52=25$ дорівнює площі квадрата, тож це справді розрізання на 6 трикутників. Сусіди: 1) $ABP$: $AB$ лежить на межі квадрата, $BP$ — частина сторони $BQ$ трикутника $BCQ$, $AP=AS\\cup SP$, де $AS$ — сторона $DAS$, $SP$ — сторона $RSP$; сусіди: $BCQ$, $DAS$, $RSP$. 2) $BCQ$: $BC$ на межі, $CQ$ — частина $CR$, $BQ=BP\\cup PQ$; сусіди: $CDR$, $ABP$, $PQR$. 3) $CDR$: $CD$ на межі, $DR$ — частина $DS$, $CR=CQ\\cup QR$; сусіди: $DAS$, $BCQ$, $PQR$. 4) $DAS$: $DA$ на межі, $AS$ — частина $AP$, $DS=DR\\cup RS$; сусіди: $ABP$, $CDR$, $RSP$. 5) $PQR$: сторони $PQ$, $QR$, $RP$ спільні відповідно з $BCQ$, $CDR$, $RSP$. 6) $RSP$: сторони $RS$, $SP$, $PR$ спільні відповідно з $DAS$, $ABP$, $PQR$. Решта пар ($ABP$–$CDR$ і $BCQ$–$DAS$ не мають спільних точок; $ABP$–$PQR$ і $BCQ$–$RSP$ мають лише спільну точку $P$; $CDR$–$RSP$ і $DAS$–$PQR$ — лише точку $R$) не є сусідніми. Отже, кожен із 6 трикутників має рівно три сусідні.",
+      "answer": "Приклад розрізання (6 трикутників): квадрат $A(0,0),\\,B(5,0),\\,C(5,5),\\,D(0,5)$, точки $P(4,2),\\,Q(3,4),\\,R(1,3),\\,S(2,1)$ ($S$ — середина $AP$, $P$ — середина $BQ$, $Q$ — середина $CR$, $R$ — середина $DS$); трикутники розбиття: $ABP,\\ BCQ,\\ CDR,\\ DAS,\\ PQR,\\ RSP$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference only says that many such dissections exist and shows one in a figure, so any valid example should count. The student's example is a genuine dissection of the square: the four outer triangles have area 5 each and the inner square PQRS (area 5) is split into two triangles, totalling 25. Each of the six triangles shares a side segment with exactly three others. Without the problem statement I cannot confirm the exact required property, but the construction is consistent and appears to be a valid example of the kind the reference describes."
+      }
+    }
+  ]
+}

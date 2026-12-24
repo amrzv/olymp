@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Let P(x,y) denote the equation and c=f(0).\n\n**Step 1: P(0,y).** This gives f(y+c)=c·f(y)+3−2c. If c=0, then f≡3, which contradicts f(0)=0. So c≠0.\n\n**Step 2: P(x,0) and P(−x,0).** Both equal f(x²+c), so 3+(x+c−2)f(x)=3+(−x+c−2)f(−x). Hence (x+c−2)f(x)=(c−2−x)f(−x) for all x. (∗)\n\n**Step 3: Case c≠1.**\n- Taking x=0 in the relation of Step 1 at y=0 (P(0,0)) gives f(c)=3+(c−2)c.\n- Taking y=−c in the relation of Step 1 gives c=c·f(−c)+3−2c, so f(−c)=3(c−1)/c.\n- Taking x=c in (∗) gives (2c−2)f(c)=−2f(−c), so (c−1)(c²−2c+3)=−3(c−1)/c.\n- Dividing by c−1≠0 gives c³−2c²+3c+3=0.\n- This cubic has no rational root: the only candidates are ±1 and ±3, and their values are 5 (c=1), −3 (c=−1), 21 (c=3), and −69 (c=−3), none zero.\n- So this case is impossible.\n\n**Step 4: Case c=1.** Step 1 gives f(y+1)=f(y)+1. Write f(x)=x+h(x), where h has period 1 and h(0)=1.\n- Relation (∗) becomes (x−1)f(x)=−(x+1)f(−x).\n- Substituting f(x)=x+h(x) gives (x−1)h(x)+(x+1)h(−x)=2x. (1)\n- Replace x by x+1 in (1) and use periodicity of h (so h(−x−1)=h(−x)): x·h(x)+(x+2)h(−x)=2x+2. (2)\n- Subtracting (1) from (2) gives h(x)+h(−x)=2.\n- Substituting h(−x)=2−h(x) into (1) gives −2h(x)+2x+2=2x, so h(x)=1.\n- Thus f(x)=x+1.\n\n**Check.** For f(x)=x+1 the left side is x²+y+xy+1+1=x²+xy+y+2. The right side is 3+(x+y+1−2)(x+1)=3+(x+y−1)(x+1)=x²+xy+y+2. They agree.\n\nHence the only solution is f(x)=x+1.",
+      "answer": "f(x)=x+1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the function f(x) = x + 1; they differ only in formatting."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Coordinate computation; the general formula was checked on three triangles, not proved symbolically for all triangles.\n\nSetup: put C at the origin, CB along the x-axis, B=(a,0), A=b(cosγ, sinγ), and u=(cosγ, sinγ).\n\nThen A_3=(b cosγ, 0) and B_3=(a cosγ)·u.\n\nThe orthocenter H has x-coordinate b cosγ and y-coordinate y=cosγ(a−b cosγ)/sinγ. The points A_1 and B_1 are the reflections of H over BC and CA respectively.\n\nFrom A_1A_2 ∥ AC, we get A_2=(b cosγ + y cotγ, 0).\n\nFrom B_1B_2 ∥ BC, the point B_2 lies on CA at distance a cosγ − cos³γ(a−b cosγ)/sin²γ + b cos²γ from C.\n\nChecks with M the midpoint of A_2B_2:\n- a=b=1, γ=60°: M=H and ∠B_3MA_3=120°.\n- a=1, b=1.2, γ=60°: MA_3=MB_3 and cos∠=−1/2, so the angle is 120°.\n- a=b=1, γ=45°: M=(0.854, 0.354), and MB_3 ⟂ MA_3 with MA_3=MB_3, so the angle is 90°.\n\nIn each case MA_3=MB_3 and ∠B_3MA_3=2γ. (The case γ=60° alone cannot distinguish 2γ from 180°−γ, but the case γ=45° gives 90°, so the answer is 2γ.)",
+      "answer": "$\\angle B_3MA_3=2\\gamma$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer states that the angle B_3MA_3 equals 2γ, which is the same value as the reference answer 2γ. The student only adds a description of which angle the value refers to, so the two are equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "Умова рівносильна тому, що кожен клас лишків за модулем $p$ є сумою двох кубів за модулем $p$.\n\n1) $p=2$ або $p\\equiv 2 \\pmod 3$. Тоді $\\gcd(3,p-1)=1$, тому $x\\mapsto x^3$ є бієкцією на $\\mathbb Z_p$. Тоді $x^3$ набуває всіх значень, і $y=0$ дає все. Ці $p$ кубічні.\n\n2) $p=3$. Кубами є $0,1,2$, тобто всі лишки, тому $p=3$ кубічне.\n\n3) $p\\equiv1\\pmod 3$. Розглянемо $a\\not\\equiv0$ (випадок $a=0$ дає $x=y=0$). Крива $x^3+y^3=az^3$ над $\\mathbb F_p$ гладка і має рід 1. За оцінкою Хассе–Вейля вона має щонайменше $p+1-2\\sqrt p$ проєктивних точок. На нескінченності ($z=0$) лежать не більше 3 точок. Отже афінних розв'язків щонайменше $p-2-2\\sqrt p$. Це число додатне при $p\\ge13$ (для $p=13$ воно дорівнює $13-2-2\\sqrt{13}\\approx3{,}8$). Тому всі прості $p\\equiv1\\pmod 3$ з $p\\ge13$ кубічні.\n\nЗалишається $p=7$. Куби за модулем 7: $\\{0,1,6\\}$. Суми двох кубів: $\\{0,1,2,5,6\\}$. Лишки $3$ і $4$ не отримуються, тому $7$ не кубічне.\n\n(Для $p=13$ перевірка прямим обчисленням також підтверджує кубічність: куби $\\{0,1,5,8,12\\}$, суми дають усі 13 лишків.)\n\nВідповідь: усі прості числа, крім 7.",
+      "answer": "Усі прості числа, крім $p=7$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the result holds for all prime numbers except p=7. \"окрім\" and \"крім\" are synonyms, so the answers are identical in meaning."
+      }
+    }
+  ]
+}

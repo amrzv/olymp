@@ -1,0 +1,45 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/8.md#1",
+      "solution": "If k ≥ 7, then 7 divides k!, so n^3 ≡ 2 (mod 7). The cubes mod 7 are only 0, 1, 6 (since 0^3=0, (±1)^3=±1, (±2)^3=±8≡±1, (±3)^3=±27≡±1), so 2 is not a cube mod 7. Hence k ≤ 6.\n\nCheck k=1..6: k!+2 equals 3, 4, 8, 26, 122, 722. Only 8 is a perfect cube (2^3); 26, 122 and 722 lie strictly between consecutive cubes (27 and 125 are above 26 and 122 with 3^3=27>26>8, 4^3=64<122<125=5^3, 8^3=512<722<729=9^3), and 3 and 4 are not cubes. So the only solution is n=2, k=3.",
+      "answer": "(n,k)=(2,3)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives n = 2 and k = 3. The student's (n,k)=(2,3) states the same values for the same variables, so the two answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#2",
+      "solution": "Part 1. Marked vertices must form an independent set in the cycle C_2009. Each marked vertex has an unmarked neighbour to its right, and these neighbours are distinct, so 2k ≤ 2009 and k ≤ 1004. Marking vertices 1, 3, ..., 2007 gives 1004 vertices, and no two are adjacent (vertex 2007 is not adjacent to vertex 1, since vertex 2009 lies between them).\n\nPart 2. A triple of marked vertices violates the condition exactly when each of its three vertices is joined by a side to at least one of the other two. In a 2009-gon there is no triangle formed by sides, so this can only happen when two sides are present among the three vertices, i.e. the triple is three consecutive vertices. So the condition says that no three consecutive vertices are all marked.\n\nUpper bound: any three consecutive vertices contain at most 2 marked ones. There are 2009 such windows, and each vertex lies in exactly 3 of them. Hence 3k ≤ 2·2009 = 4018, so k ≤ 1339.\n\nConstruction: label the vertices 1, ..., 2009 around the polygon. Take 669 blocks 'marked, marked, unmarked' covering vertices 1..2007, which gives 1338 marked vertices. Then mark vertex 2008 and leave vertex 2009 unmarked. The pattern around the cycle is ...110 1 0 11..., which never has three marked vertices in a row, including across the wrap-around. This gives 1339 marked vertices.",
+      "answer": "1) 1004; 2) 1339",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answers, 1004 for part 1 and 1339 for part 2, are identical to the reference values. Only the formatting differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#3",
+      "solution": "Let there be b boys and g girls. Then 2bg candies were given in total. Boys ate 2 each and girls ate 3 each, so 2b+3g candies were eaten. This equals a quarter of all candies, so 2b+3g = bg/2, i.e. bg - 4b - 6g = 0. Rewriting, (b-6)(g-4) = 24.\n\nIf both factors were negative, then b-6 ≥ -5 and g-4 ≥ -3, so the product would be at most 15 < 24. Hence both factors are positive. Write b-6 = d and g-4 = 24/d. Then b+g = 10 + d + 24/d, which is largest when d = 1 or d = 24, giving b+g = 35.\n\nThe constraints are satisfied: each boy received g ≥ 2 candies and each girl received b ≥ 3 candies. For example, b=30, g=5 gives 2·30+3·5 = 75 = 150/2 = bg/2, as required. The pair b=7, g=28 also works.\n\nThe maximum number of children is 35.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer, 35, is identical to the reference answer, 35."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#7",
+      "solution": "Варя першим ходом зафарбовує рамку розміром $2009\\times 2011$, що займає рядки $1,\\dots,2011$ на всю ширину $2009$. Це допустимо: $n=2009$, $n\\times(n+2)$.\n\nПісля цього вільні клітини утворюють дві окремі області.\n- Область $A$ — внутрішність рамки: рядки $2,\\dots,2010$ і стовпці $2,\\dots,2008$, тобто прямокутник $2009\\times 2007$.\n- Область $B$ — рядки $2012,\\dots,4018$, усі $2009$ стовпців, тобто прямокутник $2007\\times 2009$.\n\nМіж $A$ і $B$ лежить повністю зафарбований рядок $2011$, а збоку від $A$ — зафарбовані стовпці $1$ і $2009$. Кожна рамка є зв'язною за сторонами клітин, тому жодна рамка не може мати клітин одразу в $A$ і $B$.\n\nОбласті $A$ і $B$ переходять одна в одну поворотом на $90^\\circ$ (вони конгруентні). Множина дозволених рамок ($n\\times n$ та $n\\times(n+2)$ в обох орієнтаціях) інваріантна відносно такого повороту.\n\nДалі Варя відповідає симетрично. Якщо Таня зафарбовує рамку в одній з областей, Варя зафарбовує рамку, що є її образом при цій конгруенції, в іншій області. Така рамка завжди дозволена: вона лежить у іншій області, а позиції в $A$ і $B$ завжди однакові. Отже, Варя завжди має хід у відповідь, і останню рамку зафарбовує саме вона. Тому виграє Варя.",
+      "answer": "Варя",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer says Varya wins (\"Перемагає Варя\"). The student answers \"Варя\", which names the same winner, so the two answers are equivalent."
+      }
+    }
+  ]
+}

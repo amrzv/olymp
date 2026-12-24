@@ -1,0 +1,85 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "Let $a=x-y$, $b=y-z$, $c=z-x$. These are nonzero because the given fractions are defined, and $a+b+c=0$. The condition reads $\\frac1a+\\frac1b+\\frac1c=\\frac32$.\n\nUse the identity\n$$\\frac1{a^2}+\\frac1{b^2}+\\frac1{c^2}=\\Big(\\frac1a+\\frac1b+\\frac1c\\Big)^2-2\\Big(\\frac1{ab}+\\frac1{bc}+\\frac1{ca}\\Big).$$\nThe last bracket equals $\\frac{a+b+c}{abc}=0$. Hence\n$$\\frac1{(x-y)^2}+\\frac1{(y-z)^2}+\\frac1{(z-x)^2}=\\Big(\\frac32\\Big)^2=\\frac94.$$\n\nThis value is actually attained. Take $x=2$, $y=1$, $z=0$. Then $\\frac11+\\frac11+\\frac1{-2}=\\frac32$, and the required expression equals $1+1+\\frac14=\\frac94$.\n\nTherefore the expression can take only the value $\\frac94$.",
+      "answer": "$\\frac{9}{4}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are exactly 9/4, so they are the same value."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "1) Числа зі строго зростаючими цифрами. Нуль не може бути серед цифр: при строгому зростанні він стояв би першим, а п'ятицифрове число не починається з 0. Отже, цифри — це 5 різних цифр з множини {1,…,9}. Кожен такий набір однозначно задає число, бо цифри треба записати у зростаючому порядку. Тому таких чисел C(9,5)=126.\n\n2) Числа з неспадними цифрами, кожна з яких не перевищує 5. Перша цифра a_1 ≥ 1, і через неспадання всі цифри не менші за a_1. Отже, маємо послідовності 1 ≤ a_1 ≤ a_2 ≤ … ≤ a_5 ≤ 5.\n\nПокладемо b_i = a_i + (i−1). Тоді 1 ≤ b_1 < b_2 < … < b_5 ≤ 9. Справді, з a_{i+1} ≥ a_i випливає b_{i+1} ≥ b_i + 1, а також b_5 = a_5 + 4 ≤ 9.\n\nОбернене відображення a_i = b_i − (i−1) переводить будь-яку строго зростаючу п'ятірку з {1,…,9} у неспадну п'ятірку з {1,…,5}. Тому це бієкція між числами другого виду і числами першого виду.\n\nТакож це видно з формули кількості сполучень з повтореннями: C(5+5−1,5) = C(9,5) = 126.\n\nОтже, чисел обох видів однаково — по 126.",
+      "answer": "Їх порівну: по 126 чисел кожного виду.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer says the counts are equal, and the student's answer also says the counts are equal. The student adds a specific count of 126 of each kind. Without the problem statement this cannot be checked, but it does not contradict the reference, and it fits a plausible count since C(9,4) = C(9,5) = 126. The core conclusion matches."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "Let $\\varphi=\\angle AMC$. Since $\\angle MAC=30^\\circ$, we have $0^\\circ<\\varphi<150^\\circ$ and $\\angle ACB=150^\\circ-\\varphi$.\n\n1) $BH$ is the distance from $B$ to line $AM$. The angle between ray $MB$ and that line is $\\angle AMB=180^\\circ-\\varphi$. Hence $BH=BM\\sin(180^\\circ-\\varphi)=BM\\sin\\varphi=AC\\sin\\varphi$.\n\n2) Let $K$ be the foot of the perpendicular from $C$ to line $AM$. Then $CK=AC\\sin 30^\\circ=\\frac{AC}{2}$. Also $CK=CM\\sin\\varphi$. Therefore $CM=\\frac{AC}{2\\sin\\varphi}$; this is equivalent to the law of sines in $\\triangle AMC$.\n\n3) The condition $BH=CM$ gives $AC\\sin\\varphi=\\frac{AC}{2\\sin\\varphi}$. So $\\sin^2\\varphi=\\frac12$ and $\\sin\\varphi=\\frac{\\sqrt2}{2}$, which means $\\varphi=45^\\circ$ or $\\varphi=135^\\circ$. Consequently $\\angle ACB=105^\\circ$ or $\\angle ACB=15^\\circ$.\n\nBoth cases occur. Take $AC=1$ and build $\\triangle AMC$ with angles $30^\\circ,45^\\circ,105^\\circ$ (respectively $30^\\circ,135^\\circ,15^\\circ$) at $A,M,C$. Then $CM=\\frac{\\sin30^\\circ}{\\sin\\varphi}=\\frac{\\sqrt2}{2}$. Extend $CM$ beyond $M$ to a point $B$ with $MB=1=AC$, so $M$ lies on side $BC$. Then $BH=MB\\sin\\angle AMB=\\sin45^\\circ=\\frac{\\sqrt2}{2}=CM$.\n\nIn the first case $H$ lies on the extension of $AM$ beyond $M$; in the second, beyond $A$. All conditions hold in both cases, so $\\angle ACB=105^\\circ$ or $15^\\circ$.",
+      "answer": "$\\angle ACB = 105^\\circ$ або $\\angle ACB = 15^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the same two values, 15° or 105°, only in a different order, so the answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "1) Case $m=0$. Then $3^n+1$ is even while $5^k$ is odd, so there is no solution. Hence $m\\ge 1$. Also $k\\ge 1$, since the left side is at least 2.\\n\\n2) Case $n=0$. The equation becomes $4^m=5^k-1$ with $m\\ge1$. Modulo 3: $2\\equiv(-1)^k$, so $k$ is odd. Then $5^k-1=4(5^{k-1}+\\dots+5+1)$, and the bracket is a sum of $k$ odd terms, hence odd. Therefore $4^m=4\\cdot(\\text{odd})$, which forces $m=1$ and $5^k=5$, so $k=1$. This gives $(0,1,1)$, and indeed $1+4=5$.\\n\\n3) Case $n\\ge1$, $m\\ge1$.\\n- Modulo 3: $5^k\\equiv 4^m\\equiv1$, i.e. $(-1)^k\\equiv1$, so $k=2t$ with $t\\ge1$.\\n- Modulo 4: $3^n\\equiv5^k\\equiv1$, i.e. $(-1)^n\\equiv1$, so $n=2s$ with $s\\ge1$.\\n\\nThen $2^{2m}=(5^t-3^s)(5^t+3^s)$, so both factors are powers of 2. Write $5^t-3^s=2^a$ and $5^t+3^s=2^b$ with $b>a\\ge1$ (the difference of two odd numbers is even). Subtracting gives $2\\cdot3^s=2^a(2^{b-a}-1)$. Since $3^s$ is odd, $a=1$ and $b=2m-1$.\\n\\nAdding and subtracting the two equations gives $3^s=4^{m-1}-1$ and $5^t=4^{m-1}+1$. Now $3^s=(2^{m-1}-1)(2^{m-1}+1)\\ge3$, so both factors are powers of 3 differing by 2. Two powers of 3 can differ by 2 only if they are 1 and 3. Hence $2^{m-1}=2$, so $m=2$ and $s=1$. Then $5^t=5$, so $t=1$. This gives $(n,m,k)=(2,2,2)$, and indeed $9+16=25$.\\n\\nAnswer: the only solutions are $(0,1,1)$ and $(2,2,2)$.",
+      "answer": "$(n,m,k)=(0,1,1)$ and $(n,m,k)=(2,2,2)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student lists the same two triples, (0,1,1) and (2,2,2), as the reference. Only the ordering differs, which does not matter for a solution set."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "Note on the statement: read literally, $N=n+2008n^2$ does not determine the tens digit. Here $N\\equiv n+8n^2 \\pmod{100}$ ends in 4 exactly when $n\\equiv 2$ or $6 \\pmod{10}$. Writing $n=10a+2$ or $n=10a+6$ gives $N\\equiv 30a+34$ or $N\\equiv 70a+94 \\pmod{100}$, so every tens digit can occur. For example, $n=2$ gives $8034$, $n=6$ gives $72294$ and $n=12$ gives $289164$.\n\nThe only nearby reading with a unique answer, and very likely the intended one, is $N=n^2+2008n$. The answer 8 below is for this reading.\n\nSolution. Complete the square: $N=(n+1004)^2-1004^2$, where $1004^2=1008016$ ends in 16.\n- Since $N$ ends in 4, $(n+1004)^2$ ends in $4+6\\equiv 0$.\n- Hence $10\\mid n+1004$, so $100\\mid (n+1004)^2$.\n- Therefore $N\\equiv -16\\equiv 84 \\pmod{100}$, so the last two digits of $N$ are 84.\n\nDirect check: $n(n+8)\\equiv 4 \\pmod{10}$ holds only for $n\\equiv 6 \\pmod{10}$. With $n=10a+6$, $(10a+6)(10a+2014)=100a^2+20200a+12084\\equiv 84 \\pmod{100}$. Example: $n=6$ gives $36+12048=12084$.\n\nThus the tens digit is 8.",
+      "answer": "8",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 8, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "**Invariant: every pile is always a multiple of 7.** The initial piles are 42=7·6, 70=7·10, 105=7·15, 462=7·66 and 2009=7·287. Every operation replaces j piles by j piles, so there are always exactly 5 piles. Suppose all piles are multiples of 7.\n- If 7|a and 7|b, then 7|(a+b) and 7||a-b|.\n- In the third operation the chosen k piles total nk, so 7|nk. Since 1 ≤ k ≤ 5, we have gcd(k,7)=1, hence 7|n.\n\nSo every pile stays a multiple of 7 forever.\n\n**Part 1.** 2008 = 7·286 + 6 is not divisible by 7. Therefore five piles of 2008 can never be obtained.\n\n**Part 2.** Here 2009 = 7·287, so the invariant does not forbid it. An explicit construction:\n1. Take piles (70, 105) and form (70, |70-105|) = (70, 35). The piles are now 42, 70, 35, 462, 2009.\n2. Take piles (35, 42) and form (35, |35-42|) = (35, 7). The piles are now 7, 70, 35, 462, 2009.\n3. The operation (7, c) → (7, c+7) increases any pile by 7 while keeping the pile of 7. Use it to change:\n   - 70 → 70 + 7·563 = 4011;\n   - 35 → 35 + 7·282 = 2009;\n   - 462 → 462 + 7·221 = 2009.\n\n   The piles are now 7, 4011, 2009, 2009, 2009.\n4. The two piles 7 and 4011 contain 4018 = 2·2009 stones. Apply the third operation with k = 2 and n = 2009 to replace them by two piles of 2009.\n\nThe result is five piles of 2009 stones each, so the answer to Part 2 is yes.",
+      "answer": "1) No, it is impossible; 2) Yes, it is possible.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says part 1 is impossible (\"не можна\") and part 2 is possible (\"можна\"). The student's answer says the same for both parts, only in English."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "Since $BD\\perp AD$, we have $\\angle ADB=90^\\circ$. In triangle $ABD$ this gives $\\angle ABD=30^\\circ$. Also $\\angle BDC=135^\\circ-90^\\circ=45^\\circ$, so in triangle $BCD$ we get $\\angle CBD=180^\\circ-60^\\circ-45^\\circ=75^\\circ$.\\n\\nThe other placement of $C$ is impossible. If $C$ were on the same side of $BD$ as $A$, then $\\angle BDC=135^\\circ$, and triangle $BCD$ would have angle sum $135^\\circ+60^\\circ>180^\\circ$.\\n\\nPut $AD=1$. Then $AB=2$ and $BD=\\sqrt3$. By the law of sines in triangle $BCD$:\\n$CD=\\dfrac{BD\\sin75^\\circ}{\\sin60^\\circ}=2\\sin75^\\circ=\\dfrac{\\sqrt6+\\sqrt2}{2}$.\\n\\nIntroduce coordinates $D=(0,0)$, $A=(-1,0)$, $B=(0,\\sqrt3)$. The ray $DC$ makes $45^\\circ$ with $DB$ on the side opposite to $A$, so\\n$C=\\dfrac{CD}{\\sqrt2}(1,1)=(c,c)$, where $c=\\dfrac{\\sqrt3+1}{2}$.\\n\\nThe line $AC$ meets the line $BD$ (the $y$-axis) at\\n$y=\\dfrac{c}{c+1}=\\dfrac{\\sqrt3+1}{\\sqrt3+3}=\\dfrac{1}{\\sqrt3}$.\\nHence $O=(0,\\tfrac1{\\sqrt3})$, which lies between $D$ and $B$.\\n\\nTherefore $DO=\\dfrac1{\\sqrt3}$ and $OB=\\sqrt3-\\dfrac1{\\sqrt3}=\\dfrac2{\\sqrt3}$, so $DO:OB=1:2$.\\n\\nEquivalently, $\\tan\\angle CAD=\\dfrac1{\\sqrt3}$, so $\\angle CAD=30^\\circ$. Thus $AC$ bisects $\\angle BAD$, and the angle bisector theorem gives $DO:OB=AD:AB=1:2$.\\n\\nCheck by areas: $[ACD]=\\tfrac12\\cdot1\\cdot CD\\cdot\\sin135^\\circ=\\dfrac{\\sqrt3+1}{4}$. Also $[ABCD]=\\dfrac{\\sqrt3}{2}+\\dfrac{3+\\sqrt3}{4}$, so $[ABC]=\\dfrac{\\sqrt3+1}{2}$. Then $DO:OB=[ACD]:[ABC]=1:2$.",
+      "answer": "$DO:OB = 1:2$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is the number 1/2. The student's ratio DO:OB = 1:2 expresses the same value, since DO/OB = 1/2. Without the problem statement the direction of the ratio cannot be checked, but the value given matches the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "Write 1 for a red cell and 0 for a blue cell. Then every row (read left to right) and every column (read top to bottom) is a binary string of length 4. The squares cannot be rotated or flipped, so these strings are well defined.\n\n**Upper bound.** There are only $2^4=16$ different colourings of a column. Each square has 4 columns, and all columns of all squares must be different. With $n$ squares this gives $4n\\le 16$, so $n\\le 4$.\n\n**Construction for 4 squares.** Take the following four squares, each listed row by row:\n\nSquare 1: 1000, 0100, 0010, 0001.\n\nSquare 2: 0111, 1011, 1101, 1110.\n\nSquare 3: 0000, 0011, 0101, 0110.\n\nSquare 4: 1111, 1100, 1010, 1001.\n\nThe 16 rows listed are exactly the 16 different binary strings of length 4, so no two rows coincide.\n\nEach of the four squares is symmetric with respect to its main diagonal. Therefore its $j$-th column, read top to bottom, equals its $j$-th row, read left to right. Hence the set of all columns is the same set of 16 distinct strings, so no two columns coincide either.\n\nThus 4 squares can be coloured, and more than 4 is impossible. The maximum is 4.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are 4, so they are identical."
+      }
+    }
+  ]
+}

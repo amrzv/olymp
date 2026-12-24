@@ -1,0 +1,65 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "Парабола проходить через точки $A(-2,1)$ та $B(2,9)$, тому\n$$4a-2b+c=1,\\qquad 4a+2b+c=9.$$\nВіднімаючи рівності, маємо $4b=8$, тобто $b=2$. Додаючи їх, маємо $8a+2c=10$, тобто $c=5-4a$.\n\nПарабола ($a\\neq 0$) не має спільних точок з віссю абсцис тоді й лише тоді, коли дискримінант від'ємний:\n$$b^2-4ac=4-4a(5-4a)=4(4a^2-5a+1)=4(4a-1)(a-1)<0,$$\nзвідки $\\frac14<a<1$ (умова $a\\ne 0$ при цьому виконується).\n\nАбсциса вершини дорівнює\n$$x_0=-\\frac{b}{2a}=-\\frac1a.$$\nЯкщо $\\frac14<a<1$, то $1<\\frac1a<4$, отже $-4<x_0<-1$.\n\nНавпаки, кожне значення з цього проміжку досягається. Для довільного $x_0\\in(-4,-1)$ візьмемо $a=-\\frac1{x_0}\\in\\left(\\frac14,1\\right)$, $b=2$, $c=5-4a$. Така парабола проходить через $A$ і $B$, не має спільних точок з віссю абсцис, а абсциса її вершини дорівнює $x_0$.\n\nОтже, абсциса вершини може набувати всіх значень з інтервалу $(-4,-1)$ і тільки їх.",
+      "answer": "$x_0\\in(-4,\\,-1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives the open interval (-4,-1), and the student states that x_0 belongs to the open interval (-4,-1). The endpoints and openness agree; the only difference is the explicit naming of the variable, which is notational."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Покажемо, що $x+y$ завжди раціональне. Позначимо $a=x^2+y^2$, $b=x^3+y^3$, $c=x^4+y^4$; за умовою $a,b,c\\in\\mathbb{Q}$.\n\n1) Число $x^2y^2$ раціональне, бо $x^2y^2=\\frac{(x^2+y^2)^2-(x^4+y^4)}{2}=\\frac{a^2-c}{2}$.\n\n2) Число $x^3y^3$ раціональне. Справді, $x^6+y^6=(x^2+y^2)(x^4-x^2y^2+y^4)=a(c-x^2y^2)\\in\\mathbb{Q}$, тому $x^3y^3=\\frac{(x^3+y^3)^2-(x^6+y^6)}{2}=\\frac{b^2-(x^6+y^6)}{2}\\in\\mathbb{Q}$.\n\n3) Число $xy$ раціональне: якщо $xy=0$, це очевидно, а якщо $xy\\ne 0$, то $xy=\\frac{x^3y^3}{x^2y^2}$ є часткою двох раціональних чисел.\n\n4) Маємо $x^3+y^3=(x+y)(x^2-xy+y^2)$, де число $x^2-xy+y^2=a-xy$ раціональне. Крім того, $x^2-xy+y^2=\\left(x-\\frac{y}{2}\\right)^2+\\frac{3y^2}{4}\\ge 0$, причому рівність можлива лише при $x=y=0$.\n\nЯкщо $x=y=0$, то $x+y=0$ — раціональне число. Інакше $x^2-xy+y^2\\ne 0$, і $x+y=\\frac{x^3+y^3}{x^2-xy+y^2}$ раціональне як частка двох раціональних чисел.\n\nОтже, число $x+y$ обов’язково раціональне.",
+      "answer": "Так, обов’язково",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the number is necessarily rational; the student's answer 'Так, обов’язково' ('Yes, necessarily') affirms the same conclusion, since the natural question is whether the number must be rational. The meanings agree, with no substantive difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "Let $n=1005$. Write Andriy's numbers as $2q+1$ and Lesya's as $2l+2$, where $q,l\\in\\{0,1,\\dots,n-1\\}$. Andriy wins a pair iff $2q+1>2l+2$, i.e. iff $q>l$. Number the positions $i=0,1,\\dots,n-1$. Lesya's layout is one of $n$ cyclic shifts: $l_i\\equiv i+s\\pmod n$, where $s$ is unknown to Andriy.\n\nUpper bound. Fix any layout of Andriy's cards. Over the $n$ possible shifts, each of his cards meets each of Lesya's cards exactly once, so the card with parameter $q$ wins in exactly $q$ of the shifts (against $l=0,1,\\dots,q-1$). Hence his points summed over all shifts equal $0+1+\\dots+(n-1)=\\frac{n(n-1)}{2}$, and the average per shift is $\\frac{n-1}{2}=502$. So for at least one shift he gets at most $502$ points, and he cannot guarantee more than $502$.\n\nConstruction. In position $i$ Andriy puts the card with $q_i\\equiv 2i\\pmod n$. Since $n$ is odd, each card is used exactly once; explicitly, the row is $1,5,9,\\dots,2009,3,7,\\dots,2007$.\n\nTake any shift $s$ and let $D_i=q_i-l_i$. Then $D_i\\equiv 2i-(i+s)=i-s\\pmod n$, so the residues $r_i\\in\\{0,1,\\dots,n-1\\}$ of the numbers $D_i$ modulo $n$ are all distinct, and their sum is $\\frac{n(n-1)}{2}$. Since $|D_i|<n$, we have $D_i=r_i$ when $D_i\\ge 0$ and $D_i=r_i-n$ when $D_i<0$.\n\nBoth $q_i$ and $l_i$ run over $0,1,\\dots,n-1$, so $\\sum D_i=0$. If $m$ is the number of negative $D_i$, then $0=\\frac{n(n-1)}{2}-nm$, which gives $m=\\frac{n-1}{2}=502$. Exactly one $D_i$ equals $0$ (the one with $r_i=0$). Therefore the number of positive $D_i$, which is Andriy's score, equals $1005-1-502=502$ for every shift $s$.\n\nThus the greatest number of points Andriy can guarantee is $502$.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says Andriy can score 502 points, and the student's answer is 502; the numerical value is the same, with only the wording and unit label omitted."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "The equation is defined for $0\\le x\\le 2$. On this interval consider $f(x)=\\sin\\frac{\\pi\\sqrt{x}}{4}+\\cos\\frac{\\pi\\sqrt{2-x}}{4}$.\n\nFor $x\\in[0,2]$ both $\\sqrt{x}$ and $\\sqrt{2-x}$ lie in $[0,\\sqrt2]$, so both arguments lie in $\\left[0,\\frac{\\pi\\sqrt2}{4}\\right]\\subset\\left[0,\\frac{\\pi}{2}\\right)$. On this interval sine is strictly increasing and cosine is strictly decreasing.\n\nAs $x$ increases from $0$ to $2$:\n1) $\\frac{\\pi\\sqrt{x}}{4}$ strictly increases, so $\\sin\\frac{\\pi\\sqrt{x}}{4}$ strictly increases;\n2) $\\frac{\\pi\\sqrt{2-x}}{4}$ strictly decreases, so $\\cos\\frac{\\pi\\sqrt{2-x}}{4}$ strictly increases.\n\nHence $f$ is strictly increasing on $[0,2]$ as a sum of two strictly increasing functions, so it takes the value $\\sqrt2$ at most once.\n\nSince $f(1)=\\sin\\frac{\\pi}{4}+\\cos\\frac{\\pi}{4}=\\frac{\\sqrt2}{2}+\\frac{\\sqrt2}{2}=\\sqrt2$, the number $x=1$ is a root, and by monotonicity it is the only one.",
+      "answer": "$x=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state x = 1, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "**Lower bound.** Suppose $k\\le 1005$ and a suitable set $a_1<a_2<\\dots<a_{2010}$ exists. Then $a_1a_2\\cdots a_k$ is divisible by $a_{k+1}a_{k+2}\\cdots a_{2010}$, so $a_1\\cdots a_k\\ge a_{k+1}\\cdots a_{2010}$.\n\nSince $2010-k\\ge k$, the product on the right contains the factors $a_{k+1},\\dots,a_{2k}$, and any other factors are at least $1$. Because $a_{k+i}>a_i$ for $i=1,\\dots,k$, we get $$a_{k+1}\\cdots a_{2010}\\ge a_{k+1}\\cdots a_{2k}>a_1\\cdots a_k,$$ a contradiction. Hence $k\\ge 1006$.\n\n**Example for $k=1006$.** Let $M=1004\\cdot 1005$ and take the $2010$ distinct numbers $$2^{M+1},\\,2^{M+2},\\,\\dots,\\,2^{M+2010}.$$ The product of any $1006$ of them is a power of $2$ with exponent greater than $1006M$. The product of the remaining $1004$ numbers is a power of $2$ with exponent at most $$1004(M+2010)=1004M+2\\cdot 1004\\cdot 1005=1006M.$$ So the product of any $1006$ numbers is divisible by the product of the other $1004$.\n\nTherefore the smallest possible value is $k=1006$.",
+      "answer": "1006",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same value, 1006; the reference merely names the variable k, which is a notational difference only."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "Let $n\\ge 2$, put $x_{n+1}=x_1$ and $d_i=|x_i-x_{i+1}|$. Since the numbers are distinct integers, each $d_i$ is a positive integer, and we must minimise $\\sum_{i=1}^n d_i^2$.\n\nLower bound. Let $M$ and $m$ be the largest and smallest of the numbers. Since they are $n$ distinct integers, $M-m\\ge n-1$. Place $x_1,\\dots,x_n$ around a circle in this order. The positions of $M$ and $m$ split the circle into two arcs, and by the triangle inequality the sum of the $d_i$ along each arc is at least $M-m$. Hence $\\sum_{i=1}^n d_i\\ge 2(M-m)\\ge 2(n-1)$.\n\nFor every integer $d$ we have $(d-1)(d-2)\\ge 0$, i.e. $d^2\\ge 3d-2$. Summing over all $i$ gives $\\sum d_i^2\\ge 3\\sum d_i-2n\\ge 6(n-1)-2n=4n-6$.\n\nExample. Take the numbers $1,2,\\dots,n$ and write first all the odd ones in increasing order, then all the even ones in decreasing order: $1,3,5,\\dots,6,4,2$. Going around the circle, exactly two of the $n$ differences equal $1$ (the one between $1$ and $2$, and the one between $n-1$ and $n$), and the other $n-2$ differences equal $2$. The sum is $2\\cdot 1^2+(n-2)\\cdot 2^2=4n-6$.\n\nTherefore the minimum value is $4n-6$.",
+      "answer": "$4n-6$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical expression 4n-6."
+      }
+    }
+  ]
+}

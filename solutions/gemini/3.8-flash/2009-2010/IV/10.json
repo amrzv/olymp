@@ -1,0 +1,65 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "Оскільки парабола $y=ax^2+bx+c$ ($a \\neq 0$) проходить через точки $A(-2, 1)$ та $B(2, 9)$, отримуємо систему рівнянь:\n\\[\n\\begin{cases}\n4a - 2b + c = 1, \\\\\n4a + 2b + c = 9.\n\\end{cases}\n\\]\nВіднімаючи перше рівняння від другого, знаходимо:\n\\[\n4b = 8 \\implies b = 2.\n\\]\nДодаючи обидва рівняння, маємо:\n\\[\n8a + 2c = 10 \\implies 4a + c = 5 \\implies c = 5 - 4a.\n\\]\nПарабола не має спільних точок з віссю абсцис тоді й лише тоді, коли квадратне рівняння $ax^2 + 2x + (5 - 4a) = 0$ не має дійсних коренів, тобто його дискримінант $D < 0$:\n\\[\nD = 2^2 - 4a(5 - 4a) = 4 - 20a + 16a^2 = 4(4a^2 - 5a + 1) < 0.\n\\]\nРозв'язуємо нерівність $4a^2 - 5a + 1 < 0$:\n\\[\n(4a - 1)(a - 1) < 0 \\implies \\frac{1}{4} < a < 1.\n\\]\nОскільки $a > 0$, парабола дійсно розташована повністю вище осі абсцис.\n\nАбсциса вершини параболи дорівнює:\n\\[\nx_v = -\\frac{b}{2a} = -\\frac{2}{2a} = -\\frac{1}{a}.\n\\]\nВраховуючи, що $a \\in \\left(\\frac{1}{4}, 1\\right)$, отримуємо:\n\\[\n\\frac{1}{a} \\in (1, 4) \\implies x_v = -\\frac{1}{a} \\in (-4, -1).\n\\]",
+      "answer": "(-4, -1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The answers represent the same ordered pair/interval (-4, -1)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Нехай $s_k = x^k + y^k$ для $k \\ge 1$, а $p = xy$. За умовою $s_2, s_3, s_4 \\in \\mathbb{Q}$.\n\n1. Виразимо $s_4$ через $s_2$ та $p$:\n$$s_4 = (x^2+y^2)^2 - 2(xy)^2 = s_2^2 - 2p^2.$$\nОскільки $s_2, s_4 \\in \\mathbb{Q}$, маємо $2p^2 = s_2^2 - s_4 \\in \\mathbb{Q}$, звідки $p^2 \\in \\mathbb{Q}$.\n\n2. Використовуючи формулу суми кубів та рівність $s_1^2 = (x+y)^2 = s_2 + 2p$, запишемо:\n$$s_3 = (x+y)(x^2 - xy + y^2) = s_1(s_2 - p).$$\nПіднесемо обидві частини до квадрата:\n$$s_3^2 = s_1^2(s_2 - p)^2 = (s_2 + 2p)(s_2 - p)^2 = s_2^3 - 3s_2 p^2 + 2p^3.$$\n\n3. Звідси виразимо $2p^3$:\n$$2p^3 = s_3^2 - s_2^3 + 3s_2 p^2.$$\nОскільки $s_2, s_3, p^2 \\in \\mathbb{Q}$, права частина є раціональним числом, отже, $p^3 \\in \\mathbb{Q}$.\nЯкщо $p = 0$, то $p \\in \\mathbb{Q}$. Якщо $p \\ne 0$, то $p = \\frac{p^3}{p^2} \\in \\mathbb{Q}$. Таким чином, у будь-якому випадку $p \\in \\mathbb{Q}$.\n\n4. Оскільки $s_2, p \\in \\mathbb{Q}$, число $s_2 - p$ також є раціональним.\n- Якщо $s_2 - p \\ne 0$, то з рівності $s_3 = s_1(s_2 - p)$ отримуємо:\n$$s_1 = \\frac{s_3}{s_2 - p} \\in \\mathbb{Q}.$$\n- Якщо $s_2 - p = 0$, то $x^2 - xy + y^2 = 0$. Оскільки $x, y \\in \\mathbb{R}$, це рівносильно $\\left(x - \\frac{y}{2}\\right)^2 + \\frac{3}{4}y^2 = 0$, звідки $x = y = 0$. Тоді $s_1 = x + y = 0 \\in \\mathbb{Q}$.\n\nОтже, число $x+y$ обов’язково є раціональним.",
+      "answer": "Так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer 'Число обов’язково раціональне' (The number is necessarily rational) indicates that the question asked whether the number is necessarily rational ('Чи обов'язково...?'). The student's answer 'Так' (Yes) is the direct affirmative response to this question, making them equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "Let $n = 1005$. Lesya's cards are $E = \\{2, 4, \\ldots, 2n\\}$, and Andriy's cards are $O = \\{1, 3, \\ldots, 2n-1\\}$. Lesya places her cards in a cyclic shift of the increasing sequence. There are $n$ possible arrangements of Lesya's cards, corresponding to the starting position $s \\in \\{1, 2, \\ldots, n\\}$ where the card $2$ is placed.\n\nLet Andriy place his cards according to some permutation $A = (a_1, a_2, \\ldots, a_n)$. For any fixed position $i$, as $s$ varies over all $n$ possible shifts, the card $l_i^{(s)}$ at position $i$ takes each value in $E$ exactly once. Therefore, the total number of points Andriy scores across all $n$ shifts is:\n$$\\sum_{s=1}^n S(A, s) = \\sum_{s=1}^n \\sum_{i=1}^n \\mathbb{I}(a_i > l_i^{(s)}) = \\sum_{i=1}^n \\sum_{s=1}^n \\mathbb{I}(a_i > l_i^{(s)}) = \\sum_{i=1}^n \\frac{a_i - 1}{2}.$$\nSince $\\{a_1, \\ldots, a_n\\} = \\{1, 3, \\ldots, 2n-1\\}$, we have:\n$$\\sum_{i=1}^n \\frac{a_i - 1}{2} = \\sum_{k=1}^n (k - 1) = \\frac{n(n-1)}{2}.$$\nHence, the average score over all $n$ shifts is:\n$$\\frac{1}{n} \\sum_{s=1}^n S(A, s) = \\frac{n-1}{2} = \\frac{1005 - 1}{2} = 502.$$\nSince the minimum cannot exceed the average, Andriy cannot guarantee more than $502$ points.\n\nTo show that $502$ points can always be guaranteed, consider the arrangement where Andriy places his cards in strictly decreasing order: $a_i = 2(n - i) + 1$ for $i = 1, 2, \\ldots, n$.\nFor a shift where Lesya places $2$ at position $s$:\n- For $i \\ge s$, Lesya's card is $l_i = 2(i - s + 1)$. Then $a_i > l_i \\iff 2(n - i) + 1 > 2(i - s + 1) \\iff 2i \\le n + s - 1$. The number of such indices $i \\ge s$ is $\\lfloor \\frac{n - s + 1}{2} \\rfloor$.\n- For $i < s$, Lesya's card is $l_i = 2(n - s + 1 + i)$. Then $a_i > l_i \\iff 2(n - i) + 1 > 2(n - s + 1 + i) \\iff 2i \\le s - 1$. The number of such indices $1 \\le i < s$ is $\\lfloor \\frac{s - 1}{2} \\rfloor$.\n\nThe total score is:\n$$S(A, s) = \\left\\lfloor \\frac{n - s + 1}{2} \\right\\rfloor + \\left\\lfloor \\frac{s - 1}{2} \\right\\rfloor.$$\nSince the sum of the two arguments is $\\frac{n}{2} = 502 + \\frac{1}{2}$, and exactly one of the two numerators is even while the other is odd, one argument is an integer and the other is a half-integer. Thus, the sum of their floors is identically $502$ for every $s \\in \\{1, 2, \\ldots, n\\}$.\n\nTherefore, Andriy can guarantee himself exactly $502$ points.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states in Ukrainian that Andrii can score 502 points ('Андрій може набрати 502 очки.'), and the student gives the core numerical value 502, which is mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "Знайдемо область визначення рівняння:\n\\[\n\\begin{cases}\nx \\ge 0, \\\\\n2 - x \\ge 0\n\\end{cases}\n\\iff x \\in [0, 2].\n\\]\n\nРозглянемо функцію $f(x) = \\sin\\left(\\frac{\\pi\\sqrt{x}}{4}\\right) + \\cos\\left(\\frac{\\pi\\sqrt{2-x}}{4}\\right)$ на відрізку $[0, 2]$.\n\nПри $x = 1$ маємо:\n\\[\nf(1) = \\sin\\frac{\\pi}{4} + \\cos\\frac{\\pi}{4} = \\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{2}}{2} = \\sqrt{2}.\n\\]\nОтже, $x = 1$ є розв'язком рівняння.\n\nДослідимо функцію на монотонність. Знайдемо похідну $f'(x)$ для $x \\in (0, 2)$:\n\\[\nf'(x) = \\cos\\left(\\frac{\\pi\\sqrt{x}}{4}\\right) \\cdot \\frac{\\pi}{8\\sqrt{x}} - \\sin\\left(\\frac{\\pi\\sqrt{2-x}}{4}\\right) \\cdot \\left(-\\frac{\\pi}{8\\sqrt{2-x}}\\right) = \\frac{\\pi}{8} \\left( \\frac{\\cos\\left(\\frac{\\pi\\sqrt{x}}{4}\\right)}{\\sqrt{x}} + \\frac{\\sin\\left(\\frac{\\pi\\sqrt{2-x}}{4}\\right)}{\\sqrt{2-x}} \\right).\n\\]\nДля будь-якого $x \\in (0, 2)$ виконується:\n\\[\n0 < \\frac{\\pi\\sqrt{x}}{4} < \\frac{\\pi\\sqrt{2}}{4} < \\frac{\\pi}{2} \\implies \\cos\\left(\\frac{\\pi\\sqrt{x}}{4}\\right) > 0,\n\\]\n\\[\n0 < \\frac{\\pi\\sqrt{2-x}}{4} < \\frac{\\pi\\sqrt{2}}{4} < \\frac{\\pi}{2} \\implies \\sin\\left(\\frac{\\pi\\sqrt{2-x}}{4}\\right) > 0.\n\\]\nОскільки обидва доданки в дужках строго додатні, маємо $f'(x) > 0$ для всіх $x \\in (0, 2)$.\n\nОтже, функція $f(x)$ є неперервною і строго зростаючою на $[0, 2]$, тому значення $\\sqrt{2}$ вона набуває не більше одного разу. Таким чином, $x = 1$ — єдиний корінь рівняння.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student provided the value 1, which matches the solution x=1."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "Нехай $n = 2010$, а числа набору впорядковані за зростанням: $a_1 < a_2 < \\dots < a_n$.\n\n1. Доведемо, що $k \\ge 1006$.\nПрипустимо супротивне: $k \\le 1005$. Тоді $n - k \\ge 1005 \\ge k$.\nРозглянемо добуток найменших $k$ чисел $A = \\prod_{i=1}^k a_i$ та добуток решти $n - k$ чисел $B = \\prod_{j=k+1}^n a_j$.\nОскільки $n - k \\ge k$, то для кожного $i \\in \\{1, \\dots, k\\}$ маємо $a_i < a_{n - k + i}$. Перемноживши ці $k$ строгих нерівностей для додатних чисел, отримуємо:\n$$A = \\prod_{i=1}^k a_i < \\prod_{i=1}^k a_{n - k + i} \\le \\prod_{j=k+1}^n a_j = B.$$\nОскільки $A$ та $B$ — натуральні числа і $A < B$, число $A$ не може ділитися націло на $B$. Отримали суперечність. Отже, $k > n - k$, тобто $2k > 2010$, звідки $k \\ge 1006$.\n\n2. Покажемо, що для $k = 1006$ такий набір існує.\nВізьмемо $2010$ попарно різних простих чисел $p_1, p_2, \\dots, p_{2010}$ і покладемо $P = \\prod_{i=1}^{2010} p_i$. Визначимо числа набору як $a_i = \\frac{P}{p_i}$ для кожного $i = 1, 2, \\dots, 2010$. Усі числа $a_i$ є попарно різними натуральними числами.\n\nНехай $S$ — довільна підмножина індексів розміру $k = 1006$, а $R = \\{1, \\dots, 2010\\} \\setminus S$ — решта індексів розміру $2010 - k = 1004$. Для будь-якого простого числа $p_r$ ($1 \\le r \\le 2010$):\n- якщо $r \\in S$, то $v_{p_r}\\left(\\prod_{i \\in S} a_i\\right) = 1006 - 1 = 1005$, а $v_{p_r}\\left(\\prod_{j \\in R} a_j\\right) = 1004$; оскільки $1005 \\ge 1004$, показник степеня $p_r$ у діленому не менший, ніж у дільнику;\n- якщо $r \\in R$, то $v_{p_r}\\left(\\prod_{i \\in S} a_i\\right) = 1006$, а $v_{p_r}\\left(\\prod_{j \\in R} a_j\\right) = 1004 - 1 = 1003$; оскільки $1006 \\ge 1003$, умова подільності також виконується.\n\nДля будь-яких інших простих чисел їхні показники степеня з обох боків дорівнюють $0$. Отже, добуток будь-яких $1006$ чисел ділиться на добуток решти $1004$ чисел.\n\nТаким чином, найменше можливе значення $k$ дорівнює $1006$.",
+      "answer": "1006",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student provided the correct numerical value 1006, which corresponds to the reference answer k = 1006."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "Let $d_i = |x_i - x_{i+1}|$ for $i = 1, 2, \\ldots, n$ (with $x_{n+1} = x_1$). Since the integers $x_1, \\ldots, x_n$ are pairwise distinct, each $d_i$ is a positive integer, so $d_i \\ge 1$.\n\nFor any integer $d$, we have $(d - 1)(d - 2) \\ge 0$, which implies $d^2 \\ge 3d - 2$, with equality if and only if $d \\in \\{1, 2\\}$. Summing this inequality over all $i = 1, \\ldots, n$ gives:\n\\[\n\\sum_{i=1}^n (x_i - x_{i+1})^2 = \\sum_{i=1}^n d_i^2 \\ge 3 \\sum_{i=1}^n d_i - 2n.\n\\]\nLet $x_{\\min} = \\min_{1 \\le i \\le n} x_i$ and $x_{\\max} = \\max_{1 \\le i \\le n} x_i$. The vertices $x_{\\min}$ and $x_{\\max}$ divide the cycle into two disjoint paths. Along each path, the sum of step lengths is at least $x_{\\max} - x_{\\min}$. Since the $n$ integers are distinct, we have $x_{\\max} - x_{\\min} \\ge n - 1$. Therefore,\n\\[\n\\sum_{i=1}^n d_i \\ge 2(x_{\\max} - x_{\\min}) \\ge 2(n - 1).\n\\]\nSubstituting this into the earlier inequality yields:\n\\[\n\\sum_{i=1}^n (x_i - x_{i+1})^2 \\ge 3 \\cdot 2(n - 1) - 2n = 4n - 6.\n\\]\n\nTo see that $4n - 6$ is always attainable, we can arrange the integers $\\{1, 2, \\ldots, n\\}$ as follows:\n- If $n$ is odd: $(1, 3, 5, \\ldots, n, n-1, n-3, \\ldots, 2)$;\n- If $n$ is even: $(1, 3, 5, \\ldots, n-1, n, n-2, \\ldots, 2)$.\n\nIn both constructions, the cycle consists of exactly two differences of size $1$ and $n-2$ differences of size $2$, giving:\n\\[\n2 \\cdot 1^2 + (n - 2) \\cdot 2^2 = 2 + 4(n - 2) = 4n - 6.\n\\]\nThus, the minimum value is $4n - 6$.",
+      "answer": "4n - 6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is identical to the reference answer, differing only in whitespace and LaTeX formatting."
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#2",
+      "solution": "1) Нехай \\(a=c=2\\), \\(b=d=4\\). Тоді кожен із чотирьох добутків дорівнює \\(8=2^3\\), хоча ні \\(2\\), ні \\(4\\) не є кубом.\n\n2) Зафіксуймо довільне просте число \\(p\\) і позначмо через \\(r_x\\) показник \\(p\\) у розкладі числа \\(x\\). Для кожної сусідньої пари \\(x,y\\) добуток \\(xy\\) є кубом, тому \\(r_x+r_y\\equiv 0\\pmod{3}\\). Обходячи цикл, дістаємо \\(r_a\\equiv -r_b\\equiv r_c\\equiv -r_d\\equiv r_e\\equiv -r_a\\pmod{3}\\). Отже, \\(2r_a\\equiv 0\\pmod{3}\\), а тому \\(r_a\\) кратний трьом. З тих самих порівнянь випливає, що й решта показників кратні трьом. Оскільки це справедливо для кожного простого \\(p\\), усі п’ять чисел є повними кубами.",
+      "answer": "1) Ні.\n2) Так.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give “no” for part 1 and “yes” for part 2. The reference clarifies that these responses mean “not necessarily” and “necessarily,” respectively."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#3",
+      "solution": "Let \\(R\\) be the half-turn about the center of the board. Since \\(2009\\) is odd, the rotation center is the center of a cell \\(C\\), so no unit edge is fixed. An edge and its image can border the same cell only if they are opposite sides of \\(C\\): the midpoint between their midpoints is the rotation center.\n\nThe second player maintains a symmetric position with at most two colored sides per cell. This holds initially. From such a position the first player cannot complete a cell. If the first player gives a cell its third colored side, the second player colors its fourth side and wins. Otherwise, the second player colors the image of the edge just played, which is still uncolored by symmetry.\n\nThis reply restores symmetry. Each noncentral cell touched by the reply now has as many colored sides as its rotated counterpart had just after the first move, hence at most two. If the two moves touch \\(C\\), it had an even number of colored sides beforehand by symmetry. It must have had zero, since otherwise the first move would have given it a third side. Thus it now has two, and the invariant is restored.\n\nThe game must end because there are finitely many edges, and this strategy never lets the first player complete a cell.",
+      "answer": "The second player.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the player who moves second."
+      }
+    }
+  ]
+}

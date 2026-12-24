@@ -1,0 +1,65 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "Let the four-digit number be 1000a+100b+10c+d with a,d nonzero. Its reversal is 1000d+100c+10b+a, so |N-R|=|999(a-d)+90(b-c)|=9|111x+10y| for x=a-d and y=b-c. Since -8≤x≤8 and -9≤y≤9, this is at most 9(888+90)=8802; hence it has at most four digits. It is divisible by 9. If it had four digits all equal to 5, it would be 5555, whose digit sum 20 is not divisible by 9 — impossible. Three fives occur: for a=6,b=6,c=0,d=1, N=6601 and R=1066, so |N-R|=5535, containing three digits 5. Thus the maximum is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the difference can contain at most three digits equal to 5 (with example 6621 - 1266 = 5355), and the student's answer \"3\" gives the same maximum value. They denote the same result despite different wording/language."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "Let a=x+1 and b=x-1. The left side is \\sum_{j=0}^5 a^{5-j}b^j = (a^6-b^6)/(a-b) because a-b=2. Hence 0=((x+1)^6-(x-1)^6)/2 = 6x^5+20x^3+6x = 2x(3x^2+1)(x^2+3). Thus x=0, or x^2=-1/3, or x^2=-3. Over \\mathbb R only x=0 is valid; over \\mathbb C the solutions are x=\\pm i/\\sqrt3 and x=\\pm i\\sqrt3 in addition to x=0.",
+      "answer": "\\mathbb R: x=0; \\mathbb C: x\\in\\{0,\\pm i/\\sqrt3,\\pm i\\sqrt3\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives only x=0, while the student lists additional complex solutions (±i/√3 and ±i√3) in addition to 0. Even if the real part agrees, the stated solution set is larger/different, so they are not mathematically equivalent as answers."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "Encode A,Б,В by 0,1,2 modulo 3; one move adds 1 to the two chosen cells. Let x_v be the initial value of cell v and y_v the required final value. Since the checkerboard pattern is swapped, y_v=1-x_v (ordinary), so d_v:=y_v-x_v≡1+x_v (mod 3). If t_e is the number of times edge e is used modulo 3, then for every cell v we need sum_{e∋v}t_e≡d_v (mod 3).\\n\\nColor cells by parity p=i+j; let P and Q be the two color classes. Summing the required increments over all cells of P counts each edge exactly once, so it equals sum_{edges e}t_e; similarly for Q. Hence necessary: sum_{v in P}d_v≡sum_{v in Q}d_v (mod 3). On one color class the initial letter is constant and on the other it is the opposite letter, so this condition becomes |P|+|Q|=mn≡0 (mod 3). Thus 3 divides mn.\\n\\nConversely suppose n is divisible by 3 (the case m divisible by 3 is identical with rows replaced by columns). In any fixed row, the required increments s_1,...,s_n alternate between 1 and 2 modulo 3 in such a way that sum_{i=1}^n(-1)^{i+1}s_i≡0 (mod 3): if the first cell is A then every term of this alternating sum is congruent to 1; if it is Б then every term is congruent to 2. Define horizontal edge variables e_1,...,e_{n-1} by e_1=s_1 and e_j=s_j-e_{j-1} (mod 3). Then the cell increments are exactly s_i for i<n; the last equality e_{n-1}=s_n is precisely sum_{i=1}^n(-1)^{i+1}s_i≡0, hence holds. Using these horizontal moves in every row gives the required board.\\n\\nTherefore exactly when 3 divides mn.",
+      "answer": "3 \\mid mn",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference uses the divisibility notation mn \\vdots 3, meaning mn is divisible by 3 (i.e. 3 divides mn). The student's answer \"3 \\mid mn\" states exactly that 3 divides mn. They denote the same condition."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "Let b be the number of boys; then there are g=3b girls and n=4b children. Around the circle let r be the number of consecutive boy-blocks (and also girl-blocks). The mixed adjacent pairs equal 2r, while same-sex adjacent pairs equal (b-r)+(g-r)=n-2r. The condition gives n-2r=2(2r), so n=6r. Thus 4b=6r, hence b=3k and r=2k; therefore n=12k. For k=1 this is attainable: BB GGGG B GGGGG around the table has boys=3, girls=9, mixed pairs=4 and same-sex pairs=8. So the minimum possible number of children is 12.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer \"12 дiтей\" means 12 children; the student's answer \"12\" gives the same numerical value/quantity. The word for children is just context, not a different mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "Нехай числа n,n+1,...,n+15. Серед будь-яких 16 послідовних чисел рівно одне ділиться на 16 і не менше трьох діляться на 5, тому добуток P ділиться на 2^4\\cdot5^3=2000; його останні три цифри завжди 000. Сума S=16n+120. Рівність останніх трьох цифр рівносильна S\\equiv0 (mod1000): 8(2n+15)\\equiv0 (mod1000), тобто 2n+15\\equiv0 (mod125), n\\equiv55 (mod125). Наприклад, для чисел 55-70 маємо S=1000, а P ділиться на 2000; тому останні три цифри співпадають. Для чотирьох останніх цифр: P\\equiv0 (mod16), але S=8(2n+15)\\equiv8 (mod16), бо 2n+15 непарне. Отже P та S ніколи не збігаються за чотирма останніми цифрами.",
+      "answer": "1) Так; 2) Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two-part result: item 1 is affirmative (it could happen) and item 2 is negative (it could not happen); the student's shorter wording preserves the same meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "Let r be the number of rounds. Encode each programmer by a binary string of length r, where coordinate j is 0 or 1 according to team in round j. Equal teams mean every coordinate has exactly 1005 zeros and 1005 ones among the 2010 strings. Every pair must be separated at least once, so all these strings are distinct; hence 2^r >= 2010. Since 2^10=1024<2010<=2048=2^11, r>=11.\nIt remains to show r=11 works. Start with all 2048 binary strings of length 11 and pair each string with its bitwise complement; there are 1024 pairs. Delete both members of any 19 such pairs. The remaining set has 2048-38=2010 distinct strings. In every coordinate, exactly one member of each deleted antipodal pair has a 1, so exactly 19 ones are removed per coordinate. Initially each coordinate had 1024 ones; after deletion it has 1005 ones and therefore also 1005 zeros. Assign these remaining strings to the programmers bijectively, and in round j put bit-1 programmers in one team and bit-0 programmers in the other. Each round is balanced, and any two programmers have different strings, so they differ in some coordinate and are separated in that round. Thus 11 rounds suffice, and by the lower bound they are necessary.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference says \"11 раундів\" (Ukrainian for \"11 rounds\"); student gives \"11\". Both denote the same numerical result 11; the word \"rounds\" is only a unit/context label and does not change the mathematical value."
+      }
+    }
+  ]
+}

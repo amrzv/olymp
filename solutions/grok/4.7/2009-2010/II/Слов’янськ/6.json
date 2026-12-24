@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "Compute 15% of 240: (15/100)*240=36. Let x be the number such that 75% of x equals 27, so (75/100)x=27, hence x=27*(4/3)=36. The two quantities are equal.",
+      "answer": "They are equal",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian reference means both numbers are equal, which is the same mathematical claim as the English answer 'They are equal'."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "Нехай у книзі $x$ сторінок. У перший день учень прочитав $0{,}2x+16$ сторінок, отже залишилося $0{,}8x-16$ сторінок. У другий день він прочитав $0{,}3(0{,}8x-16)+20$ сторінок, отже після другого дня залишилося $0{,}7(0{,}8x-16)-20$ сторінок. У третій день він прочитав $0{,}75$ цього залишку та ще $30$ сторінок і закінчив книгу, тому\n\\[\n0{,}75r+30=r\\implies r=120,\n\\]\nде $r$ — залишок після другого дня. Звідси\n\\[\n0{,}7(0{,}8x-16)-20=120\\implies 0{,}8x-16=200\\implies x=270.\n\\]\nПеревірка: перший день — $70$ сторінок (залишок $200$), другий — $80$ (залишок $120$), третій — $90+30=120$. Усі величини цілі й додатні.",
+      "answer": "270",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the quantity 270 pages, while the student answer is the bare number 270. Units do not agree, so the results are not the same."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "All measurements are in centimeters: the distance is 14300 cm and the boy takes P = 14300/65 = 220 steps. Let the girl take Q steps, so her step length g = 14300/Q. The number of coincidences of their steps (common positive footprint positions, including the end) is gcd(220, Q). This is because the boy's step counts k from 1 to 220 at which a coincidence occurs are exactly the multiples of 220/d up to 220, where d = gcd(220, Q), hence there are d of them. Setting the number equal to 20 gives gcd(220, Q) = 20. Thus Q = 20t for positive integers t not divisible by 11, and g = 715/t. Therefore the girl's step length is 715/t cm for each positive integer t not divisible by 11.",
+      "answer": "\\dfrac{715}{t} cm, where t is a positive integer not divisible by 11",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the two specific lengths 11 cm or 55 cm. The student answer is the expression 715/t cm for every positive integer t not divisible by 11, which includes many other values (such as 715 cm when t=1). These do not denote the same result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "Pages 1–9 use 9·1 = 9 digits. Pages 10–99 use 90·2 = 180 digits. Pages 100–999 use 900·3 = 2700 digits. Thus the first 999 pages use 9 + 180 + 2700 = 2889 digits. The remaining 3389 − 2889 = 500 digits are used by 4-digit page numbers, so there are exactly 500/4 = 125 such pages (namely pages 1000 through 1124). The total number of pages is therefore 999 + 125 = 1124.",
+      "answer": "1124",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers report the same numerical result 1124. The reference's extra word is Ukrainian for \"pages,\" a linguistic descriptor of the counted objects rather than a conflicting measurement unit, sign, domain, or condition. Ignoring language and non-substantive wording, they denote the same mathematical result."
+      }
+    }
+  ]
+}

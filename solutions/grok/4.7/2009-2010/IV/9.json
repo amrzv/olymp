@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/9.md#1",
+      "solution": "The partial sums satisfy \\(a_{2k+2}-a_{2k}=\\frac1{2k+1}-\\frac1{2k+2}>0\\) and \\(a_{2k+1}-a_{2k+3}=\\frac1{2k+2}-\\frac1{2k+3}>0\\). Thus the even-indexed terms are strictly increasing and the odd-indexed terms are strictly decreasing. Moreover \\(a_{2010}=a_{2009}-\\frac1{2010}<a_{2009}\\). Combining these relations yields\n\\[a_2<a_4<\\dots<a_{2010}<a_{2009}<a_{2007}<\\dots<a_1.\\]\nHence the increasing rearrangement of \\(\\{a_1,\\dots,a_{2010}\\}\\) begins with the 1005 even-indexed terms (in increasing order of index) followed by the 1005 odd-indexed terms (in decreasing order of index).\nThe term in position \\(m\\) (\\(1\\le m\\le1005\\)) is therefore \\(a_{2m}\\), so the 1000th term is \\(a_{2000}\\).\nThe odd-indexed terms smaller than \\(a_{21}\\) are precisely \\(a_{23},a_{25},\\dots,a_{2009}\\), and there are exactly 994 of them. Together with the 1005 even-indexed terms they account for 1999 terms strictly smaller than \\(a_{21}\\). Thus \\(a_{21}\\) occupies position 2000.",
+      "answer": "1. \\(a_{2000}\\); 2. \\(a_{21}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same two terms in the same order: a subscript 2000 and a subscript 21. Differences are only in spacing and LaTeX delimiters."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#2",
+      "solution": "The answer is negative: the given conditions do not force the equation to hold for every real number. To see this, consider the polynomials \\(P(x)=2x\\), \\(Q(x)=x^2\\) and \\(R(x)=0\\). Both \\(Q\\) and \\(R\\) are nonnegative for all real \\(x\\). The equation simplifies to\n\\[2x+|x|+|x|=2(x+|x|)=0,\\]\nwhich holds if and only if \\(x\\le 0\\). Thus there are infinitely many roots, yet (for instance) no positive number is a root.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer means 'not necessarily', while the student's answer means 'no'. These convey different mathematical meanings."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#5",
+      "solution": "The exterior angles of any convex polygon are positive and strictly less than 180 degrees and sum to exactly 360 degrees. Whenever every interior angle is an integer number of degrees, each exterior angle (the supplement of the corresponding interior angle) is necessarily an integer lying between 1 and 179 inclusive. The sum of n such positive integers equals 360 only if n\\le360. The bound is attained by the regular 360-gon, all of whose interior angles equal 179 degrees. Thus the maximum number of vertices is 360.",
+      "answer": "360",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 360, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#6",
+      "solution": "Let \\(AB=c\\), \\(AC=b\\) and \\(\\angle BAC=2\\alpha\\). By the angle bisector theorem, \\(\\frac{BL}{LC}=\\frac{c}{b}=\\frac12\\). Place the triangle in the coordinate plane with \\(A\\) at \\((0,0)\\) and \\(C\\) at \\((b,0)\\), so that \\(B=(c\\cos 2\\alpha,c\\sin 2\\alpha)\\). The angle bisector is the ray consisting of points \\((t\\cos\\alpha,t\\sin\\alpha)\\) for \\(t>0\\). The circumcircle passes through the origin, so it has equation \\(x^2+y^2+dx+ey=0\\). Substituting the coordinates of \\(C\\) yields \\(d=-b\\). Substituting the coordinates of \\(B\\) then yields\n\\[e=\\frac{b\\cos 2\\alpha-c}{\\sin 2\\alpha}.\\]\nThe second intersection \\(D\\) of the angle bisector with the circumcircle corresponds to the positive value\n\\[t=b\\cos\\alpha-e\\sin\\alpha.\\]\nUsing the double-angle formulae, this simplifies to\n\\[t=\\frac{b+c}{2\\cos\\alpha}.\\]\nThus the coordinates of \\(D\\) are \\(\\bigl(\\frac{b+c}{2},\\frac{b+c}{2}\\tan\\alpha\\bigr)\\). The line through \\(D\\) perpendicular to \\(AC\\) is vertical, so its intersection \\(M\\) with \\(AC\\) is \\(\\bigl(\\frac{b+c}{2},0\\bigr)\\). Therefore\n\\[AM=\\frac{b+c}{2},\\qquad MC=\\frac{b-c}{2},\\]\nand\n\\[\\frac{AM}{MC}=\\frac{b+c}{b-c}.\\]\nSubstituting \\(\\frac{c}{b}=\\frac12\\) gives the value \\(3\\). (The hypothesis that \\(\\triangle ABC\\) is acute guarantees that \\(M\\) lies on the segment \\(AC\\).)",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the equation stating that the ratio AM/MC equals 3, while the student answer is only the bare number 3. These do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#7",
+      "solution": "The centers of the unit cubes form the grid \\([n]^3\\). Any line containing exactly \\(n\\) points of this grid must have primitive direction vector \\((a,b,c)\\) with each of \\(|a|,|b|,|c|\\le 1\\). (If, say, \\(|a|\\ge 2\\), then already the first and last of the \\(n\\) points would differ by at least \\(2(n-1)\\) in the first coordinate, which is impossible.)\n\nThe lines realizing this bound are readily enumerated by the number of non-zero components of the direction:\n- one non-zero component: \\(3n^2\\) axis-parallel lines;\n- two non-zero components: \\(6n\\) lines parallel to face diagonals;\n- three non-zero components: \\(4\\) space diagonals.\n\nThus the number of interesting lines is\n\\[N(n)=3n^2+6n+4=3(n+1)^2+1.\\]\nIt is therefore enough to decide whether \\(3m^2+1=2^k\\) can hold for an integer \\(m=n+1\\ge 3\\). The congruence \\(2^k\\equiv 1\\pmod{3}\\) forces \\(k\\) even, say \\(k=2l\\), and the equation becomes the Pell equation\n\\[X^2-3Y^2=1\\qquad(X=2^l,\\ Y=m).\\]\nAll positive solutions of the Pell equation are given by \\(X_r+Y_r\\sqrt{3}=(2+\\sqrt{3})^r\\) and satisfy the recurrence \\(X_{r+2}=4X_{r+1}-X_r\\) with \\(X_1=2\\), \\(X_2=7\\). The only powers of \\(2\\) appearing in the sequence \\((X_r)\\) are \\(X_0=1\\) and \\(X_1=2\\): even indices yield odd terms greater than \\(1\\), while for odd indices the same recurrence yields \\(X_r\\equiv 2\\pmod{4}\\), so \\(X_r=2\\times(\\text{odd integer})\\); the odd factor exceeds \\(1\\) as soon as \\(r>1\\). Consequently the only solution in non-negative integers of \\(3m^2+1=2^k\\) is \\(m=1\\). For every \\(n>1\\) one has \\(m\\ge 3\\), so \\(N(n)\\) is never a power of \\(2\\).\n\nHence no such \\(n\\) exists.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference asserts specifically that the sought cube does not exist, whereas the student answer is only the word \"no\". These do not denote the same mathematical result."
+      }
+    }
+  ]
+}

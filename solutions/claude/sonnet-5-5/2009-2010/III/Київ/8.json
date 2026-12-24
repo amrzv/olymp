@@ -1,0 +1,75 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.2",
+      "solution": "Є 6·6 = 36 рівноймовірних пар (a, b), де a — очки Олесі, b — очки Андрія. Кількість пар з a = b дорівнює 6, тому ймовірність рівності дорівнює 6/36 = 1/6. За симетрією ймовірності подій a > b і a < b однакові. Отже, P(a > b) = (1 − 1/6)/2 = 5/12. Перевірка підрахунком: для a = 1,…,6 кількість значень b < a дорівнює 0+1+2+3+4+5 = 15, а 15/36 = 5/12.",
+      "answer": "\\frac{5}{12}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the fraction 5/12, so they are identical in value and differ only in LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.3",
+      "solution": "For n=1 the list consists of the single number 1, and for n=2 it is 2, 3, 4. Neither has four distinct numbers, so these n fail.\n\nLet n≥3. Take a=n, b=2n+2, c=2n, d=n+1. Then ab=n(2n+2)=2n(n+1)=cd.\n\nThe four numbers are distinct: n < n+1 < 2n < 2n+2.\n\nThey all lie in [n, n^2]. Indeed n and n+1 are at least n, and the largest is 2n+2 ≤ n^2, because n^2-2n-2=(n-1)^2-3 ≥ 1 for n≥3.\n\nExample for n=3: 3·8=4·6.\n\nHence the required choice is possible exactly for n≥3.",
+      "answer": "n\\ge 3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer \"При усіх n ≥ 3\" means \"for all n ≥ 3\", which is the same condition as the student's n ≥ 3. They are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.4",
+      "solution": "Let R be the circumradius and a=BC. Since the triangle is acute, \\angle OBC=90^\\circ-A and \\angle AOB=2C. D lies on line AO on the opposite side of O from A, so \\angle BOD=180^\\circ-2C.\n\nIn triangle OBD we have OD=BD, so \\angle DOB=\\angle DBO=90^\\circ-A. Hence 180^\\circ-2C=90^\\circ-A, i.e. A=2C-90^\\circ.\n\nNext, triangle OBD is isosceles with legs x=BD=a/3 and base OB=R, and base angles 90^\\circ-A. So R=2x\\cos(90^\\circ-A)=2x\\sin A. Since a=2R\\sin A, we get x=\\frac{2R\\sin A}{3}. Substituting gives R=\\frac{4R\\sin^2A}{3}, so \\sin^2A=\\frac34. The triangle is acute, so A=60^\\circ.\n\nThen C=(A+90^\\circ)/2=75^\\circ and B=180^\\circ-60^\\circ-75^\\circ=45^\\circ. All angles are acute.\n\nCheck: \\angle ODB=180^\\circ-2(90^\\circ-A)=2A=120^\\circ. From triangle ABD, \\angle BAD=90^\\circ-C=15^\\circ, so \\angle ADB=180^\\circ-45^\\circ-15^\\circ=120^\\circ, which agrees.",
+      "answer": "\\angle A=60^\\circ,\\ \\angle B=45^\\circ,\\ \\angle C=75^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives angle ABC = 45°, BAC = 60°, ACB = 75°. The student gives A = 60°, B = 45°, C = 75°, which is the same assignment of angles to vertices."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.7",
+      "solution": "Помітимо: якщо a·b=2010, то 2010(1/a+1/b)=2010(a+b)/(ab)=a+b. Тому рівність виконується для кожної такої пари, а отже й для будь-якого набору пар дільників з добутком 2010 (суми додаються).\n\n1) k=2: 2010=2·1005, числа 2 і 1005 різні й більші за 1. Перевірка: 2+1005=1007, 2010(1/2+1/1005)=1005+2=1007.\n\n2) k=12: 2010=2·3·5·67 має пари дільників, більших за 1, з добутком 2010: (2,1005), (3,670), (5,402), (6,335), (10,201), (15,134), (30,67) — усього 7 пар, усі 14 чисел попарно різні. Беремо будь-які 6 пар, наприклад перші шість: 2,1005,3,670,5,402,6,335,10,201,15,134. Це 12 попарно різних чисел, більших за 1, і для кожної пари a+b=2010(1/a+1/b), тому сума всіх 12 чисел дорівнює 2010 разів сумі обернених.",
+      "answer": "Так в обох випадках: 1) існують, наприклад a_1=2, a_2=1005; 2) існують, наприклад 2,1005,3,670,5,402,6,335,10,201,15,134.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Part 1: the student gives a_1=2, a_2=1005, which is the reference's own example (two divisors of 2010 with product 2010). Part 2: the student's twelve numbers are {2,3,5,6,10,15,134,201,335,402,670,1005}, and the reference list has the same numbers except \"339\". 339 = 3·113 does not divide 2010, so it is evidently a typo for 335 = 2010/6. The student's list is the correct one and matches the reference's intent. The student's \"Так\" (yes) in both parts is consistent with the reference constructions."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.1",
+      "solution": "Нехай шкіл k, тоді учасників N = 3k. Перед Андрієм і після нього однакова кількість учасників, тож він стоїть посередині, і N непарне. Отже k непарне, а Андрій має номер (N+1)/2 = (3k+1)/2.\n\nБогдан і Олеся стоять за Андрієм, тому (3k+1)/2 < 19, тобто 3k < 37 і k ≤ 12.\n\nОлеся має номер 28, тому N ≥ 28, тобто 3k ≥ 28 і k ≥ 10.\n\nОтже k ∈ {10, 11, 12}. Оскільки k непарне, k = 11.\n\nПеревірка: N = 33, Андрій має номер 17, перед ним 16 учасників і після нього 16. Номери 19 і 28 більші за 17 і не перевищують 33, тож умови виконуються.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are 11, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.2",
+      "solution": "**Частина 1.** Число 55 не є повним квадратом, тому його можна одержати лише за правилом n → 3n+13. Для цього потрібно мати n = 14. Число 14 теж не є квадратом, а рівняння 3n+13 = 14 не має натурального розв'язку. Отже, 14 одержати не можна, а тому й 55 одержати не можна. Початкове число 256 не дорівнює ні 14, ні 55. Відповідь: ні.\n\n**Частина 2.** Розглянемо остачі за модулем 8. Початкове число 55 ≡ 7 (mod 8). Перетворення n → 3n+13 за модулем 8 діє як x → 3x+5. Воно переводить остачі так: 7 → 26 ≡ 2, 2 → 11 ≡ 3, 3 → 14 ≡ 6, 6 → 23 ≡ 7. Тобто множина остач {7, 2, 3, 6} замкнена відносно цього правила.\n\nПовні квадрати дають за модулем 8 лише остачі 0, 1, 4. Тому жодне число з остачею з {2, 3, 6, 7} не є повним квадратом, і правило добування кореня застосувати не вдасться.\n\nОтже, усі числа на дошці виходять із 55 лише повторним застосуванням n → 3n+13. Усі вони мають остачі з {2, 3, 6, 7} за модулем 8. Число 256 ≡ 0 (mod 8) серед них не трапляється. Відповідь: ні.",
+      "answer": "1) Ні; 2) Ні",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answers are 1. \"можна\" (possible/yes) and 2. \"не можна\" (not possible/no). The student answered \"Ні\" (no) to part 1, which contradicts the reference's \"possible\". Part 2 matches (no), but part 1 does not, so the answers are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.3",
+      "solution": "The answer is computed in one symmetric case (A = C = 75°), not proved for general A and C; that the angle is independent of the triangle is assumed from the way the problem is posed.\n\nIn triangle ABH: ∠BAH = 90° − ∠B = 60°, ∠ABH = 90° − ∠A, ∠AHB = 180° − ∠C. In triangle CBH: ∠BCH = 60°, ∠CBH = 90° − ∠C, ∠BHC = 180° − ∠A.\n\nTake A = C = 75°, so the triangle is isosceles and H lies on the axis of symmetry. Put B at the origin with BH along the x-axis and BA = BC = 1. Then A = (cos15°, sin15°) and C = (cos15°, −sin15°), since ∠ABH = ∠CBH = 15°.\n\nIncenter O₁ of ABH lies on the bisector of ∠ABH (at 7.5° from BH) and on the bisector of ∠BAH (30° from AB). In triangle ABO₁ the angles are 7.5°, 30° and 142.5°. So BO₁ = sin30°/sin142.5° = 0.5/sin37.5° ≈ 0.8214, giving O₁ ≈ (0.8143, 0.1072). By symmetry O₂ ≈ (0.8143, −0.1072).\n\nWith A ≈ (0.9659, 0.2588), the vector from A to O₂ is ≈ (−0.1516, −0.3660). Its slope has absolute value 0.3660/0.1516 ≈ 2.414 = tan 67.5°. So line AO₂ makes 67.5° with the x-axis.\n\nLine CO₁ is the mirror image of AO₂ in the x-axis, so it makes −67.5° with the x-axis. The angle between the lines is therefore 2·67.5° = 135°, and the angle between the lines (the acute one) is 180° − 135° = 45°.",
+      "answer": "45^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same value, 45 degrees; the only difference is formatting (a trailing period and LaTeX notation)."
+      }
+    }
+  ]
+}

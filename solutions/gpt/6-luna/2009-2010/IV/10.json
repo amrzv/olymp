@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "Із умов проходження через точки маємо \\(4a-2b+c=1\\) і \\(4a+2b+c=9\\), звідки \\(b=2\\), \\(c=5-4a\\). Парабола не перетинає вісь абсцис тоді й лише тоді, коли її дискримінант від’ємний:\n\\[\n\\Delta=2^2-4a(5-4a)=4(4a-1)(a-1)<0.\n\\]\nОтже, \\(\\frac14<a<1\\). Абсциса вершини дорівнює \\(x_v=-\\frac{b}{2a}=-\\frac1a\\), тому при таких \\(a\\) вона набуває всіх значень з інтервалу \\((-4,-1)\\).",
+      "answer": "\\((-4,-1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the ordered pair (-4, -1)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Позначимо \\(s=x+y\\), \\(q=xy\\), а також \\(A=x^2+y^2\\), \\(B=x^3+y^3\\), \\(C=x^4+y^4\\). За умовою \\(A,B,C\\in\\mathbb Q\\). Маємо\n\\[\ns^2=A+2q,\\qquad B=s(A-q),\\qquad C=A^2-2q^2,\n\\]\nтому \\(q^2=(A^2-C)/2\\in\\mathbb Q\\).\n\nПрипустімо, що \\(q\\) ірраціональне. Тоді \\(q^2\\ne0\\), і з наведених рівностей\n\\[\nB^2=s^2(A-q)^2=(A+2q)(A-q)^2=A^3-3Aq^2+2q^3.\n\\]\nПерші два доданки справа раціональні, а \\(q^3=q\\,q^2\\) ірраціональне. Це суперечить раціональності \\(B^2\\). Отже, \\(q\\in\\mathbb Q\\), а тому й \\(s^2=A+2q\\in\\mathbb Q\\).\n\nЯкщо \\(A\\ne q\\), то з \\(B=s(A-q)\\) випливає \\(s\\in\\mathbb Q\\). Якщо ж \\(A=q\\), то \\(s^2=3A\\), тоді як \\((x-y)^2=s^2-4q=-A\\). Оскільки обидва квадрати невід’ємні, маємо водночас \\(A\\ge0\\) і \\(A\\le0\\); отже, \\(A=0\\) і \\(s=0\\). У всіх випадках \\(x+y=s\\) раціональне.",
+      "answer": "Так.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that the number must be rational. “Yes” does not specify that result, so the answers are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "Let n=1005=2m+1, so m=502. Label the even cards by their ranks 1,...,n, where rank j means the card 2j, and the odd cards similarly, with rank i meaning 2i-1. An odd card of rank i beats an even card of rank j exactly when i>j.\n\nFor any arrangement Andriy chooses, consider all n possible rotations Lesya may use. Each odd card of rank i is compared once with each even rank, and wins i-1 of those comparisons. Thus the total scores over all rotations is \\(\\sum_{i=1}^n(i-1)=n(n-1)/2\\), so their average is 502. Hence some rotation gives Andriy at most 502 points.\n\nNow let Andriy place his odd cards in descending rank order, n,n-1,...,1. Fix any rotation t, and index the positions by k=0,...,n-1. At position k, Andriy's rank is n-k, while Lesya's rank is \\(r_k+1\\), where \\(r_k=(k+t)\\bmod n\\) lies in \\(\\{0,...,n-1\\}\\). Andriy wins there exactly when \\(k+r_k<n-1\\).\n\nDefine \\(\\phi(k)=n-1-r_k\\). Since \\(r_k\\equiv k+t\\pmod n\\), we have \\(r_{\\phi(k)}=n-1-k\\), so \\(\\phi\\) is an involution. It has exactly one fixed point: the fixed-point equation is \\(2k\\equiv n-1-t\\pmod n\\), which has a unique solution because n is odd. For each nonfixed pair \\(k,\\phi(k)\\), the corresponding sums \\(k+r_k\\) and \\(\\phi(k)+r_{\\phi(k)}\\) add to \\(2n-2\\); thus exactly one is less than \\(n-1\\), and exactly one position in the pair is a win. The fixed point has sum \\(n-1\\), so is not a win. Therefore this arrangement yields exactly \\((n-1)/2=502\\) points for every rotation. Together with the upper bound, this is the greatest guaranteed score.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says Andriy can score 502 points; the student's answer gives the same value, 502."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "The domain is \\(0\\le x\\le 2\\). On this interval, \\(\\sin\\frac{\\pi\\sqrt{x}}4\\) is strictly increasing. Also, \\(\\sqrt{2-x}\\) decreases as \\(x\\) increases, and cosine is strictly decreasing on \\([0,\\pi\\sqrt2/4]\\subset[0,\\pi/2)\\); hence \\(\\cos\\frac{\\pi\\sqrt{2-x}}4\\) is strictly increasing. Therefore the left-hand side is strictly increasing, so there can be at most one solution. At \\(x=1\\), it equals \\(\\sin\\frac\\pi4+\\cos\\frac\\pi4=\\sqrt2\\), giving the unique solution.",
+      "answer": "\\(x=1\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x equals 1."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "Let the numbers be a₁,…,a₂₀₁₀. Since they are distinct, some prime p has nonconstant valuations among them. Arrange those valuations as e₁ ≤ ⋯ ≤ e₂₀₁₀. If k ≤ 1005, choose the k numbers with the smallest p-valuations. Divisibility would require ∑₁ᵏ eᵢ ≥ ∑ₖ₊₁²⁰¹⁰ eᵢ. But 2010−k ≥ k, and eₖ₊ⱼ ≥ eⱼ for 1 ≤ j ≤ k; the remaining terms, if any, are nonnegative. The inequality is strict for a nonconstant sequence, a contradiction. Hence k ≥ 1006.\n\nFor k = 1006, set A = 504007 and take the 2010 distinct numbers 2^(A+i), for 1 ≤ i ≤ 2010. For any chosen index set I of size 1006, the exponent of 2 in the chosen product minus that in the complementary product is\n\n2A + 2∑ᵢ∈ᴵ i − ∑ᵢ₌₁²⁰¹⁰ i.\n\nThe sum over I is at least 1 + ⋯ + 1006, so this difference is at least\n\n2·504007 + 1006·1007 − (2010·2011)/2 = 1.\n\nThus every chosen product is divisible by the product of the remaining numbers, proving that 1006 works.",
+      "answer": "1006",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that k equals 1006; the student omits only the variable notation."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "For \\(n=1\\), the expression is \\(0\\). Let \\(n\\ge2\\), set \\(x_{n+1}=x_1\\), and let \\(d_i=|x_{i+1}-x_i|\\). Each \\(d_i\\) is a positive integer. If \\(m\\) and \\(M\\) are the smallest and largest of the \\(x_i\\), the two arcs of the cycle between their positions each have total length at least \\(M-m\\). Since the numbers are distinct integers, \\(M-m\\ge n-1\\); hence \\(\\sum_i d_i\\ge2(n-1)\\). For every positive integer \\(d\\), \\(d^2\\ge3d-2\\), so the given expression is at least \\(3\\cdot2(n-1)-2n=4n-6\\). This bound is attained: for \\(n=2\\), use the cyclic order \\(0,1\\); for even \\(n=2k\\ge4\\), use \\(0,1,3,\\ldots,2k-1,2k-2,2k-4,\\ldots,2\\); and for odd \\(n=2k+1\\ge3\\), use \\(0,1,3,\\ldots,2k-1,2k,2k-2,\\ldots,2\\), with the final descending block empty if \\(k=1\\). For \\(n\\ge3\\), these cyclic orders have two differences of absolute value \\(1\\) and the other \\(n-2\\) of absolute value \\(2\\), giving \\(2+4(n-2)=4n-6\\).",
+      "answer": "\\(0\\) for \\(n=1\\); \\(4n-6\\) for \\(n\\ge2\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives 4n-6, which equals -2 at n=1. The student's answer gives 0 there, so the answers differ."
+      }
+    }
+  ]
+}

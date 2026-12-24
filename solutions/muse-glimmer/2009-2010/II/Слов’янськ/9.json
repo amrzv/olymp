@@ -1,0 +1,45 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Нехай \\(x=\\sqrt{11+6\\sqrt2}+\\sqrt{11-6\\sqrt2}>0\\). Тоді\n\n\\[x^{2}=\\bigl(\\sqrt{11+6\\sqrt2}\\bigr)^{2}+\\bigl(\\sqrt{11-6\\sqrt2}\\bigr)^{2}+2\\sqrt{(11+6\\sqrt2)(11-6\\sqrt2)}\\]\n\n\\[=11+6\\sqrt2+11-6\\sqrt2+2\\sqrt{11^{2}-(6\\sqrt2)^{2}}\\]\n\n\\[=22+2\\sqrt{121-72}=22+2\\sqrt{49}=22+14=36.\\]\n\nОтже \\(x^{2}=36\\) і \\(x>0\\), звідки \\(x=\\sqrt{36}=6\\).",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 6, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "Рівняння можна записати як $x(a-1)^{2}-(a+4)(a-1)=0$.\n\nЯкщо $a=1$, то $0=0$ і будь-яке $x\\in\\mathbb Z$ є розв'язком.\n\nНехай $a\\ne 1$. Тоді можна скоротити на $a-1$:\n$$x(a-1)=a+4\\qquad\\Longleftrightarrow\\qquad x=\\frac{a+4}{a-1}=1+\\frac5{a-1}.$$ \nОтже $x\\in\\mathbb Z$ тоді і тільки тоді, коли $a-1\\mid 5$.\n\n$$a-1\\in\\{\\pm1,\\pm5\\}$$ \nтобто \n$$a=2,\\;0,\\;6,\\;-4.$$ \nДля цих $a$ \n$x=\\dfrac{a+4}{a-1}\\in\\mathbb Z$ відповідно $6,-4,2,0$.\n\nРазом з виродженим випадком $a=1$, для якого рівняння тотожне, \nмножина допустимих цілих $a$ є $\\{-4,0,1,2,6\\}$.  Без виродженого випадку $a\\ne1$ отримуємо $a\\in\\{-4,0,2,6\\}$, тобто $a-1\\mid5$.",
+      "answer": "a-1 | 5, тобто a = -4, 0, 2, 6; з виродженим випадком a = 1 рівняння тотожне 0 = 0, тому в повному сенсі a\\in\\{-4,0,1,2,6\\}.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference set is {-4,0,1,2,6}. The student's final statement gives a ∈ {-4,0,1,2,6}, explicitly including the degenerate case a=1 together with -4,0,2,6. The two sets are identical, only wording and language differ."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "Шукаємо цілі розкладання $x^{5}+x+1=(x^{2}+ax+b)(x^{3}+cx^{2}+dx+e)$.\n$b e=1$ і коефіцієнти при $x^{4},x^{3},x^{2},x$ мають збігатися з $0,0,0,1$.\nПри $b=e=1$ маємо\n$$\begin{aligned}c+a&=0,\\d+ac+1&=0,\\1+ad+c&=0,\\a+d&=1.\n\\end{aligned}$$ \nЗ $c=-a$ і $d=a^{2}-1$ отримуємо $a+d=1\backslash a^{2}+a-2=0$, тобто $a=1$ або $a=-2$.\n$a=1$ дає $c=-1,\newline d=0$ і\n$$x^{5}+x+1=(x^{2}+x+1)(x^{3}-x^{2}+1).$$\nКвадратний множник далі $x^{2}+x+1=(x-\tfrac{-1+\rm i \rm \rho 3}{2})(x-\tfrac{-1-\rm i \rm \rho 3}{2})$, а кубічний $x^{3}-x^{2}+1$ не має раціональних коренів, отже над $\b Q$ це розкладання вже найпростіше.",
+      "answer": "$(x^{2}+x+1)(x^{3}-x^{2}+1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same polynomial product (x^2+x+1)(x^3-x^2+1). The only difference is the use of x^{2} vs x^2 and x^{3} vs x^3, which is notationally equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Позначимо $\\gamma=\\angle ACB$, $t=\\gamma/2$. Тоді $\\angle A=\\angle B=90^{\\circ}-t$, $AB=2s\\sin t$, $CC_{1}=s\\cos t$, де $s=AC=BC$. Для бісектриси з вершини $A$ $$AA_{1}=\\frac{2\\,AC\\cdot AB\\cos\\frac A2}{AC+AB}=\\frac{4s\\sin t\\cos\\big(45^{\\circ}-t/2\\big)}{1+2\\sin t}.$$ Умова $AA_{1}=2CC_{1}$ дає $$\\frac{4\\sin t\\cos\\big(45^{\\circ}-t/2\\big)}{1+2\\sin t}=2\\cos t\\iff 2\\sin t\\cos\\big(45^{\\circ}-t/2\\big)=\\cos t+2\\sin t\\cos t.$$ При $t=54^{\\circ}$ маємо $\\sin t=\\sin54^{\\circ}$, $\\cos t=\\cos54^{\\circ}$, $\\cos\\big(45^{\\circ}-t/2\\big)=\\cos18^{\\circ}$ і $$2\\sin54^{\\circ}\\cos18^{\\circ}=\\sin72^{\\circ}+\\sin36^{\\circ}=\\cos54^{\\circ}+\\sin108^{\\circ}=\\cos t+2\\sin t\\cos t.$$ Отже $t=54^{\\circ}$ і $\\gamma=2t=108^{\\circ}$, що справді задовольняє $AA_{1}=2CC_{1}$.",
+      "answer": "$\\angle ACB =108^{\\circ}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same mathematical fact that angle ACB equals 108 degrees. The only difference is spacing around the equals sign and LaTeX formatting, which does not change the meaning."
+      }
+    }
+  ]
+}

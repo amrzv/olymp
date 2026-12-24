@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.1-terra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Оскільки \\(11\\pm6\\sqrt2=(3\\pm\\sqrt2)^2\\) і \\(3-\\sqrt2>0\\), то заданий вираз дорівнює \\((3+\\sqrt2)+(3-\\sqrt2)=6\\).",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "При \\(a=1\\) рівняння виконується для будь-якого цілого \\(x\\). Якщо \\(a\\ne1\\), то після скорочення маємо \\(x=1+\\frac{5}{a-1}\\). Це число ціле тоді й лише тоді, коли \\(a-1\\) є дільником числа \\(5\\), тобто \\(a-1\\in\\{-5,-1,1,5\\}\\). Звідси \\(a\\in\\{-4,0,2,6\\}\\). Додаємо випадок \\(a=1\\).",
+      "answer": "\\(a\\in\\{-4,0,1,2,6\\}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set of five values: -4, 0, 1, 2, and 6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "Маємо\n\\[\nx^5+x+1=x^2(x^3-1)+(x^2+x+1)\n=(x^2+x+1)(x^3-x^2+1).\n\\]\nОбидва множники незвідні над \\(\\mathbb Q\\): перший має від’ємний дискримінант, а другий не має раціональних коренів.",
+      "answer": "\\((x^2+x+1)(x^3-x^2+1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The two expressions are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Нехай \\(\\angle CAB=\\angle ABC=\\alpha\\), а \\(M\\) — середина \\(BA_1\\). У трикутнику \\(BAA_1\\) відрізок \\(C_1M\\) є середньою лінією, тому \\(C_1M\\parallel AA_1\\) і \\(C_1M=\\frac12AA_1=CC_1\\). Отже, \\(\\angle MCC_1=\\angle CMC_1\\).\n\nОскільки \\(CC_1\\perp AB\\), маємо \\(\\angle MCC_1=90^\\circ-\\alpha\\). Як зовнішній кут трикутника \\(BC_1M\\), кут \\(\\angle CMC_1\\) дорівнює \\(\\alpha+\\frac\\alpha2=\\frac{3\\alpha}{2}\\). Тому \\(90^\\circ-\\alpha=\\frac{3\\alpha}{2}\\), звідки \\(\\alpha=36^\\circ\\) і \\(\\angle ACB=108^\\circ\\).\n\nНавпаки, при \\(\\alpha=36^\\circ\\) зазначені кути рівні, тому \\(CC_1=C_1M=\\frac12AA_1\\). Отже, знайдений кут задовольняє умову.",
+      "answer": "\\(108^\\circ\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the angle measure as 108°."
+      }
+    }
+  ]
+}

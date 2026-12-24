@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "The right-hand side is the geometric sum\n\\[\n\\sum_{k=0}^{2010}4^k=\\frac{4^{2011}-1}{3}.\n\\]\nThe left-hand side is the geometric series with first term \\(-1\\) and common ratio \\(-2\\):\n\\[\n\\sum_{k=0}^n(-1)^{k+1}2^k=\\frac{(-2)^{n+1}-1}{3}.\n\\]\nEquating both sides yields\n\\[\n(-2)^{n+1}=4^{2011}=2^{4022},\n\\]\nso\n\\[\n(-1)^{n+1}2^{n+1}=2^{4022}.\n\\]\nHence \\(n+1=4022\\) and \\((-1)^{n+1}=1\\). The latter holds because \\(4022\\) is even, and therefore \\(n=4021\\), which is a natural number. This is the unique solution.",
+      "answer": "4021",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same value 4021; the reference merely prefixes the variable name n, which is a notational difference, not a mathematical one."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "The $11\\times11\\times11$ cube consists of concentric cubic shells of odd side lengths $11,9,7,5,3,1$. These shells are coloured yellow, blue, yellow, blue, yellow, blue respectively.\n\nThe number of unit cubes in the outer shell of an $n\\times n\\times n$ cube ($n\\ge2$) is $n^3-(n-2)^3$; the innermost $1\\times1\\times1$ shell consists of a single cube.\n\nYellow shells:\n$$11^3-9^3=602,\\qquad7^3-5^3=218,\\qquad3^3-1^3=26.$$\nTotal yellow: $602+218+26=846$.\n\nBlue shells:\n$$9^3-7^3=386,\\qquad5^3-3^3=98,\\qquad1^3=1.$$\nTotal blue: $386+98+1=485$.\n\n(The two quantities sum to $11^3=1331$, confirming that every unit cube is accounted for.)",
+      "answer": "846 yellow, 485 blue",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two quantities: 485 blue cubes and 846 yellow cubes. Language, order, and the reference’s intermediate sums do not change the result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "All variables must be strictly positive, since substituting any of them equal to zero into the corresponding equation yields the contradiction \\(1=0\\).\n\nThe first equation is quadratic in \\(y\\):\n\\[\nx^2 y^2 - x y + (1-x^2)=0.\n\\]\nThe discriminant is \\(x^2(4x^2-3)\\). For \\(y\\) to be real it is therefore necessary that \\(x\\ge\\sqrt{3}/2\\). The same argument applied to the other two equations shows that\n\\[\ny\\ge\\sqrt{3}/2,\\qquad z\\ge\\sqrt{3}/2.\n\\]\nLikewise, rewriting the first equation as a quadratic in \\(x\\) produces the discriminant \\(4-3y^2\\), so \\(y\\le 2/\\sqrt{3}\\). Cycling the variables yields the uniform bounds\n\\[\n\\sqrt{3}/2\\le x,y,z\\le 2/\\sqrt{3}.\n\\]\nIn particular the three pairwise products satisfy \\(xy,yz,zx\\ge 3/4>1/2\\).\n\nConsequently the only admissible root of each quadratic is the larger one:\n\\[\ny=f(x):=\\frac{1+\\sqrt{4x^2-3}}{2x},\n\\]\nand analogously \\(z=f(y)\\), \\(x=f(z)\\), where the auxiliary function\n\\[\nf(t)=\\frac{1+\\sqrt{4t^2-3}}{2t}\n\\]\nis well-defined and positive on the interval \\([\\sqrt{3}/2,2/\\sqrt{3}]\\).\n\nA direct computation shows that \\(f(t)=t\\) if and only if \\(t=1\\), and that\n\\[\nf(t)<t\\qquad\\text{for all }t\\in[\\sqrt{3}/2,2/\\sqrt{3}]\\setminus\\{1\\}.\n\\]\nMoreover \\(f(t)>1\\) if and only if \\(t>1\\). Thus either all three variables equal \\(1\\), or all three are strictly greater than \\(1\\), or all three are strictly less than \\(1\\).\n\n- If \\(x=y=z=1\\) the original system holds.\n- If \\(x,y,z>1\\) then \\(y=f(x)<x\\), \\(z=f(y)<y\\) and \\(x=f(z)<z\\), which is impossible.\n- If \\(x,y,z<1\\) the same strict inequalities again produce a contradictory cycle.\n\nHence the only non-negative solution is \\(x=y=z=1\\).",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x, y, and z are all equal to 1, differing only in notation (chained equalities vs. an ordered triple)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "Each programmer may be identified with a vector in \\{0,1\\}^k whose i-th coordinate records the team to which that programmer is assigned in round i. Two programmers are placed in different teams in some round if and only if their vectors differ in at least one coordinate. Consequently the vectors of all 2010 programmers must be pairwise distinct, which forces\n\\[k\\ge 11,\\]\nsince \\(2^{10}=1024<2010\\le 2048=2^{11}\\).\n\nIt remains only to check that a set of 2010 distinct vectors of length 11 exists in which every coordinate contains exactly 1005 zeros (and therefore 1005 ones). The whole cube \\{0,1\\}^{11} consists of 2048 vectors and is balanced in every coordinate. It is therefore enough to delete a balanced set of 38 vectors. Because the length 11 is odd, no vector equals its complement. Partition the cube into 1024 complementary pairs and delete any 19 of those pairs. The deleted set then contains exactly 19 zeros and 19 ones in each coordinate, so the remaining 2010 vectors are balanced as required.\n\nHence 11 rounds suffice and are necessary.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same numerical result of 11; 'раундів' (rounds) is only a language/unit label and does not change the mathematical value."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "Let \\(m,n\\) be natural numbers with \\(n>1\\) such that \\(d:=mn-1\\) divides \\(n^3-1\\). From the identity \\((d+1)^3-m^3=m^3(n^3-1)\\) it follows that\n\\[m^3(n^3-1)-d(d^2+3d+3)=1-m^3.\\]\nThe left-hand side is divisible by \\(d\\), hence \\(d\\) divides \\(m^3-1\\).\n\nIf \\(m=1\\), then \\(d=n-1\\) divides \\(n^3-1\\) for every \\(n>1\\). Thus every pair \\((1,n)\\) with \\(n>1\\) is a solution.\n\nNow assume \\(m\\ge 2\\). Then \\(d\\le m^3-1\\), so \\(n\\le m^2\\). Write \\(k=(m^3-1)/d\\in\\mathbb{N}\\). Then\n\\[n=(m^3+k-1)/(km).\\]\nHence \\(m\\) divides \\(k-1\\), so \\(k=1+ms\\) for some integer \\(s\\ge 0\\). Substituting produces\n\\[n=(m^2+s)/(ms+1).\\]\nThe case \\(s=0\\) yields \\(n=m^2\\). Direct verification shows that every pair \\((m,m^2)\\) with \\(m\\ge 2\\) works.\n\nNow let \\(s\\ge 1\\). Then \\(n>1\\) forces \\(s\\le m\\). Moreover \\(ms+1\\) divides \\(m^2+s\\), and the congruence \\(ms\\equiv-1\\pmod{ms+1}\\) implies that \\(ms+1\\) divides \\(s^3+1=(s+1)(s^2-s+1)\\). The positive divisors of \\(s^3+1\\) that are congruent to \\(1\\) modulo \\(s\\) are among \\(1\\), \\(s+1\\), \\(s^2-s+1\\) and \\(s^3+1\\). These produce only the excluded values \\(m=1\\) or \\(n=1\\), or else the pairs \\((s^2,s)\\) (i.e., \\((n^2,n)\\) with \\(n\\ge 2\\)). The latter pairs work by direct verification.\n\nThere are no further such divisors: any extra divisor of \\(s^2-s+1\\) congruent to \\(1\\) modulo \\(s\\) would have the form \\(1+st\\) with \\(1\\le t\\le s-2\\), whence \\(st+1\\) would divide \\(t^2+t+1\\) and therefore \\(s\\le t+1\\), contradicting \\(t\\le s-2\\).\n\nThus the complete list of solutions is the three families stated in the answer.",
+      "answer": "(1,n)\\ (n>1);\\ (k,k^{2})\\ (k>1);\\ (k^{2},k)\\ (k>1)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference describes only the families (k,k^2) and (k^2,k) for integers k>1. The student lists those same families but also the extra family (1,n) for n>1, which is not contained in the reference set (e.g. (1,2) is not of either reference form). The two solution sets therefore differ."
+      }
+    }
+  ]
+}

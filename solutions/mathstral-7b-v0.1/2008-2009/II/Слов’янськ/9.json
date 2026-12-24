@@ -1,0 +1,25 @@
+{
+  "model": "mathstral-7b-v0.1",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#2",
+      "solution": "The answer is no, the product abcd cannot equal 1000.",
+      "answer": "No",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student provided an English translation of the reference answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#5",
+      "solution": "Можемо довести, що два велосипедиста не можуть зіткнутися.",
+      "answer": "Не можна.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers translate to 'No', which are equivalent in meaning."
+      }
+    }
+  ]
+}

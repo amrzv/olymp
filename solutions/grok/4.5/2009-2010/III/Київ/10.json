@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "Let the four-digit number be \\(N=1000a+100b+10c+d\\) with digits \\(a\\in\\{1,\\dots,9\\}\\), \\(b,c\\in\\{0,\\dots,9\\}\\), \\(d\\in\\{1,\\dots,9\\}\\), and let \\(M\\) be its reverse. Then\n\\[\n|N-M|=999|p|+90q=9|111p+10q|,\n\\]\nwhere \\(p=a-d\\in\\{-8,\\dots,8\\}\\) and \\(q=b-c\\in\\{-9,\\dots,9\\}\\). Without loss of generality take \\(p\\ge 0\\). For \\(p\\ge 1\\) the expression \\(999p+90q\\) is always positive and ranges over all admissible differences; for \\(p=0\\) the differences are the multiples \\(90,180,\\dots,810\\).\n\nEvery such difference is a multiple of 9 and at most 8802, hence has at most four decimal digits. The only four-digit number consisting of four fives is 5555, but \\(5+5+5+5=20\\not\\equiv 0\\pmod9\\), so 5555 is not a multiple of 9 and cannot arise. Consequently at most three digits equal to 5 are possible.\n\nThe four-digit candidates that contain exactly three fives and are multiples of 9 are precisely 3555, 5355, 5535 and 5553. Direct verification shows\n\\[\n5535=999\\cdot5+90\\cdot6.\n\\]\nThe parameters \\(p=5\\), \\(q=6\\) are admissible (e.g., \\(a=6\\), \\(d=1\\), \\(b=6\\), \\(c=0\\) give the pair 6601 and 1066 whose absolute difference is 5535). The decimal representation of 5535 contains three digits 5.\n\nThus the maximal number of digits 5 is exactly 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference states the maximum is three digits 5 (with an illustrative example). Student's answer 3 denotes the same quantity; extra prose and example do not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "Let $a=x+1$ and $b=x-1$. The left-hand side is the sum $S=a^5+a^4b+a^3b^2+a^2b^3+ab^4+b^5$. Note that $a-b=2\\neq0$, so\n$$S=\\frac{a^6-b^6}{a-b}=\\frac{a^6-b^6}{2}.$$\nThe equation $S=0$ is therefore equivalent to $a^6=b^6$. Factoring the difference of sixth powers yields\n$$a^6-b^6=(a-b)(a+b)(a^2+ab+b^2)(a^2-ab+b^2).$$\nSubstituting the expressions in $x$ gives\n$$a+b=2x,\\qquad a^2+ab+b^2=3x^2+1,\\qquad a^2-ab+b^2=x^2+3,$$\nand consequently\n$$S=2x(3x^2+1)(x^2+3).$$\nThe equation $S=0$ reduces to $2x(3x^2+1)(x^2+3)=0$. Both quadratic factors are strictly positive for all real $x$, so the only real root is $x=0$. Direct substitution confirms that $x=0$ satisfies the original equation.",
+      "answer": "$x=0$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state x = 0; spacing around the equals sign is irrelevant."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "Нехай $A=0$, $B=1$, $C=2$. Кожна операція додає $1$ (mod $3$) до кожної з двох суміжних клітинок. Таким чином, якщо $x_e\\in\\mathbb{Z}/3\\mathbb{Z}$ — кількість операцій на ребрі $e$ ґратки, то для кожної вершини $v$ сума $x_e$ по всіх інцидентних ребрах повинна дорівнювати потрібному приросту $r_v$ (mod $3$).\n\nПочаткова розстановка — шахова з $0$ і $1$. Цільова — протилежна шахова, отже $r_v=1$ на клітинках, що починалися з $A$, і $r_v=2$ на клітинках, що починалися з $B$.\n\nМатриця інцидентності $A$ (рядки — вершини, стовпці — ребра) задовольняє $Ax=r$ над $\\mathbb{Z}/3\\mathbb{Z}$. Ґратка зв’язна і двочасткова. Ядро $A^T$ одновимірне і породжене вектором, що дорівнює $1$ на одній частці і $-1$ на іншій. Отже образ $A$ — гіперплощина, ортогональна до цього вектора, і система розв’язна тоді й лише тоді, коли\n$$\\sum_B r_b-\\sum_W r_w\\equiv0\\pmod{3}.$$\nПідстановка значень $r$ дає\n$$|B|-2|W|\\equiv mn\\pmod{3}.$$\nУмова виконується precisely тоді, коли $3\\mid mn$. У цьому випадку розв’язок $x$ існує; піднімаючи його до невід’ємних цілих (додаванням кратних $3$), отримуємо скінченну послідовність операцій, що реалізує потрібну конфігурацію.",
+      "answer": "для всіх $m,n\\in\\mathbb{N}$ таких, що $3\\mid mn$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same set/condition: all natural m,n with 3 dividing mn. Reference uses the notation mnvdots3 (standard for 'mn divisible by 3'); student writes the equivalent quantified phrase in Ukrainian with 3 mid mn."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "Let \\(B\\) be the number of boys and \\(G\\) the number of girls. Then \\(B = G/3\\), so \\(G = 3B\\) and the total number of children is \\(N = 4B\\).\n\nSince the children sit at a round table there are exactly \\(N\\) adjacent pairs. Let \\(S\\) be the number of same-sex pairs and \\(D\\) the number of different-sex pairs. The given condition is \\(S = 2D\\). Together with \\(S + D = N\\) this yields\n\\[N = 3D.\\]\nHence \\(N\\) is a multiple of 3. Combined with \\(N = 4B\\) we obtain that \\(B\\) is a multiple of 3: \\(B = 3k\\) for a positive integer \\(k\\), and therefore\n\\[N = 12k.\\]\nIn a circular arrangement the number \\(D\\) of gender changes must be even. For \\(k = 1\\) we have \\(N = 12\\), \\(B = 3\\), \\(G = 9\\) and \\(D = 4\\) (which is even). It remains only to check that such an arrangement exists. With exactly four gender changes the seating consists of two blocks of boys and two blocks of girls. The three boys may be partitioned into blocks of sizes 1 and 2; the nine girls may be partitioned into any two positive-integer blocks (their sizes automatically give exactly seven girl-girl adjacencies). The resulting configuration has\n\\[S = 1 + 7 = 8 = 2D,\\]\nas required. Thus the minimal possible number of children is 12.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the number 12; the reference merely adds the Ukrainian word for children, which does not change the mathematical value."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "Нехай записано числа $n,n+1,\\dots,n+15$ ($n\\in\\mathbb{N}$). Позначимо їх добуток через $P$ і суму через $S=16n+120$.\n\nСеред будь-яких 16 послідовних натуральних чисел є принаймні три кратних 5 і принаймні 15 двійок у розкладі на прості множники, тому $P$ завжди ділиться на $1000=8\\cdot125$. Отже, $P\\equiv0\\pmod{1000}$. Рівність останніх трьох цифр рівносильна $S\\equiv0\\pmod{1000}$, тобто\n$$16n+120\\equiv0\\pmod{1000}\\iff2n\\equiv-15\\pmod{125}.$$\nОскільки $2$ оборотне за модулем 125, розв’язок існує: $n\\equiv55\\pmod{125}$. Для будь-якого такого $n$ маємо $P\\equiv S\\equiv0\\pmod{1000}$, тому три останні цифри збігаються.\n\nДля чотирьох цифр розглянемо модуль 16. Завжди $v_2(P)\\ge15$, тому $P\\equiv0\\pmod{16}$. З іншого боку,\n$$S=16n+120\\equiv8\\pmod{16},$$\nоскільки $120=7\\cdot16+8$. Отже, $P\\not\\equiv S\\pmod{16}$, а тому й $P\\not\\equiv S\\pmod{10000}$. Чотири останні цифри ніколи не збігаються.",
+      "answer": "1. так; 2. ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give yes to part 1 and no to part 2; the reference merely elaborates the same affirmative/negative judgments (так/ні) without changing the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "Each programmer may be identified with a binary vector of length $r$ (the number of rounds), where the $i$-th coordinate records the team to which the programmer is assigned in round $i$. Two programmers are separated in at least one round if and only if their vectors are distinct. Consequently at least $2010$ distinct binary vectors of length $r$ are required, which forces\n\\[r\\ge\\lceil\\log_2 2010\\rceil=11,\n\\]\nsince $2^{10}=1024<2010$ while $2^{11}=2048\\ge2010$.\n\nIt remains only to verify that $r=11$ is attainable under the equal-team-size constraint. The whole space $\\{0,1\\}^{11}$ consists of $2048$ vectors and is perfectly balanced: each coordinate contains exactly $1024$ zeros and $1024$ ones. It is therefore enough to delete a set $R$ of $38$ vectors that itself contains exactly $19$ ones in every coordinate; the complementary set of $2010$ vectors will then be balanced (exactly $1005$ ones in each coordinate) and will consist of distinct vectors.\n\nSuch a set $R$ is readily constructed. The $2048$ vectors partition into $1024$ complementary pairs $\\{v,\\overline{v}\\}$. Select any $19$ of these pairs. Their union $R$ has cardinality $38$ and, because each pair contributes precisely one $1$ to every coordinate, $R$ contains exactly $19$ ones in each coordinate.\n\nHence a suitable collection of $2010$ vectors of length $11$ exists, and the minimal number of rounds is exactly $11$.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the number 11; 'раундів' (rounds) is descriptive language/units that does not change the mathematical result."
+      }
+    }
+  ]
+}

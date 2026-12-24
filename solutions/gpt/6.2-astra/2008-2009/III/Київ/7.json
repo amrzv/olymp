@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#1",
+      "solution": "Нехай \\(x\\) — вартість товарів у гривнях до знижки.\n\n1) Знижка не перевищує 10%, тому покупець має сплатити щонайменше \\(0{,}90x\\). Отже, \\(x\\le 594/0{,}90=660\\). Ця межа досяжна: на покупку вартістю 660 грн діє знижка 10%, тож до сплати рівно 594 грн.\n\n2) За покупку вартістю від 600 грн навіть зі знижкою потрібно сплатити щонайменше \\(600\\cdot 0{,}90=540\\) грн, а це більше за 534 грн. Тому доступна знижка не перевищує 4%, і \\(x\\le 534/0{,}96=556{,}25\\). Оскільки \\(300\\le 556{,}25<600\\), на цю суму справді діє знижка 4%, і до сплати рівно 534 грн.",
+      "answer": "1) 660,00 грн; 2) 556,25 грн.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Using decimal commas, 660,00 equals 660 and 556,25 equals 556.25. The currency label грн (hryvnias) does not conflict with any unit in the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#2",
+      "solution": "For each of the 24 initially white squares, follow a simple path from the starting corner to that square and retrace it. On each round trip, every intermediate square is entered twice, while the target and the corner are each entered once. Thus only the target and the corner change color overall. After all 24 trips, every initially white square is black, the corner is black again because it has flipped 24 times, and all other squares retain their original black color.",
+      "answer": "Yes.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“Можна” means “it is possible,” so “Yes” gives the same affirmative answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#3",
+      "solution": "Since \\(\\gcd(n^2,n+1)=1\\), the divisibility \\(n^2\\mid 2009(n+1)\\) implies \\(n^2\\mid 2009=7^2\\cdot 41\\). Thus \\(n=1\\) or \\(n=7\\). Substituting into \\(m=2009(n+1)/n^2\\) gives \\(m=4018\\) and \\(m=328\\), respectively. Both pairs satisfy the equation.",
+      "answer": "\\((m,n)\\in\\{(4018,1),(328,7)\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify exactly the same two ordered pairs: (4018, 1) and (328, 7)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#4",
+      "solution": "У кожному ряду висота клітин однакова, тому їхні площі пропорційні ширинам стовпців. Відношення ширини кожного наступного стовпця до попереднього дорівнюють відповідно \\(4/2=2\\), \\(16/8=2\\) і \\(25/20=5/4\\). Отже, ширини стовпців зліва направо відносяться як \\(1:2:4:5\\).\nПлоща кожного ряду у \\(1+2+4+5=12\\) разів більша за площу його першої клітини. У трьох верхніх рядах площі перших клітин становлять відповідно \\(2\\), \\(8/2=4\\) і \\(20/4=5\\). Тому площа нижнього ряду дорівнює \\(168-12(2+4+5)=36\\). Розподіливши її у відношенні \\(1:2:4:5\\), дістаємо зліва направо \\(3,6,12,15\\).",
+      "answer": "\\((3,\\,6,\\,12,\\,15)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list 3, 6, 12, and 15 in the same order; the enclosing parentheses do not change the result."
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/10.md#1",
+      "solution": "f(x)=a x^{2}+4(a+1)x+4a+1,\\;g(x)=(4a+1)x^{2}+4(a+1)x+a$.\n$D_{1}=D_{2}=16(a+1)^{2}-4a(4a+1)=4(7a+4)$.\n$f(x)=0\ne\ne0\\Rightarrow g(1/x)=0$, hence $r_{1}r_{2}=(4a+1)/a$.\n$a(4a+1)<0$ gives $\\lim_{|x|\\to\\infty}f g=-\\infty$, impossible.\nHence $a(4a+1)\\ge0$.\nIf $7a+4<0$, i.e. $a<-4/7$, then $D<0$ and $\\operatorname{sgn}f=\\operatorname{sgn}a$, $\\operatorname{sgn}g=\\operatorname{sgn}(4a+1)$; for $a<-4/7$ we have $a<0$, $4a+1<0$ and $f<0$, $g<0$ for every $x$, so $fg>0$.\n$D=0\\iff a=-4/7$; then\n$f(x)=-{4\\over7}(x-{3\\over2})^{2}\\le0$, $g(x)=-{1\\over7}(3x-2)^{2}\\le0$, so $fg\\ge0$.\nFor $a>-4/7$ we have $D>0$.  $fg\\ge0\\;\\forall x$ forces the two negative (resp. positive) intervals to coincide, i.e. $\\{r_{1},r_{2}\\}=\\{1/r_{1},1/r_{2}\\}$.  Hence $r_{1}r_{2}=1$, i.e.\n$(4a+1)/a=1\\iff a=-1/3$, and then $f\\equiv g$.\nIndeed for $a=-1/3$,\n$f(x)=g(x)=-{1\\over3}x^{2}+{8\\over3}x-{1\\over3}$ and $fg=f^{2}\\ge0$.\nNo other $a>-4/7$ gives coincidence of the signs, and $a(4a+1)>0$ is satisfied for $a=-1/3$.\nHence, up to the isolated coincidence,\n$a<-4/7$ gives $fg>0$ and $a=-4/7$ gives $fg\\ge0$; the extra admissible value is $a=-1/3$.\nIn particular $a\\le-4/7$ gives $fg\\ge0$ for all $x$ and the only further admissible value is $a=-1/3$.\n",
+      "answer": "$a\\le -\\dfrac47\\ \\text{or}\\ a=-\\dfrac13$, i.e. $a\\in(-\\infty,-4/7]\\cup\\{-1/3\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same set of real numbers. The reference set $(-\\∞, -4/7] \\cup\\{-1/3\\}$ is exactly the condition $a\\le -4/7$ or $a=-1/3$, which the student writes as $a\\in(-\\infty,-4/7]\\cup\\{-1/3\\}$. The notation and wording differ but the mathematical content is identical."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#2",
+      "solution": "Покладемо $A=(0,0),~C=(b,0),~B=(c\\cos\\alpha,c\\sin\\alpha)$, $\beta=\tfrac{\rm AB}{}=c$, $\rm AC=b$, $\rm\\angle BAC=\\\\\\\rm\\alpha$. Тоді $BB_{1}:x=c\\cos\\alpha$ і коло з діаметром $AC$ дає $$y_{P}^{2}=c\\cos\\alpha\\,(b-c\\cos\\alpha)$$ звідки $$AP^{2}=bc\\cos\\alpha,\\qquad PC^{2}=b\\,(b-c\\cos\\alpha)$$ і $AP=\\sqrt{bc\\cos\\alpha}$, $PC=\\sqrt{b(b-c\\cos\\alpha)}$. \nДля $Q$ маємо $(Q-A)\\cdot(Q-B)=0$, тобто $|Q|^{2}=Q\\cdot B=bc\\cos\\alpha$, звідки $$AQ=\\sqrt{bc\\cos\\alpha},\\qquad QB^{2}=c^{2}-bc\\cos\\alpha=c\\,(c-b\\cos\\alpha)$$ і трикутники $APC$ та $AQB$ прямокутні в $P$ і $Q$. \nДля прямокутного трикутника $r=(\\text{сума катетів}-\\text{гіпотенуза})/2$, отже $$r_{APC}=\\tfrac12\\Bigl[\\sqrt{bc\\cos\\alpha}+\\sqrt{b\\,(b-c\\cos\\alpha)}-b\\Bigr],$$ $$r_{AQB}=\\tfrac12\\Bigl[\\sqrt{bc\\cos\\alpha}+\\sqrt{c\\,(c-b\\cos\\alpha)}-c\\Bigr].$$ \nРівність $r_{APC}=r_{AQB}$ після скорочення $\\sqrt{bc\\cos\\alpha}$ дає $$\\sqrt{b(b-c\\cos\\alpha)}-b=\\sqrt{c(c-b\\cos\\alpha)}-c,$$ тобто $$\\sqrt{b(b-c\\cos\\alpha)}-\\sqrt{c(c-b\\cos\\alpha)}=b-c.$$ Піднесення до квадрату: $$b^{2}+c^{2}-2bc\\cos\\alpha-2\\sqrt{bc\\,(b-c\\cos\\alpha)(c-b\\cos\\alpha)}=b^{2}+c^{2}-2bc,$$ звідки $$\\sqrt{bc\\,(b-c\\cos\\alpha)(c-b\\cos\\alpha)}=bc\\,(1-\\cos\\alpha).$$ Знову піднесення до квадрату дає $$(b-c\\cos\\alpha)(c-b\\cos\\alpha)=bc(1-\\cos\\alpha)^{2},$$ тобто $$bc-\\cos\\alpha(b^{2}+c^{2})+bc\\cos^{2}\\alpha=bc-2bc\\cos\\alpha+bc\\cos^{2}\\alpha,$$ і при $\\cos\\alpha>0$ $$b^{2}+c^{2}=2bc\\iff(b-c)^{2}=0.$$ Отже $b=c$, тобто $AB=AC$. При $AB=AC$ маємо $AP=AQ$, $PC=QB$ і $r_{APC}=r_{AQB}$; навпаки рівність радіусів вписаних кіл можлива лише при $AB=AC$. Трикутник отже рівнобедрений з вершиною в $A$.",
+      "answer": "Так. Рівність $r_{APC}=r_{AQB}$ можлива лише при $AB=AC$, тобто трикутник $ABC$ обов'язково рівнобедрений з основою $BC$, $AB=AC$. Зокрема $r_{APC}=r_{AQB}=\\frac{b}{2}\\bigl(\\sqrt{\\cos\\alpha}+\\sqrt{1-\\cos\\alpha}-1\\bigr)$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Обидві відповіді стверджують, що трикутник ABC є рівнобедреним. Довідкова відповідь «△ABC рівнобедрений» і студентська відповідь «Так... трикутник ABC обов’язково рівнобедрений з основою BC, AB=AC» передають той самий математичний факт; додаткове обґрунтування та формула радіусів не суперечать цьому твердженню."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#3",
+      "solution": "Нехай $V_{n}=[0,n]^{2}\times {\bf Z}^{2}$ і $c_{n}=(n/2,n/2)$ – центр доски. Отображення $T_{n}(x,y)=(n-x,n-y)$ есть центральная симметрия доски. $T_{n}$ переводит любой многоугольник с вершинами в узлах сетки в такой же многоугольник той же площади и $T_{n}(P)\ne P$ тогда и только тогда, когда $P$ не центрировано в $c_{n}$.\n\nПо теореме Пика для многоугольника с вершинами в ${\bf Z}^{2}$\n$$S=I+\frac B2-1,$$ откуда $S=1$ дает $I=2-B/2$, значит $B=4,\\,I=0$. Поэтому любой допустимый ход – это примитивный параллелограмм площади $1$, т.е. $P=A+u+A+v$, ${\rm det}(u,v)=\bar 1$. В частности $T_{n}$ сохраняет множество ходов.\n\nЕсли $n=2m$ четно, то $c_{n}\nein {\bf Z}^{2}$ и для параллелограмма $P=O+u,O+v,O-u,O-v$ имеем $S(P)=2|{\rm det}(u,v)|$. Так как $u,v\nein{\bf Z}^{2}$ невозможен, то $S(P)\ne1$ и $T_{n}(P)=P$ невозможно. Поэтому после любого хода $P$ многоугольник $T_{n}(P)$ лежит в доске, не пересекает ни один уже нарисованный многоугольник и отличен от уже сделанных ходов. Второй игрок может отвечать ходом $T_{n}(P_{1})$, $T_{n}(P_{2}),\to$, т.е. поддерживать центральную симметрию множества уже сделанных фигур. Поэтому у второго игрока всегда есть ответ и он делает последний ход.\n\nЕсли $n=2m+1$ нечетно, то $c_{n}$ полуцелое. Параллелограмм\n$$Q_{0}=[m,m+1]\times[m,m+1]$$ площади $1$ центрирован в $c_{n}$ и $T_{n}(Q_{0})=Q_{0}$. Первый игрок делает первым ходом $Q_{0}$. После удаления $Q_{0}$ оставшаяся часть доски центрально симметрична и не содержит центрально-инвариантного допустимого многоугольника, так как любой центрально-инвариантный многоугольник содержит $c_{n}$ во внутренней точке и потому пересекает $Q_{0}$. Далее первый игрок отвечает на ход $P$ второго игрока ходом $T_{n}(P)$. Получается симметричная позиция и первый игрок всегда имеет ответ. В частности при $n$ нечетном первый игрок выигрывает, а при $n$ четном – второй; на обычной четной доске выигрывает второй игрок.",
+      "answer": "Игра определяется чётностью $n$. При $n=2m+1$ первый игрок может взять центральный единичный квадрат $Q_{0}$ и затем зеркалить ходы соперника относительно центра доски, т.е. выигрывает первый; при $n=2m$ центрально-симметричное зеркаливание даёт выигрышную стратегию второму игроку. В частности на обычной чётной доске, например $8\\times 8$, выигрывает второй игрок, а при нечётном $n$ выигрывает первый.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference answer states unconditionally that the first player wins. The student's answer states a parity-dependent result: first player wins iff n=2m+1 is odd and second player wins iff n=2m is even, e.g. second wins on an 8×8 board. This is not the same unconditional statement as the reference; in particular it asserts a win for the second player for even n, which contradicts the reference's unconditional first-player win."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#4",
+      "solution": "P(x,y): f(x+y)+f(xy-1)=f(x)f(y)+f(x)+f(y)+1.  P(x,0) gives\nf(x)+f(-1)=(f(x)+1)(f(0)+1), hence f(0)=0 and f(-1)=1.  Then\nP(x,1) gives f(x+1)+f(x-1)=2f(x)+2.  In particular with x=1,\nf(2)=(f(1)+1)^2 and with x=-1, f(-2)=4, whence f(1)=1.  Hence\nf(x+1)+f(x-1)-2f(x)=2, f(0)=0, f(1)=1.  Put g(x)=f(x)-x^{2}.  Then\n g(x+1)+g(x-1)-2g(x)=0, g(0)=g(1)=0 and g is even.  For\nx=n+r, y=m∈Z,  g(x)=n p(r)+q(r) with p(r)=g(r+1)-g(r) periodic.\nFrom g(x+y)+g(xy-1)=(x^{2}+1)g(y)+(y^{2}+1)g(x)+g(x)g(y)\nthe growth in m,n forces p(r)=0, i.e. g is 1-periodic, and then\n(x^{2}+1)g(y)=0 for all x, so q≡0.  Hence g≡0 and\nf(x)=x^{2}.  Indeed\n(x+y)^{2}+(xy-1)^{2}=x^{2}y^{2}+x^{2}+y^{2}+1=(x^{2}+1)(y^{2}+1).\nFor X=\\mathbb Z the recurrence f(n+1)+f(n-1)=2f(n)+2 with\nf(0)=0,f(1)=1 gives uniquely f(n)=n^{2}; the same formula works for\nX=\\mathbb Q.  This is the only real-valued solution on \\mathbb Z and on \\mathbb Q.",
+      "answer": "f(x)=x^{2}\\qquad x\\in X",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives the unrestricted formula f(x)=x^2. The student's statement adds the explicit domain restriction x∈X, i.e. f(x)=x^2 only for x in X. With X unspecified this is a substantive additional condition not present in the reference, so the two statements do not denote the same mathematical object in general."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#5",
+      "solution": "Нехай $a=x/(x^{2}+1)$.  $|a|\ne0\ne0$, $|a|\ne0$  $|a|\\le \\frac12<\\pi/2$, тому $\\cos a>0$ на всій області визначення $x\\ne0$.  Тоді\n\n$$\\sin a+\\frac{x^{2}+1}{x}\\cos a\\ge0\\iff \\tan a+\\frac{x^{2}+1}{x}\\ge0\\iff k\\ge -\\tan a,\\qquad k=\\frac{x^{2}+1}{x}=x+\\frac1x,$$ $$a=\\frac{x}{x^{2}+1},\\;|a|\\le\\frac12.$$\n\n$\\cos a>0$ і $\\tan a$ має той самий знак, що й $x$ та $|\\tan a|<\\tan\\tfrac12<0.55$.\n\nПри $x>0$ маємо $k=x+1/x\\ge2>0$ і $\\tan a>0$, отже $\\tan a+k>0$ для кожного $x>0$.  Зокрема\n$$\\sin a+k\\cos a>0\\qquad(x>0).$$\n\nПри $x<0$ маємо $k=x+1/x\\le-2<0$ і $\\tan a<0$, тому\n$$\\tan a+k\\le k\\le-2<0,$$тобто $\\sin a+k\\cos a<0$ для кожного $x<0$.  Рівняння $\\sin a+k\\cos a=0$ давало б $\\tan a=-k$, а $|-\\tan a|<0.55$ тоді як $|k|\\ge2$, отже коренів немає.\n\nОтже нерівність виконується рівно на додатних $x$.  Область визначення виключає $x=0$.\n\n$\\displaystyle x>0$",
+      "answer": "x>0, тобто $x\\in(0,+\\infty)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both statements describe the same set of positive real numbers. x>0 is equivalent to x in (0,+∞). The student restates the condition in interval notation, which denotes exactly the same solution set."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#6",
+      "solution": "Для каждой вершины $v$ пусть $d^+(v),d^-(v)$ - исходящая и входящая степень. Если $d^-(v)\ne 3$ то найдутся две вершины $x,y$ из множества предшественников $v$, удаление которых оставит $v$ без входящей дуги, а значит индуцированный граф на $V\\setminus\\{x,y\\}$ не сильно связен. То же самое для $d^+$. Следовательно $d^-(v)\ne 3$, $d^+(v)\ne 3$ для всех $v$ и $$m=\frac12\\sum d^+(v)=\\sum d^+(v)\\ne 3n.$$ Поэтому $m\\ge 3n$. При $n>2k$ сильно $k$-связный ориентированный граф с $kn$ дугами существует, например циркулянт $i\\to i+1,i+2,i+3\\pmod n$, который для $n\\ge 7$ сильно $3$-связный. В частности на $n=669$ можно взять три попарно непересекающихся направленных гамильтоновых цикла, т.е. $3$-регулярный сильно $3$-связный ориентированный граф с $3n$ дугами. При $n=669$ это даёт $3\\cdot669$ дуг, и меньше уже невозможно. $3\\cdot 669 = 2007$.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same numeric value 2007, so they denote the same mathematical result."
+      }
+    }
+  ],
+  "model_date": "2026-08-09"
+}

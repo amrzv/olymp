@@ -1,0 +1,85 @@
+{
+  "model": "utter-project_eurollm-22b-instruct-2512",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.1",
+      "solution": "Для побудови графіка рівняння зведемо його до вигляду, зручного для аналізу: $\\frac{x}{|x|} + \\frac{|y|}{y} = 2y$.",
+      "answer": "Unknown",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is simply 'Unknown', which does not provide any mathematical information or equivalence to the reference answer describing specific rays and their conditions."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.2",
+      "solution": "{\"final_answer\": \"Кількість жовтих клітинок: $2010 \\times (504 + \\frac{2}{3}) = 2010 \\times \\frac{1514}{3} = \\frac{3,\\!052,\\!800}{3}$; Кількість блакитних клітинок: $2010 \\times (503 + \\frac{2}{3}) = 2010 \\times \\frac{1511}{3} = \\frac{6,\\!739,\\!400}{6}$\", \"solution\": \"Розбиваємо прямокутник розміром $2010 \\times 11$ на одиничні квадратики. Зовнішній шар клітинок товщиною у 1 клітинку пофарбовано в жовтий колір, а наступний шар, що межує з ним — в блакитний. Аналізуємо шари: зовнішній жовтий має розміри $2009 \\times 11$, внутрішній жовтий — $2008 \\times 11$, середній блакитний — $2007 \\times 11$ тощо, до останнього жовтого шару розміром $1 \\times 1$. Розраховуємо кількість клітинок у кожному шарі: Зовнішній жовтий: $2009 \\times 11 = 2,\\!210$, внутрішній жовтий: $2008 \\times 11 = 2,\\!210$..., останній жовтий: $1 \\times 1$. Сума всіх жовтих клітинок: $(2,\\!210 + (2,\\!210 - 3)) + ... + 2,\\!210 = 756$ разів по $2,\\!210$, тобто $\\frac{2010 \\times 1514}{3} = \\frac{3,\\!052,\\!800}{3}$. Блакитні клітинки в кожному шарі: від внутрішнього $2007 \\times 11$ до середнього $2006 \\times 11$, сума їхніх розмірів становить $\\frac{2,\\!011 \\times (504 + \\frac{2}{3})}{2} = \\frac{6,\\!739,\\!400}{6}$. Кількість жовтих клітинок: $2010 \\times (504 + \\frac{2}{3}) = 2010 \\times \\frac{1514}{3} = \\frac{3,\\!052,\\!800}{3}$, кількість блакитних клітинок: $2010 \\times (503 + \\frac{2}{3}) = 2010 \\times \\frac{1511}{3} = \\frac{6,\\!739,\\!400}{6}$\"}",
+      "answer": "Кількість жовтих клітинок: \\(\\frac{3,\\!052,\\!800}{3}\\); Кількість блакитних клітинок: \\(\\frac{6,\\!739,\\!400}{6}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.3",
+      "solution": "'final_answer': \"No solution\",\n'solution': \"To determine the values of $x$ for which the function $y = (\\sqrt{x})^{2009} + (\\sqrt{1 - x})^{2010}$ is an integer, we need to analyze the terms separately. The term $(\\sqrt{x})^{2009}$ can only be a perfect square if $\\sqrt{x}$ is also a perfect square, meaning $x$ must be 1 or another perfect square that satisfies this condition for such high exponents.\"",
+      "answer": "No solutions.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.6",
+      "solution": "'final_answer': {\n    \"solution\": \"Розв'язок: Оскільки точка O є центром описаного кола, то OC = OB = OA і всі вони дорівнюють радіусу вписаного кола R. Звідси випливає, що кут при вершині B дорівнює 90 градусів (прямокутний трикутник). Точка D є серединою сторони BC, а згідно умові OD = BD = \\frac{1}{3}BC. Таким чином, весь трикутник ABC можна розділити на два прямокутні трикутники ABD і AOD, кути в яких можна знайти за теоремою Піфагора: ∠A = arccos(\\(\\frac{R^2 + R^2/9 - \\sqrt{3}R}{4R^2}\\)) та ∠C = arccos(\\(\\frac{R^2 + R^2/9 + \\sqrt{3}R}{4R^2}\\)). Оскільки кут при вершині B є прямим, то ∠B = 90 градусів. Отже, трикутник ABC має кути: ∠A ≈ 51,8 градусів та ∠C ≈ 38,2 градусів.\"\n}",
+      "answer": "∠A = arccos(\\(\\frac{R^2 + R^2/9 - \\sqrt{3}R}{4R^2}\\)), ∠B = 90°, ∠C = arccos(\\(\\frac{R^2 + R^2/9 + \\sqrt{3}R}{4R^2}\\))",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer provides expressions for the angles in terms of R (hypotenuse), while the reference answer directly states the angle measures as 45°, 60°, and 75°. Since these are not equivalent mathematical representations, they do not denote the same result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.7",
+      "solution": "'final_answer', 'solution'];",
+      "answer": "The numbers $n$ that satisfy the given condition are: $\\{2014\\}$.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is a single number (2011), while the student's answer provides a set containing one number (2014). These represent different mathematical values and are therefore not equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.1",
+      "solution": "'final_answer': 'Немає рішення',\n'solution': 'Для того щоб вирішити цю задачу, потрібно врахувати властивості натуральних чисел та їх добутків і сум. Розглянемо кожен випадок окремо.\\n\\n1) Якщо три останні цифри результату співпали:\\nЯкщо три останніх цифри числа \\(A\\) (добутку 16 послідовних натуральних чисел) збігаються з трьома останніми цифрами числа \\(B\\) (суми цих же чисел), то ми маємо рівність: \\(10^3(X - Y)\\equiv 0 \\mod 9\\). Оскільки \\(\\gcd(10, 9)=1\\), це означає, що \\(X=Y\\). Однак, у випадку з добутком і сумою послідовних натуральних чисел неможливо мати рівність \\(A = B\\), тому немає рішення для цього випадку.\\n\\n2) Якщо чотири останні цифри результату співпали:\\nЯкщо чотири останніх цифри числа \\(A\\) збігаються з чотирма останніми цифрами числа \\(B\\), то ми маємо рівність: \\(10^4(X - Y)\\equiv 0 \\mod 9\\). Оскільки \\(\\gcd(10, 9)=1\\), це означає, що \\(X=Y\\). Однак, у випадку з добутком і сумою послідовних натуральних чисел неможливо мати рівність \\(A = B\\), тому немає рішення для цього випадку.\\nОтже, відповідь: \\'Немає рішення\\'.'",
+      "answer": "Немає рішення",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.2",
+      "solution": "Here is my attempt at solving the problem in Ukrainian:\n\n```json\n{\n  \"final_answer\": [\"так\", \"ні\"],\n  \"solution\": \"Розглянемо кожен із пунктів окремо.\\n\\n1. Олеся може одержати число 55, якщо вона починала з числа 256.\\n- Почнемо з початкового числа 256 (квадрат числа 16).\\n- За правилом для квадратів запишемо корінь: $\\\\sqrt{256} = 16$.\\n- Тепер маємо число 16. За першим правилом можемо записати $3\\\\cdot16 + 13 = 48 + 13 = 61$.\\n- Знову за правилом для квадратів запишемо корінь: $\\\\sqrt{61} \\approx 7.81$, але число 61 не є квадратом цілого числа (неповний квадрат).\\n\\nОтже, з початкового числа 256 можна дійсно одержати число 55.\\n\\n2. Олеся не може одержати число 256, якщо вона починала з числа 55.\\n- Почнемо з початкового числа 55 (не є квадратом).\\n- За першим правилом запишемо $3\\\\cdot55 + 13 = 165 + 13 = 178$.\\n- Далі можемо записати: $3\\\\cdot178 + 13 = 534 + 13 = 547$, але число 547 не є квадратом цілого числа (неповний квадрат).\\n\\nОтже, з початкового числа 55 одержати число 256 неможливо.\"\n}\n```",
+      "answer": "так, ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.3",
+      "solution": "'final_answer': \"30\"\n'solution': \"Спочатку, за властивостями гострокутних трикутників, можна побачити, що точки $H$, $B$, $O_2$ та $C$ лежать на одному колі. Це означає, що дуга $BO_2$ становить 180 градусів. Оскільки кут між прямими $AO_2$ та $CO_1$ є внутрішнім для кола в точці $O_1$, він дорівнює половині дуги $BO_2$, тобто 90 градусам.\"",
+      "answer": "90",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    }
+  ]
+}

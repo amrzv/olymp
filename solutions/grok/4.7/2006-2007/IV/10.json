@@ -1,0 +1,66 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/10.md#1",
+      "solution": "Let $f(x) = ax^2 + 4(a+1)x + (4a+1)$ and $g(x) = (4a+1)x^2 + 4(a+1)x + a$. Both have discriminant $\\Delta = 4(7a+4)$. The roots of $g$ are the reciprocals of the roots of $f$ (when they exist and are nonzero). If $a < -4/7$, then $\\Delta < 0$ and both leading coefficients are negative, so $f(x) < 0$ and $g(x) < 0$ for all $x$, hence $f(x)g(x) > 0$. If $a = -4/7$, then $\\Delta = 0$ and both leading coefficients are negative, so $f(x) \\le 0$ and $g(x) \\le 0$ for all $x$, hence $f(x)g(x) \\ge 0$. If $a = -1/3$, then $f = g$, hence $f(x)g(x) = f(x)^2 \\ge 0$. For all other values of $a$, the product takes negative values. If $-1/4 < a < 0$, then $f(0)g(0) < 0$. If $a = -1/4$, then $f(13)g(13) < 0$. If $a = 0$, then $f(-1/10)g(-1/10) < 0$. If $a > 0$, both parabolas open upwards and $\\Delta > 0$, so each function is negative between its roots. Thus $fg$ is negative on the symmetric difference of these intervals. The intervals differ because the root sets differ: if the sets were equal, the sum of the roots of $f$ would be 0 or their product 1, but the product $(4a+1)/a > 1$ and the sum $-4(a+1)/a < 0$. If $-4/7 < a < -1/4$ and $a \\ne -1/3$, both open downwards and $\\Delta > 0$, so each is positive between its roots. Thus $fg$ is negative on the symmetric difference of the intervals. The intervals differ, as the root sets do: equality would require the product of the roots of $f$ to be 1 or the sum to be 0, but $(4a+1)/a \\ne 1$ (since $a \\ne -1/3$) and $-4(a+1)/a \\ne 0$ (since $a \\ne -1$). Therefore, the inequality holds for all real $x$ if and only if $a \\le -4/7$ or $a = -1/3$.",
+      "answer": "\\left(-\\infty, -\\dfrac{4}{7}\\right] \\cup \\left\\{-\\dfrac{1}{3}\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same set of values: (-\\infty,-4/7] union the singleton {-1/3}. The reference merely prefixes this set with a\\in, which does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#2",
+      "solution": "Let \\(AB=c\\), \\(AC=b\\), \\(\\angle BAC=\\alpha\\) and \\(k=\\cos\\alpha>0\\). Acuteness of the triangle implies \\(0<k<\\min(b/c,c/b)\\). Point P lies on the circle with diameter AC and on the extension of the altitude from B beyond B1 (opposite side to B). Then \\(p=ck\\), \\(AP=\\sqrt{bp}\\), \\(CP=\\sqrt{b(b-p)}\\), and \\(r_1=(\\sqrt{b}(\\sqrt{p}+\\sqrt{b-p})-b)/2\\). Similarly \\(r_2=(\\sqrt{c}(\\sqrt{m}+\\sqrt{c-m})-c)/2\\) with \\(m=bk\\). Equality of radii implies \\(\\sqrt{b}(\\sqrt{p}+\\sqrt{b-p})-\\sqrt{c}(\\sqrt{m}+\\sqrt{c-m})=b-c\\). After substitution this simplifies to \\(\\sqrt{b}\\sqrt{b-ck}-\\sqrt{c}\\sqrt{c-bk}=b-c\\). Setting \\(x=\\sqrt{b}\\), \\(y=\\sqrt{c}\\) yields \\(x\\sqrt{x^2-ky^2}-y\\sqrt{y^2-kx^2}=x^2-y^2\\). The equation holds when \\(x=y\\). If \\(x\\neq y\\), then \\(x\\sqrt{x^2-ky^2}=(x^2-y^2)+y\\sqrt{y^2-kx^2}\\). Assuming the right side nonnegative and squaring both sides, simplification (k terms cancel) gives \\(2y^2(x^2-y^2)=2y(x^2-y^2)\\sqrt{y^2-kx^2}\\), so \\((x^2-y^2)(y-\\sqrt{y^2-kx^2})=0\\), hence \\(k=0\\), contradiction. If right side negative, impossible as left side positive. Thus necessarily \\(x=y\\), so \\(AB=AC\\) and the triangle is isosceles.",
+      "answer": "yes",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference asserts that triangle ABC is isosceles, while the student only writes \"yes\", which does not denote the same mathematical statement."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#3",
+      "solution": "The first player has a winning strategy, based on the 180-degree rotational symmetry of the board about its center. By Pick's theorem, every lattice polygon of area 1 has exactly four boundary lattice points and none in its interior. Any such polygon that intersects its rotate about the center must contain the center. All polygons containing the center therefore intersect one another. The first player begins by playing one such polygon (a centrally symmetric example always exists). This eliminates every polygon that intersects its own rotate. Every remaining legal polygon Q is disjoint from its rotate R(Q). Thereafter the first player answers any move Q of the second player by the rotate R(Q). Symmetry of the position guarantees that this reply is always legal. Consequently the second player is the first to face a position with no legal move and therefore loses.",
+      "answer": "перший гравець",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference asserts that the first player wins, while the student only names the first player and omits the winning outcome, so the results differ in meaning."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#4",
+      "solution": "Both domains contain 0. Substituting y=0 yields f(x)+f(-1)=(f(x)+1)(f(0)+1). If f(0)\neq0 then f is constant, but 2k=(k+1)^2 has no real solution. Thus f(0)=0 and f(-1)=1. Substituting x=y=-1 yields f(-2)=4, and substituting x=-1, y=1 yields f(1)=1. Substituting y=1 yields the recurrence f(x+1)+f(x-1)=2(f(x)+1). For the integers this recurrence and the initial values force f(n)=n^2 for all n by induction. The function f(x)=x^2 satisfies the original equation for all real x,y by direct expansion, hence is the unique solution on the integers. For the rationals the same shows f(n)=n^2 on the integers. Set h(x)=f(x)-x^2. Then h vanishes on the integers and satisfies h(x+y)+h(xy-1)=(x^2+1)h(y)+(y^2+1)h(x)+h(x)h(y). In particular h(x+1)+h(x-1)=2h(x), so for fixed rational y one has h(y+n)=h(y)+c n for some c and all integers n. For n0>0 with n0 y integer and every integer k, the equation for h forces h(y+k n0)=((k n0)^2+1)h(y). Equating the two expressions for these values yields an identity in k whose quadratic term forces h(y)=0 (and then c=0). Thus h vanishes on all rationals, so f(x)=x^2 is likewise the unique solution on the rationals.",
+      "answer": "1. $f(x)=x^2$; 2. $f(x)=x^2$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference and the student specify exactly the same function f(x)=x^2. The student's numbering and repetition introduce no different values, domains, conditions, or other mathematical content."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#5",
+      "solution": "The expression is undefined at \\(x=0\\). Set \\(t=\\frac{x}{x^2+1}\\). Then \\(|t|\\le\\frac12\\) for all real \\(x\\), with equality at \\(|x|=1\\), and the inequality rewrites as \\(\\frac{f(t)}{t}\\ge0\\) where \\(f(t)=t\\sin t+\\cos t\\). For all \\(t\\in\\bigl[-\\frac12,0\\bigr)\\cup\\bigl(0,\\frac12\\bigr]\\) one has \\(\\cos t>0\\) and \\(t\\sin t>0\\), so \\(f(t)>0\\). Thus \\(\\frac{f(t)}{t}\\ge0\\) if and only if \\(t>0\\). But \\(t>0\\) if and only if \\(x>0\\). (The inequality is in fact strict on this set.)",
+      "answer": "x>0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same inequality x > 0; the only difference is LaTeX formatting versus plain text."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#6",
+      "solution": "We model the cities and one-way roads as a directed graph on n=669 vertices. The condition requires that the induced subdigraph on any set of 667 vertices is strongly connected.\n\nEvery out-degree is at least 3: if some vertex v had out-degree at most 2, a pair of vertices containing all out-neighbours of v could be deleted, after which v would have out-degree 0 and could not reach any other remaining vertex. The same lower bound holds for every in-degree. Consequently at least 3*669=2007 edges are necessary.\n\nThe bound is realized by the circulant digraph with vertices Z/669Z and an edge from each i to i+1, i+2 and i+3 (modulo 669). This digraph has exactly 2007 edges. After deletion of any two vertices, the forward cyclic distance from each surviving vertex to the next surviving vertex is at most 3, so the construction supplies a direct edge between them. Those edges form a directed Hamiltonian cycle on the surviving vertices, and the induced subdigraph is therefore strongly connected.\n\nThus the minimum number of roads is exactly 2007.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 2007 and are therefore identical."
+      }
+    }
+  ],
+  "model_date": "2026-09-02"
+}

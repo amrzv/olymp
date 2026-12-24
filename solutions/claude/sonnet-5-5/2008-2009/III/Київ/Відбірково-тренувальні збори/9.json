@@ -1,0 +1,75 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#1.4",
+      "solution": "Сума двох різних натуральних чисел не менша за 1+2=3, тож парна сума не може бути простою. Проста сума виникає лише від пари чисел різної парності. Якщо серед чисел k непарних, то таких пар k(6−k) ≤ 9, причому 9 лише при k=3. Отже, простих сум не більше 9, і 10 неможливо, тому «Дехто» неправий.\n\nПриклад для 9: непарні 1, 25, 55 та парні 6, 12, 18. Суми 1+6, 1+12, 1+18 дають 7, 13, 19; суми 25+6, 25+12, 25+18 дають 31, 37, 43; суми 55+6, 55+12, 55+18 дають 61, 67, 73. Усі 9 сум прості, а решта 6 сум парні й більші за 2, тобто складені. Отже, рівно 9 простих, і «Хтоде» міг сказати правду.\n\nПриклад для 8: числа 1, 7, 25, 6, 12, 18. Непарно-парні суми для 1 це 7, 13, 19, для 25 це 31, 37, 43, а для 7 це 13, 19, 25. Тут 25 не просте, а решта 8 сум прості. Парні суми не прості, тож рівно 8 простих, і «Будьде» міг сказати правду.",
+      "answer": "Правду могли сказати «Хтоде» (9 простих) і «Будьде» (8 простих); «Дехто» (10) — ні.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say that \"Дехто\" is wrong, while \"Хтоде\" and \"Будьде\" could be telling the truth. The student's extra parenthetical counts do not contradict the reference conclusion."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.1",
+      "solution": "Візьмемо $m=985$, $n=1393$. Тоді $\\gcd(1393,985)=1$, бо $1393=7\\cdot199$, $985=5\\cdot197$, і $m\\le 2009$.\n\nМаємо $n^2=1940449$ і $2m^2=1940450$, тому $2m^2-n^2=1$. Звідси\n$$\\sqrt2-\\frac nm=\\frac{2m^2-n^2}{m(\\sqrt2 m+n)}=\\frac1{m(\\sqrt2 m+n)}>0.$$\nОтже, $\\frac nm<\\sqrt2$, і $kn/m<k\\sqrt2$ для кожного $k$, тому $[kn/m]\\le[k\\sqrt2]$.\n\nПрипустимо, що нерівність строга для деякого $k\\le2009$. Тоді існує ціле $N$ з $kn/m<N\\le k\\sqrt2$. З $Nm>kn$ маємо $Nm\\ge kn+1$, тобто $N/k-n/m\\ge \\frac1{km}$. Оскільки $N/k\\le\\sqrt2$, то $\\sqrt2-\\frac nm\\ge\\frac1{km}$. Підставляючи вираз для різниці, отримуємо $\\frac1{m(\\sqrt2m+n)}\\ge\\frac1{km}$, тобто $k\\ge\\sqrt2 m+n>1393+1393=2786>2009$ (бо $\\sqrt2 m>n$). Це суперечить $k\\le 2009$.\n\nОтже, $[nk/m]=[k\\sqrt2]$ для всіх $k=1,\\dots,2009$.",
+      "answer": "Так, існує, наприклад $(m;n)=(985;1393)$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say that such a pair exists (Так, існує). The student also gives an example, (985, 1393), which does not contradict the reference. It is also consistent with a Pell-type relation, since 1393^2 - 2*985^2 = -1. The problem statement is not available, so I could not check the example against it, but the final answer matches."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.2",
+      "solution": "Case n=3, any m≥3. Put 3 in every cell of rows 1 and 3, and −5 in every cell of row 2. Every 2×2 square has two cells from the middle row and two from an outer row, so its sum is 3+3−5−5=−4<0. Every 3×3 square has 6 cells equal to 3 and 3 cells equal to −5, so its sum is 18−15=3>0. So all (3;m) work.\n\nCase n≥4 (so m≥4). It is enough to show that no filling exists for the 4×4 table, because every table with n,m≥4 contains a 4×4 sub-table.\n\nIn the 4×4 table there are nine 2×2 squares and four 3×3 squares. Count how many squares of each kind cover each cell:\n- The nine 2×2 squares cover the corner cells once, the edge cells (non-corner border cells) twice, and the four central cells four times.\n- The four 3×3 squares cover the corner cells once, the edge cells twice, and the four central cells four times.\n\nThe coverage patterns are identical, so the sum of all nine 2×2 sums equals the sum of all four 3×3 sums. The first sum is negative, being a sum of nine negative numbers. The second is positive, being a sum of four positive numbers. This is a contradiction, so no filling exists for the 4×4 table, and hence none for any n,m≥4.\n\nTherefore the required pairs are exactly (3;m) with m≥3.",
+      "answer": "(3;m) for every m\\ge 3 (that is, exactly the pairs with n=3); no pairs with n\\ge 4.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the pairs (3,m) for all m ≥ 3, which is the same as the reference answer. The extra remarks, that these are exactly the pairs with n=3 and that there are none with n ≥ 4, are consistent with the reference and do not change the solution set."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.4",
+      "solution": "Work prime by prime. Let x be the exponent of a prime p in the first number and y, z its exponents in the other two. The operations act on exponents by subtraction of minima, so the exponent of p in the product of the final triple is a function F(x; y, z).\n\nStep 1 subtracts m = min(y,z) from y and z. Step 2 subtracts n = min(x, z1) from x and z1, where z1 = z − m. Step 3 subtracts k = min(x2, y1) from x2 and y1, where x2 = x − n and y1 = y − m. The final exponent sum is x + y + z − 2(m+n+k).\n\nIf y ≥ z, then m = z, z1 = 0, n = 0 and k = min(x, y−z), so m+n+k = min(x+z, y).\n\nIf z > y, then m = y, y1 = 0 and k = 0, so m+n+k = y + min(x, z−y) = min(x+y, z).\n\nIn both cases, with M = max(y,z) and μ = min(y,z), we get m+n+k = min(M, x+μ). The final exponent is therefore F = x + M + μ − 2·min(M, x+μ) = |x + μ − M| = |x − |y − z||.\n\nSo the exponent of every prime in the answer depends only on which number is placed first. It depends on the other two only as an unordered pair. Hence permutations that differ only by swapping the last two numbers give the same answer. The 6 permutations therefore give at most 3 distinct answers, one for each choice of the first number.\n\nThree answers can occur. Take N1 = 2^3·3^2, N2 = 2^2·3^3, N3 = 2·3.\n\nFor the prime 2 the exponents are (3,2,1). Putting N1 first gives |3 − 1| = 2. Putting N2 first gives |2 − 2| = 0. Putting N3 first gives |1 − 1| = 0.\n\nFor the prime 3 the exponents are (2,3,1). Putting N1 first gives 0, putting N2 first gives 2, and putting N3 first gives 0.\n\nThe answers are 2^2 = 4 when N1 is first, 3^2 = 9 when N2 is first, and 1 when N3 is first. These are three distinct values, so the maximum is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are 3, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#3.3",
+      "solution": "Put a_i=2b_i-1 with b_i\\in\\{0,1\\}. Then \\sum_{i=3}^{2008} a_i2^i = \\sum b_i2^{i+1}-\\sum_{i=3}^{2008}2^i = \\sum b_i2^{i+1}-(2^{2009}-8). Setting this equal to 2008 gives \\sum b_i2^{i+1}=2^{2009}+2000. Divide by 16 (note 2000=16\\cdot125): \\sum_{i=3}^{2008} b_i2^{i-3}=2^{2005}+125. The left side is a number written in binary with digits b_3,\\dots,b_{2008} in positions 0,\\dots,2005. Since 125=1111101_2=2^0+2^2+2^3+2^4+2^5+2^6 and 2^{2005} is a higher power, the binary expansion of 2^{2005}+125 has ones exactly in positions 0,2,3,4,5,6,2005. Hence b_i=1 exactly for i=3,5,6,7,8,9,2008, and b_i=0 otherwise. Binary representation is unique, and every sign sequence corresponds to exactly one b-sequence, so the a_i are uniquely determined, which proves part 2. Check: the plus-set contributes 2^{2008}+8+32+64+128+256+512=2^{2008}+1000, so the sum is 2(2^{2008}+1000)-(2^{2009}-8)=2008.",
+      "answer": "a_3=a_5=a_6=a_7=a_8=a_9=a_{2008}=1, and a_i=-1 for all other i from 3 to 2008. This choice is unique.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference splits the indices into two groups: {3,5,6,7,8,9,2008} and {4,10,...,2007}. Listing two groups separately only makes sense if the second group takes the opposite value, so the second \"= 1\" is almost certainly a typo for -1. The student's answer has a_3, a_5–a_9 and a_2008 equal to 1, and a_4 and a_10 through a_2007 equal to -1, which is exactly that intended structure. The match depends on reading the reference's second group as -1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.1",
+      "solution": "Write the equation as m^2(m+1)=2^n+16. The left side is an integer, so n ≥ 0. Then the right side is at least 17. For m ≤ 2 we have m^2(m+1) ≤ 12 (and m^2(m+1) ≤ 0 for m ≤ −1), so there are no solutions. Hence m ≥ 3.\n\n**Case 1: m even.** Put m=2a. The equation becomes a^2(2a+1)−4 = 2^{n-2}.\n- If a is odd, the left side is odd, so it equals 1, giving a^2(2a+1)=5. This has no solution.\n- If a=2b, then 4b^3+b^2−1 = 2^{n-4}.\n  - If b is even, the left side is odd, so it equals 1, forcing b=0. This is impossible.\n  - If b is odd, then b^2 ≡ 1 (mod 8) and 4b^3 ≡ 4 (mod 8). So the left side is ≡ 4 (mod 8), hence equals 4. This gives 4b^3+b^2=5, so b=1, m=4, 2^n=64, n=6.\n\n**Case 2: m odd.** Then m+1 is even. Let k=v_2(m+1).\n- If k ≤ 3, then v_2(m^2(m+1)) = k < 4, so 2^n+16 has 2-adic valuation k. This forces 2^n = 2^k and m^2(m+1) = 16+2^k ≤ 24. That needs m ≤ 2, a contradiction.\n- If k ≥ 5, then m^2(m+1)/16 is even, so m^2(m+1)/16 − 1 = 2^{n-4} is odd and equals 1. This gives m^2(m+1)=32, which has no solution.\n- If k = 4, then m=16t−1 with t odd, and m^2 t = 1+2^j with j=n−4. The case j=0 would need m^2 t = 2, which is impossible, so j ≥ 1.\n  - If j is even, then 2^j+1 = x^2+1. Since m ≡ 3 (mod 4), m has a prime divisor p ≡ 3 (mod 4). That p would divide x^2+1, which is impossible.\n  - If j is odd, then 2^j+1 ≡ 3 or 4 (mod 5). On the other hand, m ≡ t−1 (mod 5), so m^2 t ≡ t(t−1)^2 (mod 5). For t ≡ 0,1,2,3,4 this is 0,0,2,2,1 respectively, never 3 or 4. This is a contradiction.\n\nSo the only solution is (m,n)=(4,6). Check: 64+16=80=64+16.",
+      "answer": "(m,n)=(4,6)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives m = 4 and n = 6, and the student's (m,n) = (4,6) states the same values for m and n, so the two answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.2",
+      "solution": "Write the numbers as 3k+1 with k=0,1,…,9. The sum of three of them is 3(k₁+k₂+k₃)+3, so we minimize the largest sum of three consecutive k-values around the circle.\n\nLower bound: delete the element k=0 from the circle. The other 9 elements split into three consecutive triples whose k-sums add up to 0+1+…+9 = 45. So one of these triples has k-sum at least 15. Hence the maximum k-triple sum is at least 15, and S ≥ 3·15+3 = 48.\n\nExample with maximum k-sum 15: the circle 0,9,5,1,8,4,3,7,2,6. Its ten triple sums, in order starting with (6,0,9), are 15, 14, 15, 14, 13, 15, 14, 12, 15, 8. The maximum is 15.\n\nIn the original numbers this circle is 1,28,16,4,25,13,10,22,7,19. Its largest triple sum is 48; for example 19+1+28 = 48.\n\nTherefore the minimum possible S is 48.",
+      "answer": "48",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 48, so they are identical."
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "Let a=x-y, b=y-z, c=z-x, so a+b+c=0 and a,b,c are nonzero. Then\n\n\\frac1{a^2}+\\frac1{b^2}+\\frac1{c^2}=\\left(\\frac1a+\\frac1b+\\frac1c\\right)^2-2\\cdot\\frac{a+b+c}{abc}=\\left(\\frac32\\right)^2-0=\\frac94.\n\nSo the expression can only equal 9/4.\n\nExistence: we need a+b+c=0 with ab+bc+ca=\\frac32 abc. Let p=ab+bc+ca and q=abc. Then a,b,c are the roots of t^3+pt-q=0, with q=2p/3. The discriminant is -4p^3-27q^2=-4p^2(p+3). It is positive for p<-3, giving three distinct real roots. These are nonzero because q\\ne0. Taking such a,b,c, we can choose x,y,z with x-y=a and y-z=b. Then z-x=c, and the given condition holds. Hence the value 9/4 is attained.",
+      "answer": "\\frac{9}{4}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers equal 9/4; the student's answer only omits the dollar signs around the LaTeX, which is a formatting difference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "Перше: п'ятицифрові числа зі строго зростаючими цифрами. Перша цифра не може бути 0, а при строгому зростанні 0 могла б стояти лише першою, тому всі цифри беремо з {1,…,9}. Кожна 5-елементна підмножина цифр однозначно визначає число, тому їх C(9,5)=126.\n\nДруге: цифри від 1 до 5 (перша цифра не 0, а при неспадному порядку 0 тоді не зустрічається взагалі), порядок неспадний. Таке число визначається мультимножиною з 5 елементів із 5 цифр {1,…,5}. Їх C(5+5-1,5)=C(9,5)=126.\n\nОтже, кількості рівні.",
+      "answer": "Таких чисел порівну: по 126 з кожного виду.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers conclude that the two kinds of numbers are equally many. The student also gives a count of 126 for each kind, which the reference does not state. I could not check 126 without the problem, but it is plausible (it equals C(9,4) = C(9,5)) and does not contradict the reference conclusion."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "Нехай AC = BM = b, CM = BH = x, і нехай φ = ∠AMB. Тоді sin∠AMC = sin φ.\n\n1) У прямокутному трикутнику BHM: BH = BM·sin φ, тобто x = b·sin φ.\n\n2) У трикутнику AMC за теоремою синусів: CM/sin30° = AC/sin∠AMC, тобто 2x = b/sin φ.\n\n3) З рівностей 1) і 2): 2b·sin²φ = b, тому sin²φ = 1/2. Отже, φ = 45° або φ = 135°.\n\n4) Якщо φ = 45°, то ∠AMC = 135° і ∠ACB = 180° − 30° − 135° = 15°.\n\n5) Якщо φ = 135°, то ∠AMC = 45° і ∠ACB = 180° − 30° − 45° = 105°.\n\n6) Обидва випадки реалізуються. Трикутник AMC будується за AC = b і кутами 30° та ∠AMC. Тоді CM = b·sin30°/sin φ = b/√2. Точку B беруть на продовженні CM за M з BM = b. Умови BM = AC, BH = CM і ∠MAC = 30° виконуються. Для випадку 15° перевірка: AM ≈ 0,366b за теоремою косинусів і за теоремою синусів.",
+      "answer": "$15^\\circ$ або $105^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer, 15° or 105°, is identical to the reference answer."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "Case n=0: 1+4^m=5^k. If m=0 then 5^k=2, which is impossible. So m≥1, and then k≥1 (k=0 would give 1+4^m=1). Taking mod 3 gives 2≡(-1)^k, so k is odd. Then 5^k-1=4(5^{k-1}+...+1), and the second factor is a sum of k odd terms, hence odd. So v_2(5^k-1)=2, which gives 2m=2, so m=1 and k=1. This is the solution (0,1,1).\n\nCase n≥1. Mod 3: 4^m≡1≡(-1)^k, so k=2j is even.\n\nIf m=0, then 3^n+1=5^k≡1 (mod 4), so 4 | 3^n, which is impossible. So m≥1.\n\nMod 4: 3^n≡5^k≡1, so n=2a is even.\n\nThen 4^m=(5^j-3^a)(5^j+3^a), so both factors are powers of 2: 2^s and 2^t with s<t. Their sum is 2^s+2^t=2·5^j, and 5^j is odd, so s=1. Hence 5^j-3^a=2 and 5^j+3^a=2^{2m-1}. Subtracting gives 2·3^a=2^{2m-1}-2, so 3^a=2^{2m-2}-1=(2^{m-1}-1)(2^{m-1}+1).\n\nm=1 would give 3^a=0, which is impossible, so m≥2. Both factors are powers of 3 differing by 2, so they are 1 and 3. Thus 2^{m-1}=2, so m=2, 3^a=3, a=1, n=2. Then 5^j=3+2=5, so j=1 and k=2. This is the solution (2,2,2), since 9+16=25.\n\nTherefore the only solutions are (0,1,1) and (2,2,2).",
+      "answer": "(n,m,k)=(0,1,1) and (2,2,2)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two triples, (0,1,1) and (2,2,2). The student only adds variable names (n,m,k), and the order of the solutions does not matter."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "Розглянемо остачі за модулем 10: 2008 ≡ 8, тому n+8n^2 ≡ 4 (mod 10). Перебір n mod 10 дає значення 0,9,4,5,2,5,4,9,0,7 для n=0,…,9. Отже, остача 4 виходить лише при n ≡ 2 або 6 (mod 10).\n\nТепер знайдемо останні дві цифри. Нехай n=10a+2. Тоді n^2 ≡ 40a+4 (mod 100), 8n^2 ≡ 20a+32, і n+8n^2 ≡ 30a+34 (mod 100). Цифра десятків дорівнює (3a+3) mod 10, а це набуває всіх значень від 0 до 9 при зміні a.\n\nНехай n=10a+6. Тоді n^2 ≡ 20a+36 (mod 100), 8n^2 ≡ 60a+88, і n+8n^2 ≡ 70a+94 (mod 100). Цифра десятків дорівнює (7a+9) mod 10, що теж набуває всіх значень.\n\nПриклади: n=2 дає 2+2008·4=8034, цифра десятків 3; n=12 дає 289164, цифра десятків 6. Тож за даною умовою цифра десятків однозначно не визначається.",
+      "answer": "Цифра десятків не визначається однозначно: може бути будь-якою цифрою від 0 до 9 (наприклад, 3 при n=2, 6 при n=12).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the single value 8. The student claims the tens digit is not uniquely determined and can be any digit from 0 to 9, which contradicts a unique answer of 8. The answers differ in meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "Усі кількості камінців у початкових купках діляться на 7: 42, 70, 105, 462, 2009 = 7·(6, 10, 15, 66, 287).\n\n1) Покажемо, що подільність усіх купок на 7 зберігається. Операції a,b → a,a+b та a,|a−b| дають купки, що діляться на 7, якщо a і b діляться на 7. Для третьої операції: якщо вибрано k ≤ 5 купок, кожна з яких кратна 7, то сума nk кратна 7. Оскільки 7 не ділить k (k ≤ 5), маємо 7 | n. Отже, усі купки завжди діляться на 7. Число 2008 не ділиться на 7 (2008 = 7·286 + 6), тому п'ять купок по 2008 камінців одержати не можна.\n\n2) Можна. Рахуватимемо в одиницях по 7 камінців. Початкові купки: 6, 10, 15, 66, 287.\n- З пари (6,10) беремо a=6, b=10 → (6,4). Потім з пари (4,6) беремо a=4, b=6 → (4,2).\n- Тепер купки 4, 2, 15, 66, 287. Беремо a=2, b=15 і сім разів замінюємо b на |a−b|, тобто 15 → 13 → … → 1. Отримали купки 4, 2, 1, 66, 287.\n- Маємо купку 1. З a=1 і будь-якою іншою купкою b операція (a, a+b) збільшує b на 1, а купка 1 лишається. Так збільшуємо, наприклад, купку 287 доти, доки сума всіх п'яти купок не стане 5·287 = 1435. Сума зараз 4+2+1+66+287 = 360, тож потрібно 1075 таких кроків.\n- Тепер вибираємо всі k=5 купок із сумою 1435 = 5·287 і за третьою операцією перетворюємо їх на 5 купок по n=287 (одиниць), тобто по 2009 камінців.",
+      "answer": "1) Ні, не можна. 2) Так, можна.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says part 1 is not possible (не можна) and part 2 is possible (можна). The student answers \"Ні, не можна\" for part 1 and \"Так, можна\" for part 2, which gives the same verdicts for both parts."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "Place D at the origin, A=(1,0), and B=(0,b) on the y-axis, since BD ⟂ AD. In right triangle ABD, ∠BAD=60°, so BD = AD·tan60° = √3, giving B=(0,√3).\n\nTake C on the same side of AD as B. Then ∠BDC = 135° − 90° = 45°, and ∠BCD = 60°, so ∠CBD = 75°.\n\nBy the law of sines in triangle BCD, DC = BD·sin75°/sin60° = 2sin75° = (√6+√2)/2.\n\nC lies on the ray from D at angle 135°, so C = DC·(−√2/2, √2/2) = (−(√3+1)/2, (√3+1)/2).\n\nTo find O, intersect AC with the y-axis (line BD). Parametrize AC as x = 1 + s(−(√3+3)/2), y = s(√3+1)/2. Setting x = 0 gives s = 2/(3+√3). Then y = (√3+1)/(3+√3) = (√3+1)/(√3(√3+1)) = 1/√3, so O=(0,1/√3).\n\nHence DO = 1/√3 and OB = √3 − 1/√3 = 2/√3, so DO:OB = 1:2.",
+      "answer": "1:2",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The ratio 1:2 is equivalent to the fraction 1/2 as a quotient (1 divided by 2 = 1/2). However, without the problem statement, a ratio 1:2 could be interpreted as the ratio of parts, and 1/2 as the ratio value; mathematically, the ratio 1:2 equals 1/2 in value, so they denote the same result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "Upper bound: each square has 4 columns, and each column is a 0/1 vector of length 4 (red/blue). There are only 2^4 = 16 such vectors. If Petro paints n squares, all 4n columns must be distinct, so 4n ≤ 16 and n ≤ 4.\n\nConstruction for n = 4: use squares A, Aᵀ, B, Bᵀ (Aᵀ is the transpose of A, so the rows of Aᵀ are the columns of A). Write 1 for red and 0 for blue.\n\nA has rows 0000, 1011, 1101, 1110. Its columns are 0111, 0011, 0101, 0110.\n\nB has rows 1111, 0001, 0010, 0100. Its columns are 1000, 1001, 1010, 1100.\n\nThe four vectors that are rows of A, the four that are columns of A, the four that are rows of B and the four that are columns of B are 16 different vectors. They are exactly all 16 vectors of length 4. The rows of the four squares A, Aᵀ, B, Bᵀ are the rows of A, columns of A, rows of B, columns of B. The columns of the four squares are the same four groups. So all 16 rows are distinct and all 16 columns are distinct.\n\nThus the maximum is 4.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 4, so they are identical."
+      }
+    }
+  ]
+}

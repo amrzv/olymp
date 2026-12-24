@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Seek $\\sqrt{11+6\\sqrt2}=a+b\\sqrt2$ with $a,b>0$. Squaring gives $a^2+2b^2+2ab\\sqrt2=11+6\\sqrt2$, so $ab=3$ and $a^2+2b^2=11$. The pair $a=3$, $b=1$ satisfies both ($9+2=11$), so $\\sqrt{11+6\\sqrt2}=3+\\sqrt2$. Similarly $11-6\\sqrt2=(3-\\sqrt2)^2$, and since $3>\\sqrt2$, $\\sqrt{11-6\\sqrt2}=3-\\sqrt2$. Therefore the sum is $(3+\\sqrt2)+(3-\\sqrt2)=6$.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the same value, 6, so they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "If $a=1$, both sides vanish, so the equation becomes $0=0$ and every integer $x$ is a solution; hence $a=1$ works. If $a\\neq 1$, the equation gives $x=\\frac{a+4}{a-1}=1+\\frac{5}{a-1}$. This is an integer exactly when $a-1$ divides $5$, i.e. $a-1\\in\\{\\pm1,\\pm5\\}$, so $a\\in\\{-4,0,2,6\\}$. Checking: $a=-4\\Rightarrow x=0$; $a=0\\Rightarrow x=-4$; $a=2\\Rightarrow x=6$; $a=6\\Rightarrow x=2$. Combining the cases gives $a\\in\\{-4,0,1,2,6\\}$.",
+      "answer": "$a\\in\\{-4,\\,0,\\,1,\\,2,\\,6\\}$ (for $a=1$ every integer $x$ is a solution; for $a=-4,0,2,6$ the solutions are $x=0,-4,6,2$ respectively)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer lists the parameter values -4, 0, 1, 2, 6. The student's answer gives the same set a ∈ {-4, 0, 1, 2, 6}, with the additional parenthetical explanations of solutions for each value, which are extra detail consistent with the set and do not contradict it."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "Add and subtract x^2: x^5+x+1 = x^5 - x^2 + x^2 + x + 1 = x^2(x^3-1) + (x^2+x+1). Since x^3-1=(x-1)(x^2+x+1), this gives x^5+x+1 = (x^2+x+1)(x^2(x-1)+1) = (x^2+x+1)(x^3-x^2+1). Check by expansion: (x^2+x+1)(x^3-x^2+1) = x^5-x^4+x^2+x^4-x^3+x+x^3-x^2+1 = x^5+x+1. Both factors are irreducible over the integers: x^2+x+1 has negative discriminant, and x^3-x^2+1 has no rational roots (its values at x=1 and x=-1 are 1 and -1), so it has no linear factor over Q.",
+      "answer": "x^5+x+1=(x^2+x+1)(x^3-x^2+1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Expanding the reference product (x^2+x+1)(x^3-x^2+1) gives x^5+x+1, so the student's equation x^5+x+1=(x^2+x+1)(x^3-x^2+1) is a true identity whose right-hand side is exactly the reference factorization. The student's answer states the same factorization, just written as an equation."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Let \\alpha = \\angle A = \\angle B, so \\angle C = \\gamma = 180^\\circ - 2\\alpha, and let AC = BC = b. Since CC_1 is the median to the base AB in an isosceles triangle, it is also the altitude, so in the right triangle AC C_1 we get CC_1 = b\\sin\\alpha. In triangle AA_1C, the angles are \\angle C = 180^\\circ-2\\alpha, \\angle A_1AC = \\alpha/2 (bisector), and \\angle AA_1C = 180^\\circ - (180^\\circ-2\\alpha) - \\alpha/2 = 3\\alpha/2. By the law of sines, AA_1 = \\dfrac{b\\sin 2\\alpha}{\\sin(3\\alpha/2)}. The condition AA_1 = 2CC_1 gives \\dfrac{b\\sin 2\\alpha}{\\sin(3\\alpha/2)} = 2b\\sin\\alpha, i.e. 2\\sin\\alpha\\cos\\alpha = 2\\sin\\alpha\\sin(3\\alpha/2). Since \\sin\\alpha\\ne 0, we get \\sin(3\\alpha/2)=\\cos\\alpha = \\sin(\\pi/2-\\alpha). Thus either 3\\alpha/2 = \\pi/2-\\alpha+2k\\pi, giving 5\\alpha/2 = \\pi/2+2k\\pi, so \\alpha = \\pi/5 (the only value in (0,\\pi/2)); or 3\\alpha/2 = \\pi/2+\\alpha+2k\\pi, giving \\alpha = \\pi+4k\\pi, which is impossible. Hence \\alpha = 36^\\circ and \\angle ACB = 180^\\circ - 72^\\circ = 108^\\circ. Check: \\cos 36^\\circ = \\sin 54^\\circ, which holds.",
+      "answer": "\\angle ACB = 108^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that angle ACB equals 108 degrees; the only difference is LaTeX formatting (spacing), which is ignored."
+      }
+    }
+  ]
+}

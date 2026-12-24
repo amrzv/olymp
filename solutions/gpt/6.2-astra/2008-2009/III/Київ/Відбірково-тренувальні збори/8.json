@@ -1,0 +1,135 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.1",
+      "solution": "Modulo \\(3\\), every fourth power is \\(0\\) or \\(1\\), so \\(3\\nmid a^4+1\\). If \\(13\\mid a^4+1\\), then \\(13\\nmid a\\), and cubing \\(a^4\\equiv-1\\pmod{13}\\) gives \\(a^{12}\\equiv-1\\pmod{13}\\). This contradicts Fermat’s little theorem, which gives \\(a^{12}\\equiv1\\pmod{13}\\). Thus \\(\\gcd(a^4+1,39)=1\\), so \\(39\\mid(a^4+1)(b^2-1)\\) forces \\(39\\mid b^2-1\\), contrary to the hypothesis.",
+      "answer": "No solutions.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says that no such pairs exist, so both answers describe an empty solution set."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.4",
+      "solution": "Сума двох різних натуральних чисел більша за \\(2\\), тому вона може бути простою лише тоді, коли доданки мають різну парність. Якщо серед шести чисел є \\(k\\) парних, то пар із доданками різної парності рівно \\(k(6-k)=9-(k-3)^2\\le 9\\). Отже, «Дехто» не міг отримати 10 простих сум.\n\nВізьмемо парні числа \\(2,8,14\\) і непарні \\(3,5,29\\). Додаючи кожне непарне число до трьох парних, дістанемо трійки \\((5,11,17)\\), \\((7,13,19)\\) і \\((31,37,43)\\). Усі дев’ять сум прості, тож «Хтоде» міг сказати правду.\n\nЯкщо замінити \\(29\\) на \\(21\\), то перші дві трійки не зміняться, а остання стане \\((23,29,35)\\). Тепер із дев’яти сум лише \\(35\\) складена, тож простих сум рівно вісім. Отже, «Будьде» також міг сказати правду.",
+      "answer": "«Хтоде» та «Будьде»",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student lists exactly the possible truth-tellers, «Хтоде» and «Будьде», excluding «Дехто» as the reference does."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.1",
+      "solution": "Fix the first number \\(a\\), and let \\(u,v\\) be the other two after division by their gcd. Then \\(\\gcd(u,v)=1\\). The next step divides \\(a\\) by \\(\\gcd(a,v)\\), which is coprime to \\(u\\), so the gcd used in the last step is still \\(\\gcd(a,u)\\). Thus the final product is \\(\\frac{auv}{\\gcd(a,v)^2\\gcd(a,u)^2}\\). This is symmetric in \\(u,v\\), so only the choice of the first number matters, giving at most three answers.\n\nThe bound is attained by \\(6,12,18\\). With \\(6\\) first, the other two reduce to \\(2,3\\), giving final product \\(1\\). With \\(12\\) first, they reduce to \\(1,3\\), giving \\(4\\); with \\(18\\) first, they reduce to \\(1,2\\), giving \\(9\\).",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers equal 3."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.3",
+      "solution": "Since \\((u-v)^2\\ge 0\\), we have \\(4uv\\le (u+v)^2=1\\), so \\(1-uv\\ge \\frac34\\). Therefore \\((1+u^2)(1+v^2)=(u+v)^2+(1-uv)^2\\ge 1+\\left(\\frac34\\right)^2=\\frac{25}{16}\\). Equality is attained at \\(u=v=\\frac12\\).",
+      "answer": "\\frac{25}{16}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the same fraction, 25/16."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.4",
+      "solution": "For $n=3$ there are no nonadjacent pairs. For $n\\ge 4$, let $P$ be the person whose name comes last alphabetically, and let $A,B$ be the neighbors of $P$. No wonderful pair contains $P$: both arcs from $P$ to any nonneighbor contain someone whose name precedes that of $P$. On the other hand, $A$ and $B$ are nonadjacent and form a wonderful pair, since the arc through $P$ has only $P$ in its interior.\n\nRemove $P$. Among the remaining people, only $A$ and $B$ become newly adjacent. Deleting $P$ does not change whether the interior names on an arc come after both endpoints, since the name of $P$ comes after every remaining name. Thus exactly one wonderful pair is lost, namely $\\{A,B\\}$. By induction from $n=3$, every arrangement has exactly $n-3$ wonderful pairs, so this is also the minimum.",
+      "answer": "n-3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both expressions equal n minus 3; the outer parentheses do not change the value."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.2",
+      "solution": "Let \\(b_n=a_na_{n+3}\\). The hypothesis gives \\(b_{n+2}=b_n\\), so \\(b_nb_{n+1}\\) is a constant \\(C\\). For the adjacent products \\(d_n=a_na_{n+1}\\), we therefore have\n\\[d_nd_{n+3}=b_nb_{n+1}=C=d_{n+3}d_{n+6}.\\]\nSince \\(d_{n+3}>0\\), cancellation gives \\(d_{n+6}=d_n\\). Thus the pair products in the required sum repeat in blocks of three, and the sum equals \\(850(d_1+d_3+d_5)\\). In particular, every such sum is divisible by \\(850\\).\n\nThe all-ones sequence gives the sum \\(850\\cdot3\\). The sequence obtained by repeating \\((1,1,1,2,2,2)\\) is also admissible, since \\(a_na_{n+3}=2\\) for every \\(n\\), and gives the sum \\(850(1+2+4)=850\\cdot7\\). Since \\(\\gcd(3,7)=1\\), the gcd of all the sums is exactly \\(850\\).",
+      "answer": "850",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are exactly 850."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.3",
+      "solution": "Let \\(P=\\{i:a_i=1\\}\\). Since \\(\\sum_{i=3}^{2008}2^i=2^{2009}-8\\), the required equality is equivalent to \\(2\\sum_{i\\in P}2^i-(2^{2009}-8)=2008\\), or \\[\\sum_{i\\in P}2^i=2^{2008}+1000=2^{2008}+2^9+2^8+2^7+2^6+2^5+2^3.\\] Thus taking \\(P=\\{3,5,6,7,8,9,2008\\}\\) gives a solution. By uniqueness of binary expansion, no other set of distinct powers of two has this sum, so every sign is uniquely determined.",
+      "answer": "\\[a_i=\\begin{cases}+1,&i\\in\\{3,5,6,7,8,9,2008\\},\\\\-1,&i=4\\text{ or }10\\le i\\le 2007.\\end{cases}\\]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference assigns +1 to a_4 and to every a_i with 10 ≤ i ≤ 2007, whereas the student assigns −1 to those terms."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.2",
+      "solution": "Since \\(2^n=m^3+m^2-16\\) is an integer, \\(n\\ge0\\). Also, \\(m^2(m+1)>0\\) implies \\(m\\ge1\\).\n\nFor \\(m\\equiv0,1,2,3,4,5,6\\pmod7\\), the respective residues of \\(m^3+m^2-16\\) are \\(5,0,3,6,1,1,5\\). Powers of \\(2\\) modulo \\(7\\) cycle through \\(1,2,4\\), so the only common residue is \\(1\\). Thus \\(3\\mid n\\) and \\(m\\equiv4\\) or \\(5\\pmod7\\), giving \\(m\\ge4\\).\n\nNow \\(2^n\\) is a perfect cube, and \\(m^3\\le 2^n=m^3+m^2-16<(m+1)^3\\). Hence \\(2^n=m^3\\), forcing \\(m^2=16\\) and \\(m=4\\). This gives \\(n=6\\), and indeed \\(4^3+4^2=80=2^6+16\\).",
+      "answer": "\\((m,n)=(4,6)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ordered pair (m,n) = (4,6) states that m = 4 and n = 6, exactly as in the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.3",
+      "solution": "Starting just after \\(1\\), split the other nine numbers clockwise into three consecutive triples. Each triple has sum at most \\(S\\), so \\(3S\\ge 4+7+\\cdots+28=144\\). Thus \\(S\\ge48\\).\n\nThis bound is attained by the cyclic order \\((1,10,25,13,7,22,19,4,16,28)\\). Its consecutive triple sums, starting with \\(1+10+25\\), are \\(36,48,45,42,48,45,39,48,45,39\\), whose maximum is \\(48\\).",
+      "answer": "48",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers equal 48."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.4",
+      "solution": "Take \\(P(x)=x^2+x+4\\). For every integer \\(n\\), the product \\(n(n+1)\\) is even and nonnegative, so \\(P(n)=n(n+1)+4\\) is even and at least \\(4\\), hence composite. Since \\(P\\) is monic, its only possible constant factors in \\(\\mathbb Z[x]\\) are \\(\\pm1\\). A factorization into two nonconstant factors would therefore have to be into two linear factors, but its discriminant is \\(1-16=-15<0\\), so it has no real root.",
+      "answer": "No.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "“Не обов’язково” means “not necessarily”: the claim may hold, but it need not. “No” is equivalent only if the question asks whether the claim must hold."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.1",
+      "solution": "The left-hand side is an integer, so every solution is an integer. Write \\(x=30q+r\\), where \\(q\\in\\mathbb Z\\) and \\(r\\in\\{0,\\ldots,29\\}\\). Since \\(30\\) is divisible by \\(2,3,5\\) and \\(15+10+6=31\\), the equation is equivalent to \\(31q+\\lfloor r/2\\rfloor+\\lfloor r/3\\rfloor+\\lfloor r/5\\rfloor=30q+r\\). Thus each remainder \\(r\\) determines exactly one integer \\(q=r-\\lfloor r/2\\rfloor-\\lfloor r/3\\rfloor-\\lfloor r/5\\rfloor\\). There is therefore exactly one solution in each of the \\(30\\) residue classes modulo \\(30\\).",
+      "answer": "30",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers equal 30."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.2",
+      "solution": "Start with \\(N_1=5\\). Suppose \\(N_k\\) is a \\(k\\)-digit number consisting only of odd digits and divisible by \\(5^k\\). Prepending an odd digit \\(d\\) gives \\(N_{k+1}=d10^k+N_k\\), so \\(N_{k+1}/5^k=2^k d+N_k/5^k\\). The digits \\(1,3,5,7,9\\) represent all residues modulo \\(5\\), and \\(2^k\\) is invertible modulo \\(5\\). Thus we can choose \\(d\\) to make this quotient divisible by \\(5\\), giving \\(5^{k+1}\\mid N_{k+1}\\). By induction, \\(N_{2009}\\) has the required properties.",
+      "answer": "Yes.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“Так, існує” means “Yes, it exists.” The student's “Yes” affirms the same existence claim."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.4",
+      "solution": "Since \\(AKLE\\) and \\(ABCE\\) are cyclic and \\(L\\) lies on \\(EC\\), both \\(\\angle AKL\\) and \\(\\angle ABC\\) are supplementary to \\(\\angle AEC\\). Thus \\(\\angle AKL=\\angle ABC\\). The order on \\(BD\\) is \\(B,K,L,D\\), so \\(\\angle CKB=\\angle AKL\\) by vertical angles. As \\(\\angle KCB=\\angle BCA\\) as well, \\(\\triangle CKB\\sim\\triangle CBA\\), giving \\(CK\\cdot CA=CB^2\\).\n\nBy the tangent–secant theorem for \\(\\Gamma\\), \\(CO^2=CK\\cdot CA=CB^2\\). Hence \\(CO=CB=7\\).",
+      "answer": "7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers equal 7."
+      }
+    }
+  ]
+}

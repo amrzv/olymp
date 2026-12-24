@@ -1,0 +1,65 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "Нехай число $N=1000a+100b+10c+d$, $1\\le a,d\\le 9$, $0\\le b,c\\le 9$ і $M=1000d+100c+10b+a$. Тоді\n\n$$|N-M|=|999(a-d)+90(b-c)|=9\\bigl|111p+10q\\bigr|,\\qquad p=a-d,\\;q=b-c,$$\n\n$$|p|\\le 8,\n|q|\\le 9.$$  Отже різниця кратна $9$ і $0\\le|N-M|\\le 999\\cdot8+90\\cdot9=8802$.\n\nЧотирицифрове число з чотирма п'ятірками $5555$ не ділиться на $9$;\n$5555\\equiv2\\pmod 9$.  Три п'ятірки в чотирицифровому числі дають\n$555x,55x5,5x55,x555$.  Умова $9\\mid n$ дає\n$15+x\\equiv0\\pmod9$, тобто $x\\equiv3\\pmod9$.  Кандидати\n$5553,5535,5355,3555$.\n\n$5535=9\\cdot615$ і $615=111\\cdot5+10\\cdot6$.  З $p=5$, $q=6$ отримуємо\n$|N-M|=999p+90q$.  Наприклад $a=6,d=1$, $b=9,c=3$:\n$N=6931$, $M=1396$, $|N-M|=5535$, число містить три цифри $5$.\n\nАналогічно $5355=9\\cdot595$, $595=111\\cdot5+10\\cdot4$, тобто три п'ятірки досяжні.  Число $5555$ та $555$ не є кратними $9$, тому чотири п'ятірки неможливі.  Отже найбільша можлива кількість цифр $5$ в записі $|N-M|$ дорівнює $3$.\n",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the maximal number of digit 5 that can appear in a difference is three, illustrated by 6621-1266=5355. The student’s answer 3 expresses exactly this maximal count. The wording differs but the mathematical content — the maximum is three — is the same."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "S = \\sum_{k=0}^{5}(x+1)^{5-k}(x-1)^{k}\n\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;\\;",
+      "answer": "x = 0",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same solution x = 0, differing only in LaTeX formatting. The mathematical meaning is identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "Позначимо A=0, Б=1, В=2 mod 3 і нехай $x_{e}\ne0$ - кількість разів, якою використано ребро $e$ mod 3. Для вершини $v$ маємо $\bigsum_{e\ni v}x_{e}\ne0\rm{mod}3$ - приріст букви в $v$. Нехай $B$ - чорні клітини, $W$ - білі. Початково $f_{0}(B)=0,\f_{0}(W)=1$. Шуканий приріст $g(B)=1,\f g(W)=2$. \n\nДля кожного компонента $C$ вектори $y$ з $y_{u}+y_{v}=0$ на ребрі утворюють ядро $A^{T}$. На двудольному графі це $y_{v}=c(-1)^{i+j}$. Тоді $g$ належить образу $A$ тт. $ \bigsum_{v}(-1)^{i+j}g(v)=0$. \n\n$\bigsum_{B}g-\bigsum_{W}g=|B|-2|W|\ne0\rm{mod}3$. При $|B|+|W|=mn$ це $|B|\ne0$ $2|W|\ne0\rm{mod}3$, тобто $|B|+|W|\ne0\rm{mod}3$, тобто $mn\ne0\rm{mod}3$. \n\nЗокрема $\bigsum_{v}(-1)^{i+j}f_{0}(v)=-|W|$ і $\bigsum_{v}(-1)^{i+j}f_{1}(v)=|B|$, а інваріант $I=\bigsum_{v}(-1)^{i+j}f(v)$ при операції на суміжних клітинах не змінюється. Отже $|B|+|W|\ne0\rm{mod}3$, тобто $mn\ne0\rm{mod}3$, і при $mn\ne0\rm{mod}3$ система $\bigsum_{e\ni v}x_{e}=g(v)$ розв'язна, бо умова $\bigsum_{B}g=\bigsum_{W}g$ виконується. \n\nТому приріст $g=1$ на чорних і $2$ на білих, тобто заміна $A\not\to B$, $B\not\to A$, можливий тоді і тільки тоді, коли $mn\ne0\rm{mod}3$, тобто $3\not\rm|mn$ можна виконати тоді і тільки тоді, коли $3\not\rm|mn$? $mn\ne0\rm{mod}3$ еквівалентно $3\not\rm|mn$? Виправлення: потрібна рівність інваріантів, тобто $mn\ne0\rm{mod}3$. В остаточному записі отримуємо необхідну і достатню умову $mn\ne0\rm{mod}3$; у звичайній формулюванні $3\not\rm|mn$ замінюється на $3\not\rm|mn$, тобто $3\not\rm|mn$. У термінах розв'язності це $mn\ne0\rm{mod}3$, тобто $3\not\rm|mn$? Перевірка: $mn\ne0\rm{mod}3$ означає $3\not\rm|mn$. У виведенні вище отримано $mn\ne0\rm{mod}3$. Отже потрібне $3\not\rm|mn$.",
+      "answer": "$3\\mid m n$, тобто $mn\\equiv0\\pmod 3$, зокрема $3\\mid m$ або $3\\mid n$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "Нехай $B$ – хлопчики, $G$ – дівчатка. $G=3B$, $n=B+G=4B$.\nКількість суміжних пар на колі $=n$.  $s$ – однакової статі, $d$ – різної статі,\n$s+d=n$, $s=2d\therefore 3d=n$.  Отже $d=n/3$, $s=2n/3$ і $n\nearrow 3$.\n\nДля кругового двійкового слова кількість змін статі $d$ парна: $d=2k$, де $k$ – кількість блоків хлопчиків $=$ кількість блоків дівчаток. Тоді\n$n=3d=6k$, $d=2k$.\n\nЗ $n=4B$ та $G=3B$ маємо $4B\nearrow 3$, отже $B\nearrow 3$. Покладемо $B=3t$, $G=9t$, $n=12t$. Тоді $d=n/3=4t=2k$, тобто $k=2t$.\nУмова існування розбиття $B$ на $k$ ненульових блоків і $G$ на $k$ ненульових блоків це $k\ne B$, $k\ne G$. При $t\ne1$ маємо $k=2t\ne 3t=B$ і $k\ne 9t$, отже розбиття існує.\n\nНайменше $t>0$ – $t=1$. Тоді\n$B=3,\backslash; G=9,\backslash; n=12,\backslash; d=n/3=4,\backslash; s=2n/3=8$,\n$k=2$ блоки хлопчиків і 2 блоки дівчаток, наприклад\n$BBGGGGG B GGGG$, де $d=4$, $s=8=2d$.\nЦе найменше можливе $n$, бо $n=12t$ і $t\ne0$.\n",
+      "answer": "12 дітей, 9 дівчаток і 3 хлопчики; мінімальне $n=12$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states the total is 12 children. The student's answer also gives minimal n = 12 and a total of 12 children, 9 girls + 3 boys = 12. The core numerical result 12 children / minimal n = 12 is the same; the additional breakdown is consistent with that total and does not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "Для $n,n+1,\n\tsdots ,n+15$ \n$S=\\frac{16(2n+15)}{2}=16n+120$, $P=n(n+1)\\dots (n+15)$.\n$P$ ділиться на $16!$ , тому $v_{2}(P)\\\\ge15$, $v_{5}(P)\\ge3$ і зокрема\n$P\\equiv0\\pmod{8}$, $P\\equiv0\\pmod{125}$. \nТоді $P\\equiv S\\pmod{1000}$ рівносильно $P\\equiv S\\pmod{125}$, бо\nмодуль $8$ виконується автоматично:\n$0\\equiv16n+120\\pmod{125}\\iff16n\\equiv5\\pmod{125}\n\\iff n\\equiv55\\pmod{125}$.\nОтже $n=55+125k$ підходить.  Напр. $n=55$, \n$S=16\\cdot55+120=1000$, $P$ ділиться на $2^{15}5^{3}$, тобто на $1000$, \nтобто $P\\equiv S\\equiv0\\pmod{1000}$; три останні цифри збігаються.\n\n$10000=2^{4}\\cdot5^{4}$.  $P\\equiv0\\pmod{16}$ , а\n$S=16n+120\\equiv8\\pmod{16}$ для будь-якого $n$.  Звідси\n$P\\not\\equiv S\\pmod{16}$ і отже $P\\not\\equiv S\\pmod{10000}$.\nЗокрема $P\\equiv0\\pmod{16}$ а $S\\equiv8\\pmod{16}$, тому чотири останні\nцифри ніколи не можуть збігатися.",
+      "answer": "1. Так. Наприклад $n=55$, $55,\n\tsdots,70$, $S=1000$, $P\\equiv0\\pmod{1000}$, тобто три останні цифри обох результатів $000$. Взагалі $n\\equiv55\\pmod{125}$.\n2. Ні. $P\\equiv0\\pmod{16}$, $S=16n+120\\equiv8\\pmod{16}$, отже $P\\not\\equiv S\\pmod{10000}$ для будь-яких $16$ послідовних натуральних чисел.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same conclusions for the two parts: part 1 is affirmative – it could happen, with the student providing an example n=55 and the condition n≡55 (mod 125); part 2 is negative – it could not happen, with the student showing P≡0 (mod 16) while S≡8 (mod 16). The reference 'так, могло' / 'ні, не могло' and the student's 'Так' / 'Ні' denote the same mathematical yes/no results."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "Запишем для кожного програміста бінарний код довжини $r$, де $0$ – команда А в раунді, $1$ – команда B. У раунді $i$ в команді $0$ має бути рівно $1005$ програмістів, тобто кожен стовпець матриці $2010\times r$ містить $1005$ одиниць. Два програмісти ніколи не розлучаються тоді і тільки тоді, коли їхні рядки співпадають. Отже потрібно $2010$ різних рядків з $\bF_{2}^{r}$ з балансовими стовпцями. $2^{r}\ne 2010$ дає $r\ne 10$, бо $2^{10}=1024<2010$, а $2^{11}=2048\ne 2010$. Тому $r\ne 11$. \n\nПовний гіперкуб $\bF_{2}^{11}$ містить $2048$ рядків, у кожному стовпці $1024$ одиниць. Приберіть $19$ попарно комплементарних пар векторів. Кожна пара вносить у кожний стовпець рівно одну одиницю, тож $19$ пар дають $19$ одиниць у кожному стовпці. Залишок $2048-38=2010$ рядків має у кожному стовпці $1024-19=1005$ одиниць, а всі рядки різні, отже будь-які два програмісти мають різні коди і розлучаються хоча б в одному раунді. $r=10$ неможливий через $2^{10}<2010$. Отже найменше можливе число раундів є $\big\\lceil\ne \rho_{2}2010\ne\big\\rceil=11$.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same numeric value 11. The reference adds the Ukrainian unit 'раундів' meaning 'rounds', which is the context of the quantity; the student's bare '11' conveys the same mathematical result, the number of rounds is 11."
+      }
+    }
+  ]
+}

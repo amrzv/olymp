@@ -1,0 +1,25 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#1",
+      "solution": "Let the brother's current age be B and the sister's current age be S. One year ago, B - 1 = 2(S - 1), so B = 2S - 1. In five years, (B + 5)/(S + 5) = 8/7, hence 7(B + 5) = 8(S + 5), which gives 7B - 8S = 5. Substituting B = 2S - 1: 7(2S - 1) - 8S = 5, so 14S - 7 - 8S = 5, 6S = 12, S = 2. Then B = 2S - 1 = 3. Check: in five years they will be 8 and 7, and a year ago they were 2 and 1, so the brother was twice as old.",
+      "answer": "Брату 3 роки, сестрі 2 роки",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the brother is 3 years old and the sister is 2 years old; only punctuation differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#4",
+      "solution": "Спочатку порахуємо кількість цифр до трьохзначних чисел. Однозначні числа дають 9 цифр, двозначні числа: 90 чисел по 2 цифри, тобто 180 цифр. Разом до 99 включно: 9 + 180 = 189 цифр.\n\nОтже, 2009-та цифра лежить у блоці трьохзначних чисел. Її номер у цьому блоці: 2009 - 189 = 1820.\n\nТрьохзначні числа починаються з 100. Знайдемо, яке число містить 1820-ту цифру: 1820 = 3·606 + 2, тобто це 607-ме трьохзначне число, і це його друга цифра. 607-ме число після 100 дорівнює 100 + 606 = 706. Друга цифра числа 706 — 0.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer explicitly states the digit is 0, and the student's answer 0 denotes the same value."
+      }
+    }
+  ]
+}

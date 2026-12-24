@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "Substituting A and B gives 4a-2b+c=1 and 4a+2b+c=9. Subtracting yields b=2, and then c=5-4a. The parabola has no common points with the x-axis, so the discriminant is negative: b^2-4ac=4-4a(5-4a)<0. This simplifies to 4a^2-5a+1<0, i.e. (4a-1)(a-1)<0, so 1/4<a<1. In particular a>0 and a≠0, so the curve is a genuine parabola lying above the axis, consistent with the given points having positive y. The vertex abscissa is x_0=-b/(2a)=-1/a. As a runs over (1/4,1), 1/a runs over (1,4), so x_0 runs over (-4,-1).",
+      "answer": "$x_0\\in(-4,-1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is the open interval (-4,-1). The student's answer says x_0 lies in (-4,-1), which is the same set of values. The difference is only notation: an interval versus a membership statement for a variable."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Нехай s=x+y, p=xy, a=x^2+y^2=s^2-2p, b=x^3+y^3=s^3-3sp=s(a-p), c=x^4+y^4=a^2-2p^2. Числа a,b,c раціональні. З c маємо, що q=p^2 раціональне.\n\nВипадок p=0. Тоді s^2=a, b=sa. Якщо a≠0, то s=b/a раціональне. Якщо a=0, то x=y=0 і s=0.\n\nВипадок p≠0. Маємо s^2=a+2p, тому b^2=s^2(a-p)^2=(a+2p)(a-p)^2=a^3-3aq+2pq, бо p^2=q. Отже, 2pq=b^2-a^3+3aq раціональне, а q≠0, тому p раціональне. Тоді s=b/(a-p), якщо a≠p, і s раціональне.\n\nЗалишається a=p. Тоді s^2=a+2p=3p, тому p>0. Дискримінант рівняння t^2-st+p=0 дорівнює s^2-4p=-p<0, тож x,y не дійсні. Це суперечить умові.\n\nОтже, в усіх можливих випадках x+y раціональне.",
+      "answer": "Так, обов’язково раціональне.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the number must necessarily be rational. \"Так, обов’язково раціональне\" (Yes, necessarily rational) means the same as \"Число обов’язково раціональне\" (The number is necessarily rational)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "Let n = 1005. Replace each card by its rank: Lesya's card of rank r (r = 1..n) has value 2r, and Andriy's card of rank k has value 2k−1. Andriy's card wins exactly when k > r. Lesya's arrangement is a cyclic shift: at position i (i = 0..n−1) her rank is r_i = ((i+s) mod n) + 1, where the shift s is unknown to Andriy.\n\nUpper bound. Fix Andriy's arrangement, with rank k_i at position i. As s runs over all n shifts, the rank opposite position i takes each value r = 1..n exactly once. So position i gives Andriy a point in exactly k_i − 1 of the n shifts. Summing over all shifts, the total number of points is Σ(k_i − 1) = n(n−1)/2. The average per shift is (n−1)/2 = 502, so some shift gives at most 502 points. Hence Andriy cannot guarantee more than 502.\n\nConstruction. Write a_i = k_i − 1 and b_i = r_i − 1, both in {0, …, n−1}. Let Andriy put a_i = (−i) mod n. Then a_i + b_i ≡ s (mod n), a constant t = s mod n. As i varies, b runs over all of 0..n−1 and a = (t − b) mod n. Andriy scores when a > b.\n- For b ≤ t, a = t − b, and a > b iff b < t/2. This gives ⌈t/2⌉ values of b.\n- For b > t, a = t + n − b, and a > b iff b < (t+n)/2. This gives ⌈(t+n)/2⌉ − 1 − t values of b.\n\nIf t is even, the total is t/2 + (n−1−t)/2 = (n−1)/2. If t is odd, the total is (t+1)/2 + (n−t)/2 − 1 = (n−1)/2. So every shift gives exactly (n−1)/2 = 502 points.\n\nTherefore Andriy can guarantee 502 points, and no more.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says Andriy can score 502 points, and the student's answer is 502. The numerical value is the same, so they are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "The domain is 0 ≤ x ≤ 2. On it, √x ∈ [0, √2] and √(2−x) ∈ [0, √2]. Both arguments lie in [0, π√2/4] ⊂ [0, π/2], since π√2/4 ≈ 1.11 < π/2.\n\nOn this interval sin is increasing and cos is decreasing. Hence sin(π√x/4) is strictly increasing in x. Also, as x grows, √(2−x) decreases, so its argument decreases and cos(π√(2−x)/4) increases. The left-hand side is therefore strictly increasing on [0, 2], so the equation has at most one root.\n\nCheck x = 1: sin(π/4) + cos(π/4) = √2/2 + √2/2 = √2. So x = 1 is a root, and by monotonicity it is the only one.",
+      "answer": "x=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state x=1; only the formatting differs (LaTeX versus plain text)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "Fix a prime p and let a_1 ≤ ... ≤ a_2010 be the exponents of p in the 2010 numbers. The condition says that for every k-subset, the sum of its exponents is at least the sum of the remaining exponents. It suffices to check the subset of the k smallest exponents, so we need a_1+...+a_k ≥ a_{k+1}+...+a_2010.\n\nLower bound. Suppose k ≤ 1005. Then 2010−k ≥ k, so the right-hand side contains the k largest exponents. Each of these is at least the corresponding one among the k smallest, so the right-hand side is at least a_1+...+a_k. Combined with the condition, equality holds. If k < 1005, this forces the extra 2010−2k exponents to be 0, so every exponent is 0. If k = 1005, equality forces a_i = a_{i+1005} for all i, and then, by applying the condition to other subsets, all exponents are equal. Either way, every prime has the same exponent in all the numbers (in fact 0 when k<1005). So all numbers are equal, contradicting that they are pairwise distinct. Hence k ≥ 1006.\n\nConstruction for k = 1006. Take the numbers 2^{N+i} for i = 1,...,2010, with N large. The sum of the 1006 smallest exponents is 1006N + (1+...+1006). The sum of the 1004 largest exponents is 1004N + (1007+...+2010). The first exceeds the second when 2N > (1007+...+2010) − (1+...+1006), which holds for large N. Any 1006-subset has exponent sum at least that of the 1006 smallest, and the remaining 1004 numbers have exponent sum at most that of the 1004 largest. So the product of any 1006 numbers is divisible by the product of the other 1004.\n\nThe smallest k is 1006.",
+      "answer": "1006",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is k=1006 and the student's answer is 1006. They state the same value, so they are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "Let d_i be the cyclic differences x_{i+1}-x_i (with x_{n+1}=x_1). They are nonzero integers with sum 0, so sum d_i^2 ≡ sum d_i ≡ 0 (mod 2), i.e. the expression is even.\n\nLower bound. Sort the values v_1<...<v_n. Each step between consecutive sorted values lies on a closed cycle, so it is crossed by at least two edges. Hence sum |d_i| ≥ 2(v_n-v_1) ≥ 2(n-1). By Cauchy–Schwarz, sum d_i^2 ≥ (sum|d_i|)^2/n ≥ 4(n-1)^2/n = 4n-8+4/n.\n\nFor n≥5 this is > 4n-8, so the integer sum is ≥ 4n-7. Since the sum is even, it is ≥ 4n-6.\nFor n=4 the bound gives ≥ 9, and by parity ≥ 10 = 4n-6. For n=3 the bound gives ≥ 5.33, so ≥ 6 = 4n-6. For n=2 the value is 2(x_1-x_2)^2 ≥ 2 = 4n-6.\n\nExample. Take 1,2,4,6,..., then come back through the remaining numbers in decreasing order (…,5,3) and return to 1. For n=6 this is 1,2,4,6,5,3. All differences are ±2 except two differences equal to ±1, giving 2·1+(n-2)·4 = 4n-6.\n\nSo the minimum is 4n-6 (for n≥2).",
+      "answer": "4n-6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer \"4n-6\" is identical to the reference answer $4n-6$; only the LaTeX formatting differs."
+      }
+    }
+  ]
+}

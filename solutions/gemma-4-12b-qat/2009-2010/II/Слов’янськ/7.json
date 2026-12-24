@@ -1,0 +1,35 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#1",
+      "solution": "Let $P_0$ be the price of the skis last winter. \nIn the summer, the price was reduced by 10%, which means the summer price $P_1$ was: \n$P_1 = P_0 - 0.10 P_0 = 0.90 P_0$.\nIn the winter, the price was increased by 10% relative to the summer price. The winter price $P_2$ was: \n$P_2 = P_1 + 0.10 P_1 = 1.10 P_1$.\nSubstituting $P_1 = 0.90 P_0$ into the equation for $P_2$, we get: \n$P_2 = 1.10 \times (0.90 P_0) = 0.99 P_0$.\nTo compare this winter's price ($P_2$) with last winter's price ($P_0$) in percentages, we calculate: \n$\frac{P_2}{P_0} \times 100% = \frac{0.99 P_0}{P_0} \times 100% = 99%$.\nThis means the price this winter is 99% of last winter's price, which can also be interpreted as a 1% decrease from the original price. In many contexts, the most direct comparison of the two values is the ratio expressed as a percentage.",
+      "answer": "99%",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states a change (a decrease of 1%), whereas the student's answer (99%) represents the final price relative to the original price. These are not mathematically equivalent values."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#4",
+      "solution": "To find all triples of prime numbers $(a, b, c)$ satisfying the equation $7a - bc = 105$, we first rewrite the equation as: \\begin{arae} 7a - 105 = bc \\end{arae} \\begin{arae} 7(a - 15) = bc \\end{arae}. Since $7$ is a prime number and $7$ divides the left side of the equation, it must divide the right side, $bc$. Given that $b$ and $c$ are prime numbers, this implies that either $b = 7$ or $c = 7$.\\n\\begin{enumerate} \n    \textbf{Case 1: $b = 7$.} \\begin{arae} 7(a - 15) = 7c \\end{arae} \\begin{arae} a - 15 = c \\end{arae} \\begin{arae} a = c + 15 \\end{arae} We seek prime numbers $a$ and $c$ such that $a = c + 15$. If $c = 2$, then $a = 2 + 15 = 17$, which is prime. For $c > 2$, $c$ must be an odd prime, so $a = c + 15$ would be even and greater than 2, making $a$ not prime. Thus, the only solution in this case is $(a, b, c) = (17, 7, 2)$.\\n    \textbf{Case 2: $c = 7$.} \\begin{arae} 7(a - 15) = 7b \\end{arae} \\begin{arae} a - 15 = b \\end{arae} \\begin{arae} a = b + 15 \\end{arae} Similarly, we seek prime numbers $a$ and $b$ such that $a = b + 15$. If $b = 2$, then $a = 2 + 15 = 17$, which is prime. For $b > 2$, $b$ is odd, so $a = b + 15$ is even and greater than 2, making $a$ not prime. Thus, the only solution in this case is $(a, b, c) = (17, 2, 7)$.\\n\n\n    \textbf{Case 3: $b = 7$ and $c = 7$.} \\begin{arae} 7(a - 15) = 49 \\end{arae} \\begin{arae} a - 15 = 7 \\end{arae} \\begin{arae} a = 22 \\end{arae} Since 22 is not prime, there is no solution in this case.\\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "answer": "(17, 7, 2), (17, 2, 7)",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer contains the same values as the reference answer. The difference is merely the punctuation used within the tuples (commas versus semicolons), which is a common notation variation and does not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#5",
+      "solution": "To find the smallest and largest possible sums of the digits of a six-digit number divisible by 8, we consider the conditions for divisibility by 8. A number is divisible by 8 if and only if the number formed by its last three digits is divisible by 8.\n\n1. **Minimum sum of digits:**\nLet the six-digit number be $N = d_5 d_4 d_3 d_2 d_1 d_0$, where $d_5 \neq 0$. The minimum sum of digits for any six-digit number is 1, which occurs for the number 100,000. We check if 100,000 is divisible by 8. Since $100,000 = 8 \times 12,500$, it is indeed divisible by 8. The sum of its digits is $1+0+0+0+0+0 = 1$. Thus, the minimum sum is 1.\n\n2. **Maximum sum of digits:**\nThe maximum possible sum of digits for a six-digit number is $9 \times 6 = 54$, which corresponds to the number 999,999. However, 999,999 is odd and thus not divisible by 8. We then check the sum 53, which requires the digits to be five 9's and one 8. The last three digits $d_2 d_1 d_0$ must be a multiple of 8. Using only the digits 9 and 8, the only possible multiple of 8 is 888. However, 888 requires three 8's, and we only have one. Thus, 53 is impossible.\nNext, we check the sum 52. The digits must be either {9, 9, 9, 9, 8, 8} or {9, 9, 9, 9, 9, 7}. \n- For {9, 9, 9, 9, 8, 8}, the last three digits must be a multiple of 8. If $d_0=8$, then $d_1$ can be 8 or 9. If $d_1=8$, then $d_2$ must be even (so $d_2=8$, requiring three 8's); if $d_1=9$, $100d_2+98$ must be divisible by 8, but $100d_2+98 \neq 8k$ for any digit $d_2$. \n- For {9, 9, 9, 9, 9, 7}, there are no even digits, so it cannot be divisible by 8.\nFinally, we check the sum 51. The digits could be {9, 9, 9, 8, 8, 8}. Using three 8's for the last three digits, we get 888, which is $8 \times 111$. The remaining three digits can all be 9's. Thus, the number 999,888 is divisible by 8 and its sum of digits is $9+9+9+8+8+8 = 51$.",
+      "answer": "1; 51",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is mathematically identical to the reference answer; the period at the end of the reference answer is punctuation and does not change the numerical values."
+      }
+    }
+  ]
+}

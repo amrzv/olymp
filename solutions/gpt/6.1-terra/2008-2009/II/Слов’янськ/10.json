@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.1-terra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#3",
+      "solution": "Для дійсних \\(x,y,z\\) маємо\n\\[(x-1)^2+(y-1)^2+(z-1)^2=(x^2+y^2+z^2)-2(x+y+z)+3=0.\\]\nУсі доданки невід’ємні, тому кожен із них дорівнює нулю. Отже, \\(x=y=z=1\\). Ця трійка задовольняє обидва рівняння.",
+      "answer": "\\((x,y,z)=(1,1,1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x = 1, y = 1, and z = 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#4",
+      "solution": "Оскільки \\(D=p^2-4q\\), маємо\n\\[P(x)+P(x+\\sqrt D)=2\\left(x+\\frac{p+\\sqrt D}{2}\\right)^2.\\]\nОтже, рівняння має єдиний корінь \\(x=-\\frac{p+\\sqrt D}{2}\\), який є двократним.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives a root depending on p and q, while the student gives the constant 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#5",
+      "solution": "Позначимо через \\(c_1<\\cdots<c_5\\) числа третього стовпчика, впорядковані за зростанням. У рядках із третіми числами \\(c_1,\\ldots,c_k\\) є по три числа, не більші за \\(c_k\\). Отже, \\(c_k\\ge 3k\\), тому сума чисел третього стовпчика не менша за \\(3(1+2+3+4+5)=45\\).\n\nЦя межа досягається, якщо для кожного \\(i=1,\\ldots,5\\) взяти рядок \\((3i-2,3i-1,3i,2i+14,2i+15)\\).",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 45."
+      }
+    }
+  ]
+}

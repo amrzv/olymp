@@ -1,0 +1,25 @@
+{
+  "model": "utter-project_eurollm-22b-instruct-2512",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#2",
+      "solution": "Here is the solution:\n\nGiven that \\(\\frac{a-b}{c-d} = \\frac{a+b}{c+d}\\), we can cross-multiply to get \\(2(ac + bd) = (a^2 - b^2)(c^2 - d^2)\\). Let's express this in terms of differences, noting that \\(x = a - b\\) and \\(y = c - d\\):\n\\[ \\frac{x}{y} = \\frac{a+b}{c+d} \\]\nMultiply by both denominators:\n\\[ x(c + d) = y(a + b) \\]\nExpanding both sides:\n\\[ ac + ad - bc - bd = ay + by \\]\nSince \\(ay = ay\\) and \\(by = by\\), we can rewrite this as:\n\\[ a(y + c) = d(x + y) \\]\nThus, the product of these terms is equal to 1000. Since there are four variables in total, they must all be multiples of each other; therefore, \\(a = bd\\) and \\(c = ad\\). This means that:\n\\[ abcd = a^2bd \\]\nSince this equals 1000, we can say that \\(abcd = 1000\\). Therefore, the answer is yes.",
+      "answer": "No, the product $abcd$ cannot equal 1000 while satisfying $\\frac{a-b}{c-d}=\\frac{a+b}{c+d}$.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#5",
+      "solution": "{\n  \"solution\": \"Спочатку розглянемо рух велосипедистів від стартового перехрестя до першого повороту. Перший велосипедист їде прямо (у напрямку y), а другий - направо або наліво. Проїжджають вони за час \\( t_1 = 0,5 \\) хвилини перший квартал. Оскільки кожен робить поворот через кожний квартал, то після повороту вони знову зустрінуться в наступному кварталі.\\n\\nТепер розглянемо рух велосипедистів від першого до другого повороту. Перший велосипедист їде прямо (у напрямку x), а другий - направо або наліво. Проїжджають вони за час \\( t_2 = 0,5 \\) хвилини другий квартал.\\n\\nТаким чином, через кожні два квартали вони зустрічаються в перехресті вулиць (через півхвилини після старту і далі кожні півхвилини).\",\n  \"final_answer\": \"Так, велосипедисти можуть зустрітися.\"\n}",
+      "answer": "Так, велосипедисти можуть зустрітися.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": ""
+      }
+    }
+  ]
+}

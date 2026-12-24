@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "The expression is defined for all real x except x=0. Let A=|(x-5)/x| and B=x^2-x-12=(x-4)(x+3). Then A\\ge0 on the domain, with A=0 precisely at x=5. The product AB\\le0 therefore holds if and only if B\\le0, or B>0 and A=0.\n\nThe quadratic inequality B\\le0 is equivalent to -3\\le x\\le4. Intersecting with the domain x\\neq0 yields the intervals [-3,0)\\cup(0,4]. The extra point where A=0 and B>0 is x=5. Hence the solution set is [-3,0)\\cup(0,4]\\cup{5}.",
+      "answer": "x\\in[-3,0)\\cup(0,4]\\cup\\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The two answers describe the same set. Semicolons vs commas in interval notation are equivalent conventions ([-3;0) is the same as [-3,0)), and the remaining union of intervals and the singleton {5} match."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "Let the roots of the quadratic equation \\(x^2-ax+(a-1)=0\\) be \\(r\\) and \\(s\\). By Vieta's formulas, \\(r+s=a\\) and \\(rs=a-1\\). The sum of the squares of the roots is\n\\[r^2+s^2=(r+s)^2-2rs=a^2-2(a-1)=a^2-2a+2.\\]\nThe discriminant of the given equation is\n\\[D=a^2-4(a-1)=(a-2)^2\\ge0\\]\nfor every real \\(a\\), so the roots are always real. The quadratic function \\(f(a)=a^2-2a+2=(a-1)^2+1\\) attains its global minimum at \\(a=1\\). Thus the sum of the squares of the roots is minimized when \\(a=1\\).",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference specifies the value of the unknown as a=1; the student reports that same value 1. These are equivalent presentations of the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "Let \\(n\\) be the number of books, so \\(1\\le n\\le 5000\\). The conditions are\n\\[n\\equiv 1\\pmod{5},\\qquad n\\equiv 1\\pmod{6},\\qquad n\\equiv 1\\pmod{7},\\qquad n\\equiv 0\\pmod{11}.\\]\nThus \\(n-1\\) is a common multiple of \\(5,6,7\\). Since these integers are pairwise coprime,\n\\[\\operatorname{lcm}(5,6,7)=210,\\]\nso \\(n=210k+1\\) for some integer \\(k\\ge 0\\). The remaining congruence becomes\n\\[210k+1\\equiv 0\\pmod{11}.\\]\nAs \\(210\\equiv 1\\pmod{11}\\) this simplifies to \\(k\\equiv -1\\pmod{11}\\), i.e., \\(k=11m+10\\). Substituting yields\n\\[n=2310m+2101.\\]\nThe inequality \\(n\\le 5000\\) forces \\(m=0\\) or \\(m=1\\), giving the two values \\(n=2101\\) and \\(n=4411\\). Both satisfy the original system, and no other positive solutions exist in the given range.",
+      "answer": "2101, 4411",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two values 2101 and 4411 (as alternative solutions). Language, the word for books, and list vs. 'or' formatting do not change the mathematical result."
+      }
+    }
+  ]
+}

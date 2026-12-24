@@ -1,0 +1,25 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#2",
+      "solution": "For the fractions to be defined we need $c\\ne d$ and $c\\ne -d$. Cross-multiplying gives $(a-b)(c+d)=(a+b)(c-d)$. Expanding both sides: $ac+ad-bc-bd=ac-ad+bc-bd$. Cancelling the common terms leaves $2ad=2bc$, so $ad=bc$.\n\nTherefore $abcd=(ad)\\cdot(bc)=(ad)^2$. Since $ad$ is an integer, the product $abcd$ must be a perfect square.\n\nHowever, $1000$ is not a perfect square, because $31^2=961<1000<1024=32^2$. Hence $abcd=1000$ is impossible.",
+      "answer": "No, $abcd$ cannot equal $1000$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer \"Ні\" means \"No\" in Ukrainian. The student also answers \"No\", adding only a restatement that abcd cannot equal 1000, which is consistent with a negative answer to a yes/no question."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#5",
+      "solution": "**Як розуміємо умову.** «За ним поїхав» означає, що другий стартує з того самого перехрестя слідом за першим, тобто його перший квартал лежить на тій самій вулиці.\n\nНехай сторона кварталу дорівнює 1, вулиці — прямі $x\\in\\mathbb Z$ та $y\\in\\mathbb Z$, старт у точці $(0,0)$, а перша вулиця — вісь $Ox$.\n\nНехай $f(z)$ — відстань від $z$ до найближчого парного числа. Відображення $(x,y)\\mapsto(f(x),f(y))$ «складає» все місто гармошкою в один квадрат $[0,1]^2$. Якщо велосипедисти перебувають в одній точці, то їхні образи теж збігаються.\n\n**Рух образу першого.** Оскільки на кожному перехресті він повертає, горизонтальні та вертикальні квартали чергуються. Після $2m$ кварталів кожна координата змінилася $m$ разів на $\\pm1$, тому $x\\equiv y\\equiv m \\pmod 2$. На $(2m+1)$-му кварталі змінюється лише $x$, на $(2m+2)$-му — лише $y$, причому значення $f$ від змінної координати рівномірно переходить з 0 в 1 або з 1 в 0. Тому, хоч би як він повертав, його образ обходить периметр квадрата зі швидкістю 1 в одному й тому самому порядку:\n$$(0,0)\\to(1,0)\\to(1,1)\\to(0,1)\\to(0,0)\\to\\dots$$\n\n**Висновок.** Образ першого в момент $t$ — це точка $g(t)$, де $g$ — рівномірний обхід периметра (довжини 4). Образ другого — точка $g\\left(t-\\tfrac12\\right)$ (у який бік уздовж $Ox$ він поїхав, неважливо, бо функція $f$ парна). Ці дві точки завжди розділені на периметрі шляхом довжини $\\tfrac12$, тому не збігаються. Отже, велосипедисти зустрітися не можуть. $\\blacksquare$\n\n**Зауваження.** Припущення про ту саму вулицю суттєве. Якби другий міг вирушити перпендикулярною вулицею, зустріч була б можливою: перший їде на схід, потім на північ, потім на захід, а другий — на північ, потім на схід. Через 2,25 хв після старту першого обидва опиняться в точці $(0{,}75;\\,1)$.",
+      "answer": "Ні, не можуть (за умови, що другий їде слідом за першим, тобто починає рух тією самою вулицею).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same verdict, \"No\" (they cannot). The student's parenthetical, that the second follows the first and starts along the same street, reads as a restatement of the assumed setup rather than a different result. Without the problem statement it cannot be checked whether this assumption narrows the claim, but the final answer agrees with the reference."
+      }
+    }
+  ]
+}

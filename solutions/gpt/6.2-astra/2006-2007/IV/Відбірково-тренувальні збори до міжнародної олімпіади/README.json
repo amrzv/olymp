@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Let \\(c=f(0)\\). Setting \\(x=0\\) gives the shift relation \\(f(y+c)=c f(y)+3-2c\\). Setting \\(y=0\\) and comparing the equations for \\(x\\) and \\(-x\\) gives\n\\[\n(x+c-2)f(x)=(c-2-x)f(-x).\n\\]\nThe shift relation at \\(y=0,-c\\) yields \\(f(c)=c^2-2c+3\\) and \\(c f(-c)=3(c-1)\\). The reflection relation at \\(x=c\\) gives \\(f(-c)=(1-c)f(c)\\). Combining these, we obtain\n\\[\n(c-1)(c^3-2c^2+3c+3)=0.\n\\]\nThe cubic has no rational root: by the rational root theorem its only candidates are \\(\\pm1,\\pm3\\), and none is a root. Thus \\(c=1\\).\n\nNow \\(f(x+1)=f(x)+1\\), and the reflection relation becomes \\((x-1)f(x)+(x+1)f(-x)=0\\). Replacing \\(x\\) by \\(x+1\\) and using the shift relation gives \\(x f(x)+(x+2)f(-x)=2\\). Subtracting the preceding identity yields \\(f(x)+f(-x)=2\\). The reflection relation then gives \\(f(x)-f(-x)=x(f(x)+f(-x))=2x\\), so \\(f(x)=x+1\\).\n\nConversely, for this function both sides of the original equation equal \\(x^2+xy+y+2\\), verifying the solution.",
+      "answer": "\\(f(x)=x+1\\quad(x\\in\\mathbb{Q})\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The formulas agree for rational x, but the student restricts x to the rationals while the reference states no such restriction."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Let $H$ be the orthocenter and $O$ the midpoint of $CH$. The reflection $H'$ of $H$ across $BC$ lies on $AA_3$ and satisfies $\\angle BH'C=\\angle BHC=180^\\circ-\\angle BAC$, so it is the circumcircle point $A_1$. Likewise, $B_1$ is the reflection of $H$ across $CA$. Thus $A_3$ and $B_3$ are the midpoints of $HA_1$ and $HB_1$, respectively.\n\nThrough $H$ draw the parallel to $CA$ meeting $BC$ at $X$, and the parallel to $BC$ meeting $CA$ at $Y$. Since $CXHY$ is a parallelogram, $O$ is also the midpoint of $XY$. Parallel projection onto $BC$ along $CA$ sends $H,A_1$ to $X,A_2$ and fixes their midpoint $A_3$, so $A_3$ bisects $XA_2$. Similarly, $B_3$ bisects $YB_2$. Hence $O,A_3,M,B_3$ are the consecutive side midpoints of quadrilateral $YXA_2B_2$ and form a parallelogram.\n\nNow $\\angle CA_3H=\\angle CB_3H=90^\\circ$, so $A_3,B_3$ lie on the circle with diameter $CH$ and center $O$. By opposite angles of the parallelogram and the inscribed angle theorem, $\\angle B_3MA_3=\\angle B_3OA_3=2\\angle B_3CA_3=2\\gamma$, with $2\\gamma<180^\\circ$.",
+      "answer": "2\\gamma",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers mean twice γ. The dollar signs only delimit the reference's math notation."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "It is necessary and sufficient that every residue modulo \\(p\\) be a sum of two cubes: once \\(n\\equiv x^3+y^3\\pmod p\\), we can take \\(z=(n-x^3-y^3)/p\\).\n\nIf \\(3\\nmid p-1\\), cubing permutes \\(\\mathbb F_p^\\times\\), so every residue is already a cube. For \\(p=7\\), the cubes are \\(0,\\pm1\\), and no two of them sum to \\(3\\) modulo \\(7\\).\n\nIt remains to consider \\(p=6m+1\\) with \\(m\\ge2\\). Let \\(H\\) be the subgroup of nonzero cubes in \\(\\mathbb F_p\\); by cyclicity, it consists of the \\(2m\\)-th roots of unity. Suppose some \\(a\\ne0\\) is not a sum of two cubes. Then no element of \\(aH\\) is such a sum, since dividing a representation by a nonzero cube would give one for \\(a\\).\n\nThe identity \\((1+u)^3+(1-u)^3=2+6u^2\\) now shows that \\((t-2)/6\\) is a nonsquare for every \\(t\\in aH\\). By Euler's criterion, every such \\(t\\) is a root of \\(F(T)=(T-2)^{3m}+6^{3m}\\). Since the elements of \\(aH\\) are precisely the \\(2m\\) roots of \\(T^{2m}-a^{2m}\\), we have \\(F(T)=(T^{2m}-a^{2m})Q(T)\\) with \\(\\deg Q=m\\).\n\nAs \\(m<m+1<2m\\), the coefficient of \\(T^{m+1}\\) in this product is zero. But in \\(F(T)\\) it is \\(\\binom{3m}{m+1}(-2)^{2m-1}\\ne0\\) modulo \\(p\\), since \\(3m<p\\). This contradiction proves that no residue is missed.",
+      "answer": "All primes except \\(7\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify all prime numbers except 7."
+      }
+    }
+  ]
+}

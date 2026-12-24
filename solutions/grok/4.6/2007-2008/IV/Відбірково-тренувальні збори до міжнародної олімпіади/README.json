@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "The digits appearing in the sequence must form a non-decreasing subsequence (values from \\{0,\\dots,9\\}) and the letters must form a non-decreasing subsequence (33 letters). Identical symbols are forbidden at distances 1 and 2, so every run of consecutive digits is a strictly increasing block of distinct values, and likewise for letters. Consequently there are at most 9 increases among the digits, which implies that a letter may be repeated at most 9 times in total (each repetition of a letter requires a digit-run of length at least 2, and each such run consumes at least one digit increase). Thus at most 42 letter occurrences are possible. Each extra occurrence of a digit requires a letter-run of length at least 2, so at most 21 extra digit occurrences can be supported by 42 letters. The resulting length is therefore at most\n\\[10+21+33+9=73.\\]\n\nThe bound is realized by the following explicit interleaving. There are 22 digit-runs (13 of length 1 and the 9 successive transitions \\((0\\,1)\\), \\((1\\,2)\\), \\dots, \\((8\\,9)\\)) beginning and ending with a singleton, and 21 letter-runs of length exactly 2. The 9 transitions occupy the 9 letter-repetition slots; the remaining 11 internal digit-runs are singletons and produce the 11 letter-increases that, together with the 21 internal letter-increases, cover all 33 letters. All identical pairs then sit at distance exactly 3, the digit subsequence is non-decreasing, and the letter subsequence is non-decreasing.\n\nUsing fewer than 10 digits or fewer than 33 letters strictly decreases the number of available increases and therefore cannot produce a longer sequence.",
+      "answer": "73",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 73."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "The function \\(f(x)=2x\\) satisfies the equation, since both sides equal \\(2x+4y\\).\n\nTo show it is the only solution, set \\(g(x)=f(x)-x\\). The given equation is equivalent to\n\\[f(z+g(y))=f(z)+f(y)\\qquad\\text{for all }z>y>0.\\]\n(The original equation is recovered on substituting \\(z=x+y\\).) In particular, \\(g\\) is injective (if \\(g(y_1)=g(y_2)\\) then the displayed identity forces \\(y_1=y_2\\)) and never zero (if \\(g(y)=0\\) then \\(g(z)=g(z)+y\\)). Moreover \\(g\\) cannot be negative everywhere: otherwise, for any fixed \\(z\\) one could choose \\(y\\in(-g(z),z)\\) and obtain a positive right-hand side equal to a negative left-hand side. Thus there exists \\(y_0\\) with \\(g(y_0)>0\\), so the image of \\(g\\) contains the nonempty open interval \\(J=(g(y_0),f(y_0))\\).\n\nFor every \\(\\delta\\in J\\) the increment of \\(f\\) over the length \\(\\delta\\) is therefore independent of the starting point, provided the starting point is larger than \\(g^{-1}(\\delta)\\). Combined with the original equation this forces \\(f\\) to be of the form \\(f(x)=2x\\) on a ray \\((W,\\infty)\\). Substituting an arbitrary \\(y>0\\) and a sufficiently large \\(x\\) into the original equation then yields \\(f(y)=2y\\).\n\n(The same identities also show that \\(f\\) itself is injective, so there are no further solutions that fail to be injective.)",
+      "answer": "f(x)=2x",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same function f(x)=2x; differences are only in LaTeX/plain formatting."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#8",
+      "solution": "The functions under consideration are non-decreasing. Indeed, the given inequality and the fact that the range of \\(f\\) is contained in \\(\\mathbb{N}\\) immediately yield \\(f(m+n)\\ge f(m)\\) for all \\(m,n\\in\\mathbb{N}\\).\n\nNext, \\(f(1)=1\\). If instead \\(f(1)\\ge 2\\), then\n\\[f(2)\\ge f(1)+f(f(1))-1\\ge 2+f(2)-1,\\]\nwhich is impossible.\n\nMoreover, \\(f(n)\\le n+1\\) for every \\(n\\). To see this, first note that \\(f(2)\\le 3\\): the assumption \\(f(2)\\ge 4\\) forces \\(f\\) to be constant on the interval from 3 to \\(f(2)\\), and substituting into the inequality for the pair \\((2,2)\\) then produces a contradiction. If \\(f(2)\\ge 2\\) and some later value satisfied \\(f(n)\\ge n+2\\), the pair \\((2,n)\\) would likewise yield an immediate numerical contradiction at the argument \\(n+2\\). The remaining case \\(f(2)=1\\) is handled by a similar (but slightly longer) closing-the-interval argument, beginning with the verification that \\(f(3)\\le 4\\) and then proceeding by minimality.\n\nConsequently every admissible value of \\(f(2008)\\) lies in \\(\\{1,2,\\dots,2009\\}\\).\n\nEach of these integers is realized by an explicit example. For each \\(1\\le k\\le 2008\\) the function\n\\[f(x)=\\max(x-(2008-k),1)\\]\nis readily checked to satisfy the functional inequality, and it takes the value \\(k\\) at 2008. For the remaining value 2009 the function\n\\[f(x)=2\\bigl\\lfloor x/2\\bigr\\rfloor+1\\]\nworks (the inequality reduces to an elementary comparison of parities) and satisfies \\(f(2008)=2009\\).\n\nThus the possible values are precisely the integers from 1 to 2009.",
+      "answer": "1,2,\\dots,2009",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same list of consecutive integers from 1 through 2009; differences are only spacing, commas, and LaTeX versus Unicode ellipsis."
+      }
+    }
+  ]
+}
