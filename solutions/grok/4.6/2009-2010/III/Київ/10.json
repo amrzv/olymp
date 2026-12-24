@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "Нехай чотирицифрове число має вигляд $N=1000a+100b+10c+d$, де $a,d\\in\\{1,\\dots,9\\}$ і $b,c\\in\\{0,\\dots,9\\}$. Тоді обернене число $M=1000d+100c+10b+a$ також чотирицифрове, і\n\\[\n|N-M|=9\\bigl|111(a-d)+10(b-c)\\bigr|.\n\\]\nПозначимо $k=a-d$ і $m=b-c$. Тоді $k\\in\\{-8,\\dots,8\\}$, $m\\in\\{-9,\\dots,9\\}$ і\n\\[\n|N-M|=9p,\\qquad p=\\bigl|111k+10m\\bigr|\\le978.\n\\]\nОтже $|N-M|\\le8802$ (не більше ніж чотири цифри).\n\nЧисло з чотирма цифрами 5 єдине — $5555$, яке не ділиться на $9$. Тому чотири цифри 5 неможливі.\n\nЧисла з рівно трьома цифрами 5, що діляться на $9$, мають вигляд $x555$, $5x55$, $55x5$ або $555x$, де $x\\ne5$. Сума цифр такого числа дорівнює $15+x$, отже $x\\equiv3\\pmod9$. Єдине допустиме значення — $x=3$, тобто кандидати $3555$, $5355$, $5535$, $5553$.\n\nДля $5355$ маємо $p=595=111\\cdot5+10\\cdot4$, тобто $k=5$, $m=4$. Такі $k$ і $m$ реалізуються (наприклад, $N=6401$, $M=1046$). Число $5355$ містить три цифри 5. Аналогічно реалізується $5535$.\n\nОтже найбільша можлива кількість цифр 5 дорівнює 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the maximum is three digits 5 (with an example). The student's answer is the number 3, which denotes the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "Let \\(a=x+1\\) and \\(b=x-1\\). The left-hand side is the sum \\(a^5+a^4b+a^3b^2+a^2b^3+ab^4+b^5\\). This identity holds:\n\\[\na^5+a^4b+\\dots+b^5=(a+b)(a^2+ab+b^2)(a^2-ab+b^2).\n\\]\nSubstituting the expressions for \\(a\\) and \\(b\\) yields\n\\[\na+b=2x,\\qquad a^2+ab+b^2=3x^2+1,\\qquad a^2-ab+b^2=x^2+3.\n\\]\nHence the equation becomes\n\\[\n2x(3x^2+1)(x^2+3)=0.\n\\]\nThe quadratic factors \\(3x^2+1\\) and \\(x^2+3\\) are positive for every real \\(x\\), so the only real root is \\(x=0\\). Direct substitution confirms that \\(x=0\\) satisfies the original equation.",
+      "answer": "x=0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x equals 0; they differ only in LaTeX/formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "Нумеруємо літери як $A\\equiv 0$, $B\\equiv 1$, $C\\equiv 2\\pmod{3}$. Кожна операція додає $1$ (mod $3$) до двох сусідніх клітинок. Початкове шахове розфарбування: нехай клітинки кольору «чорний» мають $A$, клітинки кольору «білий» мають $B$. Цільова конфігурація вимагає додати $1$ до кожної чорної клітинки і $2$ до кожної білої.\n\nНехай $x_e\\in\\mathbb{Z}/3\\mathbb{Z}$ — кількість операцій на ребрі $e$ ґратки (mod $3$). Тоді для кожного вершини $v$ сума $x_e$ по інцидентних ребрах має дорівнювати потрібному приросту. Матриця інцидентності (неорієнтована) ґратки $m\\times n$ (зв’язний двочастковий граф) має образ рівно гіперплощину\n\\[\n\\sum_{\\text{чорні}}r_v=\\sum_{\\text{білі}}r_v\\pmod{3}.\n\\]\nПідстановка потрібних приростів дає умову $|B|\\equiv 2|W|\\pmod{3}$. Оскільки $|B|+|W|=mn$, це еквівалентно $mn\\equiv 0\\pmod{3}$.\n\nЗа наявності розв’язку над $\\mathbb{F}_3$ його можна підняти до невід’ємних цілих (додаючи кратні $3$ до кожної змінної). Отже, потрібна конфігурація досяжна тоді і тільки тоді, коли $3$ ділить $mn$, тобто коли $3\\mid m$ або $3\\mid n$. (Випадок $1\\times 1$ виключено автоматично, бо $1\\not\\equiv 0\\pmod{3}$ і ребер немає.)",
+      "answer": "коли $3\\mid m$ або $3\\mid n$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference $mn\\vdots 3$ means 3 divides $mn$. For integers this is equivalent (3 prime) to $3\\mid m$ or $3\\mid n$, which is what the student wrote (Ukrainian “коли” = “when”)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "Let \\(G\\) be the number of girls and \\(B\\) the number of boys. Then \\(B=G/3\\), so \\(G=3B\\) and the total number of children is \\(N=4B\\). Thus \\(N\\) is a multiple of 4 and both \\(B\\) and \\(G\\) are positive integers.\n\nThere are exactly \\(N\\) adjacent pairs around the circular table. Let \\(S\\) be the number of same-gender pairs and \\(D\\) the number of mixed-gender pairs. The given condition is \\(S=2D\\). Combined with \\(S+D=N\\) this yields \\(D=N/3\\) and \\(S=2N/3\\), so \\(N\\) is a multiple of 3. Together with the earlier condition we obtain that \\(N\\) is a multiple of 12.\n\nIn a circular arrangement the mixed pairs occur at the boundaries of gender blocks, so \\(D\\) is even: if there are exactly \\(k\\ge 1\\) blocks of boys (and therefore also \\(k\\) blocks of girls), then \\(D=2k\\). Hence \\(k=N/6\\). Substituting \\(N=4B\\) shows that \\(B\\) must be a multiple of 3, say \\(B=3m\\) with \\(m\\ge 1\\). Then\n\\[N=12m,\\qquad G=9m,\\qquad k=2m.\\]\nThe \\(2m\\) boy-blocks contain altogether \\(3m\\) boys and the \\(2m\\) girl-blocks contain altogether \\(9m\\) girls. Both collections of block sizes are therefore realizable (each block has size at least 1). Alternating the boy-blocks with the girl-blocks around the table produces a valid seating.\n\nThe smallest positive integer of this form is obtained at \\(m=1\\), giving \\(N=12\\) (with, for example, boy-block sizes 1 and 2 and girl-block sizes 4 and 5). Direct verification confirms \\(D=4\\) and \\(S=8\\). No smaller positive integer satisfies the necessary divisibility conditions, so 12 is minimal.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states the quantity 12 children; the student reports the same numerical value 12. The extra noun is a language/unit label that does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "Н\\u0435\\u0445\\u0430\\u0439 \\u0447\\u0438\\u0441\\u043b\\u0430 \\u2014 \\u0446\\u0435 \\(n, n+1, \\dots, n+15\\) \\u0434\\u043b\\u044f \\u043d\\u0430\\u0442\\u0443\\u0440\\u0430\\u043b\\u044c\\u043d\\u043e\\u0433\\u043e \\(n \\ge 1\\). \\u0421\\u0443\\u043c\\u0430 \\(S = 16n + 120\\), \\u0434\\u043e\\u0431\\u0443\\u0442\\u043e\\u043a \\(P = n(n+1)\\cdots(n+15)\\).\n\n\\u0417\\u0430\\u0432\\u0436\\u0434\\u0438 \\u0441\\u0435\\u0440\\u0435\\u0434 16 \\u043f\\u043e\\u0441\\u043b\\u0456\\u0434\\u043e\\u0432\\u043d\\u0438\\u0445 \\u0447\\u0438\\u0441\\u0435\\u043b \\u0454 \\u0449\\u043e\\u043d\\u0430\\u0439\\u043c\\u0435\\u043d\\u0448\\u0435 \\u0442\\u0440\\u0438 \\u043a\\u0440\\u0430\\u0442\\u043d\\u0456 5, \\u0442\\u043e\\u043c\\u0443 \\(v_5(P) \\ge 3\\). \\u041a\\u0440\\u0456\\u043c \\u0442\\u043e\\u0433\\u043e, \\(v_2(P) \\ge v_2(16!) = 15\\). \\u041e\\u0442\\u0436\\u0435 \\(P \\equiv 0 \\pmod{1000}\\) \\u0437\\u0430\\u0432\\u0436\\u0434\\u0438.\n\n\\u0420\\u0456\\u0432\\u043d\\u044f\\u043d\\u043d\\u044f \\(S \\equiv 0 \\pmod{1000}\\) \\u0440\\u0456\\u0432\\u043d\\u043e\\u0441\\u0438\\u043b\\u044c\\u043d\\u0435 \\(2n + 15 \\equiv 0 \\pmod{125}\\), \\u0437\\u0432\\u0456\\u0434\\u043a\\u0438 \\(n \\equiv 55 \\pmod{125}\\). \\u0414\\u043b\\u044f \\u0442\\u0430\\u043a\\u0438\\u0445 \\(n\\) (\\u043d\\u0430\\u043f\\u0440\\u0438\\u043a\\u043b\\u0430\\u0434, \\(n=55\\)) \\u043c\\u0430\\u0454\\u043c\\u043e \\(S \\equiv P \\equiv 0 \\pmod{1000}\\), \\u0442\\u043e\\u043c\\u0443 \\u0442\\u0440\\u0438 \\u043e\\u0441\\u0442\\u0430\\u043d\\u043d\\u0456 \\u0446\\u0438\\u0444\\u0440\\u0438 \\u0441\\u043f\\u0456\\u0432\\u043f\\u0430\\u0434\\u0430\\u044e\\u0442\\u044c.\n\n\\u0414\\u0430\\u043b\\u0456 \\u0437\\u0430\\u0443\\u0432\\u0436\\u0434\\u0438 \\(S \\equiv 8 \\pmod{16}\\) (\\u043e\\u0441\\u043a\\u0456\\u043b\\u044c\\u043a\\u0438 \\(S = 16n + 120\\) \\u0456 \\(120 \\equiv 8 \\pmod{16}\\)), \\u0442\\u043e\\u0434\\u0456 \\u044f\\u043a \\(P \\equiv 0 \\pmod{16}\\). \\u041e\\u0442\\u0436\\u0435 \\(P \\not\\equiv S \\pmod{16}\\). \\u041e\\u0441\\u043a\\u0456\\u043b\\u044c\\u043a\\u0438 \\(10000\\) \\u0434\\u0456\\u043b\\u0438\\u0442\\u044c\\u0441\\u044f \\u043d\\u0430 16, \\u0446\\u0435 \\u043d\\u0435\\u043c\\u043e\\u0436\\u043b\\u0438\\u0432\\u043e \\u0456 \\(P \\equiv S \\pmod{10000}\\). \\u0427\\u043e\\u0442\\u0438\\u0440\\u0438 \\u043e\\u0441\\u0442\\u0430\\u043d\\u043d\\u0456 \\u0446\\u0438\\u0444\\u0440\\u0438 \\u043d\\u0456\\u043a\\u043e\\u043b\\u0438 \\u043d\\u0435 \\u0441\\u043f\\u0456\\u0432\\u043f\\u0430\\u0434\\u0430\\u044e\\u0442\\u044c.",
+      "answer": "1. \\u0442\\u0430\\u043a; 2. \\u043d\\u0456",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same yes/no verdicts for the two parts. The student's \"так\" / \"ні\" match the reference \"так, могло\" / \"ні, не могло\"; the extra words only restate could/could-not and do not change the result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "Кожному програмісту зіставимо двійковий вектор довжини \\(k\\), \\(i\\)-та координата якого вказує команду в \\(i\\)-му раунді. Рівність розмірів команд означає, що в кожній координаті рівно \\(1005\\) нулів і \\(1005\\) одиниць. Два програмісти опиняються в різних командах хоча б раз тоді і тільки тоді, коли їхні вектори різні. Отже, потрібно \\(2010\\) попарно різних векторів.\n\nОскільки \\(2^{10}=1024<2010\\le2048=2^{11}\\), маємо \\(k\\ge11\\). Для \\(k=11\\) існує \\(2048\\) усіх можливих векторів, серед яких у кожній координаті рівно \\(1024\\) нулів і \\(1024\\) одиниць. Видалимо \\(38=19\\) пар взаємно доповняльних векторів (довжина непарна, тому жоден вектор не дорівнює своєму доповненню). У кожній координаті серед видалених векторів рівно \\(19\\) нулів і \\(19\\) одиниць, тому серед решти \\(2010\\) векторів у кожній координаті рівно \\(1005\\) нулів і \\(1005\\) одиниць. Таким чином, \\(k=11\\) досягається і є мінімальним.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same numerical result of 11; the Ukrainian word for rounds is a language/unit label that does not change the mathematical meaning."
+      }
+    }
+  ]
+}

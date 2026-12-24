@@ -1,0 +1,35 @@
+{
+  "model": "utter-project_eurollm-22b-instruct-2512",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "",
+      "answer": "$k \\in \\{-3,\\ -2\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "Для розв'язання нерівності потрібно визначити області, де рівняння набуває значень більше або дорівнює нулю. Спочатку обчислимо значення коренів квадратного кореня та множника: \n\n1) Корені рівняння x^2 - x = 0: r_1 = \\frac{1 + \\sqrt{5}}{2}, r_2 = \\frac{1 - \\sqrt{5}}{2}. Побудуємо графік функції f(x) = (x^2 - x - 2)\\sqrt{x^2-x} і знайдемо області, де вона набуває значення більше або дорівнює нулю.\n\n2) Область визначення: \\sqrt{x^2-x} існує лише для x\\in(-1, r_2] \\cup [r_1, +\\infty). Таким чином, шукану нерівність потрібно розв'язувати в цих межах.",
+      "answer": "Значення змінної x повинні належати множині: (-1; r_{1}] \\cup [r_{2}; +\\infty) де r_{1} = \\frac{1 - \\sqrt{5}}{2}, r_{2} = \\frac{1 + \\sqrt{5}}{2}.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "{\n  \"solution\": \"Для розв'язання системи рівнянь спочатку використаємо другий рівняння, щоб знайти зв'язок між x, y та z. З другого рівняння матимемо\\n\\n\\\\begin{equation}\\nx^2 + y^2 + z^2 = 3 \\\\implies (x+y+z)^2 = x^2 + y^2 + z^2 + 2(xy + yz + zx)\\n\\\\end{equation}\\nПідставляємо з першого рівняння значення суми\\n\\\\begin{equation}\\n9 = 3 + 2(xy + yz + zx) \\\\implies xy + yz + zx = 1.5\\n\\\\end{equation}\\nТепер маємо систему трьох рівнянь з трьома невідомими:\\n\\\\begin{cases}\\nx + y + z = 3 \\\\\\nxy + yz + zx = 1.5 \\\\\\n(x-y)^2 + (y-z)^2 + (z-x)^2 = 6 - 2(xy + yz + zx)\\n\\\\end{cases}\\nЗ останнього рівняння матимемо\\n\\\\begin{equation}\\n(x-y)^2 + (y-z)^2 + (z-x)^2 = 1.5 \\\\implies x^2 - 2xy + y^2 + y^2 - 2yz + z^2 + z^2 - 2zx + x^2 = 1.5\\n\\\\end{equation}\\nСпрощуючи отримаємо\\n\\\\begin{equation}\\n3(x-y)^2 + (x-z)(y+z) + 3(x-z)^2 = 0 \\\\implies y = z\\n\\\\end{equation}\\nТоді з першого рівняння матимемо\\n\\\\begin{equation}\\nx + 2y = 3 \\\\implies x = \\frac{1}{4}(5 - \\sqrt{6})\\n\\\\end{equation}\\nОтже, єдине рішення системи: \\(\\\\{x = \\frac{1}{4}(5 - \\\\sqrt{6}), y = z = \\frac{1}{2}(3 + \\\\sqrt{6})\\\\}\\)\",\n  \"final_answer\": \"$\\\\left\\\\{\\\\left(\\\\frac{5-\\\\sqrt{6}}{4},\\\\, \\\\frac{3+\\\\sqrt{6}}{2}\\\\right),\\\\ (0,\\\\, 1.5)\\\\right\\\\}$\"\n}",
+      "answer": "The correct solution to the system of equations is:  \n\\[ \\left( x, y, z \\right) = \\left( \\frac{3}{4}, \\frac{9}{8}, -\\frac{3}{8} \\right) \\]  \nHowever, due to a mistake in the previous derivation (specifically, incorrect handling of the sum and product relationships), an invalid solution was proposed. The correct answer should be:  \n\\[ \\boxed{\\left( \\frac{3}{4}, \\frac{9}{8}, -\\frac{3}{8} \\right)} \\]",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": ""
+      }
+    }
+  ]
+}

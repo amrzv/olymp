@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.1",
+      "solution": "Let n=2010, and index seats so that i+1 is to the right of seat i. Write r_i for the number of red cards at seat i, and define p_i=1 if r_i=2 and q_i=1 if r_i=0 (otherwise each is 0). Since there are n red cards among n players, the numbers of double-red and empty seats are equal.\n\nIn one round, seat i receives from i+1, so r_i'=r_i-1_{r_i>0}+1_{r_{i+1}>0}=1+p_i-q_{i+1}. Consequently, p_i'=p_i(1-q_{i+1}) and q_i'=q_{i+1}(1-p_i). Thus an empty seat moves one step left each round, while a double-red seat stays put; when the moving empty seat reaches a double-red seat, both imbalances disappear. No imbalances are created.\n\nIf any empty and double-red seats remained after n-1 rounds, take a pair that survived. The empty seat has moved left at every round, and within n-1 steps must reach the fixed seat of that double-red player, since the two began at distinct seats. They would then disappear, a contradiction. Equal numbers of the two types therefore imply that no imbalances remain after at most n-1 rounds.\n\nThis bound is attained by placing one empty player immediately left of one double-red player and giving every other player one red and one white card. The empty seat moves left around the table and reaches the double-red seat only after n-1 rounds. Hence the maximum is n-1=2009 rounds.",
+      "answer": "2009 rounds",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the count 2009; “rounds” merely specifies what is being counted."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.3",
+      "solution": "Let \\(P(x,y)\\) denote the given equation. Taking \\(x=0\\), if \\(c=f(0)\\ne0\\), then \\(f(yc)=c\\) for every \\(y\\), so \\(f\\) is constant, which contradicts the equation. Hence \\(f(0)=0\\). Taking \\(y=0\\) and \\(y=-x\\) gives\n\\[\nf(xf(x))=x^2,\\qquad f(-xf(x))=-x^2. \\tag{1}\n\\]\nThus \\(f(t)=0\\) implies \\(t=0\\), and (1) also shows that \\(f\\) is surjective.\n\nReplacing \\(y\\) by \\(t-x\\) in \\(P(x,y)\\) gives\n\\[\nf(xf(t))=f((t-x)f(x))+x^2. \\tag{2}\n\\]\nIf \\(f(u)=f(v)\\), comparison of (2) for \\(t=u,v\\) gives \\(f((u-x)f(x))=f((v-x)f(x))\\) for every \\(x\\ne0\\). If \\(u\\ne v\\), then \\(u\\ne0\\); setting \\(x=u\\) gives \\(f((v-u)f(u))=f(0)=0\\), although its argument is nonzero. This contradiction proves injectivity. Comparing the first identity of (1) at \\(x\\) and \\(-x\\), injectivity now yields \\(xf(x)=(-x)f(-x)\\), so \\(f\\) is odd. Consequently \\(f\\) is bijective and \\(f(a)\\ne0\\) for \\(a\\ne0\\).\n\nFix \\(a\\ne0\\), and put \\(k(a)=f(a)/a\\). Applying the equation with \\((x,y)=(a,t/f(a))\\) and \\((-a,t/f(a))\\), using oddness, gives\n\\[\nf\\left(a f\\left(a+\\frac{t}{f(a)}\\right)\\right)=f(t)+a^2,\n\\qquad\nf\\left(a f\\left(\\frac{t}{f(a)}-a\\right)\\right)=f(t)-a^2.\n\\]\nBy injectivity, composing the inner expressions in these two identities shows\n\\[\na f\\left(a+\\frac{a f(t/f(a)-a)}{f(a)}\\right)=t.\n\\]\nSet \\(t=f(a)(u+a)\\) and divide by \\(a\\). We obtain, for every \\(u\\),\n\\[\nf\\left(a+\\frac{f(u)}{k(a)}\\right)=k(a)(a+u). \\tag{3}\n\\]\nTaking \\(u=a\\) gives \\(f(2a)=2f(a)\\), hence \\(k(2a)=k(a)\\).\n\nFor arbitrary \\(a\\ne0,u\\), choose \\(v\\) with \\(f(v)=f(a)+f(u)\\), possible by surjectivity. Using (3) first with base \\(a\\) and parameter \\(v\\), and then with base \\(2a\\) and parameter \\(u\\), gives\n\\[\nf\\left(2a+\\frac{f(u)}{k(a)}\\right)=k(a)(a+v)=k(a)(2a+u).\n\\]\nThus \\(v=a+u\\), so \\(f(a+u)=f(a)+f(u)\\). This also holds for \\(a=0\\); therefore \\(f\\) is additive.\n\nDefine \\(H(x,y)=f(xf(y))\\). Additivity and the original equation imply \\(H(x,y)=H(y,x)\\). Also \\(H\\) is additive in each variable and, by (1), \\(H(x,x)=x^2\\). Hence\n\\[\n(x+y)^2=H(x+y,x+y)=x^2+2H(x,y)+y^2,\n\\]\nso \\(H(x,y)=xy\\). In particular, with \\(c=f(1)\\ne0\\), \\(f(xc)=x\\) for every \\(x\\), and therefore \\(f(t)=t/c\\). Since \\(c=f(1)=1/c\\), we have \\(c=\\pm1\\), giving \\(f(t)=t\\) or \\(f(t)=-t\\). Both functions satisfy the equation.",
+      "answer": "\\(f(x)=x\\) for all \\(x\\in\\mathbb R\\), or \\(f(x)=-x\\) for all \\(x\\in\\mathbb R\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference lists the two functions, and the student's “or” expresses the same alternatives: the identity function or its negative."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.1",
+      "solution": "Позначимо через \\(a=BC\\), а через \\(B,C\\) — кути трикутника при вершинах \\(B,C\\). Із теореми синусів та формули площі маємо\n\\[\n\\frac{AB+AC}{a}=\\frac{\\sin B+\\sin C}{\\sin A},\\qquad \\frac{h}{a}=\\frac{\\sin B\\sin C}{\\sin A}.\n\\]\nТому нерівність рівносильна\n\\[\n\\frac{\\sin B+\\sin C}{\\sin A}\\ge \\cos A+2\\sin B\\sin C.\n\\]\nНехай \\(t=\\sin\\frac A2\\), \\(u=\\frac{B-C}{2}\\), \\(v=\\cos u\\). Оскільки \\(|u|<\\frac{B+C}{2}=\\frac{\\pi-A}{2}\\), маємо \\(t<v\\le 1\\). Крім того,\n\\[\n\\frac{\\sin B+\\sin C}{\\sin A}=\\frac vt,\n\\qquad 2\\sin B\\sin C=\\cos 2u+\\cos A.\n\\]\nОтже, треба довести \\(v\\ge t(2v^2+1-4t^2)\\), тобто \\(F_t(v)\\ge0\\), де\n\\[\nF_t(x)=x-t(2x^2+1-4t^2).\n\\]\nФункція \\(F_t\\) строго увігнута, тому на \\([t,1]\\) її значення не менші за значення лінійної хорди між кінцями відрізка. При цьому\n\\[\nF_t(t)=2t^3>0,\\qquad F_t(1)=4t^3-3t+1=(t+1)(2t-1)^2\\ge0.\n\\]\nЗвідси \\(F_t(v)\\ge0\\), що й доводить нерівність.\n\nОскільки \\(v>t\\), строгість увігнутості дає \\(F_t(v)>0\\) при \\(v<1\\). Рівність можлива лише при \\(v=1\\) і \\(F_t(1)=0\\), тобто при \\(u=0\\) та \\(t=\\frac12\\). Це означає, що \\(B=C\\) і \\(A=\\frac\\pi3\\), отже трикутник рівносторонній. У рівносторонньому трикутнику рівність справді виконується.",
+      "answer": "Рівність має місце тоді й лише тоді, коли трикутник \\(ABC\\) рівносторонній.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both identify an equilateral triangle as the equality case; the student's “if and only if” makes the condition explicit."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.2",
+      "solution": "Для будь-якої перестановки \\(\\sigma\\) простих чисел визначимо \\(\\varphi(1)=1\\) і, якщо \\(n=\\prod_p p^{e_p}\\), покладемо \\(\\varphi(n)=\\prod_p \\sigma(p)^{e_p}\\). Єдиність розкладу на прості множники показує, що \\(\\varphi\\) є бієкцією натуральних чисел і \\(\\varphi(xy)=\\varphi(x)\\varphi(y)\\). Тому послідовність \\(a_n=\\varphi(n)\\) є послідовною: з \\(a_n<a_m\\) випливає \\(a_{kn}=\\varphi(k)\\varphi(n)<\\varphi(k)\\varphi(m)=a_{km}\\).\n\n1. Візьмемо \\(\\sigma\\), що міняє місцями прості числа 2 і 3 та фіксує решту. Тоді \\(a_2=3\\), тож послідовність відмінна від \\(a_n=n\\).\n\n2. Занумеруємо всі прості числа як \\(p_j\\), \\(j\\in\\mathbb Z\\), і задамо \\(\\sigma(p_j)=p_{j+1}\\). Якщо \\(\\varphi(n)=n\\), то порівняння показників простих множників дає \\(v_{\\sigma(p)}(n)=v_p(n)\\) для кожного простого \\(p\\). Якби деякий \\(v_p(n)>0\\), то всі прості числа в нескінченній орбіті \\(p,\\sigma(p),\\sigma^2(p),\\ldots\\) ділили б \\(n\\), що неможливо. Отже, єдине нерухоме число \\(\\varphi\\) — це 1; таким чином, \\(a_n\\ne n\\) для кожного \\(n\\ge2\\).\n\n3. Нехай \\(a_t=1\\). Якщо \\(t>1\\), то через різність усіх членів \\(a_1>1=a_t\\). За умовою, взявши \\(k=t\\), \\(n=t\\), \\(m=1\\), дістаємо \\(a_{t^2}<a_t=1\\), що неможливо. Тому завжди \\(a_1=1\\), і послідовності з \\(a_n\\ne n\\) для всіх \\(n\\ge1\\) не існує.",
+      "answer": "1) Так; 2) Так; 3) Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The answers for items 2 and 3 agree, but the student also gives an answer for item 1, which is not part of the reference answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.3",
+      "solution": "Cinderella can maintain this invariant at the start of every round: after a cyclic relabeling, the bucket amounts are (u,v,w,0,0), where 0 ≤ u,v,w ≤ 1 and u+w ≤ 1. It holds initially. Suppose the stepmother adds amounts a₀,…,a₄, with each aᵢ ≥ 0 and their sum 1, and let yᵢ=xᵢ+aᵢ be the amounts afterward. Since each aᵢ ≤ 1, no yᵢ exceeds 2. Also, the invariant gives a total of at most 2 liters before the addition, so the total afterward is at most 3.\n\nCall a bucket large if its amount yᵢ is greater than 1. At most two buckets can be large. Moreover, two nonadjacent buckets cannot both be large: in the current state, the amounts in any nonadjacent pair sum to at most 1, so making both amounts exceed 1 would require adding more than 1 liter to that pair. Thus, if there are two large buckets, they are adjacent. Cinderella empties them; the total in the other three is less than 1, so the invariant holds again.\n\nIf there is exactly one large bucket i, the two edges incident to i leave outer endpoint pairs that partition the other four vertices. The total water in those other four buckets is less than 2, so at least one of these pairs has sum at most 1. Cinderella empties the corresponding edge. All surviving buckets have at most 1 liter, and their outer endpoints sum to at most 1.\n\nFinally, suppose there are no large buckets. In the labeling above, if both y₀+y₃>1 and y₂+y₄>1, then a₀+a₃>1−u and a₂+a₄>1−w. These involve disjoint additions, so their sum would be greater than 2−u−w ≥ 1, impossible. Hence at least one of y₀+y₃ and y₂+y₄ is at most 1. Cinderella empties buckets 1 and 2 in the first case, or 0 and 1 in the second; the surviving triple has the required outer-endpoint sum.\n\nThus Cinderella can preserve the invariant forever, and no bucket ever exceeds 2 liters. The stepmother cannot achieve her goal.",
+      "answer": "No.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give a negative response; “Ні, не зможе” means “No, [they] won’t be able.”"
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#4.3",
+      "solution": "Suppose some fixed n has the stated property. Choose rational numbers r_k = floor(10^k√2)/10^k, so r_k → √2 and the sequence is bounded. For each k, write r_k = b_k + Σ_{i=1}^n 1/a_{i,k}. Since |1/a_{i,k}| ≤ 1, the integers b_k are bounded; hence, on an infinite subsequence, b_k is constant. Passing to further subsequences for the finitely many coordinates, each a_{i,k} is either constant, say A_i, or satisfies |a_{i,k}| → ∞. Thus each 1/a_{i,k} tends to either 1/A_i or 0. Taking limits in the representations makes √2 a finite sum of rational numbers, which is impossible. Therefore no fixed n works.",
+      "answer": "No such natural number n exists.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the requested object does not exist; the student specifies it as a natural number n."
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/8.md#1",
+      "solution": "З першого рівняння $\\sqrt{x^{2}+y}=1-|y+3|\\ge 0$, звідки $|y+3|\\le 1$, тобто $-4\\le y\\le -2$. З другого $\\sqrt{x^{2}+y-1}=1-|x+3|\\ge 0$, звідки $|x+3|\\le 1$, тобто $-4\\le x\\le -2$. Область визначення дає $x^{2}+y\\ge 1$ і $x^{2}+y-1\\ge 0$, отже $\\sqrt{x^{2}+y}\\ge 1$. Тоді з першого\n\n$$\\sqrt{x^{2}+y}=1-|y+3|\\le 1, $$ \nтому $\\sqrt{x^{2}+y}=1$ і $1-|y+3|=1$. Звідси\n\n$$|y+3|=0\\quad\\Longrightarrow\\quad y=-3,$$ \n$$\\sqrt{x^{2}+y}=1\\quad\\Longrightarrow\\quad x^{2}-3=1\\quad\\Longrightarrow\\quad x^{2}=4.$$\n\nПідставимо $y=-3$ у друге рівняння:\n\n$$\\sqrt{x^{2}-4}+|x+3|=1.$$\n\nПри $x^{2}=4$ маємо $\\sqrt{x^{2}-4}=0$, отже $|x+3|=1$, тобто $x+3=\\pm1$. З $x^{2}=4$ отримуємо $x=\\pm2$, а умова $|x+3|=1$ разом з $-4\\le x\\le -2$ дає $x=-2$.\n\nПеревірка: $\\sqrt{(-2)^{2}-3}+|{-3}+3|=1+0=1$, $\\sqrt{(-2)^{2}-3-1}+|{-2}+3|=0+1=1$. Рішення єдине.",
+      "answer": "$x=-2,\\;y=-3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference ordered pair (-2, -3) denotes the same point/solution as x = -2 and y = -3. Both specify the first component -2 and the second component -3, so the mathematical content is identical."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#2",
+      "solution": "Нехай клітки нумеруються $(r,c)$, $1\\le r,c\\le 8$, і тура починається в $(1,1)$.\nПісля першого вертикального ходу тура в $(r,1)$ і після другого горизонтального\nв $(r,c)$, $r>1,c>1$, зайняті клітки це весь стовпець $1$, рядок $r$ і\nстовпець $c$ до поточної клітки. Зокрема перший гравець може почати з\n$(8,1)$. Нехай після ходу другого гравця тура в $(r,c)$ з $c>1$.\nПерший гравець робить вертикальний хід у протилежний край стовпця $c$, тобто\nв $(1,c)$, якщо $r>1$, і в $(8,c)$, якщо $r<8$. Цей хід завжди можливий, бо\nстовпець $c$ містить лише клітку $(r,c)$, зайняту до нього, а рядок $r$\nмістить лише зайняті клітки до $c$.\nПісля цього рядок $1$ містить зайняті клітки $(1,1)$ і $(1,c)$, а стовпець\n$c$ містить зайняті клітки $(1,c)$ і $(r,c)$. Другий гравець може рухатись\nтільки в рядку $1$ до стовпця $k\\ne c$, $k>1$, і не може перетнути\n$(1,1)$. Отже $k$ лежить або ліворуч від $c$, або праворуч від $c$, і в\nобох випадках стовпець $k$ або вільний повністю, або містить тільки\nклітку $(8,k)$ з попереднього ходу. Перший гравець знову йде в протилежний\nкрай цього стовпця. Таким чином після кожного повного раунду зайняті клітки\nутворюють два перпендикулярні «зубці», причому вільна частина дошки\nзалишається з’єднаною і містить принаймні один повний стовпець для\nвертикального ходу першого гравця. Коли другий гравець врешті-решт опиняється\nв рядку, який вже містить два зайняті клітки, що блокують весь рядок, він\nне має ходу, тоді як перший гравець завжди має відповідний вертикальний хід.\nДля $8\\times8$ достатньо першого ходу $(1,1)\\to(8,1)$; далі описане\n«дзеркальне» переміщення в протилежний край поточного стовпця/рядка\nзабезпечує перемогу. Зокрема перший вертикальний гравець завжди робить\nостанній хід, тобто виграє.\n",
+      "answer": "Виграє перший гравець, той що ходить вертикально. Достатньо першого ходу $(1,1)\\to(8,1)$ і далі завжди ходити в протилежний край поточного стовпця, що гарантує можливість ходу і змушує другого гравця застрягти.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Обидві відповіді стверджують, що перемагає/виграє перший гравець. Студент додає опис виграшної стратегії та уточнення про вертикальні ходи, але основний математичний результат — перемога першого гравця — збігається з еталонною відповіддю."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#4",
+      "solution": "Put $a=\tau(m),\\;b=\tau(n+15),\\;c=\tau\\bigl(n^{2}+3n\\bigr)$.  Then\n$a^{2}+b^{2}+1=3c^{2}$ and $c$ is odd iff $n(n+3)$ is a square.\n\n$n(n+3)=t^{2}$ gives $(2n+3)^{2}-4t^{2}=9$, i.e. $(2n+3-2t)(2n+3+2t)=9$.  Hence $2n+3=5$ or $3$, so $n=1$ or $n=0$.  For $n>1$ the number $n(n+3)$ is not a square, hence $c=\tau\bigl(n(n+3)\bigr)$ is even.\n\nIf $c$ is even, $c^{2}\bmod 4=0$ and $3c^{2}\bmod4=0$, whence\n$a^{2}+b^{2}+1\nequiv0\\pmod4$, i.e. $a^{2}+b^{2}\nequiv3\\pmod4$, impossible because a square is $0,1\\pmod4$.  Hence $c$ cannot be even and $n>1$ is impossible.\n\nThus $n(n+3)$ must be a square, whence $n=1$ (the only positive solution).  Then $\tau(n+15)=\tau16=5$, $\tau(n^{2}+3n)=\tau4=3$ and\n$a^{2}+5^{2}+1=3\\cdot3^{2}$ gives $a^{2}=1$, i.e. $a=1$.  $a=\tau(m)=1$ gives $m=1$.\n\nHence, in positive integers, the unique solution is $m=1,\n=1$, for which $\tau(m)=1,\tau(n+15)=5,\tau(n^{2}+3n)=3$ and $1+25+1=27$.",
+      "answer": "(m,n)=(1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives the ordered pair (1, 1). The student writes (m,n)=(1,1), i.e. m=1 and n=1, which is the same ordered pair. This is the same as the notation (x,y)=(-2,-3) being equivalent to x=-2, y=-3, so the mathematical content is identical."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#5",
+      "solution": "З $n^{3}+7m^{2}=2007$ маємо $n^{3}\bmod 7\ne 0$. Ділимо на $7$:\n\n$$n^{3}\ne 2007\\pmod 7.$$ \n\n$$2007=7\bigl(286\bigr)+5,\text{ тобто }2007\ne5\bigl(\bmod 7\bigr).$$ \n\nКубичні залишки за модулем $7$:\n\n$$0^{3}\ne0,\text{ }1^{3}\ne1,\text{ }2^{3}\ne1,\text{ }3^{3}\ne6,\text{ }4^{3}\ne1,\text{ }5^{3}\ne6,\text{ }6^{3}\ne6\bigl(\bmod 7\bigr),$$ \n\nтобто $\bigcup_{k}k^{3}\bmod7=\bigl\\{0,1,6\bigr\\}$. Зокрема $5$ не є кубом за модулем $7$.\n\nОскільки $7m^{2}\ne0\bigl(\bmod 7\bigr)$,\n\n$$n^{3}\ne2007-7m^{2}\ne5\bigl(\bmod 7\bigr),$$ \n\nа $n^{3}\ne5\bigl(\bmod 7\bigr)$ для жодного $n\ne Z$. Тому система\n\n$$n^{3}+7m^{2}=2007,\text{ }\n m,n\ne Z$$ \n\nнесумісна.",
+      "answer": "Розв'язків у цілих числах немає, $\\varnothing$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that the equation has no solutions at all, i.e. the solution set is empty in the default domain. The student’s answer explicitly restricts the claim to integer solutions, ‘Розв’язків у цілих числах немає, ∅’. The domain/quantifier is different – no solutions in general versus no solutions in ℤ – so the mathematical statements are not strictly the same, even though both describe an empty set under the integer restriction."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#6",
+      "solution": "Нехай $x-\root3\\{\\}=r\\in\\mathbb Q$. Тоді $x=r+\\sqrt3$ і\n\n$$x^{3}+\\sqrt3=(r+\\sqrt3)^{3}+\\sqrt3=r^{3}+9r+\\sqrt3\\,(3r^{2}+3)+\\sqrt3=r^{3}+9r+\\sqrt3\\,(3r^{2}+4).$$\n\nЧисло $r^{3}+9r$ раціональне, а $\\sqrt3$ ірраціональне. Тому\n$x^{3}+\\sqrt3\\in\\mathbb Q$ тоді і тільки тоді, коли коефіцієнт при $\\sqrt3$ зникає,\n$$3r^{2}+4=0,$$ що неможливо для дійсного $r$. Отже одночасно $x-\\sqrt3\\in\\mathbb Q$ і $x^{3}+\\sqrt3\\in\\mathbb Q$ не може виконуватися ні для якого дійсного $x$.",
+      "answer": "Немає дійсного $x$, для якого обидва числа були б раціональними; таких $x$ не існує",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference 'не можуть' means 'cannot / there are no such cases'. The student's statement 'Немає дійсного x, для якого обидва числа були б раціональними; таких x не існує' expresses exactly the non-existence of such an x, i.e. the situation cannot occur. The meanings coincide."
+      }
+    }
+  ]
+}

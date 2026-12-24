@@ -1,0 +1,135 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.1",
+      "solution": "Let \\(X=a^4+1\\) and \\(Y=b^2-1\\). Modulo \\(3\\), every fourth power is either \\(0\\) or \\(1\\), so \\(X\\not\\equiv0\\pmod3\\). Since \\(39\\mid XY\\), it follows that \\(3\\mid Y\\). The condition \\(39\\nmid Y\\) then implies \\(13\\nmid Y\\). As \\(13\\mid XY\\), we must have \\(13\\mid X\\), hence \\(a^4\\equiv-1\\pmod{13}\\). This is impossible: if \\(13\\mid a\\), the congruence fails, and otherwise Fermat's theorem gives \\(a^{12}\\equiv1\\pmod{13}\\), whereas cubing \\(a^4\\equiv-1\\pmod{13}\\) gives \\(a^{12}\\equiv-1\\pmod{13}\\). Therefore there are no such pairs.",
+      "answer": "\\(\\varnothing\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“Таких пар немає” means there are no such pairs, which is equivalent to the empty set."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.4",
+      "solution": "Для додатних натуральних чисел сума двох різних непарних є парною і не меншою за 4, а сума двох різних парних — парною і не меншою за 6. Тому простими можуть бути лише суми пар «непарне–парне». Якщо серед чисел k непарних, таких пар k(6−k)≤9, отже 10 простих сум неможливо.\n\nОбидва інші варіанти можливі. Для чисел 1, 7, 13, 4, 10, 16 дев’ять сум непарного з парним — 5, 11, 17, 11, 17, 23, 17, 23, 29 — прості, тож виходить 9. Для чисел 1, 7, 4, 10, 16, 22 такі вісім сум — 5, 11, 17, 23, 11, 17, 23, 29 — також усі прості, тож виходить 8. Суми чисел однакової парності в обох прикладах складені. Отже, для відповідних наборів правду може сказати кожен із тих, хто назвав 9 або 8; для одного фіксованого набору правильним, звісно, буде не більше одного твердження.\n\nЯкщо ж вважати 0 натуральним, 10 теж можливе: для чисел 0, 2, 8, 3, 5, 11 дев’ять сум непарного з парним прості, і ще 0+2=2 є простим.",
+      "answer": "Якщо натуральні числа додатні: правду міг сказати «Хтоде» або «Будьде», але не «Дехто». Якщо 0 також вважається натуральним, кожен із трьох міг би бути правим для відповідного набору.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student agrees that «Дехто» is mistaken when natural numbers are positive, but adds that if 0 is natural, «Дехто» could be right. The reference categorically says «Дехто» is mistaken, so the answers are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.1",
+      "solution": "For an initial ordered triple \\((a,b,c)\\), fix a prime \\(p\\) and write \\(A=v_p(a), B=v_p(b), C=v_p(c)\\). Dividing two numbers by their gcd changes their exponents \\(u,v\\) to \\(u-\\min(u,v),v-\\min(u,v)\\), leaving just one nonzero exponent, of size \\(|u-v|\\).\n\nAfter the first step, the exponent remaining in positions 2 and 3 has size \\(d=|B-C|\\). If it is in position 3, the next step compares it with \\(A\\), and the final step involves a zero in position 2. If it is in position 2, the second step involves a zero in position 3, and the final step compares it with \\(A\\). Thus the final exponent of \\(p\\) is \\(|A-|B-C||\\). The resulting product is therefore \\(\\prod_p p^{|v_p(a)-|v_p(b)-v_p(c)||}\\), which is unchanged when \\(b\\) and \\(c\\) are exchanged. Hence the six possible orders yield at most three answers.\n\nThis bound is attained with the numbers \\(60,90,150\\). The orders \\((60,90,150)\\), \\((90,60,150)\\), and \\((150,60,90)\\) produce, respectively,\n\\[(60,3,5)\\to(12,3,1)\\to(4,1,1),\\quad (90,2,5)\\to(18,2,1)\\to(9,1,1),\\quad (150,2,3)\\to(50,2,1)\\to(25,1,1).\\]\nTheir products are distinct, so three answers are possible.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 3."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.3",
+      "solution": "Оскільки \\(u+v=1\\), маємо \\(uv\\le \\frac{(u+v)^2}{4}=\\frac14\\). Позначимо \\(t=uv\\). Тоді\n\\[\n(1+u^2)(1+v^2)=1+(u+v)^2-2uv+(uv)^2=(t-1)^2+1.\n\\]\nЗа умови \\(t\\le\\frac14<1\\) цей вираз найменший при найбільшому можливому \\(t=\\frac14\\), що досягається при \\(u=v=\\frac12\\). Тому мінімум дорівнює \\(1+(1-\\frac14)^2=\\frac{25}{16}\\).",
+      "answer": "\\(\\frac{25}{16}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same fraction, 25/16."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.4",
+      "solution": "Упорядкуємо людей за алфавітом як $P_1,P_2,\\ldots,P_n$. Розглянемо пару $P_i,P_k$, де $i<k$. Вона задовольняє умову про дугу тоді й лише тоді, коли на одній із дуг між ними немає людей з номерами меншими за $k$. Інакше кажучи, після вилучення всіх $P_j$ з $j>k$ люди $P_i$ та $P_k$ мають бути сусідами в круговому порядку решти людей.\n\nДля $k=2$ така пара одна: $P_1P_2$. Для кожного $k\\ge3$ людина $P_k$ має двох сусідів у круговому порядку $P_1,\\ldots,P_k$, тож отримуємо дві пари. Отже, загалом умову про дугу задовольняють $1+2(n-2)=2n-3$ пар.\n\nУсі $n$ пар людей, що сидять поруч за столом, серед них є: коротка дуга між сусідами не містить інших людей. Їх не зараховують за умовою задачі. Тому кількість чудових пар дорівнює $(2n-3)-n=n-3$ незалежно від розсадки.",
+      "answer": "$n-3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both expressions denote the same quantity, n minus 3; the parentheses do not change its meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.2",
+      "solution": "Let P_k=a_{2k-1}a_{2k}. For m=2k-1, multiply the given equations for n=m,m+1,m+2. Canceling the common positive factors gives a_m a_{m+1}=a_{m+6}a_{m+7}, so P_{k+3}=P_k. Since 2550=3·850, the requested sum equals 850(P_1+P_2+P_3), and is always divisible by 850.\n\nThe constant sequence a_n=1 gives sum 2550. Also, the sequence repeating 1,1,1,2,2,2 satisfies a_n a_{n+3}=2=a_{n+2}a_{n+5} for every n. For it, (P_1,P_2,P_3)=(1,2,4), so the sum is 850·7=5950. Since gcd(2550,5950)=850, the common divisor cannot be larger.",
+      "answer": "850",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 850."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.3",
+      "solution": "Set \\(x_i=(a_i+1)/2\\in\\{0,1\\}\\), so \\(a_i=2x_i-1\\). Since \\(\\sum_{i=3}^{2008}2^i=2^{2009}-8\\), the required equation gives\n\\[\n\\sum_{i=3}^{2008}x_i2^i=\\frac{2008+2^{2009}-8}{2}=2^{2008}+1000=2^{2008}+2^9+2^8+2^7+2^6+2^5+2^3.\n\\]\nThus \\(x_i=1\\) exactly for \\(i=3,5,6,7,8,9,2008\\), yielding the stated signs. For uniqueness, if two choices of the \\(x_i\\) differed, take their largest differing index \\(r\\). Its contribution has magnitude \\(2^r\\), while all lower-index differences together have magnitude at most \\(\\sum_{i=3}^{r-1}2^i=2^r-8\\); hence the sums cannot be equal. So the signs are uniquely determined.",
+      "answer": "\\(a_i=1\\) for \\(i\\in\\{3,5,6,7,8,9,2008\\}\\), and \\(a_i=-1\\) for all other \\(i\\in\\{3,\\ldots,2008\\}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference assigns 1 to every index from 3 through 2008. The student assigns -1 to the other indices in that range, so the answers differ."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.2",
+      "solution": "Let \\(F(m)=m^2(m+1)-16=2^n\\). Since \\(F(m)\\) is an integer, \\(n\\ge 0\\). Also, the original right-hand side is positive, so \\(m\\ge1\\).\n\nModulo 7, the values of \\(F(m)\\) for \\(m\\equiv0,1,\\ldots,6\\pmod7\\) are respectively \\(5,0,3,6,1,1,5\\). Since powers of 2 modulo 7 are \\(1,2,4\\), we must have \\(m\\equiv4\\) or \\(5\\pmod7\\), and \\(2^n\\equiv1\\pmod7\\). Thus \\(3\\mid n\\). Set \\(x=2^{n/3}\\), an integer. Then\n\\[\nx^3=m^3+m^2-16.\n\\]\nIf \\(m\\ge5\\), then \\(x^3-m^3=m^2-16>0\\), while \\((m+1)^3-x^3=2m^2+3m+17>0\\). Hence \\(m<x<m+1\\), impossible for an integer \\(x\\). So \\(m\\le4\\).\n\nChecking \\(m=1,2,3,4\\), only \\(m=4\\) works: it gives \\(2^n=64\\), hence \\(n=6\\).",
+      "answer": "\\{(4,6)\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify m = 4 and n = 6; the ordered pair (4,6) denotes those same values."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.3",
+      "solution": "Запишемо кожне число у вигляді \\(3x+1\\), де \\(x\\in\\{0,\\ldots,9\\}\\). Для циклічного порядку індексів \\(x_1,\\ldots,x_{10}\\) позначимо \\(t_i=x_{i-1}+x_i+x_{i+1}\\), індекси беруться за модулем 10. Відповідна сума початкових чисел дорівнює \\(3t_i+3\\), а \\(\\sum_i t_i=3(0+1+\\cdots+9)=135\\). Отже, \\(\\max t_i\\ge 14\\).\n\nПрипустімо, що всі \\(t_i\\le14\\). Тоді невід’ємні цілі числа \\(14-t_i\\) мають суму 5, тож принаймні п’ять значень \\(t_i\\) дорівнюють 14. Але \\(t_{i+1}-t_i=x_{i+2}-x_{i-1}\\ne0\\), адже ці два індекси різні, а всі \\(x_i\\) різні. Отже, сусідні \\(t_i\\) не рівні, і значень 14 може бути не більше п’яти. Тому їх рівно п’ять, а решта п’ять значень дорівнюють 13; вони чергуються. Звідси \\(t_{i+1}-t_i=\\pm1\\), а отже, \\(x_{j+3}-x_j=\\pm1\\) для кожного \\(j\\). Перехід на три позиції циклічно проходить усі десять індексів. У такому порядку сусіди значення 0 мали б обидва дорівнювати 1, що неможливо, бо це різні позиції. Отже, \\(\\max t_i\\ge15\\).\n\nЦя межа досягається: візьмемо числа у порядку \\(4,16,28,1,19,22,7,10,25,13\\), що відповідає індексам \\(1,5,9,0,6,7,2,3,8,4\\). Суми трьох послідовних індексів дорівнюють \\(15,14,15,13,15,12,13,15,13,10\\), тому найбільша сума початкових чисел дорівнює \\(3\\cdot15+3=48\\).",
+      "answer": "48",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 48."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.4",
+      "solution": "Ні. Розглянемо многочлен \\(P(x)=x^2+x+4=x(x+1)+4\\). Для кожного цілого \\(x\\) добуток \\(x(x+1)\\) невід’ємний і парний, тому \\(P(x)\\) — парне число, не менше за \\(4\\). Отже, \\(|P(x)|\\) ніколи не дорівнює \\(0\\) чи \\(1\\) і завжди є складеним числом.\n\nВодночас дискримінант цього квадратного многочлена дорівнює \\(1-16=-15\\), тож він незвідний над \\(\\mathbb Q\\). Оскільки \\(P\\) примітивний, за лемою Гаусса він незвідний і в \\(\\mathbb Z[x]\\). Тому в будь-якому розкладі в \\(\\mathbb Z[x]\\) один із множників мусить бути одиницею \\(\\pm1\\). Отже, потрібного розкладу немає.",
+      "answer": "Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "«Не обов’язково» means “not necessarily,” while «Ні» means “no.” These express different answers."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.1",
+      "solution": "The left-hand side is an integer, so any solution \\(x\\) must be an integer; write \\(x=n\\). Let \\(a,b,c\\) be the remainders of \\(n\\) modulo \\(2,3,5\\), respectively. Then\n\\[\n\\frac{n-a}{2}+\\frac{n-b}{3}+\\frac{n-c}{5}=n\n\\quad\\Longleftrightarrow\\quad\nn=15a+10b+6c.\n\\]\nHere \\(a\\in\\{0,1\\}\\), \\(b\\in\\{0,1,2\\}\\), and \\(c\\in\\{0,1,2,3,4\\}\\). Conversely, for every such triple, \\(15a+10b+6c\\) has remainders \\(a,b,c\\) modulo \\(2,3,5\\), so it gives a solution. Distinct triples give distinct integers, since their remainders recover the triple. Thus the number of solutions is \\(2\\cdot3\\cdot5=30\\).",
+      "answer": "30",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 30."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.2",
+      "solution": "Так. Побудуємо цифри справа наліво. Нехай S_n=a_0+10a_1+\\cdots+10^{n-1}a_{n-1}, де кожне a_i належить множині {1,3,5,7,9}, і послідовно забезпечимо, щоб 5^n ділило S_n. Якщо 5^n ділить S_n, покладемо q=S_n/5^n. Виберемо a_n так, щоб q+2^n a_n \\equiv 0 \\pmod 5. Оскільки 2^n оборотне за модулем 5, це задає один клас a_n за модулем 5; цифри 1, 3, 5, 7, 9 представляють усі класи. Тоді S_{n+1}=S_n+a_n10^n ділиться на 5^{n+1}. Починаючи з S_0=0 і повторивши побудову 2009 разів, отримаємо потрібне число.",
+      "answer": "Так, існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that such an object exists."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.4",
+      "solution": "Нехай Ω — описане коло п’ятикутника. Введемо координати B=(0,0), D=(d,0), C=(u,v), K=(x,0), L=(y,0). Оскільки K,L лежать усередині BD, то 0<x,y<d. За теоремою про степінь точки C відносно Γ маємо CO²=CA·CK=CE·CL. За теоремою про перетин хорд у Ω: KA·KC=BK·KD=x(d−x), LE·LC=LB·LD=y(d−y). Оскільки K лежить між C та A, а L — між C та E, то\nCA·CK=CK²+KA·KC=(u−x)²+v²+x(d−x)=BC²+(d−2u)x,\nCE·CL=CL²+LE·LC=(u−y)²+v²+y(d−y)=BC²+(d−2u)y.\nТочки K і L різні: інакше прямі CA та CE збіглися б, тож A,C,E були б колінеарними, що неможливо для трьох різних точок Ω. Тому рівність CA·CK=CE·CL дає d−2u=0. Отже, CO²=CA·CK=BC²=49, звідки CO=7.",
+      "answer": "7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 7."
+      }
+    }
+  ]
+}

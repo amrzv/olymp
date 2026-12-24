@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.1-terra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "Якщо $x\\ge 1$, то рівняння набуває вигляду $(x+5)(x-2)=0$, звідки допустимий корінь $x=2$. Якщо $x<1$, то маємо $(x-4)(x+1)=0$, звідки допустимий корінь $x=-1$. Отже, сума всіх коренів дорівнює $2+(-1)=1$.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 1."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "Область визначення: \\(x\\ne 0\\). Оскільки \\(\\sqrt{18}=3\\sqrt2\\), нерівність набуває вигляду \\(x+3<\\sqrt2(x+3)\\), або \\((\\sqrt2-1)(x+3)>0\\). Звідси \\(x>-3\\); залишається вилучити \\(x=0\\).",
+      "answer": "\\((-3,0)\\cup(0,+\\infty)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set of values for x."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Нехай \\(D\\) — середина \\(AC\\). Оскільки \\(AE=EC\\), то \\(ED\\perp AC\\). Маємо \\(AD=AB\\), \\(AE\\) — спільна сторона та \\(\\angle BAE=\\angle EAD\\). Тому трикутники \\(ABE\\) і \\(ADE\\) рівні за двома сторонами та кутом між ними. Отже, \\(\\angle ABC=\\angle ABE=\\angle ADE=90^\\circ\\).\n\nУ прямокутному трикутнику \\(ABC\\) катет \\(AB\\) удвічі менший від гіпотенузи \\(AC\\), тому \\(\\angle C=30^\\circ\\), а \\(\\angle A=60^\\circ\\).\n\nНавпаки, для цих кутів \\(AC=2AB\\), а бісектриса \\(AE\\) дає \\(\\angle EAC=\\angle ACE=30^\\circ\\), звідки \\(AE=EC\\).",
+      "answer": "\\(\\angle A=60^\\circ,\\quad \\angle B=90^\\circ,\\quad \\angle C=30^\\circ.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same angles: A = 60°, B = 90°, and C = 30°."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "За кожної операції сума чисел подвоюється, оскільки кожне число входить до двох нових сум. Тому після \\(n\\) операцій сума дорівнює \\(6\\cdot 2^n\\). Вона не ділиться на 5, тоді як \\(3000000\\) ділиться на 5.",
+      "answer": "Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers mean “No.”"
+      }
+    }
+  ]
+}

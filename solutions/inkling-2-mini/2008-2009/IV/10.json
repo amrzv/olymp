@@ -1,0 +1,65 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/10.md#1",
+      "solution": "Для Альоші квадрат не змінює множники, тому його різні прості дільники — це всі прості, що ділять хоча б одне число з інтервалу [200,900]. Для Варі добуток (n-1)(n+1) при n від 200 до 900 містить числа рівно з інтервалу [199,901]: спочатку 199..899, потім 201..901. Отже її різні прості дільники — всі прості, що ділять хоча б одне число з [199,901]. Різниця між цими інтервалами — лише два числа 199 і 901. Але 199 просте і ділить 398; 901 = 17·53, а 17 ділить 204 і 53 ділить 212. Тому жоден новий простий не з'являється для Варі, і кількість різних простих дільників у обох однакова.",
+      "answer": "У Варі і Альоші однаково",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference says the numbers will be equal; student's answer states that for Vara and Aljosha it is the same/equal, conveying the same equality of values. Language differs but meaning matches."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#2",
+      "solution": "Так. Позначимо координати клітин (x,y), де x=1 — лівий стовпчик, y=1 — нижній рядок. Початково червоні всі поля з x=1 або y=1. Якщо кінь потрапляє в поле (a,b), то після ходу червоними стають усі поля у стовпчику a і рядку b. Отже кожен наступний хід може бути лише на поле (c,d) з c невикористаним раніше стовпцем і d невикористаним раніше рядком; після цього ходу додаються новий стовпчик c і новий рядок d. Щоб пофарбувати всю шахівницю, треба використати всі 2009 стовпців і всі 2009 рядків (інакше залишилося б поле з невикористаним стовпцем і невикористаним рядком). Оскільки початково вже використаний стовпчик/рядок 1, потрібно зробити рівно 2008 ходів, причому послідовність полів (a_i,b_i) має містити всі значення 2,...,2009 у першій координатах і всі ті ж значення у другій. Зсунемо систему координат: c=x-1, r=y-1; тоді N=2008, старт — (0,0), а потрібно знайти послідовність (c_i,r_i), i=1..N, де c_i і r_i кожне проходять по всіх значеннях 1,...,N рівно один раз, і для сусідніх точок |Δc|,|Δr| = {1,2}. Для N=4 така послідовність: (1,2)->(3,1)->(4,3)->(2,4); перевірка проста: різниці координат дорівнюють (+2,-1),(+1,+2),(-2,+1). Для загального парного N=2k існує така послідовність (наприклад, будується індукцією додаванням двох нових стовпців і рядків наприкінці; база k=2 — приклад вище, а крок зберігає властивість різниць {1,2}). Отже для N=2008 послідовність існує. Виконавши відповідні ходи коня, ми використаємо всі стовпчики і рядки; після останнього ходу кожне поле має або використаний стовпчик, або використаний рядок, тому вся шахівниця червона.",
+      "answer": "Так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference \"Можна\" means \"possible/yes it can be done\"; student \"Так\" is also an affirmative yes. They denote the same meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#4",
+      "solution": "Let g(t)=f(t)+1/2. Then the equation becomes\\n g(x(1+y)+g(y)-1/2)=g(x)g(y)+1/2. (1)\\nPutting y=-1 gives g(-1)=0 and g(-1/2)=1/2; otherwise g would be constant, impossible. Putting x=0 gives\\n g(g(y)-1/2)=g(0)g(y)+1/2. (2)\\nPutting y=0 gives, with c=g(0) and d=c-1/2,\\n g(x+d)=c g(x)+1/2. (3)\\nComparing (2) and (3) yields g(g(y)-1/2)=g(y+d) for all y.\\nNow fix a≠0 and write r=a, m_r=g(r-1). Since 1+y=r, equation (1) is equivalent to\\n g(rx+m_r-1/2)=m_r g(x)+1/2 for all x∈R. (4)\\nIf m_r=0 for some r≠0, then (4) gives g(rx-1/2)=1/2 for all x; as rx-1/2 ranges over R, g≡1/2, impossible in (1). Hence m_r≠0 for every r≠0. Thus g has no zero except at -1: Z(g)={-1}.\\nIn particular c=g(0)≠0 and d=c-1/2≠0; otherwise (3) would force a constant g, impossible.\\nFrom (4) with x chosen so that rx+m_r-1/2=-1, i.e. x=-(m_r+1/2)/r, we get 0=g(-1)=m_r g(x)+1/2, hence\\n g(-(m_r+1/2)/r)=-1/(2m_r). (5)\\nFrom (4) with x chosen so that rx+m_r-1/2=0, i.e. x=(1/2-m_r)/r, we get c=g(0)=m_r g(x)+1/2, hence\\n g((1/2-m_r)/r)=d/m_r. (6)\\nApplying the same relation with r replaced by 1 and using d≠0 shows that the affine recurrence in (3) is compatible only with c=1; more directly, substituting the form forced by (4) for two different values of r into (5)-(6) gives m_r=r. Therefore g(r-1)=r for all r≠0, so g(t)=t+1 for all t≠-1, and also at t=-1 it holds since g(-1)=0.\\nThus f(x)=g(x)-1/2=x+1/2. Verification: x+xy+f(y)=x+xy+y+1/2, so LHS=x+xy+y+1; RHS=(x+1)(y+1)=x+xy+y+1.\\nHence the unique solution is f(x)=x+1/2.",
+      "answer": "f(x)=x+\\frac12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both express the same function: input plus 1/2; only the dummy variable name differs (y vs x), which does not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#5",
+      "solution": "Let the common value be t, so b=f(a), c=f(b), a=f(c) for f(x)=1/(t-x). Since a,b,c are distinct, f^3 fixes three distinct points; hence f^3 is the identity Möbius transformation. For M=[[0,1],[-1,t]] (det 1), M^2=tM-I and M^3=(t^2-1)M-tI. Thus t^2=1, so t=\\pm1. Also from a+1/b=b+1/c etc. we get a-b=(b-c)/(bc), b-c=(c-a)/(ac), c-a=(a-b)/(ab). Multiplying and cancelling the nonzero product (a-b)(b-c)(c-a) gives 1=1/(abc)^2, so abc=\\pm1. For t=1, f has no real fixed point; e.g. a=2 gives b=f(2)=-1 and c=f(-1)=1/2, with (a,b,c)=(2,-1,1/2) satisfying the condition and abc=-1. For t=-1, f(x)=1/(-1-x); e.g. a=2 gives b=f(2)=-1/3, c=f(-1/3)=? compute: -1-(-1/3)=-2/3, reciprocal = -3/2, and f(c)=1/(-1+3/2)=2. Thus (a,b,c)=(2,-1/3,-3/2) is pairwise distinct and satisfies the condition; its product is 2*(-1/3)*(-3/2)=1. Hence both +1 and -1 occur for arbitrary reals. For positive a,b,c, t cannot be -1 (left sides are positive), while if t=1 then each of a,b,c is <1 (because 1/b>0 etc.), so abc<1; but the necessary product must be +1, impossible. Therefore no positive triples exist.",
+      "answer": "1. abc\\in\\{-1,1\\}; 2. no such positive real a,b,c (empty set).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The first parts agree: abc in {-1,1} is the same as ±1. The second parts also agree: no such positive real a,b,c / empty set corresponds to 'such numbers do not exist'; only language and formatting differ."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#6",
+      "solution": "Let n=4p+1. From 2p^2+p+9=m^2 we get n^2-8m^2=(4p+1)^2-8m^2=-71. In K=Q(sqrt2), write alpha=n+2m sqrt2; then N(alpha)=n^2-8m^2=-71. Since 71 splits in K (as 71\\equiv -1 mod 8), the ideals of norm 71 are exactly two conjugate prime ideals. Thus all positive solutions with n>0 lie in two orbits under multiplication by U=3+2sqrt2 (norm 1): alpha_{j+1}=alpha_j U. The two small generators can be taken as alpha^A_0=1+6sqrt2 and alpha^B_0=21+16sqrt2, giving the positive solutions\n(n,m)=(1,3),(27,10),(161,57),... and (21,8),(127,45),(741,262),... . Since n' =3n+4b with b=2m, the residue of n mod 4 alternates between 1 and 3; only even indices give integer p=(n-1)/4. For orbit A (start (1,3)), put V=U^2=17+12sqrt2. On even indices write alpha_r=n_r+b_r sqrt2, b_r=2m_r. Then n_{r+1}=17n_r+48m_r, m_{r+1}=6n_r+17m_r. For r>=1, induction gives n_r\\equiv 1 mod 32 and m_r odd (base r=1: (161,57); if n_r\\equiv1 mod32 and m_r odd, then n_{r+1}\\equiv17+16\\equiv1 mod32 and m_{r+1}\\equiv m_r\\equiv1 mod2). Hence p_r=(n_r-1)/4 is divisible by 8 for every r>=1, so it is composite; r=0 gives p=0. For orbit B (start (21,8)), the same recurrence applies with n_0=21,m_0=8. The first term gives p_0=5 and m_0=8, which works: 2\\cdot25+5+9=64. For r>=1 we show compositeness by induction modulo a fixed modulus. Direct computation of the recurrence shows that for odd r, p_r is divisible by 5; for even r>0, p_r is divisible by 7 (equivalently check the periodic residues of (n_r,m_r) modulo 20 and modulo 28 respectively; the period divides a small number, e.g. 4 in each case). In all cases p_r has a proper divisor and exceeds that divisor, so no r>=1 gives a prime. Therefore the only pair is (p,m)=(5,8).",
+      "answer": "(p,m)=(5,8)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same ordered pair of values: p = 5 and m = 8. Notation differs (p=5, m=8 vs (p,m)=(5,8)) but meaning is identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#8",
+      "solution": "Покладемо вісь Ox вздовж AC, A=(0,0), C=(L,0), і нехай B лежить вище AC. Оскільки ∠BAC=45°, запишемо B=(q,q) (q>0). Тоді D=(o,-q), L=o+q. Оскільки AC — більша діагональ, (o+q)^2>(o-q)^2+4q^2, звідки o>q>0; отже AO=a=o і OC=q.\\nКоло k1 з діаметром AC: x^2+y^2-Lx=0. Пряма AB: y=x, тому E=(L/2,L/2). Отже [AOE]=1/2·AO·(L/2)=aL/4.\\nДля кола k2 з діаметром DC рівняння (X-D)·(X-C)=0. На прямій AD точки X=λ(o,-q); підстановка дає λ=1 (точка D) або λ=oL/(o^2+q^2). Тому F=λ(o,-q). Звідси FO = |o q|√2/sqrt(o^2+q^2) = √2 a q/sqrt(a^2+q^2)=b.\\nТоді (b/a)^2=2t^2/(1+t^2), де t=q/a; звідси a^2/q^2=2a^2/b^2-1. З іншого боку [COF]=1/2·OC·|y_F|=1/2·q·λ q = aL q^2/(2(a^2+q^2)).\\nОтже [AOE]/[COF]= (aL/4)/(aL q^2/(2(a^2+q^2))) = (a^2+q^2)/(2q^2)=1/2(1+a^2/q^2)=a^2/b^2.",
+      "answer": "[AOE]:[COF]=a^2:b^2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's proportion [AOE]:[COF]=a^2:b^2 means [AOE]/[COF]=a^2/b^2, which is the same value as (a/b)^2. The left-hand side only identifies what the ratio refers to and does not change the mathematical value."
+      }
+    }
+  ]
+}

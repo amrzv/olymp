@@ -1,0 +1,75 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#1.2",
+      "solution": "Зробимо заміну $g(n)=f(n)-2n$, тобто $f(n)=g(n)+2n$. Тоді ліва частина рівняння дорівнює $f(g(n))=g(g(n))+2g(n)$, а права дорівнює $2f(n)+n=2g(n)+5n$. Отже, задане рівняння рівносильне рівнянню $g(g(n))=5n$, і достатньо побудувати таку функцію $g:\\mathbb{Z}\\to\\mathbb{Z}$.\n\n**Побудова.** Кожне ціле $n\\ne 0$ єдиним чином подається у вигляді $n=5^k m$, де $k\\ge 0$, а ціле $m$ не ділиться на $5$. Покладемо $g(0)=0$ і\n$$g(5^k m)=\\begin{cases}5^k(m+1), & m\\equiv 1,3 \\pmod 5,\\\\ 5^{k+1}(m-1), & m\\equiv 2,4 \\pmod 5.\\end{cases}$$\n\n**Перевірка.**\n- Якщо $m\\equiv 1$ або $3 \\pmod 5$, то $m+1\\equiv 2$ або $4 \\pmod 5$, тому $g(g(n))=g\\big(5^k(m+1)\\big)=5^{k+1}\\big((m+1)-1\\big)=5^{k+1}m=5n$.\n- Якщо $m\\equiv 2$ або $4 \\pmod 5$, то $m-1\\equiv 1$ або $3 \\pmod 5$, тому $g(g(n))=g\\big(5^{k+1}(m-1)\\big)=5^{k+1}\\big((m-1)+1\\big)=5^{k+1}m=5n$.\n- Для $n=0$ маємо $g(g(0))=0$.\n\nОтже, умову задачі задовольняє функція $f(n)=g(n)+2n$, тобто $f(0)=0$ і\n$$f(5^k m)=\\begin{cases}5^k(3m+1), & m\\equiv 1,3 \\pmod 5,\\\\ 5^k(7m-5), & m\\equiv 2,4 \\pmod 5.\\end{cases}$$",
+      "answer": "Так, така функція існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that such a function exists. The reference also gives a piecewise example, but it is introduced with \"for example\", so it serves as one illustrative witness and is not a unique required result. The student gives no construction, but the final conclusion is the same."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.2",
+      "solution": "Let $s=x+y+z$, $q=xy+yz+zx$, and let $M$ be the middle expression.\n\n**Preliminaries.** By AM–GM and $xyz\\ge 1$:\n$$s\\ge 3\\sqrt[3]{xyz}\\ge 3,\\qquad q\\ge 3\\sqrt[3]{(xyz)^2}\\ge 3.$$\n\n**Left inequality.** Apply $a^2+b^2+c^2\\ge\\frac{(a+b+c)^2}{3}$ to $a=1+x+y,\\ b=1+y+z,\\ c=1+z+x$. Since $a+b+c=3+2s\\ge 9$,\n$$M\\ge\\frac{(3+2s)^2}{3}\\ge\\frac{9^2}{3}=27.$$\n\n**Right inequality.** Expanding the squares,\n$$M=3+4s+2(x^2+y^2+z^2)+2q=3+4s+2(s^2-2q)+2q=2s^2+4s+3-2q.$$\nTherefore, using $q\\ge 3$ and then $s\\ge 3$,\n$$3s^2-M=s^2-4s-3+2q\\ge s^2-4s+3=(s-1)(s-3)\\ge 0.$$\n\n**Equality.** In the left inequality, equality requires $3+2s=9$, that is, $s=3$. In the right inequality, equality requires $(s-1)(s-3)=0$, so again $s=3$ (because $s\\ge 3$). Then $3=s\\ge 3\\sqrt[3]{xyz}\\ge 3$, so equality holds in AM–GM. Hence $x=y=z$, and therefore $x=y=z=1$.\n\nConversely, for $x=y=z=1$ all three parts of the double inequality equal $27$. $\\blacksquare$",
+      "answer": "$x=y=z=1$ (equality in both the left and the right inequality)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that equality is attained at x = y = z = 1. The student's note that this applies to both the left and right inequalities is a clarification that does not conflict with the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.3",
+      "solution": "**1. $n$, кратні 3, не підходять.** Нехай $n=3m$. Таблицю можна розрізати на $m^2$ квадратів $3\\times3$ без перекриттів. Сума чисел у кожному з них від’ємна, тому й сума всіх чисел таблиці від’ємна. Це суперечить умові.\n\n**2. Приклад для $n\\ge4$, не кратних 3.** Нехай $n=3k+r$, де $r\\in\\{1,2\\}$, $k\\ge1$. У всі клітинки $i$-го рядка запишемо одне й те саме число $a_i$, де послідовність $a_i$ має період 3:\n\n• при $r=1$: $(a_1,a_2,a_3)=(k+1,\\;-(k+2),\\;0)$;\n\n• при $r=2$: $(a_1,a_2,a_3)=(0,\\;k+1,\\;-(k+2))$.\n\nВ обох випадках $a_1+a_2+a_3=-1$. Тому будь-які три послідовні члени $a_i$ мають суму $-1$, і сума чисел у будь-якому квадраті $3\\times3$ дорівнює $3\\cdot(-1)=-3<0$.\n\nСума $a_1+\\dots+a_n$ складається з $k$ повних періодів і залишку:\n\n• при $r=1$: $-k+(k+1)=1$;\n\n• при $r=2$: $-k+0+(k+1)=1$.\n\nОтже, сума всіх чисел таблиці дорівнює $n\\cdot 1=n>0$.\n\nНаприклад, для $n=4$ рядки заповнені числами $2,-3,0,2$, а для $n=5$ числами $0,2,-3,0,2$.\n\n**3. Випадки $n=1,2$.** Квадратів $3\\times3$ у таблиці немає, тому умова на них виконується формально. Достатньо записати в усі клітинки число 1.",
+      "answer": "Усі натуральні $n$, що не діляться на 3. Значення $n=1,2$ підходять лише тривіально, бо квадратів $3\\times3$ немає; за умови $n\\ge 3$ це всі $n\\ge 4$, не кратні 3.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's main answer, all natural n not divisible by 3, is the same as the reference. The added remark that n=1,2 satisfy the condition trivially (there are no 3×3 squares), and that restricting to n≥3 gives n≥4 not divisible by 3, is a consistent clarification and does not change the solution set."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.4",
+      "solution": "For a prime $p$ let $x_n=v_p(a_n)$. The exponent of $p$ in the lcm is the maximum and in the gcd is the minimum, so $x_n=|x_{n-1}-x_{n-2}|$.\n\nThree facts:\n(1) $d=\\gcd(x_n,x_{n+1})$ does not depend on $n$.\n(2) If $d>0$, then $y_n=x_n/d$ satisfies $y_n\\equiv y_{n-1}+y_{n-2}\\pmod 2$, and two consecutive terms are never both even. So the parities repeat as odd, odd, even: $y_n$ is even exactly on one residue class of $n$ mod 3.\n(3) $\\max(x_n,x_{n+1})$ is non-increasing.\n\nNote that $560\\equiv2$, $1600\\equiv1$, $2007\\equiv0\\pmod 3$, and $560=2^4\\cdot5\\cdot7$, $1600=2^6\\cdot5^2$.\n\nPrimes $p\\ne2,5,7$. Here $x_{560}=x_{1600}=0$. If $d>0$, then $y_{560},y_{1600}$ are both even although $560\\not\\equiv1600\\pmod 3$, which is impossible. So $d=0$ and $x_n=0$ for all $n$.\n\nPrime $p=7$. $x_{560}=1$ gives $d=1$. Since $x_{1600}=0$, we get $x_{1601}=d=1$. From $n=1600$ the sequence is $0,1,1,0,1,1,\\dots$. As $2007-1600=407\\equiv2\\pmod 3$, we get $x_{2007}=1$.\n\nPrimes $p=2$ and $p=5$. Put $c=x_{560}$, $s=x_{1600}$, $t=x_{561}$, so $(c,s)=(4,6)$ or $(1,2)$. By induction, as long as $t\\ge(2k+1)c$,\n$$(x_{560+3k},x_{561+3k},x_{562+3k})=(c,\\;t-2kc,\\;t-(2k+1)c).\\quad (*)$$\nNote that $1600=562+3\\cdot346$. We show that $t\\ge693c$. By (3), $\\max(c,t)\\ge s>c$, so $t>c$. Suppose $t<693c$. Take the largest $K\\le345$ with $t\\ge(2K+1)c$ and let $r=t-(2K+1)c\\in[0,2c)$. Then block $K$ is $(c,r+c,r)$.\n\n- $p=5$: here $d=1$. Since $x_{1600}=2$ is even, $x_{561}=t$ is odd. Hence $r$ is even, so $r=0$. Block $K$ is $(1,1,0)$ and all later terms are at most $1$, contradicting $x_{1600}=2$.\n\n- $p=2$: $d$ divides $\\gcd(4,6)=2$. The case $d=1$ is impossible, since $x_{560},x_{1600}$ would both be even at different residues mod 3. So $d=2$. Since $y_{560}=2$ is even, $y_{561}$ is odd, i.e. $t\\equiv2\\pmod 4$. Hence $r\\in\\{2,6\\}$. In both cases the block $(4,r+4,r)$ is followed by $4,2,2,0,2,2,0,\\dots$. So all terms from index $563+3K\\le1598$ on are at most $4$, contradicting $x_{1600}=6$.\n\nThus $t\\ge693c$, and $(*)$ with $k=346$ gives $s=t-693c$ and $(x_{1598},x_{1599},x_{1600})=(c,c+s,s)$. So from $n=1598$:\n- $p=2$: $4,10,6,4,2,2,0,2,2,0,\\dots$\n- $p=5$: $1,3,2,1,1,0,1,1,0,\\dots$\n\nBoth are periodic with period 3 from $n=1602$, and $2007-1602=405$ is divisible by 3. Hence $x_{2007}=x_{1602}$, which gives $v_2(a_{2007})=2$ and $v_5(a_{2007})=1$.\n\nTherefore $a_{2007}=2^2\\cdot5\\cdot7=140$.\n\nSuch a sequence exists. Take $a_{560}=560$ and $a_{561}=2^{2778}\\cdot5^{695}\\cdot7$, and define the earlier terms backwards by $a_n=a_{n+1}a_{n+2}$. This satisfies the recursion, since $|x_{n+1}-(x_{n+1}+x_{n+2})|=x_{n+2}$. By the computations above, $a_{1600}=2^6\\cdot5^2=1600$.",
+      "answer": "$140$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states a_2007 = 140, and the student gives the value 140, which is the same result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#3.2",
+      "solution": "**Крок 1.** Доведемо, що для кожного $x\\ge 0$\n$$\\left(\\frac{1+x^2}{1+x}\\right)^3\\ge \\frac{1+x^3}{2}.$$\nЦе рівносильно нерівності $2(1+x^2)^3-(1+x^3)(1+x)^3\\ge 0$. Маємо\n$$2(1+x^2)^3=2x^6+6x^4+6x^2+2,$$\n$$(1+x^3)(1+x)^3=x^6+3x^5+3x^4+2x^3+3x^2+3x+1.$$\nТому різниця дорівнює\n$$x^6-3x^5+3x^4-2x^3+3x^2-3x+1=(x-1)^4(x^2+x+1)\\ge 0.$$\nОскільки $x^2+x+1>0$, рівність можлива лише при $x=1$.\n\n**Крок 2.** Запишемо цю нерівність для $x=a,b,c$ і перемножимо (усі частини додатні):\n$$\\left(\\frac{(1+a^2)(1+b^2)(1+c^2)}{(1+a)(1+b)(1+c)}\\right)^3\\ge \\frac{(1+a^3)(1+b^3)(1+c^3)}{8}.$$\n\n**Крок 3.** Доведемо, що $(1+a^3)(1+b^3)(1+c^3)\\ge (1+abc)^3$ (це також випливає з нерівності Гельдера). Ліва частина дорівнює\n$$1+(a^3+b^3+c^3)+(a^3b^3+b^3c^3+c^3a^3)+a^3b^3c^3.$$\nЗа нерівністю між середнім арифметичним і середнім геометричним\n$$a^3+b^3+c^3\\ge 3abc,\\qquad a^3b^3+b^3c^3+c^3a^3\\ge 3a^2b^2c^2.$$\nОтже, ліва частина не менша за\n$$1+3abc+3(abc)^2+(abc)^3=(1+abc)^3.$$\n\n**Висновок.** З кроків 2 і 3 отримуємо\n$$\\left(\\frac{(1+a^2)(1+b^2)(1+c^2)}{(1+a)(1+b)(1+c)}\\right)^3\\ge \\left(\\frac{1+abc}{2}\\right)^3.$$\nДобувши кубічний корінь, маємо\n$$\\frac{(1+a^2)(1+b^2)(1+c^2)}{(1+a)(1+b)(1+c)}\\ge \\frac{1+abc}{2},$$\nщо й треба було довести.\n\n**Випадок рівності.** Для рівності необхідно, щоб у кроці 2 була рівність. Оскільки всі множники додатні, це можливо лише тоді, коли рівність виконується в кожній із трьох нерівностей кроку 1, тобто $a=b=c=1$. При $a=b=c=1$ обидві частини початкової нерівності дорівнюють $1$. Отже, рівність досягається тоді й лише тоді, коли $a=b=c=1$.",
+      "answer": "Рівність досягається тоді й лише тоді, коли $a=b=c=1$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both state that equality holds at a=b=c=1. The student's \"if and only if\" wording only makes explicit that this is the sole equality case, which is the standard meaning of the reference statement."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.2",
+      "solution": "Позначимо дане рівняння через $P(x,y)$, а також $a=f(0)$.\n\n$P(x,0)$ дає $f(x)f(f(x))=xf(x)$, тому:\n\n(1) якщо $f(x)\\ne0$, то $f(f(x))=x$.\n\n$P(0,y)$ дає $f(y)f(a-y)=-yf(y)$, тому:\n\n(2) якщо $f(y)\\ne0$, то $f(a-y)=-y$.\n\n**Випадок $a\\ne0$.**\n\n$P(x,f(x))$: $a\\,f(x+f(x))=xf(x)-f(x)f(f(x))=0$, отже $f(x+f(x))=0$ для всіх $x$.\n\nТоді з $P(x,-x)$: $0=a\\,f(f(x)+x)=x\\big(f(x)+f(-x)\\big)$. Тому $f(-x)=-f(x)$ при $x\\ne0$.\n\nНехай існує $y\\ne0$ з $f(y)\\ne0$. Тоді $f(-y)=-f(y)\\ne0$. Застосувавши (2) до $y$ та $-y$, маємо $f(a-y)=-y$ і $f(a+y)=y$. Обидва значення ненульові, тому за (1): $f(-y)=a-y$ та $f(y)=a+y$. Додавши ці рівності, отримаємо $0=f(y)+f(-y)=2a$ — суперечність. Отже, $f(x)=0$ для всіх $x\\ne0$.\n\nПеревірка ($f(0)=a$, $f(x)=0$ при $x\\ne0$): $xf(x)=0$ для всіх $x$, тому права частина дорівнює $0$. Ліва частина могла б бути ненульовою лише при $x+y=0$ та $f(x)-y=0$, тобто коли $f(x)=-x$. Для $x=0$ це означає $a=0$, а для $x\\ne0$ означає $0=-x$. Обидва варіанти неможливі, тож така функція підходить. При $a=0$ це нульова функція, яка також підходить.\n\n**Випадок $a=0$.**\n\nЯкщо $f(y)\\ne0$, то $y\\ne0$ і за (2) $f(-y)=-y\\ne0$. Застосувавши (2) до $-y$, дістанемо $f(y)=y$. Отже, $f(t)\\in\\{0,t\\}$ для всіх $t$.\n\nПрипустимо, що є $x,y\\ne0$ такі, що $f(x)=x$ та $f(y)=0$. Тоді $P(x,y)$ дає $f(x+y)f(x-y)=x^2\\ne0$. Тому $f(x+y)=x+y$, $f(x-y)=x-y$, і отже $x^2-y^2=x^2$. Звідси $y=0$ — суперечність.\n\nОтже, або $f\\equiv0$, або $f(x)=x$ для всіх $x$.\n\nПеревірка $f(x)=x$: $(x+y)(x-y)=x^2-y^2$ — правильно.",
+      "answer": "$f(x)=x$ для всіх $x\\in\\mathbb{R}$, або $f(x)=\\begin{cases}c, & x=0,\\\\ 0, & x\\ne 0,\\end{cases}$ де $c\\in\\mathbb{R}$ — довільне число (зокрема, при $c=0$ це $f\\equiv 0$).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the same solution set: f(x)=x for all real x, or the family with f(0) an arbitrary real constant and f(x)=0 for x≠0. The student's remark that c=0 gives f≡0 is just a special case already included, and renaming the parameter from a to c does not matter."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.3",
+      "solution": "**Remark on the statement.** It mentions $n$, but the expression contains no $n$, so an exponent was evidently lost. The intended expression is $1324+279m+5^n$. (Read literally, $1329+279m\\equiv 6 \\pmod 9$ is divisible by $3$ but not by $9$, so it is never a $k$-th power with $k\\ge2$.)\n\nNote that $279=9\\cdot 31$.\n\n**$k=2$ is impossible.** Suppose $1324+279m+5^n=a^2$.\n\nModulo $9$: since $1324\\equiv 1$, we get $a^2\\equiv 1+5^n \\pmod 9$. For $n=1,\\dots,6$ the residues of $5^n$ are $5,7,8,4,2,1$, and then they repeat with period $6$. So $1+5^n$ takes the residues $6,8,0,5,3,2$. The squares modulo $9$ are $0,1,4,7$. Hence the only possibility is $1+5^n\\equiv 0$, that is, $n\\equiv 3 \\pmod 6$.\n\nModulo $31$: now $3\\mid n$ and $5^3=125\\equiv 1$, so $5^n\\equiv 1$. Also $1324\\equiv 22$. Therefore $a^2\\equiv 23\\equiv -8 \\pmod{31}$. However,\n$$\\left(\\frac{-8}{31}\\right)=\\left(\\frac{-1}{31}\\right)\\left(\\frac{2}{31}\\right)^3=(-1)\\cdot 1=-1,$$\nbecause $31\\equiv 3\\pmod 4$ and $31\\equiv 7 \\pmod 8$. So $-8$ is not a quadratic residue, a contradiction.\n\n**$k=3$ is possible.** Take $m=5$ and $n=2$:\n$$1324+279\\cdot 5+5^2=1324+1395+25=2744=14^3.$$\n\nHence the smallest such $k$ is $3$.",
+      "answer": "$k=3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state k = 3; they are identical apart from trivial spacing."
+      }
+    }
+  ]
+}

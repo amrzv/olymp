@@ -1,0 +1,35 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "Let a = 2008, b = 2009, u = \\sqrt{a}, v = \\sqrt{b}, so 0 < u < v. Then the first number is A = \\sqrt{u^2+v} + \\sqrt{v^2+u} and the second is B = \\sqrt{u^2+u} + \\sqrt{v^2+v}. Rewrite the difference as A - B = [\\sqrt{u^2+v} - \\sqrt{u^2+u}] - [\\sqrt{v^2+v} - \\sqrt{v^2+u}]. Using x - y = (x^2-y^2)/(x+y), the first bracket equals (v-u)/D_1 with D_1 = \\sqrt{u^2+v} + \\sqrt{u^2+u}, and the second bracket equals (v-u)/D_2 with D_2 = \\sqrt{v^2+v} + \\sqrt{v^2+u}. Hence A - B = (v-u)(1/D_1 - 1/D_2) = (v-u)(D_2 - D_1)/(D_1 D_2). Since v > u > 0, we have u^2+v < v^2+v and u^2+u < v^2+u, so each square root in D_1 is strictly smaller than the corresponding one in D_2, giving D_2 - D_1 > 0. Also v - u > 0 and D_1 D_2 > 0. Therefore A - B > 0. (Numerically the first-order terms cancel and the difference is a small positive second-order quantity, consistent with this.) So the first number is greater than the second.",
+      "answer": "\\sqrt{2008 + \\sqrt{2009}} + \\sqrt{2009 + \\sqrt{2008}} > \\sqrt{2008 + \\sqrt{2008}} + \\sqrt{2009 + \\sqrt{2009}}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the first number is larger. The student's inequality states that the first sum (LHS) exceeds the second sum (RHS), which is the same claim. I checked it: with a=2008, b=2009, the difference of the first pair is (√b−√a)/(√(a+√b)+√(a+√a)) and of the second pair is (√b−√a)/(√(b+√b)+√(b+√a)), and the second denominator is larger, so the LHS is indeed greater."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "Let a = 2009/n^2 > 0 and write f(x) = cos(nx) sin(ax) = (1/2)[sin(Ax) + sin(Bx)] with A = a+n > 0 and B = a−n. Let T = 3π. First, B ≠ 0: B = 0 would mean a = n, i.e. n^3 = 2009 = 7^2·41, which is not a perfect cube, so this is impossible. Also |A| ≠ |B|, since |A| = |B| would force a = 0 or n = 0. Hence sin(Ax) and sin(Bx) have different nonzero frequencies.\n\nThe condition f(x+T) = f(x) for all x is equivalent to sin(A(x+T)) − sin(Ax) + sin(B(x+T)) − sin(Bx) = 0, that is,\n2cos(Ax + AT/2) sin(AT/2) + 2cos(Bx + BT/2) sin(BT/2) = 0 for all x.\nBecause the frequencies |A| and |B| are distinct and positive, the functions cos(|A|x+φ) and cos(|B|x+ψ) are linearly independent. So both coefficients must vanish: sin(3πA/2) = 0 and sin(3πB/2) = 0. This means 3A/2 = u and 3B/2 = v are integers.\n\nThen 3a = u+v and 3n = u−v are integers, with u+v ≡ u−v (mod 2). In particular 3a = 6027/n^2 must be an integer. Since 6027 = 3·7^2·41 is squarefree apart from 7^2, we need n^2 | 6027, which gives n ∈ {1, 7}.\n\nCheck n = 1: a = 2009, A = 2010, B = 2008. Then 3A/2 = 3015 and 3B/2 = 3012 are integers, so 3π is a period. Indeed f = (sin 2010x + sin 2008x)/2.\n\nCheck n = 7: a = 41, A = 48, B = 34. Then 3A/2 = 72 and 3B/2 = 51 are integers, so 3π is a period. Indeed f = (sin 48x + sin 34x)/2.\n\nBoth values work, so the natural values are n = 1 and n = 7.",
+      "answer": "n=1 \\text{ and } n=7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer n ∈ {1, 7} denotes the set containing exactly 1 and 7. The student's answer n=1 and n=7 states the same two values, so the meaning is identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "Let n = 2009 and let the center cell be (1005, 1005). In a correct filling every row and every column contains exactly one cell with the number 1, so the cells with 1 form a permutation matrix: one 1 per row and one per column. Let D be the king distance from the center to the nearest 1. Then D ≥ D₀ exactly when no 1 lies within Chebyshev distance D₀ − 1 of the center, i.e. in the central k×k square with k = 2D₀ − 1. Let R and C be the set of rows and the set of columns of this square, |R| = |C| = k.\n\nUpper bound. Suppose the central k×k square contains no 1. Each row in R has its unique 1 in a column outside C, and these columns are distinct because each column contains only one 1. So k distinct columns outside C are needed, and there are only n − k such columns. Hence k ≤ n − k, so k ≤ 1004. Since k is odd, k ≤ 1003, which gives D₀ ≤ 502. Therefore the distance D satisfies D ≤ 502.\n\nConstruction. Take the permutation σ that maps the rows 504,…,1506 (the 1003 rows of R) bijectively into the columns 1,…,503 and 1507,…,2009 (1006 columns outside C, of which 1003 are used). Map the remaining rows bijectively onto the remaining columns arbitrarily. Then no 1 lies in R × C. To get a full filling, put in cell (i, j) the value ((j − σ(i)) mod n) + 1. For each row i the values run over all residues, so each number appears once. For each column j the values j − σ(i) run over all residues because σ is a bijection, so each number appears once. The 1s are exactly at the cells (i, σ(i)). So this is a correct filling in which the nearest 1 to the center is at king distance at least 502. Since the 1s avoid the square of side 1003, and the nearest 1 cannot lie at distance ≥ 503 because that would need the side-1005 square to be empty (impossible as shown), the distance is exactly 502.\n\nThe maximum distance is therefore 502.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the number 502, so they are identical in meaning."
+      }
+    }
+  ]
+}

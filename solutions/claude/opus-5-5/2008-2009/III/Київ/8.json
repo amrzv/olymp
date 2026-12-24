@@ -1,0 +1,35 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#1",
+      "solution": "Let the number have digits a, b, c, so its value is 100a + 10b + c.\n\n**Digit structure.** The product abc must be prime. Then no digit is 0, since the product would be 0. A prime has exactly one factor greater than 1, so two of the digits equal 1. The third digit is a prime p ∈ {2, 3, 5, 7}. Every valid number is therefore a permutation of the digits {1, 1, p}.\n\n**Candidates in decreasing order.** The largest number of each type puts p in the hundreds place: 711, 511, 311, 211. Check them in turn.\n\n- 711: the digit sum is 9, so 711 is divisible by 9 (711 = 9·79). In fact every permutation of {1, 1, 7} (711, 171, 117) has digit sum 9 and is composite. So p ≠ 7.\n- 511 = 7·73, which is not prime. Any other number with p = 5 (151, 115) is smaller than 311.\n- 311: here √311 < 18. It is not divisible by 2, 3, 5, 7, 11, 13 or 17, because the remainders are 1, 2, 1, 3, 3, 12, 5. So 311 is prime.\n  - Its reverse is 113. Since √113 < 11, it suffices to check 2, 3, 5, 7, and none divides 113. So 113 is prime.\n  - The digit product is 3·1·1 = 3, which is prime.\n\nAll three conditions hold for 311. Every larger candidate (any number with p = 7, and 511) fails, and every other number with p = 5 or p = 2 is smaller than 311. Hence the largest such number is 311.",
+      "answer": "311",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are exactly 311, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#3",
+      "solution": "A natural number is congruent modulo 3 to the sum of its digits. When numbers are written one after another, the digit sum of the result is the sum of their digit sums. Hence the resulting number N, written in any order, satisfies N \\equiv 1^2+2^2+\\dots+2009^2 \\pmod 3.\\n\\nFor any integer k we have k^2 \\equiv 0 \\pmod 3 if 3 \\mid k, and k^2 \\equiv 1 \\pmod 3 otherwise. Among 1,\\dots,2009 there are \\lfloor 2009/3\\rfloor = 669 multiples of 3. So 2009-669 = 1340 numbers are not divisible by 3. Therefore\\nN \\equiv 1340 \\equiv 2 \\pmod 3.\\n\\nCheck with the formula: \\sum_{k=1}^{2009} k^2 = \\frac{2009\\cdot 2010\\cdot 4019}{6} = 2009\\cdot 335\\cdot 4019 \\equiv 2\\cdot 2\\cdot 5 = 20 \\equiv 2 \\pmod 9, which also gives \\equiv 2 \\pmod 3.\\n\\nThe square of an integer is congruent to 0 or 1 modulo 3, never 2. Hence N cannot be a perfect square, whatever the order of the written numbers.",
+      "answer": "Ні, не може (No, it cannot be a perfect square).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says \"Не може\" (\"cannot\"). The student answers \"Ні, не може\" (\"No, it cannot\"), which is the same negative conclusion, so the two answers agree."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#4",
+      "solution": "Place the square as [0,7]^2 with grid vertices at integer points. It has 2·8·7 = 112 unit segments. Its centre O=(7/2,7/2) is the centre of the middle cell.\n\nTwo facts about the central symmetry about O:\n- It maps segments of the square to segments of the square, and parallel segments to parallel ones.\n- No segment is fixed. Every segment has a midpoint of the form (i+1/2, j) or (i, j+1/2) with integers i, j, while both coordinates of O are half-integers.\n\nStrategy of the second player:\n- If after the first player's move some cell has exactly 3 yellow sides, colour its fourth side and win.\n- Otherwise, colour the segment X' symmetric to the opponent's last segment X.\n\nInvariant: after every move of the second player, the coloured set P is centrally symmetric and every cell has at most 2 yellow sides. This is true at the start, when nothing is coloured.\n\nInductive step. Assume the invariant holds for P and the first player colours X.\n- Every cell then has at most 3 yellow sides, so the first player cannot complete a cell.\n- If some cell now has 3 yellow sides, the second player wins at once.\n- Otherwise every cell has at most 2 yellow sides in P∪{X}.\n- X' is still free: X is not in P, P is symmetric, so X' is not in P; also X' ≠ X.\n\nSuppose some cell C had at least 3 yellow sides in P∪{X,X'}.\n- C must contain X', since otherwise its count is the same as in P∪{X}, which is at most 2.\n- C must contain X. Otherwise its count in P∪{X'} equals the count of the symmetric cell C' in P∪{X}, which is at most 2.\n- X and X' are parallel and distinct, so they are opposite sides of C. Hence the centre of C is the midpoint of their midpoints, namely O, so C is the central cell.\n- Because P is symmetric, the central cell had 0 or 2 yellow sides in P (its sides come in opposite pairs).\n- If it had 2, then X and X' form the other pair. After X alone it would already have had 3 sides, and the second player would have won.\n- If it had 0, it now has only 2 sides.\n\nEither case contradicts the assumption, so the invariant is preserved.\n\nConclusion. The first player never completes a cell, because before each of his moves every cell has at most 2 yellow sides. The second player always has a legal move. The game is finite (112 segments), and once all segments are coloured every cell is complete, so some cell must eventually be completed. Hence it is completed by the second player, who therefore wins.",
+      "answer": "Перемагає другий гравець (той, хто ходить другим).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the second player, the one who moves second, wins."
+      }
+    }
+  ]
+}

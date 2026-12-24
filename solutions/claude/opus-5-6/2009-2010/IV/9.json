@@ -1,0 +1,55 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/9.md#1",
+      "solution": "The idea is to compare the numbers with even indices and the numbers with odd indices separately, then join the two chains.\n\n**Even indices.** For every $n\\ge 1$, $a_{2n+2}-a_{2n}=\\frac1{2n+1}-\\frac1{2n+2}>0$, so $a_2<a_4<a_6<\\ldots<a_{2010}$.\n\n**Odd indices.** For every $n\\ge 1$, $a_{2n+1}-a_{2n-1}=-\\frac1{2n}+\\frac1{2n+1}<0$, so $a_1>a_3>a_5>\\ldots>a_{2009}$.\n\n**Joining the chains.** Since $a_{2010}=a_{2009}-\\frac1{2010}<a_{2009}$, the largest even-indexed number is less than the smallest odd-indexed number. Hence the increasing order is\n$$a_2<a_4<\\ldots<a_{2008}<a_{2010}<a_{2009}<a_{2007}<\\ldots<a_3<a_1.$$\n\nThere are 1005 numbers with even indices (places 1 to 1005) and 1005 numbers with odd indices (places 1006 to 2010).\n\n**1.** For $1\\le k\\le 1005$, the $k$-th place is occupied by $a_{2k}$. So the 1000th place is occupied by $a_{2000}$.\n\n**2.** Counting from the end, the $m$-th number from the end ($1\\le m\\le 1005$) is $a_{2m-1}$. The 2000th place is the $(2010-2000+1)=11$th from the end, so it is occupied by $a_{2\\cdot 11-1}=a_{21}$.",
+      "answer": "1. $a_{2000}=1-\\frac12+\\frac13-\\frac14+\\ldots+\\frac1{1999}-\\frac1{2000}$; 2. $a_{21}=1-\\frac12+\\frac13-\\frac14+\\ldots-\\frac1{20}+\\frac1{21}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student identifies the same terms as the reference in both parts: a_{2000} for part 1 and a_{21} for part 2. The student's added explicit expansions only write out these terms as alternating sums and do not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#2",
+      "solution": "It does not follow, as the following counterexample shows. Take $P(x)=-2x$, $Q(x)=x^2$, $R(x)=0$. These are polynomials, and $Q$ and $R$ take only non-negative values. The equation becomes $-2x+\\sqrt{x^2}+\\sqrt{x^2+\\sqrt{0}}=0$, i.e. $-2x+2|x|=0$, i.e. $|x|=x$. Its set of roots is exactly $[0,+\\infty)$, so there are infinitely many roots. However, not every real number is a root: for $x=-1$ the left-hand side equals $2+1+1=4\\neq 0$. Remark: choosing the zero polynomial for $R$ is not essential. For example, take $P(x)=-2x-1$, $Q(x)=x^2$, $R(x)=(2x+1)^2$. For every $x\\ge 0$ we have $\\sqrt{Q(x)}=x$, $\\sqrt{R(x)}=2x+1$ and $\\sqrt{Q(x)+\\sqrt{R(x)}}=\\sqrt{(x+1)^2}=x+1$, so the left-hand side is $-2x-1+x+(x+1)=0$. At $x=-1$ the left-hand side is $1+1+\\sqrt{2}\\neq 0$. So again there are infinitely many roots, but not all real numbers are roots.",
+      "answer": "No",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference 'Не обов’язково' means 'Not necessarily', which is a negative answer to a question of the form 'must it necessarily hold?'. The student's 'No' gives the same negative answer to such a question, so the two agree in meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#5",
+      "solution": "**Upper bound.** Let the convex polygon have $n$ vertices. Every interior angle is less than $180^\\circ$, and since it is a whole number of degrees, it is at most $179^\\circ$. The sum of the interior angles is $180^\\circ(n-2)$, so\n$$180(n-2)\\le 179n \\quad\\Longrightarrow\\quad n\\le 360.$$\n(Equivalently, each exterior angle is at least $1^\\circ$, and the exterior angles sum to $360^\\circ$, so there are at most $360$ of them.)\n\n**Example.** The regular $360$-gon is convex, and each of its angles equals\n$$\\frac{180^\\circ\\cdot(360-2)}{360}=\\frac{180^\\circ\\cdot 358}{360}=179^\\circ,$$\nwhich is a whole number of degrees. So the value $360$ is attained.\n\nTherefore the maximum number of vertices is $360$.",
+      "answer": "$360$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 360; the only difference is LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#6",
+      "solution": "Опустимо з точки $D$ перпендикуляри на прямі $AC$ і $AB$ та виразимо $AM$ і $MC$ через сторони $AB$ і $AC$.\n\n**1.** За властивістю бісектриси $\\frac{AB}{AC}=\\frac{BL}{LC}=\\frac12$. Нехай $AB=c$, тоді $AC=2c$.\n\n**2.** Оскільки $\\angle BAD=\\angle CAD$, то рівні й хорди, на які спираються ці вписані кути: $DB=DC$.\n\n**3.** Нехай $N$ — основа перпендикуляра з $D$ на пряму $AB$. Прямокутні трикутники $ADM$ і $ADN$ рівні за спільною гіпотенузою $AD$ та гострим кутом, тому $AM=AN$ і $DM=DN$. Прямокутні трикутники $DMC$ і $DNB$ рівні за гіпотенузою та катетом ($DC=DB$, $DM=DN$), тому $MC=NB$.\n\n**4.** З'ясуємо розташування точки $N$. Нехай $\\alpha,\\beta,\\gamma$ — кути трикутника $ABC$ при вершинах $A,B,C$. Тоді $\\angle ABD=\\beta+\\frac{\\alpha}{2}$, $\\angle ACD=\\gamma+\\frac{\\alpha}{2}$, а їхня сума дорівнює $180^\\circ$. Оскільки $AC>AB$, то $\\beta>\\gamma$, тому $\\angle ABD>90^\\circ$. Отже, $N$ лежить на продовженні $AB$ за точку $B$, тобто $AN=AB+BN$. Точка $M$ за умовою лежить на стороні $AC$, тому $AM=AC-MC$.\n\n**5.** Нехай $MC=NB=x$. З рівності $AM=AN$ маємо $2c-x=c+x$, звідки $x=\\frac{c}{2}$. Отже, $MC=\\frac{c}{2}$, $AM=\\frac{3c}{2}$ і\n$$\\frac{AM}{MC}=3.$$\n\nГострокутний трикутник із такою умовою існує: наприклад, $AB=1$, $AC=BC=2$ (тут $2^2<1^2+2^2$).",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the ratio AM/MC equals 3, and the student's answer gives the value 3, which is the same numerical result for the requested ratio."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#7",
+      "solution": "**1. Кількість цікавих прямих.** Введемо координати так, щоб центри кубиків були точками $(x,y,z)$, де $x,y,z\\in\\{1,2,\\dots,n\\}$.\n\nНехай пряма проходить рівно через $n$ центрів. Занумеруємо їх уздовж прямої: $P_1,\\dots,P_n$. Уздовж прямої кожна координата або стала, або строго монотонна. Якщо координата не стала, то в точках $P_1,\\dots,P_n$ вона набуває $n$ різних значень із множини $\\{1,\\dots,n\\}$, тобто всіх по одному разу. Тому в точці $P_i$ вона дорівнює $i$ (якщо зростає) або $n+1-i$ (якщо спадає).\n\nОтже, кожна координата точки $P_i$ як функція від $i$ є однією з $n+2$ функцій: сталі $1,2,\\dots,n$, функція $i$ або функція $n+1-i$. При $n>1$ усі ці функції різні.\n\nНавпаки, кожна трійка таких функцій, не всі з яких сталі, задає $n$ різних центрів на одній прямій. Більше ніж $n$ центрів на прямій бути не може, бо несталa координата набуває в них різних значень із $\\{1,\\dots,n\\}$. Тому ця пряма цікава.\n\nТаких трійок $(n+2)^3-n^3$. Кожній прямій відповідають рівно дві трійки (два напрямки нумерації). Тому кількість цікавих прямих дорівнює\n$$N=\\frac{(n+2)^3-n^3}{2}=3n^2+6n+4=3(n+1)^2+1.$$\n(Це $3n^2$ прямих, паралельних ребрам, $6n$ діагоналей шарів і $4$ просторові діагоналі.)\n\n**2. Чи може $N$ бути степенем двійки.** Припустимо, що $N=2^k$ при деякому $n>1$. Тоді $N\\ge 3\\cdot 3^2+1=28$, отже $k\\ge 5$, і $N$ ділиться на $8$.\n\n- Якщо $n$ непарне, то $n+1$ парне, і число $N=3(n+1)^2+1$ непарне. Суперечність.\n- Якщо $n$ парне, то $n+1$ непарне, тому $(n+1)^2\\equiv 1\\pmod 8$ і $N\\equiv 3+1=4\\pmod 8$. Отже, $N$ не ділиться на $8$. Суперечність.\n\nОтже, при жодному $n>1$ кількість цікавих прямих не є степенем числа $2$.",
+      "answer": "Ні, такого значення $n>1$ не існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the required cube does not exist; the student says no such value n>1 exists. Both give the same negative existence result, with n evidently parametrizing the sought cube, so the difference is only in wording."
+      }
+    }
+  ]
+}

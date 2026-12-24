@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "Substituting the two points gives \\(4a-2b+c=1\\) and \\(4a+2b+c=9\\), so \\(b=2\\) and \\(c=5-4a\\). The parabola has no point on the \\(x\\)-axis exactly when its discriminant is negative: \\(b^2-4ac=4(4a-1)(a-1)<0\\). Thus the admissible values of \\(a\\) are precisely \\(\\tfrac{1}{4}<a<1\\). The vertex abscissa is \\(-b/(2a)=-1/a\\), which maps this interval onto \\((-4,-1)\\).",
+      "answer": "\\left(-4,-1\\right)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote (-4, -1); only the formatting of the parentheses differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Let \\(a=x^2+y^2\\) and \\(p=xy\\). Then \\(p^2=\\tfrac12(a^2-(x^4+y^4))\\in\\mathbb Q\\). Since \\(x^3+y^3=(x+y)(a-p)\\), squaring gives\n\\[(x^3+y^3)^2=(a+2p)(a-p)^2=a^3-3ap^2+2p^3.\\]\nThus \\(p^3\\in\\mathbb Q\\), so \\(p\\) is rational as well: either \\(p=0\\) or \\(p=p^3/p^2\\).\n\nIf \\(x=y=0\\), the conclusion is immediate. Otherwise \\(a-p=\\tfrac12(x^2+y^2+(x-y)^2)>0\\), and hence \\(x+y=(x^3+y^3)/(a-p)\\) is rational.",
+      "answer": "Yes.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that the number must be rational. Without the question, “Yes” does not specify that it affirms this claim."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "Give rank \\(i\\) to Andriy’s card \\(2i-1\\) and Lesya’s card \\(2i\\), for \\(1\\le i\\le n=1005\\). Andriy wins a point exactly when his rank is strictly larger. For any fixed arrangement of his cards, across Lesya’s \\(n\\) possible cyclic shifts his rank \\(i\\) meets every opposing rank once and wins \\(i-1\\) times. His average score is therefore \\(\\frac1n\\sum_{i=1}^n(i-1)=\\frac{n-1}{2}=502\\), so he cannot guarantee more.\n\nAndriy attains this bound by placing his cards in decreasing order. If Lesya starts with rank \\(k\\), her two blocks \\(k,\\ldots,n\\) and \\(1,\\ldots,k-1\\) each face the same ranks in reverse order. In a block of length \\(L\\), Andriy wins exactly the first \\(\\lfloor L/2\\rfloor\\) comparisons. The two block lengths sum to the odd number \\(1005\\), so one is odd and the other even. Thus the total number of wins is \\((1005-1)/2=502\\) for every shift.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says Andriy can score 502 points, and the student gives the same score: 502."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "The domain is \\(0\\le x\\le 2\\), so both angles lie in \\([0,\\pi\\sqrt{2}/4]\\subset[0,\\pi/2]\\). As \\(x\\) increases, the first angle increases and the second decreases. Since sine is strictly increasing and cosine is strictly decreasing on this interval, both terms strictly increase. Thus the left-hand side takes each value at most once. At \\(x=1\\), it equals \\(\\sin(\\pi/4)+\\cos(\\pi/4)=\\sqrt{2}\\), proving uniqueness.",
+      "answer": "x=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x equals 1."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "Order the numbers as \\(a_1<\\cdots<a_{2010}\\). If \\(k\\le 1005\\), the complement of the smallest \\(k\\) numbers contains the largest \\(k\\) numbers. Since these are termwise larger, the product of the complement strictly exceeds the product of the smallest \\(k\\) numbers. Thus the required divisibility is impossible.\n\nTo attain \\(k=1006\\), let \\(N=2010!\\) and take the distinct numbers \\(a_i=Ni\\) for \\(1\\le i\\le 2010\\). For any index set \\(S\\) of size \\(1006\\), its complement has size \\(1004\\). Using \\(\\prod_{i=1}^{2010}i=N\\), we get\n\\[\\frac{\\prod_{i\\in S}a_i}{\\prod_{i\\notin S}a_i}=N^2\\frac{\\prod_{i\\in S}i}{\\prod_{i\\notin S}i}=N\\left(\\prod_{i\\in S}i\\right)^2\\in\\mathbb N.\\]\nHence every such choice satisfies the divisibility condition.",
+      "answer": "1006",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 1006 as the value of k."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "Assume \\(n\\ge2\\). Set \\(x_{n+1}=x_1\\) and \\(d_i=|x_{i+1}-x_i|\\). The smallest and largest of the \\(x_i\\) differ by at least \\(n-1\\), since the \\(n\\) integers are distinct. Each of the two arcs of the cycle joining these extremes has total absolute change at least their difference, so \\(\\sum_i d_i\\ge 2(n-1)\\).\n\nFor every positive integer \\(d\\), we have \\((d-1)(d-2)\\ge0\\), hence \\(d^2\\ge3d-2\\). Therefore \\(\\sum_i d_i^2\\ge3\\sum_i d_i-2n\\ge4n-6\\).\n\nTo attain the bound, arrange \\(1,\\ldots,n\\) by listing the odd numbers in increasing order, followed by the even numbers in decreasing order. The two steps between the odd and even blocks, including the closing step from \\(2\\) to \\(1\\), have length \\(1\\); the other \\(n-2\\) steps have length \\(2\\). Thus the sum is \\(2+4(n-2)=4n-6\\). For \\(n=1\\), the cyclic sum is \\(0\\).",
+      "answer": "\\begin{cases}4n-6,&n\\ge 2,\\\\0,&n=1.\\end{cases}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "At n = 1, the reference gives 4(1) - 6 = -2, but the student's answer gives 0."
+      }
+    }
+  ]
+}

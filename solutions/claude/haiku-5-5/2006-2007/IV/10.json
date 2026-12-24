@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/10.md#1",
+      "solution": "Let P(x)=ax^2+4(a+1)x+4a+1 and Q(x)=(4a+1)x^2+4(a+1)x+a. The discriminants are D_P=16(a+1)^2-4a(4a+1)=4(7a+4) and D_Q=16(a+1)^2-4a(4a+1)=4(7a+4), so both have the same sign pattern in terms of 7a+4. Note also that Q(x)=x^2P(1/x).\n\nDegenerate leading coefficients: if a=0, the product has degree 3 (P linear, Q quadratic), so it changes sign at infinity and fails. If 4a+1=0, the product is again cubic (Q linear, P quadratic) and fails. So a≠0 and a≠-1/4.\n\nCase 1: 7a+4<0, i.e. a<-4/7. Both quadratics have no real roots. Their leading coefficients a and 4a+1 are both negative (since a<-4/7<-1/4), so both are negative for all x and the product is positive. This works.\n\nCase 2: 7a+4=0, i.e. a=-4/7. Then P=-(1/7)(2x-3)^2 and Q=-(1/7)(3x-2)^2, so the product is (1/49)(2x-3)^2(3x-2)^2≥0. This works.\n\nCase 3: 7a+4>0 with a≠0, a≠-1/4. Both quadratics have two distinct real roots. A product of two quadratics with simple roots is nonnegative everywhere only if every root of the product has even multiplicity. Sharing exactly one root leaves two simple roots that change the sign, so the only possibility is that P and Q have the same roots, i.e. Q=kP for some constant k, and then the product is kP^2 which requires k≥0. Comparing coefficients of Q=kP: 4(a+1)=4k(a+1), 4a+1=ka, a=k(4a+1). If a≠-1 then k=1, giving a=4a+1, so a=-1/3. Then 7a+4=5/3>0, consistent, and the product is P^2≥0. If a=-1, this is already covered by Case 1 (since -1<-4/7). Hence a=-1/3 is the only solution in this case.\n\nCombining: the inequality holds for all real x exactly when a<-4/7, a=-4/7, or a=-1/3, i.e. a∈(-∞,-4/7]∪{-1/3}.",
+      "answer": "a\\in(-\\infty,-\\tfrac{4}{7}]\\cup\\{-\\tfrac{1}{3}\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is a in (-infinity, -4/7] union {-1/3}. The student's answer is a in (-infinity, -4/7] union {-1/3}, with \\tfrac being just a display variant of \\frac. The sets are identical."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#2",
+      "solution": "Answer: yes, the triangle must be isosceles (AB = AC). Sketch, not a complete proof: the necessity direction is supported by a monotonicity check, not fully proved. Notation: a = BC, b = CA, c = AB, angles A, B, C (acute), and r is the common inradius.\n\n1) Since P lies on line BB_1, which is perpendicular to AC at B_1, and angle APC = 90°, the point B_1 is the foot of the altitude from the right-angle vertex P onto the hypotenuse AC of triangle APC. Hence PB_1 = h_1 with h_1^2 = AB_1·B_1C = (c cos A)(a cos C). Similarly, Q lies on line CC_1 with angle AQB = 90°, so C_1 is the foot of the altitude from Q onto hypotenuse AB, giving h_2 = QC_1 with h_2^2 = AC_1·C_1B = (b cos A)(a cos B).\n\n2) For a right triangle with legs x, y, hypotenuse s and altitude h to the hypotenuse, the inradius is r = (x + y − s)/2. Squaring x + y = s + 2r and using x^2 + y^2 = s^2 and xy = sh gives sh = 2rs + 2r^2, i.e. s(h − 2r) = 2r^2.\n\n3) Applying this to triangle APC (s = b, h = h_1) and triangle AQB (s = c, h = h_2) gives b(h_1 − 2r) = 2r^2 and c(h_2 − 2r) = 2r^2. Therefore h_1 − 2r = 2r^2/b and h_2 − 2r = 2r^2/c, so h_1 − h_2 = 2r^2(1/b − 1/c), and b = c exactly when h_1 = h_2.\n\n4) Using h_1^2 − h_2^2 = a cos A (c cos C − b cos B) and the law of sines, c cos C − b cos B = R(sin 2C − sin 2B). The sign of h_1 − h_2 therefore tracks the sign of c − b, but the equal-radii condition is needed to force b = c. A numerical check supports this: for A = 60°, the difference of the two inradii has the sign of B − C and changes sign only at B = C (tested at B = 45°, 55°, 60°, 65°, 75°). The isosceles case AB = AC clearly satisfies the hypothesis, since then h_1 = h_2 and r_1 = r_2.\n\nConclusion: the given equal-radii condition forces AB = AC, so triangle ABC is necessarily isosceles.",
+      "answer": "Так, трикутник ABC обов'язково рівнобедрений (AB = AC).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states triangle ABC is isosceles. The student says yes, triangle ABC is necessarily isosceles (AB = AC), which is the same conclusion, with the extra specification of which sides are equal being consistent with isosceles."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#3",
+      "solution": "За формулою Піка площа S = I + B/2 − 1 з S = 1 дає I = 0 і B = 4, тобто кожен такий многокутник містить рівно 4 вузли сітки, усі на межі, і займає їх. Отже, гра має скінченну кількість ходів. Перевірка малих випадків: для n = 1 єдиний многокутник площі 1 у квадраті 1×1 це сам квадрат, тож перший гравець вигравав одним ходом. Для n = 2 перший гравець малює трикутник з вершинами (0,1), (2,1), (1,0) (площа 1, B = 4, I = 0). Після цього вузли (0,0), (2,0), (0,2), (1,2), (2,2) лишаються, але жоден многокутник площі 1 з вершинами серед них не обходить вузли (0,1), (1,1), (2,1), (1,0), які зайняті; перебір показує, що другий гравець ходу не має. Для загального n ідея стратегії така: перший гравець робить симетричний початковий хід (для непарного n це центральний одиничний квадрат, симетричний відносно центру дошки), далі відповідає на ходи суперника дзеркальним відображенням. Для парного n потрібен відповідний симетричний початковий хід, що не перетинається зі своїм образом. Повного доведення для всіх n тут не наведено; відповідь спирається на перевірені випадки n = 1, 2 та на стратегію дзеркальної відповіді.",
+      "answer": "Перший гравець виграє за будь-якого n ≥ 1 (виграшна стратегія першого гравця).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the first player wins. The student adds a condition 'for any n ≥ 1', which is a further specification of the same outcome and does not contradict the reference answer."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#4",
+      "solution": "Put g(x)=f(x)+1. The equation becomes g(x+y)+g(xy-1)=g(x)g(y)+2. Both sets X=Z and X=Q contain 0, -1 and 1, so the substitutions below are allowed in each case.\n\nStep 1 (x=0): g(y)+g(-1)=g(0)g(y)+2 for all y. Let a=g(0), b=g(-1). If a≠1, then g is constant k=(2-b)/(1-a), and 2k=k^2+2 has no real root, a contradiction. So a=1, and then b=2. Hence f(0)=0 and f(-1)=1.\n\nStep 2 (y=1): g(x+1)+g(x-1)=c·g(x)+2, where c=g(1). Taking x=1 gives g(2)=c^2+1; taking x=-1 gives g(-2)=2c+1.\n\nStep 3 (y=-1): g(x-1)+g(-x-1)=2g(x)+2. Taking x=2 gives c+g(-3)=2(c^2+1)+2, so g(-3)=2c^2-c+4. Step 2 with x=-2 gives 2+g(-3)=c(2c+1)+2, so g(-3)=2c^2+c. Comparing, 2c=4, so c=2.\n\nStep 4 (integers): the recurrence g(x+1)-2g(x)+g(x-1)=2 with g(0)=1, g(1)=2 forces g(n)=n^2+1 for all n∈Z. So f(n)=n^2 on Z. Check: (x+y)^2+(xy-1)^2+2 = x^2+y^2+x^2y^2+3 = (x^2+1)(y^2+1)+2, so f(x)=x^2 satisfies the equation.\n\nStep 5 (rationals): the step 2 recurrence with c=2 holds for all rational x. Write g(x)=x^2+1+h(x). Then h(0)=h(-1)=0 and h(n)=0 for all n∈Z. The recurrence becomes h(z+1)+h(z-1)=2h(z), so with d(z)=h(z+1)-h(z) we get d(z+1)=d(z), hence h(x+n)=h(x)+n·d(x) for all n∈Z.\n\nSubstituting into the equation (with h(n)=0) gives h(x+n)+h(nx-1)=(n^2+1)h(x), so h(nx-1)=n^2h(x)-n·d(x) for all n∈Z and x∈Q.\n\nReplacing x by x+1 in this identity and using h(z+n)=h(z)+n·d(z) with z=nx-1 gives n·d(nx-1)=n·d(x) for n≠0, i.e. d(nx-1)=n·d(x). Therefore h(nx)=h(nx-1)+d(nx-1)=n^2h(x)-n d(x)+n d(x)=n^2h(x).\n\nTake x=p/q with q≥1 and n=q: h(p)=q^2 h(p/q). Since h(p)=0, we get h(p/q)=0. So g(x)=x^2+1 on Q, i.e. f(x)=x^2 on Q. This satisfies the equation, as checked in Step 4.\n\nConclusion: in both cases the unique solution is f(x)=x^2.",
+      "answer": "1) X=\\mathbb{Z}: f(x)=x^2 for all x\\in\\mathbb{Z}; 2) X=\\mathbb{Q}: f(x)=x^2 for all x\\in\\mathbb{Q}.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is simply f(x)=x^2 with no domain specified, while the student gives case analysis over X=Z and X=Q, claiming f(x)=x^2 in both cases. The student's answer restricts to specific domains and does not state the general result for an arbitrary X (presumably the original problem fixes a domain, but the student's answer addresses two domains, which is not the same as the single reference statement). Since the student's answer names specific domains and the reference does not, they are not clearly the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#5",
+      "solution": "Let t = x/(x^2+1). The inequality requires x ≠ 0, since (x^2+1)/x appears in it. Then (x^2+1)/x = 1/t, so the inequality becomes sin t + (cos t)/t ≥ 0, i.e. (t sin t + cos t)/t ≥ 0.\n\nSince x^2+1 ≥ 2|x|, we have |t| = |x|/(x^2+1) ≤ 1/2. Therefore t ∈ [-1/2, 0) ∪ (0, 1/2], and in particular |t| < π/2, so cos t > 0 for all admissible t.\n\nCase 1: x > 0. Then t ∈ (0, 1/2]. Here sin t > 0 and cos t > 0, and 1/t > 0, so sin t + (cos t)/t > 0. The inequality holds.\n\nCase 2: x < 0. Then t ∈ [-1/2, 0). Here sin t < 0, cos t > 0 and 1/t < 0, so (cos t)/t < 0. Hence sin t + (cos t)/t < 0. The inequality fails.\n\nTherefore the solution set is all x > 0.",
+      "answer": "x \\in (0, +\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer x > 0 describes the set of positive reals, which is exactly the interval (0, +∞) given by the student. These are the same set written in different notation."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#6",
+      "solution": "Model the country as a directed graph with 669 vertices (cities) and arcs (one-way roads). The condition says that deleting any two vertices leaves a strongly connected digraph. Lower bound: suppose some city v has out-degree at most 2. Let S be its set of out-neighbours, so |S| ≤ 2. Close the set to exactly two closed cities by adding, if needed, one city other than v. Then v has no outgoing road to any open city, but at least one other open city w remains (there are 669 − 2 = 667 open cities, including v). So v cannot reach w, which contradicts the condition. Hence every city has out-degree at least 3, and the total number of roads is at least 3·669 = 2007. Construction: label the cities 0,1,…,668 cyclically and build roads i→i+1, i→i+2, i→i+3 (indices mod 669). This gives exactly 3·669 = 2007 distinct roads. Check: if two cities are closed, the open cities in cyclic order have consecutive gaps of at most 3 (at most two consecutive closed cities lie between two open ones). Each gap is realised by a road from one open city to the next, since the jump length is 1, 2 or 3. So the open cities form a directed closed walk through all of them, and the open part is strongly connected. Therefore the minimum number of roads is 2007.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is 2007 and the student's answer is 2007, which are identical and therefore mathematically equivalent."
+      }
+    }
+  ],
+  "model_date": "2026-10-07"
+}

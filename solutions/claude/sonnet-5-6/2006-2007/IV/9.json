@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/9.md#1",
+      "solution": "Let $f(x)=ax^2+4(a+1)x+4a+1$ and $g(x)=(4a+1)x^2+4(a+1)x+a$. We need $f(x)g(x)\\ge 0$ for all real $x$.\n\n**Degenerate cases.** If $a=0$, then $fg=(4x+1)(x^2+4x)$ is a cubic polynomial, so it takes negative values. If $a=-\\frac14$, then $fg=\\left(-\\frac14x^2+3x\\right)\\left(3x-\\frac14\\right)$ is also cubic, so it takes negative values. Neither value works.\n\n**Main case:** $a\\ne 0,\\ a\\ne-\\frac14$. Both factors are quadratics with the same discriminant\n$$D=16(a+1)^2-4a(4a+1)=4(7a+4).$$\n\n**1)** $a<-\\frac47$. Here $D<0$, and both leading coefficients $a$ and $4a+1$ are negative. So $f(x)<0$ and $g(x)<0$ for all $x$, hence $fg>0$. All such $a$ work.\n\n**2)** $a=-\\frac47$. Here $f(x)=-\\frac17(2x-3)^2$ and $g(x)=-\\frac17(3x-2)^2$, so $fg=\\frac1{49}(2x-3)^2(3x-2)^2\\ge 0$. This value works.\n\n**3)** $a>-\\frac47$. Here $D>0$, so each of $f$ and $g$ has two distinct (simple) real roots. Suppose a root $x_0$ of $f$ is not a root of $g$. Then $f$ changes sign at $x_0$, while $g$ keeps a constant nonzero sign near $x_0$. So $fg$ is negative somewhere, which is not allowed.\n\nTherefore $f$ and $g$ must have the same two roots, that is, $g=kf$ for some constant $k$:\n$$4a+1=ka,\\qquad 4(a+1)=4k(a+1),\\qquad a=k(4a+1).$$\nThe middle equation gives $a=-1$ or $k=1$. The value $a=-1$ is outside the range $a>-\\frac47$. So $k=1$, and then $4a+1=a$, giving $a=-\\frac13$.\n\nCheck: for $a=-\\frac13$ we have $f(x)=g(x)=-\\frac13(x^2-8x+1)$, so $fg=\\frac19(x^2-8x+1)^2\\ge 0$. This value works.\n\nCombining all cases gives $a\\in\\left(-\\infty;-\\frac47\\right]\\cup\\left\\{-\\frac13\\right\\}$.",
+      "answer": "$a\\in\\left(-\\infty;\\,-\\dfrac{4}{7}\\right]\\cup\\left\\{-\\dfrac{1}{3}\\right\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set: the interval (-∞, -4/7] together with the single point -1/3. The differences are only in formatting, such as the semicolon used as the interval separator and \\dfrac in place of \\frac."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#2",
+      "solution": "Вважаємо, що початкова клітина вже перетнута, бо тура на ній стоїть. Вільним назвемо прямокутник із неперетнутих клітин, з якого тура, зайшовши, не може вийти (його оточують перетнуті клітини або край дошки).\n\n**Лема.** Нехай тура стоїть поруч із вільним прямокутником R на продовженні його крайньої лінії (рядка чи стовпця), і гравець X своїм ходом заходить уздовж цієї лінії в R. Нехай x — розмір R у напрямку ходів X, а y — у напрямку ходів суперника Y. Якщо x<y, то Y має виграшну стратегію.\n\n**Доведення** (індукція за x). Якщо x=0, то X не має ходу. Нехай x≥1 (тоді y≥2), і X пройшов углиб R на k клітин, 1≤k≤x. Y у відповідь іде перпендикулярно до протилежного краю R (на y−1 клітин). Тепер k-та поперечна лінія прямокутника перетнута повністю, і X мусить іти в один із двох вільних прямокутників:\n• ближній (між стороною, з якої зайшов X, і цією лінією). Його розміри в напрямках X та Y дорівнюють k−1 та y−1, бо клітини лінії, якою заходив X, уже перетнуті;\n• дальній (за цією лінією), з розмірами x−k та y.\n\nВ обох випадках тура знову стоїть поруч із прямокутником на продовженні його крайньої лінії, причому розмір у напрямку X менший за розмір у напрямку Y і менший за x. За припущенням індукції Y виграє. Лему доведено.\n\n**1) Дошка 2007×2007.** Перший гравець першим ходом іде на самий верх лівого стовпця. Цей стовпець стає повністю перетнутим. Залишається вільний прямокутник заввишки 2007 і завширшки 2006, а тура стоїть поруч на продовженні його верхнього рядка. Ходить другий, тобто він є гравцем X: x=2006<y=2007. За лемою виграє **перший**.\n\n**2) Дошка 2006 (по вертикалі) × 2007.** Нехай перший гравець пішов у r-й знизу рядок, 2≤r≤2006. Другий іде в крайню праву клітину цього рядка, і r-й рядок стає повністю перетнутим. Тепер перший мусить іти вниз або вгору:\n• вниз: вільний прямокутник має висоту r−1 і ширину 2006 (лівий стовпець там уже перетнутий), причому r−1≤2005<2006;\n• вгору: вільний прямокутник має висоту 2006−r і ширину 2007, причому 2006−r<2007.\n\nВ обох випадках тура стоїть на продовженні правого стовпця прямокутника, гравцем X є перший, і x<y. За лемою виграє **другий**.",
+      "answer": "1) Виграє перший гравець. 2) Виграє другий гравець.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the first player wins in part 1 and the second player wins in part 2. The only difference is the choice of synonymous Ukrainian verbs (\"перемагає\" and \"виграє\")."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#3",
+      "solution": "**Rewriting.** Since $4^n+n2^{n+1}+2n^2=(2^n+n)^2+n^2$, setting $a=2^n+n$ turns the equation into\n$$m^2=a^2+n^2-4.$$\n\n**Small cases.**\n- $n=1$: $a=3$ and $m^2=6$, which is not a perfect square.\n- $n=2$: $a=6$ and $m^2=36$, so $m=6$.\n\n**Case $n\\ge 3$.** Here $n^2-4>0$, so $m^2>a^2$. On the other hand,\n$$(a+1)^2-m^2=2a+5-n^2=2^{n+1}+2n+5-n^2>0,$$\nbecause $2^{n+1}>n^2$.\n\nThe inequality $2^{n+1}>n^2$ follows by induction. It holds for $n=3$, since $16>9$. If it holds for some $n\\ge 3$, then $2^{n+2}>2n^2>(n+1)^2$, because $2n^2-(n+1)^2=(n-1)^2-2>0$.\n\nThus $a^2<m^2<(a+1)^2$. So $m^2$ lies strictly between two consecutive squares, which is impossible.\n\n**Check.** $4^2+2\\cdot 2^3+2\\cdot 2^2=16+16+8=40=6^2+4$.\n\nHence the only solution is $n=2$, $m=6$.",
+      "answer": "$(n,m)=(2,6)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer gives the same ordered pair (2, 6) as the reference, only labeling the components as (n, m)."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#4",
+      "solution": "Since $\\angle B=30^\\circ$, we have $AC=\\tfrac12 AB$. Consider the spiral similarity with center $A$, angle $60^\\circ$ and ratio $\\tfrac12$ that sends $B$ to $C$, and let it send $O$ to $O'$.\n\n1) Then $O'C=\\tfrac12 OB=2$ and $\\angle AO'C=\\angle AOB=120^\\circ$.\n\n2) In triangle $AOO'$ we have $AO'=\\tfrac12 AO$ and $\\angle OAO'=60^\\circ$. Hence $\\angle AO'O=90^\\circ$ and $OO'=\\tfrac{\\sqrt3}{2}AO$.\n\n3) We now find the position of the rays at $O'$. Let $A,B,C$ be labelled counterclockwise, so the rotation above is counterclockwise. Since $O$ lies inside $ABC$, ray $OB$ is obtained from ray $OA$ by a counterclockwise turn of $120^\\circ$. Hence ray $O'C$ is obtained from ray $O'A$ by a counterclockwise turn of $120^\\circ$. The vertices $A,O,O'$ are also in counterclockwise order, so ray $O'O$ is obtained from ray $O'A$ by a counterclockwise turn of $90^\\circ$. Therefore $\\angle OO'C=120^\\circ-90^\\circ=30^\\circ$.\n\n4) Let $AO=x$. The Law of Cosines in triangle $OO'C$ gives\n$$1=OC^2=\\frac34x^2+4-2\\cdot\\frac{\\sqrt3}{2}x\\cdot 2\\cdot\\cos30^\\circ=\\frac34x^2-3x+4.$$\nThus $\\frac34(x-2)^2=0$, so $x=2$.\n\nSuch a configuration exists: take $C(0,0)$, $A(\\sqrt7,0)$, $B(0,\\sqrt{21})$, $O\\left(\\frac{2}{\\sqrt7},\\sqrt{\\frac37}\\right)$. Then $O$ is inside the triangle, $OC=1$, $OB=4$, $OA=2$, and $AB^2=28=2^2+4^2+2\\cdot4$, so $\\angle AOB=120^\\circ$.",
+      "answer": "$AO=2$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state AO = 2, so the value and the quantity are identical."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#7",
+      "solution": "We assume that each of the $k$ colours is actually used. Otherwise one colour would work for every $k$, and the question would be trivial.\n\nUpper bound. We prove by induction on $n$ that if the sides and diagonals of an $n$-gon (the edges of $K_n$) are coloured so that no triangle has three different colours, then at most $n-1$ colours are used.\n\nFor $n=2$ this is clear. Let $n\\ge 3$ and remove a vertex $v$. The remaining $n-1$ vertices still satisfy the condition, so the segments between them use at most $n-2$ colours.\n\nCall a colour new if it occurs only on segments from $v$. Suppose there are two different new colours $\\alpha$ and $\\beta$, on segments $va$ and $vb$. The segment $ab$ does not pass through $v$ as an endpoint, so its colour $\\gamma$ is not new. Hence $\\gamma\\ne\\alpha$ and $\\gamma\\ne\\beta$. Then triangle $vab$ has three different colours, which is a contradiction.\n\nSo there is at most one new colour, and the total number of colours is at most $(n-2)+1=n-1$. For $n=2007$ this gives $k\\le 2006$.\n\nConstruction. Label the vertices $A_1,A_2,\\dots,A_{2007}$. For any $k$ with $1\\le k\\le 2006$, give the segment $A_iA_j$ $(i<j)$ the colour number $\\min(i,k)$.\n\nEvery colour $c\\in\\{1,\\dots,k\\}$ is used, since the segment $A_cA_{c+1}$ has colour $c$.\n\nIn any triangle $A_iA_jA_l$ with $i<j<l$, the sides $A_iA_j$ and $A_iA_l$ both have colour $\\min(i,k)$. So at least two sides of every triangle have the same colour.\n\nTherefore the required colouring exists exactly for $k=1,2,\\dots,2006$.",
+      "answer": "$k\\in\\{1,2,3,\\dots,2006\\}$ (тобто $1\\le k\\le 2006$)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's set {1, 2, ..., 2006}, also written as 1 ≤ k ≤ 2006, matches the reference range, with k understood as an integer index as is standard for such answers."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#8",
+      "solution": "Take indices modulo $2007$, so the system is $|x_i-x_{i+1}|=a\\,x_{i+2}$. Since $a>0$ and the left-hand sides are non-negative, all $x_i\\ge 0$.\n\nLet $M=\\max x_i$. Since $x_i,x_{i+1}\\in[0,M]$, we have $|x_i-x_{i+1}|\\le M$. For $M>0$, equality holds only if one of these two numbers is $0$ and the other is $M$.\n\n**1) $a>1$.** Choose $i$ with $x_{i+2}=M$. Then $aM=|x_i-x_{i+1}|\\le M$, so $(a-1)M\\le 0$, hence $M=0$. Thus all $x_i=0$, and this satisfies the system.\n\n**2) $a=1$.** If $M=0$, we get the zero solution. Let $M>0$ and $x_k=M$. Then $|x_{k-2}-x_{k-1}|=M$, so $(x_{k-2},x_{k-1})$ is $(0,M)$ or $(M,0)$.\n\nNow move backwards. The equation $|x_i-x_{i+1}|=x_{i+2}$ together with $0\\le x_i\\le M$ determines $x_i$ in each of the following cases:\n\n• if $(x_{i+1},x_{i+2})=(M,0)$, then $|x_i-M|=0$, so $x_i=M$;\n\n• if $(x_{i+1},x_{i+2})=(M,M)$, then $|x_i-M|=M$, so $x_i=0$ (the value $2M$ exceeds $M$);\n\n• if $(x_{i+1},x_{i+2})=(0,M)$, then $x_i=M$.\n\nHence the pairs of neighbours, read backwards, cycle as $(M,0)\\to(M,M)\\to(0,M)\\to(M,0)$. So the terms repeat with period $3$, and each period consists of two numbers equal to $M$ and one $0$. Moving around the circle we reach every index, so this describes the whole tuple.\n\n**Check.** Put $M=t$. Any three consecutive terms are $(t,t,0)$, $(t,0,t)$ or $(0,t,t)$, and in each case $|x_i-x_{i+1}|=x_{i+2}$ holds. Since $2007=3\\cdot 669$, the pattern closes up correctly around the circle. The value $t=0$ gives the zero solution.",
+      "answer": "1) $a>1$: $x_1=x_2=\\dots=x_{2007}=0$.\n2) $a=1$: $(x_1,x_2,\\dots,x_{2007})$ is one of\n$(t,t,0,\\;t,t,0,\\;\\dots,\\;t,t,0)$,\n$(t,0,t,\\;t,0,t,\\;\\dots,\\;t,0,t)$,\n$(0,t,t,\\;0,t,t,\\;\\dots,\\;0,t,t)$,\nwhere $t\\ge 0$ is arbitrary (each block of three is repeated $669$ times).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Part 1 matches: both give only the zero solution. Part 2 also matches. The student's three period-3 patterns (t,t,0), (t,0,t) and (0,t,t), repeated 669 times with t ≥ 0, are exactly the reference's zero tuple together with its three patterns for b > 0. The labels a>1 and a=1 appear to name the problem's two cases, corresponding to parts 1 and 2 of the reference. The reference does not state these conditions, so this correspondence is assumed."
+      }
+    }
+  ]
+}

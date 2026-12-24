@@ -1,0 +1,55 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "Початкова ціна 1.5 грн. Після двох підвищень і зниження ціна дорівнює 1.5 · 1.05 · 1.06 · 0.89. Обчислимо: 1.05 · 1.06 = 1.113; 1.113 · 0.89 = 0.99057. Тоді 1.5 · 0.99057 = 1.485855 грн. Різниця: 1.5 - 1.485855 = 0.014145 грн. Отже, ціна змінилася — вона знизилася на 0.014145 грн.",
+      "answer": "Так, знизилася на \\frac{2829}{200000} грн = 0.014145 грн (стала 1.485855 грн).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the quantity decreased. The student's answer adds extra numerical detail, but it does not contradict the reference answer."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "Шукатимемо кількість тризначних чисел n таких, що n ≡ 3 (mod 8). Запишемо n = 8k + 3. Оскільки n — тризначне, маємо 100 ≤ n ≤ 999. Тоді 100 ≤ 8k + 3 ≤ 999, звідки 97 ≤ 8k ≤ 996. Звідси k має бути цілим і задовольняє 13 ≤ k ≤ 124. Кількість таких k дорівнює 124 - 13 + 1 = 112. Отже, існує 112 таких чисел.",
+      "answer": "112",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical number 112."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Позначимо A, N, F — учні, які вивчають англійську, німецьку та французьку. За умовою перетини включають тих, хто вивчає всі три мови: |A|=28, |N|=30, |F|=42, |A∩N|=8, |A∩F|=10, |N∩F|=5, |A∩N∩F|=3. Тоді лише дві мови: A∩N без F = 8-3=5, A∩F без N = 10-3=7, N∩F без A = 5-3=2. Лише одну мову: A = 28-(5+7+3)=13, F = 42-(7+2+3)=30, N = 30-(5+2+3)=20. За формулою включення-виключення кількість учнів, які вивчають щонайменше одну мову, дорівнює 28+30+42-(8+10+5)+3=80. Отже, жодної мови не вивчають 100-80=20.",
+      "answer": "Лише англійську: 13; лише французьку: 30; лише німецьку: 20; жодної: 20",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same counts: 13 only English, 20 only German, 30 only French, and 20 none. The difference is only ordering and wording."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "Нехай x — кількість правильно розв’язаних задач, a y — кількість неправильно розв’язаних. Тоді s = x + y — кількість спроб, і сума балів дорівнює 8x - 5y = 13. Оскільки всього 20 задач, x + y ≤ 20. З рівняння 8x - 5y = 13 за модулем 5 маємо 3x ≡ 3 (mod 5), отже x ≡ 1 (mod 5), тобто x = 5t + 1. Підставляючи, y = (8(5t+1) - 13)/5 = 8t - 1. Для y ≥ 0 треба t ≥ 1. Якщо t = 1, то x = 6, y = 7, тому x + y = 13, а 13 ≤ 20. Якщо t ≥ 2, то x + y = 13 + 10(t - 1) > 20, що неможливо. Отже, учень спробував розв’язувати 13 задач.",
+      "answer": "13",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states not only the total number 13, but also that 6 problems were solved correctly and 7 incorrectly. The student's answer contains only 13, so it omits the required breakdown and is not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "Рівняння лінійне: $ax=a+x+1$. Перенесемо $x$ вліво: $x(a-1)=a+1$. Якщо $a=1$, то $x=x+2$, що неможливо. Тому $a\\ne1$ і єдиний корінь дорівнює $x=\\frac{a+1}{a-1}=1+\\frac{2}{a-1}$. Потрібно, щоб корінь був парним цілим числом, тобто $x=2n$, де $n\\in\\mathbb{Z}$. Тоді $1+\\frac{2}{a-1}=2n$, звідки $\\frac{2}{a-1}=2n-1$, тобто $a-1=\\frac{2}{2n-1}$. Оскільки $a-1$ — ціле число, $2n-1$ має ділити $2$. Єдиний можливий натуральний випадок — $2n-1=1$, тобто $n=1$, а тоді $a-1=2$, отже $a=3$. Перевірка: при $a=3$ маємо $3x=3+x+1$, звідки $2x=4$ і $x=2$ — парний корінь.",
+      "answer": "a=3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same equation a = 3, with only formatting differences."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/8.md#1",
+      "solution": "We need $n^3=k!+2$.\n\n**Case $k\\ge 4$.** Here $k!$ is divisible by $4!=24$, and hence by $4$. Therefore $n^3=k!+2\\equiv 2 \\pmod 4$.\n\nIn particular, $n^3$ is even, so $n$ is even. But then $n^3$ is divisible by $8$, so $n^3\\equiv 0 \\pmod 4$. This is a contradiction, so there are no solutions with $k\\ge 4$.\n\n**Case $k\\le 3$.** Check each value:\n- $k=1$: $n^3=1!+2=3$, which is not a perfect cube.\n- $k=2$: $n^3=2!+2=4$, which is not a perfect cube.\n- $k=3$: $n^3=3!+2=8$, so $n=2$.\n\nCheck: $2^3-2=6=3!$.\n\nHence the only solution in natural numbers is $n=2$, $k=3$.",
+      "answer": "$n=2,\\ k=3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give n = 2 and k = 3; they differ only in LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#2",
+      "solution": "Number the vertices $1,2,\\ldots,2009$ in order around the polygon. The sides join consecutive numbers, and also $2009$ with $1$.\n\n**Part 1.** Let $k$ vertices be marked. Each marked vertex is an endpoint of two sides. No side has both endpoints marked, so these $2k$ sides are all different. Hence $2k\\le 2009$, and therefore $k\\le 1004$.\n\nExample with $1004$ vertices: mark $2,4,6,\\ldots,2008$. No two of them are adjacent, since vertices $1$ and $2009$ are not marked.\n\n**Part 2.** The condition is equivalent to saying that no three consecutive vertices are all marked.\n\n- If three consecutive vertices are marked, each of them is joined by a side to at least one of the other two, so the condition fails.\n- Suppose no three consecutive vertices are marked. Two sides among three vertices would have to share an endpoint, which would make the three vertices consecutive. So any three marked vertices are joined by at most one side. Hence one of them is joined to neither of the other two.\n\n**Upper bound.** There are $2009$ triples of consecutive vertices, and each triple contains at most $2$ marked vertices. Each vertex belongs to exactly $3$ such triples. So $3k\\le 2\\cdot 2009=4018$, and therefore $k\\le 1339$.\n\n**Example.** Leave unmarked the vertices $3,6,9,\\ldots,2007$ (there are $669$ of them) and the vertex $2009$. Mark all the others. This gives $2009-670=1339$ marked vertices. Going around the polygon, there are at most two marked vertices between neighbouring unmarked ones, so no three consecutive vertices are marked.",
+      "answer": "1) 1004; 2) 1339",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same values for the corresponding parts: part 1 is 1004 and part 2 is 1339. The only differences are in formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#3",
+      "solution": "Let $b$ be the number of boys and $g$ the number of girls. The boys gave away $bg$ candies and the girls gave away $bg$ candies, so $2bg$ candies were given in total. The children ate $2b+3g$ of them. Hence $2b+3g=\\frac14\\cdot 2bg$, so $bg-4b-6g=0$, which is equivalent to $(b-6)(g-4)=24$.\n\nEach boy received $g$ candies and ate 2, so $g\\ge 2$. Each girl received $b$ candies and ate 3, so $b\\ge 3$. If both factors were negative, then $0<6-b\\le 3$ and $0<4-g\\le 2$, so their product would be at most $6<24$. Therefore both factors are positive: $b-6=d$ and $g-4=\\frac{24}{d}$, where $d$ is a positive divisor of $24$.\n\nThen $b+g=10+d+\\frac{24}{d}$. Since $1\\le d\\le 24$, we have $(d-1)(d-24)\\le 0$, which gives $d+\\frac{24}{d}\\le 25$. So $b+g\\le 35$, with equality for $d=1$ or $d=24$, that is, $(b,g)=(7,28)$ or $(30,5)$.\n\nCheck for $(7,28)$: $2\\cdot 7\\cdot 28=392$ candies were given, and $2\\cdot 7+3\\cdot 28=98=\\frac{392}{4}$ were eaten.\n\nTherefore the largest possible number of children in the class is $35$.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 35."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#7",
+      "solution": "Вважаємо, що дошка має 2009 рядків і 4018 стовпців, а $(i,j)$ — клітинка в $i$-му рядку та $j$-му стовпці. Прямокутники $n\\times(n+2)$ можна розташовувати в обох напрямках.\n\n**Перший хід Варі.** Вона зафарбовує рамку прямокутника $2009\\times 2011$ (тобто $n=2009$), який займає всі рядки та стовпці $1$–$2011$.\n\nПісля цього незафарбовані клітинки утворюють два прямокутники:\n- $A$ — внутрішність рамки: рядки $2$–$2008$, стовпці $2$–$2010$, розмір $2007\\times 2009$;\n- $B$ — рядки $1$–$2009$, стовпці $2012$–$4018$, розмір $2009\\times 2007$.\n\nОбласті $A$ і $B$ відокремлені зафарбованими клітинками, а кожна рамка є зв'язною (по сторонах клітинок) фігурою. Тому кожна наступна рамка лежить цілком в $A$ або цілком в $B$.\n\n**Подальша стратегія.** Відображення $\\varphi(i,j)=(j-1,\\;i+2010)$ взаємно однозначно переводить клітинки $A$ у клітинки $B$, зберігаючи сусідство (це симетрія відносно діагоналі з паралельним перенесенням). Рамку прямокутника $a\\times b$ воно переводить у рамку прямокутника $b\\times a$, тобто дозволену рамку — у дозволену.\n\nЯкщо Таня зафарбовує рамку $F$ в $A$, то Варя зафарбовує $\\varphi(F)$ в $B$. Якщо ж Таня зафарбовує $F$ в $B$, то Варя зафарбовує $\\varphi^{-1}(F)$ в $A$.\n\nТакий хід завжди можливий. Справді, перед кожним ходом Тані зафарбовані клітинки області $B$ є точно образом зафарбованих клітинок області $A$: одразу після першого ходу в обох областях нічого не зафарбовано, і кожна наступна пара ходів цю властивість зберігає. Тому, якщо $F$ не перетинається з раніше зафарбованими клітинками, то й відповідна рамка Варі з ними не перетинається. Не перетинається вона і з $F$, бо лежить в іншій області.\n\nГра скінченна, і на кожен хід Тані Варя має відповідь. Отже, першою не зможе зробити хід Таня, а останню рамку зафарбує Варя.",
+      "answer": "Варя (перший гравець)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that Varya wins. The student's added note \"(first player)\" is a clarification of who Varya is and does not contradict the reference."
+      }
+    }
+  ]
+}

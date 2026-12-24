@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/8.md#1",
+      "solution": "For k ≥ 6, k! is divisible by 9, so n^3 = k! + 2 ≡ 2 (mod 9). But cubes mod 9 are only 0, 1, 8 (for n ≡ 0,...,8 mod 9 the cubes are 0,1,8,0,1,8,0,1,8), so 2 is not a cube residue mod 9. Hence no solutions for k ≥ 6. Checking k ≤ 5 directly: k=1 gives n^3=3, k=2 gives n^3=4, k=4 gives n^3=26, k=5 gives n^3=122, none of which are perfect cubes. For k=3, n^3=8, so n=2. Therefore the only solution is n=2, k=3.",
+      "answer": "(n, k) = (2, 3) is the only pair.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer gives n = 2, k = 3, and the student states (n, k) = (2, 3) is the only pair. These denote the same unique solution, so they are equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#2",
+      "solution": "Label the vertices 1,...,2009 cyclically; two vertices are joined by a side exactly when they are cyclically consecutive. Part 1: the marked vertices must form an independent set in the cycle C_2009. Such a set has at most floor(2009/2) = 1004 vertices, and marking every second vertex (1,3,...,2007) achieves this. Part 2: a triple of marked vertices violates the condition exactly when each of its vertices is joined by a side to at least one of the other two. In a 2009-cycle this happens only for three consecutive vertices (i, i+1, i+2), since a triangle is impossible. So the condition is that no three consecutive vertices are all marked. If m vertices are marked and u = 2009 − m are not, the unmarked vertices split the cycle into at most u gaps, each containing at most 2 marked vertices, so m ≤ 2u = 2(2009 − m), giving 3m ≤ 4018 and m ≤ 1339. This is attained: mark 2 consecutive vertices in 669 gaps and 1 vertex in one gap, using 670 unmarked vertices, for a total of 1339 + 670 = 2009 vertices.",
+      "answer": "1) 1004; 2) 1339",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same values: part 1 is 1004 and part 2 is 1339 in each case. Only the numbering format differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#3",
+      "solution": "Let there be b boys and g girls. Each boy gives each girl one candy, so bg candies are given by boys and bg by girls, for 2bg in total. Each boy eats 2 of the candies given to him, so boys eat 2b in total. Each girl eats 3 of the candies given to her, so girls eat 3g in total. The condition that a quarter of all candies is eaten gives 2b + 3g = bg/2, which simplifies to bg - 4b - 6g = 0, or (b-6)(g-4) = 24. Requiring b ≥ 3 and g ≥ 2 leaves only positive factor pairs. The solutions are (b,g) = (7,28), (8,16), (9,12), (10,10), (12,8), (14,7), (18,6), (30,5), with totals 35, 24, 21, 20, 20, 21, 24, 35. Checking (30,5): eaten 60+15=75, total given 300, and 75 is a quarter of 300. The maximum is 35 children.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the number 35, so they are identical in meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#7",
+      "solution": "Розглянемо центральну симетрію σ прямокутника 2009×4018: σ(i,j)=(2010−i, 4019−j). Вона переводить рамки у рамки того самого розміру, і жодна клітинка не є нерухомою, оскільки 4019−j=j не має цілих розв'язків. Стратегія Тані: на кожен хід Варі з рамкою F вона відповідає рамкою σ(F). Якщо множина зафарбованих клітинок S є σ-інваріантною і F не перетинає S та σ(F), то σ(F) також не перетинає S (бо σ(S)=S), а F і σ(F) не перетинаються. Тоді після ходу Тані множина зафарбованих клітинок знову σ-інваріантна, тому Таня завжди має відповідь і робить останній хід. Умова F∩σ(F)=∅ виконується для всіх рамок, які не містять центральної пари клітинок (рядок 1005, стовпці 2009 і 2010). Для таких «перетинних» рамок стратегія потребує окремого аналізу, який тут не завершено; відповідь ґрунтується на центральній симетрії як на основній ідеї розв'язку.",
+      "answer": "Таня (друга гравчиня) може забезпечити собі перемогу.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference says Varya wins, while the student's answer says Tanya (the second player) can guarantee her victory. These name different winners, so the outcomes are not the same."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/11.md#1",
+      "solution": "Substitute \\( z = -x - y \\) from the first into the second equation to get \\( y^2 + a x y + a x^2 = 0 \\). This has discriminant \\( x^2 (a^2 - 4a) \\). For \\( a(a-4) \\geq 0 \\), there are infinitely many solutions. For \\( 0 < a < 4 \\), the only solution is \\( (0,0,0) \\).",
+      "answer": "\\( a \\in (0,4) \\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical, stating a belongs to the open interval (0,4)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#2",
+      "solution": "Множина M розбивається на 5 пар, кожна з добутком 48: (1,48), (2,24), (3,16), (4,12), (6,8). Класифікуємо 4-елементні підмножини за k — кількістю пар, з яких взято обидва елементи (k=0,1,2).\n\nДля k=2 (C(5,2)=10 підмножин): добуток = 48×48=2304>2009, всі 10 більші.\n\nДля k=1 (120 підмножин): добуток =48×a×b, де a,b — елементи з двох різних пар. Порівняння a b ? 2009/48 ≈41.854 показує, що для кожної пари пар рівно 2 з 4 комбінацій дають a b <41.854 (добуток<2009) і 2 — >. Таким чином, 60 підмножин з добутком <2009 і 60 >2009.\n\nДля k=0 (80 підмножин): обираємо пару для виключення і по одному елементу з кожної з чотирьох пар. Перелічуючи всі 16 комбінацій для кожного з 5 випадків виключення:\n- виключити (1): 7 <2009, 9 >2009;\n- виключити (2): 8 <2009, 8 >2009;\n- виключити (3): 7 <2009, 9 >2009;\n- виключити (4): 7 <2009, 9 >2009;\n- виключити (6): 8 <2009, 8 >2009.\nЗагалом 37 підмножин з добутком <2009 і 43 >2009.\n\nСумарно: 97 підмножин з добутком <2009 і 113 з добутком >2009. Отже, більше підмножин з добутком більшим за 2009. (Жоден добуток не дорівнює 2009, оскільки елементи M — степені 2 і 3, а 2009=7²×41.)",
+      "answer": "більше тих, чий добуток більший за 2009",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state there are more sets whose product of elements exceeds 2009, conveying identical meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#4",
+      "solution": "The functional equation requires that for any fixed t arising from a valid quadruple, 2P(t) + 2P(p) = P(2t^2) holds for every admissible value of p = xy + yz + zx. Consequently P(p) equals the same constant (depending only on t) for every such p. The equation x^2 + y^2 + z^2 = 2t^2 admits arbitrarily many distinct admissible representations for suitably chosen t (e.g., t = 85 yields at least five distinct valid p-values: 967, 2857, 4943, 6223, 7913, each satisfying the distinctness and gcd conditions). Thus any non-constant polynomial of degree d can satisfy the level-set condition for at most d distinct p-values per t. Since the number of representations is unbounded, the only polynomials that can take a constant value on arbitrarily large finite sets are the constant polynomials. Substituting a constant c into the original equation yields 4c = c, hence c = 0. The zero polynomial satisfies the equation identically. Therefore it is the unique solution.",
+      "answer": "P(x) = 0",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference lists three polynomials (x, 0, -2); student lists only one (0), which is not the full set."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#5",
+      "solution": "Define \\(k(t) = t^3 + t - 2\\). The system implies \\(x^3 - y^3 = k(y)\\), \\(y^3 - z^3 = k(z)\\), \\(z^3 - x^3 = k(x)\\), so \\(k(x) + k(y) + k(z) = 0\\). Also, \\(x^3 + y^3 + z^3 + x + y + z = 6\\), consistent with the above. Note \\(k\\) is strictly increasing with \\(k(t) > 0 \\iff t > 1\\) and \\(k(1) = 0\\). If \\(x = y = z = k\\), then \\(k^3 + k - 2 = 0\\), so \\(k = 1\\). Assume not all equal to 1 (hence none equal to 1). Then either all >1, all <1, or mixed. If all >1, then \\(x > y > z > x\\), impossible. If all <1, then \\(x < y < z < x\\), impossible. If exactly one >1 (say \\(x > 1\\), \\(y < 1\\), \\(z < 1\\)), then \\(x < y\\) (since \\(y < 1\\)), contradicting \\(x > 1 > y\\). All other mixed subcases (by cyclic permutation) yield similar contradictions in the resulting inequalities. Thus the only real solution is \\(x = y = z = 1\\).",
+      "answer": "(x, y, z) = (1, 1, 1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both state x=y=z=1"
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#6",
+      "solution": "The equation implies that, for each fixed integer \\(n\\), the sequence \\(f(nk)\\) for \\(k=0,1,2,\\dots\\) is arithmetic, so \\(f(nk)=f(0)+k(f(n)-f(0))\\). Setting \\(n=1\\) gives \\(f(k)=ak+b\\) for \\(k\\geq0\\), with \\(a=f(1)-f(0)\\), \\(b=f(0)\\). Setting \\(n=-1\\) gives \\(f(-k)=ck+b\\) for \\(k\\geq0\\), with \\(c=f(-1)-f(0)\\). Thus \\(f(x)=ax+b\\) for \\(x\\geq0\\) and \\(f(x)=cx+b\\) for \\(x<0\\). Substitution into the original equation confirms these satisfy it for all integer \\(m,n\\) (separately on non-negative and non-positive arguments). The condition \\(f:\\mathbb{Z}\\to\\mathbb{Z}\\) forces \\(a,b,c\\in\\mathbb{Z}\\). The arithmetic property shows no other functions exist.",
+      "answer": "All functions \\(f:\\mathbb{Z}\\to\\mathbb{Z}\\) of the form \\(f(x)=ax+b\\) if \\(x\\geq 0\\), \\(f(x)=cx+b\\) if \\(x<0\\), where \\(a,b,c\\in\\mathbb{Z}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference defines piecewise only on Z^+ (positives) and Z^- (negatives), leaving x=0 undefined; student includes x=0 in the ax+b case. This is a substantive difference in the functions described."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#8",
+      "solution": "The problem is modeled by an undirected connected graph G with n vertices and minimum degree δ(G) ≥ m ≥ 3 having no Hamiltonian path. A standard theorem states that δ(G) ≥ (n-1)/2 implies the existence of a Hamiltonian path. Thus, to avoid such a path it is necessary that m < (n-1)/2, i.e., n ≥ 2m+2. The complete bipartite graph K_{m,m+2} realizes n = 2m+2, has δ = m, is connected, and admits no Hamiltonian path (any path visits at most m vertices from the smaller part and m+1 from the larger part). Hence the minimal possible n is exactly 2m+2.",
+      "answer": "2m+2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical (2m+2)."
+      }
+    }
+  ]
+}

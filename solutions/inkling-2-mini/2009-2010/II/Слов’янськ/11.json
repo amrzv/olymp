@@ -1,0 +1,35 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "Область визначення: x\\ne0. Оскільки |(x-5)/x|\\ge0 і x^2-x-12=(x-4)(x+3), твір не перевищує 0 або коли абсолютна величина дорівнює 0, або коли (x-4)(x+3)\\le0. Абсолютна величина дорівнює 0 при x=5; там другий множник дорівнює 8>0, але твір дорівнює 0, тому x=5 входить у розв'язок. Якщо |(x-5)/x|>0 (тобто x\\ne0 і x\\ne5), то потрібно -3\\le x\\le4; виключаємо x=0. Отже розв'язком є [-3,0)\\cup(0,4] разом із точкою 5.",
+      "answer": "x\\in[-3,0)\\cup(0,4]\\cup\\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same set: [-3,0) union (0,4] union {5}; only the interval separator notation differs (semicolon vs comma), which is equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Put t=x^2. If x=0, the equation gives 1=0, impossible. For t>0, divide by 2t: \\sin y=(t+1/t)/2. Since t+1/t\\ge2, the right-hand side is at least 1; but \\sin y\\le1. Hence equality holds: t+1/t=2 and \\sin y=1. Therefore t=1 and y=\\frac{\\pi}{2}+2\\pi k (k\\in\\mathbb Z), so x=\\pm1.",
+      "answer": "x=\\pm1,\\quad y=\\frac{\\pi}{2}+2\\pi k,\\quad k\\in\\mathbb Z",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same solution set: x is either -1 or 1, with y equal to pi/2 + 2*pi*k for any integer k. The separate branches in the reference and the ± notation in the student's answer are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Замінимо t=2x+1, тоді x=(t-1)/2 і f(t)=4((t-1)/2)^2+14((t-1)/2)=(t-1)^2+7(t-1)=t^2+5t-6. Отже рівняння f(x)=0 має вигляд x^2+5x-6=0, його корені -6 і 1; їх сума дорівнює -5.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same value, -5."
+      }
+    }
+  ]
+}

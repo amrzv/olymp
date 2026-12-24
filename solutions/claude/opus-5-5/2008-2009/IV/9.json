@@ -1,0 +1,65 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/9.md#1",
+      "solution": "Domain: the square roots require $|x|\\le 1$ and $|y|\\le 1$.\\n\\nSubstitution: let $a=\\sqrt{1-x^2}$ and $b=\\sqrt{1-y^2}$. Then $a,b\\in[0,1]$, $a^2=1-x^2$ and $b^2=1-y^2$. The right-hand side becomes $2-x^2-y^2=(1-x^2)+(1-y^2)=a^2+b^2$.\\n\\nThe equation is therefore $a+b=a^2+b^2$, which is equivalent to $a(1-a)+b(1-b)=0$.\\n\\nFor $a,b\\in[0,1]$ both terms $a(1-a)$ and $b(1-b)$ are nonnegative. Their sum is zero only if each term is zero. Hence $a\\in\\{0,1\\}$ and $b\\in\\{0,1\\}$.\\n\\nBack-substitution:\\n- $a=0$ gives $x^2=1$, so $x=\\pm1$.\\n- $a=1$ gives $x=0$.\\n- In the same way, $y\\in\\{-1,0,1\\}$.\\n\\nThe steps are equivalences, so every pair with $x,y\\in\\{-1,0,1\\}$ is a solution. Spot checks:\\n- $(0,0)$: $1+1=2$.\\n- $(\\pm1,0)$: $0+1=1$.\\n- $(\\pm1,\\pm1)$: $0+0=0$.\\n\\nThe required set is the 9 points $(x,y)$ with $x,y\\in\\{-1,0,1\\}$. On the plane these are the four vertices of the square $[-1,1]^2$, the four midpoints of its sides, and the origin.",
+      "answer": "The set consists of nine points: $\\{(x,y): x,y\\in\\{-1,0,1\\}\\}$, i.e. $(-1,-1),(-1,0),(-1,1),(0,-1),(0,0),(0,1),(1,-1),(1,0),(1,1)$. These are the vertices, the midpoints of the sides and the centre of the square $[-1,1]\\times[-1,1]$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the same nine points: every (x,y) with x,y ∈ {-1,0,1}. The student's extra geometric description (vertices, side midpoints and centre of the square) is consistent with that set."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#2",
+      "solution": "Нехай у класі $b$ хлопчиків і $g$ дівчаток.\n\n**Скільки цукерок подаровано.** Кожен хлопчик дав кожній дівчинці одну «Білочку» — це $bg$ цукерок. Кожна дівчинка дала кожному хлопчику один «Караван» — ще $bg$ цукерок. Разом подаровано $2bg$ цукерок.\n\n**Скільки з'їдено.** Хлопчики з'їли $2b$ цукерок, дівчатка — $3g$. Разом $2b+3g$.\n\n**Рівняння.** За умовою з'їдено чверть подарованого:\n$2b+3g=\\frac{2bg}{4}=\\frac{bg}{2}$.\nЗвідси $bg-4b-6g=0$, тобто $(b-6)(g-4)=24$.\n\n**Знаки множників.** Обидва множники не можуть бути від'ємними. Інакше $6-b\\le 5$ і $4-g\\le 3$, і їхній добуток не перевищував би $15<24$. Отже, $b-6=d>0$ і $g-4=\\frac{24}{d}$, де $d$ — додатний дільник числа 24.\n\n**Максимізація.** Кількість дітей дорівнює\n$b+g=10+d+\\frac{24}{d}$.\nПеребираємо дільники $d\\in\\{1,2,3,4,6,8,12,24\\}$. Значення $d+\\frac{24}{d}$ найбільше при $d=1$ або $d=24$ і дорівнює 25. Тому $b+g\\le 35$.\n\n**Перевірка.**\n- $b=7$, $g=28$: подаровано $2\\cdot7\\cdot28=392$, з'їдено $14+84=98=\\frac{392}{4}$.\n- $b=30$, $g=5$: подаровано $300$, з'їдено $60+15=75=\\frac{300}{4}$.\n\nУ обох випадках кожен хлопчик отримав щонайменше 2 цукерки, а кожна дівчинка — щонайменше 3, тож з'їсти їх було можливо.\n\nВідповідь: найбільша кількість дітей у класі — 35.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 35, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#4",
+      "solution": "Part 1. If $xt\\le 0$, then $xt<\\frac13$ holds trivially. Suppose $xt>0$. Then $x$ and $t$ have the same sign. Since $x\\le y\\le z\\le t$, all four numbers have that sign.\n\nCase $0<x\\le y\\le z\\le t$. Because $t>0$, $y\\ge x$ and $z\\ge x$, we get $yt\\ge xt$ and $zt\\ge xt$. Also $xy+xz+yz>0$. Hence $1=(xt+yt+zt)+(xy+xz+yz)>3xt$.\n\nCase $x\\le y\\le z\\le t<0$. Because $x<0$, $y\\le t$ and $z\\le t$, we get $xy\\ge xt$ and $xz\\ge xt$. Also $yz+yt+zt>0$, since each term is a product of two negative numbers. Hence $1=(xy+xz+xt)+(yz+yt+zt)>3xt$.\n\nIn every case $xt<\\frac13$.\n\nPart 2. By part 1, $C=\\frac13$ works. We show no smaller $C$ works.\n\nFor $0<\\varepsilon\\le\\frac1{\\sqrt6}$, take $x=y=z=\\varepsilon$ and $t=\\frac{1-3\\varepsilon^2}{3\\varepsilon}$.\n- The ordering holds: $t\\ge\\varepsilon$ is equivalent to $1-3\\varepsilon^2\\ge 3\\varepsilon^2$, i.e. $\\varepsilon^2\\le\\frac16$, which is true.\n- The condition holds: $xy+xz+yz+(x+y+z)t=3\\varepsilon^2+(1-3\\varepsilon^2)=1$.\n- For this choice, $xt=\\varepsilon t=\\frac13-\\varepsilon^2$.\n\nGiven any $C<\\frac13$, choose $\\varepsilon$ small enough that $\\varepsilon^2<\\frac13-C$. Then $xt>C$, so the inequality $xt<C$ fails.\n\nThus $xt$ gets arbitrarily close to $\\frac13$ but never reaches it, and the least constant is $C=\\frac13$.",
+      "answer": "$C=\\frac{1}{3}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give C = 1/3; the leading \"2.\" in the reference is just an item number, not part of the result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#5",
+      "solution": "Числа $a,b,c$ ненульові, бо стоять у знаменниках.\n\n**Крок 1: $(abc)^2=1$.** Із рівностей маємо:\n- з $a+\\frac1b=b+\\frac1c$: $a-b=\\frac1c-\\frac1b=\\frac{b-c}{bc}$;\n- з $b+\\frac1c=c+\\frac1a$: $b-c=\\frac{c-a}{ca}$;\n- з $c+\\frac1a=a+\\frac1b$: $c-a=\\frac{a-b}{ab}$.\n\nПеремноживши ці три рівності, отримаємо\n$$(a-b)(b-c)(c-a)=\\frac{(a-b)(b-c)(c-a)}{(abc)^2}.$$\nЧисла попарно різні, тому $(a-b)(b-c)(c-a)\\neq0$. Після скорочення $(abc)^2=1$, тобто $abc=\\pm1$.\n\n**Крок 2: обидва значення досягаються.**\n- $a=2,\\ b=-1,\\ c=\\tfrac12$. Тоді $a+\\frac1b=2-1=1$, $b+\\frac1c=-1+2=1$, $c+\\frac1a=\\tfrac12+\\tfrac12=1$. Отже, умова виконується і $abc=-1$.\n- $a=1,\\ b=-\\tfrac12,\\ c=-2$. Тоді $a+\\frac1b=1-2=-1$, $b+\\frac1c=-\\tfrac12-\\tfrac12=-1$, $c+\\frac1a=-2+1=-1$. Отже, умова виконується і $abc=1$.\n\n**Відповідь:** добуток $abc$ може дорівнювати $1$ або $-1$.",
+      "answer": "$abc = 1$ або $abc = -1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer ±1 means the value is 1 or -1. The student's answer, abc = 1 або abc = -1 (\"або\" means \"or\"), gives the same two values for abc, so the two answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#6",
+      "solution": "Rewrite the equation as $m^2-9=2p^2+p$, that is, $(m-3)(m+3)=p(2p+1)$.\n\nSince $p\\ge 2$, we have $m^2\\ge 8+2+9=19$, so $m\\ge 5$ and $m-3>0$. Because $p$ is prime, either $p\\mid m-3$ or $p\\mid m+3$.\n\nCase 1: $m-3=kp$ with integer $k\\ge 1$. Then $m+3=kp+6$, and dividing $(m-3)(m+3)=p(2p+1)$ by $p$ gives $k(kp+6)=2p+1$.\n- If $k\\ge 2$, the left side is at least $2(2p+6)=4p+12>2p+1$, which is impossible.\n- So $k=1$, and $p+6=2p+1$ gives $p=5$, $m=3+5=8$.\n\nCase 2: $m+3=kp$ with integer $k\\ge 1$. Then $m-3=kp-6$, and dividing by $p$ gives $k(kp-6)=2p+1$, that is, $p(k^2-2)=6k+1$.\n- For $k\\ge 7$: $k^2-6k-3=k(k-6)-3>0$, so $k^2-2>6k+1$. This would force $0<p<1$, which is impossible.\n- For $k=1,\\dots,6$: $p=\\frac{6k+1}{k^2-2}$ takes the values $-7,\\ \\frac{13}{2},\\ \\frac{19}{7},\\ \\frac{25}{14},\\ \\frac{31}{23},\\ \\frac{37}{34}$. None of these is a prime.\n\nSo Case 2 gives no solutions.\n\nCheck: $2\\cdot 25+5+9=64=8^2$.\n\nThe only solution is $p=5$, $m=8$.",
+      "answer": "$p=5,\\ m=8$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give p = 5 and m = 8; the only difference is formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#7",
+      "solution": "Вважаємо, що прямокутник n×(n+2) можна розміщувати в обох орієнтаціях. Пронумеруємо рядки 1,…,2009 і стовпці 1,…,4018.\n\n**Перший хід Варі.** Варя зафарбовує рамку прямокутника 2009×2011 (n=2009), який займає всі рядки і стовпці 1–2011. Хід допустимий, бо 2009 ≤ 2009 і 2011 ≤ 4018. Після нього незафарбовані клітини утворюють рівно два прямокутники:\n- A — рядки 2–2008, стовпці 2–2010 (всередині рамки), розмір 2007×2009;\n- B — рядки 1–2009, стовпці 2012–4018 (праворуч від рамки), розмір 2009×2007.\n\nКлітини A лежать у стовпцях ≤ 2010, а клітини B — у стовпцях ≥ 2012. Тому жодна клітина A не має спільної сторони з клітиною B. Кожна рамка (кільце або один із прямокутників 1×1, 2×2, 1×3, 2×4) зв'язна по сторонах клітин. Отже, будь-яка наступна рамка цілком лежить або в A, або в B.\n\n**Відповідність між частинами.** Означимо відображення φ: A → B, яке переводить клітину (рядок 1+j, стовпець 1+i), де 1 ≤ i ≤ 2009, 1 ≤ j ≤ 2007, у клітину (рядок i, стовпець 2011+j). Це симетрія відносно діагоналі разом зі зсувом, тобто бієкція клітин A на клітини B. Вона переводить рамку прямокутника a×b у рамку прямокутника b×a. Тому дозволена рамка переходить у дозволену.\n\n**Стратегія Варі.** Коли Таня зафарбовує рамку F в одній частині, Варя зафарбовує її образ φ(F) або φ^{-1}(F) в іншій частині.\n\n**Обґрунтування.** Інваріант: після кожного ходу Варі множина зафарбованих клітин у B дорівнює φ(множина зафарбованих клітин у A). Після першого ходу обидві множини порожні, тож інваріант виконано. Нехай Таня зафарбувала F ⊂ A (для B міркування аналогічні). Рамка F не перетинає зафарбованих клітин A, тому φ(F) не перетинає зафарбованих клітин B. Крім того, φ(F) ⊂ B не перетинається з F ⊂ A. Отже, хід Варі допустимий, і інваріант зберігається.\n\nТаким чином, після кожного ходу Тані Варя має відповідь. Гра скінченна, бо кожен хід зафарбовує хоча б одну клітину. Тому ходи першою вичерпає Таня, і останню рамку зафарбує Варя.",
+      "answer": "Варя (перший гравець) може забезпечити собі виграш.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say that Varya wins. The student's added remark that she is the first player does not change the result."
+      }
+    }
+  ]
+}

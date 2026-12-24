@@ -1,0 +1,65 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/11.md#1",
+      "solution": "-\frac{1}{4} < a \neq b < \frac{5}{2}",
+      "answer": "\boxed{-\frac{1}{4} < a < \frac{5}{2}}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer provides a range of possible values for 'a', whereas the reference answer specifies exact equalities. These cannot be equivalent as a single value versus multiple values."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#2",
+      "solution": "(−1,0),(4,73),(8,241),(16,1057),(32,4223),(64,\text{无解})",
+      "answer": "\boxed{\begin{aligned} k &= 2^{n-6} \\ n &= a_{2n+1}\\ a_9=1057,a_{16}=4223\\ \bigcup_{n\neq9,16} (k, a_{2n+1})\\ \bigcup_{n=0}^{-\frac{11}{2}} 2^{6+n}\\ \\ \text{Значення } k:& k=0,4,8,32\\\\ n:=9,17,33,65,\text{无} \\\\ a_3=73 ,a_{17}=2416,a_{33}=1057^2,a_{65}=4223^2\n\bigcup 2^{6+n},n\neq9,16",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student answer is not a direct equivalence to the reference. While some values coincide (e.g., k=0 and n=4), the student's formulation introduces new elements like 'a_9', 'a_{16}', and expands upon expressions such as 'bigcup' usage, which are absent in the correct solution. Moreover, there is an inconsistency with defined sequences where a3 is mentioned without prior definition; also included incorrect or irrelevant values for n (e.g., 33,65) that do not align solely under k=0,4."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#4",
+      "solution": "-1",
+      "answer": "\\mathop{\text{льбо}}\\text{не існує такого } n",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student answered that there is no such n, while the reference answer gives a specific value of n=3. These answers do not match."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#5",
+      "solution": "-1",
+      "answer": "(There is no such natural number N.)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Phi's response lacks a valid counterexample to the problem statement, as it does not provide specific reasoning or evidence disproving the existence of such an N. The absence of any concrete analysis undermines its equivalence with the correct answer which identifies a numerical value for N."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#7",
+      "solution": "There are no such functions.",
+      "answer": "There are no solutions.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The correct answer is f(k) = k + 2, while the student's answer that there are no solutions does not match with it."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#8",
+      "solution": "[{",
+      "answer": "For \textbf{both} $n=2009$ and $n=2010$, the answer is affirmative. A possible strategy is to repeatedly swap adjacent pairs of numbers that are congruent modulo some function of $n$. For example, one can use a potential function based on the sum over all pairs of consecutive terms weighted by their difference (or other suitable weights) so that each allowed operation decreases this sum. Since there are no forbidden values for $(i,j)$ and swaps always maintain monotonicity with respect to an appropriately defined ordering, the process terminates in a finite number of steps with a monotonic arrangement.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer for both questions differs in form and content from the reference answers. The provided text does not align with either 'не завжди' or 'звичайно'. It appears to be an explanation of a mathematical strategy, which is unrelated to the short responses expected as correct answers."
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#1.4",
+      "solution": "Сума двох різних натуральних чисел не менша за \\(3\\), тож проста сума може бути лише непарною. Її дає пара чисел різної парності. Якщо серед шести чисел \\(k\\) парних, то таких пар \\(k(6-k)=9-(k-3)^2\\le 9\\). Отже, \\(10\\) простих сум бути не може.\n\nВізьмемо парні числа \\(2,8,14\\) і непарні \\(3,5\\). Вони дають шість простих сум: \\(5,11,17,7,13,19\\). Якщо третє непарне число — \\(29\\), то додаються три прості суми \\(31,37,43\\), і всього їх \\(9\\). Якщо ж третє непарне число — \\(21\\), то додаються суми \\(23,29,35\\), з яких лише \\(35=5\\cdot7\\) складена, і простих сум усього \\(8\\).",
+      "answer": "«Хтоде» і «Будьде».",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student lists «Хтоде» and «Будьде», but the reference also specifies that these two may be telling the truth and that «Дехто» is mistaken."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.1",
+      "solution": "Нехай \\(M=985\\) і \\(N=1393\\). Оскільки \\(2M^2-N^2=1\\), ці числа взаємно прості. Для кожного \\(1\\le k\\le 2009\\) маємо\n\\[\n0<k\\sqrt{2}-\\frac{kN}{M}=\\frac{k}{M(M\\sqrt{2}+N)}<\\frac1M,\n\\]\nбо \\(M\\sqrt{2}+N>M+N=2378\\). Відстань від \\(kN/M\\) до найменшого цілого числа, що строго більше за нього, становить щонайменше \\(1/M\\). Тому \\(k\\sqrt{2}\\) і \\(kN/M\\) мають однакові цілі частини.\n\nКрім того, для будь-якої пари \\((m,n)\\), що задовольняє умову, рівність при \\(k=m\\) дає \\(n/m\\le\\sqrt{2}\\), а при \\(k=M\\) — \\(n/m\\ge N/M\\). Звідси \\(0\\le Mn-Nm\\le m/(M\\sqrt{2}+N)<1\\). Отже, \\(Mn-Nm=0\\), і через взаємну простоту пара \\((M,N)\\) єдина.",
+      "answer": "Так, \\((m,n)=(985,1393)\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm existence. The student also offers (985, 1393) as a witness without claiming it is unique."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.2",
+      "solution": "If \\(n\\ge 4\\), consider a \\(4\\times4\\) subtable. Among the consecutive intervals of length 2, positions \\(1,2,3,4\\) occur \\(1,2,2,1\\) times, respectively. The same counts hold for intervals of length 3. Since a cell’s multiplicity is the product of its row and column counts, each cell occurs equally often in the \\(2\\times2\\) squares and in the \\(3\\times3\\) squares. Thus the nine \\(2\\times2\\) sums and the four \\(3\\times3\\) sums have the same total, which is impossible because the first total is negative and the second is positive.\n\nFor \\(n=3\\), put \\(2,-3,2\\) from top to bottom in every column. Each \\(2\\times2\\) square then has sum \\(-2\\), and each \\(3\\times3\\) square has sum \\(3\\), for every \\(m\\ge 3\\).",
+      "answer": "\\(\\{(3,m):m\\in\\mathbb N,\\ m\\ge 3\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student restricts m to natural numbers. The reference only requires m ≥ 3, so under the usual real-number interpretation it also includes pairs such as (3, 3.5)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.4",
+      "solution": "Нехай початкова трійка — \\((a,b,c)\\). Після першого кроку маємо \\((a,u,v)\\), де \\(u=b/\\gcd(b,c)\\), \\(v=c/\\gcd(b,c)\\) і \\(\\gcd(u,v)=1\\). На другому кроці дільник дорівнює \\(d=\\gcd(a,v)\\). Оскільки \\(d\\) і \\(u\\) взаємно прості, на третьому кроці дільник дорівнює \\(\\gcd(a/d,u)=\\gcd(a,u)\\). Отже, остаточний добуток \\(\\frac{auv}{(\\gcd(a,u)\\gcd(a,v))^2}\\) не змінюється при перестановці \\(b\\) і \\(c\\). Тому відповідь залежить лише від вибору першого числа, а таких виборів не більше трьох.\n\nДля чисел \\(6,12,18\\) запишемо перестановку як \\((6x,6y,6z)\\), де \\(\\{x,y,z\\}=\\{1,2,3\\}\\). Після першого кроку маємо \\((6x,y,z)\\). Оскільки \\(yz\\mid 6\\), на другому і третьому кроках ділимо відповідно на \\(z\\) і \\(y\\). Остаточна трійка — \\((6x/(yz),1,1)=(x^2,1,1)\\), бо \\(xyz=6\\). Отже, отримуємо три різні добутки: \\(1,4,9\\).",
+      "answer": "\\(3\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number 3. The LaTeX delimiters only affect formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#3.3",
+      "solution": "Let \\(P\\) be the set of indices with \\(a_i=1\\). The signed sum is \\(2\\sum_{i\\in P}2^i-\\sum_{i=3}^{2008}2^i\\). Since the latter sum is \\(2^{2009}-8\\), the required equality is equivalent to \\(\\sum_{i\\in P}2^i=2^{2008}+1000\\). Now \\(1000=2^9+2^8+2^7+2^6+2^5+2^3\\), so the stated signs give the required sum.\n\nFor uniqueness, suppose two distinct sets gave the same sum. Let \\(k\\) be the largest index belonging to exactly one of them. In the difference of the two sums, the term \\(\\pm 2^k\\) cannot be canceled by the smaller terms, whose total absolute value is at most \\(\\sum_{i=3}^{k-1}2^i=2^k-8<2^k\\). Thus \\(P\\), and hence every sign, is uniquely determined.",
+      "answer": "Unique solution: \\(a_i=\\begin{cases}1,&i\\in\\{3,5,6,7,8,9,2008\\},\\\\-1,&i\\in\\{4\\}\\cup\\{10,11,\\ldots,2007\\}.\\end{cases}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference assigns 1 to a_4 and to a_10 through a_2007, while the student assigns -1 to those terms. The other listed values agree."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.1",
+      "solution": "Оскільки \\(2^n=m^2(m+1)-16\\) є цілим числом, то \\(n\\ge 0\\). Крім того, \\(m^2(m+1)>0\\), звідки \\(m\\ge 1\\).\n\nЗа модулем \\(7\\) вираз \\(2^n+16\\) має остачі \\(3,4,6\\) відповідно для \\(n\\equiv 0,1,2\\pmod{3}\\). Для \\(m\\equiv 0,1,\\ldots,6\\pmod{7}\\) остачі \\(m^2(m+1)\\) дорівнюють відповідно \\(0,2,5,1,3,3,0\\). Єдина спільна остача — \\(3\\), тому \\(3\\mid n\\) і \\(m\\) має остачу \\(4\\) або \\(5\\) за модулем \\(7\\). Отже, \\(m\\ge 4\\), а \\(2^n=(2^{n/3})^3\\) є кубом цілого числа.\n\nЯкщо \\(m\\ge 5\\), то \\(m^3<m^3+m^2-16<(m+1)^3\\). Між кубами двох послідовних цілих чисел немає іншого цілого куба, тож залишається лише \\(m=4\\). Тоді \\(m^3+m^2-16=64=2^6\\), отже \\(n=6\\).",
+      "answer": "\\(\\{(4,6)\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The singleton solution set {(4, 6)} gives exactly m = 4 and n = 6 in the order (m, n)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.2",
+      "solution": "Write the original numbers as \\(3x-2\\) for \\(x=1,\\ldots,10\\). Let \\(x_1,\\ldots,x_{10}\\) be their normalized cyclic order and set \\(t_i=x_i+x_{i+1}+x_{i+2}\\), with indices modulo 10. Each number occurs in three sums, so \\(\\sum_i t_i=165\\).\n\nSuppose every \\(t_i\\le17\\). Adjacent sums are distinct because \\(t_{i+1}-t_i=x_{i+3}-x_i\\ne0\\). Thus \\(t_i+t_{i+1}\\le33\\). These ten pair sums total \\(330\\), so each equals \\(33\\), giving \\(t_{i+2}=t_i\\) for every \\(i\\). It follows that \\(x_{i+6}-x_i=(t_{i+4}-t_{i+3})+(t_{i+1}-t_i)=0\\), contradicting distinctness. Hence the maximum is at least \\(18\\).\n\nThe cyclic order \\((4,3,10,5,2,7,9,1,6,8)\\) has triple sums \\((17,18,17,14,18,17,16,15,18,15)\\), so \\(18\\) is attained. Converting back, the minimum possible \\(S\\) is \\(3\\cdot18-6=48\\).",
+      "answer": "48",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers equal 48."
+      }
+    }
+  ]
+}

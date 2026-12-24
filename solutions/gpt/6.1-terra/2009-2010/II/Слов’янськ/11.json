@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.1-terra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "ОДЗ: \\(x\\ne0\\). Модуль невід’ємний і дорівнює нулю при \\(x=5\\), тому це значення є розв’язком. Для \\(x\\ne0,5\\) нерівність рівносильна \\((x-4)(x+3)\\le0\\), звідки \\(-3\\le x\\le4\\). Вилучаємо \\(x=0\\) і додаємо \\(x=5\\).",
+      "answer": "\\(\\left[-3,0\\right)\\cup\\left(0,4\\right]\\cup\\{5\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same union of intervals and the singleton {5}."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Маємо \\(x^4+1-2x^2\\sin y=(x^2-1)^2+2x^2(1-\\sin y)\\). Обидва доданки невід’ємні, тому їхня сума дорівнює нулю тоді й лише тоді, коли \\(x^2=1\\) і \\(\\sin y=1\\). Звідси отримуємо всі наведені пари.",
+      "answer": "\\((x,y)=\\left(\\pm1,\\frac{\\pi}{2}+2\\pi k\\right),\\quad k\\in\\mathbb Z.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ±1 notation gives both x = -1 and x = 1, with the same family of y-values in each case."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Покладемо \\(t=2x+1\\), тоді \\(x=\\frac{t-1}{2}\\). Отже, \\(f(t)=(t-1)^2+7(t-1)=t^2+5t-6=(t-1)(t+6)\\). Корені рівняння — \\(1\\) і \\(-6\\), тому їхня сума дорівнює \\(-5\\).",
+      "answer": "\\(-5\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number -5."
+      }
+    }
+  ]
+}

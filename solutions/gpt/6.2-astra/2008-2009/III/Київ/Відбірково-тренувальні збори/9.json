@@ -1,0 +1,75 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#1.4",
+      "solution": "Сума двох різних натуральних чисел більша за 2, тому вона може бути простою лише тоді, коли доданки різної парності. Якщо серед шести чисел \\(k\\) парних, то пар із доданками різної парності рівно \\(k(6-k)=9-(k-3)^2\\le 9\\). Отже, «Дехто» не міг сказати правду.\n\nВізьмемо парні числа \\(4,10,16\\) і непарні \\(1,3,x\\). Додаючи до парних чисел спочатку \\(1\\), а потім \\(3\\), дістаємо шість простих сум: \\(5,11,17\\) та \\(7,13,19\\). Якщо \\(x=27\\), то решта трьох сум із доданками різної парності — \\(31,37,43\\), усі прості. Отже, простих сум рівно 9. Якщо ж \\(x=19\\), то ці три суми — \\(23,29,35\\), з яких лише перші дві прості. Тоді простих сум рівно 8.",
+      "answer": "«Хтоде» (9) та «Будьде» (8).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student lists exactly Хтоде and Будьде as the possible truth-tellers, implicitly excluding Дехто. The parenthetical numbers do not change that set."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.1",
+      "solution": "Let \\(r=\\max_{1\\le j\\le 2009}\\frac{\\lfloor j\\sqrt{2}\\rfloor}{j}\\). Reducing the maximizing fraction gives \\(r=n/m\\) with \\(n,m\\) coprime and positive and \\(m\\le 2009\\). Every fraction in the maximum is at most \\(\\sqrt{2}\\), so for each \\(1\\le k\\le 2009\\) we have\\[\\lfloor k\\sqrt{2}\\rfloor\\le kr=\\frac{kn}{m}\\le k\\sqrt{2}<\\lfloor k\\sqrt{2}\\rfloor+1.\\] Thus \\(\\lfloor kn/m\\rfloor=\\lfloor k\\sqrt{2}\\rfloor\\) for every required \\(k\\).",
+      "answer": "Yes.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“Так, існує” means “Yes, it exists.” The student’s “Yes” affirms the same existence claim."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.2",
+      "solution": "If \\(n\\ge4\\), then \\(m\\ge n\\) ensures that the table contains a \\(4\\times4\\) block. Within this block, the sum of all nine \\(2\\times2\\) square sums equals the sum of all four \\(3\\times3\\) square sums: in each total, every corner cell is counted once, every other boundary cell twice, and every interior cell four times. This is impossible, since the first total must be negative and the second positive.\n\nFor \\(n=3\\) and any \\(m\\ge3\\), fill every column with \\((2,-3,2)\\) from top to bottom. Then every \\(2\\times2\\) square has sum \\(-2\\), and every \\(3\\times3\\) square has sum \\(3\\).",
+      "answer": "\\{(3,m)\\mid m\\in\\mathbb{N},\\ m\\ge3\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "As written, the reference requires only m ≥ 3, so it allows (3, 7/2). The student excludes this pair by requiring m to be a natural number."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.4",
+      "solution": "For an initial triple \\((a,b,c)\\), let \\(d=\\gcd(b,c)\\), \\(x=b/d\\), and \\(y=c/d\\). After the first step the triple is \\((a,x,y)\\), with \\(\\gcd(x,y)=1\\). The next step divides \\(a\\) by \\(\\gcd(a,y)\\), which is coprime to \\(x\\), so the gcd used in the last step is still \\(\\gcd(a,x)\\). Thus the final product is \\(\\frac{axy}{\\gcd(a,x)^2\\gcd(a,y)^2}\\). This is symmetric in \\(x,y\\), so swapping \\(b,c\\) has no effect. Only the choice of the first number matters, giving at most three answers.\n\nThis bound is attained: the orders \\((6,12,18)\\), \\((12,6,18)\\), and \\((18,6,12)\\) give final triples \\((1,1,1)\\), \\((4,1,1)\\), and \\((9,1,1)\\), respectively, with distinct products.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers equal 3."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#3.3",
+      "solution": "Let \\(P=\\{i:a_i=1\\}\\). Since \\(\\sum_{i=3}^{2008}2^i=2^{2009}-8\\), the given equation is equivalent to \\(2\\sum_{i\\in P}2^i-(2^{2009}-8)=2008\\), or\\[\\sum_{i\\in P}2^i=2^{2008}+1000=2^{2008}+2^9+2^8+2^7+2^6+2^5+2^3.\\]All the displayed powers have distinct, permitted exponents, so choosing those exponents for \\(P\\) gives a solution. By uniqueness of binary expansion, no other set \\(P\\) is possible, hence every sign is uniquely determined.",
+      "answer": "\\(a_i=\\begin{cases}+1,&i\\in\\{3,5,6,7,8,9,2008\\},\\\\-1,&i=4\\text{ or }10\\le i\\le 2007.\\end{cases}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference assigns 1 to a_4 and to every a_i with 10 ≤ i ≤ 2007, while the student assigns -1 to those same terms."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.1",
+      "solution": "Since \\(2^n=m^2(m+1)-16\\) is an integer, \\(n\\ge0\\). Also, \\(m^2(m+1)>16\\) forces \\(m\\ge3\\), and \\(m=3\\) would give \\(2^n=20\\). Thus \\(m\\ge4\\).\n\nModulo \\(7\\), the possible residues of \\(m^2(m+1)\\) are \\(0,1,2,3,5\\). On the other hand, \\(2^n+16\\) has residue \\(3,4,6\\) according as \\(n\\equiv0,1,2\\pmod 3\\). The only common residue is \\(3\\), so \\(3\\mid n\\) and \\(2^n\\) is a perfect cube.\n\nSince \\(m\\ge4\\), we have \\(m^3\\le 2^n=m^3+m^2-16<(m+1)^3\\). The only cube in this interval is \\(m^3\\), so \\(m^2=16\\). Hence \\(m=4\\) and \\(n=6\\), which indeed satisfy \\(4^3+4^2=80=2^6+16\\).",
+      "answer": "\\{(4,6)\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The singleton set gives exactly one solution, (m, n) = (4, 6), matching the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.2",
+      "solution": "Starting just after \\(1\\) and proceeding around the circle, partition the other nine numbers into three consecutive triples. Each triple has sum at most \\(S\\), so \\(3S\\ge 4+7+\\cdots+28=144\\). Thus \\(S\\ge 48\\).\n\nThis bound is attained by the circular order \\(1,16,28,4,13,25,10,7,22,19\\). Its consecutive triple sums, starting with \\(1+16+28\\), are \\(45,48,45,42,48,42,39,48,42,36\\), whose maximum is \\(48\\).",
+      "answer": "48",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers equal 48."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Let $P(x,y)$ denote the given equation and put $c=f(0)$.\n\n**Step 1: $c\\neq 0$.** $P(0,y)$ gives $f(y+c)=c\\,f(y)+3-2c$. If $c=0$, then $f\\equiv 3$, which contradicts $f(0)=0$. So $c\\neq0$.\n\n**Step 2: some values.**\n- $P(0,0)$ gives $f(c)=c^2-2c+3$. Then the shift formula gives $f(2c)=c\\,f(c)+3-2c=c^3-2c^2+c+3$.\n- $P(1,0)$ gives $f(1+c)=3+(c-1)f(1)$, and $P(0,1)$ gives $f(1+c)=c\\,f(1)+3-2c$. Comparing, $f(1)=2c$ and $f(1+c)=3+2c(c-1)$.\n- $P(-1,0)$ gives $f(1+c)=3+(c-3)d$, where $d=f(-1)$. Hence $(c-3)d=2c(c-1)$.\n- If $c=3$, this reads $0=12$, which is impossible. So $d=\\frac{2c(c-1)}{c-3}$.\n- $P(-1,-1)$: the argument is $1-1+f(1)=2c$, so $f(2c)=3+(d-3)d$. Therefore $d^2-3d=c(c-1)^2$.\n\n**Step 3: $c=1$.** Substitute $d$ into $d^2-3d=c(c-1)^2$ and multiply by $(c-3)^2$. Factoring out $c(c-1)$ gives\n$$c(c-1)\\,(c^3-11c^2+25c-27)=0.$$\nThe cubic is monic with integer coefficients, so any rational root is a divisor of $27$. Checking: $p(1)=-12$, $p(3)=-24$, $p(9)=36$, $p(27)=12312$, and $p(c)<0$ for every $c<0$. So the cubic has no rational root. Since $c\\neq0$, we get $c=1$.\n\n**Step 4: the functional relations.** With $c=1$, Step 1 becomes $f(y+1)=f(y)+1$. Hence $f(y+n)=f(y)+n$ for every $n\\in\\mathbb Z$. Now $P(x,0)$ gives $f(x^2+1)=3+(x-1)f(x)$, that is,\n$$f(x^2)=(x-1)f(x)+2 \\quad \\text{for all } x\\in\\mathbb Q.$$\n\n**Step 5: computing $f$.** Write $x=p/q$ with $q\\ge1$. Apply the relation to $x+q$:\n$$f((x+q)^2)=(x+q-1)(f(x)+q)+2.$$\nOn the other hand, $(x+q)^2=x^2+(2p+q^2)$ and $2p+q^2$ is an integer, so\n$$f((x+q)^2)=f(x^2)+2p+q^2=(x-1)f(x)+2+2p+q^2.$$\nEquating the two expressions gives $q\\,f(x)+q(x+q-1)=2p+q^2$. Using $qx=p$, this becomes $q\\,f(x)=p+q$, so $f(x)=x+1$.\n\n**Step 6: check.** For $f(x)=x+1$ the left side is $x^2+y+xy+2$. The right side is $3+(x+y-1)(x+1)=x^2+xy+y+2$. They agree, so $f(x)=x+1$ is a solution.",
+      "answer": "$f(x)=x+1$ for all $x\\in\\mathbb{Q}$; this is the only solution.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same unique function, f(x) = x + 1. The student's remark that the domain is the rationals is extra context that does not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Let $H$ be the orthocenter.\n\n1. **Reflections of $H$.** We have $\\angle A_1BC=\\angle A_1AC=90^\\circ-\\gamma=\\angle HBC$, and $BC\\perp HA_1$. Hence $A_1$ is the reflection of $H$ in $BC$, so $A_3$ is the midpoint of $HA_1$. In the same way, $B_1$ is the reflection of $H$ in $CA$, and $B_3$ is the midpoint of $HB_1$.\n\n Consequently $CA_1=CH=CB_1$. Moreover $\\angle A_1CB=\\angle BCH$ and $\\angle B_1CA=\\angle ACH$. The triangle is acute, so $H$ lies inside the angle $ACB$, and therefore $\\angle A_1CB_1=2(\\angle BCH+\\angle HCA)=2\\gamma<180^\\circ$.\n\n2. **The point $P$.** Define $P$ by $\\vec{CP}=\\vec{CA_1}+\\vec{CB_1}+\\vec{CH}$.\n - Since $B_3$ is the midpoint of $HB_1$, we get $\\vec{CB_1}+\\vec{CH}=2\\vec{CB_3}$, which is parallel to $CA$. So $\\vec{A_1P}\\parallel CA$, i.e. $P$ lies on the line $A_1A_2$.\n - Similarly $\\vec{CA_1}+\\vec{CH}=2\\vec{CA_3}\\parallel CB$, so $\\vec{B_1P}\\parallel CB$, i.e. $P$ lies on the line $B_1B_2$.\n\n3. **Locating $M$.** Write $\\vec{CP}$ in two ways:\n - $\\vec{CP}=\\vec{CA_2}+\\vec{A_2P}$, with $\\vec{CA_2}\\parallel CB$ and $\\vec{A_2P}\\parallel CA$;\n - $\\vec{CP}=\\vec{CB_2}+\\vec{B_2P}$, with $\\vec{CB_2}\\parallel CA$ and $\\vec{B_2P}\\parallel CB$.\n\n Because $CA$ and $CB$ are not parallel, such a decomposition is unique. Hence $\\vec{A_2P}=\\vec{CB_2}$, and so $\\vec{CP}=\\vec{CA_2}+\\vec{CB_2}=2\\vec{CM}$. Therefore\n $\\vec{CM}=\\tfrac12(\\vec{CA_1}+\\vec{CB_1}+\\vec{CH})$.\n\n4. **The key vectors.** Using $\\vec{CA_3}=\\tfrac12(\\vec{CA_1}+\\vec{CH})$ and $\\vec{CB_3}=\\tfrac12(\\vec{CB_1}+\\vec{CH})$:\n - $\\vec{A_3M}=\\vec{CM}-\\vec{CA_3}=\\tfrac12\\vec{CB_1}$;\n - $\\vec{B_3M}=\\vec{CM}-\\vec{CB_3}=\\tfrac12\\vec{CA_1}$.\n\n It follows that $MA_3=MB_3=\\tfrac12CH$. Also, the angle between $\\vec{MA_3}$ and $\\vec{MB_3}$ equals the angle between $\\vec{CB_1}$ and $\\vec{CA_1}$. So $\\angle B_3MA_3=\\angle A_1CB_1=2\\gamma$.\n\n5. **Numerical check.** Take $C=(0,0)$, $B=(5,0)$, $A=(2.4,3.2)$, so $\\cos\\gamma=0.6$. Then $M=(3,1.425)$, $A_3=(2.4,0)$, $B_3=(1.8,2.4)$, and $\\cos\\angle B_3MA_3=-0.28=\\cos2\\gamma$, as expected.",
+      "answer": "$\\angle B_3MA_3=2\\gamma$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer states that the angle equals 2γ, which is the same value as the reference answer 2γ. The only difference is that the student names the angle explicitly."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "",
+      "answer": "All primes $p$ except $p = 7$",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say the same thing: all primes except p = 7. The only difference is the language (Ukrainian versus English)."
+      }
+    }
+  ]
+}

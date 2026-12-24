@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/11.md#1",
+      "solution": "The function \\(f(x)=|x-a|+|x-b|\\) attains its minimum \\(|a-b|\\) on the entire closed interval between \\(a\\) and \\(b\\). Outside that interval it increases linearly with distance from the interval, so every value above the minimum is attained twice. Thus \\(f(x)=c\\) has a unique solution exactly when \\(a=b\\) and \\(c=0\\). Here this requires \\(\\sin\\alpha=\\tfrac12\\) and \\(\\cos 3\\alpha=0\\). The second condition follows from the first because \\(\\cos 3\\alpha=\\cos\\alpha(1-4\\sin^2\\alpha)\\). Hence the admissible angles are \\(\\pi/6\\) and \\(5\\pi/6\\) modulo \\(2\\pi\\), and the equation reduces to \\(2|x-\\tfrac12|=0\\), giving \\(x=\\tfrac12\\).",
+      "answer": "\\(\\alpha=\\frac{\\pi}{6}+2\\pi k\\ \\text{or}\\ \\alpha=\\frac{5\\pi}{6}+2\\pi k,\\quad k\\in\\mathbb Z;\\qquad x=\\frac12.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "For n = 2k, the reference gives α = π/6 + 2πk; for n = 2k + 1, it gives α = −π/6 + (2k + 1)π = 5π/6 + 2πk. These are exactly the student’s two families, with x = 1/2 in both."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#2",
+      "solution": "For each fixed \\(y\\), substituting \\(x=0\\) and \\(x=-2\\) interchanges the two terms on the left, while the right-hand side changes from \\(yf(y)\\) to \\(-yf(y)\\). Thus \\(yf(y)=0\\) for every \\(y\\), so \\(f(y)=0\\) whenever \\(y\\ne0\\). Taking \\(y=1\\) and \\(x=0\\) now gives \\(f(2)+f(0)=0\\). Since \\(f(2)=0\\), we also have \\(f(0)=0\\). Conversely, the zero function satisfies the equation.",
+      "answer": "\\(f(x)=0\\quad\\text{for all }x\\in\\mathbb{R}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the zero function. The student makes explicit that the formula holds for every real x."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#4",
+      "solution": "For every odd positive integer \\(t\\), take \\((a,b,c)=7(3t,5t,8)\\). Since both \\(3t\\) and \\(5t\\) are coprime to \\(8\\), the pairwise GCDs in cyclic order are \\(7t,7,7\\), and the corresponding LCMs are \\(15\\cdot7t,40\\cdot7t,24\\cdot7t\\).\n\nSquaring both arguments squares their GCD and LCM. Thus, after dividing by \\((7t)^2\\), the required equation reduces to \\(15^2+40^2+24^2=49^2\\), which holds. Distinct odd \\(t\\) give distinct solutions, and there are at most countably many solutions since all triples lie in \\(\\mathbb N^3\\).",
+      "answer": "\\(\\aleph_0\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states only that there are infinitely many solutions. The student's answer specifies countably infinitely many, ruling out uncountably many solutions."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#5",
+      "solution": "The first three terms \\(1,2,3\\) form an arithmetic progression. Suppose four consecutive progression terms \\(a,a+d,a+2d,a+3d\\), with \\(d>0\\), all belonged to the sequence. Write \\(a+3d=f_n\\). Since the sequence is positive and strictly increasing, \\(n\\ge4\\) and \\(a+2d\\le f_{n-1}\\). Hence \\(d\\ge f_n-f_{n-1}=f_{n-2}\\). But the recurrence gives \\(f_n=2f_{n-2}+f_{n-3}<3f_{n-2}\\le3d\\), contradicting \\(f_n=a+3d>3d\\). Thus the longest run has length three.\n\nIf “among” means only containment, the consecutive terms \\(1,2,\\ldots,f_m\\) of the positive-integer progression contain \\(f_1,\\ldots,f_m\\) for every \\(m\\), so there is no finite bound.",
+      "answer": "Consecutive run: \\(3\\). If gaps are allowed: unbounded.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives only 3. The student gives 3 for consecutive runs but gives a different result, unbounded, when gaps are allowed."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#6",
+      "solution": "Represent the cities and routes by the vertices and edges of a connected simple regular graph.\n\n(1) Start with disjoint cycles of lengths \\(1002\\) and \\(1004\\). In each cycle, join each pair of diametrically opposite vertices, so every vertex has degree \\(3\\). Subdivide one edge of each graph by a new vertex, then join the two new vertices by an edge. The resulting graph is connected and \\(3\\)-regular, with \\(1002+1004+2=2008\\) vertices. Deleting the edge between the new vertices disconnects it, so one deletion suffices and is clearly minimal.\n\n(2) Let \\(d\\) be the common degree. Since \\(2007d=2|E|\\), the degree \\(d\\) is even. For any vertex set \\(S\\), the degree sum \\(d|S|\\) counts internal edges twice and edges leaving \\(S\\) once. Thus the number of edges leaving \\(S\\) is even. If deleting one edge disconnected the graph, a resulting component would have had exactly one edge leaving it, which is impossible. Two deletions suffice: in a cycle of length \\(2007\\), deleting both edges incident to one vertex isolates it.",
+      "answer": "(1) 1 route; (2) 2 routes.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give 1 for part (1) and 2 for part (2). The word 'route' simply identifies what is counted."
+      }
+    }
+  ]
+}

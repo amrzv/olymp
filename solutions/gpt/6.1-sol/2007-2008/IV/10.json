@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.1-sol",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "За нерівністю трикутника \\(2|x|=|(x+y)+(x-y)|\\le1\\), і аналогічно \\(2|y|\\le1\\). Отже, \\(x,y\\in[-\\frac12,\\frac12]\\), тому\n\\[\n\\frac52\\le3-x\\le\\frac72,\\qquad \\frac52\\le3-y\\le\\frac72.\n\\]\nЗвідси\n\\[\n-\\frac{11}{2}=2\\left(\\frac52\\right)^2-18\n\\le (x-3)^2+(y-3)^2-18\n=x^2-6x+y^2-6y\n\\le2\\left(\\frac72\\right)^2-18=\\frac{13}{2}.\n\\]\nНижня межа досягається при \\(x=y=\\frac12\\), а верхня — при \\(x=y=-\\frac12\\). Обидві пари задовольняють початкову умову.",
+      "answer": "\\(\\min=-\\frac{11}{2},\\qquad \\max=\\frac{13}{2}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the same minimum, -11/2, and maximum, 13/2, as the reference answer."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "У першому реченні відновлюємо пропущене позначення основи трикутника \\(CDK\\) як \\(CK\\).\n\nНехай \\(\\beta=\\angle DCK=\\angle BCL\\). Із рівнобедреності заданих трикутників маємо \\(0<\\beta<\\pi/2\\) та\n\\[\n\\angle CDK=\\angle LBC=\\pi-2\\beta,\\qquad\n\\angle BCD=\\angle BAD=\\pi-\\beta.\n\\]\nОтже, \\(\\angle CBQ=\\angle CDQ=\\pi/2-\\beta\\). Оскільки \\(\\angle CBD+\\angle BDC=\\beta\\), за сумою кутів трикутника \\(BQD\\) одержуємо\n\\[\n\\alpha=\\pi-\\left(\\angle CBD+\\frac\\pi2-\\beta\\right)\n-\\left(\\angle BDC+\\frac\\pi2-\\beta\\right)=\\beta.\n\\]\nДалі, \\(AD=BC=BL\\), \\(DK=DC=AB\\), а\n\\[\n\\angle ADK=\\angle LBA=\\pi-\\beta.\n\\]\nТому \\(\\triangle ADK\\cong\\triangle LBA\\) за двома сторонами й кутом між ними. Звідси \\(\\angle DAK=\\angle BLA\\), тож\n\\[\n\\angle DAK+\\angle BAL\n=\\angle BLA+\\angle BAL\n=\\pi-\\angle LBA=\\beta.\n\\]\nЗа розташуванням точок промені \\(AD,AK,AL,AB\\) ідуть саме в такому порядку. Таким чином,\n\\[\n\\angle KAL=\\angle DAB-\\angle DAK-\\angle BAL\n=\\pi-2\\beta=\\pi-2\\alpha.\n\\]\nЗа розширеною теоремою синусів для трикутника \\(ALK\\):\n\\[\nR=\\frac{KL}{2\\sin\\angle KAL}\n=\\frac{a}{2\\sin(2\\alpha)}.\n\\]",
+      "answer": "\\(R=\\dfrac{a}{2\\sin(2\\alpha)},\\qquad 0<\\alpha<\\dfrac{\\pi}{2}.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The formulas agree, but the student adds the restriction 0 < α < π/2, which is not present in the reference and narrows the domain."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "Let \\(x_1<\\cdots<x_m\\) be all the elements of \\(A\\) occurring in an increasing geometric progression, at indices \\(n_1<\\cdots<n_m\\). We may assume \\(m\\ge2\\), so its common ratio \\(q\\) satisfies \\(q>1\\).\n\nSince \\(q^{n_2-n_1}=x_2/x_1\\) is rational, there is a least positive integer \\(d\\) such that \\(q^d\\) is rational. Whenever \\(q^h\\) is rational, division \\(h=td+r\\), \\(0\\le r<d\\), shows that \\(q^r=q^h/(q^d)^t\\) is rational; hence \\(r=0\\). Thus \\(d\\mid h\\).\n\nConsequently, \\(n_i-n_1=dk_i\\), where \\(0=k_1<\\cdots<k_m\\). Write \\(q^d=u/v\\) with coprime positive integers \\(u>v\\). Then\n\\[\nx_m=x_1\\frac{u^{k_m}}{v^{k_m}}.\n\\]\nBecause \\(x_m\\) is an integer, \\(v^{k_m}\\mid x_1\\), so\n\\[\n2008\\ge x_m\\ge u^{k_m}\\ge2^{m-1}.\n\\]\nAs \\(2^{11}=2048>2008\\), we obtain \\(m\\le11\\).\n\nThe progression \\(1,2,4,8,\\ldots\\) attains this bound: its elements in \\(A\\) are precisely \\(2^0,2^1,\\ldots,2^{10}=1024\\), eleven numbers. Therefore \\(M=11\\).",
+      "answer": "\\(M=11\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student states M = 11, which gives the same value as the reference answer, 11."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "Позначимо задане число через \\(N\\). Маємо тотожність\n\\[N+27=(n+3)^3+2000n^2.\\]\nЗа умовою \\(N\\equiv3\\pmod{10}\\), тому \\((n+3)^3\\equiv0\\pmod{10}\\). Звідси \\(n+3\\) ділиться на \\(10\\), отже, \\((n+3)^3\\) ділиться на \\(1000\\). Оскільки \\(2000n^2\\) також ділиться на \\(1000\\), отримуємо\n\\[N\\equiv-27\\equiv973\\pmod{1000}.\\]\nТаким чином, останні три цифри числа — \\(973\\), тож цифра сотень — \\(9\\), а десятків — \\(7\\).",
+      "answer": "Цифра сотень — \\(9\\), цифра десятків — \\(7\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student specifies hundreds digit 9 and tens digit 7. In 97, the tens digit is 9 and the units digit is 7, so the place values do not match."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "Нехай порожній прямокутник займає a рядків і b стовпчиків. Пофарбовані клітинки цих a рядків лежать поза його b стовпчиками, причому в різних стовпчиках. Тому a ≤ 10 − b, звідки\n\\[\nab\\le \\frac{(a+b)^2}{4}\\le 25.\n\\]\nЦя межа досягається: пофарбуємо клітинки головної діагоналі. Тоді прямокутник у перших п’яти рядках та останніх п’яти стовпчиках порожній і має площу 25.",
+      "answer": "25",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 25."
+      }
+    }
+  ]
+}

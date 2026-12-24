@@ -1,0 +1,66 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/10.md#1",
+      "solution": "Let \\(p(x) = a x^2 + 4(a+1)x + (4a+1)\\) and \\(q(x) = (4a+1)x^2 + 4(a+1)x + a\\). The inequality is \\(f(x) = p(x)q(x) \\ge 0\\) for all real \\(x\\). Note that \\(q(x) = x^2 p(1/x)\\) for \\(x \\ne 0\\), so \\(f(x) = x^2 \\cdot p(x) p(1/x)\\) and \\(f(0) = a(4a+1)\\). Let \\(A = a(4a+1)\\), \\(B = 4(a+1)(5a+1)\\), \\(C = 33a^2 + 40a + 17\\). Then \\(f(x)/x^2 = r(y)\\) where \\(y = x + 1/x\\) and \\(r(y) = A y^2 + B y + (C - 2A)\\), with \\(C - 2A = 25a^2 + 38a + 17\\). For \\(x \\ne 0\\), \\(y \\in (-\\infty, -2] \\cup [2, \\infty)\\). Thus, \\(f(x) \\ge 0\\) for all \\(x \\ne 0\\) if and only if \\(r(y) \\ge 0\\) on these intervals, and additionally \\(A \\ge 0\\) (i.e., \\(f(0) \\ge 0\\)).\n\nIf \\(A = 0\\) (i.e., \\(a = 0\\) or \\(a = -1/4\\)), then \\(r(y)\\) is linear with nonzero slope, so \\(r(y) < 0\\) for some \\(|y| \\ge 2\\), and the inequality fails.\n\nHenceforth assume \\(A > 0\\) (i.e., \\(a > 0\\) or \\(a < -1/4\\)). Here \\(r(y)\\) opens upwards. Direct computation yields \\(r(2) = (9a + 5)^2 \\ge 0\\) and \\(r(-2) = (a - 3)^2 \\ge 0\\) for all real \\(a\\). The discriminant of \\(r(y)\\) is \\(\\Delta = 252 \\left(a + \\frac{1}{3}\\right)^2 \\left(a + \\frac{4}{7}\\right)\\). Thus, \\(\\Delta \\le 0\\) if and only if \\(a \\le -4/7\\) or \\(a = -1/3\\).\n\nWhen \\(A > 0\\) and \\(\\Delta \\le 0\\), \\(r(y) \\ge 0\\) for all \\(y\\), so the condition holds on \\(|y| \\ge 2\\). Intersecting with \\(A > 0\\) gives the intervals \\(a \\le -4/7\\) and the point \\(a = -1/3\\).\n\nWhen \\(\\Delta > 0\\), the condition holds if and only if the vertex \\(-B/(2A)\\) satisfies \\(|-B/(2A)| \\le 2\\), i.e., \\(|B| \\le 4A\\). The inequality \\(|B| \\le 4A\\) is equivalent to \\(a^2 + 5a + 1 \\le 0\\) and \\(9a^2 + 7a + 1 \\ge 0\\), which holds precisely for \\(\\frac{-5 - \\sqrt{21}}{2} \\le a \\le \\frac{-7 - \\sqrt{13}}{18}\\). This interval lies entirely in \\(a < -4/7\\), where \\(\\Delta < 0\\) already holds. In the regions where \\(\\Delta > 0\\) (namely \\(a > 0\\) and \\(-4/7 < a < -1/4\\)), \\(|B| \\le 4A\\) never holds. Thus, there are no additional solutions.\n\nTherefore, the inequality holds for all real \\(x\\) if and only if \\(a \\le -4/7\\) or \\(a = -1/3\\).",
+      "answer": "a \\leq -\\frac{4}{7} \\quad or \\quad a = -\\frac{1}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same set: a ≤ -4/7 or a = -1/3."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#2",
+      "solution": "Place A at (0,0) and AC along the x-axis with C at (b,0), B at (d,e) where b = AC, c = AB = \\sqrt{d^2 + e^2}, and \\alpha = \\angle BAC so that \\cos \\alpha = d/c. Then B_1 = (d,0). The point P lies on the circle with diameter AC and on the ray BB_1 beyond B_1, yielding P = (d, -\\sqrt{d(b-d)}). Let m = \\sqrt{d}, n = \\sqrt{b-d}, so m^2 + n^2 = b. The inradius of \\triangle APC (right-angled at P) is r_{APC} = \\sqrt{b} \\cdot \\frac{mn}{m + n + \\sqrt{b}}.\n\nAnalogously, C_1 is the foot from C to AB with AC_1 = f = b \\cos \\alpha. The point Q lies on the circle with diameter AB and on the ray CC_1 beyond C_1. Let m' = \\sqrt{f}, n' = \\sqrt{c-f}, so m'^2 + n'^2 = c. The inradius of \\triangle AQB is r_{AQB} = \\sqrt{c} \\cdot \\frac{m'n'}{m' + n' + \\sqrt{c}}.\n\nThe condition r_{APC} = r_{AQB} is imposed. Set p = \\sqrt{b}, t = \\sqrt{c}, k = \\sqrt{\\cos \\alpha}. Define u = t k, v = \\sqrt{p^2 - t^2 k^2}, w = p k, z = \\sqrt{t^2 - p^2 k^2}. Then the equality becomes equivalent to\n\\frac{\\sqrt{p^2 - t^2 k^2}}{p + t k + \\sqrt{p^2 - t^2 k^2}} = \\frac{\\sqrt{t^2 - p^2 k^2}}{t + p k + \\sqrt{t^2 - p^2 k^2}}.\n\nLet \\lambda = p/t (assuming t = 1 without loss of generality) and substitute S = \\sqrt{\\lambda^2 - k^2}, T = \\sqrt{1 - \\lambda^2 k^2}. The resulting equation is S(1 + k \\lambda) = T(\\lambda + k). Squaring both sides yields the polynomial identity\nf(\\lambda) = 2(\\lambda^2 - 1)[k^2(\\lambda^2 + 1) + k \\lambda (1 + k^2)],\nwhose only positive root in the admissible interval is \\lambda = 1. Thus p = t, so b = c. When b = c the radii are equal by symmetry. Therefore ABC must be isosceles with AB = AC.",
+      "answer": "yes",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference asserts triangle ABC is isosceles; student answer is merely 'yes' without equivalent specific mathematical content."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#3",
+      "solution": "By Pick's theorem, any lattice polygon of area 1 has I=0 and B=4. Thus each move claims exactly 4 distinct lattice points (the boundary points), and the polygons are pairwise disjoint. The n \\times n board has (n+1)^2 lattice points, so at most \\lfloor (n+1)^2/4 \\rfloor moves are possible. This bound is tight: the points can always be partitioned into that many admissible 4-point sets (parallelograms with |det|=1 or triangles of area 1 with one midpoint on an edge), each defining a valid polygon, and these sets can be chosen mutually disjoint. Consequently every maximal sequence of moves has exactly \\lfloor (n+1)^2/4 \\rfloor moves. Let m=n+1. If m is odd then \\lfloor m^2/4 \\rfloor = k(k+1) (k=(m-1)/2) is even. If m is even, m=2k, then \\lfloor m^2/4 \\rfloor =k^2, which is odd precisely when k is odd, i.e., m \\equiv 2 \\pmod{4} or n \\equiv 1 \\pmod{4}. Hence the number of moves is odd if and only if n \\equiv 1 \\pmod{4}. In normal play the first player therefore wins exactly in that case.",
+      "answer": "first player if n \\equiv 1 \\pmod{4}, second otherwise",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference states first player wins (unconditionally); student gives conditional answer depending on n mod 4. These differ in meaning."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#4",
+      "solution": "The equation holds for all x,y\\in X, where X=\\mathbb{Z} or X=\\mathbb{Q}. Substituting x=0 yields f(y)+f(-1)=(f(0)+1)(f(y)+1) for all y\\in X. If f(0)\\neq0 then f is constant, but no constant satisfies the original equation. Thus f(0)=0 and f(-1)=1. Substituting y=1 gives the relation f(x+1)+f(x-1)=2(f(x)+1) for all x\\in X (using f(1)=1, established below). On each coset r+\\mathbb{Z} (r\\in\\mathbb{Q}\\cap[0,1)), any solution must satisfy f(r+n)=(r+n)^2 + a_r + b_r n for integers n, with a_r,b_r depending on r. For X=\\mathbb{Z}, substituting x=-2 into the y=1 relation forces the parameter k=f(1)+1=2, hence f(1)=1 and f(n)=n^2 for all n\\in\\mathbb{Z} by the recurrence (with a_0=b_0=0). For X=\\mathbb{Q}, let s=p/q\\in\\mathbb{Q} in lowest terms. Substituting y=k=mq (m\\in\\mathbb{Z}) into the original equation and using f(ks-1)=(ks-1)^2 (an integer) yields -a k^2 + b k=0. For distinct m this forces a=b=0. Thus f(s)=s^2. The same holds for all residue classes, so f(x)=x^2 on \\mathbb{Q}. Direct substitution verifies f(x)=x^2 satisfies the equation in both cases, and the above shows it is the only solution.",
+      "answer": "f(x)=x^2 (both cases)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Identical mathematical expressions f(x)=x^2; '(both cases)' is extraneous clarification not changing the result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#5",
+      "solution": "Domain: x \\neq 0. Let t = x/(x^{2}+1), so t \\in [-1/2,0) \\cup (0,1/2]. The inequality is equivalent to sin t + (1/t) cos t \\ge 0. Define g(t) = t sin t + cos t. Multiplying the inequality by t yields: g(t) \\ge 0 if t>0, and g(t) \\le 0 if t<0. Now g'(t) = t cos t. For |t| \\le 1/2 < \\pi/2, cos t > 0, so g'(t) > 0 on (0,1/2] and g'(t) < 0 on [-1/2,0). Thus g is strictly increasing on (0,1/2] from g(0+) = 1, so g(t) > 1 > 0. Similarly, g is strictly decreasing on [-1/2,0) to g(0-) = 1, so g(t) > 1 > 0. (Alternatively, g is even.) Hence the inequality holds precisely when t > 0, i.e., x > 0.",
+      "answer": "\\( (0, +\\infty) \\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the set of all real x > 0 (positive reals)"
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#6",
+      "solution": "The condition requires that the digraph G on n=669 vertices has strong vertex-connectivity κ(G) ≥ 3, i.e., G remains strongly connected after the removal of any 2 vertices. Necessarily, every vertex v satisfies δ⁺(v) ≥ 3 and δ⁻(v) ≥ 3: if, say, δ⁺(v)=2 with out-neighbors u,w, then removal of {u,w} leaves v with out-degree 0 in the remaining digraph on 667 vertices, which cannot be strongly connected. Consequently the number of arcs e satisfies e = ∑ δ⁺(v) ≥ 3n = 2007. Equality is attained by the 3-regular circulant digraph on ℤ/669ℤ with arcs i → i+1, i+2, i+3 (mod 669). This digraph is strongly connected because gcd(1,2,3,669)=1. Its strong vertex-connectivity equals 3 because the minimum out-degree is 3 and, for any vertex v, the three successors of v form a vertex cut of size 3, while removal of any two vertices leaves a strongly connected digraph (standard property of consecutive-step circulants). Hence the minimal number of arcs is exactly 2007.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: 2007"
+      }
+    }
+  ],
+  "model_date": "2026-04-17"
+}

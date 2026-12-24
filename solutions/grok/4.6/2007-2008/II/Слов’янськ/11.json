@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "The equation is defined iff the radicand is nonnegative: \\(2-x-x^2\\ge0\\), which is equivalent to \\(x^2+x-2\\le0\\), or \\((x+2)(x-1)\\le0\\). Hence the domain is the closed interval \\([-2,1]\\).\n\nA product vanishes if and only if at least one factor vanishes (inside the domain). The square-root factor vanishes precisely when \\(x^2+x-2=0\\), i.e., at the endpoints \\(x=-2\\) and \\(x=1\\), both of which belong to the domain.\n\nThe cosine factor vanishes when \\(x=\\pi/2+k\\pi\\) for some \\(k\\in\\mathbb{Z}\\). The only such point that lies in \\([-2,1]\\) is \\(x=-\\pi/2\\).\n\nConsequently the complete solution set is \\(\\{-2,-\\pi/2,1\\}\\).",
+      "answer": "\\(x\\in\\{-2,-\\pi/2,1\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same three numbers as the solution set: -2, -pi/2, and 1. Writing x in that set is equivalent to listing the set itself."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "The inequality \\(|A|>|B|\\) with \\(A=x^2-3x-3\\) and \\(B=x^2+7x-13\\) is equivalent to \\(A^2>B^2\\), or \\((A-B)(A+B)>0\\).\n\nCompute \\(A-B=-10x+10\\) and \\(A+B=2x^2+4x-16\\). Then\n\\[-20(x-1)(x^2+2x-8)>0.\\]\nDividing by \\(-20\\) reverses the inequality, yielding\n\\[(x-1)(x^2+2x-8)<0.\\]\nFactoring the quadratic gives \\((x+4)(x-1)(x-2)<0\\).\n\nThe roots are \\(x=-4,1,2\\). A sign chart on the intervals determined by these roots shows that the product is negative precisely when \\(x<-4\\) or \\(1<x<2\\).\n\nThe only integers in the solution set are those satisfying \\(x\\le-5\\). The largest such integer is \\(-5\\).",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same unique value for the unknown; writing x=-5 versus the bare number -5 is only a difference of notation."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "The given equation rewrites as $(x-5)^2+(y-1)^2=25$, which is a circle of radius $5$ centred at $(5,1)$. This circle lies in the half-plane $x\\ge 0$ and is tangent to the $y$-axis at $(0,1)$. The origin lies outside the circle, so the values of $k=y/x$ (with $x\\ne 0$) are precisely the slopes of the lines through the origin that meet the circle.\n\nSubstituting $y=kx$ into the circle equation yields the quadratic\n$(1+k^2)x^2-2(5+k)x+1=0$. Real roots exist if and only if the discriminant is non-negative:\n$4(5+k)^2-4(1+k^2)\\ge 0\\iff 24+10k\\ge 0\\iff k\\ge -12/5$.\nEquality holds for the unique non-vertical tangent from the origin (the other tangent is the $y$-axis itself, corresponding to $k=+\\infty$). Thus $k$ ranges over $[-12/5,+\\infty)$, and the minimal value $-12/5$ is attained at the point of tangency (where $x>0$).",
+      "answer": "-\\dfrac{12}{5}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "-2.4 is the decimal form of -12/5, so the two answers denote the same number."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "Нехай діагоналі $AC$ і $BD$ опуклого чотирикутника $ABCD$ перетинаються в точці $E$. Позначимо $AE/CE=p>0$ і $BE/DE=q>0$. Оскільки $\\angle AEB=\\angle CED$ (вертикальні кути), відношення площ трикутників $ABE$ і $CDE$ дорівнює\n$$\\frac{S_{ABE}}{S_{CDE}}=pq.$$\nЗа умовою це відношення дорівнює $1$, отже $pq=1$, тобто $q=1/p$.\n\nТрикутники $ADE$ і $ABE$ мають спільну висоту з вершини $A$ на пряму $BD$, тому\n$$S_{ADE}=S_{ABE}\\cdot\\frac{DE}{BE}=\\frac1q=p.$$\nАналогічно, трикутники $ABE$ і $CBE$ мають спільну висоту з вершини $B$ на пряму $AC$, тому\n$$S_{BCE}=S_{ABE}\\cdot\\frac{CE}{AE}=\\frac1p.$$\nПлоща чотирикутника дорівнює\n$$S_{ABCD}=2+p+\\frac1p.$$\nЗа нерівністю Коші $p+1/p\\ge2$ (рівність лише при $p=1$), отже $S_{ABCD}\\ge4$. За умовою $S_{ABCD}\\le4$, тому необхідно $S_{ABCD}=4$ і $p=1$. Тоді $q=1$, тобто $E$ — середина обох діагоналей, і $ABCD$ — паралелограм.\n\nУ паралелограмі протилежні сторони рівні, отже $BC=AD=3$.\n\n(Альтернативно: при $p=1$ трикутники $ADE$ і $BCE$ конгруентні за двома сторонами і кутом між ними, звідки знову $BC=AD=3$.)",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states the length BC equals 3; the student reports the same numerical value 3. These are equivalent forms of the same result (labeling vs. the value alone), analogous to treating (x,y)=(-2,-3) as equal to x=-2, y=-3."
+      }
+    }
+  ]
+}

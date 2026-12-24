@@ -1,0 +1,35 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#1",
+      "solution": "Нехай минулої зими лижі коштували P. Влітку ціну знизили на 10%, тож вона стала 0{,}9P. Взимку її підняли на 10% від нової ціни: 0{,}9P \\cdot 1{,}1 = 0{,}99P. Отже, ціна цієї зими становить 99% від ціни минулої зими, тобто вона на 1% нижча.",
+      "answer": "Ціна цієї зими становить 99% від ціни минулої зими, тобто вона на 1% нижча.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both state that the price decreased by 1% (i.e., is 99% of the earlier price)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#4",
+      "solution": "Rewrite the equation as $bc = 7a-105 = 7(a-15)$. Since $bc>0$, we have $a>15$, so the prime $a$ is odd. The prime $7$ divides $bc$, so it divides $b$ or $c$; since $b$ and $c$ are prime, $b=7$ or $c=7$. If $b=7$, then $c=a-15$. Because $a$ is odd, $c$ is even, and being prime, $c=2$, which gives $a=17$ (a prime). If $c=7$, by symmetry $b=2$ and $a=17$. Check: $7\\cdot 17-7\\cdot 2=119-14=105$. Hence the only triples are $(a,b,c)=(17,7,2)$ and $(17,2,7)$.",
+      "answer": "$(a,b,c)=(17,7,2)$ and $(a,b,c)=(17,2,7)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two ordered triples (17,7,2) and (17,2,7); only notation differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#5",
+      "solution": "Minimum. The first digit of a six-digit number is nonzero, so the digit sum is at least 1. The number 100000 = 8·12500 is divisible by 8 and has digit sum 1. So the minimum is 1.\n\nMaximum. Since 1000 is divisible by 8, a number is divisible by 8 exactly when the number formed by its last three digits, \\overline{abc}, is divisible by 8. The first three digits contribute at most 9+9+9 = 27.\n\nFor the last three digits: \\overline{abc} must be even, so c ≤ 8 and a+b+c ≤ 26.\n- Sum 26 forces \\overline{abc} = 998, and 998 = 8·124 + 6 is not divisible by 8.\n- Sum 25 with c even: if c ≤ 6 then a+b ≥ 19, impossible; so c = 8 and a+b = 17, giving 988 = 8·123 + 4 or 898 = 8·112 + 2, neither divisible by 8.\nHence a+b+c ≤ 24, and the total digit sum is at most 27 + 24 = 51.\n\nThis is attained: 999888 = 8·124986 has digit sum 27 + 24 = 51.\n\nAnswer: the minimum is 1, the maximum is 51.",
+      "answer": "Minimum digit sum: 1 (e.g. 100000); maximum digit sum: 51 (e.g. 999888).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives minimum 1 and maximum 51, which matches the reference values 1 and 51; the examples are just additional illustration."
+      }
+    }
+  ]
+}

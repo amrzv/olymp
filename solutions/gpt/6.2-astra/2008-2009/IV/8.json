@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/8.md#1",
+      "solution": "If \\(k\\ge4\\), then \\(4\\mid k!\\), so \\(n^3=k!+2\\equiv2\\pmod4\\). This is impossible: \\(n^3\\) would be even, forcing \\(n\\) to be even and hence \\(4\\mid n^3\\). For \\(k=1,2,3\\), the values of \\(k!+2\\) are \\(3,4,8\\), respectively. Only \\(8=2^3\\) is a cube, giving \\((n,k)=(2,3)\\).",
+      "answer": "\\((n,k)=(2,3)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ordered pair (n, k) = (2, 3) means exactly that n = 2 and k = 3."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#2",
+      "solution": "Number the vertices from 1 to 2009 in cyclic order, and let \\(m\\) be the number of marked vertices.\n\n1. Each side has at most one marked endpoint. Since each marked vertex belongs to two sides, \\(2m\\le 2009\\), so \\(m\\le 1004\\). Marking all even-numbered vertices attains this bound.\n\n2. A triple violates the condition exactly when at least two sides join its vertices: those sides share a vertex, so the triple consists of three cyclically consecutive vertices. Thus each of the 2009 consecutive triples contains at most two marks. Each marked vertex belongs to exactly three such triples, giving \\(3m\\le 2\\cdot 2009\\), hence \\(m\\le 1339\\).\n\nTo attain the bound, repeat the pattern marked–marked–unmarked 669 times, then append one marked and one unmarked vertex. This gives \\(2\\cdot669+1=1339\\) marks with no three consecutive, even across the cyclic boundary.",
+      "answer": "1) 1004; 2) 1339",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 1004 for part 1 and 1339 for part 2."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#3",
+      "solution": "Let \\(b\\) and \\(g\\) be the numbers of boys and girls. Each boy–girl pair exchanged two candies, so \\(2bg\\) candies were given. Since one quarter were eaten, \\(2b+3g=\\tfrac14(2bg)\\). Thus \\(bg=4b+6g\\), which gives \\((b-6)(g-4)=24\\).\n\nSince \\(bg>6g\\) and \\(bg>4b\\), the integers \\(u=b-6\\) and \\(v=g-4\\) are positive. Hence \\((u-1)(v-1)\\ge0\\), so \\(u+v\\le uv+1=25\\). Therefore \\(b+g=u+v+10\\le35\\). This bound is attained with 30 boys and 5 girls: they eat 75 of the 300 candies given.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the integer 35."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#7",
+      "solution": "Varya first colors the frame of the \\(2009\\times2011\\) rectangle formed by the leftmost 2011 columns. Its uncolored interior measures \\(2007\\times2009\\), while the uncolored strip to its right measures \\(2009\\times2007\\). These two regions are congruent by a quarter-turn and are separated by the colored frame.\n\nEvery legal frame is connected by cell sides, so each of Tanya’s moves lies entirely in one region. Varya colors the corresponding frame in the other region, using the fixed congruence or its inverse. This reply is always legal because the coloring patterns match before Tanya’s move and match again after Varya’s reply. Since every move colors new cells and the board is finite, Tanya is the first player unable to move.",
+      "answer": "Varya",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“Перемагає Варя” means “Varya wins,” so both answers identify Varya as the winner."
+      }
+    }
+  ]
+}

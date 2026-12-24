@@ -1,0 +1,55 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "Write the left side as a sum of absolute values 1,2,4,...,2^n with alternating signs for k=0,...,n-1 and final term (-2)^n. For n>=1,\\n\\sum_{k=0}^{n-1}(-1)^{k+1}2^k = \\frac{(-2)^n-1}{3}. Hence the left side equals\\n\\frac{(-2)^n-1}{3}+(-2)^n=\\frac{4(-2)^n-1}{3}.\\nThe right side is \\sum_{i=0}^{2010}4^i=\\frac{4^{2011}-1}{3}. Therefore 4(-2)^n=4^{2011}, so (-2)^n=4^{2010}=2^{4020}. Thus n must be even and 2^n=2^{4020}; hence n=4020. It satisfies the equality since then LHS=(4\\cdot 2^{4020}-1)/3=(4^{2011}-1)/3.",
+      "answer": "n=4020",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference value is n = 4021 while the student's answer is n = 4020; these are different numerical values, so they are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "Розіб’ємо куб на концентричні шари за відстанню до поверхні. Для r=0,...,4 зовнішня сторона шару дорівнює 11-2r, а внутрішня — 9-2r; тому кількість кубиків у шарі дорівнює (11-2r)^3-(9-2r)^3. Останній шар r=5 — один центральний кубик. Жовті шари мають парні r: r=0,2,4, отже жовтих (11^3-9^3)+(7^3-5^3)+(3^3-1^3)=602+218+26=846. Блакитні шари мають непарні r: r=1,3 та центральний шар r=5, отже блакитних (9^3-7^3)+(5^3-3^3)+1=386+98+1=485.",
+      "answer": "Жовтих: 846; блакитних: 485",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assign the same values to the same colors: blue/блакитних = 485 and yellow/жовтих = 846; only the order of presentation differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "All variables are positive: if x=0 the first equation gives 1=0; similarly y=0 or z=0 is impossible. Set p=xy, q=yz, r=zx (>0). Then x/y=r/q, y/z=p/r and z/x=q/p. Dividing the equations by xy, yz and zx gives p+1/p=r/q+1, q+1/q=p/r+1, r+1/r=q/p+1. For s>0, s+1/s-1>=1, so r/q>=1, p/r>=1 and q/p>=1. Thus p>=r>=q and q>=p, hence p=q=r. Then the ratios are 1, so p+1/p-1=1; equivalently (p-1)^2=0, so p=q=r=1. Therefore xy=yz=zx=1, which for positive x,y,z implies x=y=z and x^2=1, hence x=y=z=1.",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x, y, and z are all equal to 1; the tuple notation (x,y,z)=(1,1,1) is equivalent to x=y=z=1."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "Encode a programmer by the binary string of team choices over r rounds; coordinate i is 1 if he/she is in the first team in round i. If two programmers had the same codeword they would never be separated, so all 2010 codewords must be distinct. Hence 2^r >= 2010, and since 2^10=1024<2010<=2048=2^11, r>=11.\nFor r=11, start with all 2048 binary strings of length 11. Choose any 19 complementary pairs {x, complement(x)} and delete these 38 strings; the remaining set S has size 2010. In each coordinate, exactly half of all 2048 strings have bit 1, namely 1024. Among the deleted 19 pairs, exactly one string in each pair has bit 1, so exactly 19 deleted strings have bit 1. Thus in S exactly 1005 strings have bit 1 and 1005 have bit 0. Assign the programmers bijectively to the elements of S; in round i put the bit-1 codewords in one team and the bit-0 codewords in the other. Teams are equal, and any two distinct codewords differ in some coordinate, so every pair is separated at least once. Therefore 11 rounds suffice and are necessary.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference gives \"11 раундів\" (Ukrainian for \"11 rounds\") and student gives \"11\"; both denote the same numerical value 11 in the same context, so they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "Let d=mn-1. Since mn\\equiv1\\pmod d and n^3\\equiv1\\pmod d, multiplying the latter by m gives (mn)n^2\\equiv m\\pmod d, hence n^2\\equiv m\\pmod d. Thus d\\mid n^2-m. Conversely, if d=mn-1 divides n^2-m, then n^3\\equiv mn\\equiv1\\pmod d, so the condition is equivalent to\n\\[d=mn-1\\mid n^2-m.\\]\nFrom mn-1\\le n^3-1 we get m\\le n^2, so n^2-m\\ge0. Write\n\\[a=\\frac{n^2-m}{mn-1}\\in\\mathbb Z_{\\ge0}.\\]\nThen\n\\[n^2+a=m(an+1). \\tag{1}\\]\nIf a=0, then m=n^2; this gives all pairs (n^2,n) for n>1.\nNow suppose a\\ge1. Since m\\ge2, from (1),\n\\[n^2+a\\ge2(an+1),\\]\nso a is bounded and in particular a<n+1. Also an+1 divides n^2+a; multiplying by a and using an\\equiv-1\\pmod{an+1} shows that an+1 divides a^2-n. If a^2>n, then an+1\\le a^2-n implies n(a+1)+1\\le a^2, whose positive solution is a\\ge n+1, impossible. If a^2<n, then an+1\\le n-a^2 would imply n(a-1)+a^2+1\\le0, impossible for a\\ge1. Hence a^2=n.\nWrite n=t^2 (t\\ge2 since n>1) and a=t. Then (1) gives m(t^3+1)=t^4+t=t(t^3+1), so m=t. Thus the additional solutions are (m,n)=(t,t^2) for t\\ge2.\nThese indeed work: if m=n^2, then mn-1=n^3-1; if n=t^2 and m=t, then mn-1=t^3-1 divides t^6-1=(t^3-1)(t^3+1).",
+      "answer": "(m,n)=(r^2,r) for any integer r>1, and (m,n)=(t,t^2) for any integer t\\ge2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same set of ordered pairs with parameter greater than 1 (equivalently at least 2): one family is (k,k^2) and the other is (k^2,k); only the order of listing the two families differs."
+      }
+    }
+  ]
+}

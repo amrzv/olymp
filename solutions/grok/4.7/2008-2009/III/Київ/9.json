@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#1",
+      "solution": "The domain requires x \\neq 0, y \\neq 0, x + y \\neq 0, |y| \\le \\sqrt{3} and (x^2 - 2)/x \\ge 0. The first equation is equivalent to 2x^2 - 5xy + 2y^2 = 0, or (2x - y)(x - 2y) = 0, so x = 2y or x = y/2. For x = 2y, the second equation becomes (2y^2 - 1)/y = \\sqrt{3 - y^2}. Setting u = y^2 and squaring (valid under the sign condition) yields 5u^2 - 7u + 1 = 0, hence u = (7 \\pm \\sqrt{29})/10. The condition (2u - 1)/y \\ge 0 selects the solutions (x, y) = (2\\sqrt{(7 + \\sqrt{29})/10}, \\sqrt{(7 + \\sqrt{29})/10}) and (x, y) = (-2\\sqrt{(7 - \\sqrt{29})/10}, -\\sqrt{(7 - \\sqrt{29})/10}). For x = y/2, squaring leads to 5u^2 - 28u + 64 = 0 with negative discriminant, hence no real solutions. Thus these are the only solutions.",
+      "answer": "\\left\\{ \\left(2\\sqrt{\\frac{7+\\sqrt{29}}{10}}, \\sqrt{\\frac{7+\\sqrt{29}}{10}}\\right), \\left(-2\\sqrt{\\frac{7-\\sqrt{29}}{10}}, -\\sqrt{\\frac{7-\\sqrt{29}}{10}}\\right) \\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference points are (2,1) and (-2,-1). The student's expressions evaluate to approximately (2.226,1.113) and (-0.804,-0.402) and do not simplify to the reference values, so the solution sets differ."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#2",
+      "solution": "The prime factorization is 5120=2^{10}\\times5. Any digit in the desired number must belong to {1,2,4,5,8}, exactly one digit must be 5, and the powers of 2 appearing in the remaining digits must sum to 10. At least five digits are required, because three or fewer factors each at most 8 cannot produce 2^{10}. Every integer with six or more digits is at least 100000 and therefore larger than every five-digit integer, so it is enough to examine five-digit candidates. The only admissible multisets of five digits are {2,5,8,8,8} and {4,4,5,8,8}. The smallest integers they form are 25888 and 44588 respectively; the former is smaller and satisfies 2\\times5\\times8\\times8\\times8=5120. Hence 25888 is the minimal such natural number.",
+      "answer": "25888",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 25888, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#5",
+      "solution": "The board is coloured in the usual checkerboard fashion, so that a cell (i,j) (with 1\\le i,j\\le2009) is initially black if and only if i+j is even. Consequently it is enough to produce a walk, starting at the corner s=(1,1) and containing no immediate reversal, in which every white cell is arrived at an odd number of times and every black cell is arrived at an even number of times.\n\nThe number w=(2009^{2}-1)/2 of white cells is divisible by 4. For each white cell v one can explicitly build an excursion based at s that begins with a prescribed first step (either east or north), travels along a simple path to a suitable neighbour of v, performs a double circuit of an adjacent 2\\times2 block (which is always possible for n=2009), and returns along the same path. Each such excursion contains no immediate reversal, adds an odd number of arrivals to s and to v, and adds an even number of arrivals to every other cell.\n\nLabel half of the white cells “east-type” and half “north-type”. Concatenate the corresponding excursions, alternating types and beginning with an east-type excursion. At the moment each excursion returns to s the incoming direction is precisely the one that permits the first step of the next excursion; the initial position likewise permits the opening step. The concatenated walk is therefore legal. Because w is even, the total number of arrivals at s is even, each white cell receives an odd total, and every black cell receives an even total, as required. Hence every cell is black at the end of the walk.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both express the same affirmative conclusion that something is possible: Ukrainian «Можна» means «it is possible / one can», while «так» means «yes». They are equivalent paraphrases for a yes/no possibility answer, not a substantive mathematical difference."
+      }
+    }
+  ]
+}

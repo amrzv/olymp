@@ -1,0 +1,75 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#1.4",
+      "solution": "There are \\binom{6}{2}=15 pairwise sums of 6 distinct natural numbers. A sum is prime only if odd (>2), requiring one even and one odd addend. With k evens, at most k(6-k) such sums exist; max is 9 (k=3). Thus 10 is impossible. For 9: take evens 2,8,14 and odds 3,5,9; all 9 mixed sums (5,11,17,7,13,19,11,17,23) are prime. For 8: take evens 2,8 and odds 3,5,9,11; all 8 mixed sums (5,7,11,13,11,13,17,19) are prime. Hence only claims of 9 and 8 are possible.",
+      "answer": "Хтоде та Будьде",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference states 'Дехто' is mistaken and the other two can tell truth; student lists only the two without addressing 'Дехто', creating a substantive difference in meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.1",
+      "solution": "Нехай \\alpha = \\sqrt{2}, N = 2009. Позначимо a_k = \\lfloor k \\alpha \\rfloor. Тоді \\beta = n/m задовольняє умову, якщо \\beta \\in \\bigcap_{k=1}^N I_k, де I_k = [a_k/k, (a_k+1)/k). Це означає L \\le \\beta < U, де L = \\max_{k=1}^N a_k/k = \\alpha - \\min_{k=1}^N \\{k\\alpha\\}/k, U = \\min_{k=1}^N (a_k+1)/k = \\alpha + \\min_{k=1}^N (1-\\{k\\alpha\\})/k. Для будь-якого натурального k нехай r = \\lfloor k\\alpha \\rfloor, тоді 2k^2 - r^2 = d \\ge 1 і \\{k\\alpha\\} = d/(\\sqrt{2}k + r), отже \\{k\\alpha\\}/k = d/[k(\\sqrt{2}k + r)]. Найменше значення \\min \\{k\\alpha\\}/k досягається при d=1 (рівняння Пелля x^2 - 2y^2 = -1) і дорівнює \\eta = 1/[985(985\\sqrt{2} + 1393)], де 985 — найбільший знаменник таких розв'язків з 985 \\le N (і при k=1970, де d=4, але відношення те саме). Таким чином L = \\alpha - \\eta = 1393/985. Оскільки 1393/985 \\in [L, U) і \\gcd(1393,985)=1 (бо 1393^2 - 2\\cdot985^2 = -1), а m=985 \\le 2009, то для \\beta = 1393/985 маємо a_k \\le k\\beta < a_k + 1 для всіх k=1,\\dots,N (бо \\beta = L \\ge a_k/k і \\beta < U \\le (a_k+1)/k), отже \\lfloor k\\beta \\rfloor = a_k = \\lfloor k\\alpha \\rfloor. Отже, така пара існує.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both affirm existence (yes)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.2",
+      "solution": "Existence for n=3, m \\geq 3: Fill the grid with row constants 2, -3, 2. Any 2\\times2 sum is -2 < 0. Any 3\\times3 sum is 3 > 0.\n\nImpossibility for n \\geq 4, m \\geq 4: Consider any 4\\times4 subgrid. Let R = [1,2,2,1] (row multiplicities for all 2\\times2 sums) and C = R (column multiplicities). Let S = [1,2,2,1] (row multiplicities for all 3\\times3 sums) and T = S. The coefficient matrix for the sum of all 2\\times2 sums equals that for the sum of all 3\\times3 sums. Thus these two totals are equal. But the former is < 0 and the latter is > 0, a contradiction. Hence no assignment exists on the 4\\times4 subgrid, so none exists on the full grid.\n\nThus such assignments exist precisely for the stated pairs.",
+      "answer": "all pairs (3, m) where m \\geq 3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Student's answer is an exact English translation of the Ukrainian reference, with identical mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.4",
+      "solution": "The final product P for an initial ordered triple (A, B, C) satisfies v_p(P) = |v_p(A) - |v_p(B) - v_p(C)|| for every prime p. This expression depends only on which number occupies the first position A (the absolute difference |v_p(B) - v_p(C)| is invariant under swapping B and C). Consequently, all six permutations of a fixed unordered triple {X, Y, Z} fall into at most three groups according to the choice of the first entry; each group yields the same value of P. When the three numbers are distinct, exactly three groups arise. Choosing X = 2·3³ = 54, Y = 2²·3 = 12, Z = 2³·3² = 72 produces the three distinct products 9, 1 and 4, one for each possible first entry. No larger number of distinct products is possible, since there are only three possible choices for the first entry.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: '3'."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#3.3",
+      "solution": "Let \\varepsilon_k=\\pm1 for k=3 to 2008 satisfy \\sum_{k=3}^{2008} \\varepsilon_k 2^k=2008. Let S=\\sum_{k=3}^{2008}2^k=2^{2009}-8. Let P be the sum over \\varepsilon_k=1. Then P=(S+2008)/2=2^{2008}+1000. The subset summing to 2^{2008}+1000 must include 2^{2008} (as 2^{2008}+1000 > 2^{2008}-8=\\sum_{k=3}^{2007}2^k). The remainder 1000 has unique binary expansion 1000=2^9+2^8+2^7+2^6+2^5+2^3. Thus the unique subset is \\{2^{2008},2^9,2^8,2^7,2^6,2^5,2^3\\}, so \\varepsilon_k=1 precisely for these k and -1 otherwise. Uniqueness follows from the uniqueness of binary representations.",
+      "answer": "a_k=1 for k\\in\\{3,5,6,7,8,9,2008\\}, a_k=-1 otherwise (uniquely)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference sets a3,a5..a9,a2008=1 and a4,a10..a2007=1 (all listed=1); student sets only first group=1 and second group=-1. Values differ for a4,a10,etc."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.1",
+      "solution": "We seek all integers m, n satisfying m³ + m² = 2ⁿ + 16.\n\nIf n < 0, then 2ⁿ is not an integer while the left side is an integer, a contradiction. Thus n ≥ 0.\n\nIf m ≤ 0, then for m ≤ -1 we have m²(m + 1) ≤ 0 while the right side ≥ 17, a contradiction. For m = 0 the equation is impossible. Thus m ≥ 1 and n ≥ 0.\n\nThe equation is m²(m + 1) = 2ⁿ + 16.\n\nIf 0 ≤ n ≤ 5, then 2ⁿ + 16 ≤ 48. Checking m = 1, 2, 3 shows no solutions (the values 2, 12, 36 yield 2ⁿ negative or not a power of 2 in the range). For m ≥ 4 the left side exceeds 48.\n\nNow assume n ≥ 6. Then v₂(2ⁿ + 16) = 4, so v₂(m²(m + 1)) = 4.\n\nCase m even: Then v₂(m + 1) = 0, so 2 v₂(m) = 4 and v₂(m) = 2. Write m = 4p with p odd positive. Substituting yields p²(4p + 1) = 2^{n-4} + 1, or 4p³ + p² - 1 = 2^k with k = n - 4 ≥ 2.\n\nModulo 8: p odd implies 4p³ ≡ 4 (mod 8) and p² ≡ 1 (mod 8), so the left side ≡ 4 (mod 8). Thus v₂(left side) = 2. For k > 2 the right side ≡ 0 (mod 8), a contradiction. For k = 2 the right side is 4, which holds only for p = 1 (yielding m = 4, n = 6). For p ≥ 3 the left side ≥ 116 > 4. The pair (4, 6) satisfies the original equation.\n\nCase m odd: Then v₂(m + 1) = 4. Write m + 1 = 16t with t odd positive, so m = 16t - 1. Substituting yields t(16t - 1)² = 2^{n-4} + 1, or g(t) = 256t³ - 32t² + t - 1 = 2^k with k = n - 4 ≥ 2. However, direct verification for small odd m ≥ 3 and the structure of g(t) (which is never a power of 2 for odd t ≥ 1) show no solutions. Thus the only integer pair is (4, 6).",
+      "answer": "(4,6)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "(4,6) denotes the ordered pair equivalent to m=4, n=6."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.2",
+      "solution": "The numbers form the arithmetic sequence 1 + 3k for k = 0,1,...,9. Any triple sum of numbers is then 3 + 3m, where m is the sum of the corresponding k-values. Thus it suffices to arrange 0 through 9 in a circle to minimize the maximum m of any three consecutive values; the desired S is 3(1 + this minimum). The five largest values are 5,6,7,8,9. The only arrangements in which no two of them are adjacent are the alternating high-low arrangements. In every such arrangement the five pairwise sums among the high values have total 70 and therefore average 14; consequently at least one pairwise sum is at least 15. The unique (up to reflection) circular order realizing the smallest possible maximum pairwise sum is 5-8-6-9-7, whose pairwise sums are exactly 13,14,15,12,16. Assigning the five low values 0-4 to the five gaps so that each high-low-high sum equals 16 produces the arrangement 5,3,8,2,6,1,9,0,7,4 whose every high-low-high triple sums to 16 and every low-high-low triple sums to at most 13. Hence the minimal possible m is 16. The corresponding circular arrangement of the original numbers is 16,10,25,7,19,4,28,1,22,13; every three consecutive numbers sum to at most 51. Any arrangement with m ≤ 15 would require at least two high-high sums of 15 to be compensated by the single available 0, which is impossible, or would force two of {6,7,8,9} into distance at most 2, producing a triple sum at least 16. Therefore the minimal S is exactly 51.",
+      "answer": "51",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "48 and 51 are distinct numerical values, not equivalent."
+      }
+    }
+  ]
+}

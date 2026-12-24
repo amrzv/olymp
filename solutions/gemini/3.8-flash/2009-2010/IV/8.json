@@ -1,0 +1,65 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/8.md#1",
+      "solution": "Розглянемо парність заданих виразів залежно від парності натурального числа $n$:\n\n1. Якщо $n$ — парне число, то $n^2$, $12n$ та $46$ є парними числами. Отже, вираз $n^2 - 12n + 46$ також є парним числом. Оскільки за умовою це число має бути простим, а єдиним парним простим числом є $2$, маємо:\n$$n^2 - 12n + 46 = 2 \\iff (n - 6)^2 + 8 = 0,$$\nщо не має дійсних коренів.\n\n2. Якщо $n$ — непарне число, то $n^2$ та $23$ — непарні, а $10n$ — парне. Тоді вираз $n^2 - 10n + 23$ є парним числом (сума двох непарних і одного парного). Оскільки воно просте, воно має дорівнювати $2$:\n$$n^2 - 10n + 23 = 2 \\iff n^2 - 10n + 21 = 0 \\iff (n - 3)(n - 7) = 0.$$\nЗвідси отримуємо два можливих значення: $n = 3$ та $n = 7$.\n\nПеревіримо знайдені значення:\n- При $n = 3$ значення виразів дорівнюють:\n  $$3^2 - 10 \\cdot 3 + 23 = 2,$$\n  $$3^2 - 9 \\cdot 3 + 31 = 13,$$\n  $$3^2 - 12 \\cdot 3 + 46 = 19.$$\n  Числа $2$, $13$ і $19$ є простими.\n\n- При $n = 7$ значення виразів дорівнюють:\n  $$7^2 - 10 \\cdot 7 + 23 = 2,$$\n  $$7^2 - 9 \\cdot 7 + 31 = 17,$$\n  $$7^2 - 12 \\cdot 7 + 46 = 11.$$\n  Числа $2$, $17$ і $11$ є простими.\n\nОтже, шуканими значеннями є $n = 3$ та $n = 7$.",
+      "answer": "n = 3, \\quad n = 7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that n equals 3 or n equals 7."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#2",
+      "solution": "Припустимо, що існує послідовність із $n = 7$ дійсних чисел $x_1, x_2, \\dots, x_7$, яка задовольняє умову задачі. \n\nРозглянемо таблицю розміром $3 \\times 5$, елементами якої є $a_{i,j} = x_{i+j-1}$ ($1 \\le i \\le 3$, $1 \\le j \\le 5$):\n$$\\begin{pmatrix}\nx_1 & x_2 & x_3 & x_4 & x_5 \\\\\nx_2 & x_3 & x_4 & x_5 & x_6 \\\\\nx_3 & x_4 & x_5 & x_6 & x_7\n\\end{pmatrix}$$\n\nОбчислимо суму $S$ усіх елементів цієї таблиці двома способами:\n1. Додаючи по рядках: кожен рядок складається з 5 поспіль записаних чисел послідовності, тому сума чисел у кожному рядку є від'ємною. Отже, $S < 0$.\n2. Додаючи по стовпчиках: кожен стовпчик складається з 3 поспіль записаних чисел послідовності, тому сума чисел у кожному стовпчику є додатною. Отже, $S > 0$.\n\nОтримали суперечність ($S < 0$ та $S > 0$). Таким чином, $n \\ge 7$ неможливо, тобто $n \\le 6$.\n\nДля $n = 6$ така послідовність існує, наприклад:\n$$3, -6, 4, 4, -6, 3.$$\nПеревіримо умови:\n- Суми будь-яких трьох поспіль чисел:\n  $$3 + (-6) + 4 = 1 > 0,$$\n  $$-6 + 4 + 4 = 2 > 0,$$\n  $$4 + 4 + (-6) = 2 > 0,$$\n  $$4 + (-6) + 3 = 1 > 0.$$\n- Суми будь-яких п'яти поспіль чисел:\n  $$3 + (-6) + 4 + 4 + (-6) = -1 < 0,$$\n  $$-6 + 4 + 4 + (-6) + 3 = -1 < 0.$$\n\nОтже, найбільше можливе значення $n$ дорівнює $6$.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer specifies $n=6$ and the student provides the value 6, which are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#4",
+      "solution": "Розглянемо рівняння $(n+1)^n = 2n^k + 3n + 1$ для натуральних чисел $n, k \\in \\mathbb{N}$.\\n\\n1. Якщо $n = 1$, то ліва частина дорівнює $(1+1)^1 = 2$, а права частина дорівнює $2\\cdot 1^k + 3\\cdot 1 + 1 = 6$. Рівність $2 = 6$ не виконується, тому $n = 1$ не є розв'язком.\\n\\n2. Нехай $n \\ge 2$. Розкладемо ліву частину за біномом Ньютона:\\n$$(n+1)^n = 1 + \\binom{n}{1}n + \\binom{n}{2}n^2 + \\dots + n^n = 1 + n^2 + \\sum_{j=2}^n \\binom{n}{j}n^j.$$ Оскільки кожен доданок суми при $j \\ge 1$ ділиться на $n^2$, маємо:\\n$$(n+1)^n \\equiv 1 \\pmod{n^2}.$$Підставимо це в початкове рівняння за модулем $n^2$:\\n$$1 \\equiv 2n^k + 3n + 1 \\pmod{n^2} \\implies 2n^k + 3n \\equiv 0 \\pmod{n^2}.$$Поділивши на $n$ (оскільки $n \\ge 2$):\\n$$2n^{k-1} + 3 \\equiv 0 \\pmod n \\implies n \\mid (2n^{k-1} + 3).$$Розглянемо два випадки для $k \\in \\mathbb{N}$:\\n- Якщо $k \\ge 2$, то $k - 1 \\ge 1$, і тому $2n^{k-1}$ ділиться на $n$. Звідси випливає, що $n \\mid 3$. Оскільки $n \\ge 2$, єдиною можливістю є $n = 3$.\\nПідставимо $n = 3$ у початкове рівняння:\\n$$(3+1)^3 = 2\\cdot 3^k + 3\\cdot 3 + 1 \\implies 64 = 2\\cdot 3^k + 10 \\implies 2\\cdot 3^k = 54 \\implies 3^k = 27 \\implies k = 3.$$\\n- Якщо $k = 1$, то $2n^{k-1} + 3 = 2\\cdot n^0 + 3 = 5$, отже, $n \\mid 5$. Оскільки $n \\ge 2$, отримуємо $n = 5$.\\nПідставимо $n = 5$ та $k = 1$ у початкове рівняння:\\n$$(5+1)^5 = 2\\cdot 5^1 + 3\\cdot 5 + 1 \\implies 7776 = 26,$$що неможливо.\\n\\nТаким чином, єдиним розв'язком у натуральних числах є $n = 3, k = 3$.",
+      "answer": "n = 3, k = 3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the variables n and k are both equal to 3."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#5",
+      "solution": "Введемо на периметрі рівностороннього трикутника (довжина якого дорівнює $3$) циклічну координату вздовж напрямку руху, так що вершини мають координати $0, 1, 2 \\pmod 3$. Оскільки Другий біжить у напрямі Першого, Третій — у напрямі Другого, а Перший — у напрямі Третього, початкові положення бігунів можна задати як $x_3(0) = 0$, $x_2(0) = 1$, $x_1(0) = 2$. Тоді в момент часу $t > 0$ їхні координати дорівнюють:\n\\[\nx_1(t) = 2 + v_1 t \\pmod 3, \\quad x_2(t) = 1 + v_2 t \\pmod 3, \\quad x_3(t) = v_3 t \\pmod 3.\n\\]\nУсі три бігуни опиняться в одній точці тоді й лише тоді, коли $x_1(t) \\equiv x_2(t) \\equiv x_3(t) \\pmod 3$, тобто існують такі цілі числа $m, n$, що:\n\\[\n(v_1 - v_2)t = 3m - 1, \\quad (v_2 - v_3)t = 3n - 1.\n\\]\n\n1. Для $v_1 = 2008$, $v_2 = 2009$, $v_3 = 2010$ маємо $v_1 - v_2 = -1$ та $v_2 - v_3 = -1$. Тоді система набуває вигляду $-t = 3m - 1 = 3n - 1$. Поклавши $m = n = 0$, отримуємо $t = 1 > 0$. При $t = 1$:\n\\[\nx_1(1) = 2010 \\equiv 0 \\pmod 3, \\quad x_2(1) = 2010 \\equiv 0 \\pmod 3, \\quad x_3(1) = 2010 \\equiv 0 \\pmod 3.\n\\]\nОтже, в момент часу $t = 1$ усі три бігуни зустрінуться у початковій вершині Третього бігуна. Відповідь — так.\n\n2. Прирівнявши вирази для $t$ у загальному випадку, для $a = v_1 - v_2$ та $b = v_2 - v_3$ маємо:\n\\[\n\\frac{3m - 1}{a} = \\frac{3n - 1}{b} \\implies b - a = 3(bm - an),\n\\]\nзвідки $b - a$ має ділитися на $3$. Оскільки $b - a = 2v_2 - v_1 - v_3 = 3v_2 - (v_1 + v_2 + v_3)$, необхідною умовою зустрічі є подільність суми швидкостей $v_1 + v_2 + v_3$ на $3$.\nРозглянемо контрприклад: $v_1 = 1$, $v_2 = 2$, $v_3 = 4$ — різні натуральні числа. Тоді $v_1 + v_2 + v_3 = 7$, що не ділиться на $3$. Справді, з умови $x_1(t) \\equiv x_3(t) \\pmod 3$ випливає $2 - 3t = 3k \\implies t = \\frac{2}{3} - k$ для деякого $k \\in \\mathbb{Z}$. Тоді різниця положень Першого і Другого дорівнює $x_1(t) - x_2(t) = 1 - t = \\frac{1}{3} + k \\notin \\mathbb{Z}$, отже, вони ніколи не збігаються. Відповідь — ні.",
+      "answer": "1. Так. 2. Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "In mathematical competitions, questions that have the reference answer 'обов’язково / не обов’язково' (necessarily / not necessarily) are phrased as 'Чи обов’язково...?' ('Is it necessarily true that...?'). Answering 'Так' (Yes) affirms that it is necessarily true, and 'Ні' (No) negates necessity, meaning 'not necessarily'. Therefore, the student's answer is mathematically equivalent to the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#6",
+      "solution": "Let $n$ be represented in decimal notation as a sequence of $k$ digits $d_1 d_2 \\dots d_k$. A contiguous subsegment sum is of the form $\\sum_{m=i}^j d_m$ for some $1 \\le i \\le j \\le k$.\n\n1. **Impossibility of $k \\le 4$:**\n   The number of contiguous subsegments of length at least 1 in a $k$-digit number is $\\frac{k(k+1)}{2}$.\n   - For $k \\le 3$, $\\frac{k(k+1)}{2} \\le 6 < 10$, so it is impossible to represent 10 distinct values.\n   - For $k = 4$, there are exactly $\\frac{4 \\times 5}{2} = 10$ subsegments. For all numbers $1, 2, \\dots, 10$ to be represented, each subsegment must have a distinct sum equal to one of the numbers in $\\{1, 2, \\dots, 10\\}$.\n     - The only subsegment of length 4 is the sum of all digits, which must be the maximum value, $10$: $d_1 + d_2 + d_3 + d_4 = 10$.\n     - Since 0 is not in $\\{1, \\dots, 10\\}$ and duplicate sums are impossible, all four digits must be distinct positive integers. The only partition of 10 into 4 distinct positive integers is $1 + 2 + 3 + 4 = 10$. Thus, $\\{d_1, d_2, d_3, d_4\\} = \\{1, 2, 3, 4\\}$, meaning the single-digit sums already cover $\\{1, 2, 3, 4\\}$.\n     - Now consider the two disjoint length-2 subsegments $(d_1, d_2)$ and $(d_3, d_4)$. Their sums satisfy $(d_1 + d_2) + (d_3 + d_4) = 10$. Since all sums are distinct, $d_1 + d_2 \\ne d_3 + d_4$, which implies $\\min(d_1 + d_2, d_3 + d_4) < 5$, so it must be $\\le 4$. But all values in $\\{1, 2, 3, 4\\}$ are already taken by the single digits, creating a duplicate. Hence, $k = 4$ is impossible.\n\n   Thus, $n$ must have at least 5 digits ($k \\ge 5$).\n\n2. **Finding the smallest 5-digit number:**\n   To minimize $n$, we want the leading digits to be as small as possible:\n   - Numbers starting with $10\\dots$: With $d_2 = 0$, several subsegment sums duplicate (e.g., $d_1+0 = d_1$), leaving at most 10 non-zero sums. For these to cover $\\{1, \\dots, 10\\}$, the digits must satisfy $1 + d_3 + d_4 + d_5 = 10 \\implies d_3 + d_4 + d_5 = 9$. The only partition of 9 into three distinct integers $\\ge 2$ is $\\{2, 3, 4\\}$. However, $1 + d_3 \\in \\{3, 4, 5\\}$, which creates a duplicate with one of the single digits (if $d_3 \\in \\{2, 3\\}$) or with $d_4+d_5 = 5$ (if $d_3 = 4$). Thus, no number starting with $10$ works.\n   - Numbers of the form $110\\dots$: The zero and repeated ones create at least 6 useless/duplicate subsegments, leaving at most 9 distinct sums, which cannot cover 10 numbers.\n   - Numbers of the form $1110\\dots$: Yields at most 7 distinct sums.\n   - Numbers of the form $1111d_5$: The first four digits only give sums $\\{1, 2, 3, 4\\}$. Any choice of $d_5$ misses at least 5 or 10.\n   - Numbers of the form $1112d_5$: The first four digits yield $\\{1, 2, 3, 4, 5\\}$. To obtain 10, we need the total sum $5 + d_5 \\ge 10 \\implies d_5 \\ge 5$. For $d_5 = 5$, 6 is missing; for $d_5 = 6$, 7 is missing; for $d_5 \\ge 7$, 6 is missing.\n   - Numbers of the form $1113d_5$: The sum of all digits is $1 + 1 + 1 + 3 + d_5 = 6 + d_5$. To represent 10, we must have $6 + d_5 \\ge 10$, so $d_5 \\ge 4$. Testing $d_5 = 4$ yields $n = 11134$.\n\n3. **Verification of $n = 11134$:**\n   - $1$: $d_1 = 1$\n   - $2$: $d_1 + d_2 = 1 + 1 = 2$\n   - $3$: $d_4 = 3$ (or $d_1 + d_2 + d_3 = 3$)\n   - $4$: $d_5 = 4$ (or $d_3 + d_4 = 4$)\n   - $5$: $d_2 + d_3 + d_4 = 1 + 1 + 3 = 5$\n   - $6$: $d_1 + d_2 + d_3 + d_4 = 1 + 1 + 1 + 3 = 6$\n   - $7$: $d_4 + d_5 = 3 + 4 = 7$\n   - $8$: $d_3 + d_4 + d_5 = 1 + 3 + 4 = 8$\n   - $9$: $d_2 + d_3 + d_4 + d_5 = 1 + 1 + 3 + 4 = 9$\n   - $10$: $d_1 + d_2 + d_3 + d_4 + d_5 = 1 + 1 + 1 + 3 + 4 = 10$\n\nAll numbers from 1 to 10 are represented. Hence, the smallest natural number is $11134$.",
+      "answer": "11134",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The answers are identical numbers."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#7",
+      "solution": "Let $d = (a, b) = \\gcd(a, b)$. Then $a = dx$ and $b = dy$ for some coprime natural numbers $x, y$ (i.e., $\\gcd(x, y) = 1$). The least common multiple is $[a, b] = dxy$.\n\nSubstitute these into the given equation:\n$$a(a, b) + b[a, b] = a^2 + b^2$$\n$$(dx)d + (dy)(dxy) = (dx)^2 + (dy)^2$$\n$$d^2 x + d^2 x y^2 = d^2 x^2 + d^2 y^2$$\n\nDividing both sides by $d^2 > 0$ yields:\n$$x + xy^2 = x^2 + y^2$$\n$$xy^2 - y^2 - x^2 + x = 0$$\n$$(x - 1)(y^2 - x) = 0$$\n\nThis gives two possibilities:\n1. $x - 1 = 0 \\implies x = 1$.\n2. $y^2 - x = 0 \\implies x = y^2$. Since $\\gcd(x, y) = 1$, we have $\\gcd(y^2, y) = y = 1$, which again gives $x = 1^2 = 1$.\n\nThus, in all cases, $x = 1$. Consequently, $a = d = \\gcd(a, b)$, which means $a$ divides $b$.\n\nUsing the well-known property that for any integer $k \\ge 2$ and positive integers $a, b$,\n$$\\gcd(k^a - 1, k^b - 1) = k^{\\gcd(a, b)} - 1,$$\nwe obtain:\n$$(2010^a - 1, 2010^b - 1) = 2010^{\\gcd(a, b)} - 1 = 2010^a - 1.$$",
+      "answer": "2010^a - 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is mathematically identical to the reference answer, differing only in whitespace and LaTeX formatting."
+      }
+    }
+  ]
+}

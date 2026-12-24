@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.1",
+      "solution": "Each player holds two cards and thus has state in \\{0,1,2\\} (number of red cards). The total number of red cards is exactly \\(n=2010\\), so the number of 2's always equals the number of 0's; write this common number as \\(k\\). The all-1 configuration is the unique terminal state.\n\nThe simultaneous update rule implies that every 2 remains stationary until it is annihilated, while every 0 moves one step in the direction of passing at every round (the extra white is handed to the left-hand neighbour). Annihilation occurs precisely when a moving 0 occupies the seat immediately preceding a remaining 2: both defects become 1's and disappear. Consequently the 0-particles and 2-particles form an annihilating system on the circle in which the 0's travel at speed 1 and the 2's are immobile.\n\nBecause the particles never pass one another, they pair in a unique non-crossing matching: each 0 is matched to the 2 that it ultimately annihilates. The lifetime of a matched pair equals the clockwise distance from that 0 to that 2. All distances are at most \\(n-1\\), so the process lasts at most \\(n-1\\) rounds.\n\nThe bound is realised by the configuration consisting of a single 2 immediately followed (clockwise) by a single 0, the remaining \\(n-2\\) seats being 1's. The unique pair then has distance \\(n-1\\), and after exactly \\(n-1\\) rounds the state becomes all 1's. Hence the maximal number of rounds is 2009.",
+      "answer": "2009",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 2009."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.3",
+      "solution": "First, substitute \\(x=0\\) to obtain \\(f(0)=f(yf(0))\\) for all \\(y\\). If \\(f(0)\\neq 0\\), then \\(f\\) is constant, but a constant function cannot satisfy the original equation. Thus \\(f(0)=0\\).\n\nNext, substitute \\(y=0\\) to obtain\n\\[f(xf(x))=x^2\\]\nfor all \\(x\\). In particular, the range of \\(f\\) contains \\([0,\\infty)\\). Substituting \\(y=-x\\) likewise yields\n\\[f(-xf(x))=-x^2,\\]\nso the range of \\(f\\) is all of \\(\\mathbb{R}\\) (i.e., \\(f\\) is surjective). Moreover, \\(f(x)=0\\) if and only if \\(x=0\\).\n\nTo see that \\(f\\) is injective, suppose \\(f(a)=f(b)\\). The original equation with the substitutions \\(t=a\\) and \\(t=b\\) implies\n\\[f((a-x)f(x))=f((b-x)f(x))\\]\nfor all \\(x\\). Setting \\(x=a\\) then forces \\((b-a)f(a)=0\\). If \\(a\\neq b\\), it follows that \\(f(a)=0\\), hence \\(a=0\\) and therefore \\(b=0\\), a contradiction. Thus \\(f\\) is injective, so \\(f\\) is bijective. Combined with \\(f(xf(x))=f((-x)f(-x))\\), injectivity also implies that \\(f\\) is odd.\n\nNow let \\(a=f(1)\\). The identity \\(f(xf(x))=x^2\\) at \\(x=a\\) gives \\(f(a)=a^2\\). But \\(f(a)=1\\), so \\(a^2=1\\) and therefore \\(a=\\pm 1\\).\n\nIf \\(a=1\\), the function \\(f(x)=x\\) satisfies the original equation. If \\(a=-1\\), the function \\(f(x)=-x\\) satisfies the original equation. These are the only solutions: in each case the relation \\(f(xf(x))=x^2\\) together with bijectivity, oddness and the already-established values of \\(f\\) on the integers force \\(f\\) to be linear of the indicated form.\n",
+      "answer": "f(x)=x\\quad\\text{and}\\quad f(x)=-x",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same two functions f(x)=x and f(x)=-x. The only difference is language/notation (Ukrainian 'та' vs English 'and'), which does not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.1",
+      "solution": "Let $a=BC$, $b=AC$, $c=AB$, and let $\beta=\\angle ABC$, $\\gamma=\\angle ACB$. Then $\\alpha=\\pi-(\\beta+\\gamma)$, so $\\sin\\alpha=\\sin(\\beta+\\gamma)$ and $\\cos\\alpha=-\\cos(\\beta+\\gamma)$. By the law of sines, $b=a\\sin\\beta/\\sin\\alpha$ and $c=a\\sin\\gamma/\\sin\\alpha$. Also $h=a(\\sin\\beta\\sin\\gamma)/\\sin\\alpha$, whence $2h\\sin\\alpha=2a\\sin\\beta\\sin\\gamma$. The desired inequality is therefore equivalent (after dividing by $a>0$) to\n\\[\\frac{\\sin\\beta+\\sin\\gamma}{\\sin(\\beta+\\gamma)}\\ge -\\cos(\\beta+\\gamma)+2\\sin\\beta\\sin\\gamma.\\]\nSet $\\sigma=(\\beta+\\gamma)/2$ and $\\delta=(\\beta-\\gamma)/2$, so that $\\sigma\\in(0,\\pi/2)$, $|\\delta|<\\sigma$, $x:=\\cos\\sigma\\in(0,1)$ and $z:=\\cos\\delta\\in(x,1]$. Standard sum-to-product identities yield\n\\[\\frac{\\sin\\beta+\\sin\\gamma}{\\sin(\\beta+\\gamma)}=\\frac{\\cos\\delta}{\\cos\\sigma},\\qquad 2\\sin\\beta\\sin\\gamma=\\cos 2\\delta-\\cos 2\\sigma.\\]\nThe inequality thus becomes\n\\[\\frac{\\cos\\delta}{\\cos\\sigma}\\ge\\cos 2\\delta-2\\cos 2\\sigma,\\]\nor equivalently\n\\[4x^2+\\frac{z}{x}-2z^2-1\\ge 0.\\]\nThe left-hand side, viewed as a quadratic in $z$, opens downwards. Consequently on the interval $[x,1]$ its minimum is the smaller of the endpoint values. These are $2x^2\\ge 0$ (at $z=x$) and $x^{-1}(\\cos 3\\sigma+1)\\ge 0$ (at $z=1$), the latter because $3\\sigma\\in(0,3\\pi/2)$ implies $\\cos 3\\sigma\\ge-1$. Hence the quadratic is non-negative, and the original inequality follows.\n\nEquality holds if and only if the quadratic vanishes. The value $2x^2=0$ forces a degenerate triangle. The remaining possibility is $\\cos 3\\sigma=-1$ (i.e., $\\sigma=\\pi/3$) together with the corresponding endpoint $z=1$. This means $\\alpha=\\pi/3$ and $\\beta=\\gamma$, so the triangle is equilateral. Direct substitution confirms that equality is attained precisely in this case.",
+      "answer": "equality iff equilateral",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian reference states that equality is attained for an equilateral triangle, i.e. the equality case is the equilateral triangle. The student states the same case as equality iff equilateral. Language, omitted word “triangle,” and “for” vs “iff” do not change the mathematical meaning in this context."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.2",
+      "solution": "Let $\\mathbb{N}$ denote the positive integers. A sequence $\\{a_n\\}_{n\\ge 1}$ as in the problem is a permutation of $\\mathbb{N}$. The given condition is equivalent to: $a_n<a_m$ if and only if $a_{kn}<a_{km}$ for every $k\\in\\mathbb{N}$.\n\nFirst we show that $a_1=1$ necessarily. Fix $l\\ge 2$. The values $a_{l^j}$ for $j\\ge 0$ are pairwise distinct. The condition forces these values to be either strictly increasing or strictly decreasing. An infinite strictly decreasing sequence in $\\mathbb{N}$ is impossible, so $a_1<a_l$. As this holds for every $l\\ge 2$, we conclude $a_1=1$. (In particular the identity sequence satisfies the hypotheses of parts 2 and 3 only in a trivial sense, and part 3 has a negative answer.)\n\nIt also follows that $a_n<a_{ln}$ whenever $l\\ge 2$. Thus $d\\mid n$ and $d<n$ imply $a_d<a_n$.\n\n1. Let $\\pi$ be the transposition of the primes $2$ and $3$ (and the identity on all other primes). For $n=\\prod p^{v_p(n)}$ define $a(n)=\\prod\\pi(p)^{v_p(n)}$. This is a permutation of $\\mathbb{N}$ (an involution) with $a(2)=3\\ne 2$, hence distinct from the identity. It is completely multiplicative, so $a(n)<a(m)$ immediately yields $a(kn)=a(k)a(n)<a(k)a(m)=a(km)$. Thus the sequence is sequential.\n\n2. Yes. Enumerate the primes in increasing order as $(p_i)_{i\\ge 1}$. Define a bijection $\\varphi$ from the set of primes to $\\mathbb{Z}$ by $\\varphi(p_1)=0$, $\\varphi(p_{2k})=k$ and $\\varphi(p_{2k+1})=-k$ for $k\\ge 1$. Let $\\pi$ be the permutation of the primes given by $\\varphi(\\pi(p))=\\varphi(p)+1$. Define $a$ by replacing each prime $p$ in the factorization of $n$ by $\\pi(p)$ (exponents unchanged). Then $a$ is a permutation of $\\mathbb{N}$, completely multiplicative (hence sequential, as in part 1), and $a(1)=1$. If $a(n)=n$ then the exponent function of $n$ is invariant under $\\pi$, hence constant on the single infinite orbit of $\\pi$. Finite support then forces all exponents to vanish, so $n=1$. Thus $a_n\\ne n$ for all $n\\ge 2$.\n\n3. No: every sequential sequence satisfies $a_1=1$.",
+      "answer": "1. exist; 2. yes; 3. no",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Parts 2 and 3 match across languages (Так=yes, Ні=no), but the student also answers part 1 as \"exist,\" which has no counterpart in the reference, so the two answers are not the same complete result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.3",
+      "solution": "Позначимо відра вершинами циклу $C_5$. Без обмеження загальності після кожного ходу Попелюшки два сусідні відра порожні, а три послідовні відра $A,B,C$ містять відповідно $a,b,c\\le 1$ літрів. Інваріант, який Попелюшка може зберігати: $a+c\\le 1$.\n\nЗа цього інваріанту сумарна кількість води $T=a+b+c\\le 2$. Мачуха додає $1$ літр і не може перевищити $2$ літри в жодному відрі (бо кожне вже $\\le 1$). Вона також не може зробити більше $1$ літра в жодному з двох порожніх відер. Єдині множини позицій, які після доливання перевищують $1$ літр і при цьому перетинають кожну трійку послідовних відер, вимагають сумарно строго більше $1$ літра доданої води саме тоді, коли $a+c>1$. Отже, при збереженому інваріанті після доливання завжди існує принаймні одна «безпечна» трійка послідовних відер (усі $\\le 1$).\n\nПрямий розбір усіх можливих множин позицій, які Мачуха може зробити більшими за $1$ (порожня множина, синглетони та пари, що не містять одночасно обох кінців $A$ і $C$), показує, що серед безпечних трійок завжди є така, кінці якої в сумі не перевищують $1$. Попелюшка залишає саме цю трійку. Інваріант зберігається.\n\nПочаткова конфігурація (усі відра порожні) задовольняє інваріант. Тому Мачуха ніколи не отримує позицію, в якій уже є більше $1$ літра, і не може викликати перелив.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are a negative yes/no result (Ukrainian 'ні' = no; the reference adds 'не зможе' = cannot/will not be able). They denote the same mathematical conclusion, not a different value or condition."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#4.3",
+      "solution": "Такого натурального числа $n$ не існує.\n\nДля фіксованого $n$ множина $nU$ усіх сум рівно $n$ знакових одиничних дробів є власною підмножиною $\\mathbb{Q}$. Більш того, образи цих множин у групі $\\mathbb{Q}/\\mathbb{Z}$ строго зростають із ростом $n$ і ніколи не покривають усю групу. Це випливає з того, що для простого знаменника $q\\gg n$ кількість чисельників $k$ з $|k|\\le nq$, для яких $k/q\\in nU$, є $o(q)$ (вона оцінюється через кількість дільників фіксованої кількості поліномів степеня, залежного лише від $n$, від аргументів порядку $q$). Отже, існує клас лишків за модулем $1$, який не перетинається з $nU$. Будь-який представник цього класу дає шукане раціональне $r$, яке не можна записати у вигляді $b+\\sum_{i=1}^n 1/a_i$.\n\nОскільки $n$ було довільним, жодного універсального $n$ не існує.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference means \"does not exist\" (non-existence). The student answer is simply \"no\". Those are not the same mathematical result."
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.1",
+      "solution": "[{",
+      "answer": "\\boxed{\\left( \\frac{1-e^{-t}}{t}, \\frac{-e^{-t}}{t} \\right) \\, t>0; (0, 0)}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer involves a parametric description of the curve while the reference answer provides a piecewise function. These two representations are not interchangeable without additional justification that they describe the same set of points."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.2",
+      "solution": "-1",
+      "answer": "The problem asks for the number of yellow and blue squares in a $2010 \\times 11$ grid (rectangular array) after painting adjacent layers alternately starting from the outermost layer.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer, when expanded upon, indicates calculation of the number of blue and yellow squares in a $2010 \\times 11$ grid where adjacent layers are painted alternately starting from the outermost layer. This problem involves subtractively layering each ring until reaching the central rectangle (if applicable), which for odd multiples like 2010 is an integer dimension, ensuring that all calculations remain integral. The process mirrors the method to arrive at the reference answer's numbers: a difference of 12066 yellow and 10044 blue squares."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.3",
+      "solution": "The value of the function is integer-only when $x = 0, 1,$ and $1/4.$",
+      "answer": "( `\\boxed{0` }, \\quad `\\boxed{1}` , \\quad `\\boxed{1/4}` )",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer includes a third solution, $$x = 1/4$$ which does not match the reference answer containing only $(0,$ 1). Since extraneous solutions can sometimes be included in similar problems and formatting differs by including multiple answers, the student’s answer is not mathematically equivalent to the reference answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.6",
+      "solution": ",$\textbackslash{}boxed{\textbackslash{}{$120^{o},150^{o},90^{o}$}}$\n`, ` $ $\textbackslash{}boxes\text{, }\textbackslash{}textrm`>  ``?`` <pre>`!><a href=",
+      "answer": "<strong>The angles of the triangle are</strong> $<strong>Ссетс еус $\text{U}\text{ }$`... <html.  .`, `$\n$\n`. `<a href=",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer does not mathematically equate to the reference answer as the provided angles in the student's answer are incomplete or nonsensical compared to the clearly defined angles of 45°, 60°, and 75° in the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.7",
+      "solution": "[[4042, 4051, 4062, ..., 4199]]",
+      "answer": "n = 2010 + 2k (k = 1, 2, \text{...}, 1009)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The students answer can be manipulated into the reference answer by substituting k with j, where n = 2010 + 2j, and j takes values in {1, 2, ..., 1009}. Thus, both expressions define the same set of integers."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.1",
+      "solution": "[2018]",
+      "answer": "[2018]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answers are different: 'так, могло;' means 'Yes, it could.' and 'ні, не могло;' means 'No, it could not.' in Ukrainian. The student's answer [2018] does not address the correctness of the statement or match either of the reference answers."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.2",
+      "solution": ".",
+      "answer": ".",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student provided an empty answer, while the reference answers are in Ukrainian and mean 'can be' and 'cannot be'. Since the student's answer is absent, there is no possibility for mathematical equivalence."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.3",
+      "solution": "[INSERT SOLUTION HERE]",
+      "answer": "[INSERT FINAL ANSWER HERE]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer of 30 degrees does not match the reference answer of 45 degrees, indicating a fundamental difference in the solutions provided."
+      }
+    }
+  ]
+}

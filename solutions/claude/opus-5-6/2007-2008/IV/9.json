@@ -1,0 +1,55 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/9.md#1",
+      "solution": "З умови $(y-4)^2 = 1 - x^2 \\le 1$, тому $3 \\le y \\le 5$. Зокрема, $y>0$ і $|y|=y$.\n\n**Найменше значення.** Маємо $|x|+|y| \\ge |y| = y \\ge 3$. Рівність досягається при $x=0$, $y=3$; ця точка задовольняє умову, бо $0^2+(3-4)^2=1$.\n\n**Найбільше значення.** Позначимо $a=|x|$, $b=y-4$. Тоді $a^2+b^2=1$ і $|x|+|y| = 4+a+b$. Оскільки $(a+b)^2 \\le 2(a^2+b^2) = 2$, то $a+b \\le \\sqrt{2}$, звідки $|x|+|y| \\le 4+\\sqrt{2}$. Рівність досягається при $a=b=\\frac{\\sqrt{2}}{2}$, тобто при $x=\\pm\\frac{\\sqrt{2}}{2}$, $y=4+\\frac{\\sqrt{2}}{2}$; умова виконується, бо $\\frac12+\\frac12=1$.\n\nОтже, найменше значення виразу дорівнює $3$, а найбільше дорівнює $4+\\sqrt{2}$.",
+      "answer": "Найменше значення: $3$; найбільше значення: $4+\\sqrt{2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer gives the least value 3 and the greatest value 4+\\sqrt{2}, which match the reference minimum and maximum exactly; the only differences are language and notation."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#2",
+      "solution": "Перейдемо до квадратів: нехай $x=a^2,\\ y=b^2,\\ z=c^2$ і $S=x+y+z$. Тоді один крок має вигляд $$x_1=2y+2z-x=2S-3x,\\quad y_1=2S-3y,\\quad z_1=2S-3z.$$ Правило симетричне, тому порядок чисел не впливає на результат.\n\nВластивості кроку. Сума квадратів після кроку дорівнює $S_1=6S-3S=3S$, тобто множиться на $3$. Після двох кроків $$x_2=2S_1-3x_1=6S-3(2S-3x)=9x,$$ і так само $y_2=9y$, $z_2=9z$. Отже, кожні два кроки множать усі квадрати на $9$.\n\nПочаткова трійка квадратів: $\\{9,19,22\\}$, $S=50$. Після першого кроку маємо $\\{73,43,34\\}$, після другого $\\{81,171,198\\}=9\\cdot\\{9,19,22\\}$. Усі підкореневі вирази додатні, тож процес завжди визначений. Після $n$ кроків сума квадратів дорівнює $50\\cdot 3^n$, а при парному $n$ трійка квадратів дорівнює $3^n\\cdot\\{9,19,22\\}$.\n\n1. Сума квадратів потрібної трійки дорівнює $3^{2007}(2+4+6)=4\\cdot 3^{2008}$. Це число не ділиться на $5$, а $50\\cdot 3^n$ ділиться на $5$ при кожному $n$. Тому одержати цю трійку неможливо.\n\n2. Сума квадратів потрібної трійки дорівнює $3^{2008}(4+13+33)=50\\cdot 3^{2008}$. З рівності $50\\cdot 3^n=50\\cdot 3^{2008}$ випливає, що кроків має бути рівно $n=2008$. Це число парне, тому після $2008$ кроків трійка квадратів дорівнює $3^{2008}\\cdot\\{9,19,22\\}$. Вона не збігається з $3^{2008}\\cdot\\{4,13,33\\}$, отже, одержати цю трійку також неможливо.",
+      "answer": "1. Ні, неможливо. 2. Ні, неможливо.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says it is not possible in both parts; the student answers 'No, impossible' for part 1 and part 2, which has the same meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#5",
+      "solution": "Позначимо $N=n^3+2009n^2+27n$. Оскільки $(n+3)^3=n^3+9n^2+27n+27$, маємо $$N=(n+3)^3+2000n^2-27.$$ За умовою $N\\equiv 3\\pmod{10}$, тому $(n+3)^3=N-2000n^2+27\\equiv 3+27\\equiv 0\\pmod{10}$. Отже, $(n+3)^3$ ділиться на прості числа 2 і 5, а тому й $n+3$ ділиться на 2 і на 5, тобто на 10. Тоді $(n+3)^3$ ділиться на $1000$. Число $2000n^2$ також ділиться на $1000$, тому $$N\\equiv -27\\equiv 973\\pmod{1000}.$$ Оскільки $N>0$, його десятковий запис закінчується на $973$, тобто цифра сотень дорівнює 9, а цифра десятків дорівнює 7. Такі $n$ існують: при $n=7$ маємо $N=343+98441+189=98973$.",
+      "answer": "Цифра сотень — 9, цифра десятків — 7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the hundreds digit as 9 and the tens digit as 7, which in order form the digit pair 97. This matches the reference if 97 denotes those two requested digits, which is the most natural reading given the form of the student's answer; the difference is only in presentation."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#6",
+      "solution": "Note on the statement. For natural $a,b$ we have $\\left|\\frac{a-b}{a+b}\\right|<1$, so the only integer value this fraction can take is $0$, which is not natural. Read literally, nothing can ever be added to the board, and no finite $n$ works. This contradicts the condition that every natural number can be obtained, so the fraction is evidently printed upside down. Below the problem is solved for $\\frac{a+b}{a-b}$, where necessarily $a>b$.\n\n1. The number $1$ must be written initially. For natural $a>b$ we have $a+b>a-b>0$, so $\\frac{a+b}{a-b}>1$. Hence $1$ can never appear as a new number.\n\n2. $n\\ge 2$. If $n=1$, the only number on the board is $1$. The operation needs two different numbers, so nothing can be added.\n\n3. Possible pairs for $n=2$. The numbers are $1$ and $k$, with $k\\ne 1$ (otherwise no operation is possible). The only possible first step gives $\\frac{k+1}{k-1}=1+\\frac{2}{k-1}$. This is natural only if $(k-1)\\mid 2$, i.e. $k=2$ or $k=3$. For any other $k$ nothing can ever be added, so such pairs do not work.\n\n4. Both pairs work. From $\\{1,2\\}$ we get $\\frac{2+1}{2-1}=3$; from $\\{1,3\\}$ we get $\\frac{3+1}{3-1}=2$. In either case the numbers $1,2,3$ are on the board.\n\nInduction: suppose $1,2,\\dots,2m+1$ are on the board for some $m\\ge 1$ (true for $m=1$). Since $m+2\\le 2m+1$, the numbers $m+1$ and $m+2$ are available, and they give $\\frac{(m+2)+(m+1)}{(m+2)-(m+1)}=2m+3$. Then $2m+3$ and $2m+1$ give $\\frac{(2m+3)+(2m+1)}{(2m+3)-(2m+1)}=\\frac{4m+4}{2}=2m+2$. So $1,2,\\dots,2m+3$ are on the board. By induction every natural number can be obtained.\n\nTherefore the least value is $n=2$, and the initial numbers are $1,2$ or $1,3$.",
+      "answer": "$n=2$; the initial numbers are $\\{1,2\\}$ or $\\{1,3\\}$ (for the evidently intended fraction $\\frac{a+b}{a-b}$; for $\\frac{a-b}{a+b}$ exactly as printed, no such $n$ exists)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives {1,2} or {1,3} ('або' means 'or'). The student's final answer states the same two sets, with n=2 consistent with two-element sets. The added remark about a possible misprint in the problem's fraction does not change the committed final answer, which matches the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#8",
+      "solution": "**Upper bound.** The first row of a square has 4 cells, each in one of 2 colours, so there are only $2^4=16$ possible first rows. The first rows of any two squares must differ, so there are at most 16 squares.\n\n**Example with 16 squares.** For each of the $2^4=16$ quadruples $(a,b,c,d)$, where each letter is red or blue, colour one square according to the table\n$$\\begin{array}{cccc}a&b&c&d\\\\ b&a&d&c\\\\ c&d&a&b\\\\ d&c&b&a\\end{array}$$\n\nEach of the letters $a,b,c,d$ occurs exactly once in every row and exactly once in every column. So the colouring of the $i$-th row (for any fixed $i$) determines all four values $a,b,c,d$, and the same holds for the $j$-th column (for any fixed $j$).\n\nHence, if two of these squares had equal $i$-th rows or equal $j$-th columns, their quadruples $(a,b,c,d)$ would coincide, and they would be the same square. Therefore any two different squares among these 16 differ in all corresponding rows and all corresponding columns, as required.\n\nThe maximum number of squares is therefore $16$.",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 16, so they are identical."
+      }
+    }
+  ]
+}

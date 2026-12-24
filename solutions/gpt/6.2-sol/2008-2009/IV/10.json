@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/10.md#1",
+      "solution": "Піднесення до квадрата не змінює множини простих дільників, тому для Альоші достатньо розглянути числа від \\(200\\) до \\(900\\). Оскільки \\(n^2-1=(n-1)(n+1)\\), у добутку Варі з’являються всі цілі числа від \\(199\\) до \\(899\\) і від \\(201\\) до \\(901\\), тобто всі числа від \\(199\\) до \\(901\\).\n\nНові прості дільники могли б з’явитися лише від \\(199\\) та \\(901\\). Але \\(199\\mid398\\), а \\(901=17\\cdot53\\) ділить \\(204\\cdot212=(12\\cdot17)(4\\cdot53)\\). Числа \\(398,204,212\\) вже є серед чисел Альоші, тому множини простих дільників збігаються.",
+      "answer": "В Альоші й Варі вийде однакова кількість.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say that the two resulting quantities are equal. The student identifies them as Alyosha’s and Varya’s quantities."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#2",
+      "solution": "Пронумеруємо стовпчики зліва направо, а рядки знизу вгору від \\(0\\) до \\(2008\\). Починаючи з \\((0,0)\\), для \\(a=0,4,8,\\ldots,2004\\) виконаємо такий блок ходів:\n\\[(a,a)\\to(a+2,a+1)\\to(a+1,a+3)\\to(a+3,a+2)\\to(a+4,a+4).\\]\nУ кожному переході одна координата змінюється на \\(1\\) за модулем, а інша — на \\(2\\), тож це ходи коня.\n\nПеред першим блоком пофарбовано лише рядок і стовпчик з номером \\(0\\). У кожному блоці кінь стає по одному разу в кожен зі стовпчиків і в кожен із рядків з номерами \\(a+1,\\ldots,a+4\\). Ці рядки й стовпчики не фарбувалися в попередніх блоках, тому кожне поле призначення ще не червоне. Після останнього блоку будуть пофарбовані всі рядки й стовпчики до номера \\(2008\\) включно.",
+      "answer": "Так, можна.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say it is possible. The student's «Так» adds an explicit 'yes' without changing the meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#4",
+      "solution": "A constant solution \\(f\\equiv c\\) would satisfy \\(c=(c+\\tfrac12)^2\\), or \\(c^2+\\tfrac14=0\\), which is impossible. Setting \\(y=-1\\) gives \\(f(f(-1))=(f(x)+\\tfrac12)(f(-1)+\\tfrac12)\\) for all \\(x\\). Since \\(f\\) is nonconstant, this forces \\(f(-1)=-\\tfrac12\\) and hence \\(f(-\\tfrac12)=0\\).\n\nIf \\(f(y)=-\\tfrac12\\) for some \\(y\\ne-1\\), then \\(f((1+y)x+f(y))=0\\) for every \\(x\\). The argument ranges over all of \\(\\mathbb R\\), contradicting nonconstancy. Thus \\(f(x)=-\\tfrac12\\) holds only at \\(x=-1\\). Now setting \\(y=-\\tfrac12\\) gives \\(f(x/2)=\\tfrac12(f(x)+\\tfrac12)\\), so the unique zero of \\(f\\) is \\(-\\tfrac12\\).\n\nFinally, setting \\(x=-1\\) gives \\(f(f(y)-y-1)=0\\). By uniqueness of the zero, \\(f(y)-y-1=-\\tfrac12\\), so \\(f(y)=y+\\tfrac12\\). Conversely, for this function both sides of the original equation equal \\((x+1)(y+1)\\).",
+      "answer": "\\(f(x)=x+\\frac{1}{2}\\quad\\text{for all }x\\in\\mathbb R.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both formulas add 1/2 to the input. Renaming y to x does not change the function, and the student makes its natural real domain explicit."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#5",
+      "solution": "Із заданих рівностей маємо\n\\[a-b=\\frac{b-c}{bc},\\qquad b-c=\\frac{c-a}{ac},\\qquad c-a=\\frac{a-b}{ab}.\\]\nПеремноживши ці рівності й скоротивши на ненульовий добуток \\((a-b)(b-c)(c-a)\\), дістаємо \\((abc)^2=1\\). Трійка \\((2,-1,\\tfrac12)\\) задовольняє умову (спільне значення виразів дорівнює \\(1\\)) і має добуток \\(-1\\). Зміна знаків усіх трьох чисел зберігає рівність і дає добуток \\(1\\).\n\nЯкби \\(a,b,c\\) були додатними, то з наведених рівностей випливало б, що ненульові різниці \\(a-b,b-c,c-a\\) мають однаковий знак. Але їхня сума дорівнює нулю, що неможливо.",
+      "answer": "1. \\(abc\\in\\{-1,1\\}\\).\n2. Таких трійок немає.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "In part 1, ±1 and {-1, 1} give the same possible values for abc. In part 2, both answers say that no triple of numbers satisfies the conditions."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#6",
+      "solution": "З рівняння маємо \\((m-3)(m+3)=p(2p+1)\\). Оскільки \\(p\\) просте, воно ділить хоча б один із множників \\(m-3\\) і \\(m+3\\).\n\nЯкщо \\(p\\ge 7\\), то \\(m^2-(p+3)^2=p(p-5)>0\\) і \\((2p-3)^2-m^2=p(2p-13)>0\\). Отже, \\(p<m-3<m+3<2p\\), тому жоден із цих множників не ділиться на \\(p\\).\n\nДля решти простих чисел \\(p=2,3,5\\) отримуємо відповідно \\(m^2=19,30,64\\). Лише \\(64=8^2\\) є повним квадратом.",
+      "answer": "\\((p,m)=(5,8)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ordered pair (p, m) = (5, 8) means p = 5 and m = 8, exactly as in the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#8",
+      "solution": "By Thales’ theorem, \\(DO\\perp AC\\) and \\(CF\\perp AD\\), so \\(F\\) also lies on \\(k_1\\). The center of \\(k_1\\) is the midpoint of the shorter diagonal \\(BD\\), so \\(D\\) is inside \\(k_1\\) and its projection \\(O\\) lies strictly between \\(A\\) and \\(C\\).\n\nUse directed angles modulo \\(180^\\circ\\), and set \\(\\alpha=\\angle EAC\\). The given \\(45^\\circ\\) angle yields \\(2\\alpha\\equiv90^\\circ\\). Since \\(DC\\parallel AE\\) and \\(DO\\perp AC\\), we have \\(\\angle ODC\\equiv90^\\circ-\\alpha\\equiv\\alpha\\). The inscribed-angle theorem on the two circles now gives\n\\[\\angle EFC\\equiv\\angle EAC\\equiv\\angle ODC\\equiv\\angle OFC,\\]\nso \\(E,O,F\\) are collinear.\n\nThe intersecting chords \\(AC\\) and \\(EF\\) of \\(k_1\\) give \\(AO\\cdot OC=OE\\cdot OF\\). The two triangles have equal vertical angles at \\(O\\), so their area ratio is\n\\[\\frac{[AOE]}{[COF]}=\\frac{AO\\cdot OE}{OC\\cdot OF}=\\frac{AO^2}{OF^2}=\\frac{a^2}{b^2}.\\]",
+      "answer": "\\(\\dfrac{a^2}{b^2}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Squaring a quotient squares both its numerator and denominator. The expressions agree for b ≠ 0 and are both undefined at b = 0."
+      }
+    }
+  ]
+}

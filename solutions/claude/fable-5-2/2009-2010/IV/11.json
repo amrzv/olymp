@@ -1,0 +1,65 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/11.md#1",
+      "solution": "Let $M=\\max(3a^2+2b,\\;3b^2+2a)$. Since the maximum of two numbers is at least their arithmetic mean,\n$$2M\\ge (3a^2+2b)+(3b^2+2a)=3\\left(a+\\tfrac13\\right)^2+3\\left(b+\\tfrac13\\right)^2-\\tfrac23\\ge-\\tfrac23,$$\nso $M\\ge-\\tfrac13$ for all real $a,b$. Equality forces $a+\\tfrac13=0$ and $b+\\tfrac13=0$, i.e. $a=b=-\\tfrac13$. Conversely, for $a=b=-\\tfrac13$ both numbers equal $3\\cdot\\tfrac19-\\tfrac23=-\\tfrac13$, so $M=-\\tfrac13$. Hence the smallest possible value of the larger number is $-\\tfrac13$, and it is attained only for $a=b=-\\tfrac13$.",
+      "answer": "a=b=-\\frac{1}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state a = b = -1/3; only the LaTeX formatting differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#2",
+      "solution": "If k \\ge 3, then both 2^{2k+1} and 9\\cdot 2^k are divisible by 8, so the left-hand side is congruent to 5 modulo 8. A perfect square is congruent to 0, 1 or 4 modulo 8, so there are no solutions for k \\ge 3.\n\nIt remains to check k = 0, 1, 2:\n- k = 0: 2 + 9 + 5 = 16 = 4^2, so n = 4.\n- k = 1: 8 + 18 + 5 = 31, not a perfect square.\n- k = 2: 32 + 36 + 5 = 73, not a perfect square.\n\nHence the only solution in non-negative integers is k = 0, n = 4.",
+      "answer": "k=0,\\ n=4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state k=0 and n=4; they are identical apart from formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#4",
+      "solution": "Assume, as is standard, that $x,y$ are real. Put $s=x+y=\\alpha$, $p=xy$, $a_k=x^k+y^k$. Then $a_2=s^2-2p$, $a_3=s(s^2-3p)$, $a_4=a_2^2-2p^2$.\n\n1) $n\\le 3$. Suppose $a_2,a_3,a_4\\in\\mathbb{Q}$. Then $p^2=\\frac{a_2^2-a_4}{2}\\in\\mathbb{Q}$, $s^2=a_2+2p$ and $a_3=s(a_2-p)$. Squaring: $a_3^2=(a_2+2p)(a_2-p)^2=a_2^3-3a_2p^2+2p\\cdot p^2$, so $p\\cdot p^2\\in\\mathbb{Q}$ and hence $p\\in\\mathbb{Q}$ (if $p^2\\ne 0$ divide by $p^2$; otherwise $p=0$). Now $s(a_2-p)=a_3\\in\\mathbb{Q}$ with $s$ irrational and $a_2-p$ rational forces $a_2-p=0$, i.e. $x^2-xy+y^2=0$, i.e. $(x-\\frac{y}{2})^2+\\frac{3}{4}y^2=0$. Hence $x=y=0$ and $\\alpha=0$ is rational, a contradiction. So $x^2+y^2$, $x^3+y^3$, $x^4+y^4$ cannot all be rational, and $n\\le 3$.\n\n2) $n=3$ is possible: take $x=14+\\sqrt{42}$, $y=7-2\\sqrt{42}$. Then $x+y=21-\\sqrt{42}$ is irrational, $x^2+y^2=(238+28\\sqrt{42})+(217-28\\sqrt{42})=455$, and $x^3+y^3=(4508+630\\sqrt{42})+(3871-630\\sqrt{42})=8379$.\n\nTherefore the largest $n$ is $3$.\n\nRemark: the problem says only \"numbers\"; I read this as real numbers. If non-real complex $x,y$ were allowed, $x,y=\\frac{\\sqrt3\\pm i}{2}$ would give $n=4$ (and $n=5$ would fail since $a_5=a_2a_3-p^2s$).",
+      "answer": "$n=3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state n=3, which are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#5",
+      "solution": "The expression is $1\\pm2\\pm3\\pm\\ldots\\pm N$ (the sign of 1 is fixed as plus). Let $S=\\frac{N(N+1)}{2}$. If $T$ is the sum of the numbers taken with a minus sign, the value equals $S-2T$. Hence every obtainable value is at most $S$ and has the same parity as $S$.\n\n1) For $N\\le 62$ we have $S\\le \\frac{62\\cdot 63}{2}=1953<2010$, so $N\\ge 63$. For $N=63$: $S=2016$, and putting a minus only before 3 gives $1+2-3+4+5+\\ldots+63=2016-6=2010$. So the least $N$ is 63.\n\n2) As before, $N\\ge 63$. For $N=63$, $S=2016$ is even; for $N=64$, $S=2080$ is even. In both cases all obtainable values are even, so 2011 is impossible. For $N=65$: $S=2145$ and $2145-2011=134=2\\cdot 67$, so put minuses before 2 and 65: $1-2+3+4+\\ldots+64-65=2145-2(2+65)=2011$. So the least $N$ is 65.",
+      "answer": "1) $N=63$; 2) $N=65$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give N=63 for part 1 and N=65 for part 2; only formatting differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#7",
+      "solution": "Check: for f(n)=n+2 we have f(0)=2, and f(x+f(x+2y)) = x+(x+2y+2)+2 = 2x+2y+4 = (2x+2)+(2y+2) = f(2x)+f(2y). So f(n)=n+2 is a solution.\n\nUniqueness.\n\n1) Non-negative even arguments. Putting x=0 gives f(f(2y)) = 2+f(2y) for all y. Since f(0)=2, induction gives f(2k)=2k+2 for all k\\ge 0: if f(2k)=2k+2, then f(2k+2)=f(f(2k))=2+f(2k)=2k+4.\n\n2) Negative even arguments. Put x=2a, y=-a with a\\ge 0: f(2a+f(0)) = f(4a)+f(-2a), i.e. f(2a+2)=f(4a)+f(-2a). By step 1 this reads 2a+4 = 4a+2+f(-2a), so f(-2a) = -2a+2. Hence f(n)=n+2 for every even n.\n\n3) Odd arguments. Let x and m be odd and put y=(m-x)/2. Since 2x and m-x are even, the equation gives f(x+f(m)) = (2x+2)+(m-x+2) = x+m+4. (*)\n\nSuppose f(m_0) is even for some odd m_0. Then t=x+f(m_0) runs over all odd integers as x does, and (*) gives f(t)=t+c for all odd t, where c=m_0-f(m_0)+4 is odd. Taking t=m_0 gives f(m_0)=m_0+c, so c = 4-c, i.e. c=2, which contradicts c being odd.\n\nTherefore f(m) is odd for every odd m. Then x+f(m) is even, so by step 2 the left side of (*) equals x+f(m)+2, and (*) gives x+f(m)+2 = x+m+4, i.e. f(m)=m+2.\n\nThus f(n)=n+2 for all integers n, and this is the only solution.",
+      "answer": "f(x)=x+2 \\text{ for all } x\\in\\mathbb Z",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same function f(n)=n+2; the only difference is the variable name, and the student's stated integer domain is consistent with the reference's use of k."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#8",
+      "solution": "Let $I$ be the number of inversions (pairs of positions $i<j$ with $a_i>a_j$). Swapping two neighbouring elements changes $I$ by exactly $\\pm 1$. Swapping the elements in positions $i<j$ equals $2(j-i)-1$ neighbour swaps, so it changes the parity of $I$. An allowed operation (the blocks $(a_i,a_{i+1})$ and $(a_j,a_{j+1})$, $j\\ge i+2$, change places) is two such swaps ($a_i\\leftrightarrow a_j$, $a_{i+1}\\leftrightarrow a_{j+1}$), hence it preserves the parity of $I$. \n\n1) $n=2009$: NO. The increasing row has $I=0$ and the decreasing row has $I=\\binom{2009}{2}=2009\\cdot 1004$, both even. The row $2,1,3,4,\\dots,2009$ has $I=1$, so it can never become monotone. \n\n2) $n=2010$: YES. \n(a) For five consecutive elements, three operations give $x_1x_2x_3x_4x_5\\to x_3x_4x_1x_2x_5\\to x_2x_5x_1x_3x_4\\to x_1x_3x_2x_5x_4$ (exchange the blocks in places (1,2),(3,4) of the five, then (1,2),(4,5), then (1,2),(3,4)). So we can simultaneously swap $x_2\\leftrightarrow x_3$ and $x_4\\leftrightarrow x_5$, changing nothing else. \n(b) If $m\\ge k+4$ we can perform $Q(k,m)$: simultaneously swap $a_k\\leftrightarrow a_{k+1}$ and $a_m\\leftrightarrow a_{m+1}$, nothing else changing. Indeed: exchange the blocks in positions $(k,k+1)$ and $(m-2,m-1)$; apply (a) to positions $m-3,\\dots,m+1$ (it swaps the two elements in positions $m-2,m-1$ and the two in positions $m,m+1$); exchange the blocks in positions $(k,k+1)$ and $(m-2,m-1)$ again. \n(c) For any distinct $k,l\\in\\{1,\\dots,2009\\}$ we can perform the composition: swap the neighbours in positions $k,k+1$, then swap the neighbours in positions $l,l+1$. Choose $m\\in\\{1,\\dots,2009\\}$ with $|m-k|\\ge 4$ and $|m-l|\\ge 4$ (at most 14 values of $m$ are forbidden) and perform $Q$ for the pairs at $k$ and $m$, then $Q$ for the pairs at $m$ and $l$. The pair in positions $m,m+1$ is swapped twice, i.e. restored, and exactly the two required neighbour swaps remain, in the required order. \n(d) Since $\\binom{2010}{2}=1005\\cdot 2009$ is odd, either $I$ is even or the number $\\binom{2010}{2}-I$ of non-inversions is even. If $I$ is even, repeatedly swap neighbours with $a_i>a_{i+1}$: each swap lowers $I$ by 1, so after exactly $I$ neighbour swaps the row is increasing. Otherwise repeatedly swap neighbours with $a_i<a_{i+1}$: after exactly $\\binom{2010}{2}-I$ neighbour swaps the row is decreasing. In both cases the number of neighbour swaps is even; split them into consecutive pairs and realize each pair by (c). Hence a monotone row is always obtained.",
+      "answer": "1) No (for $n=2009$ it is not always possible); 2) Yes (for $n=2010$ it is always possible).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says 1) not always, 2) always. The student says 1) not always possible, 2) always possible. Same meaning in both parts."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#1",
+      "solution": "The product of the digits of a three-digit number is prime if and only if exactly two of the digits are 1 and the third digit is a prime digit (2, 3, 5 or 7). A zero digit would make the product zero (not prime), while two or more digits greater than 1 would make the product composite. The only possible candidates are therefore 711, 511, 311, 211, 171, 151, 131, 121, 117, 115, 113 and 112. The candidates larger than 311 are not prime: 711 is divisible by 3 and 511 = 7*73. The number 311 itself is prime, since it has no prime divisor at most 17, and its reverse 113 is prime, since it has no prime divisor at most 7. Hence 311 is the largest three-digit number satisfying all three conditions.",
+      "answer": "311",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 311 and therefore denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#3",
+      "solution": "Будь-яке число N, утворене конкатенацією квадратів 1^2, 2^2, ..., 2009^2 у довільному порядку, задовольняє порівняння N ≡ ∑_{k=1}^{2009} k^2 (mod 9). Це випливає з того, що 10^m ≡ 1 (mod 9) для кожного m ≥ 0, тому конкатенація чисел еквівалентна їхній сумі за модулем 9.\n\nСума квадратів дорівнює S = n(n+1)(2n+1)/6 при n = 2009. Оскільки n ≡ 11 (mod 54), маємо n(n+1)(2n+1) ≡ 12 (mod 54), звідки S ≡ 2 (mod 9). Отже, N ≡ 2 (mod 9).\n\nКвадрати цілих чисел за модулем 9 можуть бути лише 0, 1, 4 або 7. Оскільки 2 не належить цій множині, N не може бути квадратом цілого числа.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "\"Не може.\" means \"It cannot\"/\"Cannot\", while \"ні\" means \"No\". These are distinct statements and do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#4",
+      "solution": "The second player wins via a 180-degree rotational symmetry strategy about the center of the board. While both players make only safe moves (those that leave every unit square with at most two sides colored), no square can be completed. In every position invariant under the rotation the second player answers a safe move of the first player by the image edge; the response is always legal and safe. This holds because the rotation is an automorphism of the grid of squares, the only edges that co-belong to a common square are opposite sides of the central square, and in that special case the hypothesis that the first player’s edge was safe transfers, by symmetry, to the opposite adjacent square and keeps every count at most 2. Consequently every safe move of the first player can be mirrored. The first player is therefore the first to face a position with no safe edge. Whatever edge he then colors produces at least one unit square with exactly three sides colored; the second player colors the missing side and wins. Any earlier unsafe deviation by the first player likewise hands the second player an immediate completing move. Hence the second player possesses a winning strategy.",
+      "answer": "той, хто ходить другим",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the second mover wins, differing only in capitalization and a trailing period."
+      }
+    }
+  ]
+}

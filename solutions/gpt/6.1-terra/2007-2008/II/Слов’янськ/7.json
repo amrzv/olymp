@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.1-terra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "Після двох підвищень і зниження ціна становить \\(1{,}5\\cdot1{,}05\\cdot1{,}06\\cdot0{,}89=1{,}485855\\) грн. Отже, вона зменшилася на \\(1{,}5-1{,}485855=0{,}014145\\) грн.",
+      "answer": "Так, зменшилася на \\(0{,}014145\\) грн — до \\(1{,}485855\\) грн.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say that the value changed and decreased. The student's additional numerical details do not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "Найменше таке число — \\(107\\), а найбільше — \\(995\\). Вони утворюють арифметичну прогресію з різницею \\(8\\), тому кількість чисел дорівнює \\(\\frac{995-107}{8}+1=112\\).",
+      "answer": "112",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 112."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Кількість учнів, які вивчають лише англійську: 28 − 8 − 10 + 3 = 13; лише французьку: 42 − 10 − 5 + 3 = 30; лише німецьку: 30 − 8 − 5 + 3 = 20.\n\nЗа принципом включень-виключень хоча б одну мову вивчають 28 + 30 + 42 − 8 − 10 − 5 + 3 = 80 учнів. Отже, жодної мови не вивчають 100 − 80 = 20 учнів.",
+      "answer": "Лише англійську — 13 учнів; лише французьку — 30; лише німецьку — 20; жодної мови — 20.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 13 for English only, 20 for German only, 30 for French only, and 20 for no language."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "Нехай \\(a\\) — кількість правильно розв’язаних задач, а \\(n\\) — кількість усіх задач, які учень спробував розв’язати. Тоді\n\\[8a-5(n-a)=13,\\qquad 5n=13(a-1).\\]\nОтже, \\(n\\) кратне 13. Оскільки \\(0<n\\le 20\\), маємо \\(n=13\\). Це можливо: 6 задач розв’язано правильно, а 7 — неправильно, і \\(6\\cdot8-7\\cdot5=13\\).",
+      "answer": "13 задач",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student gives the total of 13 problems but omits that 6 were solved correctly and 7 incorrectly."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "При \\(a=1\\) рівняння не має коренів. При \\(a\\ge 2\\) його можна записати як \\((a-1)(x-1)=2\\). Якщо \\(x\\) парне, то \\(x-1\\) — додатний непарний дільник числа 2, отже \\(x-1=1\\). Тоді \\(a-1=2\\), тобто \\(a=3\\). Справді, при \\(a=3\\) корінь дорівнює \\(x=2\\).",
+      "answer": "\\(a=3\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a equals 3."
+      }
+    }
+  ]
+}

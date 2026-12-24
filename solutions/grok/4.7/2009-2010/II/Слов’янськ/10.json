@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "The expression is undefined at \\(x=0\\). Let \\(A=\\left|\\frac{x-5}{x}\\right|\\ge0\\) (with equality if and only if \\(x=5\\)) and \\(B=x^2-x-12=(x-4)(x+3)\\). The product \\(AB\\le0\\) holds precisely when \\(A=0\\) or when \\(A>0\\) and \\(B\\le0\\). The quadratic \\(B\\) is non-positive on the closed interval \\([-3,4]\\). Intersecting with the domain and adjoining the root of \\(A\\) therefore yields the solution set \\([-3,0)\\cup(0,4]\\cup\\{5\\}\\).",
+      "answer": "[-3,0)\\cup(0,4]\\cup\\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student denotes the same solution set: semicolon interval notation is equivalent to comma notation, and omitting the explicit membership statement does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "Нехай корені рівняння $x^2-ax+a-1=0$ дорівнюють $r$ та $s$. За теоремою Вієта $r+s=a$ і $rs=a-1$. Тоді сума квадратів коренів дорівнює\n$$r^2+s^2=(r+s)^2-2rs=a^2-2(a-1)=a^2-2a+2.$$\nДискримінант рівняння $D=(a-2)^2\\ge0$ для всіх дійсних $a$, отже корені завжди дійсні. Функція $f(a)=a^2-2a+2=(a-1)^2+1$ досягає найменшого значення при $a=1$.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states the equation a=1, while the student answer is only the number 1. These do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "Let $n$ be the number of books. Then $n\\le 5000$, $n\\equiv 1\\pmod{5}$, $n\\equiv 1\\pmod{6}$, $n\\equiv 1\\pmod{7}$ and $n\\equiv 0\\pmod{11}$. Thus $n\\equiv 1\\pmod{\\operatorname{lcm}(5,6,7)}$. Since $\\operatorname{lcm}(5,6,7)=210$, we have $n=210k+1$ for some integer $k\\ge 0$. The condition $n\\equiv 0\\pmod{11}$ becomes $210k+1\\equiv 0\\pmod{11}$. As $210\\equiv 1\\pmod{11}$, this simplifies to $k\\equiv -1\\pmod{11}$, so $k=11m+10$ for some integer $m\\ge 0$. Substituting yields $n=2310m+2101$. The inequality $n\\le 5000$ forces $m=0$ or $m=1$, giving the two solutions $n=2101$ and $n=4411$.",
+      "answer": "2101, 4411",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same pair of values, 2101 and 4411 (the reference's 'or' and unit word do not change the mathematical result)."
+      }
+    }
+  ]
+}

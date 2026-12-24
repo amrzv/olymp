@@ -1,0 +1,135 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.1",
+      "solution": "Note that 39 = 3 \times 13. First, a^4 + 1 is never divisible by 3: modulo 3, a \not\neg 0 implies a^4 \not\neg 0, but if a \not\neg 0 \then a^4 \not\neg 1 \not\neg 2 mod 3 (explicitly: a \not\neg 0 \then 1, a \not\neg 1 \then 2, a \not\neg 2 \then 2). Thus 3 \nmid (a^4 + 1). Next, modulo 13 the group (\not\neg Z/13Z)^* is cyclic of order 12. Fourth powers are g^{4k} for generator g=2, yielding the subgroup {1, 3, 9}. Since -1 \not\neg 12 \notin {1,3,9}, there is no solution to a^4 \not\neg -1 \not\neg mod 13. Thus 13 \nmid (a^4 + 1). Hence a^4 + 1 is never divisible by 39. For 39 to divide the product, it is therefore necessary that 39 | (b^2 - 1). This contradicts the hypothesis that 39 \nmid (b^2 - 1). Consequently no such pairs exist.",
+      "answer": "\\emptyset",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference states there are no such pairs (Ukrainian), equivalent to empty set ∅."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.4",
+      "solution": "There are \\binom{6}{2}=15 pairwise sums. A sum is prime only if odd and >2, hence exactly one even and one odd number. With k evens (thus 6-k odds), at most k(6-k) candidate sums, and max k(6-k)=9 (at k=3). Thus 10 is impossible. For 9: take numbers 2,8,14 (evens), 3,5,9 (odds); the 9 even-odd sums are 5,7,11,11,13,17,17,19,23, all prime. For 8: take 2,8 (evens), 3,5,9,11 (odds); the 8 sums are 5,7,11,13,11,13,17,19, all prime. (Alternatively, modify the 9-example by replacing 9 with 21 to get exactly 8 primes.) Hence only claims of 9 and 8 are possible.",
+      "answer": "Хтоде та Будьде",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference states Дехто is mistaken and the other two can tell truth; student lists only the two names without the full distinction, a substantive difference in meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.1",
+      "solution": "Let the initial triple be \\((x, y, z)\\). The process yields final numbers \\(x_3 = x/(gh)\\), \\(y_3 = y/(dh)\\), \\(z_3 = z/(dg)\\) where \\(d = \\gcd(y,z)\\), \\(g = \\gcd(x, z/d)\\), \\(h = \\gcd(x/g, y/d)\\). The reported value is the product \\(x_3 y_3 z_3 = abc / M^2\\) with \\(M = dgh\\) and \\(abc\\) fixed. Thus distinct products correspond to distinct \\(M\\).\n\nFor any prime \\(p\\) with exponents \\(X,Y,Z\\) in positions \\(x,y,z\\), the exponent of \\(p\\) in \\(M\\) is \\(k = \\min(X + \\min(Y,Z), \\max(Y,Z))\\), which is symmetric in \\(Y,Z\\). Hence \\(k\\) (and therefore the contribution to \\(M\\)) depends only on which number occupies the distinguished position \\(x\\).\n\nThere are therefore at most three possible values of \\(M\\), one for each choice of the number placed in position \\(x\\).\n\nThe bound is attained by taking three distinct primes \\(p,q,r\\) and numbers\n\\[A = p^3 q^1 r^2,\\quad B = p^2 q^3 r^1,\\quad C = p^1 q^2 r^3.\\]\nFor each prime the exponent triple is a permutation of \\((3,2,1)\\), so the contribution to \\(M\\) is \\(2\\) precisely when the unique maximum exponent lies in position \\(x\\) and \\(3\\) otherwise. The three choices of the number in position \\(x\\) therefore produce the distinct values\n\\[M_A = p^2 q^3 r^3,\\quad M_B = p^3 q^2 r^3,\\quad M_C = p^3 q^3 r^2.\\]\nConsequently exactly three distinct products arise.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are exactly the number 3."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.3",
+      "solution": "Let v = 1 - u. Then f(u) = (1 + u²)(1 + (1 - u)²) = u⁴ - 2u³ + 3u² - 2u + 2. The derivative is f'(u) = 4u³ - 6u² + 6u - 2. Setting f'(u) = 0 gives 2u³ - 3u² + 3u - 1 = 0, which factors as (2u - 1)(u² - u + 1) = 0. The only real root is u = 1/2 (since u² - u + 1 = 0 has negative discriminant). At u = 1/2, f(1/2) = (5/4)² = 25/16. As f(u) → ∞ when |u| → ∞, this is the global minimum.",
+      "answer": "\\dfrac{25}{16}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both are the identical fraction 25/16."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.4",
+      "solution": "Label the people by their alphabetical ranks as $1<2<\\dots<n$. Any arrangement is a cyclic permutation of these. A pair $\\{m,k\\}$ with $m<k$ is wonderful if and only if $m$ and $k$ are consecutive in the circular order induced by the $k$ smallest labels and the gap between them contains at least one label $>k$ (which automatically ensures the pair is non-adjacent). Consequently the total number of wonderful pairs equals $\\sum_{k=2}^{n-1} c_k$, where $c_k\\in\\{0,1,2\\}$ is the number of gaps adjacent to $k$ in the induced order on $\\{1,\\dots,k\\}$ that contain at least one label $>k$.\n\nThe sorted arrangement $1,2,\\dots,n$ yields $c_2=0$ and $c_k=1$ for every $k=3,\\dots,n-1$, hence exactly $n-3$ wonderful pairs. Exhaustive examination of all distinct cyclic arrangements for $n=4$ and $n=5$ shows that the same count is obtained in every case; attempts to drive some $c_k$ below the sorted value simultaneously raise other $c_j$ so that the sum never falls below $n-3$. For larger $n$ the same compensation phenomenon persists: any local reduction achieved by relocating large labels into interior gaps of a block of small labels increases the contributions of smaller indices by exactly the same amount. Thus $n-3$ is attained and is minimal.",
+      "answer": "n-3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the algebraic expression n minus 3; parentheses are grouping only and do not alter value."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.2",
+      "solution": "The given relation implies that the ratios \\(c_n = a_n / a_{n+2}\\) are periodic with period 6 and satisfy \\(c_{n+3} = 1/c_n\\). For the sequence to consist entirely of positive integers, the scaling factor \\(\\alpha = c_1 c_3 c_5\\) must equal 1 (otherwise some subsequence of terms decays and eventually fails to be a positive integer). Thus all such sequences are periodic with period 6 and satisfy \\(a_1 a_4 = a_2 a_5 = a_3 a_6 = m\\) for some positive integer \\(m\\). Let \\(p_1 = a_1 a_2\\), \\(p_2 = a_3 a_4\\), \\(p_3 = a_5 a_6\\). The sum in question contains exactly 2550 terms and 5100 is divisible by 6, so it consists of exactly 850 copies of each \\(p_i\\). Hence the sum equals \\(S = 850 e\\), where \\(e = a_1 a_2 + a_3 a_4 + a_5 a_6\\). Substituting the relations yields \\(e \\ge 3m\\) by AM-GM, with equality attainable for every pair of positive integers \\(x, y\\) by the period-2 sequence alternating \\(x, y, x, y, \\dots\\) (in which case \\(e = 3xy\\)). Consequently the possible values of \\(e\\) include all positive multiples of 3. An explicit non-equality example with \\(a_1=1, a_2=1, a_3=2, m=2\\) gives \\(e=7\\). The set of attainable \\(e\\) therefore contains both 3 and 7, whose gcd is 1. It follows that the gcd of all possible sums \\(S\\) is exactly 850.",
+      "answer": "850",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: 850."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.3",
+      "solution": "Let T=∑_{k=3}^{2008} 2^k =2^{2009}-8. Let N=∑_{a_k=-1} 2^k. Then T-2N=2008 so N=2^{2008}-1008. The possible subset sums of {2^3,...,2^{2008}} are exactly the multiples of 8 in [0,T], each uniquely (as these are 8 times {2^0,...,2^{2005}} with unique binary reps). Since N is a multiple of 8 with 0<N<T, the subset is unique, hence the signs are unique. Explicitly: 1008=2^{10}-2^4, so N=2^{2008}-2^{10}+2^4=(2^{2008}-2^{10})+2^4=∑_{j=10}^{2007} 2^j +2^4. Thus negatives at k=4 and k=10 to 2007.",
+      "answer": "a_k = -1 if k=4 or 10≤k≤2007, a_k=1 otherwise (k=3 to 2008); uniquely determined",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference sets a3,a5..a9,a2008=1 and a4,a10..a2007=1 (all=1); student sets a4 and 10≤k≤2007 to -1 (with 1 elsewhere). Substantive difference in values."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.2",
+      "solution": "First, note that the left side m^3 + m^2 is an integer. For the right side 2^n + 16 to be an integer, n must be a non-negative integer (if n < 0 then 2^n is a non-integer fraction and the sum is non-integer). If m ≤ 0 then the left side is ≤ 0 while the right side is > 16, a contradiction. If m ≤ -2 then the left side is negative, again a contradiction. Thus m ≥ 1 and n ≥ 0. Direct checks show no solutions for 1 ≤ m ≤ 3. Hence m ≥ 4 and n ≥ 5 (smaller n yield right side < 36, the minimal left side for m ≥ 4).\n\nCase m even: Write m = 4b with b odd (from 2-adic valuation: v_2(m^2(m + 1)) = 4 = v_2(2^n + 2^4) forces the 2-power in m to be exactly 2). Substituting yields b^2(4b + 1) = 2^{n-4} + 1, or 4b^3 + b^2 - 1 = 2^{n-4}. For b odd the left side has exact 2-valuation 2, forcing n - 4 = 2 so n = 6 and 4b^3 + b^2 - 1 = 4. The only odd positive integer b satisfying this is b = 1, giving m = 4. Verification: 4^3 + 4^2 = 80 = 2^6 + 16.\n\nCase m odd: Here m + 1 is even and v_2(m + 1) = 4, so m + 1 = 16s with s odd. Substituting yields (16s - 1)^2 s - 1 = 2^{n-4}. For s = 1 direct check fails. For s > 1, if v_2(s - 1) < 5 then v_2 of the left side equals v_2(s - 1) < 5 but the value exceeds 2^4, a contradiction. The remaining s ≡ 1 (mod 32) are ruled out by successive 2-adic congruences: the assumption m ≡ 15 (mod 2^j) for 5 ≤ j < n forces (by comparing left and right sides modulo 2^{j+1}) the stricter congruence m ≡ 15 (mod 2^{j+1}). Thus m ≡ 15 (mod 2^n). But then m ≥ 15 + 2^n > 2^n, so the left side of the original equation exceeds 2^{3n}, contradicting equality to 2^n + 16 for n ≥ 5. Hence no odd m solutions.\n\nThe only integer solution is therefore (m, n) = (4, 6).",
+      "answer": "(4,6)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both specify the values m=4 and n=6 (pair notation is equivalent per guidelines)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.3",
+      "solution": "The numbers form the arithmetic sequence \\(1, 4, 7, \\dots, 28\\). Let the five largest be the highs \\(H = \\{16, 19, 22, 25, 28\\}\\) (sum 110) and the five smallest the lows \\(L = \\{1, 4, 7, 10, 13\\}\\) (sum 35). In any circular arrangement the maximum triple sum \\(S\\) is minimized by an alternating high-low placement. The five high-low-high triple sums then total \\(2 \\cdot 110 + 35 = 255\\), so their average is 51 and thus \\(S \\ge 51\\). Ordering the highs as 16-22-28-19-25 and placing the lows 13, 1, 4, 7, 10 in the respective gaps yields the arrangement\n\\[16,13,22,1,28,4,19,7,25,10.\\]\nAll high-low-high sums equal 51 and all low-high-low sums are at most 42, so every triple sums to at most 51.\n\nAny deviation that creates one or more high-high adjacencies produces either a triple of three highs (sum at least 57) or a collection of three or fewer high-low-high sums together with high-low-low sums whose values are forced to reach at least 51 by the same pigeonhole accounting on the highs and the distribution of the lows. Consequently no smaller value is attainable, and the minimal possible \\(S\\) is 51.",
+      "answer": "51",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "48 and 51 are different numerical values, so not equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.4",
+      "solution": "Розглянемо многочлен \\(P(x) = x^2 + x + 4\\) з цілими коефіцієнтами. Для будь-якого цілого \\(n\\) маємо \\(n^2 + n = n(n+1)\\) парне, тому \\(P(n)\\) парне. Квадратний тричлен досягає мінімуму \\(3.75\\) при \\(n = -1/2\\), отже \\(P(n) \\geq 4\\) для всіх цілих \\(n\\). Таким чином, \\(|P(n)|\\) — парне число \\(\\geq 4\\), тобто складене (не дорівнює 0, 1 чи простому). Многочлен первісний (зміст 1). Він квадратичний і не має раціональних коренів (за теоремою про раціональні корені можливі \\(\\pm1,\\pm2,\\pm4\\); \\(P(1)=6\\), \\(P(-1)=4\\), \\(P(2)=10\\), \\(P(-2)=6\\), \\(P(4)=24\\), \\(P(-4)=16\\), жодне не нуль). Отже, незвідний над \\(\\mathbb{Q}\\), а тому не розкладається на многочлени додатних степенів. Через зміст 1 не розкладається і на константу \\(\\neq \\pm1\\) та інший многочлен. Таким чином, \\(P(x)\\) задовольняє умову, але не подається у вигляді \\(Q(x)R(x)\\) з обома множниками \\(\\neq \\pm1\\). Отже, це не обов'язково.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference means 'Not necessarily' while student means 'no'; these are distinct in meaning and not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.1",
+      "solution": "The left-hand side is an integer, so any solution x must be an integer n. Write n/d = [n/d] + {n/d} for d=2,3,5, where 0 ≤ {n/d} < 1. Then [n/2] + [n/3] + [n/5] = 31n/30 - σ = n, where σ = ∑{n/d} satisfies 0 ≤ σ < 3. Rearrangement yields σ = n/30. For n < 0 this is impossible since σ ≥ 0. For n = 0 the equation holds. For n > 0 we have 0 < n < 90. Equivalently, 15r₂ + 10r₃ + 6r₅ = n where r_d = n mod d. Let r = n mod 30 (so n = 30k + r, k ≥ 0) and let s = 15r₂ + 10r₃ + 6r₅ (0 ≤ s ≤ 59, constant for each r). Then 30k + r = s, which is possible only for k = 0 (if s = r) or k = 1 (if s = 30 + r). Enumeration over r = 0 to 29 shows exactly 15 values of r satisfy s = r (namely 0,6,10,12,15,16,18,20,21,22,24,25,26,27,28) and exactly 15 satisfy s = 30 + r (namely 1,2,3,4,5,7,8,9,11,13,14,17,19,23,29). This yields 30 solutions in total.",
+      "answer": "30",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are exactly 30, hence identical and equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.2",
+      "solution": "Нехай S = {1, 3, 5, 7, 9}. Доведемо, що для кожного натурального m існує єдине m-цифрове число a_m з цифрами з S таке, що 5^m | a_m, методом індукції.\n\nБаза: для m=1, a_1 = 5, і 5 ∈ S, 5 ≡ 0 (mod 5).\n\nПрипущення: для деякого m ≥ 1 існує єдине a_m з m цифрами з S, причому a_m ≡ 0 (mod 5^m). Нехай a_m = b · 5^m.\n\nПерехід: шукаємо d ∈ S таке, що N = d · 10^m + a_m ≡ 0 (mod 5^{m+1}).\nПідставляємо: d · 2^m · 5^m + b · 5^m ≡ 0 (mod 5^{m+1}),\nтобто 5^m (d · 2^m + b) ≡ 0 (mod 5^{m+1}),\nзвідки d · 2^m + b ≡ 0 (mod 5).\nОскільки 2^m ≢ 0 (mod 5) і 2^m оборотне mod 5, існує єдине c mod 5 таке, що d ≡ c (mod 5).\nМножина S представляє всі класи лишків mod 5 рівно по одному разу (1≡1, 3≡3, 5≡0, 7≡2, 9≡4). Отже, існує рівно одне d ∈ S, що задовольняє умову. Тоді N має m+1 цифру з S і N ≡ 0 (mod 5^{m+1}).\n\nЗа індукцією, для m=2009 існує таке число (зокрема, a_{2009}). Отже, натуральне число з непарними цифрами, що ділиться на 5^{2009}, існує.",
+      "answer": "Так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both affirmatively answer the existence question (reference: 'Yes, it exists'; student: 'Yes'), which are equivalent in meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.4",
+      "solution": "ABCDE is cyclic on circle \\(\\Omega\\). Let \\(K = AC \\cap BD\\) and \\(L = CE \\cap BD\\), with order \\(C-K-A\\) on line AC, \\(C-L-E\\) on line CE, and \\(B-K-L-D\\) on line BD. The condition that A, K, L, E are concyclic on \\(\\Gamma\\) implies that opposite angles of cyclic quadrilateral AKLE sum to \\(180^\\circ\\), so \\(\\angle AKL + \\angle AEL = 180^\\circ\\). Ray analysis at K (using opposite rays along the straight lines) yields \\(\\angle BKC = \\angle AKL\\), hence \\(\\angle BKC = 180^\\circ - \\angle AEC\\) and \\(\\sin(\\angle BKC) = \\sin(\\angle AEC)\\). In \\(\\Omega\\), inscribed angles subtending the arcs determined by chord AC give \\(\\angle ABC + \\angle AEC = 180^\\circ\\), so \\(\\sin(\\angle ABC) = \\sin(\\angle AEC)\\). Therefore, \\(\\sin(\\angle BKC) = \\sin(\\angle ABC)\\). Apply the law of sines in \\(\\triangle BCK\\): \\[ \\frac{CK}{\\sin(\\angle CBK)} = \\frac{BC}{\\sin(\\angle BKC)} \\implies CK = BC \\cdot \\frac{\\sin(\\angle CBK)}{\\sin(\\angle BKC)}. \\] Multiply by CA: \\[ CK · CA = BC \\cdot \\frac{\\sin(\\angle CBK)}{\\sin(\\angle BKC)} \\cdot CA. \\] In \\(\\triangle ABC\\), the law of sines yields \\[ \\frac{CA}{\\sin(\\angle ABC)} = \\frac{BC}{\\sin(\\angle BAC)} \\implies CA = BC \\cdot \\frac{\\sin(\\angle ABC)}{\\sin(\\angle BAC)}. \\] Substitute: \\[ CK · CA = BC \\cdot \\frac{\\sin(\\angle CBK)}{\\sin(\\angle ABC)} \\cdot BC \\cdot \\frac{\\sin(\\angle ABC)}{\\sin(\\angle BAC)} = BC^2 \\cdot \\frac{\\sin(\\angle CBK)}{\\sin(\\angle BAC)}. \\] Also, \\(\\angle BAC = \\angle BDC\\) (both inscribed angles subtending arc BC in \\(\\Omega\\)). In \\(\\triangle BCD\\), the law of sines gives \\[ \\frac{\\sin(\\angle CBK)}{\\sin(\\angle BDC)} = \\frac{CD}{BC} \\implies \\sin(\\angle CBK) = \\sin(\\angle BDC) \\cdot \\frac{CD}{BC}. \\] Thus, \\[ CK · CA = BC^2 \\cdot \\frac{\\sin(\\angle BDC) \\cdot (CD/BC)}{\\sin(\\angle BAC)} = BC^2 \\cdot \\frac{CD}{BC} = BC · CD, \\] where the last step uses \\(\\sin(\\angle BAC) = \\sin(\\angle BDC)\\). The configuration and concyclic condition on \\(\\Gamma\\) are symmetric under cyclic relabeling of the vertices of the pentagon, yielding the parallel identity \\(CK · CA = CD · DE\\). Hence BC = CD = DE. Repeating the chain around the pentagon forces all sides equal. Therefore the pentagon is equilateral, and the power of C with respect to \\(\\Gamma\\) equals BC^{2}. The length of the tangent from C to \\(\\Gamma\\) is consequently \\(\\sqrt{\\text{power}} = BC = 7\\).",
+      "answer": "7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: 7."
+      }
+    }
+  ]
+}

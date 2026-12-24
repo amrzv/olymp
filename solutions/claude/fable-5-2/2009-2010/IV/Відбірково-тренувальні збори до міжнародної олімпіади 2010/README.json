@@ -1,0 +1,65 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.1",
+      "solution": "Let n = 2010 and number the players 1,…,n cyclically so that player i passes to player i+1 (indices mod n). Each player gives one card and receives one, so he always holds two cards. Let a_i ∈ {0,1,2} be the number of red cards of player i. Player i passes a red card iff a_i ≥ 1, so after a round\n\na_i' = a_i − [a_i ≥ 1] + [a_{i−1} ≥ 1].\n\nLet Z = {i : a_i = 0} (players with WW) and T = {i : a_i = 2} (players with RR). Since the a_i sum to n, |Z| = |T|, and the game is over exactly when Z is empty.\n\nSince a_i − [a_i ≥ 1] equals 0 for a_i ≤ 1 and 1 for a_i = 2, we get:\n- a_i' = 0 iff a_{i−1} = 0 and a_i ≤ 1;\n- a_i' = 2 iff a_i = 2 and a_{i−1} ≥ 1.\n\nHence Z' = (Z+1) \\ T and T' = T \\ (Z+1). In words: put a chip on every WW player. In each round every chip moves one seat in the passing direction. If a chip arrives at an RR player, the chip disappears and that player becomes RW. RR players never move, an RR player stops being RR only by destroying a chip, and each chip destroys at most one RR player.\n\nUpper bound. Suppose a chip that starts at seat p is still alive after n−1 rounds. In rounds 1,…,n−1 it visits seats p+1,…,p+n−1, i.e. every seat except p. All k = |T| initial RR players sit on these seats (p is not in T). For the chip to pass each of them, each must already have been turned into RW by some other chip. But there are only k−1 other chips, and each removes at most one RR player — a contradiction. So after at most n−1 rounds no chips remain, Z is empty, and the game is over. Thus the game lasts at most n−1 = 2009 rounds.\n\nExample. Let player 1 have RR, player 2 have WW, and all others RW. The single chip starts at seat 2, visits seats 3,4,…,n, and reaches seat 1 only after n−1 = 2009 rounds, where it disappears. Before that there is always a WW player, so the game lasts exactly 2009 rounds.\n\nTherefore the maximum possible number of rounds is 2009.",
+      "answer": "2009",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 2009."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.3",
+      "solution": "Let $P(x,y)$ denote $f(xf(x+y))=f(yf(x))+x^2$.\n\n1) $f(0)=0$. $P(0,y)$ gives $f(0)=f(yf(0))$. If $f(0)\\ne 0$, then $f$ is constant, which is impossible ($P(1,0)$ would give $0=1$).\n\n2) $P(x,0)$: $f(xf(x))=x^2$. $P(x,-x)$: $f(-xf(x))=-x^2$. Hence $f$ is surjective. If $f(a)=0$, then $a^2=f(af(a))=f(0)=0$, so $f(a)=0\\iff a=0$.\n\n3) Injectivity. Replacing $y$ by $y-x$ gives $Q(x,y)$: $f(xf(y))=f((y-x)f(x))+x^2$. If $f(a)=f(b)$, then $Q(a,b)$ gives $a^2=f(af(a))=f(af(b))=f((b-a)f(a))+a^2$, so $(b-a)f(a)=0$. Thus $a=b$, or $f(a)=f(b)=0$, i.e. $a=b=0$.\n\n4) Oddness. $f(-xf(-x))=x^2=f(xf(x))$, so by injectivity $-xf(-x)=xf(x)$, i.e. $f(-x)=-f(x)$.\n\n5) $Q(-x,y)$ together with oddness gives $-f(xf(y))=-f((y+x)f(x))+x^2$. Comparing with $Q(x,y)$: $f((y+x)f(x))=f((y-x)f(x))+2x^2$. For $x\\ne 0$ the number $t=(y-x)f(x)$ takes all real values, so $f(t+2xf(x))=f(t)+2x^2$ for all $t,x$. In particular ($t=0$) $f(2xf(x))=2x^2$.\n\n6) Additivity. Let $f(w)\\ge 0$ and $x=\\sqrt{f(w)/2}$. Then $f(2xf(x))=2x^2=f(w)$, so $w=2xf(x)$ by injectivity, and step 5 gives $f(t+w)=f(t)+f(w)$ for all $t$. If $f(w)<0$, then $f(-w)=-f(w)>0$, so $f(t)=f((t+w)+(-w))=f(t+w)-f(w)$. Hence $f(t+w)=f(t)+f(w)$ for all $t,w$.\n\n7) By additivity, $P(x,y)$ becomes $x^2+f(xf(y))=f(yf(x))+x^2$, so $f(xf(y))=f(yf(x))$, and by injectivity $xf(y)=yf(x)$. Taking $y=1$: $f(x)=cx$ with $c=f(1)$. From $f(xf(x))=x^2$ we get $c^2=1$, so $c=\\pm1$.\n\nCheck: for $f(x)=x$ both sides equal $x^2+xy$; for $f(x)=-x$ both sides equal $x^2+xy$ as well. So the solutions are exactly $f(x)=x$ and $f(x)=-x$.",
+      "answer": "f(x)=x \\text{ for all } x\\in\\mathbb{R}, \\quad \\text{or} \\quad f(x)=-x \\text{ for all } x\\in\\mathbb{R}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the two functions f(x)=x and f(x)=-x; the student's version just states the domain explicitly."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.1",
+      "solution": "Let $a=BC$. Take coordinates $B=(0,0)$, $C=(a,0)$, $A=(x,h)$ with $h>0$, and let $C'=(a,2h)$ be the reflection of $C$ in the line $y=h$ (the line through $A$ parallel to $BC$). Then $AC=AC'$, so by the triangle inequality\n(1) $AB+AC=AB+AC'\\ge BC'=\\sqrt{a^2+4h^2}$.\nBy the Cauchy–Schwarz inequality (valid for any sign of $\\cos\\alpha$)\n(2) $a\\cos\\alpha+2h\\sin\\alpha\\le\\sqrt{a^2+4h^2}\\cdot\\sqrt{\\cos^2\\alpha+\\sin^2\\alpha}=\\sqrt{a^2+4h^2}$.\nFrom (1) and (2) we get $AB+AC\\ge BC\\cos\\alpha+2h\\sin\\alpha$.\n\nEquality case. Equality requires equality in both (1) and (2). Equality in (1) means $A$ lies on the segment $BC'$; since the ordinate of $A$ is $h$, $A$ is the midpoint of $BC'$, i.e. $x=a/2$, i.e. $AB=AC$. Equality in (2) means the vector $(\\cos\\alpha,\\sin\\alpha)$ has the same direction as $(a,2h)$, i.e. $\\cos\\alpha>0$ and $\\tan\\alpha=2h/a$. When $AB=AC$ the altitude from $A$ is also the median and bisector, so $2h/a=\\cot(\\alpha/2)=\\tan(90^\\circ-\\alpha/2)$. Both $\\alpha$ and $90^\\circ-\\alpha/2$ lie in $(0^\\circ,90^\\circ)$, hence $\\alpha=90^\\circ-\\alpha/2$, so $\\alpha=60^\\circ$ and the triangle is equilateral.\n\nConversely, for an equilateral triangle with side $1$: $AB+AC=2$ and $BC\\cos60^\\circ+2h\\sin60^\\circ=\\tfrac12+2\\cdot\\tfrac{\\sqrt3}{2}\\cdot\\tfrac{\\sqrt3}{2}=2$. So equality is attained, and exactly for equilateral triangles.",
+      "answer": "Yes. Equality holds if and only if triangle $ABC$ is equilateral.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that equality is attained exactly when the triangle is equilateral; the student's version is an English paraphrase of the Ukrainian reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.2",
+      "solution": "Construction. Let $\\sigma$ be any bijection of the set of primes onto itself. Put $a_1=1$ and, for $n=q_1^{\\alpha_1}\\cdots q_s^{\\alpha_s}$, $a_n=\\sigma(q_1)^{\\alpha_1}\\cdots\\sigma(q_s)^{\\alpha_s}$. By uniqueness of prime factorization, $n\\mapsto a_n$ is a bijection of $\\mathbb N$ (its inverse is built from $\\sigma^{-1}$), and $a_{xy}=a_xa_y$ for all $x,y$. Hence if $a_n<a_m$, then $a_{kn}=a_ka_n<a_ka_m=a_{km}$, so every such sequence is consistent. 1) Take $\\sigma$ swapping $2$ and $3$ and fixing all other primes: then $a_2=3$, so this is a consistent sequence different from $a_n=n$. 2) Yes. Let $p_1<p_2<\\dots$ be all primes and put $\\sigma(p_1)=p_2$, $\\sigma(p_{2k})=p_{2k+2}$, $\\sigma(p_{2k+1})=p_{2k-1}$ for $k\\ge 1$ (the chain $\\dots\\to p_5\\to p_3\\to p_1\\to p_2\\to p_4\\to\\dots$); this is a bijection of the primes. Suppose $a_n=n$ for some $n\\ge 2$ and let $S$ be the finite nonempty set of prime divisors of $n$. The set of prime divisors of $a_n$ is $\\sigma(S)$, so $\\sigma(S)=S$. If $S$ contains a prime with even index, take the largest such index $2k$; then $p_{2k+2}=\\sigma(p_{2k})\\in S$, a contradiction. So all indices in $S$ are odd; let $j$ be the smallest one. If $j=1$, then $p_2=\\sigma(p_1)\\in S$, impossible; if $j=2k+1\\ge 3$, then $p_{2k-1}=\\sigma(p_j)\\in S$ contradicts the minimality of $j$. Hence $a_n\\ne n$ for all $n\\ge 2$. 3) No: in every consistent sequence $a_1=1$. Indeed, if $a_1>1$, then the number $1$ occurs as $a_m=1$ for some $m\\ge 2$, so $a_m<a_1$; applying the condition with $k=m$ gives $a_{m\\cdot m}<a_{m\\cdot 1}$, i.e. $a_{m^2}<a_m=1$, which is impossible for a natural number. Thus $a_1=1$ always, and a consistent sequence with $a_n\\ne n$ for all $n\\ge 1$ does not exist.",
+      "answer": "1) Such sequences exist. 2) Yes. 3) No.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answers for parts 2 (Yes = Так) and 3 (No = Ні) agree with the reference. The reference gives no answer for part 1, so the student's extra statement there does not contradict it."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.3",
+      "solution": "Answer: no (the buckets are assumed empty at the start, as in the standard formulation). Number the buckets $B_0,\\dots,B_4$ around the pentagon (indices mod 5). Cinderella maintains the following invariant at the beginning of every round: (1) some two adjacent buckets are empty; (2) the two buckets adjacent to this pair contain together at most 1 litre; (3) the fifth bucket contains at most 1 litre. Initially all buckets are empty, so the invariant holds. Suppose it holds at the beginning of some round; let $x_k$ be the content of $B_k$ and, without loss of generality, $x_1=x_2=0$, $x_0+x_3\\le 1$, $x_4\\le 1$. In particular every $x_k\\le 1$, so after the stepmother distributes her litre the contents $y_k$ satisfy $y_k\\le x_k+1\\le 2$: no bucket overflows in this round. Moreover $y_0+y_1+y_2+y_3\\le x_0+x_1+x_2+x_3+1=x_0+x_3+1\\le 2$, hence $(y_0+y_2)+(y_1+y_3)\\le 2$, and therefore $y_1+y_3\\le 1$ or $y_0+y_2\\le 1$. If $y_1+y_3\\le 1$, Cinderella empties the adjacent buckets $B_4,B_0$: now this pair is empty, its neighbours $B_3,B_1$ contain $y_1+y_3\\le 1$ in total, and the fifth bucket $B_2$ contains $y_2\\le x_2+1=1$. If $y_0+y_2\\le 1$, she empties the adjacent buckets $B_3,B_4$: now this pair is empty, its neighbours $B_2,B_0$ contain $y_0+y_2\\le 1$ in total, and the fifth bucket $B_1$ contains $y_1\\le x_1+1=1$. In both cases the invariant holds at the beginning of the next round. By induction it holds at the beginning of every round, so before each pouring every bucket contains at most 1 litre and after it at most 2 litres, i.e. never more than 2 litres. Thus no bucket ever overflows, and the stepmother cannot achieve her goal.",
+      "answer": "Ні, не зможе (No — the stepmother cannot force an overflow; Cinderella can always prevent it).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 'No, (she) cannot' — the student's answer matches the reference, with only an added clarification."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#4.3",
+      "solution": "Позначимо через $S_n$ множину всіх чисел вигляду $b+\\frac1{a_1}+\\dots+\\frac1{a_n}$, де $b\\in\\mathbb Z$, $a_i\\in\\mathbb Z\\setminus\\{0\\}$ (зокрема $S_0=\\mathbb Z$).\n\nТвердження (*): для кожного $n\\ge 0$ довільний інтервал $(x,y)$, $x<y$, містить відрізок $[u,v]$, $u<v$, у якому немає жодного елемента $S_n$.\n\nДоведення індукцією за $n$.\n\nБаза $n=0$: будь-який інтервал містить відрізок додатної довжини без цілих чисел.\n\nКрок: нехай (*) виконується для $n-1$. Візьмемо інтервал $(x,y)$. За припущенням існує відрізок $[u,v]\\subset(x,y)$, $u<v$, без елементів $S_{n-1}$. Покладемо $\\delta=\\frac{v-u}{3}$ і $J=[u+\\delta,\\,v-\\delta]$.\n\nНехай $r=b+\\frac1{a_1}+\\dots+\\frac1{a_n}\\in S_n\\cap J$. Для кожного $i$ число $r-\\frac1{a_i}$ належить $S_{n-1}$, тому не лежить у $[u,v]$. Оскільки $r\\in J$, звідси $\\left|\\frac1{a_i}\\right|>\\delta$, тобто $|a_i|<\\frac1\\delta$. Отже, наборів $(a_1,\\dots,a_n)$ лише скінченна кількість, а для кожного з них $b=r-\\sum\\frac1{a_i}$ є цілим числом з обмеженого відрізка, тобто теж має скінченну кількість значень. Тому множина $S_n\\cap J$ скінченна, і $J$ містить відрізок $[u',v']$, $u'<v'$, без елементів $S_n$. Твердження (*) доведено для $n$.\n\nВисновок: для кожного натурального $n$ існує відрізок додатної довжини без елементів $S_n$. Він містить раціональне число $r$, і це $r$ не можна подати у вигляді $b+\\frac1{a_1}+\\dots+\\frac1{a_n}$. Отже, такого $n$ не існує.",
+      "answer": "Ні, такого натурального числа $n$ не існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that no such number exists; the student's answer simply elaborates that no such natural number n exists."
+      }
+    }
+  ]
+}

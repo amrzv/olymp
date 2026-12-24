@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#1",
+      "solution": "Let S be the total price of the goods chosen and M the money the buyer has. The buyer pays S minus the discount that applies to S: no discount if S < 300, 4% if 300 ≤ S < 600, and 10% if S ≥ 600. We want the largest S with paid amount ≤ M.\n\nCase 1: M = 594 грн.\n- No discount (S < 300): S < 300, which is smaller than the options below.\n- 4% discount (300 ≤ S < 600): every such S costs 0.96S < 576 ≤ 594, so the best is S just below 600, which is less than 600.\n- 10% discount (S ≥ 600): the paid amount is 0.9S ≤ 594, so S ≤ 594/0.9 = 660. The value S = 660 gives 0.9·660 = 594 exactly, and 660 ≥ 600 so the discount applies.\nThe maximum is S = 660 грн.\n\nCase 2: M = 534 грн.\n- 10% discount (S ≥ 600): the cheapest such purchase is 0.9·600 = 540 > 534, so this is impossible.\n- 4% discount (300 ≤ S < 600): the paid amount is 0.96S ≤ 534, so S ≤ 534/0.96 = 556.25. The value S = 556.25 gives 0.96·556.25 = 534 exactly, and 556.25 lies in [300, 600).\n- No discount (S < 300): smaller than the above.\nThe maximum is S = 556.25 грн.",
+      "answer": "1) 660 грн; 2) 556,25 грн",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same numerical values: 660 for part 1 and 556.25 for part 2. The student's use of a decimal comma (556,25) and the unit 'грн' are formatting differences only, not substantive differences."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#2",
+      "solution": "Позначимо клітинку (i,j) чорною, якщо i+j парне (кутові клітинки чорні), інакше білою. Є 25 чорних і 24 білих клітинки. Кожен хід змінює парність клітинки, на якій стоїть фішка, тому фішка стоїть на чорній клітинці в парні моменти часу і на білій у непарні. Перефарбування відбувається лише при потраплянні на клітинку (початкова клітинка не перефарбовується). Отже, потрібно, щоб кожна біла клітинка була відвідана непарну кількість разів, а кожна чорна (крім, можливо, стартової) — парну кількість разів.\n\nНехай маршрут іде з v0=(1,1) до vT, і c(v) — кількість потрапляння в v. Розглянемо мультиграф H з ребрами, якими пройшла фішка (з кратністю). Тоді степені вершин задовольняють: для білих v (крім можливих кінцевих) deg(v)≡2 (mod 4); для чорних v, відмінних від v0 і vT, deg(v)≡0 (mod 4); deg(v0)≡1 (mod 4); deg(vT)≡3 (mod 4) для чорної vT≠v0. Навпаки, якщо знайдено ребра з кратностями, що задовольняють ці умови mod 4, зв'язний граф H з непарними степенями лише у v0 і vT має ейлерів ланцюг від v0 до vT; його відвідування задовольняють потрібну парність: c(v)=deg(v)/2 для проміжних вершин, c(v0)=(deg-1)/2, c(vT)=(deg+1)/2.\n\nІснування такого розв'язку mod 4: граф двочасний, тож після зміни знаку на чорних рядках матриця інцидентності стає матрицею інцидентності орієнтованого зв'язного графа, образ якої mod 4 — це всі вектори з сумою, кратною 4. Потрібна сума: 24·2 − (1+3) = 44 ≡ 0 (mod 4), тож система розв'язна. Додаючи 4 до кратностей, можна зробити всі ребра присутніми (граф зв'язний), не змінюючи класів mod 4. Тоді ейлерів ланцюг існує, і фішка пройде маршрут, що перефарбовує всі 24 білі клітинки (непарна кількість разів) і не змінює кольору чорним (парна кількість разів). (Для перевірки аналогічна конструкція працює і для дошки 3×3.)",
+      "answer": "Так, можна (за відповідним маршрутом фішки всі клітинки стануть чорними).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer 'Можна' means 'Yes, it is possible'. The student's answer 'Так, можна' means 'Yes, it is possible' with an added parenthetical explanation that does not change the affirmative conclusion. They agree in meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#3",
+      "solution": "Перепишемо рівність: $mn^2=2009(n+1)$, де $2009=7^2\\cdot 41$. Зауважимо, що $n\\ge 1$, бо при $n=0$ отримуємо $0=2009$, що неможливо. Оскільки $\\gcd(n,n+1)=1$, то $\\gcd(n^2,n+1)=1$. З рівності $n^2\\mid 2009(n+1)$ та взаємної простоти $n^2$ і $n+1$ випливає, що $n^2\\mid 2009$. Тобто $n^2$ є дільником числа $7^2\\cdot 41$. Квадратні дільники цього числа: $1$ і $49$, тому $n\\in\\{1,7\\}$.\n\nПри $n=1$: $m\\cdot 1=2009\\cdot 2=4018$, отже $m=4018$. Перевірка: $4018\\cdot 1=4018=2009\\cdot 2$.\n\nПри $n=7$: $49m=2009\\cdot 8=16072$, отже $m=\\frac{16072}{49}=328$. Перевірка: $328\\cdot 49=16072=2009\\cdot 8$.\n\nОтже, усі розв'язки в натуральних числах: $(m,n)=(4018,1)$ та $(m,n)=(328,7)$.",
+      "answer": "$(m,n)=(4018,1)$ та $(m,n)=(328,7)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two solution pairs: (4018, 1) and (328, 7). The student's answer just labels them explicitly as (m,n), which is a notational difference only."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#4",
+      "solution": "Розбиття є сіткою \\(4\\times4\\). Позначимо ширини стовпців \\(x_1,x_2,x_3,x_4\\) і висоти рядків \\(y_1,y_2,y_3,y_4\\). Тоді площа клітинки в \\(i\\)-му рядку і \\(j\\)-му стовпці дорівнює \\(x_j y_i\\). За рисунком відомі: \\(x_1y_1=2\\), \\(x_2y_1=4\\), \\(x_2y_2=8\\), \\(x_3y_2=16\\), \\(x_3y_3=20\\), \\(x_4y_3=25\\). З перших двох: \\(x_2=2x_1\\). З \\(x_3y_2=16\\) і \\(x_2y_2=8\\): \\(x_3=2x_2\\). З \\(x_4y_3=25\\) і \\(x_3y_3=20\\): \\(x_4=\\tfrac54x_3\\). Отже, при \\(t=x_1\\): \\(x_2=2t\\), \\(x_3=4t\\), \\(x_4=5t\\). Звідси \\(y_1=\\tfrac2t\\), \\(y_2=\\tfrac4t\\), \\(y_3=\\tfrac5t\\). Перевірка: \\(x_3y_2=16\\), \\(x_4y_3=25\\), що збігається з даними. Площа всього прямокутника: \\((x_1+x_2+x_3+x_4)(y_1+y_2+y_3+y_4)=12t\\left(\\tfrac{11}{t}+y_4\\right)=132+12ty_4=168\\), тому \\(ty_4=3\\). Площі клітинок нижнього ряду: \\(x_jy_4=(t,2t,4t,5t)\\cdot y_4=3,\\,6,\\,12,\\,15\\). Сума: \\(36\\), що дає \\(168-132=36\\).",
+      "answer": "Площі нижнього ряду (зліва направо): \\(3,\\ 6,\\ 12,\\ 15\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer lists the values 3, 6, 12, 15. The student's answer gives the same values 3, 6, 12, 15 (described as areas of the bottom row from left to right), so the numerical content matches; the extra description in Ukrainian is a language/wording difference only."
+      }
+    }
+  ]
+}

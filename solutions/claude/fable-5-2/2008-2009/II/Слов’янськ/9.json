@@ -1,0 +1,25 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#2",
+      "solution": "The given equality requires c \\neq d and c \\neq -d. Multiplying out, (a-b)(c+d) = (a+b)(c-d), i.e. ac + ad - bc - bd = ac - ad + bc - bd, so 2ad = 2bc and hence ad = bc. Therefore abcd = (ad)(bc) = (ad)^2 is the square of an integer. But 1000 is not a perfect square, since 31^2 = 961 < 1000 < 1024 = 32^2 (equivalently, 1000 = 2^3 \\cdot 5^3 has odd exponents). Hence abcd cannot equal 1000.",
+      "answer": "Ні, не може (No).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 'No' (Ні); the student's answer simply adds 'it cannot', which is the same meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#5",
+      "solution": "Reading of the statement: the second cyclist rides after the first (за ним), i.e. he starts from the same intersection along the same street in the same direction, half a minute later. Let t be the time in minutes after the first start.\n\n1) Colour the blocks as a chessboard. Every street segment between neighbouring intersections separates a black block from a white one, so a riding cyclist always has blocks of different colours on his right and on his left.\n\n2) Invariant: for each cyclist the colour of the block on his right never changes. When he turns right, he goes round a corner of the block on his right, so the same block stays on his right. When he turns left, the same block stays on his left, so the left colour is unchanged, and hence the (opposite) right colour is unchanged too. Both cyclists start along the same segment in the same direction, so at the start they have the same block on the right, say black. Hence each of them always has a black block on the right and a white one on the left.\n\n3) Suppose that at some moment t ≥ 1/2 they are at the same point P. The first cyclist is at intersections exactly at integer t, the second exactly at t = k + 1/2 with k integer. So P is not an intersection: it lies strictly inside a street segment AB, and both are riding along AB at that moment.\n- If they ride in the same direction, say from A to B, then, the speeds being equal, both were at the intersection A at time t − |AP|. This time would have to be both an integer and a half-integer, which is impossible.\n- If they ride in opposite directions, the block on the right of one of them is the block on the left of the other, so one of them has a white block on his right, contradicting 2).\n\nTherefore they cannot meet.\n\nRemark: the common starting direction is used only in 2), and it matters. If the second cyclist were allowed to start along the perpendicular street, the routes (0,0)→(1,0)→(1,1)→(0,1) for the first and (0,0)→(0,1)→(1,1) for the second would give a meeting at (3/4, 1) at t = 9/4.",
+      "answer": "Ні, не можуть (they cannot meet).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 'No' (Ні); the student's answer simply adds a clarification that they cannot meet, which is consistent with the reference."
+      }
+    }
+  ]
+}

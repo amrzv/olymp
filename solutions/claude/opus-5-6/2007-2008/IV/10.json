@@ -1,0 +1,55 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "**Перетворення умови.** Для будь-яких дійсних $a, b$ виконується $|a|+|b|=\\max(|a+b|,\\,|a-b|)$. Візьмемо $a=x+y$, $b=x-y$. Тоді $a+b=2x$, $a-b=2y$, тому $$|x+y|+|x-y|=2\\max(|x|,|y|).$$ Отже, умова рівносильна рівності $\\max(|x|,|y|)=\\frac12$. Зокрема, $x,y\\in\\left[-\\frac12,\\frac12\\right]$.\n\n**Оцінка виразу.** Нехай $f(t)=t^2-6t=(t-3)^2-9$. Ця функція спадає при $t\\le 3$, отже, і на відрізку $\\left[-\\frac12,\\frac12\\right]$. Тому для всіх $t$ із цього відрізка $$-\\frac{11}{4}=f\\left(\\frac12\\right)\\le f(t)\\le f\\left(-\\frac12\\right)=\\frac{13}{4}.$$ Даний вираз дорівнює $f(x)+f(y)$. Додавши оцінки для $t=x$ і $t=y$, маємо $$-\\frac{11}{2}\\le x^2-6x+y^2-6y\\le \\frac{13}{2}.$$\n\n**Досяжність.** При $x=y=\\frac12$ маємо $|x+y|+|x-y|=1+0=1$, тобто умова виконується, а вираз дорівнює $\\frac14-3+\\frac14-3=-\\frac{11}{2}$. При $x=y=-\\frac12$ умова також виконується, а вираз дорівнює $\\frac14+3+\\frac14+3=\\frac{13}{2}$.\n\nОтже, найменше значення дорівнює $-\\frac{11}{2}$, а найбільше дорівнює $\\frac{13}{2}$.",
+      "answer": "Найменше значення: $-\\frac{11}{2}$; найбільше значення: $\\frac{13}{2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student states the smallest value is -11/2 and the largest value is 13/2, which are the same minimum and maximum as in the reference answer; the only differences are language and notation."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "The statement omits the name of the first base; by analogy with the second condition it is taken to be $CK$. Thus $DC=DK$ and $BC=BL$.\n\n1. Angles. Let $\\varphi=\\angle DCK$. It is a base angle of an isosceles triangle, so $\\varphi<90^\\circ$. Then $\\angle BCL=\\varphi$ (vertical angles), $\\angle BCD=\\angle BAD=180^\\circ-\\varphi$, $\\angle ABC=\\angle ADC=\\varphi$, and $\\angle CDK=\\angle CBL=180^\\circ-2\\varphi$.\n\n2. Proof that $\\varphi=\\alpha$. Let $M,N$ be the midpoints of $CL,CK$. In the isosceles triangles $CBL$ and $CDK$ the bisectors $BM$ and $DN$ are also altitudes, so $BM\\perp DL$ and $DN\\perp BK$. The ray $DN$ makes the acute angle $90^\\circ-\\varphi$ with the ray $DM$ and lies on the same side of line $DL$ as $K$, that is, on the opposite side from $B$. Hence $Q$ lies on the extension of $BM$ beyond $M$, and $\\angle BQD=\\angle MQD$. In the right triangle $DMQ$ we have $\\angle MDQ=\\angle CDN=90^\\circ-\\varphi$, so $\\angle MQD=\\varphi$. Therefore $\\varphi=\\alpha$.\n\n3. Sides $AL$ and $AK$. Points $A$ and $L$ lie on opposite sides of line $BC$, so $\\angle ABL=\\angle ABC+\\angle CBL=\\alpha+(180^\\circ-2\\alpha)=180^\\circ-\\alpha$. Similarly, $\\angle ADK=\\angle ADC+\\angle CDK=180^\\circ-\\alpha$. Also $\\angle BAD=180^\\circ-\\alpha$. Since $AB=DC=DK$ and $AD=BC=BL$, triangles $ABL$, $KDA$ and $BAD$ are congruent (two sides and the included angle). Hence $AL=AK=BD=:d$.\n\n4. Side $KL$. From the isosceles triangles, $CK=2\\,CD\\cos\\alpha$ and $CL=2\\,CB\\cos\\alpha$. Also $\\angle KCL=\\angle DCB$ (vertical angles). So $\\triangle KCL\\sim\\triangle DCB$ with ratio $2\\cos\\alpha$, which gives $a=KL=2d\\cos\\alpha$.\n\n5. Radius. Triangle $ALK$ is isosceles with legs $d$ and base $a=2d\\cos\\alpha$. The cosine of its base angle is $\\frac{a/2}{d}=\\cos\\alpha$, so $\\angle AKL=\\alpha$. By the law of sines,\n$$R=\\frac{AL}{2\\sin\\angle AKL}=\\frac{d}{2\\sin\\alpha}=\\frac{a}{4\\sin\\alpha\\cos\\alpha}=\\frac{a}{2\\sin 2\\alpha}.$$",
+      "answer": "$\\dfrac{a}{2\\sin 2\\alpha}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same expression a/(2 sin 2α); the only difference is the LaTeX formatting (\\dfrac vs \\frac)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "Якщо перший член зростаючої прогресії від'ємний, то всі її члени від'ємні і спільних елементів з $A$ немає. Тому нехай $b>0$, $q>1$, і прогресія $b, bq, bq^2,\\ldots$ має з $A$ рівно $k\\ge 2$ спільних елементів $x_1<x_2<\\dots<x_k$, де $x_i=bq^{n_i}$, $n_1<n_2<\\dots<n_k$. Знаменник $q$ не обов'язково раціональний. 1) Зведення до раціонального знаменника. Число $q^{n_2-n_1}=x_2/x_1$ раціональне, отже існує найменше натуральне $d$, для якого $q^d$ раціональне. Кожна різниця $n_i-n_1$ ділиться на $d$: якщо $n_i-n_1=ds+r$, $0\\le r<d$, то $q^r=\\frac{x_i/x_1}{(q^d)^s}$ раціональне, тому $r=0$ через мінімальність $d$. 2) Оцінка. Запишемо $q^d=\\frac{m}{l}$ як нескоротний дріб. Оскільки $q>1$, то $m>l\\ge 1$, тобто $m\\ge 2$. Нехай $n_k-n_1=dN$. Числа $\\frac{n_i-n_1}{d}$ ($i=1,\\ldots,k$) є $k$ різними цілими числами від $0$ до $N$, тому $N\\ge k-1$. З рівності $x_k l^N=x_1 m^N$ та взаємної простоти $m$ і $l$ випливає, що $m^N\\mid x_k$. Отже, $2^{k-1}\\le 2^N\\le m^N\\le x_k\\le 2008<2048=2^{11}$, звідки $k-1\\le 10$, тобто $k\\le 11$. 3) Приклад. Прогресія $1,2,4,8,\\ldots$ (з $b=1$, $q=2$) має з $A$ рівно 11 спільних елементів: $2^0,2^1,\\ldots,2^{10}=1024$, бо наступний член $2048>2008$. Отже, $M=11$.",
+      "answer": "$M = 11$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer M = 11 gives the same value, 11, as the reference; naming the variable is only a notational difference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "Позначимо $A = n^3 + 2009n^2 + 27n$. Оскільки $(n+3)^3 = n^3 + 9n^2 + 27n + 27$, маємо $$A = (n+3)^3 + 2000n^2 - 27.$$ За умовою $A$ закінчується цифрою 3, тому $A + 27$ ділиться на 10. Число $2000n^2$ також ділиться на 10, отже $(n+3)^3 = (A + 27) - 2000n^2$ ділиться на 10, тобто на 2 і на 5. Числа 2 і 5 прості, тому $n+3$ ділиться і на 2, і на 5, а отже, на 10. Тоді $(n+3)^3$ ділиться на 1000. Таким чином, $(n+3)^3 + 2000n^2 = 1000k$ для деякого натурального $k$, звідки $$A = 1000k - 27 = 1000(k-1) + 973.$$ Отже, останні три цифри числа $A$ — це 973, тобто цифра сотень дорівнює 9, а цифра десятків дорівнює 7. Такі $n$ існують: при $n = 7$ маємо $A = 343 + 98441 + 189 = 98973$.",
+      "answer": "Цифра сотень — $9$, цифра десятків — $7$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the number 97, i.e. tens digit 9 and units digit 7. The student states that the hundreds digit is 9 and the tens digit is 7, which describes a number of the form 97x (970–979), not 97. The place values differ, so as written the answers do not denote the same result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "Оцінка. Нехай прямокутник, утворений $a$ рядками і $b$ стовпчиками, не містить пофарбованих клітинок. У кожному з цих $a$ рядків є рівно одна пофарбована клітинка, і вона лежить поза прямокутником, тобто в одному з решти $10-b$ стовпчиків. Ці $a$ клітинок лежать у різних стовпчиках, бо в кожному стовпчику лише одна пофарбована клітинка. Тому $a\\le 10-b$, тобто $a+b\\le 10$. Звідси $ab\\le\\left(\\frac{a+b}{2}\\right)^2\\le 25$. Отже, для будь-якого розфарбування площа найбільшого порожнього прямокутника не перевищує $25$.\n\nПриклад. Пофарбуємо клітинки головної діагоналі $(i,i)$, $i=1,2,\\dots,10$. Тоді в кожному рядку і в кожному стовпчику рівно одна пофарбована клітинка. Квадрат $5\\times 5$ на перетині рядків $1,\\dots,5$ та стовпчиків $6,\\dots,10$ не містить пофарбованих клітинок, бо для всіх його клітинок номер рядка менший за номер стовпчика. Його площа дорівнює $25$, тож оцінка досягається.\n\nОтже, найбільше можливе значення площі дорівнює $25$.",
+      "answer": "$25$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 25; the only difference is LaTeX formatting."
+      }
+    }
+  ]
+}

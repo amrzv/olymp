@@ -1,0 +1,45 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#1",
+      "solution": "Нехай $S$ — вартість товарів без знижки (у гривнях), а $P(S)$ — сума, яку покупець платить. За умовою $P(S)=S$ при $S<300$; $P(S)=0{,}96S$ при $300\\le S<600$; $P(S)=0{,}9S$ при $S\\ge 600$. Потрібно знайти найбільше $S$, для якого $P(S)$ не перевищує наявної суми.\n\n**1. Є 594 грн.** Знижка ніколи не перевищує 10%, тому $0{,}9S\\le P(S)\\le 594$, звідки $S\\le \\frac{594}{0{,}9}=660$. Це значення досягається: оскільки $660\\ge 600$, знижка справді становить 10%, і покупець платить $0{,}9\\cdot 660=594$ грн. Отже, найбільша сума — 660 грн.\n\n**2. Є 534 грн.** Якщо $S\\ge 600$, то $P(S)=0{,}9S\\ge 0{,}9\\cdot 600=540>534$, тобто грошей не вистачить. Отже, $S<600$, і знижка не більша за 4%. Тому $0{,}96S\\le P(S)\\le 534$, звідки $S\\le \\frac{534}{0{,}96}=556{,}25$. Це значення досягається: оскільки $300\\le 556{,}25<600$, знижка становить 4%, і покупець платить $0{,}96\\cdot 556{,}25=534$ грн. Отже, найбільша сума — 556 грн 25 коп.\n\n**Зауваження.** Розбиття на кілька окремих покупок не дає більшого результату. У пункті 1 знижка на кожну покупку не перевищує 10%. У пункті 2 жодна окрема покупка не може бути на суму від 600 грн, тож знижка на кожну не перевищує 4%. Тому ті самі оцінки справджуються і для загальної вартості товарів.",
+      "answer": "1) 660 грн; 2) 556 грн 25 коп.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both parts agree: 660 equals 660 грн, and 556 грн 25 коп equals 556.25 грн, since 25 kopiykas is 0.25 hryvnia. The student only adds currency units, which does not change the values."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#2",
+      "solution": "Let $A$ be the corner where the token starts; it is black. Since the corners are black, the $7\\times 7$ board has $25$ black and $24$ white cells. A cell changes colour each time the token enters it. We give an explicit construction.\n\nBasic manoeuvre. Let $B\\ne A$ be any cell. Choose a path of distinct cells $A=X_0,X_1,\\dots,X_k=B$ in which consecutive cells share a side (for example, go along the row, then along the column). Move the token along this path from $A$ to $B$, then back along the same path to $A$. During this trip:\n- each intermediate cell $X_1,\\dots,X_{k-1}$ is entered exactly twice (once each way), so its colour is unchanged;\n- $B$ is entered exactly once, so its colour changes;\n- $A$ is entered exactly once (on the return), so its colour changes.\n\nSo the net effect is that exactly the two cells $A$ and $B$ change colour, and the token is again at $A$.\n\nConstruction. Perform this manoeuvre once for each of the $24$ white cells $B$. Then:\n- each initially white cell changes colour in total exactly once (only in its own manoeuvre), so it becomes black;\n- each black cell other than $A$ keeps its colour, so it stays black;\n- $A$ changes colour $24$ times, an even number, so it stays black.\n\nHence all $49$ cells become black, so the required repainting is possible.\n\nRemark. The answer is the same if the initial placement is also counted as entering the corner, so that $A$ turns white at the start. In that case, perform the manoeuvre for the $23$ white cells other than one chosen neighbour $N$ of $A$. Then $A$ has changed colour $1+23=24$ times and is black. Finally, step from $A$ to $N$, which turns $N$ black.",
+      "answer": "Yes, it is possible.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer \"Можна\" means \"It is possible\" in Ukrainian, which is the same affirmative conclusion as the student's \"Yes, it is possible.\""
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#3",
+      "solution": "Числа $n$ та $n+1$ взаємно прості, бо їхній спільний дільник ділить різницю $(n+1)-n=1$. Тому й $\\gcd(n^2,\\,n+1)=1$.\n\nЗ рівності $mn^2=2009(n+1)$ випливає, що $n^2\\mid 2009(n+1)$. Оскільки $n^2$ взаємно просте з $n+1$, маємо $n^2\\mid 2009=7^2\\cdot 41$.\n\nДільники числа $2009$: $1, 7, 41, 49, 287, 2009$. Серед них точними квадратами є лише $1$ і $49$, тому $n=1$ або $n=7$.\n\n1) Якщо $n=1$, то $m=2009\\cdot 2=4018$.\n\n2) Якщо $n=7$, то $49m=2009\\cdot 8$, звідки $m=41\\cdot 8=328$.\n\nПеревірка: $4018\\cdot 1^2=4018=2009\\cdot 2$; $328\\cdot 7^2=16072=2009\\cdot 8$. Обидві пари задовольняють рівність, а інших розв'язків немає.",
+      "answer": "$(m,n)=(4018,\\,1)$ та $(m,n)=(328,\\,7)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two ordered pairs, (4018, 1) and (328, 7); the student only adds the variable labels (m,n) and uses a comma instead of a semicolon as separator."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#4",
+      "solution": "Let the column widths, from left to right, be $a,b,c,d$ and the row heights, from top to bottom, be $p,q,r,s$. From the figure: $ap=2,\\ bp=4,\\ bq=8,\\ cq=16,\\ cr=20,\\ dr=25$. Two rectangles in the same row have areas in the ratio of their widths, so $\\frac{b}{a}=\\frac{4}{2}=2$, $\\frac{c}{b}=\\frac{16}{8}=2$, $\\frac{d}{c}=\\frac{25}{20}=\\frac54$. Hence $b=2a,\\ c=4a,\\ d=5a$, and the total width is $a+2a+4a+5a=12a$. The areas in the first column are $ap=2$, $aq=\\frac{bq}{2}=4$, $ar=\\frac{cr}{4}=5$. Each full row has area 12 times that of its first rectangle, so the first three rows have areas $24,\\ 48,\\ 60$, with sum $132$. The bottom row therefore has area $168-132=36$, that is, $12as=36$ and $as=3$. The four rectangles in the bottom row then have areas $as=3$, $bs=2\\cdot 3=6$, $cs=4\\cdot 3=12$, $ds=5\\cdot 3=15$. Check: $3+6+12+15=36$ and $24+48+60+36=168$. Such a partition exists, for example with $a=1$: widths $1,2,4,5$ and heights $2,4,5,3$.",
+      "answer": "$3,\\ 6,\\ 12,\\ 15$ (from left to right)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same numbers 3, 6, 12, 15 in the same order; the note 'from left to right' only clarifies the ordering and does not change the result."
+      }
+    }
+  ]
+}

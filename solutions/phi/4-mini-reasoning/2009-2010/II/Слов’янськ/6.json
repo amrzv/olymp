@@ -1,0 +1,45 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "15% однієї з 120",
+      "answer": "{\\text{і)} 120 та (ii) 24",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer lists two separate numerical values '120' and '24', which do not represent equality. The original statement asserts that both numbers are equal, denoted by 'Обидва числа є рівними.' Without additional context or equations, the student’s answer does not mathematically equivalent to the assertion of equality."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "$400$",
+      "answer": "\\(400\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is a number of pages, while the student's answer 400 is an integer without any context relating it to the number of pages. Without additional information indicating that the problem involved calculating the total number of pages and arriving at 400 through correct mathematical steps, or that 270 sides of a book also equal 400 in some defined relationship within the problem's context, equivalence cannot be established."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "The length of the girl's step is \\boxed{85}\\, cm.",
+      "answer": "\\boxed{85}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is 85 cm, while the reference answers are 11 cm or 55 cm. Mathematically, these values are not equal."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "У роботі 1354 сторінок.\n\\boxed{1354}",
+      "answer": "1354",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The values 1124 and 1354 are numerically distinct and do not represent the same quantity or solution, regardless of language."
+      }
+    }
+  ]
+}

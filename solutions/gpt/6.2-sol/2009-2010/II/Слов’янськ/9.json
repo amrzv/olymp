@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Оскільки \\((3\\pm\\sqrt{2})^2=11\\pm6\\sqrt{2}\\) і \\(3-\\sqrt{2}>0\\), то \\(\\sqrt{11\\pm6\\sqrt{2}}=3\\pm\\sqrt{2}\\). Отже, сума дорівнює \\((3+\\sqrt{2})+(3-\\sqrt{2})=6\\).",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number 6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "Якщо \\(a=1\\), рівняння зводиться до \\(0=0\\), тому будь-яке ціле \\(x\\) є розв’язком. Якщо \\(a\\ne1\\), то \\(x=\\frac{a+4}{a-1}=1+\\frac{5}{a-1}\\). Отже, \\(x\\) є цілим тоді й лише тоді, коли \\(a-1\\) ділить \\(5\\), тобто \\(a-1\\in\\{-5,-1,1,5\\}\\). Звідси \\(a\\in\\{-4,0,2,6\\}\\). Додаємо окремо розглянуте значення \\(a=1\\).",
+      "answer": "\\(a\\in\\{-4,0,1,2,6\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the same possible values for a: -4, 0, 1, 2, and 6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "Додамо й віднімемо \\(x^2\\) та застосуємо формулу різниці кубів:\n\\[x^5+x+1=x^2(x^3-1)+(x^2+x+1)=(x^2+x+1)\\bigl(x^2(x-1)+1\\bigr)=(x^2+x+1)(x^3-x^2+1).\\]\nОбидва множники незвідні над \\(\\mathbb{Q}\\): вони мають степені 2 і 3, а жоден із можливих раціональних коренів \\(\\pm1\\) не є коренем жодного з них.",
+      "answer": "\\((x^2+x+1)(x^3-x^2+1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same product of two polynomial factors. The math delimiters and trailing period do not change its meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Let $\\alpha=\\angle CAB=\\angle ABC$, so $0<\\alpha<90^\\circ$. The median $CC_1$ is also an altitude, hence $2CC_1/AB=\\tan\\alpha$. In triangle $ABA_1$, the angles at $A$ and $B$ are $\\alpha/2$ and $\\alpha$, so the sine rule gives $AA_1/AB=\\sin\\alpha/\\sin(3\\alpha/2)$.\n\nThus $AA_1=2CC_1$ is equivalent to $\\sin(3\\alpha/2)=\\cos\\alpha=\\sin(90^\\circ-\\alpha)$. Both angles lie between $0^\\circ$ and $180^\\circ$, and their sum is $90^\\circ+\\alpha/2<180^\\circ$. Since they have equal sines and are not supplementary, they are equal. Therefore $3\\alpha/2=90^\\circ-\\alpha$, giving $\\alpha=36^\\circ$ and $\\angle ACB=108^\\circ$.",
+      "answer": "$108^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the same angle measure, 108°. The student omits only the label ACB."
+      }
+    }
+  ]
+}

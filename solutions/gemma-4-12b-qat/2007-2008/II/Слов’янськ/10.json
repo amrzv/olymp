@@ -1,0 +1,35 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "To find the values of $k$ for which the equation $(k - 1)x^2 + (k + 4)x + k + 7 = 0$ has exactly one root, we consider two cases: when the equation is linear and when it is quadratic.\n\nCase 1: The equation is linear.\nThe equation is linear if the coefficient of $x^2$ is zero, i.e., $k - 1 = 0$, which means $k = 1$. \nSubstituting $k = 1$ into the original equation:\n$$(1 - 1)x^2 + (1 + 4)x + 1 + 7 = 0$$ \n$$5x + 8 = 0$$ \n$$x = -\frac{8}{5}$$ \nSince there is exactly one solution $x = -1.6$, $k = 1$ is a valid value.\n\nCase 2: The equation is quadratic and has exactly one root (a double root).\nFor the equation to be quadratic, we must have $k - 1 \neq 0$, which means $k \neq 1$. \nA quadratic equation $ax^2 + bx + c = 0$ has exactly one root if its discriminant $D = b^2 - 4ac$ is equal to zero.\nHere, $a = k - 1$, $b = k + 4$, and $c = k + 7$.\nThe discriminant is:\n$$D = (k + 4)^2 - 4(k - 1)(k + 7)$$\n$$D = (k^2 + 8k + 16) - 4(k^2 + 6k - 7)$$\n$$D = k^2 + 8k + 16 - 4k^2 - 24k + 28$$\n$$D = -3k^2 - 16k + 44$$\nSetting the discriminant to zero:\n$$-3k^2 - 16k + 44 = 0$$\n$$3k^2 + 16k - 44 = 0$$\nWe solve this quadratic equation for $k$ using the quadratic formula $k = \frac{-b – √(b^2 - 4ac)}{2a}$:\n$$k = \frac{-16 – √(16^2 - 4 \times 3 \times (-44))}{2 \times 3}$$\n$$k = \frac{-16 – √(256 + 528)}{6}$$\n$$k = \frac{-16 – √(784)}{6}$$\nSince $√(784) = 28$, we have:\n$$k_1 = \frac{-16 + 28}{6} = \frac{12}{6} = 2$$\n$$k_2 = \frac{-16 - 28}{6} = \frac{-44}{6} = -\frac{22}{3}$$\nBoth values satisfy the condition $k \neq 1$.\n\nCombining the results from both cases, the values of $k$ are $1, 2, -\frac{22}{3}$.",
+      "answer": "1, 2, -\frac{22}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer provides '2' as the second value, while the reference answer provides '2m'. Since 'm' is a variable or parameter, '2m' is not mathematically equivalent to '2' unless 'm' is explicitly defined as 1."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "To solve the inequality $(x^2 - x - 2)\\sqrt{x^2 - x} \\ge 0$, we first determine the domain of the expression. The square root $\\sqrt{x^2 - x}$ is defined if and only if its radicand is non-negative:\n$$x^2 - x \\ge 0 \\implies x(x - 1) \\ge 0$$\nThis condition is satisfied when $x \\in (-\\infty, 0] \\cup [1, \\infty)$.\n\nNext, we analyze the inequality $(x^2 - x - 2)\\sqrt{x^2 - x} \\ge 0$. Since $\\sqrt{x^2 - x} \\ge 0$ for all $x$ in the domain, the product is non-negative if either the square root is zero or the factor $(x^2 - x - 2)$ is non-negative.\n\nCase 1: $\\sqrt{x^2 - x} = 0$\n$$x^2 - x = 0 \\implies x = 0 \\text{ or } x = 1$$\nBoth values $x = 0$ and $x = 1$ are within the domain $(-\\infty, 0] \\cup [1, \\infty)$, so they are solutions to the inequality.\n\nCase 2: $\\sqrt{x^2 - x} > 0$ and $x^2 - x - 2 \\ge 0$\nThe condition $\\sqrt{x^2 - x} > 0$ is satisfied when $x < 0$ or $x > 1$. The inequality $x^2 - x - 2 \\ge 0$ can be solved by factoring:\n$$(x - 2)(x + 1) \\ge 0$$\nThis quadratic inequality holds when $x \\le -1$ or $x \\ge 2$.\n\nChecking these conditions against the domain $(x < 0 \\text{ or } x > 1)$, we see that both intervals satisfy the domain condition:\n- If $x \\le -1$, then $x < 0$.\n- If $x \\ge 2$, then $x > 1$.\n\nCombining the solutions from both cases, we get:\n$$x \\in (-\\infty, -1] \\cup \\{0, 1\\} \\cup [2, \\infty)$$\n\nThus, the final solution set is the union of the intervals and the discrete points.",
+      "answer": "x \\in (-\\infty, -1] \\cup \\{0, 1\\} \\cup [2, \\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer includes all real numbers less than or equal to 1, i.e., the interval (-1, 0) and (0, 1) are included. The student's answer only includes the discrete points {0, 1} within that range, excluding the open intervals (-1, 0) and (0, 1)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "To solve the system of equations: \n1) x + y + z = 3\n2) x^2 + y^2 + z^2 = 3\n\nWe can use the algebraic identity for the square of a trinomial:\n(x + y + z)^2 = x^2 + y^2 + z^2 + 2(xy + yz + zx)\n\nSubstituting the given values from the equations:\n3^2 = 3 + 2(xy + yz + zx)\n9 = 3 + 2(xy + yz + zx)\n6 = 2(xy + yz + zx)\nxy + yz + zx = 3\n\nNow we consider the expression (x-y)^2 + (y-z)^2 + (z-x)^2:\n(x-y)^2 + (y-z)^2 + (z-x)^2 = (x^2 - 2xy + y^2) + (y^2 - 2yz + z^2) + (z^2 - 2zx + x^2)\n= 2(x^2 + y^2 + z^2) - 2(xy + yz + zx)\n\nSubstitute the known values:\n(x-y)^2 + (y-z)^2 + (z-x)^2 = 2(3) - 2(3) = 0\n\nSince the square of any real number is non-negative, the sum of squares can only be zero if each individual term is zero:\nx - y = 0 \ny - z = 0 \nz - x = 0\n\nThis implies x = y = z.\n\nSubstitute x = y = z into the first equation:\nx + x + x = 3\n3x = 3\nx = 1\n\nThus, y = 1 and z = 1 as well. \nChecking in the second equation:\n1^2 + 1^2 + 1^2 = 3\n\nThe system has exactly one real solution.",
+      "answer": "x=1, y=1, z=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer and the reference answer both state that x = 1, y = 1, and z = 1. The difference in notation (LaTeX vs. plain text) is irrelevant."
+      }
+    }
+  ]
+}

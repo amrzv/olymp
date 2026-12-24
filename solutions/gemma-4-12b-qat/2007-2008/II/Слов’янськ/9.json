@@ -1,0 +1,45 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "To solve the equation $x^2 + 3|x-1| - 7 = 0$, we consider two cases based on the definition of the absolute value function $|x-1|$.\n\nCase 1: $x-1 \blind \frac{x \blind \blind \blind \blind \blind \blind \blind \blind \blind \blind \blind \blind",
+      "answer": "1",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical numerical values."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "To solve the inequality $\frac{x^2+3x}{x} < \frac{\\sqrt{18} + \\sqrt{2}x}{1}$, we first note that the expression is defined only for $x \\neq 0$. \n\nSimplifying the left side of the inequality:\n$$\\frac{x^2+3x}{x} = \\frac{x(x+3)}{x} = x+3, \\quad \text{for } x \\neq 0.$$ \n\nSubstituting this back into the inequality, we get:\n$$x+3 < \\sqrt{18} + \\sqrt{2}x.$$ \n\nWe know that $\\sqrt{18} = \\sqrt{9 \\cdot 2} = 3\\sqrt{2}$. So the inequality becomes:\n$$x+3 < 3\\sqrt{2} + \\sqrt{2}x.$$ \n\nRearrange the terms to isolate $x$ on one side:\n$$x - \\sqrt{2}x < 3\\sqrt{2} - 3.$$ \n\nFactor out $x$ and $3$: \n$$x(1 - \\sqrt{2}) < 3(\\sqrt{2} - 1).$$ \n\nNote that $1 - \\sqrt{2} \neq 0$. We can rewrite the right side as: \n$$x(1 - \\sqrt{2}) < -3(1 - \\sqrt{2}).$$ \n\nSince $\\sqrt{2} \\approx 1.414$, we have $1 - \\sqrt{2} < 0$. Dividing both sides of the inequality by the negative number $(1 - \\sqrt{2})$ reverses the inequality sign:\n$$x > -3.$$ \n\nCombining this result with the initial condition $x \\neq 0$, the solution set is $x > -3$ and $x \\neq 0$. \n\nIn interval notation, the solution is $x \\in (-3, 0) \\cup (0, \\infty).",
+      "answer": "x > -3, x \\neq 0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer $x ∈ (-3, 0) ∨ (0, +∞)$ describes all real numbers strictly greater than -3, excluding 0. The student's answer $x > -3, x ≠ 0$ expresses the exact same set of values."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Let the angles of triangle $ABC$ be $\\angle A, \\angle B, \\angle C$. Since $AE$ is the bisector of $\\angle A$, we have $\\angle BAE = \\angle CAE = \\frac{A}{2}$. We are given that $AE = EC$, where $E$ is the point on $BC$ where the bisector of $\\angle A$ meets $BC$. In triangle $AEC$, the sides $AE$ and $EC$ are equal, which implies that the angles opposite to these sides are equal: $\\angle ACE = \\angle CAE$. Since $\\angle ACE = C$ and $\\angle CAE = \\frac{A}{2}$, we have $C = \\frac{A}{2}$, which means $A = 2C$. \n\nUsing the sum of angles in triangle $ABC$, we have $A + B + C = 180^\bullet$. Substituting $A = 2C$, we get $2C + B + C = 180^\bullet$, or $B = 180^\bullet - 3C$. \n\nThe Law of Sines for triangle $ABC$ states that $\\frac{AC}{\\sin B} = \\frac{AB}{\\sin C}$. Given that $AC = 2AB$, we have $\\frac{2AB}{\\sin B} = \\frac{AB}{\\sin C}$, which simplifies to $\\sin B = 2\\sin C$. \n\nSubstituting $B = 180^\bullet - 3C$, we get $\\sin(180^\bullet - 3C) = 2\\sin C$, which simplifies to $\\sin 3C = 2\\sin C$. Using the triple angle formula $\\sin 3C = 3\\sin C - 4\\sin^3 C$, we have $3\\sin C - 4\\sin^3 C = 2\\sin C$. Since $C$ is an angle of a triangle, $\\sin C \\neq 0$, so we can divide by $\\sin C$: $3 - 4\\sin^2 C = 2$, which leads to $4\\sin^2 C = 1$, or $\\sin^2 C = \\frac{1}{4}$. Since $C$ is an angle in a triangle, $\\sin C = \\frac{1}{2}$, so $C = 30^\bullet$. \n\nThen $A = 2C = 60^\bullet$ and $B = 180^\bullet - (60^\bullet + 30^\bullet) = 90^\bullet$. Thus, the angles of the triangle are $30^\bullet, 60^\bullet, 90^\bullet$.",
+      "answer": "30^\bullet, 60^\bullet, 90^\bullet",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer provides the same set of values (30°, 60°, 90°) as the reference answer (60°, 90°, 30°). Although the order is different and the student did not explicitly label the angles, the instructions state to ignore ordering and notation differences, and treat equivalent forms as equal."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Let the numbers at the vertices of the triangle be $x_1, x_2, x_3$. Initially, $x_1 = 1$, $x_2 = 2$, and $x_3 = 3$. The sum of these three numbers is $S_0 = x_1 + x_2 + x_3 = 1 + 2 + 3 = 6$. \n\nIn one operation, each number is replaced simultaneously by the sum of its two adjacent neighbors. In a triangle, the two neighbors of any vertex are the other two vertices. Therefore, the new numbers $x_1', x_2', x_3'$ are:\n$x_1' = x_2 + x_3$\n$x_2' = x_1 + x_3$\n$x_3' = x_1 + x_2$\n\nThe sum of the numbers after one operation is:\n$S_1 = x_1' + x_2' + x_3' = (x_2 + x_3) + (x_1 + x_3) + (x_1 + x_2) = 2(x_1 + x_2 + x_3) = 2S_0$.\n\nEach time the operation is performed, the sum of the numbers doubles. After $n$ operations, the sum of the three numbers $S_n$ is given by the formula:\n$S_n = S_0 \times 2^n = 6 \times 2^n$.\n\nWe want to determine if there exists an integer $n$ such that $S_n = 3,000,000$. This would mean:\n$6 \times 2^n = 3,000,000$\n$2^n = \frac{3,000,000}{6} = 500,000$.\n\nTo see if 500,000 is a power of 2, we can examine its prime factorization: \n$500,000 = 5 \times 10^5 = 5 \times (2 \times 5)^5 = 5^6 \times 2^5$.\n\nSince 500,000 is not a power of 2 (it contains a factor of $5^6$), there is no integer $n$ that satisfies the equation $2^n = 500,000$. Thus, the sum of the three numbers can never be 3,000,000.",
+      "answer": "Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer 'Ні' is mathematically and semantically equivalent to the reference answer 'Ні.', differing only by a period."
+      }
+    }
+  ]
+}

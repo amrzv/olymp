@@ -1,0 +1,25 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#1",
+      "solution": "Let $B$ be the current age of the brother and $S$ be the current age of the sister. Based on the problem, we can set up the following system of linear equations:\n\n1. In five years, the brother's age will be in the ratio 8:7 to the sister's age:\n   $$\frac{B + 5}{S + 5} = \frac{8}{7}$$\n   Multiplying both sides by $7(S + 5)$ gives:\n   $$7(B + 5) = 8(S + 5)$$\n   $$7B + 35 = 8S + 40$$\n   $$7B - 8S = 5 \text{ (Equation 1)}$$\n\n2. One year ago, the brother was twice as old as the sister:\n   $$B - 1 = 2(S - 1)$$\n   Expanding the right side:\n   $$B - 1 = 2S - 2$$\n   $$B - 2S = -1 \text{ (Equation 2)}$$\n\nTo solve this system, we can express $B$ in terms of $S$ using Equation 2:\n   $$B = 2S - 1$$\n\nSubstitute this expression for $B$ into Equation 1:\n   $$7(2S - 1) - 8S = 5$$\n   $$14S - 7 - 8S = 5$$\n   $$6S - 7 = 5$$\n   $$6S = 12$$\n   $$S = 2$$\n\nNow, substitute $S = 2$ back into the expression for $B$:\n   $$B = 2(2) - 1 = 3$$\n\nVerification:\n- Current ages: Brother is 3, Sister is 2.\n- In five years: Brother will be 8, Sister will be 7. Ratio: $8:7$. (Correct)\n- One year ago: Brother was 2, Sister was 1. Brother was twice as old as sister. (Correct)\n\nThe brother is 3 years old and the sister is 2 years old.",
+      "answer": "брату 3, сестрі 2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer contains the same numerical values and information as the reference answer, simply omitting the word 'роки' (years) and using a slightly different formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#4",
+      "solution": "To find the digit at the 2009th position of the sequence 12345678910111213..., we first determine how many digits are contributed by numbers with different counts of digits:\n\n1. Numbers with 1 digit (1-9):\n   There are 9 numbers, each contributing 1 digit.\n   Total digits = 9 * 1 = 9.\n\n2. Numbers with 2 digits (10-99):\n   There are 99 - 10 + 1 = 90 numbers, each contributing 2 digits.\n   Total digits = 90 * 2 = 180.\n\nTotal digits up to the end of 99 is 9 + 180 = 189.\n\nWe need to find the 2009th digit. The number of remaining digits after 99 is:\n2009 - 189 = 1820.\n\n3. Numbers with 3 digits (100-999):\n   Each of these numbers contributes 3 digits. We divide the remaining 1820 digits by 3 to find which 3-digit number contains the 2009th digit:\n   1820 / 3 = 606 with a remainder of 2.\n   \nThis means that 606 full 3-digit numbers have passed, and the 2009th digit is the 2nd digit of the next (607th) 3-digit number.\n\nThe sequence of 3-digit numbers starts at 100. The 607th number in this sequence is:\n100 + (607 - 1) = 100 + 606 = 706.\n\nThe digits of the number 706 are 7 (1st), 0 (2nd), and 6 (3rd).\n\nSince the remainder was 2, the 2009th digit is the 2nd digit of 706, which is 0.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states 'Цифра 0' (Digit 0) and provides context. The student's answer '0' represents the same mathematical digit."
+      }
+    }
+  ]
+}

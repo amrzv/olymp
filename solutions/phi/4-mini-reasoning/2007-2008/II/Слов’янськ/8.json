@@ -1,0 +1,25 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "$∠A = 90^{\text{г }}$",
+      "answer": "$\\boxed{90^\\circ}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is 90 degrees, whereas the reference answer is 60 degrees. These values are not equal, and thus the answers are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": ":0",
+      "answer": ":0",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is in Ukrainian and reads as 49 and 1/11 hours, which is a numerical value with units. The student's answer is simply '0', which lacks any numerical value or units. Since there is no mathematical equivalence between the two, the student's answer does not match the reference answer."
+      }
+    }
+  ]
+}

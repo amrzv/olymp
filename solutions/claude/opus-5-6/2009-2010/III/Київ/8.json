@@ -1,0 +1,75 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.2",
+      "solution": "Позначимо через $a$ кількість очок в Олесі, а через $b$ — в Андрія. Кубики стандартні, а кидки незалежні, тому всі $6\\cdot 6=36$ упорядкованих пар $(a,b)$, де $a,b\\in\\{1,\\dots,6\\}$, рівноможливі.\n\nПідрахуємо сприятливі результати, тобто пари з $a>b$. Якщо в Олесі випало $a$ очок, то підходять рівно $a-1$ значень $b$, а саме $1,2,\\dots,a-1$. Отже, кількість сприятливих результатів дорівнює $0+1+2+3+4+5=15$.\n\nШукана ймовірність: $P=\\frac{15}{36}=\\frac{5}{12}$.\n\nПеревірка через симетрію: однакова кількість очок випадає у $6$ випадках із $36$, тобто з імовірністю $\\frac16$. Події «в Олесі більше» та «в Андрія більше» рівноймовірні, бо заміна $(a,b)\\leftrightarrow(b,a)$ переводить одну в іншу. Тому ймовірність кожної з них дорівнює $\\frac12\\left(1-\\frac16\\right)=\\frac{5}{12}$, що збігається зі знайденим значенням.",
+      "answer": "\\frac{5}{12}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the fraction 5/12; the only difference is the LaTeX math delimiters."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.3",
+      "solution": "**Малі значення.** При $n=1$ маємо лише одне число $1$, а при $n=2$ лише три числа $2, 3, 4$. Тому вибрати 4 попарно різні числа неможливо, і значення $n=1$ та $n=2$ не підходять. **Приклад для $n\\ge 3$.** Візьмемо $a=n$, $b=2n+2$, $c=n+1$, $d=2n$. Перевіримо всі умови. 1) Рівність: $ab=n(2n+2)=2n(n+1)=cd$. 2) Числа попарно різні, бо при $n\\ge 3$ маємо $n<n+1<2n<2n+2$. 3) Усі числа належать набору $n, n+1, \\ldots, n^2$: найменше з них дорівнює $n$, а для найбільшого виконується $2n+2\\le n^2$, оскільки $n^2-2n-2=(n-1)^2-3\\ge 2^2-3=1>0$ при $n\\ge 3$. Наприклад, при $n=3$ отримуємо $3\\cdot 8=4\\cdot 6$. Отже, потрібний вибір можливий тоді й лише тоді, коли $n\\ge 3$.",
+      "answer": "Усі натуральні $n \\ge 3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the condition holds for all n ≥ 3; the student's explicit mention of natural numbers matches the implied integer domain of n in the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.4",
+      "solution": "Let $OD = BD = x$, so $BC = 3x$. Since the triangle is acute, $O$ lies inside it, so $O$ is between $A$ and $D$.\n\nMark the point $E$ on side $BC$ with $CE = x$. Then $DE = 3x - x - x = x$. Since $OB = OC$, we have $\\angle OBD = \\angle OCE$, so triangles $OBD$ and $OCE$ are congruent (two sides and the included angle), and hence $OE = OD = x$. Thus $OD = DE = OE = x$, so triangle $ODE$ is equilateral and $\\angle ODE = \\angle DOE = 60^\\circ$.\n\nAngle $ODE$ is an exterior angle of triangle $OBD$, in which $OD = BD$, so $\\angle OBD = \\angle BOD = 30^\\circ$. By the congruence, $\\angle COE = \\angle BOD = 30^\\circ$. Therefore $\\angle BOC = 30^\\circ + 60^\\circ + 30^\\circ = 120^\\circ$ and $\\angle DOC = 60^\\circ + 30^\\circ = 90^\\circ$.\n\nSince $O$ lies between $A$ and $D$, we get $\\angle AOB = 180^\\circ - \\angle BOD = 150^\\circ$ and $\\angle AOC = 180^\\circ - \\angle DOC = 90^\\circ$.\n\nIn an acute triangle each angle is half of the corresponding central angle, so $\\angle A = \\frac{1}{2}\\angle BOC = 60^\\circ$, $\\angle B = \\frac{1}{2}\\angle AOC = 45^\\circ$, $\\angle C = \\frac{1}{2}\\angle AOB = 75^\\circ$.\n\nCheck: a triangle with these angles is acute. In it $\\angle OBC = \\angle OCB = 30^\\circ$ and $\\angle BOD = 180^\\circ - 150^\\circ = 30^\\circ$, so $OD = BD$. Also $\\angle DOC = 90^\\circ$ and $\\angle OCD = 30^\\circ$, so $DC = 2\\,OD = 2\\,BD$ and $BC = 3\\,BD$. The given condition is satisfied.",
+      "answer": "$\\angle A = 60^\\circ,\\ \\angle B = 45^\\circ,\\ \\angle C = 75^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "In triangle ABC, angle BAC = angle A = 60°, angle ABC = angle B = 45°, and angle ACB = angle C = 75°. All three values agree with the reference; only the notation and order differ."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.7",
+      "solution": "Ідея. Якщо $ab=2010$, то $\\frac{2010}{a}=b$ і $\\frac{2010}{b}=a$, тому $a+b=2010\\left(\\frac1a+\\frac1b\\right)$. Додаючи такі рівності для кількох пар, бачимо, що будь-який набір, складений із пар вигляду $\\left(d,\\frac{2010}{d}\\right)$, задовольняє умову.\n\n1. Для $k=2$ візьмемо $a_1=2$, $a_2=1005$. Тоді $2+1005=1007$ і $2010\\left(\\frac12+\\frac1{1005}\\right)=1005+2=1007$.\n\n2. Для $k=12$ скористаємося розкладами $2010=2\\cdot1005=3\\cdot670=5\\cdot402=6\\cdot335=10\\cdot201=15\\cdot134$. Візьмемо 12 чисел: $2, 3, 5, 6, 10, 15, 134, 201, 335, 402, 670, 1005$. Вони натуральні, попарно різні та більші за 1. Набір складається з шести пар із добутком 2010, тому заміна кожного числа $a_i$ на $\\frac{2010}{a_i}$ лише переставляє числа набору. Отже, $2010\\sum_{i=1}^{12}\\frac1{a_i}=\\sum_{i=1}^{12}\\frac{2010}{a_i}=\\sum_{i=1}^{12}a_i$ (обидві частини дорівнюють $2788$).\n\nОтже, в обох випадках такі числа існують.",
+      "answer": "1. Так, існують. 2. Так, існують.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer gives explicit constructions: a pair of divisors of 2010 with product 2010 (e.g. 2 and 1005), and a specific list of 12 numbers. The student only asserts that such numbers exist in both parts, without giving any values. A bare existence claim does not denote the same mathematical result as the concrete examples, and this is a difference in content, not language."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.1",
+      "solution": "Нехай у районі $k$ шкіл, тоді всього учасників $n = 3k$. Нехай Андрій має номер $a$.\\n\\n1) Перед Андрієм стоїть $a-1$ учасників, а після нього — $n-a$. За умовою $a-1 = n-a$, звідки $n = 2a-1$. Отже, $n$ — непарне число.\\n\\n2) Богдан із номером 19 стоїть за Андрієм, тому $a \\le 18$, і $n = 2a-1 \\le 35$.\\n\\n3) Олеся має номер 28, тому $n \\ge 28$.\\n\\nОтже, $28 \\le 3k \\le 35$, тобто $3k = 30$ або $3k = 33$. Оскільки $n = 3k$ непарне, то $n = 33$ і $k = 11$.\\n\\nПеревірка: якщо учасників 33, то Андрій має номер 17, перед ним і після нього стоїть по 16 учасників. Номери 19 і 28 більші за 17 і не перевищують 33, тому всі умови виконано.\\n\\nОтже, у районі 11 шкіл.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 11, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.2",
+      "solution": "**1.** Так. Приклад послідовності ходів: $256 \\to \\sqrt{256}=16 \\to 3\\cdot 16+13=61 \\to 3\\cdot 61+13=196 \\to \\sqrt{196}=14 \\to 3\\cdot 14+13=55$.\n\n**2.** Ні. Розглянемо остачі чисел при діленні на 4 і доведемо, що всі числа, які можна одержати з числа 55, дають остачу 2 або 3.\n\nПочаткове число: $55=4\\cdot 13+3\\equiv 3 \\pmod 4$.\n\nНехай на певний момент усі числа на дошці мають остачу 2 або 3 при діленні на 4. Розглянемо наступний хід.\n\n• Друге правило (добування кореня) застосувати не можна: квадрат натурального числа дає при діленні на 4 лише остачу 0 (для парного числа) або 1 (для непарного), тому повних квадратів на дошці немає.\n\n• Перше правило зберігає цю властивість: якщо $n\\equiv 3\\pmod 4$, то $3n+13\\equiv 9+13=22\\equiv 2\\pmod 4$; якщо $n\\equiv 2\\pmod 4$, то $3n+13\\equiv 6+13=19\\equiv 3\\pmod 4$.\n\nОтже, за індукцією всі записані числа завжди матимуть остачу 2 або 3 при діленні на 4. Але $256=4\\cdot 64\\equiv 0\\pmod 4$, тому число 256 з числа 55 одержати неможливо.",
+      "answer": "1) Так, може; 2) Ні, не може",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says part 1 is possible ('можна') and part 2 is not possible ('не можна'). The student answers 'Yes, can' for part 1 and 'No, cannot' for part 2, which has the same meaning in both parts."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.3",
+      "solution": "Notation. Let $\\alpha=\\angle A$, $\\gamma=\\angle C$, so $\\alpha+\\gamma=150^\\circ$. Since the triangle is acute, $60^\\circ<\\alpha,\\gamma<90^\\circ$. Let $R$ be the circumradius of $ABC$. Then $AC=2R\\sin30^\\circ=R$, and we choose units so that $AC=R=1$. The point $H$ lies inside $ABC$, hence so do $O_1$ and $O_2$.\n\nStep 1: the lengths $AO_1$ and $CO_2$. In triangle $ABH$ we have $\\angle BAH=90^\\circ-30^\\circ=60^\\circ$, $\\angle ABH=90^\\circ-\\alpha$, $\\angle AHB=180^\\circ-\\gamma$. Its circumradius is $\\frac{AB}{2\\sin(180^\\circ-\\gamma)}=\\frac{AB}{2\\sin\\gamma}=R=1$. The distance from a vertex to the incenter equals $4R$ times the product of the sines of the halves of the other two angles, so\n$$AO_1=4\\sin\\frac{90^\\circ-\\alpha}{2}\\sin\\frac{180^\\circ-\\gamma}{2}=2\\left(\\cos\\frac{90^\\circ+\\alpha-\\gamma}{2}-\\cos\\frac{270^\\circ-\\alpha-\\gamma}{2}\\right)=2\\cos(\\alpha-30^\\circ)-1,$$\nwhere we used $\\gamma=150^\\circ-\\alpha$.\nPut $\\varphi=\\alpha-30^\\circ$ and $\\psi=\\gamma-30^\\circ$. Then $\\varphi+\\psi=90^\\circ$, $30^\\circ<\\varphi,\\psi<60^\\circ$, and $AO_1=2\\cos\\varphi-1$. By symmetry, $CO_2=2\\cos\\psi-1$.\n\nStep 2: a right triangle. Since $AO_1$ bisects $\\angle BAH=60^\\circ$, we get $\\angle CAO_1=\\alpha-30^\\circ=\\varphi$. Similarly $\\angle ACO_2=\\psi$. The rays $AO_1$ and $CO_2$ lie on the same side of $AC$ and $\\varphi+\\psi=90^\\circ$, so they meet at a point $D$ with $\\angle ADC=90^\\circ$. As $AC=1$, we have $AD=\\cos\\varphi=\\sin\\psi$ and $CD=\\cos\\psi=\\sin\\varphi$.\nSince $\\frac12<\\cos\\varphi<1$, we have $0<2\\cos\\varphi-1<\\cos\\varphi$. So $O_1$ lies inside segment $AD$ and $DO_1=\\cos\\varphi-(2\\cos\\varphi-1)=1-\\cos\\varphi$. Similarly $O_2$ lies inside segment $CD$ and $DO_2=1-\\cos\\psi$.\n\nStep 3: the angle. From the right triangles $CDO_1$ and $ADO_2$,\n$$\\tan\\angle DCO_1=\\frac{DO_1}{CD}=\\frac{1-\\cos\\varphi}{\\sin\\varphi}=\\tan\\frac{\\varphi}{2},\\qquad \\tan\\angle DAO_2=\\frac{DO_2}{AD}=\\frac{1-\\cos\\psi}{\\sin\\psi}=\\tan\\frac{\\psi}{2}.$$\nHence $\\angle DCO_1=\\frac{\\varphi}{2}$ and $\\angle DAO_2=\\frac{\\psi}{2}$.\nThe segments $AO_2$ and $CO_1$ are cevians of triangle $ADC$, so they meet at a point $X$ inside it. In triangle $AXC$ we have $\\angle XAC=\\varphi-\\frac{\\psi}{2}$ and $\\angle XCA=\\psi-\\frac{\\varphi}{2}$, therefore\n$$\\angle AXC=180^\\circ-\\frac{\\varphi+\\psi}{2}=180^\\circ-45^\\circ=135^\\circ.$$\nThus the angle between the lines $AO_2$ and $CO_1$ is $180^\\circ-135^\\circ=45^\\circ$.",
+      "answer": "$45^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same angle, 45 degrees; the only difference is a trailing period."
+      }
+    }
+  ]
+}

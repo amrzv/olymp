@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#1",
+      "solution": "Нехай \\(x\\) — довжина всього шляху (км). Турист спочатку пройшов \\(1\\) км, після чого залишилося \\(x-1\\) км. Далі він пройшов половину решти, тобто \\(\\frac12(x-1)\\) км. Отже, після цього залишилося\n\\[\n\\frac12(x-1)\\\n\\]\nкм. За умовою це дорівнює \\(\\frac13 x + 1\\):\n\\[\n\\frac12(x-1)=\\frac x3+1.\n\\]\nМножимо обидві частини на \\(6\\):\n\\[\n3(x-1)=2x+6 \\implies 3x-3=2x+6 \\implies x=9.\n\\]\nПеревірка: після \\(1\\) км залишається \\(8\\) км; половина решти — \\(4\\) км; усього пройдено \\(5\\) км, залишилося \\(4\\) км. З іншого боку, \\(\\frac13\\cdot9+1=4\\). Рівність виконується.",
+      "answer": "9 \\text{ км}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same quantity of 9 km. The reference adds a descriptive phrase in Ukrainian equivalent to “the length of the entire path is,” which does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#2",
+      "solution": "Place $A$ at the origin $(0,0)$ and $B$ at $(2b,0)$ with $b>0$, so that the midpoint of $AB$ is $M=(b,0)$ and the perpendicular bisector of $AB$ is the line $x=b$. Let $C=(r\\cos\\alpha,r\\sin\\alpha)$ where $r=|AC|>0$ and $\\alpha=\\angle BAC$ (with $0<\\alpha<\\pi$).\n\nThe (internal) angle bisector of $\\angle BAC$ is the ray from $A$ along the direction obtained by adding the unit vectors along $\\overrightarrow{AB}$ and $\\overrightarrow{AC}$. Its parametric equations yield that any point $P$ on this bisector with abscissa $b$ has ordinate\n$$p=b\\cdot\\frac{\\sin\\alpha}{1+\\cos\\alpha}.$$\nThus the candidate concurrency point is $P=(b,p)$.\n\nThe altitude from $B$ to line $AC$ is the line through $B$ orthogonal to $\\overrightarrow{AC}$. For $P$ to lie on this altitude the vector $\\overrightarrow{BP}=(-b,p)$ must be orthogonal to $\\overrightarrow{AC}$, which forces\n$$p=b\\cdot\\frac{\\cos\\alpha}{\\sin\\alpha}.$$\nEquating the two expressions for $p$ produces the trigonometric equation\n$$\\cos\\alpha\\,(1+\\cos\\alpha)=\\sin^2\\alpha.$$\nSubstituting $u=\\cos\\alpha$ and using $\\sin^2\\alpha=1-u^2$ gives the quadratic\n$$2u^2+u-1=0\\qquad\\Leftrightarrow\\qquad(2u-1)(u+1)=0.$$\nThe only root compatible with $0<\\alpha<\\pi$ is $u=1/2$, hence $\\alpha=60^\\circ$.\n\n(The root $u=-1$ yields a degenerate triangle.) Direct substitution confirms that whenever $\\alpha=60^\\circ$ the three lines are concurrent, independently of the remaining angles of $\\triangle ABC$.",
+      "answer": "60^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same measure of 60 degrees for the angle; the reference explicitly labels it as angle A while the student provides the bare value, which is equivalent in context."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#3",
+      "solution": "Let \\(y=|x-1|\\), so \\(y\\ge 0\\). The equation becomes \\(|2y-3|=5\\).\n\nThus \\(2y-3=5\\) or \\(2y-3=-5\\).\n\n- \\(2y-3=5\\implies 2y=8\\implies y=4\\).\n- \\(2y-3=-5\\implies 2y=-2\\implies y=-1\\) (impossible since \\(y\\ge 0\\)).\n\nHence \\(|x-1|=4\\), so \\(x-1=4\\) or \\(x-1=-4\\), giving \\(x=5\\) or \\(x=-3\\).\n\nVerification: both values satisfy the original equation.",
+      "answer": "x=-3,\\ x=5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two solutions x=-3 and x=5; labeling as x1/x2 vs listing the values does not change the mathematical result."
+      }
+    }
+  ]
+}

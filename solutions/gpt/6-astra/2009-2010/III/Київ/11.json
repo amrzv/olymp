@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "Враховуємо останній доданок саме так, як його надруковано: \\(+(-2)^n\\). Тоді ліва частина дорівнює\n\\[\n-\\sum_{k=0}^{n-1}(-2)^k+(-2)^n\n=-\\frac{1-(-2)^n}{3}+(-2)^n\n=\\frac{4(-2)^n-1}{3}.\n\\]\nПрава частина — сума геометричної прогресії:\n\\[\n\\sum_{k=0}^{2010}4^k=\\frac{4^{2011}-1}{3}.\n\\]\nОтже, задана рівність рівносильна\n\\[\n4(-2)^n=4^{2011},\\qquad (-2)^n=2^{4020}.\n\\]\nЗвідси \\(n\\) парне, а порівняння степенів двійки дає \\(n=4020\\). Це число задовольняє рівність, тому є єдиним розв’язком.\n\nЗауваження: якщо останній доданок мав продовжувати початкове чергування знаків, він повинен бути \\(-(-2)^n\\). Для такої виправленої рівності відповідь була б \\(n=4021\\).",
+      "answer": "\\(n=4020\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student gives n = 4020, but the reference gives n = 4021. These are different values."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "Після зняття кожного шару ребро куба зменшується на 2. Отже, жовті шари мають зовнішні ребра 11, 7, 3, а блакитні — 9, 5, 1 (центральний кубик блакитний).\nКількість кубиків у шарі дорівнює різниці об’ємів відповідних вкладених кубів. Тому жовтих кубиків\n\\[\n(11^3-9^3)+(7^3-5^3)+(3^3-1^3)=602+218+26=846,\n\\]\nа блакитних\n\\[\n(9^3-7^3)+(5^3-3^3)+1=386+98+1=485.\n\\]",
+      "answer": "Жовтих кубиків — \\(846\\); блакитних — \\(485\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 485 blue cubes and 846 yellow cubes; only the order differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "No variable can be zero, since its corresponding equation would give \\(1=0\\). Thus \\(x,y,z>0\\).\n\nRearranging the equations gives\n\\[\nx(x-y)=(xy-1)^2,\\qquad y(y-z)=(yz-1)^2,\\qquad z(z-x)=(zx-1)^2.\n\\]\nThe right-hand sides are nonnegative, so \\(x\\ge y\\ge z\\ge x\\). Hence \\(x=y=z=t>0\\). Substitution yields \\((t^2-1)^2=0\\), so \\(t=1\\).\n\nThe triple \\((1,1,1)\\) satisfies all three equations.",
+      "answer": "\\((x,y,z)=(1,1,1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x, y, and z are all equal to 1."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "Позначимо команди кожного раунду цифрами 0 і 1. Після \\(r\\) раундів кожному програмісту відповідає двійковий рядок довжини \\(r\\), що описує його команди. Усі 2010 рядків повинні бути різними, адже програмісти з однаковими рядками жодного разу не були б у різних командах. Отже, \\(2^r\\ge2010\\). Оскільки \\(2^{10}=1024<2010\\), необхідно щонайменше 11 раундів.\n\nПобудуємо розподіл для 11 раундів. Усі \\(2^{11}=2048\\) двійкових рядків довжини 11 розіб’ємо на 1024 пари взаємно доповняльних рядків (у кожній позиції одного стоїть 0 тоді й лише тоді, коли в іншого стоїть 1). Виберемо будь-які 1005 таких пар і призначимо отримані 2010 різних рядків програмістам.\n\nУ раунді \\(i\\) поділимо програмістів за \\(i\\)-ю цифрою їхніх рядків. Кожна доповняльна пара дає по одному учаснику в кожну команду, тому обидві команди мають по 1005 учасників. Будь-які два рядки відрізняються в деякій позиції, тож відповідні програмісти в цьому раунді будуть у різних командах. Отже, 11 раундів достатньо.",
+      "answer": "11 раундів",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 11 rounds; the punctuation difference does not affect their meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "Let \\(d=mn-1\\). Modulo \\(d\\), we have \\(mn\\equiv1\\) and \\(n^3\\equiv1\\), so\n\\[m^3\\equiv m^3n^3=(mn)^3\\equiv1\\pmod d.\\]\nThus the condition is symmetric in \\(m,n\\), and we may assume \\(m\\ge n>1\\).\n\nSince \\(d\\mid n^3-1\\), we have \\(d\\le n^3-1\\), hence \\(m\\le n^2\\). Moreover,\n\\[d\\mid m(n^3-1)-n^2d=n^2-m.\\]\nBut\n\\[0\\le n^2-m<n^2-1\\le mn-1=d.\\]\nTherefore \\(n^2-m=0\\), giving \\(m=n^2\\). Allowing for interchange of the variables yields precisely the two stated families.\n\nFor \\((m,n)=(t^2,t)\\), the quotient \\((n^3-1)/(mn-1)\\) equals \\(1\\); for \\((m,n)=(t,t^2)\\), it equals \\(t^3+1\\). Hence every listed pair satisfies the condition.",
+      "answer": "\\((m,n)=(t^2,t)\\) or \\((t,t^2)\\), where \\(t\\in\\mathbb N\\), \\(t\\ge2\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the pairs (k, k²) and (k², k) with a natural-number parameter greater than 1, equivalently at least 2. Renaming k to t does not change the result."
+      }
+    }
+  ]
+}

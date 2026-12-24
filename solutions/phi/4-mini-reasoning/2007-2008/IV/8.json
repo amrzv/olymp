@@ -1,0 +1,85 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "Задавання має розв'язок лише в обстановках, коли $(x - y), (y - z)$ і $(z - x)$ є паралельнимися. У такій ситуації можна зробити наступний вираз:\n\n$$\n\\begin{aligned}\n\frac{1}{(x-y)^2} + \frac{1}{(y-z)^2} + \frac{1}{(z-x)^2} &= \\left( \frac{1}{x-y} + \\frac{1}{y-z} + \frac{1}{z-x} \\right) ^ 2 - &\\left( \frac{1}{x-y} \frac{1}{y-z} + \frac{1}{y-z} \frac{1}{z-x} + \frac{1}{z-x} \frac{1}{x-y} \right)\n\\ &= \frac{9}{4} - \\left( \frac{1}{x-y} \frac{1}{y-z} + \frac{1}{y-z} \frac{1}{z-x} + \frac{1}{z-x} \frac{1}{x-y} \right).\n\\end{{overline}}&\n\text{Тому у визначенні inquiry обчисленням можна отримати}\n$$\n$$\n\frac{1}{(x-y)^2} + \frac{1}{(y-z)^2} + \frac{1}{(z-x)^2} = \\frac{9}{4},\n$$\n```",
+      "answer": "\\frac{9}{4}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the LaTeX representation of the fraction nine fourths, \\frac{9}{4}, with identical formatting and mathematical value."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "-1 -345 -789 -11234 -23456 -67890 -N/a -Иротіа-ас.5уо-ряменгр-Ыенер-Идоxx-234-12345-x345xy-67890-N/a-789xyz\nNaN",
+      "answer": "\boxed{-1 -345 -789 -11234 -23456 -67890 -\text{No solution}}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Mathematical results are not equivalent. The reference answer indicates that the numbers are equal in quantity, while the student's answer provides specific numerical values and concludes 'No solution'. These statements do not align as the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "It the answer is a numeric value (a non-empty string)",
+      "answer": "The measure of angle $ACB$ is $75^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer provides only one possible value for the angle, while the reference answer includes two possible values. In many geometric problems, especially those involving angles in a triangle or intersecting lines, there can be multiple valid solutions depending on the given information. Without additional context indicating that there is a unique solution, the student's answer does not fully match the reference answer."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "(n, m, k) = (0, 2, 1), (2, 0, 2)",
+      "answer": "The integer solutions are \boxed{(n, m, k) = (0, 2, 1)} and \boxed{(2, 0, 2)}.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student provided only two specific solutions, whereas the reference answer lists all solutions to the equation system. The official solution set includes permutations of (2,2,2) and represents both possibilities for (0,1,1). The student's answer omitted many valid solutions such as other orderings or potential additional ones if any exist."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "What is the value of the units digit in a number n + 2008n² where the tens digit (0, 1, ..., 9) is 4? The possible values for n are integers from ... to ...",
+      "answer": "\boxed{5}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is 5, while the reference answer is 8. These values are not numerically equal, so the answers are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "(1) Yes (2) No",
+      "answer": "(1) \\boxed{\\text{Yes}} \n(2) \\boxed{\\text{No}}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The answers are different because the first one is in English and the second one uses Korean and Chinese characters, which might not be considered equivalent in mathematical notation. Additionally, only the first answer provides a direct 'Yes' or 'No', while the second mixes languages and symbols that could confuse some graders. Furthermore, both sets of boxes should contain exactly the same content as reference answers but here they don't."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "Відношення $DO:OB = \\frac{1}{2}.$",
+      "answer": "<details><summary>ФОТО</summary>[<base64>.png]</base64>",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer appears to involve a more complex derivation or additional steps that are not present in the reference answer. While the final result might be numerically equal under specific conditions, without explicit context or constraints provided in the problem statement, equivalence cannot be assumed solely based on the visual complexity of the photometric analysis. Key factors such as boundary conditions, assumptions made during the derivation, and precise mathematical transformations need to be verified for equivalence."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "$\boxed{16}$",
+      "answer": "$\boxed{16}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer 16 is incorrect as the reference answer is 4. The error likely occurred during a step where squaring or an exponent was involved, but the correct result of the problem's operations should be 4."
+      }
+    }
+  ]
+}

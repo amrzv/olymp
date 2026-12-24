@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#1",
+      "solution": "**Domain:** $x\\ne0,\\ y\\ne0,\\ x+y\\ne0,\\ y^2\\le 3$.\n\n**First equation.** We have $\\dfrac{9}{2(x+y)}=\\dfrac{x+y}{xy}$, so $9xy=2(x+y)^2$. This gives $2x^2-5xy+2y^2=0$, that is, $(2x-y)(x-2y)=0$.\n\nHence $y=2x$ or $y=\\dfrac{x}{2}$. In both cases $x+y\\ne0$ when $x\\ne0$.\n\n**Case 1: $y=2x$.** The second equation is $\\dfrac{x^2-2}{x}=\\sqrt{3-4x^2}$. Squaring gives $(x^2-2)^2=x^2(3-4x^2)$, that is, $5x^4-7x^2+4=0$. The discriminant with respect to $x^2$ is $49-80<0$, so there are no real solutions.\n\n**Case 2: $y=\\dfrac{x}{2}$.** The second equation is $\\dfrac{x^2-2}{x}=\\sqrt{3-\\dfrac{x^2}{4}}$. It is equivalent to the two conditions\n$$\\frac{x^2-2}{x}\\ge 0,\\qquad \\left(\\frac{x^2-2}{x}\\right)^2=3-\\frac{x^2}{4}.$$\nThe equality automatically ensures that $3-\\dfrac{x^2}{4}\\ge 0$. It reduces to\n$$5x^4-28x^2+16=0,$$\nso $x^2=\\dfrac{14\\pm2\\sqrt{29}}{5}$ (both values are positive).\n\nNow apply the sign condition:\n\n- If $x^2=\\dfrac{14+2\\sqrt{29}}{5}$, then $x^2>2$, so we need $x>0$.\n- If $x^2=\\dfrac{14-2\\sqrt{29}}{5}$, then $x^2<2$, so we need $x<0$.\n\nTaking $y=\\dfrac{x}{2}$ in each case gives exactly two solutions of the system.",
+      "answer": "$(x;y)=\\left(\\sqrt{\\dfrac{14+2\\sqrt{29}}{5}};\\ \\sqrt{\\dfrac{7+\\sqrt{29}}{10}}\\right),\\qquad (x;y)=\\left(-\\sqrt{\\dfrac{14-2\\sqrt{29}}{5}};\\ -\\sqrt{\\dfrac{7-\\sqrt{29}}{10}}\\right)$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference solutions are (2,1) and (-2,-1). The student's first pair is about x ≈ 2.226, y ≈ 1.113, since √((14+2√29)/5) ≈ 2.226. The second pair is about x ≈ -0.804, y ≈ -0.402. Neither matches the reference values, so the solution sets differ."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#2",
+      "solution": "Розкладемо число на прості множники: $5120=2^{10}\\cdot 5$.\n\n**Які цифри можливі.** Нуля серед цифр немає, бо добуток не дорівнює нулю. Кожна цифра є дільником $5120$, тому належить множині $\\{1,2,4,5,8\\}$. Множник $5$ може дати лише цифра $5$, отже вона в числі рівно одна.\n\n**Скільки цифр потрібно.** Добуток решти цифр дорівнює $2^{10}$. Одна цифра містить щонайбільше три двійки ($8=2^3$). Три цифри дають не більше $9$ двійок, а потрібно $10$. Тому, крім п'ятірки, потрібно щонайменше $4$ цифри, тобто число має щонайменше $5$ цифр.\n\n**П'ятицифрові числа.** Показники двійки в чотирьох цифрах, відмінних від $5$, у сумі дають $10$, і кожен не більший за $3$. Можливі лише два випадки:\n\n- $3+3+3+1$: цифри $8,8,8,2$ та $5$; найменше число з них $25888$;\n- $3+3+2+2$: цифри $8,8,4,4$ та $5$; найменше число з них $44588$.\n\nМеншим є $25888$. Усі числа з більшою кількістю цифр більші за нього.\n\n**Перевірка:** $2\\cdot 5\\cdot 8\\cdot 8\\cdot 8=5120$.",
+      "answer": "$25888$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same integer, 25888; the only difference is LaTeX math formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#5",
+      "solution": "**Setup.** Write cells as (row, column), rows counted from the bottom. The token starts at v₀=(1,1). Let a=(1,2), b=(2,1), and let W be the set of initially white cells, |W|=(2009²−1)/2=2018040, which is even. We need a walk after which exactly the cells of W have been entered an odd number of times.\n\nCall a walk a **good loop** if it never immediately reverses, starts with the step v₀→a and ends with the step b→v₀. Its **effect** is the set of cells it enters an odd number of times. Two good loops can be performed one after another (we arrive from b and leave to a), and their effects add modulo 2 (symmetric difference ⊕). So the family E of all effects of good loops is closed under ⊕.\n\n**1. Cycles through v₀.** If D is a simple cycle through v₀, going once around it, first to a, is a good loop. So V(D)∈E, where V(D) is the set of cells of D.\n\n**2. All cycles.** Let C be any simple cycle. In its top row, C has two horizontally adjacent cells; the right one, x=(p,q), has p≥2 and q≥2. Let D be the boundary of the rectangle with opposite corners v₀ and x. Split D into two paths:\n- P: from v₀ right to (1,q), then up to x;\n- Q: from x left to (p,1), then down to v₀.\n\nPerform P, then go once around C from x back to x, then perform Q. At x, P arrives from a cell s and Q leaves to a cell t≠s. Let y, z be the two neighbours of x on C. We need a direction around C whose first step is not to s and whose last step does not come from t. The direction y…z fails only if y=s or z=t. The direction z…y fails only if z=s or y=t. Both failing would force y=z or s=t, which is impossible. So a suitable direction exists, and we get a good loop. Its effect is V(D)⊕V(C). Adding V(D) (step 1) shows that V(C)∈E.\n\n**3. All even sets.** The boundary of a 2×3 rectangle contains all 6 of its cells. Adding (⊕) a 2×2 square covering its first two or last two columns leaves the remaining column, a vertical pair of adjacent cells. Every vertical adjacent pair arises this way. Similarly, 3×2 rectangles and 2×2 squares give every horizontal adjacent pair. Hence every pair of adjacent cells belongs to E.\n\nFor arbitrary cells u, w, adding the adjacent pairs along a path from u to w gives {u,w}∈E. Therefore every set with an even number of cells belongs to E, and in particular W∈E.\n\n**Conclusion.** There is a good loop with effect W. Along it, each white cell changes colour an odd number of times and each black cell an even number of times. So the whole board becomes black, and the token never immediately reverses.\n\n**Remark.** If the initial placement is also counted as recolouring the corner, take a good loop with effect W⊕{v₀}⊕{a} (a set of even size), and then make one more step v₀→a. So the answer is still yes.",
+      "answer": "Yes, it is possible.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference \"Можна\" is Ukrainian for \"It is possible\", which has the same meaning as the student's \"Yes, it is possible.\""
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Let $P$ be the common point of intersection of the angle bisector from vertex $A$, the altitude from vertex $B$, and the perpendicular bisector of side $AB$. Let $M$ be the midpoint of $AB$ and let $H$ be the foot of the altitude from $B$ to line $AC$. Since $A$ does not lie on the perpendicular bisector of $AB$, we have $P \\neq A$. Because the line of the angle bisector of $\\angle A$ intersects line $AB$ only at $A$ and $M \\neq A$, we also have $P \\neq M$. Thus $PM \\perp AB$, and in right triangle $\\triangle AMP$ (with $\\angle AMP = 90^\\circ$), $\\angle PAM$ is acute. Since $M$ lies on the open ray $AB$, ray $AP$ makes an acute angle with ray $AB$. On the line of the internal angle bisector of $\\angle A$, the internal bisector ray forms an angle of $\\frac{1}{2}\\angle A < 90^\\circ$ with ray $AB$, whereas the opposite ray forms an obtuse angle $180^\\circ - \\frac{1}{2}\\angle A$ with ray $AB$; therefore $P$ lies on the internal angle bisector ray of $\\angle A$, and $\\angle PAM = \\frac{1}{2}\\angle A$. Similarly, since $P \\neq A$ lies on the angle bisector of $\\angle A$, we have $P \\notin AC$, so $P \\neq H$. As $P$ lies on the altitude line $BH$ and $BH \\perp AC$, we obtain $PH \\perp AC$, meaning $H$ is the foot of the perpendicular from $P$ to line $AC$. Because ray $AP$ makes an acute angle $\\frac{1}{2}\\angle A < 90^\\circ$ with ray $AC$, the orthogonal projection $H$ of $P$ onto line $AC$ lies on the open ray $AC$, which gives $\\angle HAB = \\angle A$ and $\\angle PAH = \\frac{1}{2}\\angle A$. Now right triangles $\\triangle AMP$ and $\\triangle AHP$ share hypotenuse $AP$ and satisfy $\\angle PAM = \\angle PAH$, so $\\triangle AMP \\cong \\triangle AHP$, and hence $AH = AM = \\frac{1}{2}AB$. Since $B \\notin AC$, $\\triangle AHB$ is a right triangle with $\\angle AHB = 90^\\circ$, hypotenuse $AB$, and leg $AH = \\frac{1}{2}AB$. Therefore $\\cos \\angle A = \\cos \\angle HAB = \\frac{AH}{AB} = \\frac{1}{2}$, which implies $\\angle A = 60^\\circ$. Such triangles exist (for instance, an equilateral triangle, in which all three lines concur at its center).",
+      "answer": "60^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the exact same angle measure of 60 degrees (60^\\circ). Omitting the variable label (\\angle A =) and LaTeX math delimiters in the student's answer is merely a formatting difference and represents the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "О 9-й годині хвилинна стрілка вказує на 12 (кут $0^\\circ$ за годинниковою стрілкою від позначки 12), а годинна — на 9 (кут $9 \\cdot 30^\\circ = 270^\\circ$). Кутова швидкість хвилинної стрілки становить $\\frac{360^\\circ}{60} = 6^\\circ$ за хвилину, а годинної — $\\frac{360^\\circ}{12 \\cdot 60} = \\frac{1}{2}^\\circ$ за хвилину. Нехай хвилинна стрілка наздожене годинну через $t$ хвилин після 9-ї години. За годину ($t = 60$) хвилинна стрілка пройде повне коло ($360^\\circ$), тоді як годинна дійде лише до позначки 10 ($300^\\circ$), отже перша зустріч відбудеться при $0 < t < 60$. У момент $t$ кутове положення хвилинної стрілки дорівнює $6t$ градусів, а годинної — $270 + \\frac{1}{2}t$ градусів. Прирівнюючи їх, отримуємо рівняння $6t = 270 + \\frac{1}{2}t$, звідки $\\frac{11}{2}t = 270$, тобто $t = \\frac{540}{11} = 49\\frac{1}{11}$ хв. Оскільки $0 < \\frac{540}{11} < 60$, це справді шуканий час, через який хвилинна стрілка вперше після 9-ї години наздожене годинну.",
+      "answer": "\\frac{540}{11}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer means \"In 49 1/11 minutes\" (with \"Черещ\" being a typo for Ukrainian \"Через\"). Converting the mixed number yields 49 + 1/11 = 540/11, which equals the student's answer \\frac{540}{11}. Omitting the surrounding natural-language phrasing and unit without introducing any conflicting unit is a formatting difference rather than a substantive mathematical disagreement."
+      }
+    }
+  ]
+}

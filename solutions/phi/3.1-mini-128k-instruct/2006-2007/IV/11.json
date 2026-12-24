@@ -1,0 +1,55 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/11.md#1",
+      "solution": "Решено.",
+      "answer": "(1, -0.5)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer does not match the reference coordinates for the center of symmetry; the correct center is given as (-3, -1)."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#2",
+      "solution": "У випадку $n = 2$, досить з'єднується полігональний (впряжений) multi-gon, тобто досить з'єднує дуга і вільну straight. Для $n > 2$ вдалося з'єднати необезпечений multi-gon зі своїми площинами, але його число точок може вважатися більш ніж $4$, дез’єднуючи дев'ять різних одніх Multi-gons (наприклад, $n=3$ - три углу). Таким чином, в цьому випадку не можна угадати кого досить з'єднує multi-gon, який має спільні точки з намальованим multi-gon.",
+      "answer": "Нічого не може досить з'єднути multi-gon.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference indicates 'first winner', while the student's answer translates to 'not enough can be united multi-gon'. This does not convey the same mathematical result or agreement in meaning with the original text."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#3",
+      "solution": "{\n \"solution\": \"Проте, неможливо знати $P\\left(-\\frac{1}{2}\\right), потому що $P(n)$ застосується для натуральних $n$, а не для ненатурального $n = -\\frac{1}{2}$.\", \n \"final_answer\": \"Неможливо\"\n}",
+      "answer": "$P\\left(-\\frac{1}{2}\\right)$ не можемо знати, потому що функція $P(n)$ застосовується для натуральних $n$ і не для $-\\frac{1}{2}$.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#4",
+      "solution": "f(x) = cx, где c - constante; для x = 1, f(1) = c, а також f(t) = -t, тому f(t) = t + d",
+      "answer": "\\left\\{\\begin{array}{c}f(x) = cx, \\\\ f(t) = t + d\\end{array}\\right.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#6",
+      "solution": "Вариант 1: Використовуючи формулу обчислення геть-методу, кількість додаткових дорігів, необхідно доповнити, щоб дозволити доступ до всі інших міст, можна: \\(669 - 1 = 668\\).",
+      "answer": "668",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is a year and the student's answer is a number. These are not mathematically equivalent."
+      }
+    }
+  ]
+}

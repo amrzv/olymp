@@ -1,0 +1,35 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "Domain: $x\\neq 0$.\n\nFactor the quadratic: $x^2-x-12=(x-4)(x+3)$.\n\nThe first factor is non-negative: $\\left|\\frac{x-5}{x}\\right|\\ge 0$, and it equals $0$ only at $x=5$.\n\nSo the product is $\\le 0$ exactly in two cases:\n\n1) The first factor is zero, i.e. $x=5$. Check: $0\\cdot(25-5-12)=0\\le 0$, so $x=5$ is a solution.\n\n2) The first factor is positive, i.e. $x\\neq 5$, $x\\neq 0$. Then we need $(x-4)(x+3)\\le 0$, which gives $-3\\le x\\le 4$. Removing $x=0$ leaves $[-3;0)\\cup(0;4]$.\n\nAt the endpoints $x=-3$ and $x=4$ the quadratic factor vanishes, so the product is $0$ and both endpoints are included.\n\nCombining the two cases: $x\\in[-3;0)\\cup(0;4]\\cup\\{5\\}$.",
+      "answer": "$x\\in[-3;0)\\cup(0;4]\\cup\\{5\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The two answers are identical: both give the set [-3,0) ∪ (0,4] ∪ {5}."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "By Vieta's formulas, $x_1+x_2=a$ and $x_1x_2=a-1$. The discriminant is $D=a^2-4(a-1)=(a-2)^2\\ge 0$, so the roots are real for every $a$. In fact $x^2-ax+a-1=(x-1)(x-(a-1))$, so the roots are $1$ and $a-1$.\\n\\nThe sum of the squares of the roots is\\n$x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2=a^2-2(a-1)=a^2-2a+2=(a-1)^2+1\\ge 1.$\\n\\nEquality holds only when $a=1$. Then the equation is $x^2-x=0$ with roots $0$ and $1$, and the sum of their squares is $1$. Hence the sum of the squares of the roots is smallest (equal to $1$) when $a=1$.",
+      "answer": "$a=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state a=1; they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "Let N be the number of books, with 0 < N ≤ 5000.\n\n1. Since N gives remainder 1 when divided by 5, 6 and 7, the number N − 1 is divisible by each of them. Hence it is divisible by \\operatorname{lcm}(5,6,7) = 210. So N = 210k + 1 for some integer k ≥ 0.\n\n2. N must also be divisible by 11. Since 210 = 11·19 + 1, we have N ≡ k + 1 (mod 11). So 11 divides k + 1, i.e. k = 11m − 1, which gives N = 2310m − 209.\n\n3. The condition 0 < N ≤ 5000 leaves only m = 1 and m = 2:\n- m = 1 gives N = 2101;\n- m = 2 gives N = 4411;\n- m = 3 already gives 6721 > 5000.\n\nCheck:\n- 2101 = 2100 + 1 with 2100 = 210·10, and 2101 = 11·191.\n- 4411 = 4410 + 1 with 4410 = 210·21, and 4411 = 11·401.\n\nBoth numbers satisfy every condition, so the problem as stated has two answers: the library contains 2101 or 4411 books.",
+      "answer": "2101 or 4411",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer, \"2101 або ж 4411 книжок\", means \"2101 or 4411 books\". The student's answer gives the same two values, 2101 or 4411. Only the unit word and the language differ, so the answers are equivalent."
+      }
+    }
+  ]
+}

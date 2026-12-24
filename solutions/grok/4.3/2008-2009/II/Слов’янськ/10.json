@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#3",
+      "solution": "From the identity (x + y + z)^2 = x^2 + y^2 + z^2 + 2(xy + yz + zx), it follows that xy + yz + zx = 3. Then \\sum (x_i - 1)^2 = x^2 + y^2 + z^2 - 2(x + y + z) + 3 = 3 - 6 + 3 = 0, which implies x = y = z = 1.",
+      "answer": "x = y = z = 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both state that x=y=z=1, which is mathematically identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#4",
+      "solution": "Let \\(D = p^2 - 4q > 0\\) and \\(\\delta = \\sqrt{D} > 0\\). Then\n\\[P(x) = x^2 + px + q, \\quad P(x + \\delta) = (x + \\delta)^2 + p(x + \\delta) + q.\\]\nAdding these gives\n\\[P(x) + P(x + \\delta) = 2x^2 + 2(p + \\delta)x + (2q + D + p\\delta).\\]\nThis is a quadratic equation in \\(x\\) with leading coefficient 2. Its discriminant is\n\\[\\Delta = [2(p + \\delta)]^2 - 8(2q + D + p\\delta) = 4(p^2 + 2p\\delta + \\delta^2) - 16q - 8D - 8p\\delta = 4p^2 + 4D - 16q - 8D = 4(p^2 - 4q - D).\\]\nSubstituting \\(D = p^2 - 4q\\) yields \\(\\Delta = 0\\). Thus the equation is equivalent to \\(2\\bigl(x + \\frac{p + \\delta}{2}\\bigr)^2 = 0\\), which has exactly one real root (of multiplicity two). The leading coefficient is nonzero, so the root is always real and the equation is never identically zero. Therefore the equation always has exactly one real root.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference gives the unique root as the algebraic expression -(p + sqrt(p^2 - 4q))/2; student's answer is the unrelated number 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#5",
+      "solution": "Let the third-column entries (medians) be $m_1 < m_2 < m_3 < m_4 < m_5$. For the $j$ smallest medians, their $2j$ left entries must be chosen from the $m_j-1$ positive integers less than $m_j$, excluding the $j-1$ smaller medians themselves. This yields at most $m_j-j$ candidates, so $m_j-j \\ge 2j$, or $m_j \\ge 3j$. Thus $m_1 \\ge 3$, $m_2 \\ge 6$, $m_3 \\ge 9$, $m_4 \\ge 12$, $m_5 \\ge 15$, implying any admissible sum is at least $45$. The set $S = \\{3,6,9,12,15\\}$ attains sum $45$. The complementary set $L = \\{1,2,4,5,7,8,10,11,13,14\\}$ supplies exactly the ten left entries, which can be assigned as follows: $(1,2)$ to $3$, $(4,5)$ to $6$, $(7,8)$ to $9$, $(10,11)$ to $12$, $(13,14)$ to $15$. The remaining numbers $\\{16,\\dots,25\\}$ serve as right entries (all larger than every element of $S$). Each row is strictly increasing and all entries $1$ through $25$ are used exactly once. Hence the minimal sum is $45$.",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: 45."
+      }
+    }
+  ]
+}

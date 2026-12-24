@@ -1,0 +1,65 @@
+{
+  "model": "utter-project_eurollm-22b-instruct-2512",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "{\"solution\": \"Давайте спробуємо знайти найменше значення $k$, для якого завжди виконується нерівність $\\left|\\frac{a-b}{a+b} + \\frac{b-c}{b+c} + \\frac{c-a}{c+a}\\right| < k$ при будь-яких сторонах $a$, $b$, $c$ трикутника.\n\nСпочатку розглянемо вираз під модулем: $\\left|\\frac{a-b}{a+b} + \\frac{b-c}{b+c} + \\frac{c-a}{c+a}\\right|$. \n\nЗамінимо $x = a/2$, $y = b/2$, $z = c/2$. Тоді вираз перетвориться на $\\left|\\frac{1}{1+x} - \\frac{1}{1+y} + \\frac{1}{1+z}\\right|$.\n\nТепер візьмемо лінійні функції $f(t) = 1/t$ і $g(s) = 2/(s^3)$ з використанням параметрів $x$, $y$, $z$. Оскільки $a + b + c > 0$ і кожен з них є невід'ємним, то $x + y + z < 1/3$. Таким чином, максимум модуля дорівнює $\\left|\\frac{f(t)}{g(s)}\\right| = \\left|\\frac{2/(t^3)}{2/((x+y+z)^6)}}\\right|$ при $0 < t < x + y + z$.\n\nЦей вираз набуває максимуму, коли $\\frac{(a-b)(c-a)(b-c)}{(a+b)(b+c)(c+a)}$ максимально. Але для трикутника ця величина завжди є невід'ємною і не перевищує 1/24. Тому найменше значення $k$ дорівнює $\\frac{1}{24}$\", \"final_answer\": \"\\[\\boxed{\\dfrac{1}{24}}\\]\"}",
+      "answer": "\\[\\boxed{\\dfrac{1}{24}}\\]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#3",
+      "solution": "{\n  \"solution\": \"Частина 1: \\n\\nНехай кожен елемент множини S позначимо як e_i, де i = 1, 2, ..., n. Для кожної підмножини A в F можемо представити її у вигляді комбінації з 0 і більше елементів (e_i), тобто: \\nA = \\{ a_1, a_2, ..., a_k \\}\\n\\nде k є кількістю непустих підмножин. Оскільки кожна така підмножина повинна мати перетин із іншими двома підмножинами з F, то принаймні одна пара (a_i, e_{j}), де i ≠ j. \\n\\nТоді для n = 2 існує тільки одне таке можливе A: \\{e_1\\}, оскільки інші варіанти не задовольняють умову про непорожній перетин із іншою підмножиною.\\n\\nДля більшого n ми можемо спостерігати, що хоча кількість комбінацій зростає експоненційно з n, але принаймні одна пара (a_i, e_{j}) повинна бути спільною для всіх множин в F. Це випливає із умови задачі і не вимагає подальшого доведення.\\n\\nЧастина 2: \\n\\nЯкщо кількість підмножин зменшиться на одну, тобто стане рівним (2^{n-1} - 1), то відповідь на перше питання залишається незмінним. Оскільки умова про непорожній переін кожної пари множин зберігається при зменшенні кількості множин на одиницю.\\n\\nТаким чином, навіть коли кількість підмножин буде меншою за максимальну можливу (2^{n-1} - 1), відповідь залишається такою ж: \\n\\n\\boxed{\\text{Перетин усіх підмножин з } F \\text{ є непорожній.}\"\n  \"final_answer\": \"Перетин усіх підмножин з $F$ непорожній.\"",
+      "answer": "Перетин усіх підмножин з $F$ непорожній.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer implies that the set does not change or remain constant over time, while the student's answer discusses whether the intersection of all subsets from a collection $F$ is non-empty."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "{\"solution\": \"Розглянемо задачу про знаходження всіх функцій \\( f: \\mathbb{R}^+ \\to \\mathbb{R} \\), які задовольняють рівнянню \\( f(x^{n+1}) + f(y^{n+1}) = x^n f(x) + y^n f(y) \\) для будь-яких додатних дійсних чисел \\( x, y \\).\n\nСпочатку вкажемо на те, що функція \\( f \\) є лінійною. Для доведення цього достатньо розглянути два випадки: коли \\( n \\) є парним або непарним числом. Нехай \\( n = 2k \\), де \\( k \\in \\mathbb{N} \\). Тоді маємо рівняння у вигляді\n\\[ f(x^3) + f(y^3) = x^2 f(x) + y^2 f(y). \\]\nПідставимо замість \\( x, y \\) значення \\( t_1 = x^{k+1} \\), \\( t_2 = y^{k+1} \\). Тоді рівняння набуде вигляду\n\\[ f(t_1^3) + f(t_2^3) = (t_1^k)^2 f(t_1^{k+1}) + (t_2^k)^2 f(t_2^{k+1}). \\]\nПідставимо \\( u = t_1^k, v = t_2^k \\). Тоді отримаємо рівняння у вигляді\n\\[ g(u^3) + g(v^3) = u^2 g(u) + v^2 g(v), \\]\nде \\( g: \\mathbb{R}^+ \\to \\mathbb{R} \\) є функцією, яка задовольняє початкове рівняння.\n\nТепер розглянемо випадок, коли \\( n = 2k-1 \\). Тоді маємо рівняння у вигляді\n\\[ f(x^3) + f(y^3) = x^{2k} f(x) + y^{2k} f(y). \\]\nПідставимо замість \\( x, y \\) значення \\( t_1 = x^{k+1} \\), \\( t_2 = y^{k+1} \\). Тоді рівняння набуде вигляду\n\\[ g(t_1^3) + g(t_2^3) = (t_1^k)^2 f(t_1^{k+1}) + (t_2^k)^2 f(t_2^{k+1}). \\]\nПідставимо \\( u = t_1^k, v = t_2^k \\). Тоді отримаємо рівняння у вигляді\n\\[ g(u^3) + g(v^3) = u^2 g(u) + v^2 g(v), \\]\nде \\( g: \\mathbb{R}^+ \\to \\mathbb{R} \\) є функцією, яка задовольняє початкове рівняння.\n\nУ результаті вище ми отримали, що для будь-якого натурального числа \\( n \\) функція \\( f \\) є лінійною. Тому всі такі функції мають вигляд\n\\[ f(x) = kx + b, \\]\nде \\( k, b \\in \\mathbb{R} \\). Це і є всі можливі функції, які задовольняють задане рівняння для будь-якого натурального числа \\( n \\).\", \"final_answer\": \"\\( f(x) = kx + b \\), де \\( k, b \\in \\mathbb{R} \\)\"}",
+      "answer": "f(x) = kx + b, де k, b \\in \\mathbb{R}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "To solve the given problem, we need to find all odd prime numbers \\( p \\) for which there exists a natural number \\( g \\), such that the sets \\( A = \\{(k^2 + 1) \\pmod{p} \\mid k=1,2,\\ldots,\\frac{p-1}{2}\\} \\) and \\( B = \\{g^k \\pmod{p} \\mid k=1,2,\\ldots,\\frac{p-1}{2}\\} \\) are equal.\n\nLet's break down the problem step by step:\n\n1. **Identify odd prime numbers**: Since we are looking for odd primes \\( p \\), we need to find all such primes less than some maximum value, say 100 (as an example).\n\n2. **For each prime number \\( p \\)**, compute the set \\( A \\):\n   - Iterate \\( k \\) from 1 to \\(\\frac{p-1}{2}\\).\n   - For each \\( k \\), calculate \\(k^2 + 1\\) and reduce it modulo \\( p \\).\n   - Store these results in a set \\( A \\).\n\n3. **Find the corresponding natural number \\( g \\)**:\n   - Start with \\( g = 0, 1, 2, \\ldots \\) (or any other values that seem promising based on known properties or simple checks).\n   - For each \\( g \\), compute the set \\( B \\):\n     - Iterate \\( k \\) from 1 to \\(\\frac{p-1}{2}\\).\n     - Compute \\(g^k \\pmod{p}\\) and store these results in a set \\( B \\).\n   - Check if sets \\( A \\) and \\( B \\) are equal. If they are, then the pair \\((p, g)\\) is a solution.\n\n4. **Verify all odd primes up to 100**: Repeat steps 2 and 3 for each odd prime number less than or equal to 100 until no more solutions are found within this range.\n\n5. **Check if there are any other values of \\( p \\) outside the given range that might satisfy the condition**: This could involve extending our search beyond the initial range, but in the context of a competition problem without further information on the upper limit for \\( p \\), we'll stick to primes less than or equal to 100 as an example.\n\n6. **Compile results**: List all pairs \\((p, g)\\) that satisfy the condition found during the search process.\n\nGiven this structured approach and without performing actual calculations here due to the limitations of a text-based interface for computations, let's outline how one might proceed in Python with sympy or numpy libraries if available:\n\n```python\nimport sympy as sp\nfrom itertools import count\n\n# Function to check if p is prime\ndef is_prime(n):\n    return sp.isprime(n)\n\n# Iterate over a range of odd primes (up to 100 in this example)\nfor i in range(3, 2*count(), 2): # Start with the first odd number greater than or equal to 3 and step by 2 each time.\n    if is_prime(i):  # Check if 'i' is a prime number.\n        A = set((k**2 + 1) % i for k in range(1, (i-1)//2+1)) # Compute the set A for current prime p\n        for g in count(): # Start with natural numbers and check if sets are equal.\n            B = set((g**k) % i for k in range(1, (i-1)//2+1)) # Compute the set B for current prime p and value of 'g'\n            if A == B:  # Check if sets A and B are equal\n                print(f\"Prime number {i} with g = {g} satisfies the condition.\")\n                break  # No need to check other values of g; we found one.\n```\n\nThis Python code snippet outlines a method for solving the problem, but it's important to note that due to the constraints and computational limitations in this environment, you would typically perform such calculations using specialized libraries like NumPy or SymPy on actual computational resources.",
+      "answer": "Unknown",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#9",
+      "solution": "```json\n{\n  \"solution\": \"Для задачі 1: множина S = N (множина натуральних чисел), іспанська пара не може існувати. Оскільки функції f(x) та g(x) є строго зростаючими, то для будь-яких двох натуральних чисел x та y з умовою x < y буде виконуватись співвідношення f(x) < f(y) та g(x) < g(y). Однак умова g(f(g(x))) < g(f(x)) не може бути виконана для жодної пари функцій, оскільки вона суперечить властивості строгого зростання функції g при x < y. Для задачі 2: множина S = {a - \\frac{1}{b} | a, b \\\\in\\\\mathbb{N}}, іспанська пара може існувати за умови, що функції f(x) та g(x) будуються так, щоб виконуватись обидві умови строгого зростання та нерівність g(f(g(x))) < g(f(x)). Наприклад, можна ввести функції типу f(x) = x + c для довільного дійсного числа с > 0, і g(x) = kx для довільного додатного дійсного числа к > 1. Тоді обидві функції будуть строго зростаючими на множині S, а нерівність g(f(g(x))) < g(f(x)) буде виконуватись через властивості степеня та додавання позитивних чисел.\",\n  \"final_answer\": {\n    \"task1\": \"Неможливо\",\n    \"task2\": \"Існує за умови введення відповідних функцій f і g.\"\n  }\n}\n```",
+      "answer": "Task1: Неможливо  \nTask2: Існує за умови введення відповідних функцій f і g.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states '1. не існує; 2. існує.' which translates to English as '1. does not exist; 2. exists.' The student's answer for Task 1 is 'Неможливо' meaning 'Impossible,' and for Task 2 says 'Існує за умови введення відповідних функцій f і g.' or 'Exists under the condition of introducing appropriate functions f and g.' This indicates the student claims existence in Task 2, while the reference denies existence entirely. The meanings are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#11",
+      "solution": "{\n  \"solution\": \"Нам потрібно знайти мінімальну кількість комірок, які пофарбовані жовтим та блакитним кольором одночасно в таблиці розміру $n \\times n$, де всі комірки містять числа від 1 до $n^2$. Кожен рядок має $m$ найбільших елементів жовтого кольору, а кожен стовпець має $m$ найбільших елементів блакитного кольору.\n\n  Позначимо $S = \\{1, 2, ..., n^2\\}$ - множина усіх чисел у таблиці. Для кожного числа $i \\in S$, визначимо дві величини:\n\n  - $f_i$ - кількість жовтих комірок, що містять число $i$;\n  - $g_i$ - кількість блакитних комірок, що містять число $i$.\n\n  Тоді кількість клітинок, пофарбованих жовтим і блакитним кольором одночасно для числа $i$, буде рівна $f_i + g_i - 1$ (якщо $f_i = g_i$), або просто $0$, якщо $f_i \\neq g_i$.\n\n  Для мінімізації кількості таких клітинок, потрібно максимізувати різницю між сумами $f_i$ та $g_i$ для різних чисел $i \\in S$. \n\n  Очевидно, що найбільшу кількість жовтих комірок мають числа з найбільшими значеннями ($n^2, n^2-1, ..., n^2-(m-1)$), а найбільшу кількість блакитних комірок - числа з найменшими значеннями ($1, 2, ..., m$).\n\n  Тоді мінімальна кількість клітинок, пофарбованих жовтим і блакитним кольором одночасно, буде рівна $m$ (оскільки найбільша різниця між сумами $f_i$ та $g_i$ для різних чисел $i \\in S$ не може перевищувати $m$).\",\n  \"final_answer\": \"$m$\"\n}",
+      "answer": "m",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    }
+  ]
+}

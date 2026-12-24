@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/9.md#1",
+      "solution": "Окружність має центр (0, 4) і радіус 1. Для кожної точки кола y = 4 + u, де u = y − 4 ∈ [−1, 1], і тому y ∈ [3, 5], отже |y| = y. Також x² = 1 − u², тож |x| = √(1 − u²). Тоді вираз дорівнює f(u) = √(1 − u²) + 4 + u, u ∈ [−1, 1].\n\nДослідимо g(u) = u + √(1 − u²). Підстановка u = sin φ, φ ∈ [−π/2, π/2], дає g = sin φ + cos φ = √2·sin(φ + π/4). Оскільки φ + π/4 ∈ [−π/4, 3π/4], функція sin(φ + π/4) набуває максимуму 1 при φ + π/4 = π/2, тобто φ = π/4, і мінімуму на цьому відрізку при кінці φ + π/4 = −π/4, тобто φ = −π/2, де значення −√2/2. Порівняємо крайні значення: при φ = −π/2 (u = −1) маємо g = −1, а при φ = π/2 (u = 1) маємо g = 1. Мінімум відрізка sin на [−π/4, 3π/4] дорівнює −√2/2, що відповідає значенню g = −1, оскільки √2·(−√2/2) = −1; саме це досягається при u = −1 (точка (0, 3)).\n\nОтже max g = √2 (при u = 1/√2, тобто x = ±1/√2, y = 4 + 1/√2) і min g = −1 (при u = −1, тобто x = 0, y = 3).\n\nДля f(u) = g(u) + 4: найбільше значення 4 + √2, найменше значення 4 − 1 = 3.\n\nПеревірка: у точці (0, 3) маємо |0| + |3| = 3. У точці (1/√2, 4 + 1/√2) маємо 1/√2 + 4 + 1/√2 = 4 + √2.",
+      "answer": "Найменше значення: 3 (у точці (0, 3)); найбільше значення: 4 + √2 (у точках (±1/√2, 4 + 1/√2)).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's minimum value 3 and maximum value 4 + √2 match the reference exactly; the additional points of attainment are consistent with these values and do not contradict them, and the language difference (Ukrainian vs English) is irrelevant."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#2",
+      "solution": "Let x=a^2, y=b^2, z=c^2 and S=x+y+z. The rule becomes x_1=2(y+z)-x=2S-3x, and similarly y_1=2S-3y, z_1=2S-3z. So the squared triple transforms linearly by M=2J-3I, where J is the all-ones matrix. The step is symmetric in the three entries, so the unordered triple evolves deterministically. The sum of the new squares is 3S, so after n steps the sum is 50·3^n, since S=9+19+22=50 initially. Since M^2=4J^2-12J+9I=9I (because J^2=3J), the squared triples are: after 2k steps 9^k{9,19,22}, and after 2k+1 steps 9^k{73,43,34}. Indeed (9,19,22)→(73,43,34)→(81,171,198)=9(9,19,22). For part 1, the target squared sum is 3^{2007}·12 = 50·3^n for some n would require 12/50=6/25 to be a power of 3, which is impossible, so the target is unreachable. For part 2, the target squared sum is 3^{2008}·50, which forces n=2008. Then the reachable triple is 3^{2008}{9,19,22}, which is not equal to 3^{2008}{4,13,33}, so the target is unreachable. Both targets are therefore unattainable.",
+      "answer": "1: ні; 2: ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says 'In both parts, it is not possible' (В обох пунктах не можна), and the student answers 'no' for both items 1 and 2 ('ні; ні'). Both convey that the answer is negative for both parts, so they are equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#5",
+      "solution": "Розкладемо многочлен. Оскільки (n+3)^3 = n^3 + 9n^2 + 27n + 27, маємо n^3 + 9n^2 + 27n = (n+3)^3 - 27. Тоді число N = n^3 + 2009n^2 + 27n = (n+3)^3 - 27 + 2000n^2. Позначимо m = n+3. Тоді N ≡ m^3 - 27 (mod 1000), бо 2000n^2 ділиться на 1000. Умова, що N закінчується на цифру 3, означає N ≡ 3 (mod 10), тобто m^3 - 27 ≡ 3 (mod 10), звідки m^3 ≡ 30 ≡ 0 (mod 10). Отже 10 | m^3, тобто 2 | m і 5 | m, а отже 10 | m. Тоді 1000 | m^3, і N ≡ -27 (mod 1000), тобто N ≡ 973 (mod 1000). Остання тричисельна частина числа дорівнює 973: цифра сотень 9, цифра десятків 7, цифра одиниць 3. Перевірка: при n = 7 маємо N = 343 + 98441 + 189 = 98973, що закінчується на 973, і умова виконується.",
+      "answer": "Цифра сотень: 9; цифра десятків: 7",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 97, a number, while the student gives digit descriptions: hundreds digit 9 and tens digit 7. Interpreted as the two-digit number 97 with hundreds digit 0 (or as a single number), the student's answer identifies the tens digit 7 and a 'hundreds digit 9' which is inconsistent with the number 97 having no hundreds digit; the student's answer does not state the value 97 and is therefore not equivalent to the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#6",
+      "solution": "Нехай a, b — натуральні числа, записані на дошці. Розглянемо (a−b)/(a+b). Якщо a=b, отримуємо 0, що не є натуральним числом. Якщо a>b, то 0<(a−b)/(a+b)<1, отже число не є натуральним. Якщо a<b, то число від'ємне. Отже, жодне число вигляду (a−b)/(a+b) для натуральних a, b не є натуральним, і дошка ніколи не поповнюється. Тоді на дошці завжди є лише початкові n чисел, а їх скінченна кількість не може покрити всю множину натуральних чисел. Таким чином, за умовою задачі мінімального n не існує. Ймовірно, у задачі мався на увазі інший вираз (наприклад, (a+b)/(a−b)), і тоді відповідь треба шукати для нього окремо.",
+      "answer": "Жодного такого n не існує: за даним правилом нових натуральних чисел дописати неможливо, тому отримати всі натуральні числа не вдається ні за яким n.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer gives specific values of n, namely {1,2} or {1,3}, while the student claims no such n exists. These are contradictory final answers, so they are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#8",
+      "solution": "Interpretation: each square is a 4x4 array of colours (red/blue). For any two different squares A and B, column k of A must differ from column k of B for every k=1,2,3,4, and row k of A must differ from row k of B for every k=1,2,3,4.\n\nUpper bound: Each column of a square is a sequence of 4 cells, each red or blue, so there are 2^4=16 possible columns. For a fixed index k (say k=1), the first columns of all squares must be pairwise different, since any two squares must differ in their first columns. Hence there are at most 16 squares.\n\nConstruction with 16 squares: identify the row and column labels 1,2,3,4 with the four elements of the group Z_2^2 = {00,01,10,11}, where the operation is bitwise XOR (written \\oplus). For each vector x=(x_{00},x_{01},x_{10},x_{11}) in {R,B}^4, colour the cell in row i and column j with colour x_{i\\oplus j}. This gives 16 squares, one for each x.\n\nVerification: Fix a column index j. The j-th column of the square S_x is the sequence (x_{i\\oplus j})_i, and as i runs over Z_2^2 so does i\\oplus j, so this column contains each value x_t exactly once in a fixed order. If the j-th columns of S_x and S_y coincide, then x_{i\\oplus j}=y_{i\\oplus j} for all i, so x_t=y_t for all t, i.e. x=y. Hence for x≠y the j-th columns differ for every j. The same argument applies to rows: the i-th row of S_x is (x_{i\\oplus j})_j, which determines x when equal to the corresponding row of S_y. So any two different squares differ in all four columns (in the matching positions) and in all four rows (in the matching positions).\n\nTherefore the maximum number of squares is 16.",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the number 16, so they are mathematically identical."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#1",
+      "solution": "A product of digits is prime only if the digits are 1, 1 and a prime p in {2,3,5,7}. So the number is a permutation of {1,1,p}, i.e. 11p, 1p1 or p11. We check the candidates from the largest p down.\n\np=7: 711=9·79, 171=9·19 and 117=9·13 are all composite.\n\np=5: 511=7·73 is composite, so it fails. The next largest candidate is 151, which is prime, and it is a palindrome.\n\np=3: 311 is prime (not divisible by 2,3,5,7,11,13,17, and 19²>311). Its reverse 113 is also prime, and the digit product is 3, which is prime.\n\nSince 311 is larger than 151 and every candidate with p=5 or p=7 that exceeds 311 fails, the largest valid number is 311.",
+      "answer": "311",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 311, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#3",
+      "solution": "Число дає ту саму остачу при діленні на 9, що й сума його цифр. Запис одержаного числа складається з усіх цифр квадратів 1², 2², …, 2009². Тому воно має ту саму остачу при діленні на 9, що й сума цих цифр. Остача суми цифр кожного квадрата збігається з остачею самого квадрата. Отже, одержане число N ≡ 1²+2²+…+2009² (mod 9), незалежно від порядку запису.\n\nОбчислимо суму: 1²+…+2009² = 2009·2010·4019/6 = 2009·335·4019. Остачі при діленні на 9: 2009 ≡ 2 (сума цифр 11), 335 ≡ 2 (сума цифр 11), 4019 ≡ 5 (сума цифр 14). Добуток 2·2·5 = 20 ≡ 2 (mod 9). Отже N ≡ 2 (mod 9).\n\nКвадрати цілих чисел при діленні на 9 дають остачі лише 0, 1, 4, 7 (перевіряється для n = 0,…,8: 0,1,4,0,7,7,0,4,1). Остачі 2 серед них немає, тому N не може бути квадратом цілого числа.",
+      "answer": "Ні, не може.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer \"Не може\" means \"It cannot\". The student's \"Ні, не може\" means \"No, it cannot\". Both give the same negative answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#4",
+      "solution": "The second player wins by central symmetry. The centre of the 7×7 square is the centre of the middle unit cell, so no unit segment is mapped to itself. Hence every segment e has a distinct mirror image e'.\n\nStrategy: the second player answers each move e of the first player with the move e'. Call a cell \"3-sided\" if exactly three of its sides are coloured.\n\n1. Legality. Before the first player's move the coloured set is centrally symmetric, because it is empty at the start and each pair of moves keeps it symmetric. If e was uncoloured, then e' was also uncoloured, and e' ≠ e. So the reply is always possible.\n\n2. If the first player's move e creates a 3-sided cell, the second player completes that cell and wins immediately. If e completes a cell, the first player has won, but that cannot happen under this strategy; see step 3. So assume that after e there is no 3-sided cell.\n\n3. The reply e' never creates a 3-sided cell. Suppose that after e' some cell D has exactly three coloured sides, so that e' is a side of D and D had two coloured sides before e'.\n   - Case D contains e but D is not the central cell. Then D contains e and e' only if D coincides with its mirror image, which forces D to be the central cell. So in this case D contains e' but not e, and D has the same coloured sides before e' as before e.\n   - Let D* be the mirror image of D. D* contains e. Before e, the position was symmetric, so D* had the mirror image of D's two other coloured sides, which is 2 coloured sides. After e, D* has 3 coloured sides. This contradicts the assumption that e created no 3-sided cell.\n   - Central cell. Its sides are swapped in pairs by the symmetry, so before e it had an even number of coloured sides: 0, 2 or 4. It cannot have 4. If it had 0, then after e and e' it has 2. If it had 2, then e makes it 3-sided, and the second player wins at once by completing it.\n\n4. Conclusion. The number of segments is finite, and the second player always has a legal reply. The first player can never complete a cell, since doing so requires an earlier 3-sided cell, and the second player never leaves one. Therefore the first player eventually has to create a 3-sided cell, or the second player completes a cell first. In either case the second player is the first to complete a cell.\n\nSo the second player wins.",
+      "answer": "Wins the second player.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference \"Той, хто ходить другим\" means \"The one who moves second\" (wins). The student's \"Wins the second player\" says the second player wins. These are the same."
+      }
+    }
+  ]
+}

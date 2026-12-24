@@ -1,0 +1,45 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "Знайдемо перше число, обчисливши $15\\%$ від $240$: $240 \\cdot \\frac{15}{100} = 240 \\cdot \\frac{3}{20} = 12 \\cdot 3 = 36$. Нехай друге число дорівнює $x$. За умовою $75\\%$ від $x$ дорівнює $27$, тому $\\frac{75}{100}x = 27$, звідки $\\frac{3}{4}x = 27$ і $x = 27 \\cdot \\frac{4}{3} = 36$. Оскільки $36 = 36$, ці два числа рівні.",
+      "answer": "Вони рівні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state in Ukrainian that the compared quantities are equal: the reference means 'Both numbers are equal' and the student's answer means 'They are equal', which convey the same mathematical conclusion."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "Let $x$ be the total number of pages in the book, $R_1$ be the number of pages remaining after the first day, and $R_2$ be the number of pages remaining after the second day. Working backwards from the third day: on the third day, the student read $0.75 R_2$ pages and the last $30$ pages to finish the book, so $0.75 R_2 + 30 = R_2$, which gives $0.25 R_2 = 30$ and hence $R_2 = \\frac{30}{0.25} = 120$. On the second day, the student read $0.3 R_1 + 20$ pages from the remainder $R_1$, leaving $R_2 = 120$ pages, so $R_1 - (0.3 R_1 + 20) = 120$, which gives $0.7 R_1 = 140$ and hence $R_1 = \\frac{140}{0.7} = 200$. On the first day, the student read $0.2 x + 16$ pages from the entire book, leaving $R_1 = 200$ pages, so $x - (0.2 x + 16) = 200$, which gives $0.8 x = 216$ and hence $x = \\frac{216}{0.8} = 270$. Verification: on day 1, $0.2(270) + 16 = 70$ pages are read ($200$ remain); on day 2, $0.3(200) + 20 = 80$ pages are read ($120$ remain); on day 3, $0.75(120) + 30 = 120$ pages are read ($0$ remain). Thus, there are $270$ pages in the book.",
+      "answer": "270",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer '270 сторінок.' translates from Ukrainian as '270 pages', where 'pages' is merely the counted object label rather than a dimensional unit with a different scale. The student's answer '270' provides the exact same numerical result, so the two answers are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "Convert the total distance to centimeters: $143\\text{ m} = 14300\\text{ cm}$. The boy's step is $65\\text{ cm}$, so he takes $14300 / 65 = 220$ steps, landing at positions $65m\\text{ cm}$ for $m = 1, 2, \\dots, 220$ (the starting line $0\\text{ cm}$ is before any step is taken). Let the girl's step length be $b > 0\\text{ cm}$. For steps to coincide after the start, the ratio $b/65$ must be rational; write $b/65 = p/q$ in lowest terms with positive integers $p, q$ and $\\gcd(p, q) = 1$. Then the boy's $m$-th step coincides with the girl's $n$-th step precisely when $65m = bn$, i.e., $qm = pn$, which holds if and only if $m = pt$ and $n = qt$ for a positive integer $t$. Thus the coincidences along $(0, 14300]$ occur at distances $65pt\\text{ cm}$ for $t = 1, 2, \\dots, \\lfloor 220/p \\rfloor$. Since their steps coincided $20$ times, we need $\\lfloor 220/p \\rfloor = 20$. Because $220/10 = 22$, $220/11 = 20$, and $\\lfloor 220/12 \\rfloor = 18$, and $\\lfloor 220/p \\rfloor$ is non-increasing in $p$, the unique positive integer solution is $p = 11$ (note also that neither counting both endpoints $[0, 14300]$ nor excluding both endpoints $(0, 14300)$ yields any solution, since $\\lfloor 220/p \\rfloor + 1 = 20$ and $\\lceil 220/p \\rceil - 1 = 20$ have no positive integer solutions). Hence the distance between consecutive coincidences is $L = 65 \\cdot 11 = 715\\text{ cm}$, and $b = 715/q\\text{ cm}$ with $\\gcd(11, q) = 1$. Assuming the girl's step length is an integer number of centimeters, we have $\\operatorname{lcm}(65, b) = 715$. From the prime factorizations $65 = 5 \\cdot 13$ and $715 = 5 \\cdot 11 \\cdot 13$, $b$ must be a multiple of $11$ dividing $715$, yielding $b \\in \\{11, 55, 143, 715\\}\\text{ cm}$. Among these values, only $b = 55\\text{ cm}$ is a realistic length for a girl's step (since $11\\text{ cm}$ is far too small, while $143\\text{ cm}$ and $715\\text{ cm}$ are far too large). Verification: with $b = 55\\text{ cm}$, the girl takes $14300 / 55 = 260$ steps, $\\operatorname{lcm}(65, 55) = 715\\text{ cm}$, and their steps coincide at $715, 1430, \\dots, 14300\\text{ cm}$, which is exactly $20$ times.",
+      "answer": "55 см",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer specifies two possible values (11 cm or 55 cm), whereas the student's answer only gives one of them (55 cm), omitting 11 cm."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "Припустимо, що нумерація сторінок починається з $1$. Порахуємо кількість цифр, необхідних для нумерації сторінок залежно від кількості цифр у номері: для одноцифрових номерів (сторінки з $1$ по $9$) потрібно $9 \\cdot 1 = 9$ цифр; для двоцифрових номерів (сторінки з $10$ по $99$, усього $90$ сторінок) потрібно $90 \\cdot 2 = 180$ цифр; для трицифрових номерів (сторінки зі $100$ по $999$, усього $900$ сторінок) потрібно $900 \\cdot 3 = 2700$ цифр. Отже, для нумерації перших $999$ сторінок використано $9 + 180 + 2700 = 2889$ цифр. Оскільки $2889 < 3389$, у роботі є сторінки з чотирицифровими номерами, на які припадає $3389 - 2889 = 500$ цифр. Оскільки для всіх чотирицифрових номерів (з $1000$ по $9999$) знадобилося б $9000 \\cdot 4 = 36000 > 500$ цифр, усі решта сторінок мають чотирицифрові номери. Їхня кількість дорівнює $500 / 4 = 125$. Таким чином, загальна кількість сторінок у науковій роботі становить $999 + 125 = 1124$.",
+      "answer": "1124",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same numerical value, 1124. The word 'сторінок' ('pages') in the reference answer merely names the counted object from the problem context rather than introducing a substantive mathematical difference, so the answers are equivalent."
+      }
+    }
+  ]
+}

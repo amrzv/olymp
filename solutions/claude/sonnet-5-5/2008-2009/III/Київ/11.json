@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "Let a=2008, b=2009. Let A=\\sqrt{a+\\sqrt b}+\\sqrt{b+\\sqrt a} and B=\\sqrt{a+\\sqrt a}+\\sqrt{b+\\sqrt b}. Then A-B=(\\sqrt{a+\\sqrt b}-\\sqrt{a+\\sqrt a})-(\\sqrt{b+\\sqrt b}-\\sqrt{b+\\sqrt a}). Rationalizing each difference gives A-B=(\\sqrt b-\\sqrt a)\\left[\\frac{1}{\\sqrt{a+\\sqrt b}+\\sqrt{a+\\sqrt a}}-\\frac{1}{\\sqrt{b+\\sqrt b}+\\sqrt{b+\\sqrt a}}\\right]. Since a<b, we have \\sqrt{a+\\sqrt b}<\\sqrt{b+\\sqrt b} and \\sqrt{a+\\sqrt a}<\\sqrt{b+\\sqrt a}. So the first denominator is smaller than the second, the bracket is positive, and \\sqrt b-\\sqrt a>0. Hence A-B>0, i.e. A>B.",
+      "answer": "\\sqrt{2008+\\sqrt{2009}}+\\sqrt{2009+\\sqrt{2008}} > \\sqrt{2008+\\sqrt{2008}}+\\sqrt{2009+\\sqrt{2009}}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's inequality says the first sum, \\sqrt{2008+\\sqrt{2009}}+\\sqrt{2009+\\sqrt{2008}}, is greater than the second. This agrees with the reference 'the first number is greater'. The problem statement is not given, so I assumed the two numbers are the sums in the order the student wrote them. Checking that order: with g(a,b)=\\sqrt{a+\\sqrt b}, the difference of the sums is [g(2008,2009)-g(2008,2008)] - [g(2009,2009)-g(2009,2008)]. The partial derivative of g in b decreases as a grows, so this difference is positive and the first sum is indeed larger."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "Use the product-to-sum formula: f(x) = (1/2)[sin(ax) + sin(bx)], where a = n + 2009/n^2 and b = 2009/n^2 − n.\n\nSince n > 0, we have a > 0 and a ≠ ±b. Also b ≠ 0, because n^3 = 2009 = 7^2·41 has no natural solution. So the numbers ±a, ±b are four distinct nonzero frequencies.\n\nNecessity: write f in terms of the exponentials e^{iωx} with ω ∈ {±a, ±b}. These functions are linearly independent. The condition f(x+3π) = f(x) therefore forces e^{iω·3π} = 1 for every such ω. Hence 3πa and 3πb are multiples of 2π, that is, 3a and 3b are even integers.\n\nSufficiency: if 3a = 2k and 3b = 2m with k, m integers, then sin(a(x+3π)) = sin(ax + 2kπ) = sin(ax), and likewise for b. So 3π is a period.\n\nSo 3π is a period of f exactly when 3(n + 2009/n^2) and 3(2009/n^2 − n) are both even integers.\n\nIn particular 3·2009/n^2 must be an integer, so n^2 divides 3·7^2·41. Since 3·41 is squarefree, n^2 | 3·7^2·41 gives n ∈ {1, 7}.\n\nCheck n = 1: 3(1 + 2009) = 6030 and 3(2009 − 1) = 6024, both even.\n\nCheck n = 7: 2009/49 = 41, so 3(7 + 41) = 144 and 3(41 − 7) = 102, both even.\n\nBoth values work, so n = 1 and n = 7.",
+      "answer": "n=1 и n=7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is the set {1, 7}. The student's answer, \"n=1 и n=7\" (Russian for \"n=1 and n=7\"), gives the same two values. They are equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "Let n=2009, with the center at (1005,1005). The cells containing 1 form a permutation matrix: exactly one 1 in each row and each column. Conversely, any permutation matrix can be the set of 1s in a correct filling. Take L(i,j) = (j − σ(i)) mod n, shifted into the range 1..n, so that 1 sits at (i,σ(i)). Each row is a cyclic shift, and each column contains distinct values because σ is a bijection.\n\nSuppose the nearest 1 is at king-distance d. Then the (2d−1)×(2d−1) square centered at the center contains no 1. Put k=d−1, so the square has side 2k+1.\n\nUpper bound: the 2k+1 central rows each have their 1 in a column outside the central 2k+1 columns. Only n−(2k+1) columns are outside, and the 1s of different rows lie in different columns. So 2k+1 ≤ n−2k−1, i.e. 4k+2 ≤ 2009, giving k ≤ 501 and d ≤ 502.\n\nConstruction for d=502 (k=501): the forbidden square has side 1003, so 1006 columns lie outside the central columns. Place the 1s of the 1003 central rows in 1003 distinct outside columns. Place the 1s of the other 1006 rows in the 1006 remaining columns, arbitrarily and bijectively. This gives a permutation matrix with no 1 in the central 1003×1003 square. Complete it to a correct filling as above. Then the nearest 1 is at distance at least 502. By the bound, the nearest 1 cannot be at distance 503 or more, so it is at distance exactly 502.\n\nThe maximum distance is 502.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 502, so they are identical."
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "Let $a=\\frac{1}{x-y}$, $b=\\frac{1}{y-z}$, $c=\\frac{1}{z-x}$. The given condition becomes $a+b+c=\\frac{3}{2}$. Since $(x-y)+(y-z)+(z-x)=0$, it follows that $\\frac{1}{a}+\\frac{1}{b}+\\frac{1}{c}=0$, or equivalently $ab+bc+ca=0$ (with $a,b,c\\neq 0$).\n\nThen\n\\[\na^2+b^2+c^2=(a+b+c)^2-2(ab+bc+ca)=\\left(\\frac{3}{2}\\right)^2-2\\cdot 0=\\frac{9}{4}.\n\\]\nSuch real $a,b,c$ exist; for instance $a=b=1$, $c=-\\frac{1}{2}$ works, and corresponding real $x,y,z$ exist (e.g., $x=1$, $y=0$, $z=-1$). Thus the expression always equals $\\frac{9}{4}$.",
+      "answer": "\\dfrac{9}{4}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same number 9/4; frac vs dfrac is only a LaTeX style difference with identical mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "Перша множина складається з п’ятицифрових чисел зі строго зростаючими цифрами. Оскільки цифри різні і впорядковані за зростанням, нуль не може входити до числа (інакше він стояв би на першому місці). Отже, достатньо вибрати будь-які 5 різних цифр із множини $\\{1,2,\\dots,9\\}$ і розташувати їх у зростаючому порядку; кожному вибору відповідає рівно одне число. Кількість таких чисел дорівнює\n$$\\binom{9}{5}=126.$$\n\nДруга множина складається з п’ятицифрових чисел, усі цифри яких не перевищують 5 і розташовані в неспадному порядку. Цифри беруться з множини $\\{0,1,2,3,4,5\\}$. Якщо число містить цифру 0, то через неспадання ця цифра обов’язково стоїть на першому місці, і число не є п’ятицифровим. Отже, 0 виключається, і залишаються лише неспадні п’ятірки цифр із множини $\\{1,2,3,4,5\\}$. Кількість невід’ємних цілочисельних розв’язків рівняння $d_1+d_2+d_3+d_4+d_5=5$ (де $d_i$ — кількість входжень цифри $i$) дорівнює\n$$\\binom{5+5-1}{5}=\\binom{9}{5}=126.$$\n\nОбидві множини містять однакову кількість елементів.",
+      "answer": "однакова кількість (по 126)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the quantities/counts are equal (identical core claim). The student's parenthetical '(по 126)' merely supplies the common value and does not contradict or change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "Place $A$ at the origin $(0,0)$ and $C$ at $(1,0)$, so that $AC=1$. Since $\\angle MAC=30^\\circ$, the line $AM$ is the ray at angle $30^\\circ$ to the positive $x$-axis (i.e., the line $x-\\sqrt{3}y=0$). Let $BM=AC=1$ and write $CM=BH=d>0$. Let $B=(p,q)$ with $q>0$. Then $M$ divides the segment $BC$ in the ratio $BM:MC=1:d$, so\n\\[\nM=\\frac{d\\,B+C}{1+d}.\n\\]\nThe condition that $M$ lies on the line $AM$ yields the relation\n\\[\nd(p-\\sqrt{3}q)=-1.\n\\]\nThe distance from $B$ to the line $AM$ is\n\\[\nBH=\\frac{|p-\\sqrt{3}q|}{2}.\n\\]\nEquating this distance to $d$ and using the preceding relation gives $d=\\sqrt{2}/2$ and\n\\[\np-\\sqrt{3}q=-\\sqrt{2}.\n\\]\nThe remaining condition $|BM|=1$ becomes\n\\[\n(1-p)^2+q^2=\\bigl(1+\\tfrac{\\sqrt{2}}{2}\\bigr)^2.\n\\]\nSubstituting $p=\\sqrt{3}q-\\sqrt{2}$ produces a quadratic equation in $q$ whose positive roots are\n\\[\nq=\\frac{(1+\\sqrt{2})(\\sqrt{3}\\pm1)}{4}.\n\\]\nThe corresponding values of $p$ are\n\\[\np=\\sqrt{3}q-\\sqrt{2}.\n\\]\nIn both cases $M$ lies on the open segment $BC$. The cosine of $\\angle ACB$ is\n\\[\n\\cos\\angle ACB=\\frac{1-p}{1+d}.\n\\]\nFor the larger root one obtains\n\\[\n\\cos\\angle ACB=\\frac{\\sqrt{2}-\\sqrt{6}}{4}=\\cos105^\\circ,\n\\]\nwhile for the smaller root one obtains\n\\[\n\\cos\\angle ACB=\\frac{\\sqrt{6}+\\sqrt{2}}{4}=\\cos15^\\circ.\n\\]\nThus $\\angle ACB=15^\\circ$ or $\\angle ACB=105^\\circ$. Both configurations satisfy all given conditions.",
+      "answer": "15^\\circ \\text{ or } 105^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same pair of angle measures, 15° and 105°. «або» is simply the Ukrainian word for «or», so the statements are identical in meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "The non-negative integer solutions of the equation \\(3^n + 4^m = 5^k\\) are found by exhaustive case analysis.\n\nFirst suppose \\(n = 0\\). The equation becomes \\(5^k - 2^{2m} = 1\\). The 2-adic valuation yields\n\\[\nv_2(5^k - 1) =\n\\begin{cases}\n2 & \\text{if }k\\text{ is odd},\\\\\n2 + v_2(k) & \\text{if }k\\text{ is even}.\n\\end{cases}\n\\]\nWhen \\(k\\) is odd the quotient \\((5^k - 1)/4\\) is an odd integer greater than 1 for every \\(k \\ge 3\\), hence cannot be a power of 2; the only remaining possibility is \\(k = 1\\), which gives the solution \\((n,m,k) = (0,1,1)\\). When \\(k\\) is even the difference-of-squares factorisation\n\\[\n(5^{k/2} - 1)(5^{k/2} + 1) = 2^{2m}\n\\]\nproduces two powers of 2 that differ by 2, whose only candidates are 2 and 4; their product is not a square, a contradiction. Thus the sole solution with \\(n = 0\\) is \\((0,1,1)\\).\n\nNext suppose \\(m = 0\\). The equation becomes \\(5^k - 3^n = 1\\). For \\(k \\ge 2\\) and \\(n \\ge 2\\) Mihăilescu’s theorem (or an elementary factorisation when \\(k\\) is even) shows there are no solutions; the remaining small exponents yield nothing. Hence there are no solutions with \\(m = 0\\).\n\nIt remains to treat \\(n \\ge 1\\), \\(m \\ge 1\\), \\(k \\ge 1\\). Congruences modulo 4 force \\(n\\) even, while for \\(m \\ge 2\\) congruences modulo 8 force \\(k\\) even. Write \\(n = 2p\\) and \\(k = 2l\\) with \\(p,l \\ge 1\\). The equation becomes a difference of squares\n\\[\n(5^l - 3^p)(5^l + 3^p) = 2^{2m}.\n\\]\nBoth factors are powers of 2, say \\(2^u\\) and \\(2^v\\) with \\(v > u \\ge 0\\). The case \\(u = 0\\) produces an immediate parity contradiction. Hence \\(u \\ge 1\\), and comparing 2-adic valuations forces \\(u = 1\\). Consequently\n\\[\n5^l - 3^p = 2, \\qquad 3^p + 1 = 2^{2m-2}.\n\\]\nEliminating the power of 3 yields the auxiliary equation\n\\[\n5^l - 2^r = 1 \\qquad (r = 2m-2 \\ge 2).\n\\]\nThe same valuation-and-factorisation argument used for the case \\(n = 0\\) shows that the only solution is \\(l = 1\\), \\(r = 2\\). Back-substitution recovers precisely the triple \\((n,m,k) = (2,2,2)\\).\n\nThe remaining subcases \\(m = 1\\) and odd exponents are ruled out by direct modular arithmetic (modulo 3 or 4). Therefore the only non-negative integer solutions are\n\\[\n(n,m,k) = (0,1,1),\\qquad (2,2,2).\n\\]",
+      "answer": "(n,m,k)=(0,1,1),(2,2,2)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same two ordered triples (0,1,1) and (2,2,2). Differing order, variable labels (n,m,k), and minor formatting do not change the mathematical content."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "Let \\(m=n+2008n^2\\). The condition states that the units digit of \\(m\\) is 4, i.e., \\(m\\equiv4\\pmod{10}\\). The goal is to determine all possible values of the tens digit of \\(m\\).\n\nSince only the last two digits of \\(m\\) are required, reduce the coefficient modulo 100:\n\\[2008\\equiv8\\pmod{100},\\]\nso\n\\[m\\equiv8n^2+n\\pmod{100}.\\]\nFirst solve the units-digit condition modulo 10. Direct evaluation for \\(n=0,\\dots,9\\) shows that\n\\[8n^2+n\\equiv4\\pmod{10}\\]\nif and only if \\(n\\equiv2\\pmod{10}\\) or \\(n\\equiv6\\pmod{10}\\).\n\nWrite \\(n=10k+r\\) with \\(r\\in\\{2,6\\}\\) and reduce further modulo 100 (it is enough to let \\(k\\) run through a complete set of residues modulo 10).\n\n- If \\(r=2\\), then\n  \\[m\\equiv30k+34\\pmod{100}.\\]\n  As \\(k\\) runs through \\(0,\\dots,9\\) the right-hand side takes each of the ten values\n  \\[04,14,24,34,44,54,64,74,84,94.\\]\n- If \\(r=6\\), then\n  \\[m\\equiv70k+94\\pmod{100}.\\]\n  As \\(k\\) runs through \\(0,\\dots,9\\) the same ten residues appear.\n\nConsequently every two-digit ending \\(*4\\) is attained. In particular the tens digit of \\(m\\) may be any decimal digit\n\\[0,1,2,3,4,5,6,7,8,9.\\]\n(The corresponding natural numbers \\(n\\) exist; e.g., \\(n=2\\) gives ending 34, \\(n=92\\) gives ending 04, etc.)",
+      "answer": "0,1,2,3,4,5,6,7,8,9",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference is the single value 8; student gave the list of all digits 0 through 9. These denote different mathematical results."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "Усі початкові кількості камінців діляться на $7$, і $7>5$. Операції з парою куп зберігають мінімальну $7$-адичну оцінку $\\min v_7$ (вона не може зменшитися). При усередненні $k\\le 5$ куп маємо $v_7(k)=0$, тому $v_7$ середнього не менша за поточне мінімальне значення. Отже $\\min v_7$ ніколи не зменшується і залишається $\\ge 1$: усі купи завжди діляться на $7$.\n\nЧисло $2008$ не ділиться на $7$, тому п’ять куп по $2008$ отримати неможливо.\n\nЧисло $2009=7\\cdot 287$ ділиться на $7$. Після ділення всіх кількостей на $7$ отримуємо набір $(6,10,15,66,287)$ з НСД, рівним $1$. Операціями з парами з нього можна перейти до будь-якого набору з тим самим НСД (зокрема до $(1,1,1,1,1)$, а потім до $(5m-4,1,1,1,1)$ для довільного натурального $m$). Усередненням усіх п’яти куп останнього набору (їхня сума дорівнює $5m$) отримуємо п’ять куп розміру $m$. Для $m=287$ це дає потрібну конфігурацію; піднімаючи назад множник $7$, отримуємо п’ять куп по $2009$.",
+      "answer": "1. ні; 2. так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Ukrainian 'не можна'/'можна' mean 'cannot'/'can' (no/yes), matching student's 'ні'/'так' (no/yes) for both parts."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "Place the quadrilateral in the coordinate plane with $A$ at $(0,0)$ and $D$ at $(d,0)$ for some $d>0$. Since $BD\\perp AD$ and $\\angle BAD=60^\\circ$, it follows that $B=(d,d\\sqrt{3})$. The condition $\\angle ADC=135^\\circ$ implies that $C$ lies on the ray emanating from $D$ at an angle of $45^\\circ$ to the positive $x$-axis, so\n\\[C=\\bigl(d+m,\\,m\\bigr)\\]for some $m>0$.\n\nThe remaining condition $\\angle BCD=60^\\circ$ yields the vectors\n\\[\\overrightarrow{CB}=(-m,\\,d\\sqrt{3}-m),\\qquad\\overrightarrow{CD}=(-m,\\,-m).\\]\nTheir dot product and Euclidean norms give the equation\n\\[2m^2-d\\sqrt{3}\\,m=\\frac12\\,|\\overrightarrow{CB}|\\cdot m\\sqrt{2}.\\]\nSolving for the length produces\n\\[|\\overrightarrow{CB}|=\\sqrt{2}\\,(2m-d\\sqrt{3}).\\]\n(The positivity requirement forces $m>(d\\sqrt{3})/2$.) Squaring both sides and simplifying leads to the quadratic\n\\[2m^2-2\\sqrt{3}\\,dm+d^2=0,\\]\nwhose roots are\n\\[m=d\\frac{\\sqrt{3}\\pm1}{2}.\\]\nOnly the larger root satisfies the inequality $m>(d\\sqrt{3})/2$, so\n\\[m=d\\frac{\\sqrt{3}+1}{2}.\\]\nConsequently\n\\[C=\\Bigl(d\\frac{3+\\sqrt{3}}{2},\\,d\\frac{\\sqrt{3}+1}{2}\\Bigr).\\]\n\nThe line $AC$ is parametrized by $t\\mapsto tC$. It meets the vertical segment $BD$ (the line $x=d$) at the point $O$ whose $y$-coordinate is\n\\[y_O=d\\Bigl(1-\\frac{d}{x_C}\\Bigr)=\\frac{d}{\\sqrt{3}}.\\]\nHence\n\\[DO=y_O=\\frac{d}{\\sqrt{3}},\\qquad OB=d\\sqrt{3}-y_O=\\frac{2d}{\\sqrt{3}},\\]\nand the required ratio is\n\\[DO:OB=1:2.\\]",
+      "answer": "1:2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ratio notation 1:2 denotes the same value as the fraction 1/2."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "The total number of distinct possible binary vectors of length 4 is $2^4=16$. With $n$ squares one obtains $4n$ rows and $4n$ columns. Hence a trivial upper bound is $4n\\le 16$, i.e., $n\\le 4$.\n\nThe bound is attained by the following four matrices (rows written top to bottom):\n\\[\n\\begin{pmatrix}\n0&0&0&0\\\\\n0&0&0&1\\\\\n0&0&1&0\\\\\n0&1&0&0\n\\end{pmatrix},\n\\quad\n\\begin{pmatrix}\n1&1&1&1\\\\\n1&1&1&0\\\\\n1&1&0&1\\\\\n1&0&1&1\n\\end{pmatrix},\n\\quad\n\\begin{pmatrix}\n1&0&0&0\\\\\n0&0&1&1\\\\\n0&1&0&1\\\\\n0&1&1&0\n\\end{pmatrix},\n\\quad\n\\begin{pmatrix}\n0&1&1&1\\\\\n1&0&0&1\\\\\n1&0&1&0\\\\\n1&1&0&0\n\\end{pmatrix}.\n\\]\nTheir sixteen rows are precisely all binary 4-tuples, and their sixteen columns are likewise precisely all binary 4-tuples. Consequently no two rows (respectively columns) among all four matrices coincide, which shows that $n=4$ is feasible.\n\nThus the maximum number of squares is exactly 4.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: the number 4."
+      }
+    }
+  ]
+}

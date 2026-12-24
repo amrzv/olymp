@@ -1,0 +1,135 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.1",
+      "solution": "За модулем \\(3\\) четвертий степінь дорівнює \\(0\\) або \\(1\\), тому \\(3\\nmid a^4+1\\). Якщо ж \\(a^4\\equiv -1\\pmod{13}\\), то \\(13\\nmid a\\) і \\(a^{12}\\equiv(-1)^3=-1\\pmod{13}\\). Це суперечить малій теоремі Ферма, за якою \\(a^{12}\\equiv 1\\pmod{13}\\). Отже, \\(a^4+1\\) взаємно просте з \\(39=3\\cdot13\\). Тому з \\(39\\mid(a^4+1)(b^2-1)\\) випливає \\(39\\mid b^2-1\\), що суперечить умові.",
+      "answer": "Розв’язків немає.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the solution set is empty; the reference simply specifies that the solutions would be pairs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.4",
+      "solution": "Сума двох різних натуральних чисел однакової парності є парною і більшою за \\(2\\), тому не може бути простою. Якщо серед шести чисел \\(k\\) парних, то пар різної парності є \\(k(6-k)=9-(k-3)^2\\le 9\\). Отже, «Дехто» не міг сказати правду.\n\nВізьмемо непарні числа \\(1,3,7\\) і парні \\(4,16,40\\). Суми пар різної парності — \\(5,7,11\\), \\(17,19,23\\) і \\(41,43,47\\) — усі прості. Якщо замінити \\(40\\) на \\(30\\), останні три суми стануть \\(31,33,37\\). Серед них лише \\(33\\) є складеним, тож простих сум буде рівно вісім.",
+      "answer": "«Хтоде» та «Будьде».",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify «Хтоде» and «Будьде» as the possible truth-tellers. The student's list excludes «Дехто», whom the reference explicitly rules out."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.1",
+      "solution": "Після першого кроку трійка \\((a,b,c)\\) перетворюється на \\((a,u,v)\\), де \\(u\\) і \\(v\\) взаємно прості. На другому кроці перше число ділять на \\(h=\\gcd(a,v)\\). Оскільки \\(h\\) взаємно просте з \\(u\\), на третьому кроці \\(\\gcd(a/h,u)=\\gcd(a,u)\\). Отже, остаточний добуток дорівнює \\(\\frac{auv}{\\bigl(\\gcd(a,u)\\gcd(a,v)\\bigr)^2}\\).\n\nЦей вираз симетричний відносно \\(u,v\\), тому перестановка двох останніх початкових чисел не змінює відповіді. Отже, різних відповідей не більше трьох — по одній на кожний вибір першого числа.\n\nДля трійок \\((12,18,6)\\), \\((18,12,6)\\) і \\((6,12,18)\\) після першого кроку маємо відповідно \\((12,3,1)\\), \\((18,2,1)\\) і \\((6,2,3)\\). За формулою остаточні добутки дорівнюють відповідно \\(4,9,1\\), тож межа досягається.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number 3."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.3",
+      "solution": "Оскільки \\(4uv=(u+v)^2-(u-v)^2\\le 1\\), маємо \\(1-uv\\ge \\frac{3}{4}\\). Тому\n\\[(1+u^2)(1+v^2)=(1-uv)^2+(u+v)^2\\ge \\left(\\frac{3}{4}\\right)^2+1=\\frac{25}{16}.\\]\nРівність досягається при \\(u=v=\\frac{1}{2}\\).",
+      "answer": "\\(\\frac{25}{16}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the fraction 25/16; only the LaTeX delimiters differ."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.4",
+      "solution": "For \\(n\\ge 4\\), delete from the cyclic order the person \\(X\\) whose name comes last alphabetically. No wonderful pair contains \\(X\\): each arc between nonadjacent people has an interior person, and no name comes after \\(X\\)'s.\n\nThe two neighbors of \\(X\\) formed a wonderful pair, since they were nonadjacent and the arc through \\(X\\) had no other interior person. They become adjacent after the deletion. For every other pair of remaining people, adjacency is unchanged, and deleting \\(X\\) cannot affect whether an arc satisfies the alphabetical condition, since \\(X\\)'s name comes after both endpoints.\n\nThus each deletion decreases the count by exactly one. With three people every pair is adjacent, so the count is zero. Therefore every seating has exactly \\(n-3\\) wonderful pairs.",
+      "answer": "\\(n-3\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both expressions mean n minus 3; the parentheses do not change the value."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.2",
+      "solution": "Let \\(b_n=a_na_{n+3}\\). The given condition is \\(b_{n+2}=b_n\\), and \\(a_{n+6}/a_n=b_{n+3}/b_n\\). If \\(b_1>b_2\\), then \\(a_1,a_7,a_{13},\\ldots\\) would be strictly decreasing; if \\(b_1<b_2\\), then \\(a_2,a_8,a_{14},\\ldots\\) would be strictly decreasing. Neither is possible for positive integers. Thus \\(b_1=b_2\\), so \\(a_{n+6}=a_n\\) for all \\(n\\).\n\nSince \\(5100=850\\cdot6\\), the sum equals \\(850(a_1a_2+a_3a_4+a_5a_6)\\) and is always divisible by \\(850\\). The all-ones sequence and the repeating block \\((1,1,1,2,2,2)\\) both satisfy the condition, since \\(a_na_{n+3}\\) is constant in each case. Their sums are \\(850\\cdot3\\) and \\(850\\cdot7\\), respectively. As \\(3\\) and \\(7\\) are coprime, the required gcd is \\(850\\).",
+      "answer": "850",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same number, 850."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.3",
+      "solution": "Let $P$ be the set of indices with $a_i=1$. Since $\\sum_{i=3}^{2008}2^i=2^{2009}-8$, the given equation is equivalent to $2\\sum_{i\\in P}2^i-(2^{2009}-8)=2008$, or $\\sum_{i\\in P}2^i=2^{2008}+1000$. Now $1000=2^9+2^8+2^7+2^6+2^5+2^3$, so $P=\\{3,5,6,7,8,9,2008\\}$ gives a solution. If two distinct sets gave the same sum, let $k$ be the largest index belonging to exactly one of them. The contribution $2^k$ could not be canceled by smaller terms, whose total is at most $\\sum_{i=3}^{k-1}2^i=2^k-8<2^k$. Thus $P$, and hence every sign, is uniquely determined.",
+      "answer": "$a_3=a_5=a_6=a_7=a_8=a_9=a_{2008}=1,\\qquad a_4=a_{10}=a_{11}=\\cdots=a_{2007}=-1.$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference assigns 1 to a_4 and every term from a_10 through a_2007, while the student assigns -1 to those terms."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.2",
+      "solution": "Оскільки \\(2^n=m^3+m^2-16\\) є цілим числом, маємо \\(n\\ge 0\\). Також \\(m^2(m+1)=2^n+16>0\\), тому \\(m\\ge 1\\).\n\nДля \\(m\\equiv 0,1,\\ldots,6\\pmod 7\\) вираз \\(m^2(m+1)\\) набуває остач \\(0,2,5,1,3,3,0\\) відповідно. Оскільки \\(2^3\\equiv 1\\pmod 7\\), вираз \\(2^n+16\\) має остачі \\(3,4,6\\) для \\(n\\equiv 0,1,2\\pmod 3\\) відповідно. Єдина спільна остача — \\(3\\), отже \\(3\\mid n\\) і \\(m\\equiv 4\\) або \\(5\\pmod 7\\). Звідси \\(m\\ge 4\\).\n\nТоді \\(m^3\\le 2^n=m^3+m^2-16<(m+1)^3\\). Але \\(2^n=(2^{n/3})^3\\) — куб цілого числа, тому \\(2^n=m^3\\). Отже, \\(m^2=16\\), звідки \\(m=4\\) і \\(n=6\\). Перевірка: \\(4^3+4^2=64+16=2^6+16\\).",
+      "answer": "\\((m,n)=(4,6)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ordered pair (m,n)=(4,6) means m=4 and n=6, exactly as in the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.3",
+      "solution": "Після числа \\(1\\) ідуть дев’ять чисел, які можна розбити на три послідовні трійки. Сума цих дев’яти чисел дорівнює \\(\\frac{10(1+28)}2-1=144\\), тому принаймні одна з трійок має суму не меншу за \\(144/3=48\\). Отже, \\(S\\ge 48\\).\n\nУ циклічному порядку \\(1,19,25,4,13,28,7,10,16,22\\) суми трійок, що починаються з кожного числа по черзі, дорівнюють \\(45,48,42,45,48,45,33,48,39,42\\). Їхній максимум дорівнює \\(48\\), тож нижня межа досягається.",
+      "answer": "48",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 48."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.4",
+      "solution": "Розглянемо \\(P(x)=x^2+x+4\\). Для кожного цілого \\(n\\) добуток \\(n(n+1)\\) парний і невід’ємний, тому \\(|P(n)|=n(n+1)+4\\) — парне число, не менше за \\(4\\), а отже, складене.\n\nОскільки старший коефіцієнт \\(P\\) дорівнює \\(1\\), його єдині сталі дільники в \\(\\mathbb Z[x]\\) — \\(\\pm1\\). Розклад на два несталі множники мав би складатися з двох лінійних множників, але дискримінант \\(P\\) дорівнює \\(1-16=-15\\), тому дійсних коренів немає.",
+      "answer": "Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "“Не обов’язково” means “not necessarily”: it denies that the claim must hold without ruling out that it can hold. “Ні” means “no” and matches only if the question asks whether the claim must hold."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.1",
+      "solution": "Ліва частина рівняння є цілим числом, тому \\(x\\in\\mathbb Z\\). Нехай \\(a,b,c\\) — остачі від ділення \\(x\\) на \\(2,3,5\\) відповідно. Тоді рівняння рівносильне\n\\[\\frac{x-a}{2}+\\frac{x-b}{3}+\\frac{x-c}{5}=x\\quad\\Longleftrightarrow\\quad x=15a+10b+6c.\\]\nІ навпаки, для кожної трійки \\((a,b,c)\\in\\{0,1\\}\\times\\{0,1,2\\}\\times\\{0,1,2,3,4\\}\\) число \\(15a+10b+6c\\) має саме ці остачі: за кожним із модулів \\(2,3,5\\) відповідний коефіцієнт дає остачу \\(1\\), а два інші — \\(0\\). Отже, кожна трійка дає один розв’язок, а різні трійки дають різні розв’язки. Таким чином, кількість розв’язків дорівнює \\(2\\cdot3\\cdot5=30\\).",
+      "answer": "30",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same numerical value, 30."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.2",
+      "solution": "Для кожного \\(k\\ge 1\\) побудуємо \\(k\\)-цифрове число \\(N_k\\), яке має лише непарні цифри й ділиться на \\(5^k\\). Почнемо з \\(N_1=5\\). Якщо \\(N_k\\) уже побудовано, допишемо зліва непарну цифру \\(d\\). Отримане число \\(N_{k+1}=d\\cdot10^k+N_k\\) ділиться на \\(5^{k+1}\\) тоді й лише тоді, коли \\(2^kd+N_k/5^k\\equiv0\\pmod 5\\). Оскільки \\(2^k\\) не ділиться на \\(5\\), ця умова визначає один лишок для \\(d\\) за модулем \\(5\\). Цифри \\(1,3,5,7,9\\) представляють усі п’ять лишків, тож потрібну цифру завжди можна вибрати. За індукцією існує й число \\(N_{2009}\\).",
+      "answer": "Так.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“Так” (“Yes”) affirms the existence that the reference states explicitly."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.4",
+      "solution": "Нехай \\(\\Omega\\) — описане коло п’ятикутника. За теоремою про степінь точки \\(C\\) відносно \\(\\Gamma\\) маємо \\(CA\\cdot CK=CE\\cdot CL=CO^2\\). Оскільки \\(K\\) і \\(L\\) лежать відповідно на променях \\(CA\\) і \\(CE\\), інверсія з центром \\(C\\) і радіусом \\(CO\\) переводить \\(A\\) в \\(K\\), а \\(E\\) — в \\(L\\).\n\nКоло \\(\\Omega\\) проходить через центр інверсії, тому його образ — пряма \\(KL\\), тобто \\(BD\\). Отже, образ точки \\(B\\) лежить і на прямій \\(BD\\), і на промені \\(CB\\). Їхня єдина спільна точка — \\(B\\), тож \\(B\\) переходить у себе. Звідси \\(CO^2=CB^2\\), тому \\(CO=CB=7\\).",
+      "answer": "7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number 7."
+      }
+    }
+  ]
+}

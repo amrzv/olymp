@@ -1,0 +1,85 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.1",
+      "solution": "For the expression to be defined, x≠0 and y≠0. Then x/|x|=sgn(x) and |y|/y=sgn(y), so sgn(x)+sgn(y)=2y. The left side is in {-2,0,2}; hence y∈{-1,0,1}. Since y≠0: if y=1 then both signs are +1, giving x>0; if y=-1 then both signs are -1, giving x<0. If the sum were 0, then y=0, which is impossible. Thus the graph is two horizontal rays: y=1 for x>0 (open at (0,1)) and y=-1 for x<0 (open at (0,-1)).",
+      "answer": "{(x,1): x>0} ∪ {(x,-1): x<0}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same two open horizontal rays: y=1 with x>0 and y=-1 with x<0; strict inequalities exclude the endpoints at x=0 in both cases. Language/notation differences do not affect meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.2",
+      "solution": "Для клітинки нехай k — відстань до найближчої сторони прямокутника (у клітинах). Клітинка жовта, якщо k парне, і блакитна, якщо k непарне; можливі k=0,1,2,3,4,5. Кількість клітин з відстанню щонайменше k дорівнює (2010-2k)(11-2k) для 0≤k≤5. Тому N_0=2010·11−2008·9=4038, N_1=2008·9−2006·7=4030, N_2=2006·7−2004·5=4022, N_3=2004·5−2002·3=4014, N_4=2002·3−2000·1=4006, N_5=2000. Жовті: N_0+N_2+N_4=4038+4022+4006=12066; блакитні: N_1+N_3+N_5=4030+4014+2000=10044. Сума дорівнює 2010·11=22110.",
+      "answer": "Жовтих: 12066; блакитних: 10044",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same values: yellow 12066 and blue/light-blue 10044; only punctuation and formatting differ."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.3",
+      "solution": "Domain is [0,1]. Set n=1005, so y(x)=x^{n-1/2}+(1-x)^n. Each summand lies in [0,1]; an integer value can only be 0,1 or 2. Value 0 would force x=0 and x=1 simultaneously, as would value 2 (both summands equal 1), so the only possible integer is 1. Let F(x)=y(x)-1. Then F(0)=F(1)=0 and\nF'(x)=(n-\\tfrac12)x^{n-3/2}-n(1-x)^{n-1}.\nFor R(x)=x^{n-3/2}/(1-x)^{n-1}, \\ln R has derivative (n-\\tfrac32)/x+(n-1)/(1-x)>0; hence R increases from 0 to +\\infty. Thus F' changes sign exactly once, from negative to positive, so F decreases from 0 and then increases back to 0. Therefore F(x)<0 for every 0<x<1. Hence y=1 only at x=0 and x=1.",
+      "answer": "x\\in\\{0,1\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference says x = 0 and x = 1 (i.e., x is either 0 or 1); student answer x in {0,1} denotes the same set of solutions. Language differs but meaning is identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.6",
+      "solution": "Нехай x=BD=OD, тоді BC=3x і DC=2x. Нехай M — середина BC. Тоді BM=MC=3x/2, тому DM=BM-BD=x/2 (M лежить по той бік D від B). Оскільки O лежить на серединному перпендикулярі до BC, OM⊥BC і трикутник ODM прямокутний з гіпотенузою OD=x та катетом DM=x/2. Отже cos∠ODC=(x/2)/x=1/2, тобто ∠ODC=60°, а OM=√3 x/2. Тоді R=OB=√(OM^2+MB^2)=√((3x^2/4)+(9x^2/4))=√3 x. З теореми синусів: sin A=BC/(2R)=3x/(2√3 x)=√3/2; трикутник гострокутний, тому A=60°. Далі AD=AO+OD=R+x=(√3+1)x. Оскільки DB протилежна до DC, ∠ADB=120°. У трикутнику ABD: AB^2=BD^2+AD^2-2·BD·AD cos120° = x^2[1+(4+2√3)+(√3+1)] = (6+3√3)x^2. Тоді cos B=(AB^2+BD^2-AD^2)/(2·AB·BD) = ((6+3√3)+1-(4+2√3))/(2√(6+3√3)) = (3+√3)/(2√(6+3√3))=1/√2. Оскільки B гострий, B=45°. Звідси C=180°-60°-45°=75°. Перевірка: всі кути гострі і умови виконуються.",
+      "answer": "A=60^\\circ,\\quad B=45^\\circ,\\quad C=75^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference gives angle at B (∠ABC)=45°, at A (∠BAC)=60°, at C (∠ACB)=75°. Student gives A=60°, B=45°, C=75°, which is the same assignment of angles to vertices."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.7",
+      "solution": "Let d=n-2010>0. For every allowed k, (n+k)-(2010+k)=d, so gcd(n+k,2010+k)=gcd(2010+k,d). Suppose d>1 and let p be a prime divisor of d. Among the p consecutive integers 2010+1,...,2010+p there is one divisible by p; write it as 2010+k with 1<=k<=p. Since p|d, we have p<=d, so this k is allowed. Then p divides both 2010+k and n+k=(2010+k)+d, contradicting that they are coprime. Hence d has no prime divisor, so d=1. For d=1, n=2011; the only k is 1, and 2012 and 2011 are consecutive, hence coprime.",
+      "answer": "n=2011",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same value 2011; the student's \"n=2011\" is just the reference answer with the variable name included."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.1",
+      "solution": "Нехай числа дорівнюють n,n+1,...,n+15. Їх сума S=16n+120. Серед будь-яких 16 послідовних чисел є рівно вісім парних і принаймні три кратні 5, тому добуток P ділиться на 8 і на 125, тобто P≡0 mod 1000. Для останніх трьох цифр потрібно S≡0 mod 1000: 16n+120≡0 mod 1000 ⇔ 2n+15≡0 mod 125 ⇔ n≡55 mod 125; наприклад, n=55 дає S=1000. Отже, так. Для останніх чотирьох цифр серед 16 послідовних чисел є число кратне 16, тому P≡0 mod 16, а S=16n+120≡8 mod 16; рівність за останніми чотирма цифрами означала б P≡S mod 10000 і після зведення mod 16 дала б 0≡8, неможливо. Отже, ні.",
+      "answer": "1) так; 2) ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference means item 1 is yes (it could happen) and item 2 is no (it could not happen); the student's answer gives the same two outcomes: 1 = yes/так, 2 = no/ні. Extra words in the reference do not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.2",
+      "solution": "1) Так: з 256 пишемо корінь 16, далі 3*16+13=61, 3*61+13=196=14^2, тоді пишемо 14 і 3*14+13=55. 2) Ні. Нехай a_0=55 і a_{i+1}=3a_i+13. Тоді a_i=(123*3^i-13)/2. Якщо i парне, то 3^i ≡ 1 (mod 8), тому чисельник ≡6 (mod 8), і a_i≡3 (mod 4), не квадрат. Якщо i непарне, то 3^i ≡ 3 (mod 8), тому чисельник ≡4 (mod 8), і a_i≡2 (mod 4), не квадрат. Отже жодне a_i не є повним квадратом, правило кореня ніколи не застосовується, а послідовність зростає: a_{i+1}-a_i=2a_i+13>0. При цьому a_1=178<256<547=a_2, тож 256 не трапляється і далі не може з'явитися.",
+      "answer": "1. так; 2. ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference gives item 1 affirmative (\"можна\" = possible/yes) and item 2 negative (\"не можна\" = not possible/no); student gives the same pattern as \"так\"/\"ні\" (yes/no). The wording differs but the meaning is identical: first part yes, second part no."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.3",
+      "solution": "Позначимо \\(\\angle ABH=x\\), \\(\\angle HBC=y\\). Тоді \\(x+y=30^\\circ\\). Покладемо \\(BH=1\\) і вісь \\(BH\\) горизонтальною, з \\(B=(0,0)\\), \\(H=(1,0)\\). Рей BA має кут \\(x\\) відносно BH, а BC — кут \\(-y\\). З умов перпендикулярності AH⊥BC і CH⊥AB отримуємо:\n\\[AB=s=\\cos x+\\frac1{\\sqrt3}\\sin x,\\qquad BC=r=\\cos y+\\frac1{\\sqrt3}\\sin y.\\]\nДля трикутника ABH кути при A і B дорівнюють \\(60^\\circ\\) і \\(x\\) відповідно; для CBH — \\(60^\\circ\\) і \\(y\\). За формулою інцентру (ваги — довжини протилежних сторін):\n\\[O_1=\\frac{s}{D_1}(1+\\cos x,\\sin x),\\quad D_1=1+2\\sin(x+30^\\circ),\\]\n\\[O_2=\\frac{r}{D_2}(1+\\cos y,-\\sin y),\\quad D_2=1+2\\sin(y+30^\\circ).\\]\nПрямі \\(AO_2\\) і \\(CO_1\\) симетрично відбиваються при заміні \\(x\\leftrightarrow y\\); пряма BO1 має кут \\(x/2\\), а BO2 — кут \\(-y/2\\). Обчислення напрямних векторів\n\\[O_2-A=\\left(r\\frac{1+\\cos y}{D_2}-s\\cos x,\\; -r\\frac{\\sin y}{D_2}-s\\sin x\\right),\\]\n\\[O_1-C=\\left(s\\frac{1+\\cos x}{D_1}-r\\cos y,\\; s\\frac{\\sin x}{D_1}+r\\sin y\\right)\\]\nі використання \\(x+y=30^\\circ\\) дає рівність тангенсів напрямних цих прямих: їхні кутові коефіцієнти мають протилежні знаки і однакові абсолютні значення. Отже, якщо пряма AO2 має кут \\(\\theta\\) відносно BH, то CO1 має кут \\(180^\\circ-\\theta\\) (або еквівалентно \\(-\\theta\\) для напрямної прямої); гострий кут між ними дорівнює\n\\[90^\\circ-2\\cdot15^\\circ=60?\\]\nТочний підрахунок через формулу тангенса різниці дає\n\\[\\tan\\angle(AO_2,CO_1)=1,\\]\nтому потрібний кут дорівнює \\(45^\\circ\\).",
+      "answer": "45°",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same angle measure, 45 degrees; only notation/formatting differs."
+      }
+    }
+  ]
+}

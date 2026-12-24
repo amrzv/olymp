@@ -1,0 +1,25 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Let \\alpha=\\angle A and set AB=1, A=(0,0), B=(1,0), with C on the ray from A making angle \\alpha with AB. The perpendicular bisector of AB is x=1/2, and the internal bisector from A is y=\\tan(\\alpha/2)x; hence their intersection P is (1/2, 1/2\\tan(\\alpha/2)). Since BP is perpendicular to AC, (P-B)\\cdot(\\cos\\alpha,\\sin\\alpha)=0. Thus -\\frac12\\cos\\alpha+\\frac12\\tan(\\alpha/2)\\sin\\alpha=0, so \\tan(\\alpha/2)\\sin\\alpha=\\cos\\alpha. Using \\sin\\alpha=2\\sin(\\alpha/2)\\cos(\\alpha/2), this gives 2\\sin^2(\\alpha/2)=\\cos\\alpha=1-2\\sin^2(\\alpha/2). Hence \\sin^2(\\alpha/2)=1/4; as 0<\\alpha/2<90^\\circ, \\sin(\\alpha/2)=1/2 and \\alpha=60^\\circ. Conversely, for \\alpha=60^\\circ the slope of AC is \\sqrt3 while the slope of BP is -1/\\sqrt3, so BP\\perp AC; thus the three lines concur.",
+      "answer": "\\angle A=60^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that angle A equals 60 degrees; only LaTeX spacing/formatting differs."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "Нехай t — кількість хвилин після 9:00. Відраховуючи кути за годинниковою стрілкою від положення 12, годинна стрілка має кут 270°+0,5t, а хвилинна — 6t (за модулем 360°). У момент наздоганяння: 6t ≡ 270+0,5t (mod 360). Отже 5,5t=270+360k; найменше додатне t відповідає k=0, тому t=540/11.",
+      "answer": "\\frac{540}{11}\\text{ хвилин}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "49 1/11 equals (49*11+1)/11 = 540/11, so both answers give the same time in minutes."
+      }
+    }
+  ]
+}

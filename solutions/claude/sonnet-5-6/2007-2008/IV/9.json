@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/9.md#1",
+      "solution": "Since $(y-4)^2=1-x^2\\le 1$, we have $3\\le y\\le 5$. Hence $y>0$ and $|x|+|y|=|x|+y$.\n\n**Minimum.** Since $|x|\\ge 0$ and $y\\ge 3$, we get $|x|+y\\ge 3$. Equality holds for $x=0,\\ y=3$, and this point satisfies the given equation.\n\n**Maximum.** We have $|x|+y=4+|x|+(y-4)\\le 4+|x|+|y-4|$. By the Cauchy–Schwarz inequality,\n$$|x|+|y-4|\\le\\sqrt{(1^2+1^2)\\left(x^2+(y-4)^2\\right)}=\\sqrt{2}.$$\nTherefore $|x|+|y|\\le 4+\\sqrt{2}$. Equality holds for $x=\\pm\\frac{\\sqrt2}{2},\\ y=4+\\frac{\\sqrt2}{2}$, and these points satisfy the given equation.",
+      "answer": "$\\min(|x|+|y|)=3,\\qquad \\max(|x|+|y|)=4+\\sqrt{2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give a minimum of |x|+|y| equal to 3 and a maximum equal to 4+√2; the answers are identical apart from formatting."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#2",
+      "solution": "Put $x=a^2,\\ y=b^2,\\ z=c^2$. One step is the map\n$$(x,y,z)\\mapsto(2y+2z-x,\\;2x+2z-y,\\;2x+2y-z).$$\n\n**Two steps in a row.** The first coordinate after two steps is\n$$2(2x+2z-y)+2(2x+2y-z)-(2y+2z-x)=9x.$$\nBy symmetry the other two are $9y$ and $9z$. So two steps simply multiply each of $a,b,c$ by $3$.\n\n**All obtainable triples.** The initial squares are $(9,19,22)$, and one step gives $(73,43,34)$. Therefore the only obtainable triples of squares are:\n- $9^k\\cdot(9,19,22)$ after $2k$ steps,\n- $9^k\\cdot(73,43,34)$ after $2k+1$ steps.\n\n**Sum of squares.** Adding the three formulas shows that each step multiplies $x+y+z$ by $3$. Since initially $9+19+22=50$, after $n$ steps\n$$x+y+z=50\\cdot 3^n.$$\n\n**1)** For the required triple the sum of squares is\n$$3^{2007}(2+4+6)=4\\cdot 3^{2008}.$$\nThis number is not divisible by $5$, while $50\\cdot 3^n$ is. Hence this triple cannot be obtained.\n\n**2)** For the required triple the sum of squares is\n$$3^{2008}(4+13+33)=50\\cdot 3^{2008}.$$\nSo it could only appear after exactly $n=2008$ steps. But after $2008=2\\cdot 1004$ steps the squares are $3^{2008}\\cdot(9,19,22)$, which is not $3^{2008}\\cdot(4,13,33)$. Hence this triple cannot be obtained either.",
+      "answer": "1) No, it is impossible. 2) No, it is impossible.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says that it is impossible in both parts (\"В обох пунктах не можна\"). The student answers that it is impossible in part 1 and in part 2, which has the same meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#5",
+      "solution": "Позначимо $f(n)=n^3+2009n^2+27n$.\n\n**1. Остання цифра $n$.** Маємо $f(n)\\equiv n^3+9n^2+7n \\pmod{10}$, тому остання цифра $f(n)$ залежить лише від останньої цифри $n$. Для $n\\equiv 0,1,2,3,4,5,6,7,8,9 \\pmod{10}$ остання цифра $f(n)$ дорівнює відповідно $0,7,8,9,6,5,2,3,4,1$. Отже, $f(n)$ закінчується цифрою 3 тоді й лише тоді, коли $n\\equiv 7\\pmod{10}$.\n\n**2. Три останні цифри.** Нехай $n=10k+7$, де $k\\ge 0$ — ціле. Тоді\n\n$(10k+7)^3=1000k^3+2100k^2+1470k+343,$\n\n$2009(10k+7)^2=200900k^2+281260k+98441,$\n\n$27(10k+7)=270k+189.$\n\nДодавши ці рівності, отримаємо\n\n$f(n)=1000k^3+203000k^2+283000k+98973.$\n\nУсі доданки, що містять $k$, діляться на 1000, тому $f(n)\\equiv 973 \\pmod{1000}$.\n\nОтже, число закінчується на $973$: цифра сотень дорівнює 9, а цифра десятків — 7. Такі $n$ існують, наприклад $f(7)=98973$.",
+      "answer": "Цифра сотень — 9, цифра десятків — 7.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student states that the hundreds digit is 9 and the tens digit is 7. Read in place-value order, these are the digits 9 and 7, which matches the reference \"97\". The most plausible reading is that the problem asks for these two digits and the reference writes them together. This relies on that assumption, since the problem statement is not given; the wording does not describe the two-digit number 97 in the usual sense, where 9 would be the tens digit."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#6",
+      "solution": "Зауваження до умови. Для натуральних $a,b$ маємо $|a-b|<a+b$, тому число $\\frac{a-b}{a+b}$ лежить в інтервалі $(-1;1)$ і не буває натуральним. Отже, за буквальною умовою нічого дописати не можна. Очевидно, це описка і має бути $\\frac{a+b}{a-b}$. Далі розв’язано саме цю задачу.\n\n1) $n\\ge 2$. Якщо записане лише одне число, то $a=b$, знаменник дорівнює нулю, і нічого дописати не можна.\n\n2) Серед початкових чисел є $1$. Число $\\frac{a+b}{a-b}$ натуральне лише при $a>b$. Тоді $a+b>a-b$, тобто це число більше за $1$. Тому одиницю дописати неможливо.\n\n3) Випадок $n=2$. Нехай спочатку записані $1$ і $m$, де $m>1$. Першим дописаним числом може бути лише $\\frac{m+1}{m-1}=1+\\frac{2}{m-1}$. Воно натуральне тоді й тільки тоді, коли $m-1$ є дільником числа $2$, тобто $m=2$ або $m=3$.\n\n4) Обидві пари підходять. Для $1$ і $2$ дописуємо $\\frac{2+1}{2-1}=3$, для $1$ і $3$ дописуємо $\\frac{3+1}{3-1}=2$. В обох випадках маємо числа $1,2,3$.\n\nНехай на дошці вже є всі числа $1,2,\\ldots,2k-1$, де $k\\ge 2$. Оскільки $k+1\\le 2k-1$, можна дописати\n$$\\frac{(k+1)+k}{(k+1)-k}=2k+1,$$\nа потім\n$$\\frac{(2k+1)+(2k-1)}{(2k+1)-(2k-1)}=\\frac{4k}{2}=2k.$$\nТепер на дошці є всі числа від $1$ до $2k+1$. Отже, за індукцією, починаючи з $1,2,3$, можна отримати будь-яке натуральне число.\n\nТаким чином, найменше значення $n$ дорівнює $2$, а початкові числа — це $1$ і $2$ або $1$ і $3$.",
+      "answer": "$n=2$; спочатку були записані $1$ і $2$ або $1$ і $3$ (для виправленого виразу $\\frac{a+b}{a-b}$; з виразом $\\frac{a-b}{a+b}$, як надруковано, описана ситуація неможлива)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the same result as the reference: the initial numbers were {1, 2} or {1, 3}. The extra \"n=2\" agrees with there being two numbers. The remark about which form of the expression was used concerns a possible typo in the problem statement and does not change the final answer, although its validity cannot be checked without the problem."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#8",
+      "solution": "**Upper bound.** A column of a square has 4 cells, each red or blue, so there are only $2^4=16$ possible colourings of a column. The first columns of all the squares must be pairwise different. Hence there are at most $16$ squares.\n\n**Construction with 16 squares.** For each ordered quadruple of colours $(a,b,c,d)$ (there are $2^4=16$ of them), colour one square as\n$$\\begin{pmatrix}a&b&c&d\\\\ b&c&d&a\\\\ c&d&a&b\\\\ d&a&b&c\\end{pmatrix}.$$\nFor each $k=1,2,3,4$, the $k$-th row of this square is the cyclic shift of $(a,b,c,d)$ by $k-1$ positions, and so is the $k$-th column. Therefore the $k$-th row alone, or the $k$-th column alone, determines the quadruple $(a,b,c,d)$ uniquely.\n\nSo any two squares built from different quadruples have different $k$-th rows and different $k$-th columns for every $k$. All the conditions are satisfied.\n\nHence the largest possible number of squares is $16$.",
+      "answer": "$16$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 16; they differ only in LaTeX formatting."
+      }
+    }
+  ]
+}

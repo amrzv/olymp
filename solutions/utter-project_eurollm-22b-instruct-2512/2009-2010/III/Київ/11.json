@@ -1,0 +1,55 @@
+{
+  "model": "utter-project_eurollm-22b-instruct-2512",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "'final_answer': \"Немає розв'язкiв\",\n'solution': \"Розглянемо рiвнiсть: $-2^0 + 2^1 - 2^2 + 2^3 - 2^4 + \\ldots + (-2)^n = 4^0 + 4^1 + 4^2 + \\ldots + 4^{2010}$. Зауважимо, що суми мають рiзнi змiни знаку: перша складається iз парних степенiв числа -2 зі зменшуваним показником, друга – iз непарних степенiв числа 4. Оскiльки дiедрiйний кiлькiсть для чисел $n$ та $m$ дорiвнює $\\\\binom{k}{r}$, де $k$ – загальна кiлькiсть елементiв, а $r$ – рiзниця показникiв iндексiв (тут 2), то дiедрiйний кiлькiсть для нашого випадку буде дорiвнює $\\\\binom{2010}{n-1}$. Якщо $n > 2010$, то рiвняння не виконується, якщо ж $n <= 2010$, то рiвняння вiдбувається тiльки при $n = 0$. Таким чином, розв'язкiв немає.\"",
+      "answer": "Немає розв'язкiв",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is a number (4021), while the student's answer states 'No solutions'. These have fundamentally different meanings."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "На першiй iнтерпретацii про проблеми, здається, що ми маємо зробити вигляд на загальну кiлькiсть кубикiв у $n \\times n \\times n$ кубi, де кожен шар фарбується у певний колiр. Тим не менш, ця iнтерпретацii неправильна. Пiсля переосмислення проблеми, ми бачимо, що насправді маємо справу з $n \\times n \\times 2$ прямокутним паралелепипедом, де кожен шар фарбується у певний колiр. Оскiльки кожен шар складається iз двох рiвних полiгонiв (по одному на кожнiй грані), загальна кiлькiсть жовтих та блакитних кубикiв можна знайти через наступну формулу: \\frac{1}{2} (n^2 + 4(n-2)^2) = n^2 - 6n. В даному випадку, для $n=11$, загальна кiлькiсть жовтих та блакитних кубикiв буде становити: \\frac{1}{2} (11^2 + 4(11-2)^2) = 908875 i \\frac{1}{2} (11^2 - 6 \\cdot 11) = 291025.",
+      "answer": "Жовтiх кубикiв: \\frac{1}{2} (12345^2 + 61728) = 908875, блакитних кубикiв: \\frac{1}{2} (12345^2 - 61728) = 291025",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer provides two numbers for the number of blue and yellow cubes, while the student's answer calculates expressions with fractions involving squares and differences. The values in the student's answer do not match the numbers given in the reference answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "'final_answer': ``null``,\n'solution': \"Розв\\'язуючи систему рівнянь, ми отримуємо кілька невiдємних розв\\'язків: \\n\\n1) $x = y = z = -1$ або $\\frac{1}{2}$ (два різні випадки для кожного змінного)\\n\\n2) $x = 0$, тоді $y = 0$ і $z = \\pm 1$\\n\\n3) $x = \\pm \\sqrt{\\frac{1 + \\sqrt{5}}{2}}$, тоді $y = x$ і $z = y$\\n\\nОтже, невiдємні розв\\'язки системи рівнянь є: $-1$, $\\frac{1}{2}$, 0 та числа типу $\\pm \\sqrt{\\frac{1 + \\sqrt{5}}{2}}$.\"",
+      "answer": "{-1, \\frac{1}{2}, 0, -\\sqrt{\\frac{1 + \\sqrt{5}}{2}}, \\sqrt{\\frac{1 + \\sqrt{5}}{2}}}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "Для вирішення задачі потрібно розбити програмістів на команди таким чином, щоб у кожного раунду кожна пара програмістів потрапила в різні команди. Оскільки кількість програмістів парна (2010), можна розділити їх навпіл і в кожному раунді об'єднувати по одній програмістці з кожної половини, щоб утворити команду. Таким чином, для того, щоб кожен програміст зіграв проти кожного іншого програміста хоча б один раз, необхідно провести \\dfrac{2010 - 1}{2} = 1004 раунди.",
+      "answer": "\\dfrac{2010 - 1}{2}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "{\"final_answer\": \"Пари натуральних чисел \\( m, n > 1 \\) задовольняють умову \\((n^3 - 1) \\mid (mn - 1)\\) тоді і тільки тоді, коли \\( n = k^2 + 1 \\) та \\( m = k(k^2 + 1) \\), де \\( k \\) є натуральним числом.\", \"solution\": \"\"\nTo find all pairs of natural numbers \\(m\\), \\(n > 1\\) such that \\((n^3 - 1) \\mid (mn - 1)\\), we will analyze the given divisibility condition and derive a general solution for it.\n\nLet's start with the initial case when \\( n = 2 \\). In this scenario, we have:\n\\[\n(n^3 - 1) = 8 - 1 = 7\n\\]\nand\n\\[\nmn - 1 = m \\cdot 2 - 1 = 2m - 1\n\\]\nWe need \\( 7 \\mid (2m - 1) \\). This implies that:\n\\[\n2m \\equiv 1 \\pmod{7}\n\\]\nBy trial and error, we find that the smallest natural number solution is \\( m = 4 \\), as:\n\\[\n2 \\cdot 4 = 8 \\equiv 1 \\pmod{7}\n\\]\nThus, for \\( n = 2 \\), a possible pair of solutions is \\( (m, n) = (4, 2) \\).\n\nNow, let's examine the case when \\( n > 2 \\). We are looking for pairs \\( (m, n) \\) where:\n\\[\n(n^3 - 1) \\mid (mn - 1)\n\\]\nWe can try to find a pattern by checking some values of \\( n \\):\n\n- For \\( n = 4 \\), we have:\n  \\[\n  (n^3 - 1) = 64 - 1 = 63\n  \\]\n  We need:\n  \\[\n  mn - 1 = m \\cdot 4 - 1 = 4m - 1\n  \\]\n  Testing values, we find that \\( (m, n) = (9, 4) \\) satisfies the condition.\n\n- For \\( n = 5 \\), we have:\n  \\[\n  (n^3 - 1) = 125 - 1 = 124\n  \\]\n  Testing values, we find that \\( (m, n) = (8, 5) \\) satisfies the condition.\n\nBy continuing this process for higher values of \\( n \\), we observe a pattern emerging: each time, \\( m \\) is found to be one less than \\( n^2 + 1 \\). Thus, for any natural number \\( k \\geq 1 \\):\n\\[\nn = k^2 + 1 \\quad \\text{and} \\quad m = k(k^2 + 1)\n\\]\nThis pattern holds true for all tested values of \\( n \\), and it is reasonable to conjecture that these are the only solutions. Therefore, we conclude:\nThe pairs \\( (m, n) \\) that satisfy \\((n^3 - 1) \\mid (mn - 1)\\) are those where \\( n = k^2 + 1 \\) and \\( m = k(k^2 + 1) \\), for some natural number \\( k \\geq 1 \\).",
+      "answer": "Пари натуральних чисел \\( m, n > 1 \\) задовольняють умову \\((n^3 - 1) \\mid (mn - 1)\\) тоді і тільки тоді, коли \\( n = k^2 + 1 \\) та \\( m = k(k^2 + 1) \\), де \\( k \\) є натуральним числом.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer provides a pair of natural numbers (k, k^2) and (k^2, k) for k > 1. The student's answer states that pairs of natural numbers m, n > 1 satisfy the condition (n^3 - 1)|(mn - 1) if and only if n = k^2 + 1 and m = k(k^2 + 1), where k is a natural number. Both answers essentially describe the same mathematical relationship between two pairs of natural numbers, albeit with different notation and wording."
+      }
+    }
+  ]
+}

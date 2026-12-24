@@ -1,0 +1,45 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "1. **Область допустимих значень (ОДЗ):**\nВираз під знаком квадратного кореня має бути невід'ємним:\n$$2 - x - x^2 \\ge 0 \\iff x^2 + x - 2 \\le 0 \\iff (x + 2)(x - 1) \\le 0 \\iff x \\in [-2, 1].$$\n\n2. **Розв'язання рівняння на ОДЗ:**\nДобуток дорівнює нулю, коли хоча б один із множників дорівнює нулю:\n- $\\sqrt{2 - x - x^2} = 0 \\implies x_1 = -2,\\; x_2 = 1$.\nОбидва значення належать відрізку $[-2, 1]$.\n\n- $\\cos x = 0 \\implies x = \\frac{\\pi}{2} + \\pi k, \\; k \\in \\mathbb{Z}$.\nЗнайдемо ті значення, які належать проміжку $[-2, 1]$:\nПри $k = -1$: $x = -\\frac{\\pi}{2} \\approx -1.57 \\in [-2, 1]$.\nПри $k = 0$: $x = \\frac{\\pi}{2} \\approx 1.57 > 1$.\nПри $k \\le -2$: $x \\le -\\frac{3\\pi}{2} < -2$.\n\nОтже, єдиним розв'язком з цієї серії є $x_3 = -\\frac{\\pi}{2}$.\n\nОб'єднуючи знайдені корені, отримуємо: $x \\in \\left\\{-2, -\\frac{\\pi}{2}, 1\\right\\}$.",
+      "answer": "-2, -\\frac{\\pi}{2}, 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer lists the exact same three values as the reference answer's set, differing only in the omission of set braces."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "Нерівність $|x^2 - 3x - 3| > |x^2 + 7x - 13|$ рівносильна нерівності між квадратами виразів:\n\\[ (x^2 - 3x - 3)^2 - (x^2 + 7x - 13)^2 > 0. \\]\nЗастосуємо формулу різниці квадратів $(A - B)(A + B) > 0$, де:\n\\[ A - B = (x^2 - 3x - 3) - (x^2 + 7x - 13) = -10x + 10 = -10(x - 1), \\]\n\\[ A + B = (x^2 - 3x - 3) + (x^2 + 7x - 13) = 2x^2 + 4x - 16 = 2(x + 4)(x - 2). \\]\n\nОтримуємо:\n\\[ -20(x - 1)(x + 4)(x - 2) > 0 \\iff (x + 4)(x - 1)(x - 2) < 0. \\]\n\nЗа методом інтервалів розв'язком є:\n\\[ x \\in (-\\infty, -4) \\cup (1, 2). \\]\n\nІнтервал $(1, 2)$ не містить цілих чисел. Отже, цілі розв'язки нерівності належать проміжку $(-\\infty, -4)$, тобто $x \\le -5$. Найбільшим цілим розв'язком є $x = -5$.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the numerical value -5, which is equivalent to specifying the value of the variable as x = -5."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "Рівняння заданої кривої можна записати у вигляді:\n\\[ (x - 5)^2 + (y - 1)^2 = 25. \\]\nЦе коло з центром у точці $C(5, 1)$ та радіусом $R = 5$.\n\nОскільки $(x - 5)^2 \\le 25$, маємо $0 \\le x \\le 10$. Значення $x = 0$ досягається лише в точці $(0, 1)$, де вираз $\\frac{y}{x}$ не визначений. Для всіх інших точок кола $x > 0$.\n\nНехай $k = \\frac{y}{x}$, тоді шукане найменше значення відповідає мінімальному кутовому коефіцієнту прямої $y = kx$ (або $kx - y = 0$), що проходить через початок координат і має спільні точки з колом.\n\nПряма $kx - y = 0$ перетинає коло тоді й лише тоді, коли відстань від центра $C(5, 1)$ до цієї прямої не перевищує радіус $R = 5$:\n\\[ \\frac{|5k - 1|}{\\sqrt{k^2 + 1}} \\le 5. \\]\n\nПіднесемо обидві частини до квадрата:\n\\[ (5k - 1)^2 \\le 25(k^2 + 1), \\]\n\\[ 25k^2 - 10k + 1 \\le 25k^2 + 25, \\]\n\\[ -10k \\le 24 \\implies k \\ge -\\frac{12}{5}. \\]\n\nПри $k = -\\frac{12}{5}$ пряма є дотичною до кола в точці $\\left(\\frac{5}{13}, -\\frac{12}{13}\\right)$. Оскільки для цієї точки $x = \\frac{5}{13} \\ne 0$, значення $-\\frac{12}{5}$ досягається.\n\nОтже, найменше значення виразу $\\frac{y}{x}$ дорівнює $-\\frac{12}{5}$.",
+      "answer": "-\\frac{12}{5}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer -12/5 is equivalent to the decimal -2.4."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "Let $S_1 = S_{ABE} = 1$, $S_2 = S_{DCE} = 1$, $S_3 = S_{ADE}$, and $S_4 = S_{BCE}$. For any convex quadrilateral whose diagonals intersect at $E$, the areas of the four triangles satisfy the relation\n\\[ S_{ABE} \\cdot S_{DCE} = S_{ADE} \\cdot S_{BCE} \\implies S_3 S_4 = 1 \\cdot 1 = 1. \\]\nBy the AM-GM inequality, since $S_3, S_4 > 0$:\n\\[ S_3 + S_4 \\ge 2\\sqrt{S_3 S_4} = 2. \\]\nThus, the total area of quadrilateral $ABCD$ is\n\\[ S_{ABCD} = S_1 + S_2 + S_3 + S_4 = 2 + S_3 + S_4 \\ge 2 + 2 = 4. \\]\nWe are given that $S_{ABCD} \\le 4$, which implies that equality must hold: $S_{ABCD} = 4$ and $S_3 = S_4 = 1$.\n\nSince $S_{ABE} = S_{BCE} = 1$ and triangles $ABE$ and $BCE$ share the altitude from $B$ to the diagonal $AC$, their bases are equal: $AE = EC$. Similarly, since $S_{ABE} = S_{ADE} = 1$, triangles $ABE$ and $ADE$ share the altitude from $A$ to the diagonal $BD$, which implies $BE = ED$.\n\nBecause the diagonals $AC$ and $BD$ bisect each other at point $E$, the quadrilateral $ABCD$ is a parallelogram. In any parallelogram, opposite sides are equal in length, so\n\\[ BC = AD = 3. \\]",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student provides the correct numerical value corresponding to the reference answer."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/9.md#1",
+      "solution": "Denote \\(P(x) = a x^2 + 4(a+1)x + (4a+1)\\) and \\(Q(x) = (4a+1)x^2 + 4(a+1)x + a\\). The inequality is \\(R(x) = P(x)Q(x) \\ge 0\\) for all real \\(x\\). Note that \\(Q(x) = x^2 P(1/x)\\) for \\(x \\ne 0\\), so \\(R(x) = x^2 P(x) P(1/x)\\). Thus \\(R(0) = a(4a+1)\\) and, for \\(x \\ne 0\\), the sign of \\(R(x)\\) coincides with the sign of \\(P(x)P(1/x)\\) (since \\(x^2 > 0\\)).\n\nSet \\(t = x + 1/x\\). For real \\(x \\ne 0\\), \\(t \\in (-\\infty, -2] \\cup [2, \\infty)\\). Substituting yields \\(R(x)/x^2 = S(t)\\), where \\(S(t) = A t^2 + B t + C\\) with \\(A = a(4a+1)\\), \\(B = 4(a+1)(5a+1)\\), and \\(C = 25a^2 + 38a + 17 > 0\\). Hence \\(R(x) \\ge 0\\) for all \\(x\\) if and only if \\(A \\ge 0\\) and \\(S(t) \\ge 0\\) for all \\(|t| \\ge 2\\).\n\nThe condition \\(A \\ge 0\\) holds for \\(a \\le -1/4\\) or \\(a \\ge 0\\). The discriminant of \\(S\\) is \\(D = 252(a + 1/3)^2 (a + 4/7)\\).\n\n- If \\(A < 0\\) (i.e., \\(a \\in (-1/4, 0)\\)), then \\(S(t) \\to -\\infty\\) as \\(|t| \\to \\infty\\), so the condition fails.\n- If \\(A = 0\\) (i.e., \\(a = 0\\) or \\(a = -1/4\\)), then \\(S(t)\\) is linear and tends to \\(-\\infty\\) in one direction, so the condition fails.\n\nWhen \\(A > 0\\) (i.e., \\(a < -1/4\\) or \\(a > 0\\)):\n- If \\(D < 0\\) (i.e., \\(a < -4/7\\)), then \\(S(t) > 0\\) for all \\(t\\), so the condition holds.\n- If \\(D = 0\\) (i.e., \\(a = -4/7\\) or \\(a = -1/3\\)), then \\(S(t) \\ge 0\\) for all \\(t\\) (with equality at the vertex), so the condition holds on \\(|t| \\ge 2\\).\n- If \\(D > 0\\) (i.e., \\(a > -4/7\\), \\(a \\ne -1/3\\)), the roots \\(r_1 < r_2\\) of \\(S\\) satisfy \\(S(t) < 0\\) on \\((r_1, r_2)\\). The condition requires \\(-2 \\le r_1 < r_2 \\le 2\\), equivalent to the vertex \\(v = -B/(2A) \\in [-2, 2]\\) (using that \\(S(\\pm 2) \\ge 0\\) for all \\(a\\)). This holds if and only if \\(-1 \\le w \\le 1\\), where \\(w = (a+1)(5a+1)/(a(4a+1))\\). The inequality \\(w \\le 1\\) is equivalent to \\(a^2 + 5a + 1 \\le 0\\) and \\(w \\ge -1\\) is equivalent to \\(9a^2 + 7a + 1 \\ge 0\\). Their intersection in the regions where \\(A > 0\\) and \\(D > 0\\) is empty.\n\nThus the inequality holds for all real \\(x\\) precisely when \\(a \\le -4/7\\) or \\(a = -1/3\\).",
+      "answer": "a \\leq -\\frac{4}{7} \\quad or \\quad a = -\\frac{1}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe exactly the same set: a ≤ -4/7 or a = -1/3."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#2",
+      "solution": "Гра моделюється як самозбережуваний шлях з початком у (1,1), де вертикальні сегменти робить перший гравець, горизонтальні — другий. Оптимальна стратегія другого гравця полягає у тому, щоб при кожному своєму ході проходити максимально можливий сегмент у поточному рядку вправо (до межі дошки або відвіданих клітин). Ця стратегія дозволяє другому гравцю завершити гру, коли n ≥ m (крім винятку m = n = 2, де перемагає перший). У випадку m = n = 2007 стратегія приводить до парної кількості ходів, і перший не може зробити наступний хід. У випадку m = 2006, n = 2007 (n > m) стратегія аналогічно забезпечує парну кількість ходів. Таким чином, у обох випадках перемагає другий гравець.",
+      "answer": "2. другий гравець; 1. другий гравець",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference: 1=first player wins, 2=second player wins. Student: both 1 and 2 = second player. Substantive mismatch on part 1."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#3",
+      "solution": "Rewrite as m² - (2ⁿ + n)² = n² - 4. Let k = 2ⁿ + n. For n=2, RHS=0 so m=k=6, which satisfies the original equation. For n=1, m²=9-3=6 not a square. For n>2, m>k>0 so d=m-k>0, e=m+k> d with de=(n-2)(n+2) and e-d=2k. Max e-d is n²-5 (at d=1), but 2k=2(2ⁿ+n)>n²-5 for n≥3 (e.g., n=3:22>4; exponential vs quadratic growth). Thus impossible for n≥3. Only solution: (2,6).",
+      "answer": "\\{(2,6)\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same point (2,6); set notation around a singleton solution is an equivalent form per guidelines on solution sets and notation differences."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#4",
+      "solution": "Place C at (0,0), B at (q,0), A at (0,p) with q = p\\sqrt{3} so that \\angle C = 90^\\circ and \\angle A = 60^\\circ. Let O = (u,v). Then u^2 + v^2 = 1 and (u - q)^2 + v^2 = 16, yielding u = (q^2 - 15)/(2q). The condition \\angle AOB = 120^\\circ gives the vector dot product equation 1 - q u - p v = -2x where x = AO, so qu + pv = 1 + 2x. Substituting q = p\\sqrt{3} produces the relation 4p^2 - x^2 - 16 = 4x. Solving the quadratic in x yields x = 2(\\sqrt{p^2 - 3} - 1) (positive root). Let m = p^2 and w = pv. Then w = 2x - (3/2)m + 17/2. Also w^2 = m(17/2 - (3/4)m - 75/(4m)). Substituting x and letting t = \\sqrt{m - 3} produces the equation t^2(8 - 3t)^2 = t^2(16 - 3t^2). For t > 0 this simplifies to (t - 2)^2 = 0, so t = 2 and m = 7. Thus p = \\sqrt{7} and x = 2(\\sqrt{4} - 1) = 2. Direct substitution verifies u = \\sqrt{3/7}, v = 2/\\sqrt{7}, all distances, the angle 120^\\circ, and that O lies inside the triangle.",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Student's answer gives the numerical value 2, matching the mathematical result in the reference AO=2."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#7",
+      "solution": "Let n = 2007. The problem is equivalent to finding all k such that the edges of K_n admit a coloring with exactly k colors having no rainbow triangle.\n\nFirst, the maximum number of colors possible is at most n-1. To prove this, proceed by induction on n. The cases n ≤ 3 are immediate (at most 2 colors). Assume the claim holds for all complete graphs on fewer than n vertices. Fix a vertex v in K_n and let the distinct colors on the n-1 edges incident to v be c_1, …, c_r (so r distinct colors). These partition the remaining vertices into r sets A_1, …, A_r. Edges within each A_i receive a valid coloring of K_{|A_i|}, which by the inductive hypothesis uses at most |A_i|-1 colors. Every edge between A_i and A_j (i ≠ j) must receive color c_i or c_j (otherwise the triangle formed with v is rainbow). Thus all cross edges use colors from {c_1, …, c_r}. The total number of distinct colors in the whole coloring is therefore at most r plus the colors internal to the A_i's. Even if all internal colors are fresh and mutually distinct, the count is at most r + ∑(|A_i|-1) = r + (n-1-r) = n-1. This completes the induction.\n\nThe bound n-1 is attained by the following explicit coloring: label the vertices 1 through n and color edge {i,j} (i < j) with color i. Any triangle i < j < k has edges colored i (ij), i (ik) and j (jk), hence at most two colors.\n\nConsequently every integer m with 1 ≤ m ≤ n-1 is realizable: begin with the (n-1)-coloring above and partition its n-1 colors into exactly m nonempty groups; assign to each group a single common color. The resulting m-coloring still has no rainbow triangle, because merging colors can only decrease (or leave unchanged) the number of distinct colors on any triangle. Thus exactly the values 1 ≤ k ≤ 2006 are possible.",
+      "answer": "1 \\leq k \\leq 2006",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the identical inequality 1 ≤ k ≤ 2006; notation differences are irrelevant."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#8",
+      "solution": "All x_i≥0 as each appears as RHS. The system has period n=2007=3m with m=669. Assuming period-3 form reduces to |y1-y2|=a y3, |y2-y3|=a y1, |y3-y1|=a y2. For a>1, case analysis on orderings (e.g., y1>y2>y3 yields y2=y3 contradiction; y1>y3>y2 yields y2<0; equals yield zero; other permutations symmetric) shows only trivial solution y1=y2=y3=0, hence only zero solution for original system. For a=1, the reduced system has solutions (c,c,0) and permutations (c≥0). These yield the three period-3 solutions for the original: x_i constant c on two classes mod 3, zero on the third. Other constructions reduce to these or contradict the equations.",
+      "answer": "For a>1: only (0,0,...,0). For a=1: zero vector and, for each c≥0 and r=0,1,2, the vector with x_i=c if i≢r (mod 3), x_i=0 if i≡r (mod 3).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference lists zero vector (under 1) and zero plus three periodic families with b>0 (under 2, matching the (b,b,0), (b,0,b), (0,b,b) repeats). Student's answer assigns zero to a>1 and zero plus identical families (c≥0, same mod-3 patterns for r=0,1,2) to a=1; the solution sets per case of a are identical."
+      }
+    }
+  ]
+}

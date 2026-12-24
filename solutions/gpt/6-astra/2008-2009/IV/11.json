@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/11.md#1",
+      "solution": "Трійка \\((0,0,0)\\) є розв’язком за будь-якого \\(a\\). З першого рівняння \\(y=-x-z\\), тому друге рівняння набуває вигляду\n\\[\nx^2+(2-a)xz+z^2=0.\n\\]\nЯкщо \\(z=0\\), то \\(x=y=0\\). Якщо ж \\(z\\ne0\\), поділивши на \\(z^2\\) і позначивши \\(t=x/z\\), дістанемо\n\\[\nt^2+(2-a)t+1=0.\n\\]\nКожен дійсний корінь \\(t\\) дає ненульовий розв’язок \\((x,y,z)=(t,-t-1,1)\\). Отже, початкова система має єдиний розв’язок тоді й лише тоді, коли це квадратне рівняння не має дійсних коренів, тобто\n\\[\nD=(2-a)^2-4=a(a-4)<0.\n\\]\nЗвідси \\(0<a<4\\).",
+      "answer": "\\(a\\in(0,4)\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a lies in the open interval (0,4)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#2",
+      "solution": "Для кожної чотириелементної підмножини \\(A\\subset M\\) визначимо \\(A^*=\\{48/a:a\\in A\\}\\). Відображення \\(a\\mapsto48/a\\) переставляє елементи \\(M\\), тому \\(A^*\\) також є чотириелементною підмножиною \\(M\\), причому \\((A^*)^*=A\\).\n\nПозначимо добуток елементів \\(A\\) через \\(P(A)\\). Тоді\n\\[P(A)P(A^*)=48^4=2304^2.\\]\nЯкщо \\(P(A)<2009\\), то\n\\[P(A^*)=\\frac{2304^2}{P(A)}>\\frac{2304^2}{2009}>2009.\\]\nОтже, це відображення ін’єктивно зіставляє кожній підмножині з добутком меншим за \\(2009\\) підмножину з добутком більшим за \\(2009\\).\n\nВодночас підмножина \\(A_0=\\{1,2,24,48\\}\\) має добуток \\(2304>2009\\) і задовольняє \\(A_0^*=A_0\\). Оскільки відображення є оберненим до самого себе, єдиний прообраз \\(A_0\\) — сама \\(A_0\\). Тому вона не відповідає жодній підмножині з добутком меншим за \\(2009\\). Отже, підмножин із добутком більшим за \\(2009\\) строго більше.",
+      "answer": "Більше підмножин, добуток елементів яких більший за \\(2009\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that there are more sets (subsets) whose product of elements is greater than 2009."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#4",
+      "solution": "Для кожного \\(k\\ge2\\) визначимо додатні цілі числа \\(t_k,m_k\\) рівністю\n\\[\nt_k+m_k\\sqrt6=(5+2\\sqrt6)^k.\n\\]\nТоді \\(t_k^2-6m_k^2=1\\), \\(m_k\\ge20\\), а \\(t_k\\to\\infty\\).\n\nПокладемо \\(x=2m_k-1\\), \\(y=2m_k\\), \\(z=2m_k+1\\), \\(t=t_k\\). Маємо\n\\[\nx^2+y^2+z^2=12m_k^2+2=2t_k^2.\n\\]\nОскільки \\(x,y\\) — сусідні цілі числа, НСД усіх чотирьох чисел дорівнює \\(1\\). Крім того,\n\\[\nt_k^2-(2m_k+1)^2=2m_k(m_k-2)>0,\n\\]\nтому \\(x<y<z<t\\). Отже, ця четвірка задовольняє всі вимоги умови. Для неї\n\\[\nxy+yz+zx=12m_k^2-1=2t_k^2-3.\n\\]\nТаким чином, многочлен\n\\[\nQ(u)=2P(u)+2P(2u^2-3)-P(2u^2)\n\\]\nмає нескінченно багато різних коренів \\(t_k\\), а отже, \\(Q\\equiv0\\).\n\nЯкщо \\(P\\) має степінь \\(d\\ge1\\) і старший коефіцієнт \\(a\\ne0\\), то коефіцієнт при \\(u^{2d}\\) у \\(Q\\) дорівнює\n\\[\n2a\\,2^d-a\\,2^d=2^d a\\ne0,\n\\]\nщо суперечить \\(Q\\equiv0\\). Тому \\(P\\) сталий. Для \\(P\\equiv c\\) початкова рівність дає \\(4c=c\\), звідки \\(c=0\\). Нульовий многочлен справді задовольняє умову.",
+      "answer": "\\(P(x)\\equiv 0\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student gives only P(x)=0, while the reference also includes P(x)=x and P(x)=-2. The solution sets are therefore different."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#5",
+      "solution": "Функція \\(f(t)=2t^3+t-2\\) строго зростає на \\(\\mathbb R\\). Завдяки циклічній симетрії можна вважати, що \\(x=\\max\\{x,y,z\\}\\). Тоді\n\\[\nf(y)=x^3\\ge y^3=f(z),\n\\]\nтому \\(y\\ge z\\). Звідси\n\\[\nf(z)=y^3\\ge z^3=f(x),\n\\]\nотже, \\(z\\ge x\\). Таким чином, \\(x\\ge y\\ge z\\ge x\\), тобто \\(x=y=z=t\\).\nПідставляючи в систему, отримуємо\n\\[\nt^3+t-2=(t-1)(t^2+t+2)=0.\n\\]\nОскільки \\(t^2+t+2=(t+\\tfrac12)^2+\\tfrac74>0\\), маємо \\(t=1\\). Трійка \\((1,1,1)\\) задовольняє всі три рівняння.",
+      "answer": "\\((x,y,z)=(1,1,1)\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x = y = z = 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#6",
+      "solution": "Since \\(|m|\\) ranges over all nonnegative integers, taking \\(n=1\\) gives\n\\[\nf(k+2)-f(k+1)=f(k+1)-f(k)\\qquad(k\\ge0).\n\\]\nThus the successive differences are constant, so\n\\[\nf(k)=c+ak\\qquad(k\\ge0),\n\\]\nwhere \\(c=f(0)\\) and \\(a=f(1)-c\\) are integers.\n\nLikewise, taking \\(n=-1\\) shows that the sequence \\(f(-k)\\), \\(k\\ge0\\), is arithmetic. Hence\n\\[\nf(-k)=c+k(f(-1)-c)=c-bk,\n\\]\nwhere \\(b=c-f(-1)\\in\\mathbb Z\\). This gives the stated piecewise formula.\n\nConversely, let \\(a,b,c\\) be any integers and define \\(f\\) by that formula. For every \\(k=|m|\\ge0\\), the arguments \\(nk,n(k+1),n(k+2)\\) form an arithmetic progression lying entirely in one of the two half-lines. On each half-line, \\(f\\) is affine, with both formulas agreeing at zero. Therefore their function values form an arithmetic progression, which is exactly the required equality.",
+      "answer": "\\(f(n)=\\begin{cases}an+c,&n\\ge 0,\\\\bn+c,&n<0,\\end{cases}\\qquad a,b,c\\in\\mathbb Z.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "After swapping the parameter names b and c, the formulas agree for all nonzero integers. However, the reference specifies only positive and negative integers, while the student additionally includes n=0 and fixes f(0) to the common intercept."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#8",
+      "solution": "Розглянемо зв’язний граф міст і доріг; нехай він має \\(n\\) вершин. Візьмемо найдовший простий шлях \\(v_1,v_2,\\ldots,v_k\\). За умовою \\(k<n\\). Усі сусіди його кінців належать цьому шляху, інакше його можна було б продовжити.\n\nВизначимо множини індексів\n\\[\nA=\\{i:1\\le i<k,\\ v_1v_{i+1}\\in E(G)\\},\\qquad\nB=\\{i:1\\le i<k,\\ v_iv_k\\in E(G)\\}.\n\\]\nМаємо \\(|A|\\ge m\\) та \\(|B|\\ge m\\). Якби деякий індекс \\(i\\) належав обом множинам, існував би цикл\n\\[\nv_1,v_2,\\ldots,v_i,v_k,v_{k-1},\\ldots,v_{i+1},v_1,\n\\]\nщо містить усі \\(k\\) вершин шляху. Через зв’язність графа та нерівність \\(k<n\\) існувало б ребро від цього циклу до вершини поза ним. Почавши з цієї зовнішньої вершини та пройшовши всі вершини циклу без замикання, отримали б шлях на \\(k+1\\) вершинах — суперечність.\n\nОтже, \\(A\\cap B=\\varnothing\\), тому\n\\[\n2m\\le |A|+|B|\\le k-1,\n\\qquad n\\ge k+1\\ge 2m+2.\n\\]\nМежа досягається: розділимо \\(2m+2\\) міст на групи розмірів \\(m\\) і \\(m+2\\) та сполучимо дорогами всі пари міст із різних груп, не прокладаючи доріг усередині груп. Ця система зв’язна, а кількість доріг із кожного міста дорівнює \\(m\\) або \\(m+2\\). Кожний простий шлях чергує міста двох груп, тому кількості відвіданих міст у них відрізняються щонайбільше на один. Оскільки розміри груп відрізняються на два, відвідати всі міста таким шляхом неможливо.",
+      "answer": "\\(2m+2\\) міст",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 2m+2. The student's addition of “міст” (cities) simply labels the count and does not change the result."
+      }
+    }
+  ]
+}

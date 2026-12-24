@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/8.md#1",
+      "solution": "The expressions under the square roots require \\(x^2+y\\ge 1\\). Both square roots and both absolute values are nonnegative, so the first equation forces \\(\\sqrt{x^2+y}\\le 1\\) and therefore \\(x^2+y\\le 1\\). Combined with the domain condition this yields\n\\[x^2+y=1.\\]\nConsequently \\(\\sqrt{x^2+y}=1\\) and \\(|y+3|=0\\), i.e., \\(y=-3\\). Substituting into the equality already obtained gives \\(x^2=4\\), so \\(x=\\pm 2\\).\n\nThe second equation now becomes \\(|x+3|=1\\). This holds only for \\(x=-2\\). Direct substitution confirms that the pair \\((x,y)=(-2,-3)\\) satisfies both original equations and lies in the domain. No other pairs are possible.",
+      "answer": "(-2,-3)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same ordered pair of numbers (-2,-3); the only differences are LaTeX delimiters and spacing."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#2",
+      "solution": "Для дошки $n\\times n$ при $n=1$ перший гравець програє одразу. Для всіх $n\\ge 2$ перший гравець має виграшну стратегію. Він починає з повного ходу по першому стовпчику (з клітини $(1,1)$ на $(n,1)$). Після цього виникає позиція $W(n)$, у якій другий гравець ходить горизонтально вздовж верхнього ряду решти дошки $n\\times(n-1)$.\n\nУ позиції $W(n)$ вертикальний гравець завжди відповідає повним ходом по тому стовпчику, на якому щойно зупинився суперник (усі клітини цього стовпчика ще вільні). Такий хід завжди можливий. Незалежно від довжини та напрямку горизонтальних ходів другого гравця гра зводиться до послідовного заповнення стовпчиків, з’єднаних відрізками на верхньому та нижньому рядах. Вертикальний гравець робить хід після кожного ходу суперника і ніколи не втрачає можливості ходу, тоді як другий гравець рано чи пізно виявляється заблокованим (обидва сусідні поля його ряду вже зайняті або лежать за межами дошки). Отже, $W(n)$ — програшна позиція для горизонтального гравця.\n\nОскільки перший гравець першим ходом переводить гру в $W(n)$, він виграє. Зокрема, на дошці $8\\times 8$ виграє перший гравець.",
+      "answer": "перший гравець",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the first player as the winner of the game. The student omits the verb \"wins\" but this is only a wording/abbreviation difference, not a change in mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#4",
+      "solution": "The equation is equivalent to\n\\[\na^2+b^2+1=3c^2,\n\\]\nwhere \\(a=\\tau(m)\\ge 1\\), \\(b=\\tau(n+15)\\ge 1\\) and \\(c=\\tau(n(n+3))\\ge 3\\) are positive integers.\nSquares modulo \\(4\\) are \\(0\\) or \\(1\\). If \\(c\\) is even then the right-hand side is \\(0\\pmod{4}\\), so \\(a^2+b^2\\equiv 3\\pmod{4}\\), which is impossible. Thus \\(c\\) is odd, which forces \\(n(n+3)\\) to be a perfect square (since \\(\\tau(k)\\) is odd if and only if \\(k\\) is a square).\nThe equation \\(n(n+3)=k^2\\) rearranges to\n\\[\n(2n+3)^2-(2k)^2=9.\n\\]\nThe positive factor pairs of \\(9\\) in which the first factor is at most the second are \\((1,9)\\) and \\((3,3)\\). These yield only the solutions \\(n=1\\) (with \\(k=2\\)) and \\(n=0\\) (not a natural number). Hence the only possible natural number is \\(n=1\\).\nSubstituting \\(n=1\\) gives \\(c=\\tau(4)=3\\) and \\(b=\\tau(16)=5\\), so\n\\[\n\\tau(m)^2+25+1=27\\implies\\tau(m)=1.\n\\]\nThus \\(m=1\\). Direct substitution confirms that the pair \\((m,n)=(1,1)\\) satisfies the original equation, and it is the unique solution.",
+      "answer": "(1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same ordered pair (1,1); the only differences are LaTeX delimiters, spacing, and punctuation."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#5",
+      "solution": "The equation implies n^3 ≡ 2007 (mod 7). Since 2007 = 7*286 + 5, this is n^3 ≡ 5 (mod 7). Direct computation of all residues shows that cubes modulo 7 are only 0, 1 and 6 (≡ -1). As 5 is not among these values, no integer n exists, and therefore there are no integer pairs (m, n).",
+      "answer": "no integer solutions",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference says the equation has no solutions (unqualified). The student says there are no integer solutions. Restricting to integers is a substantive difference in meaning, not just language or wording."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#6",
+      "solution": "Припустимо, що існує дійсне число \\(x\\), для якого обидва числа \\(x-\\sqrt{3}\\) та \\(x^3+\\sqrt{3}\\) є раціональними. Нехай \\(a=x-\\sqrt{3}\\in\\mathbb{Q}\\). Тоді \\(x=a+\\sqrt{3}\\). Обчислимо\n\\[\nx^3=(a+\\sqrt{3})^3=a^3+3a^2\\sqrt{3}+9a+3\\sqrt{3}=(a^3+9a)+(3a^2+3)\\sqrt{3}.\n\\]\nЗвідси\n\\[\nx^3+\\sqrt{3}=(a^3+9a)+(3a^2+4)\\sqrt{3}.\n\\]\nПозначимо \\(p=a^3+9a\\in\\mathbb{Q}\\) та \\(q=3a^2+4\\). Оскільки \\(a\\in\\mathbb{Q}\\), маємо \\(q\\in\\mathbb{Q}\\) і, крім того, \\(q\\ge4>0\\). Якщо \\(p+q\\sqrt{3}\\) раціональне, то \\(q\\sqrt{3}\\) раціональне. Але \\(q\\ne0\\), тому \\(\\sqrt{3}\\) було б раціональним, що суперечить ірраціональності \\(\\sqrt{3}\\).\nОтже, такого дійсного \\(x\\) не існує.",
+      "answer": "Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both are negative answers in Ukrainian: «не можуть» means «cannot» and «Ні» means «No». For a yes/no or possibility question they denote the same result."
+      }
+    }
+  ]
+}

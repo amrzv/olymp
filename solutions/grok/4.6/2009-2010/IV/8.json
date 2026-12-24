@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/8.md#1",
+      "solution": "Let \\(A=n^2-10n+23\\), \\(B=n^2-9n+31\\) and \\(C=n^2-12n+46\\). Natural numbers are the positive integers, and a prime must be an integer greater than 1.\n\nIf \\(n\\) is even then every term of \\(C\\) is even, so \\(C\\) is even. Completing the square gives \\(C=(n-6)^2+10\\ge 10>2\\). Thus \\(C\\) is composite for every even \\(n\\).\n\nIf \\(n\\) is odd then every term of \\(A\\) except the middle one is odd, so \\(A\\) is even. The equation \\(A=2\\) is equivalent to \\((n-3)(n-7)=0\\), hence holds only for the odd values \\(n=3\\) and \\(n=7\\). For every other odd natural number one has either \\(A\\le-1\\) or \\(A\\ge 14\\) (even), so \\(A\\) is not prime.\n\nIt remains only to check the two candidates:\n- \\(n=3\\) yields \\(A=2\\), \\(B=13\\), \\(C=19\\), all prime;\n- \\(n=7\\) yields \\(A=2\\), \\(B=17\\), \\(C=11\\), all prime.\n\nTherefore the only such natural numbers are \\(3\\) and \\(7\\).",
+      "answer": "3, 7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers report the same pair of values 3 and 7 for n; omitting the explicit n= labels is only a difference of notation/formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#2",
+      "solution": "Let \\(a_1,\\dots,a_n\\) be real numbers such that every three consecutive terms have positive sum and every five consecutive terms have negative sum.\n\nFor \\(n=6\\) the sequence\n\\[3,-5,3,3,-5,3\\]\nworks: each of the four triple sums equals \\(1>0\\) and each of the two five-term sums equals \\(-1<0\\).\n\nNow suppose \\(n\\ge7\\). The first seven terms then form a sequence of length 7 that itself satisfies the same sign conditions on consecutive triples and quintuples. For any seven-term sequence the algebraic identity\n\\[\n(a_1+a_2+a_3)+(a_2+a_3+a_4)+(a_3+a_4+a_5)+(a_4+a_5+a_6)+(a_5+a_6+a_7)\n\\]\n\\[\n=(a_1+\\dots+a_5)+(a_2+\\dots+a_6)+(a_3+\\dots+a_7)\n\\]\nholds. The left-hand side is a sum of five positive numbers, hence positive, while the right-hand side is a sum of three negative numbers, hence negative—a contradiction.\n\nConsequently no such sequence exists for any \\(n\\ge7\\), so the largest possible length is 6.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same mathematical result: the value 6 (equivalently n=6). Notation that names the variable versus stating the number alone does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#4",
+      "solution": "Natural numbers are taken to be the positive integers. Direct substitution shows that the pair \\((n,k)=(3,3)\\) satisfies the equation, while there are no solutions for \\(n=1\\) (both sides never equal) or for \\(n=2\\) (the right-hand side is at least \\(11>9\\) whenever \\(k\\ge 1\\)).\n\nIt remains to rule out all \\(n\\ge 4\\). First compare the two sides when the exponent equals \\(n\\):\n\\[\n\\Bigl(1+\\frac1n\\Bigr)^n\\;>\\;2+\\frac{3}{n^{n-1}}+\\frac1{n^n}\\qquad(n\\ge 4),\n\\]\nwhich holds because the left-hand side is at least \\((5/4)^4\\approx 2.441\\) while the right-hand side is at most \\(2+3/4^3+1/4^4\\approx 2.051\\). Consequently\n\\[\n(n+1)^n>2n^n+3n+1.\n\\]\nFor every integer \\(k\\le n\\) the right-hand side of the original equation is therefore strictly smaller than the left-hand side.\n\nFor every integer \\(k\\ge n+1\\) one has the opposite strict inequality: the right-hand side is at least \\(2n^{n+1}+3n+1\\ge 8n^n\\), while\n\\[\n(n+1)^n=n^n\\Bigl(1+\\frac1n\\Bigr)^n<3n^n.\n\\]\nThus the two sides can never be equal when \\(n\\ge 4\\).\n\nThe only solution in natural numbers is therefore \\((n,k)=(3,3)\\).",
+      "answer": "(n,k)=(3,3)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assert the same values n=3 and k=3, only differing in notation (chained equality vs. ordered pair)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#5",
+      "solution": "Parametrize the perimeter of the triangle by \\mathbb{R}/3\\mathbb{Z}, with the runners moving in the positive direction. Place the Second runner at 0, the First at 1 and the Third at 2. Their positions at time t\\ge 0 are then\nP_{2}(t)=v_{2}t,\\qquad P_{1}(t)=1+v_{1}t,\\qquad P_{3}(t)=2+v_{3}t\n(modulo 3). All three occupy the same point if and only if there exists t>0 such that\n(v_{2}-v_{1})t\\equiv 1\\pmod{3},\\qquad(v_{1}-v_{3})t\\equiv 1\\pmod{3},\ni.e., both (v_{2}-v_{1})t-1 and (v_{1}-v_{3})t-1 lie in 3\\mathbb{Z}.\n\n1. Here v_{1}=2008, v_{2}=2009, v_{3}=2010. The first congruence becomes t\\equiv 1\\pmod{3}. Substituting t=1+3k (k\\in\\mathbb{Z}_{\\ge 0}) into the second congruence yields an identity. Thus t=1 works, and the runners meet.\n\n2. The same congruences need not admit a positive solution for arbitrary distinct natural numbers v_{i}. For the counter-example v_{1}=1, v_{2}=2, v_{3}=4 the first congruence forces t=1+3k, after which the second left-hand side is congruent to 2 modulo 3 and therefore never belongs to 3\\mathbb{Z}. Hence a simultaneous meeting is not obligatory.",
+      "answer": "1. \\text{так}; 2. \\text{ні}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference pair means “necessarily / it is obligatory” then “not necessarily.” The student’s “так” and “ні” are the corresponding yes/no answers to the same necessity questions and therefore denote the same mathematical conclusions."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#6",
+      "solution": "The consecutive subarray sums of the decimal digits of \\(n\\) must include every integer from 1 to 10. Any such sequence of digits must contain at least one 1 (otherwise every positive subarray sum is at least 2) and must have total sum at least 10.\n\nA sequence of at most four nonzero digits has at most ten subarray sums. If those sums are to include all of 1 through 10 they must be exactly the set \\(\\{1,\\dots,10\\}\\), hence the four digits must be a permutation of \\((1,2,3,4)\\). Direct inspection of all 24 permutations shows that each produces at least one repeated subarray sum, so no sequence of four (or fewer) nonzero digits works. Consequently every admissible \\(n\\) has at least five digits, none of them zero.\n\nThus the candidates are the five-digit numbers with digits in \\(\\{1,\\dots,9\\}\\) whose digit sum is at least 10. The smallest numbers of this form are 11116--11119 and 11125--11129; each misses at least one integer in \\(\\{1,\\dots,10\\}\\). The next candidate is 11134. Its fifteen subarray sums are\n\\[\n1,2,3,6,10,\\quad 1,2,5,9,\\quad 1,4,8,\\quad 3,7,\\quad 4,\n\\]\nwhich include every integer from 1 to 10. Every five-digit number smaller than 11134 either contains a zero or belongs to the two families already shown to fail. Hence 11134 is the smallest admissible \\(n\\).",
+      "answer": "11134",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 11134, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#7",
+      "solution": "Let \\(d=(a,b)\\) and write \\(a=dm\\), \\(b=dn\\) with \\((m,n)=1\\). Then \\([a,b]=dmn\\). Substituting into the given equation and dividing by \\(d^{2}\\) yields\n\\[m+mn^{2}=m^{2}+n^{2}.\\]\nRearrangement gives\n\\[(m-1)(n^{2}-m)=0.\\]\nThus either \\(m=1\\) or \\(m=n^{2}\\). The second case forces \\(n=1\\) (hence \\(m=1\\)) because \\((m,n)=1\\). Consequently \\(m=1\\), i.e., \\(a\\mid b\\).\n\nConversely, if \\(a\\mid b\\) then \\((a,b)=a\\) and \\([a,b]=b\\), so the original equation holds identically.\n\nIt is well-known that\n\\[(x^{k}-1,x^{\\ell}-1)=x^{(k,\\ell)}-1\\]\nfor any integer \\(x>1\\). Therefore\n\\[(2010^{a}-1,2010^{b}-1)=2010^{(a,b)}-1.\\]\nSince \\(a\\mid b\\) we have \\((a,b)=a\\), and the required gcd equals \\(2010^{a}-1\\).",
+      "answer": "2010^{a}-1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both expressions denote 2010 raised to the power a, minus 1; the only differences are LaTeX delimiters and formatting."
+      }
+    }
+  ]
+}

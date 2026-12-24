@@ -1,0 +1,35 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Let P(x,y) denote the given equality and put c=f(0).\n\n1) P(0,y): f(y+c)=3+c(f(y)-2). (1) If c=0 this gives f\\equiv 3, contradicting f(0)=0; so c\\ne 0.\n\n2) P(x,0): f(x^2+c)=3+(x+c-2)f(x). Comparing with (1) at y=x^2: c(f(x^2)-2)=(x+c-2)f(x). (2)\n\n3) (2) at x=1 gives f(1)=2c. (2) at x=-1 gives (c-3)f(-1)=2c(c-1). (3)\n\n4) P(1,1): f(2+2c)=3+2c(2c-1). Applying (1) twice, f(2+2c)=3+c+c^2(f(2)-2). Hence c\\,f(2)=6c-3.\n\n5) (2) at x=2 and x=-2: (c-4)f(-2)=c(f(4)-2)=c\\,f(2)=6c-3. (4)\n\n6) (2) at x=2-c gives c(f((2-c)^2)-2)=0, and at x=c-2 gives c(f((c-2)^2)-2)=(2c-4)f(c-2). Hence (2c-4)f(c-2)=0. If c=2, then step 4 gives f(2)=9/2, while (1) at y=0 gives f(2)=3, a contradiction. So f(c-2)=0.\n\n7) (1) at y=-2: 0=f(c-2)=3+c f(-2)-2c, so c f(-2)=2c-3. Multiplying (4) by c: (c-4)(2c-3)=c(6c-3), i.e. (c-1)(c+3)=0.\n\n8) If c=-3: (3) gives f(-1)=-4, step 4 gives f(2)=7, but (1) at y=2 gives f(-1)=3-3(7-2)=-12, a contradiction. Hence c=1.\n\n9) With c=1, (1) becomes f(y+1)=f(y)+1, so f(y+n)=f(y)+n for every integer n, and (2) becomes f(x^2)=2+(x-1)f(x).\n\n10) Let x=p/q with p\\in\\mathbb{Z}, q\\in\\mathbb{N}. Apply the last identity to x+q: f((x+q)^2)=2+(x+q-1)(f(x)+q). On the other hand (x+q)^2=x^2+(2p+q^2) with 2p+q^2 an integer, so f((x+q)^2)=f(x^2)+2p+q^2=2+(x-1)f(x)+2p+q^2. Equating: 2p+q^2=q f(x)+p+q^2-q, so f(x)=p/q+1=x+1.\n\nVerification: for f(x)=x+1, LHS = x^2+y+xy+2 and RHS = 3+(x+y-1)(x+1)=x^2+xy+y+2. So the only solution is f(x)=x+1.",
+      "answer": "f(x)=x+1 \\text{ for all } x\\in\\mathbb{Q}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same function f(x) = x + 1; the student merely specifies the domain explicitly."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Let $H$ be the orthocenter. Since $\\angle A_1BC=\\angle A_1AC=90^\\circ-\\gamma=\\angle HBC$, the point $A_1$ is the reflection of $H$ in $BC$; similarly $B_1$ is the reflection of $H$ in $CA$. Hence $A_3$ is the midpoint of $HA_1$ and $B_3$ is the midpoint of $HB_1$. Since $M$ is the midpoint of $A_2B_2$, we get $$2\\overrightarrow{A_3M}=\\overrightarrow{A_1A_2}+\\overrightarrow{HB_2},\\qquad 2\\overrightarrow{B_3M}=\\overrightarrow{B_1B_2}+\\overrightarrow{HA_2}.$$ Represent vectors by complex numbers so that $\\overrightarrow{CB}$ has direction $1$ and $\\overrightarrow{CA}$ has direction $e^{i\\gamma}$. The point $A_1$ lies on the opposite side of $BC$ from $A$ and $A_1A_2\\parallel CA$, so $\\overrightarrow{A_1A_2}=pe^{i\\gamma}$ with $p=HA_3/\\sin\\gamma>0$. Likewise $\\overrightarrow{B_1B_2}=q$ with $q=HB_3/\\sin\\gamma>0$. Reflection in $BC$ sends $A_1\\to H$ and fixes $A_2$, so $\\overrightarrow{HA_2}=pe^{-i\\gamma}$. Reflection in $CA$ sends $B_1\\to H$ and fixes $B_2$, so $\\overrightarrow{HB_2}=qe^{2i\\gamma}$. Therefore $$2\\overrightarrow{A_3M}=pe^{i\\gamma}+qe^{2i\\gamma}=e^{2i\\gamma}\\left(pe^{-i\\gamma}+q\\right)=e^{2i\\gamma}\\cdot 2\\overrightarrow{B_3M}.$$ The vector $q+pe^{-i\\gamma}$ is nonzero (its imaginary part is $-p\\sin\\gamma\\neq 0$), so $\\overrightarrow{MA_3}$ is obtained from $\\overrightarrow{MB_3}$ by a rotation through $2\\gamma$. In particular $MA_3=MB_3$, and since $0<2\\gamma<180^\\circ$, $\\angle B_3MA_3=2\\gamma$.",
+      "answer": "\\angle B_3MA_3 = 2\\gamma",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer states the angle equals 2\\gamma, which is the same value as the reference answer 2\\gamma."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "A prime $p$ is cubic iff every residue modulo $p$ is a sum of two cubes modulo $p$. 1) Small primes. For $p=2,3$: $n^3\\equiv n$, so $n\\equiv n^3+0^3$. For $p=5$ the cubes of $0,1,2,3,4$ are $0,1,3,2,4$, so every residue is a cube. For $p=7$ the cubes are $0,\\pm1$, so sums of two cubes are only $0,\\pm1,\\pm2$; $3$ is not representable, so $7$ is not cubic. 2) Let $p\\ge 11$. Work in the field $\\mathbb{F}_p$; let $\\chi$ be the Legendre symbol, $\\chi(0)=0$. Lemma: if $\\alpha\\ne\\beta$, then $\\sum_{c}\\chi((c-\\alpha)(c-\\beta))=-1$. Proof: for $c\\ne\\beta$ we have $\\chi((c-\\alpha)(c-\\beta))=\\chi\\big(\\tfrac{c-\\alpha}{c-\\beta}\\big)$, and $\\tfrac{c-\\alpha}{c-\\beta}=1+\\tfrac{\\beta-\\alpha}{c-\\beta}$ takes each value except $1$ exactly once, so the sum is $\\sum_{w\\ne1}\\chi(w)=0-\\chi(1)=-1$. Suppose some $a$ is not a sum of two cubes. Then $a\\ne0$, and no element of $M=\\{ar^3: r\\ne0\\}$ is a sum of two cubes (if $ar^3=x^3+y^3$ then $a=(x/r)^3+(y/r)^3$); $|M|\\ge\\frac{p-1}{3}$ because $r\\mapsto r^3$ is at most 3-to-1. For $c\\in M$ and $t\\ne0$ we have $ct^3\\in M$, hence $ct^3\\ne(1+v)^3+(1-v)^3=2+6v^2$ for every $v$, i.e. $6(ct^3-2)$ is not a square (not even $0$). Thus $\\chi(ct^3-2)=-\\chi(6)$ for all $t\\ne0$. Put $T(c)=\\sum_{t}\\chi(ct^3-2)$. For $c\\in M$: $|T(c)|=|\\chi(-2)-(p-1)\\chi(6)|\\ge p-2$; also $T(0)=p\\chi(-2)$, so $T(0)^2=p^2$. Hence $$\\sum_c T(c)^2\\ge p^2+\\frac{(p-1)(p-2)^2}{3}.\\quad(1)$$ On the other hand $\\sum_cT(c)^2=\\sum_{t,u}I(t,u)$, where $I(t,u)=\\sum_c\\chi((ct^3-2)(cu^3-2))$. We have $I(0,0)=p$; if exactly one of $t,u$ is zero (say $u=0$), $I=\\chi(-2)\\sum_c\\chi(ct^3-2)=0$ (a full sum of $\\chi$); if $t,u\\ne0$ and $t^3=u^3$, then $I=p-1$; if $t,u\\ne0$ and $t^3\\ne u^3$, then by the Lemma $I=\\chi(t^3u^3)\\cdot(-1)=-\\chi(tu)$. Let $E=\\{(t,u): t,u\\ne0,\\ t^3=u^3\\}$; $|E|\\le3(p-1)$. Since $\\sum_{t,u\\ne0}\\chi(tu)=\\big(\\sum_{t\\ne0}\\chi(t)\\big)^2=0$, $$\\sum_cT(c)^2=p+(p-1)|E|+\\sum_{(t,u)\\in E}\\chi(tu)\\le p+p|E|\\le 3p^2-2p.\\quad(2)$$ From (1) and (2): $\\frac{(p-1)(p-2)^2}{3}\\le 2p(p-1)$, i.e. $p^2-10p+4\\le0$, which is false for $p\\ge11$. Contradiction; so every prime $p\\ge11$ is cubic. Hence the cubic primes are exactly all primes except $7$.",
+      "answer": "All primes except $7$ (i.e. every prime $p\\neq 7$ is cubic, and $p=7$ is not).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the solution is all prime numbers except p = 7; the student's answer is just an English version of the reference."
+      }
+    }
+  ]
+}

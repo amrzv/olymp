@@ -1,0 +1,25 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Let $P$ be the common point and let $\\alpha=\\angle A$.\n\n**Locating $P$.** Place $A$ at the origin, $B=(c,0)$ with $c=AB$, and put $C$ in the upper half-plane on the ray from $A$ in direction $(\\cos\\alpha,\\sin\\alpha)$.\n\n- The perpendicular bisector of $AB$ is the line $x=c/2$.\n- The bisector of angle $A$ is the line $y=x\\tan(\\alpha/2)$.\n- Hence $P=\\left(\\frac c2,\\frac c2\\tan\\frac{\\alpha}{2}\\right)$.\n\nSo $PA=PB$ and $\\angle PBA=\\angle PAB=\\alpha/2$.\n\n**Condition from the altitude.** The vector $\\overrightarrow{BP}=\\left(-\\frac c2,\\frac c2\\tan\\frac{\\alpha}{2}\\right)$ is proportional to $(-\\cos\\frac{\\alpha}{2},\\sin\\frac{\\alpha}{2})$. Since $P$ lies on the altitude from $B$, we need $BP\\perp AC$, that is:\n$$-\\cos\\tfrac{\\alpha}{2}\\cos\\alpha+\\sin\\tfrac{\\alpha}{2}\\sin\\alpha=-\\cos\\tfrac{3\\alpha}{2}=0.$$\nBecause $0<\\frac{3\\alpha}{2}<270^\\circ$, the only possibility is $\\frac{3\\alpha}{2}=90^\\circ$, so $\\alpha=60^\\circ$.\n\n**Synthetic view.** In the triangle formed by $A$, $B$ and the foot $H$ of the altitude from $B$, the angles at $A$ and $B$ are $\\alpha$ and $\\alpha/2$. The right angle at $H$ then gives $\\alpha+\\frac{\\alpha}{2}=90^\\circ$.\n\n**Converse.** If $\\alpha=60^\\circ$, let $P$ be the intersection of the bisector of $A$ with the perpendicular bisector of $AB$. Then $\\angle PBA=30^\\circ$, so line $BP$ meets line $AC$ at an angle of $180^\\circ-60^\\circ-30^\\circ=90^\\circ$. Thus $BP$ is the altitude from $B$, and the three lines are concurrent.\n\nTherefore $\\angle A=60^\\circ$.",
+      "answer": "$\\angle A = 60^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that angle A equals 60 degrees; they are identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "Вимірюватимемо положення стрілок у хвилинних поділках циферблата (усього 60 поділок).\n\nО 9:00 хвилинна стрілка стоїть на 12 (поділка 0), а годинна — на 9 (поділка 45). Отже, хвилинна стрілка відстає від годинної на 45 поділок, якщо рахувати за ходом годинника.\n\nШвидкості стрілок: хвилинна проходить 1 поділку за хвилину, годинна — 5 поділок за 60 хвилин, тобто $\\frac{1}{12}$ поділки за хвилину. Отже, хвилинна стрілка наздоганяє годинну зі швидкістю $1-\\frac{1}{12}=\\frac{11}{12}$ поділки за хвилину.\n\nЧас, потрібний, щоб надолужити 45 поділок:\n$$t=\\frac{45}{11/12}=\\frac{540}{11}=49\\frac{1}{11}\\ \\text{хв}.$$\n\nПеревірка: за цей час хвилинна стрілка перебуватиме на поділці $\\frac{540}{11}$, а годинна — на поділці $45+\\frac{1}{12}\\cdot\\frac{540}{11}=45+\\frac{45}{11}=\\frac{540}{11}$. Положення збігаються, тобто стрілки зустрічаються приблизно о 9:49:05,5.\n\nЦе перший збіг стрілок після 9:00, адже відставання $\\frac{11}{12}t$ зростає неперервно від 0 і вперше досягає 45 саме при $t=\\frac{540}{11}$.",
+      "answer": "$49\\frac{1}{11}$ хв, тобто $\\frac{540}{11}$ хв (приблизно 49 хв 5,5 с)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is 49 1/11 minutes. Since 49·11 + 1 = 540, this equals 540/11 minutes, which is the value the student gives. The approximation of 5.5 seconds is also consistent, because 1/11 of a minute is about 5.45 s."
+      }
+    }
+  ]
+}

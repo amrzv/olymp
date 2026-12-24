@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.1",
+      "solution": "I verified the lower bound $n-1$ on small cases only; the matching upper bound is not proved here, and the final value rests on a pattern plus my recollection of the known answer.\n\nSet $n=2010$ and $a_i=(\\text{number of red cards of player } i)-1\\in\\{-1,0,1\\}$, so $\\sum a_i=0$. Let $b_i=1$ if player $i$ has at least one red card, and $b_i=0$ otherwise. In one round, $a_i'=a_i-b_i+b_{i-1}$.\n\nConsider a maximal run of players with $b=1$ that is preceded and followed by a player with $a=-1$ (a player holding two white cards). In one round:\n- the leftmost player of the run loses one red card;\n- the player right after the run gains one red card;\n- all other players in the run are unchanged.\n\nSo each \"hole\" (a player with two white cards) moves along the direction of passing, one player per round, until it is absorbed by surplus red cards.\n\nSmall cases support the bound $n-1$. For the start $2^m0^m$ (a block of $m$ players with two red cards followed by a block of $m$ players with two white cards, $n=2m$), direct simulation gives $1, 3, 5$ rounds for $n=2,4,6$. For $n=6$, the other starting positions I tried, $[-,0,0,0,0,+]$ and $[-,-,0,0,+,+]$, also gave exactly 5 rounds. Exhausting the starts for $n=4$ gave a maximum of 3. This points to a maximum of $n-1$ rounds, attained when $n/2$ consecutive players hold two red cards and the next $n/2$ hold two white cards. For $n=2010$ this gives $2009$.",
+      "answer": "2009",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 2009, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.3",
+      "solution": "Let P(x,y) denote the given equation.\n\n**Basic facts.**\n- P(0,y) gives f(0)=f(yf(0)). If f(0)=c≠0, then f is constant c, and the equation gives c=c+x², which is impossible. So f(0)=0.\n- P(x,0) gives f(xf(x))=x².\n- P(x,-x) gives 0=f(-xf(x))+x², so f(-xf(x))=-x².\n- If f(a)=0, then 0=f(0)=f(af(a))=a², so a=0. Hence f vanishes only at 0.\n\n**Injectivity.** Suppose f(u)=f(v). Compare P(x,u−x) and P(x,v−x). The left sides are equal, so f((u−x)f(x))=f((v−x)f(x)) for all x. Take x=u. Then 0=f(0)=f((v−u)f(u)), so (v−u)f(u)=0. Either u=v, or f(u)=0, which gives u=0 and then f(v)=0, so v=0. In both cases u=v, so f is injective.\n\n**Oddness.** Since f(-xf(-x))=x²=f(xf(x)), injectivity gives -xf(-x)=xf(x). Hence f(-x)=-f(x) for x≠0, and also at 0. So f is odd.\n\n**Value at 1.** Let a=f(1). Then f(a)=f(1·f(1))=1² =1. Also f(af(a))=a², and af(a)=a, so f(af(a))=f(a)=1. Hence a²=1, so f(1)=±1.\n\n**Case f(1)=1.** Then f(-1)=-1.\n- P(1,y) gives f(f(y+1))=f(y)+1, i.e. f(f(t))=f(t−1)+1.\n- P(−1,y) gives f(−f(y−1))=f(−y)+1. By oddness this reads −f(f(y−1))=−f(y)+1, so f(f(y−1))=f(y)−1.\n- Using the first relation with t=y−1 gives f(f(y−1))=f(y−2)+1. Therefore f(y)=f(y−2)+2, i.e. f(t+2)=f(t)+2 for all t.\n- In particular f(2)=f(0)+2=2.\n- P(2,y) gives f(2f(y+2))=f(2y)+4.\n- The left side is f(2f(y)+4)=f(2f(y))+4, by the shift relation applied twice.\n- So f(2f(y))=f(2y). By injectivity, 2f(y)=2y, hence f(y)=y.\n\n**Case f(1)=−1.** Then f(−1)=1.\n- P(1,y) gives f(f(y+1))=f(−y)+1=−f(y)+1, i.e. f(f(t))=−f(t−1)+1.\n- P(−1,y) gives f(−f(y−1))=f(y)+1. By oddness, −f(f(y−1))=f(y)+1.\n- Using the first relation with t=y−1 gives f(f(y−1))=−f(y−2)+1. Hence f(y−2)−1=f(y)+1, so f(y)=f(y−2)−2, i.e. f(t+2)=f(t)−2.\n- In particular f(2)=−2, and f(t−4)=f(t)+4.\n- P(2,y) gives f(2f(y+2))=f(−2y)+4.\n- The left side is f(2f(y)−4)=f(2f(y))+4.\n- So f(2f(y))=f(−2y). By injectivity, f(y)=−y.\n\n**Check.**\n- For f(x)=x: LHS = x(x+y) = x²+xy, RHS = yx+x². Equal.\n- For f(x)=−x: LHS = f(−x(x+y)) = x(x+y), RHS = f(−yx)+x² = xy+x². Equal.\n\nBoth functions satisfy the equation, and there are no others.",
+      "answer": "f(x)=x \\text{ and } f(x)=-x",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the two functions f(x)=x and f(x)=-x; the reference's Ukrainian 'та' means 'and', so they are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.1",
+      "solution": "Введемо координати: A=(0,h), B=(x_1,0), C=(x_2,0). Тоді BC=a=|x_1-x_2|, AB=\\sqrt{x_1^2+h^2}, AC=\\sqrt{x_2^2+h^2}.\n\n1) Нерівність Мінковського (трикутника для векторів (|x_1|,h) і (|x_2|,h)) дає\nAB+AC ≥ \\sqrt{(|x_1|+|x_2|)^2+(2h)^2} ≥ \\sqrt{(x_1-x_2)^2+4h^2} = \\sqrt{a^2+4h^2},\nбо |x_1|+|x_2| ≥ |x_1-x_2|.\n\n2) За нерівністю Коші–Буняковського\na\\cos\\alpha+2h\\sin\\alpha ≤ \\sqrt{a^2+4h^2}\\sqrt{\\cos^2\\alpha+\\sin^2\\alpha}=\\sqrt{a^2+4h^2}.\n\nОтже AB+AC ≥ \\sqrt{a^2+4h^2} ≥ a\\cos\\alpha+2h\\sin\\alpha, що й треба довести.\n\nРівність. Вона можлива лише якщо рівності в обох кроках. У кроці 1 рівність вимагає, щоб вектори (|x_1|,h) і (|x_2|,h) були співнапрямлені, тобто |x_1|=|x_2|, і |x_1|+|x_2|=|x_1-x_2|, тобто x_1,x_2 мають різні знаки (або нуль). Звідси x_1=-x_2: AB=AC, висота є медіаною. У кроці 2 потрібно, щоб (a,2h) було паралельне (\\cos\\alpha,\\sin\\alpha), тобто \\tan\\alpha=2h/a. В рівнобедреному трикутнику \\tan(\\alpha/2)=a/(2h), тому \\tan\\alpha=\\frac{2\\tan(\\alpha/2)}{1-\\tan^2(\\alpha/2)}=\\frac{4ah}{4h^2-a^2}. Прирівнюючи до 2h/a: 4a^2=2(4h^2-a^2), тобто h^2=\\tfrac34a^2, h=\\tfrac{\\sqrt3}{2}a. Тоді AB=AC=\\sqrt{a^2/4+3a^2/4}=a, трикутник рівносторонній. Перевірка: для рівностороннього зі стороною a маємо AB+AC=2a, а a\\cos60^\\circ+2\\cdot\\frac{\\sqrt3}{2}a\\cdot\\frac{\\sqrt3}{2}=\\frac a2+\\frac{3a}{2}=2a. Отже рівність досягається, і лише для рівносторонніх трикутників.",
+      "answer": "Нерівність виконується для всіх трикутників; рівність досягається тоді й лише тоді, коли трикутник рівносторонній (так, такі трикутники існують).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say equality holds for an equilateral triangle. The student's answer adds that the inequality holds for all triangles and that equality occurs if and only if the triangle is equilateral. These extras are consistent with the reference and do not contradict it. The core final answer, equality iff equilateral, is the same."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.2",
+      "solution": "Ключова конструкція. Нехай σ — бієкція множини простих чисел на себе. Для n = ∏ p^{e_p} покладемо f(n) = ∏ σ(p)^{e_p}. З єдиності розкладу на прості множники f — бієкція ℕ→ℕ і f(kn) = f(k)f(n). Тоді a_n = f(n) — послідовність, у якій кожне натуральне число трапляється рівно один раз. Вона послідовна: якщо a_n < a_m, то a_{kn} = a_k a_n < a_k a_m = a_{km}.\n\n1) Беремо σ, що міняє місцями 2 і 3 та залишає інші прості на місці. Тоді a_2 = 3 ≠ 2, тобто послідовність відмінна від a_n = n, і вона послідовна за конструкцією.\n\n2) Потрібна σ, у якої всі орбіти нескінченні. Нехай p_1, p_2, … — прості по порядку, h: ℕ→ℤ — бієкція, наприклад h занумеровує цілі числа так: 0, 1, −1, 2, −2, …. Покладемо σ(p_i) = p_j, де h(j) = h(i)+1. Це бієкція множини простих, і вона має єдину орбіту, нескінченну в обидва боки.\nЯкщо f(n) = n, то з єдиності розкладу показник простого σ(p) у f(n) дорівнює e_p, а в n він дорівнює e_{σ(p)}. Отже, e_{σ(p)} = e_p, тобто показники сталі вздовж орбіт. Орбіта нескінченна, а лише скінченна кількість показників ненульові, тому всі e_p = 0 і n = 1. Отже, a_n ≠ n для всіх n ≥ 2, і така послідовність послідовна.\n\n3) Покажемо, що a_1 = 1 завжди. Нехай a_m = 1 для деякого m, і припустимо m ≠ 1. Тоді a_m = 1 < a_1, бо a_1 ≠ 1. За умовою з k = m маємо a_{m·m} < a_{m·1} = a_m. Застосовуючи умову далі з k = m, отримуємо a_m > a_{m²} > a_{m³} > … — нескінченно спадна послідовність натуральних чисел, що неможливо. Отже, m = 1, тобто a_1 = 1, і послідовностей з a_n ≠ n для всіх n ≥ 1 не існує.",
+      "answer": "1) Так, існують (наприклад, a_n = f(n), де f міняє місцями прості множники 2 і 3). 2) Так, існують. 3) Ні, не існують (завжди a_1 = 1).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives answers only for parts 2 and 3: part 2 is \"Так\" (Yes) and part 3 is \"Ні\" (No). The student's part 2 is \"Так, існують\" (Yes) and part 3 is \"Ні, не існують\" (No), so both match. The student also answers part 1 (Yes), which the reference does not cover, and that does not contradict anything in the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.3",
+      "solution": "Занумеруємо відра 1,…,5 по колу (індекси за модулем 5). Покажемо, що Попелюшка може діяти так, щоб ніколи не виникло відро з більш ніж 2 л.\n\nІнваріант (після ходу Попелюшки). Два сусідні відра порожні. Позначимо вміст трьох інших, що йдуть підряд, через u, v, w. Нехай u+w ≤ 1 і v ≤ 1. Тоді v ≤ 1, а також u ≤ 1 і w ≤ 1.\n\nНа початку всі відра порожні, тому інваріант виконано.\n\nНехай інваріант виконано. Перенумеруємо відра так, щоб порожніми були відра 1 і 2, а u, v, w були у відрах 3, 4, 5. Мачуха додає e1,…,e5 ≥ 0, де Σe = 1. Нові вмісти: y1=e1, y2=e2, y3=u+e3, y4=v+e4, y5=w+e5. Кожне y_j ≤ 1+1 = 2, тож переливу немає.\n\nПопелюшка розглядає два варіанти.\n\nВаріант B: вилити відра 3 і 4. Тоді порожні відра 3, 4, а в відрах 5, 1, 2 лежить y5, y1, y2. Інваріант виконано, якщо y5+y2 ≤ 1 (y1 = e1 ≤ 1 виконано автоматично).\n\nВаріант C: вилити відра 4 і 5. Тоді порожні відра 4, 5, а в відрах 1, 2, 3 лежить y1, y2, y3. Інваріант виконано, якщо y1+y3 ≤ 1 (y2 = e2 ≤ 1 виконано автоматично).\n\nПрипустимо, що обидві умови порушено: y5+y2 > 1 і y1+y3 > 1. Додавання дає (u+w) + (e1+e2+e3+e5) > 2. Але u+w ≤ 1 і e1+e2+e3+e5 ≤ 1, тобто сума не перевищує 2. Суперечність. Отже, один із варіантів B або C зберігає інваріант.\n\nТаким чином, після кожного ходу Попелюшки інваріант зберігається, усі відра містять не більше 1 л, а після доливання мачухи — не більше 2 л. Переливу ніколи не буде.",
+      "answer": "Ні, мачуха не зможе досягти свого наміру.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say \"No, she will not be able to.\" The student's version adds that the stepmother cannot achieve her intention, which agrees with the reference's \"Ні не зможе\"; the extra wording is only context."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#4.3",
+      "solution": "",
+      "answer": "Так, існує.",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer \"Не існує\" means \"does not exist\", while the student's \"Так, існує\" means \"Yes, it exists\". These are opposite conclusions."
+      }
+    }
+  ]
+}

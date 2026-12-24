@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/9.md#1",
+      "solution": "The condition describes a circle with centre (0,4) and radius 1, so y ∈ [3,5] and |y| = y. Put x = cos t, y = 4 + sin t. Then |x|+|y| = 4 + |cos t| + sin t. The expression is symmetric in x → −x, so take cos t ≥ 0, i.e. t ∈ [−π/2, π/2]. There cos t + sin t = √2 sin(t+π/4), where t+π/4 ∈ [−π/4, 3π/4]. On this interval √2 sin(t+π/4) ranges over [−1, √2]. The maximum √2 occurs at t = π/4, and the minimum −1 occurs at t = −π/2. Hence the expression ranges over [3, 4+√2]. The minimum 3 is attained at the point (0,3), and the maximum 4+√2 at the points (±√2/2, 4+√2/2).",
+      "answer": "Minimum value: 3; maximum value: 4+\\sqrt{2}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives minimum 3 and maximum 4+\\sqrt{2}, which are exactly the reference values for min and max of |x|+|y|."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#2",
+      "solution": "Позначимо x=a², y=b², z=c² і S=x+y+z. Один крок дає x₁=2y+2z−x=2S−3x, і так само для y₁, z₁. Тому нова сума S₁=6S−3S=3S. Запишемо x=S/3+d, де d — відхилення від середнього, а сума відхилень дорівнює 0. Тоді x₁=2S−S−3d=S−3d. Нове середнє S₁/3=S, тобто середнє квадратів множиться на 3, а відхилення від середнього множаться на −3.\n\nПочаткові квадрати: 9, 19, 22. Сума 50, середнє 50/3. Після n кроків середнє квадратів дорівнює 50·3^{n−1}, а квадрати дорівнюють 3^n(50/3+(−1)^n d_i). Порядок у трійці не суттєвий, бо крок симетричний за a, b, c.\n\n1) Квадрати цільової трійки: 3^{2007}·{2,4,6}. Їхнє середнє 4·3^{2007}. Рівність 50·3^{n−1}=4·3^{2007} дає 25·3^{n−1}=2·3^{2007}, що неможливо (ліва частина ділиться на 25, права — ні). Відповідь: ні.\n\n2) Квадрати цільової трійки: 3^{2008}·{4,13,33}. Сума 50·3^{2008}, середнє 50·3^{2007}. Отже, n−1=2007, тобто n=2008. Це число парне, тому після 2008 кроків квадрати дорівнюють 3^{2008}(50/3+d_i)=3^{2008}·{9,19,22}. Мультимножина {9,19,22} не збігається з {4,13,33}, тож цільова трійка недосяжна. Відповідь: ні.",
+      "answer": "1. Ні; 2. Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says that in both parts it is not possible (\"не можна\"). The student answers \"Ні\" (No) to both parts, which means the same thing: not possible in either part."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#5",
+      "solution": "Нехай f(n)=n^3+2009n^2+27n. Перевіримо залишки за модулем 10: f(n)≡n^3+9n^2+7n. Для n=0,…,9 отримуємо 0,7,8,9,6,5,2,3,4,1 (наприклад, f(7)≡343+441+49=833≡3). Отже, остання цифра 3 можлива лише при n≡7 (mod 10).\n\nПоклавши n=7+10k, обчислимо f(n) за модулем 1000, використавши 2009≡9:\n n^3=343+1470k+2100k^2+1000k^3≡343+470k+100k^2,\n 9n^2=9(49+140k+100k^2)=441+1260k+900k^2≡441+260k+900k^2,\n 27n=189+270k.\nСума: 973+1000k+1000k^2≡973 (mod 1000).\n\nОтже, останні три цифри числа завжди 973. Перевірка: f(7)=98973, f(17)=585973. Тому цифра сотень 9, цифра десятків 7.",
+      "answer": "Цифра сотень — 9, цифра десятків — 7 (число закінчується на 973).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 97, a single number. The student gives the hundreds digit 9 and the tens digit 7 and says the number ends in 973. Reading 97 as the last two digits (tens 9, units 7) conflicts with the student's tens digit 7 and units digit 3. Reading 97 as a digit pair (9 and 7) matches the student's hundreds and tens digits only if the question asked for those, which the student's claimed ending 973 does not settle. The student's stated ending 973 has last two digits 73, not 97, and contains an extra digit 3 that the reference does not support. The answers are therefore not clearly equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#6",
+      "solution": "Усі числа на дошці натуральні, тому a ≥ 1 і b ≥ 1. Для дописаного числа (a−b)/(a+b) маємо (a−b)/(a+b) < (a+b)/(a+b) = 1, бо b > 0. Отже, дріб менший за 1. Натуральне число, яке не менше 1, у такому вигляді записати не можна. Єдине можливе значення, що не перевищує 0, — це 0 при a = b, і то лише якщо вважати 0 натуральним. Тоді нових натуральних чисел не з’являється, крім можливого 0. Тому на дошці завжди лише початкові n чисел (і, можливо, 0). Це скінченна множина, і вона не може містити всі натуральні числа. Таким чином, ні для якого n неможливо отримати будь-яке натуральне число.",
+      "answer": "Розв’язку немає: за умовою задачі жодне n не підходить, бо нових натуральних чисел дописати не можна.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer gives two possible sets, {1,2} or {1,3}. The student says there is no solution, which is a substantively different claim."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#8",
+      "solution": "Upper bound: for any two squares, their first rows must differ. A row is a 0/1 string of length 4, so there are only 2^4 = 16 possible first rows. Hence there are at most 16 squares.\n\nConstruction: encode red as 0 and blue as 1. For each x = (x_0, x_1, x_2, x_3) in {0,1}^4, define the square A_x whose cell (i,j), for i,j = 0,...,3, equals x_{(i+j) mod 4}. This gives 16 squares.\n\nRow i of A_x is (x_i, x_{i+1}, x_{i+2}, x_{i+3}), a cyclic shift of x with indices mod 4. Column j of A_x is the same cyclic shift of x with the shift determined by j. If x ≠ y, then the cyclic shifts of x and y by the same amount also differ. So every row and every column, in the same position, differs between A_x and A_y.\n\nThe upper bound and the construction both give 16.",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 16, so they are identical."
+      }
+    }
+  ]
+}

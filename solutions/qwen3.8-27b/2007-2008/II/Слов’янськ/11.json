@@ -1,0 +1,45 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "Оскільки рівняння містить квадратний корінь, визначаємо область визначення: 2 - x - x^2 >= 0, тобто x^2 + x - 2 <= 0. Розв'язок цієї нерівності: (x+2)(x-1) <= 0, отже x \\in [-2, 1]. Рівняння cos x \\cdot \\sqrt{2 - x - x^2} = 0 виконується, якщо cos x = 0 або 2 - x - x^2 = 0. Якщо cos x = 0, то x = \\frac{\\pi}{2} + \\pi k. У проміжку [-2, 1] підходить лише x = -\\frac{\\pi}{2}. Якщо 2 - x - x^2 = 0, то x = 1 або x = -2. Таким чином, всі розв'язки: -2, -\\frac{\\pi}{2}, 1.",
+      "answer": "\\left\\{-2,\\ -\\frac{\\pi}{2},\\ 1\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same set of three elements, -2, -π/2, and 1; only the delimiter differs."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "Let A=x^2-3x-3 and B=x^2+7x-13. Since |A|>|B| is equivalent to A^2>B^2, we compute (A-B)(A+B)>0. Now A-B=-10x+10=10(1-x) and A+B=2x^2+4x-16=2(x+4)(x-2). Thus 20(1-x)(x+4)(x-2)>0, i.e. (1-x)(x+4)(x-2)>0. The critical points are -4, 1, 2. Sign analysis gives the solution set x<-4 or 1<x<2. The integer solutions are all integers x<=-5; the interval (1,2) contains no integer. Therefore the greatest integer solution is -5.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer -5 is the same value as the reference answer x = -5, with only the variable label omitted."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "Рівняння перепишемо як (x-5)^2+(y-1)^2=25. Це коло з центром (5,1) і радіусом 5. Для ненульового x значення t=y/x є нахилом прямої y=tx, що проходить через початок координат і точку кола. Підставимо y=tx: (x-5)^2+(tx-1)^2=25, звідки (1+t^2)x^2-(10+2t)x+1=0. Щоб пряма була дотичною до кола (найменший можливий нахил), дискримінант має дорівнювати нулю: (10+2t)^2-4(1+t^2)=0, тобто 96+40t=0, отже t=-12/5. Для t<-12/5 дійсних перетинів з колом немає, а при t=-12/5 отримуємо x=5/13, y=-12/13, тож значення досягається. Отже найменше значення дорівнює -12/5.",
+      "answer": "-\\frac{12}{5}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "-12/5 is equal to -2.4, so the two answers are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "We need solve geometry problem. Now analyze thoroughly.\n\nProblem Ukrainian: Diagonals of convex quadrilateral ABCD intersect at E. Known areas of triangles ABE and DCE are each 1, area of quadrilateral ABCD does not exceed 4, AD = 3. Find BC.\n\nWe need determine BC? Let's parse.\n\nConvex quadrilateral ABCD, diagonals intersect E. Areas [ABE]=[DCE]=1. Area(ABCD) ≤ 4. AD=3. Find BC.\n\nThis likely unique due to area bound forcing equality? Let's derive.\n\nLet x = [ABE]=1, y=[BCE]=? z=[CDE]=1, w=[DAE]=? Areas of four triangles around E. For any quadrilateral with diagonals intersecting E, opposite area products? In general, [ABE]*[CDE] = [BCE]*[DAE]? Let's check. Let coordinates or vectors. Since E intersection of AC and BD. Triangles sharing base? If diagonals intersect at E, along diagonal AC: A-E-C collinear, B-E-D collinear. Let AE/EC = t? BE/ED = s? Then area ABE = (1/2) AE*BE*sin theta. CDE = (1/2) CE*DE*sin theta. BCE = (1/2) BE*CE*sin theta. DAE = (1/2) AE*DE*sin theta. Product: [ABE][CDE] = (AE*BE*CE*DE)/4 sin^2 = [BCE][DAE]. Yes. With [ABE]=[CDE]=1 => [BCE][DAE]=1. Total area = 2 + u + v with uv=1, u,v>0. Total ≤4 => u+v ≤2. Since uv=1 => u+v ≥2 by AM-GM. So u+v=2, total=4, and u=v=1. Thus all four small triangles area 1. This implies AE/EC =? [ABE]/[BCE] = AE/CE? Because share base BE? Triangles ABE and CBE share altitude from B to AC, bases AE, CE: [ABE]/[CBE] = AE/CE = 1. Similarly BE/ED=1. Thus E is midpoint of both diagonals: AE=EC, BE=ED. Hence ABCD is a parallelogram? If diagonals bisect each other, quadrilateral is parallelogram. Then AD and BC are opposite sides, so BC=AD=3. Seems straightforward. But wait convex quadrilateral, diagonal intersection, area condition forces all four triangle areas =1, diagonals bisect, parallelogram. Answer 3.\n\nNeed ensure no hidden issue: Area of quadrilateral = sum of four triangle areas (convex, E inside? In convex quadrilateral diagonals intersect inside). Yes.\n\nCould there be a case where area ≤4 not necessarily equality? We used uv=1 and sum ≤4 => 2+u+v≤4 => u+v≤2. AM-GM => ≥2. So equality. Then u=v=1. Good.\n\nNow need produce final JSON with fields final_answer and solution. solution concise mathematical explanation. final_answer just 3 maybe with LaTeX? \"3\". Need ensure valid JSON, no markdown. Escape newlines. Use JSON object.\n\nNeed maybe mention [XYZ] notation. Since answer exact closed form.\n\nLet's craft solution in English? User Ukrainian problem, but answer can be in English? They ask provide explanation for reader. Could be Ukrainian or English. Probably okay English, maybe Ukrainian? Since problem Ukrainian, maybe solution in Ukrainian or English. They didn't specify language. I can write concise math explanation in English. Ensure final_answer only answer.\n\nDouble-check: If all four triangles have area 1, then [ABE]=[CBE]=1. Triangles ABE and CBE share base BE, altitudes from A and C to line BE. Since A,E,C collinear? Wait E lies on AC, so line BE intersects line AC at E. Triangles ABE and CBE have bases? They share vertex B and base on line AC? Let's see triangle ABE vertices A,B,E. Triangle CBE vertices C,B,E. They share side BE? Yes both have base BE. Altitudes from A and C to line BE. Since A and C are on opposite sides of E along line AC, the distances to line BE are proportional to AE and",
+      "answer": "3",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '3' gives the same numerical value as the reference answer 'BC = 3', which specifies that the length of BC is 3. In this context, the bare value is mathematically equivalent to the stated length."
+      }
+    }
+  ]
+}

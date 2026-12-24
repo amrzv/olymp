@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.2",
+      "solution": "Write n = 100h + t with 0 ≤ t ≤ 99 and h ≥ 1. The number m = 100h + 99 lies in the range [n−100, n+100], since 0 ≤ 99 − t ≤ 100. Its digit sum is S(h) + 18, while S(n) = S(h) + S(t) ≤ S(h) + 18, with equality only when t = 99. So if t < 99, some other number in the range has digit sum at least S(n), and n fails. Hence t = 99 and n = 100h + 99.\n\nFor n = 100h + 99, the range runs from 100(h−1)+99 to 100(h+1)+99. Block h−1 contributes only 100(h−1)+99 (digit sum S(h−1) + 18). Block h contributes all numbers 100h+u, with maximum S(h)+18 attained only at u = 99. Block h+1 contributes all 100(h+1)+u, with maximum S(h+1)+18. So n has the strictly largest digit sum exactly when S(h−1) < S(h) and S(h+1) < S(h).\n\nFor 1 ≤ h ≤ 8 we have S(h+1) = S(h)+1 > S(h), so these fail. For h = 9: S(8) = 8 < 9 and S(10) = 1 < 9, so the condition holds. Thus the smallest such n is 100·9 + 99 = 999.\n\nCheck: the range is 899 to 1099. The digit sum of 999 is 27. Numbers from 900 to 999 have digit sum at most 27, reached only at 999. The numbers 899, 989, 998 have sum 26. The numbers from 1000 to 1099 have sum at most 19. So 999 is the unique maximum.",
+      "answer": "999",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are 999, which are identical values."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.3",
+      "solution": "",
+      "answer": "Так, могли.",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm the question with 'Yes' (Так, могли). The reference additionally refers to examples shown in a figure, but the core answer 'yes, they could' is the same; the student omits the figure reference, which is supplementary rather than a difference in the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.4",
+      "solution": "The figure is an L-pentomino: a bar of 4 cells with one extra cell attached perpendicularly at one end. It occupies 5 of 64 cells, so at most \\lfloor 64/5 \\rfloor = 12 pieces fit. A packing of 12 exists. Two L-pentominoes tile a 2\\times5 rectangle: in rows a,b and columns 1-5, one piece is (a,1)-(a,4) plus (b,1), and the other is (b,2)-(b,5) plus (a,5). Split rows 1-5 of the 8\\times8 board into four 5\\times2 rectangles (columns 1-2, 3-4, 5-6, 7-8). Each is a rotated 2\\times5 rectangle, so it holds 2 pieces, giving 8 pieces. Rows 6-8 split into two 3\\times4 rectangles. Each holds 2 pieces: a bar on the top row with its foot in the middle row at the left end, and a bar on the bottom row with its foot in the middle row at the right end; these 10 cells fit in 12 cells without overlap. This gives 4 more pieces. Total 8+4=12. All pieces are rotations of the given figure, so no reflections are needed.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is 12 figurines (\"12 фігурок\"), and the student's answer is 12. The numerical value matches; the unit in the reference is just a Ukrainian word for the object counted and does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.1",
+      "solution": "Нехай усього учасників $N$, а Андрій має номер $a$. Перед ним $a-1$ учасників, після нього $N-a$, тож $a-1=N-a$, тобто $N=2a-1$. Оскільки Богдан (№19) і Олеся (№28) стоять за Андрієм, маємо $a<19$, тобто $a\\le 18$. Також $28\\le N$, отже $2a-1\\ge 28$, тобто $a\\ge 15$. Тоді $a\\in\\{15,16,17,18\\}$ і $N\\in\\{29,31,33,35\\}$. Кожна школа делегувала рівно трьох учнів, тому $N$ ділиться на 3. Єдине таке значення: $N=33$ (при $a=17$). Перевірка: перед Андрієм 16 учасників, після нього 16; Богдан (19) і Олеся (28) стоять після нього. Отже, шкіл $33:3=11$.",
+      "answer": "11 шкіл",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '11 шкіл' means '11 schools' in Ukrainian; the numerical value 11 matches the reference answer 11. The unit word 'шкіл' (schools) is a unit label and does not change the numerical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.2",
+      "solution": "",
+      "answer": "Так",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that such partitions exist in many ways and gives one example (a figure), which amounts to an affirmative 'yes, it is possible'. The student answers 'Так' (Yes), which affirms existence. The reference does not explicitly say 'yes' but its content implies existence, so the student's affirmative answer matches the substantive claim. However, the student gives no construction, and the reference's answer is essentially a constructive existence claim; the core meaning (such a partition exists) agrees."
+      }
+    }
+  ]
+}

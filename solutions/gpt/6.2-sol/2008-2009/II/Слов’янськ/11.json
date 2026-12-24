@@ -1,0 +1,15 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/11.md#1",
+      "solution": "З умови \\(f(0)=1\\) маємо \\(d\\ne 0\\) і \\(b=d\\). Оскільки \\(f(1)=0\\), то \\(a+b=0\\), тобто \\(a=-d\\). Тоді \\(f(2)=\\frac{-d}{2c+d}=3\\), звідки \\(6c=-4d\\). Отже, \\(3c+d=-d\\ne 0\\), тому \\(f(3)=\\frac{3a+b}{3c+d}=\\frac{-2d}{-d}=2\\).",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives 2 as the value of f(3), and the student states that value directly."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Let $D,L$ be the numbers of digit and letter occurrences, and $d,l$ the numbers of distinct digits and letters used. Since both projections are nondecreasing, the digit projection has $a=D-d$ adjacent equal pairs, and the letter projection has $b=L-l$.\n\nBetween the two occurrences in each adjacent equal digit pair there must be at least two letters. These gaps are disjoint, so $L\\ge 2a$. For each adjacent equal letter pair, the substring between its occurrences consists only of digits and has at least two digits. Its first two digits are adjacent and distinct, so they give a strict transition in the nondecreasing digit projection. Different letter-pair gaps give distinct transitions; there are only $d-1$ such transitions. Thus $b\\le d-1$ when $d\\ge1$ (and if $d=0$, then $b=0$).\n\nConsequently $b\\le9$, so $L=l+b\\le33+9=42$. Hence $a\\le\\lfloor L/2\\rfloor\\le21$, and therefore $D=d+a\\le10+21=31$. The total is at most $73$.\n\nTo attain this bound, write the letters in order as $\\ell_1<\\cdots<\\ell_{33}$. Form a list $\\Lambda$ by writing $\\ell_1,\\ell_2,\\ell_3$, then, for each $r=1,\\ldots,9$, appending $\\ell_{3r+1},\\ell_{3r+1},\\ell_{3r+2},\\ell_{3r+3}$, and finally appending $\\ell_{31},\\ell_{32},\\ell_{33}$. This list has 42 letters; its repeated pairs occur at positions $(4,5),(8,9),\\ldots,(36,37)$. Split it into pairs $B_j=(\\Lambda_{2j-1},\\Lambda_{2j})$ for $1\\le j\\le21$, and form\n\\[\nW=(0B_1\\,0B_2\\,0)(1B_3\\,1B_4\\,1)\\cdots(8B_{17}\\,8B_{18}\\,8)(9B_{19}\\,9B_{20}\\,9B_{21}\\,9).\n\\]\nThe digit projection is nondecreasing, with 31 digits, and the letter projection is $\\Lambda$. Each repeated digit has a two-letter block between its copies. Each repeated letter lies across a digit-group boundary, with two distinct digits between its copies. Thus the string satisfies all conditions and has $31+42=73$ symbols.",
+      "answer": "73",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 73."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Let a=f(y). If a=y, the equation gives f(x+y)=f(x+y)+y, impossible. If a<y, put q=y-a>0. Writing t=x+y>y gives f(t-q)=f(t)+a. Hence, for every s>a, f(s+q)=f(s)-a; iterating contradicts f>0. Therefore f(y)>y for every y>0.\n\nSet g(u)=f(u)-u>0. Rewriting the equation with t=x+y gives\n\\[\ng(t+g(y))=g(t)+y\\qquad(t>y). \\tag{1}\n\\]\nIf g(a)=g(b), applying (1) with t>\\max(a,b) gives a=b, so g is injective. If a<b but g(a)>g(b), let \\delta=g(a)-g(b)>0. Equation (1) implies, for every s>b+g(b),\n\\[\ng(s+\\delta)=g(s)-(b-a).\n\\]\nIteration makes g negative, a contradiction. Thus g is strictly increasing.\n\nFor t>\\max(a,b), iterating (1) gives g(t+n g(a))=g(t)+na and g(t+m g(b))=g(t)+mb. Monotonicity therefore implies that n g(a)\\le m g(b) entails na\\le mb. If a<b and g(b)/g(a)>b/a, choose positive integers n,m with b/a<n/m<g(b)/g(a); the implication just obtained is contradicted. Hence r(x)=g(x)/x is nonincreasing.\n\nLet L=\\lim_{x\\to\\infty}r(x)\\ge0. Fix y>0 and t>y. Iterating (1) yields g(t+n g(y))=g(t)+ny, so\n\\[\nL=\\lim_{n\\to\\infty}r(t+n g(y))=\\frac{y}{g(y)}>0.\n\\]\nThis holds for every y, so r(y)=1/L for all y. Its limit is therefore 1/L, and thus L=1/L. As L>0, L=1, giving g(y)=y and f(y)=2y. Direct substitution verifies this function.",
+      "answer": "\\(f(x)=2x\\quad\\text{for all }x\\in\\mathbb R^+\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer restricts the domain to positive real numbers, while the reference answer states no such restriction."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#8",
+      "solution": "Let N=2008 and D=f(N). Since f(f(n))≥1, the given inequality implies f(m+n)≥f(m), so f is nondecreasing. If D>N, then f(D)≥D, and hence f(m+N)≥f(m)+D−1. Iterating with m=qN gives f(qN)≥D+(q−1)(D−1)=q(D−1)+1 for every q≥1. Also, if f(x)≥x+N for some x, monotonicity gives f(f(x))≥f(x+N). Applying the inequality with m=N and n=x would then yield f(x+N)≥D+f(x+N)−1, impossible since D>1. Thus f(x)≤x+N−1 for all x. Taking q=N−1, we obtain (N−1)(D−1)+1≤f((N−1)N)≤(N−1)N+N−1=N²−1. If D≥N+2, the left side is at least (N−1)(N+1)+1=N², a contradiction. Therefore D≤N+1; if D≤N this bound already holds.\n\nAll values from 1 to 2009 occur. The constant function 1 gives 1, and the identity gives 2008. For any a=2,…,2007, define f(t)=1 for t<2008 and f(t)=a for t≥2008. This function is nondecreasing and f(f(t))=1 for every t, so the inequality holds. Finally, define f(t)=t for odd t and f(t)=t+1 for even t. Then f(f(n))=f(n), and f(m+n)−f(m)−f(n)+1 equals 0 when at least one of m,n is even and 2 when both are odd. Thus this function satisfies the inequality and has f(2008)=2009.",
+      "answer": "$\\{1,2,\\ldots,2009\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the integers from 1 through 2009."
+      }
+    }
+  ]
+}

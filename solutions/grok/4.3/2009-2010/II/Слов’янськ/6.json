@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "15\\% of 240: 0.15 \\times 240 = 36. Let x be such that 0.75x = 27, so x = 27 / 0.75 = 36. Thus both equal 36.",
+      "answer": "They are equal",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the two numbers are equal (reference in Ukrainian, student in English); meanings match."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "Let x be the total number of pages. Remainder after day 1: r_1 = 0.8x - 16. Remainder after day 2: r_2 = 0.7 r_1 - 20. On day 3, 0.25 r_2 = 30 so r_2 = 120. Thus 0.7 r_1 - 20 = 120 gives r_1 = 200. Then 0.8x - 16 = 200 gives x = 270.",
+      "answer": "270",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the numerical value 270 as the result (pages unit is contextual and implied by problem; language/unit phrasing differences ignored per rules)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "Convert units: 143 m = 14300 cm. Boy's step a = 65 cm, so n = 14300/65 = 220. Let girl's step be b cm, m = 14300/b (positive integer divisor of 14300). The number of positive coincidence positions equals \\gcd(n, m). Given this equals 20, \\gcd(220, m) = 20. The divisors m of 14300 = 2^2 \\cdot 5^2 \\cdot 11 \\cdot 13 satisfying the condition are m = 20, 100, 260, 1300. Thus possible b = 14300/m are 715, 143, 55, 11 cm.",
+      "answer": "\\{11, 55, 143, 715\\} \\text{ cm}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference specifies only the values 11 or 55; student includes two additional values (143 and 715), so the sets of results differ."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "Обчислити загальну кількість цифр для нумерації сторінок від 1 до n.\n\n- Сторінки 1–9: 9 сторінок × 1 цифра = 9 цифр\n- Сторінки 10–99: 90 сторінок × 2 цифри = 180 цифр\n- Сторінки 100–999: 900 сторінок × 3 цифри = 2700 цифр\n\nСума: 9 + 180 + 2700 = 2889 цифр (для 999 сторінок).\n\nДодатково потрібно 3389 − 2889 = 500 цифр.\n\nСторінки 1000+: 4 цифри кожна. 500 ÷ 4 = 125 сторінок.\n\nЗагальна кількість сторінок: 999 + 125 = 1124.\n\nПеревірка: 125 × 4 = 500, 2889 + 500 = 3389.",
+      "answer": "1124",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the identical numerical value 1124; the reference's unit specifier 'сторінок' (pages) is contextual and does not alter the mathematical result."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/9.md#1",
+      "solution": "Область визначення: $|x|\\le 1$, $|y|\\le 1$. Позначимо $a=\\sqrt{1-x^2}$, $b=\\sqrt{1-y^2}$. Тоді $0\\le a\\le 1$, $0\\le b\\le 1$ і $2-x^2-y^2=(1-x^2)+(1-y^2)=a^2+b^2$. Рівність набуває вигляду $a+b=a^2+b^2$, тобто $a(1-a)+b(1-b)=0$. Оскільки $a,b\\in[0,1]$, обидва доданки невід'ємні, тому їхня сума дорівнює нулю тоді й лише тоді, коли $a(1-a)=0$ і $b(1-b)=0$, тобто $a\\in\\{0,1\\}$ і $b\\in\\{0,1\\}$. Якщо $a=0$, то $x=\\pm 1$; якщо $a=1$, то $x=0$. Отже, $x\\in\\{-1,0,1\\}$, і аналогічно $y\\in\\{-1,0,1\\}$. Усі переходи рівносильні, тому кожна з дев'яти пар $(x,y)$, де $x,y\\in\\{-1,0,1\\}$, задовольняє рівність. Перевірка: для $(0,0)$ маємо $1+1=2$; для $(\\pm1,0)$ і $(0,\\pm1)$ маємо $0+1=2-1$ (з точністю до порядку доданків); для $(\\pm1,\\pm1)$ маємо $0+0=2-1-1$. На координатній площині шукана множина складається з 9 окремих точок: чотирьох вершин квадрата $(\\pm1,\\pm1)$ (з усіма комбінаціями знаків), чотирьох середин його сторін $(\\pm1,0)$, $(0,\\pm1)$ та його центра $(0,0)$.",
+      "answer": "Дев'ять точок: $(-1,-1),\\ (-1,0),\\ (-1,1),\\ (0,-1),\\ (0,0),\\ (0,1),\\ (1,-1),\\ (1,0),\\ (1,1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same nine points (x, y) with x, y in {-1, 0, 1}; the only differences are in formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#2",
+      "solution": "Нехай у класі $b$ хлопчиків і $g$ дівчаток. Обидва числа додатні, бо інакше цукерок не дарували б і не їли б.\n\n**Рівняння.** Хлопчики подарували $bg$ цукерок, дівчатка — також $bg$, тобто разом $2bg$. З'їдено $2b+3g$ цукерок. За умовою\n$$2b+3g=\\frac14\\cdot 2bg \\iff bg-4b-6g=0 \\iff (b-6)(g-4)=24.$$\n\n**Знаки множників.** Якщо обидва множники від'ємні, то з $b\\ge 1$, $g\\ge 1$ маємо $0<6-b\\le 5$ і $0<4-g\\le 3$. Тоді добуток не перевищує $15<24$, що неможливо. Отже, $u=b-6$ і $v=g-4$ — натуральні числа, причому $uv=24$.\n\n**Оцінка.** Оскільки $(u-1)(v-1)\\ge 0$, то $u+v\\le uv+1=25$. Тому\n$$b+g=u+v+10\\le 35.$$\n\n**Приклад.** Рівність досягається при $u=1$, $v=24$, тобто $b=7$, $g=28$. Тоді подаровано $2\\cdot 7\\cdot 28=392$ цукерки, а з'їдено $2\\cdot 7+3\\cdot 28=98=\\frac{392}{4}$. Кожен хлопчик отримав $28\\ge 2$ цукерок, а кожна дівчинка — $7\\ge 3$, тож умова виконується. Підходить також $b=30$, $g=5$: подаровано $300$, з'їдено $75$.\n\nОтже, найбільша можлива кількість дітей у класі — $35$.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same integer, 35, so they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#4",
+      "solution": "Part 1. Write the condition as $xt+(x+t)(y+z)+yz=1$ and consider the signs of $x$ and $t$.\n\na) If $x\\le 0\\le t$, then $xt\\le 0<\\frac{1}{3}$.\n\nb) If $x>0$, then $y,z\\ge x>0$ and $t>0$, so $y+z\\ge 2x$ and $yz\\ge x^2$. Hence $1=xt+(x+t)(y+z)+yz\\ge xt+2x(x+t)+x^2=3xt+3x^2>3xt$, that is, $xt<\\frac{1}{3}$.\n\nc) If $t<0$, then all four numbers are negative. The numbers $-t\\le -z\\le -y\\le -x$ are positive and satisfy the same condition, since the pairwise products do not change. The product of the smallest and the largest of them is $(-t)(-x)=xt$. By case b), $xt<\\frac{1}{3}$.\n\nThese cases cover all possibilities, so $xt<\\frac{1}{3}$ always holds.\n\nPart 2. By Part 1, the value $C=\\frac{1}{3}$ works. We show that no $C<\\frac{1}{3}$ works.\n\nFor $0<\\varepsilon\\le\\frac{1}{\\sqrt{6}}$ take $x=y=z=\\varepsilon$ and $t=\\frac{1-3\\varepsilon^2}{3\\varepsilon}$. Since $\\varepsilon^2\\le\\frac{1}{6}$, we have $1-3\\varepsilon^2\\ge 3\\varepsilon^2$, so $t\\ge\\varepsilon$ and the ordering $x\\le y\\le z\\le t$ holds. The sum of pairwise products is $3\\varepsilon^2+3\\varepsilon t=3\\varepsilon^2+(1-3\\varepsilon^2)=1$, so the condition is satisfied. For these numbers $xt=\\varepsilon t=\\frac{1}{3}-\\varepsilon^2$.\n\nIf $C<\\frac{1}{3}$, choose $\\varepsilon>0$ with $\\varepsilon^2\\le\\min\\left(\\frac{1}{6},\\frac{1}{3}-C\\right)$. Then $xt=\\frac{1}{3}-\\varepsilon^2\\ge C$, so the inequality $xt<C$ fails. Therefore the smallest possible value is $C=\\frac{1}{3}$.",
+      "answer": "$C = \\frac{1}{3}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state C = 1/3; the leading '2.' in the reference is just a problem number, so the answers are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#5",
+      "solution": "З умови числа $a,b,c$ ненульові. Перепишемо рівності умови через різниці:\n$$a-b=\\frac1c-\\frac1b=\\frac{b-c}{bc},\\qquad b-c=\\frac1a-\\frac1c=\\frac{c-a}{ca},\\qquad c-a=\\frac1b-\\frac1a=\\frac{a-b}{ab}.$$\nПеремноживши ці три рівності, отримаємо\n$$(a-b)(b-c)(c-a)=\\frac{(a-b)(b-c)(c-a)}{(abc)^2}.$$\nОскільки числа попарно різні, $(a-b)(b-c)(c-a)\\ne 0$. Скоротивши на цей добуток, маємо $(abc)^2=1$, тобто $abc=1$ або $abc=-1$.\n\nПокажемо, що обидва значення досягаються.\n\n1) $a=1,\\ b=-\\frac12,\\ c=-2$ (попарно різні): $a+\\frac1b=1-2=-1$, $b+\\frac1c=-\\frac12-\\frac12=-1$, $c+\\frac1a=-2+1=-1$. Умова виконується, і $abc=1$.\n\n2) $a=-1,\\ b=\\frac12,\\ c=2$ (попарно різні): $a+\\frac1b=-1+2=1$, $b+\\frac1c=\\frac12+\\frac12=1$, $c+\\frac1a=2-1=1$. Умова виконується, і $abc=-1$.\n\nОтже, добуток $abc$ може набувати лише значень $1$ та $-1$, і обидва вони можливі.",
+      "answer": "$abc\\in\\{-1,\\,1\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference ±1 denotes the set {1, -1}, and the student's answer states that abc takes values in {-1, 1}, which is the same set of values."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#6",
+      "solution": "Перепишемо рівняння у вигляді $p(2p+1)=(m-3)(m+3)$. Ліва частина додатна, тому $m>3$. Оскільки $p$ просте, то $p\\mid m-3$ або $p\\mid m+3$.\n\n**Випадок 1.** $m-3=kp$, де $k$ натуральне. Після скорочення на $p$ маємо $2p+1=k(m+3)=k(kp+6)$.\n- Якщо $k\\ge 2$, то $k(kp+6)\\ge 4p+12>2p+1$, суперечність.\n- Якщо $k=1$, то $2p+1=p+6$, звідки $p=5$ і $m=p+3=8$.\n\n**Випадок 2.** $m+3=kp$, де $k$ натуральне. Тоді $2p+1=k(m-3)=k(kp-6)$, тобто $p(k^2-2)=6k+1$.\n- $k=1$: $-p=7$, неможливо.\n- $k=2$: $2p=13$, неможливо.\n- $k=3$: $7p=19$, неможливо.\n- $k\\ge 4$: оскільки $p\\ge 2$, маємо $p(k^2-2)-(6k+1)\\ge 2k^2-6k-5=2k(k-3)-5\\ge 3>0$, тому рівність неможлива.\n\n**Перевірка.** $2\\cdot 5^2+5+9=64=8^2$.\n\nОтже, єдиний розв'язок: $p=5$, $m=8$.",
+      "answer": "$p=5,\\ m=8$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state p = 5 and m = 8; they differ only in LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#7",
+      "solution": "Покажемо, що Варя (перший гравець) має виграшну стратегію.\n\nПерший хід. Варя зафарбовує рамку прямокутника $2009\\times 2011$ (тип $n\\times(n+2)$ при $n=2009$), яка займає всі $2009$ рядків і стовпці з $1$-го по $2011$-й (вважаємо, що аркуш має $2009$ рядків і $4018$ стовпців). Незафарбованими залишаються рівно дві частини:\n1) внутрішність рамки: прямокутник $A$ розміром $2007\\times 2009$;\n2) стовпці з $2012$-го по $4018$-й: прямокутник $B$ розміром $2009\\times(4018-2011)=2009\\times 2007$.\nОтже, $A$ і $B$ є рівними прямокутниками (один переходить в інший при повороті на $90^\\circ$ та паралельному перенесенні).\n\nКожна наступна рамка лежить цілком в $A$ або цілком в $B$. Справді, будь-яка рамка є зв'язною множиною клітинок: від будь-якої її клітинки можна перейти до будь-якої іншої через спільні сторони. А клітинки з $A$ і клітинки з $B$ не мають спільних сторін, бо їх розділяє зафарбований $2011$-й стовпець.\n\nСтратегія. Нехай $\\varphi$ — рух, що переводить $A$ в $B$, а клітинки в клітинки. Він переводить рамки дозволених розмірів у рамки таких самих розмірів. Якщо Таня зафарбовує рамку $R$ в $A$, то Варя відповідає рамкою $\\varphi(R)$ в $B$. Якщо Таня зафарбовує рамку $R$ в $B$, то Варя відповідає рамкою $\\varphi^{-1}(R)$ в $A$.\n\nКоректність. Після кожного ходу Варі множина зафарбованих клітинок у $B$ є образом при $\\varphi$ множини зафарбованих клітинок у $A$ (після першого ходу обидві множини порожні). Тому якщо Таня змогла зафарбувати рамку $R$ в одному з прямокутників, то відповідна рамка в іншому прямокутнику теж повністю вільна. Отже, Варя завжди має хід у відповідь, і після нього вказана властивість зберігається.\n\nКлітинок скінченна кількість, і кожен хід зафарбовує принаймні одну з них, тому гра закінчиться. Оскільки Варя завжди може відповісти на хід Тані, без ходу залишиться саме Таня, тобто останню рамку зафарбує Варя.",
+      "answer": "Варя",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says 'Varya wins' and the student's answer names 'Varya', which identifies the same winner. The omission of the verb does not change the meaning."
+      }
+    }
+  ]
+}

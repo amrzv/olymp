@@ -1,0 +1,65 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/10.md#1",
+      "solution": "Alyosha's number is $A=(200\\cdot 201\\cdots 900)^2$, so a prime $p$ divides $A$ iff $p$ divides one of the integers $200,201,\\dots,900$. Varya's number is $B=\\prod_{n=200}^{900}(n-1)(n+1)=(199\\cdot 200\\cdots 899)\\cdot(201\\cdot 202\\cdots 901)$, so a prime $p$ divides $B$ iff $p$ divides one of the integers $199,200,\\dots,901$. (1) Every prime $p\\le 900$ divides some integer in $[200,900]$: if $p\\ge 200$, take $p$ itself; if $p\\le 199$, then among the $p$ consecutive integers $200,201,\\dots,199+p$ (all $\\le 398$) one is a multiple of $p$. Conversely, a prime dividing a number $\\le 900$ is itself $\\le 900$. Hence the set of prime divisors of $A$ is exactly the set of all primes not exceeding $900$. (2) Since $[200,900]\\subset[199,901]$, every prime $\\le 900$ divides $B$. Conversely, if a prime $p$ divides some $m\\in[199,901]$, then either $m\\le 900$ and so $p\\le 900$, or $m=901=17\\cdot 53$ and $p\\in\\{17,53\\}$. (The extra factor $199$ is prime, but it already divides $398$, and $901$ is composite.) Hence the set of prime divisors of $B$ is also exactly the set of all primes not exceeding $900$. Therefore both obtain the same number, namely the number of primes below $900$, which is $\\pi(900)=154$. Neither gets a larger number.",
+      "answer": "Ні в кого: числа однакові. І в Альоші, і у Варі вийде одна й та сама кількість різних простих дільників — це всі прості числа, менші за 900 (їх 154).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the two numbers come out equal. The student's extra detail (154 primes below 900) does not contradict the reference's conclusion."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#2",
+      "solution": "Number the columns and rows $1,\\dots,2009$ from the left and from the bottom, and let $(c,r)$ denote the cell in column $c$ and row $r$. The knight starts at $(1,1)$; column 1 and row 1 are red.\\n\\nMake the four moves $(1,1)\\to(2,3)\\to(4,2)\\to(3,4)\\to(5,5)$. These are legal knight moves (shifts $(+1,+2),(+2,-1),(-1,+2),(+2,+1)$). Each time the knight lands on a cell whose column and row have not been used before (columns $2,4,3,5$ and rows $3,2,4,5$ in turn), so the cell is not red. After these moves columns $1$–$5$ and rows $1$–$5$ are red and the knight stands at $(5,5)$. This is the lower-left corner of the $2005\\times 2005$ square formed by columns and rows $5,\\dots,2009$, in which exactly the left column and the bottom row are red. So we are in the initial situation with the side decreased by 4.\\n\\nRepeat the manoeuvre: for $k=0,1,\\dots,501$ go $(4k+1,4k+1)\\to(4k+2,4k+3)\\to(4k+4,4k+2)\\to(4k+3,4k+4)\\to(4k+5,4k+5)$. Before the $k$-th series the red columns and rows are exactly those with numbers $\\le 4k+1$. The landing cells have columns $4k+2,4k+4,4k+3,4k+5$ and rows $4k+3,4k+2,4k+4,4k+5$, all new and pairwise distinct, so every landing cell is non-red. All cells lie on the board, since $4\\cdot 501+5=2009$.\\n\\nSince $2009=4\\cdot 502+1$, after 502 series (2008 moves) the knight is at $(2009,2009)$ and all 2009 columns and all 2009 rows are red. Hence the whole board is red: yes, it is possible.",
+      "answer": "Так, можна (Yes, it is possible).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm that it is possible ('Можна' = 'Yes, it is possible')."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#4",
+      "solution": "Let $P(x,y)$ denote the given equality. 1) $P(x,-1)$: $f(f(-1))=(f(x)+\\frac12)(f(-1)+\\frac12)$ for all $x$. If $f(-1)\\ne-\\frac12$, then $f$ is a constant $c$ with $c=(c+\\frac12)^2$, i.e. $c^2+\\frac14=0$, impossible. So $f(-1)=-\\frac12$, hence $f(-\\frac12)=f(f(-1))=0$. 2) $P(x,-\\frac12)$: $f(\\frac x2)=\\frac12(f(x)+\\frac12)$; for $x=0$ this gives $f(0)=\\frac12$. 3) $P(x,0)$: $f(x+\\frac12)=f(x)+\\frac12$, hence $f(x\\pm1)=f(x)\\pm1$. $P(0,y)$: $f(f(y))=f(y)+\\frac12$. 4) Put $h(x)=f(x)-\\frac12$. Then $h(0)=0$, $h(x+\\frac12)=h(x)+\\frac12$, $h(x\\pm1)=h(x)\\pm1$, $h(1)=1$, and $h(h(y))=h(y)$ (since $f(f(y))=h(h(y)+\\frac12)+\\frac12=h(h(y))+1$ and $f(y)+\\frac12=h(y)+1$). The equation reads $h(x+xy+h(y)+\\frac12)+\\frac12=(h(x)+1)(h(y)+1)$, i.e. $h(x+xy+h(y))=h(x)h(y)+h(x)+h(y)$. Replacing $x\\to x-1$, $y\\to y-1$ and using $h(t-1)=h(t)-1$ we get $h(xy-y+h(y))-1=(h(x)-1)(h(y)-1)+h(x)+h(y)-2=h(x)h(y)-1$, so (*) $h(xy-y+h(y))=h(x)h(y)$ for all $x,y$. 5) Replacing $x$ by $x+1$ in (*): $h(xy-y+h(y)+y)=h(x)h(y)+h(y)=h(xy-y+h(y))+h(y)$. For fixed $y\\ne0$ the number $z=xy-y+h(y)$ takes all real values, so $h(z+y)=h(z)+h(y)$ for all $z$ and all $y\\ne0$; for $y=0$ this is trivial. Thus $h$ is additive. 6) By additivity and $h(h(y))=h(y)$, (*) gives $h(x)h(y)=h(xy)-h(y)+h(h(y))=h(xy)$, so $h$ is multiplicative. Hence $h(t)=h(\\sqrt t)^2\\ge0$ for $t\\ge0$, and by additivity $h$ is nondecreasing. An additive monotone function is linear: $h(q)=q\\,h(1)=q$ for rational $q$, and squeezing a real $x$ between rationals gives $h(x)=x$. Therefore $f(x)=x+\\frac12$. Check: $f(x+xy+f(y))=x+xy+y+1=(x+1)(y+1)=(f(x)+\\frac12)(f(y)+\\frac12)$.",
+      "answer": "$f(x)=x+\\frac{1}{2}$ for all $x\\in\\mathbb{R}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same function f(t) = t + 1/2; the only difference is the name of the variable."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#5",
+      "solution": "From $a+\\frac1b=b+\\frac1c$ we get $a-b=\\frac1c-\\frac1b=\\frac{b-c}{bc}$. Similarly $b-c=\\frac{c-a}{ca}$ and $c-a=\\frac{a-b}{ab}$.\n\n1) Multiplying the three equalities gives $(a-b)(b-c)(c-a)=\\frac{(a-b)(b-c)(c-a)}{(abc)^2}$. Since the numbers are pairwise distinct, $(a-b)(b-c)(c-a)\\ne 0$, so $(abc)^2=1$, i.e. $abc=\\pm1$. Both values are attained: for $(a,b,c)=(2,-1,\\tfrac12)$ all three expressions equal $1$ and $abc=-1$; for $(a,b,c)=(1,-\\tfrac12,-2)$ all three expressions equal $-1$ and $abc=1$.\n\n2) If $a,b,c>0$, then $bc,\\,ca,\\,ab>0$, so the three equalities show that $a-b$, $b-c$, $c-a$ all have the same sign, and none is zero because the numbers are distinct. But $(a-b)+(b-c)+(c-a)=0$, which is impossible for three nonzero numbers of the same sign. Hence no pairwise distinct positive numbers satisfy the condition, and the product $abc$ takes no values in this case.",
+      "answer": "1) $abc=1$ or $abc=-1$ (both values occur). 2) No values: pairwise distinct positive $a,b,c$ satisfying the condition do not exist.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Part 1: the student gives abc = 1 or abc = -1, which equals \\pm 1. Part 2: the student states that no such numbers exist, which matches 'таких чисел не існує'. Both parts agree."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#6",
+      "solution": "Rewrite the equation as $p(2p+1) = m^2 - 9 = (m-3)(m+3)$. Since $m^2 = 2p^2+p+9 > 9$, we have $m > 3$. Because $p$ is prime, $p \\mid m-3$ or $p \\mid m+3$.\n\nCase 1: $m-3 = kp$ with integer $k \\ge 1$. Then $m+3 = kp+6$ and, dividing by $p$, $2p+1 = k(kp+6) = k^2p + 6k$. If $k \\ge 2$, the right-hand side is at least $4p+12 > 2p+1$, which is impossible. So $k=1$, giving $2p+1 = p+6$, i.e. $p=5$ and $m = p+3 = 8$. Check: $2\\cdot 25 + 5 + 9 = 64 = 8^2$.\n\nCase 2: $m+3 = kp$ with integer $k \\ge 1$. Then $m-3 = kp-6$ and $2p+1 = k(kp-6)$, i.e. $p(k^2-2) = 6k+1$. The right-hand side is positive, so $k \\ge 2$. Since $p \\ge 2$, we need $2(k^2-2) \\le 6k+1$, i.e. $2k^2 - 6k - 5 \\le 0$, which forces $k \\le 3$. For $k=2$: $2p = 13$, impossible. For $k=3$: $7p = 19$, impossible. So this case gives no solutions.\n\nHence the only solution is $p=5$, $m=8$.",
+      "answer": "p = 5,\\ m = 8",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give p = 5 and m = 8; they are identical apart from formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#8",
+      "solution": "Since $AC$ is a diameter of $k_1$, $\\angle AEC=90^\\circ$, so $E$ is the foot of the perpendicular from $C$ to $AB$. Since $DC$ is a diameter of $k_2$, $\\angle DOC=\\angle DFC=90^\\circ$, so $O$ and $F$ are the feet of the perpendiculars from $D$ to $AC$ and from $C$ to $AD$.\\n\\nAs $AB\\parallel DC$, $\\angle ACD=\\angle BAC=45^\\circ$, so the right triangle $DOC$ is isosceles: $OD=OC=:d$. Because $AC$ is the larger diagonal, $\\angle DAB$ is acute, hence $\\angle DAC<90^\\circ$; together with $\\angle DCA=45^\\circ$ this means $O$ lies inside segment $AC$, so $AC=a+d$.\\n\\nCoordinates: $A=(0,0)$, $O=(a,0)$, $C=(a+d,0)$, $D=(a,d)$. Then $B=A+C-D=(d,-d)$, so line $AB$ is $y=-x$.\\n\\nFoot of the perpendicular from $C$ to $AB$: $E=\\left(\\frac{a+d}{2},-\\frac{a+d}{2}\\right)$, so $S_{AOE}=\\frac12\\cdot a\\cdot\\frac{a+d}{2}=\\frac{a(a+d)}{4}$.\\n\\nFoot of the perpendicular from $C$ to $AD$: $F=\\frac{a(a+d)}{a^2+d^2}(a,d)$ (indeed $(C-F)\\cdot(a,d)=a(a+d)-a(a+d)=0$), so $S_{COF}=\\frac12\\cdot d\\cdot\\frac{ad(a+d)}{a^2+d^2}=\\frac{ad^2(a+d)}{2(a^2+d^2)}$.\\n\\nFurther, $b^2=FO^2=\\left(\\frac{ad(a-d)}{a^2+d^2}\\right)^2+\\left(\\frac{ad(a+d)}{a^2+d^2}\\right)^2=\\frac{2a^2d^2}{a^2+d^2}$.\\n\\nTherefore $\\frac{S_{AOE}}{S_{COF}}=\\frac{a^2+d^2}{2d^2}=\\frac{a^2}{b^2}$.\\n\\nRemark: equivalently, triangles $AOE$ and $FOC$ are similar, since $\\angle OAE=45^\\circ=\\angle ODC=\\angle OFC$ and $\\frac{AE}{AO}=\\frac{FC}{FO}=\\frac{a+d}{a\\sqrt2}$; the similarity ratio is $AO:FO=a:b$, which gives the area ratio $a^2:b^2$.",
+      "answer": "\\dfrac{S_{AOE}}{S_{COF}}=\\dfrac{a^2}{b^2}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer a^2/b^2 equals (a/b)^2, the same value as the reference."
+      }
+    }
+  ]
+}

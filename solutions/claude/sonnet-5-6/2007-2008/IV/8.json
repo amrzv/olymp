@@ -1,0 +1,85 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "Let $a=x-y,\\; b=y-z,\\; c=z-x$. All three are nonzero (otherwise the fractions are undefined), and $a+b+c=0$.\n\nSquare the sum of the reciprocals:\n$$\\left(\\frac1a+\\frac1b+\\frac1c\\right)^2=\\frac1{a^2}+\\frac1{b^2}+\\frac1{c^2}+2\\left(\\frac1{ab}+\\frac1{bc}+\\frac1{ca}\\right).$$\n\nThe mixed terms vanish, because\n$$\\frac1{ab}+\\frac1{bc}+\\frac1{ca}=\\frac{c+a+b}{abc}=0.$$\n\nTherefore\n$$\\frac1{(x-y)^2}+\\frac1{(y-z)^2}+\\frac1{(z-x)^2}=\\left(\\frac1{x-y}+\\frac1{y-z}+\\frac1{z-x}\\right)^2=\\left(\\frac32\\right)^2=\\frac94.$$\n\nSuch numbers really exist. For $x=2,\\;y=1,\\;z=0$ we have $\\frac11+\\frac11+\\frac1{-2}=\\frac32$, and the required expression equals $1+1+\\frac14=\\frac94$.\n\nHence $\\frac94$ is the only possible value.",
+      "answer": "$\\dfrac{9}{4}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the fraction 9/4. The only difference is the LaTeX command (\\frac versus \\dfrac), which affects display style and not the value."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "First kind (strictly increasing digits). A five-digit number cannot begin with $0$, and every later digit is larger than the first, so all five digits belong to $\\{1,2,\\dots,9\\}$. Each choice of $5$ different digits from these $9$ gives exactly one such number (write them in increasing order). So there are $\\binom{9}{5}=126$ such numbers.\n\nSecond kind (non-decreasing digits, none greater than $5$). The first digit is not $0$ and the digits do not decrease, so the digits $a_1,\\dots,a_5$ satisfy $1\\le a_1\\le a_2\\le a_3\\le a_4\\le a_5\\le 5$.\n\nDefine\n$$b_1=a_1,\\quad b_2=a_2+1,\\quad b_3=a_3+2,\\quad b_4=a_4+3,\\quad b_5=a_5+4.$$\nThen $1\\le b_1<b_2<b_3<b_4<b_5\\le 9$, so $\\overline{b_1b_2b_3b_4b_5}$ is a number of the first kind (for example, $11145\\mapsto 12379$).\n\nConversely, for any number of the first kind, the digits $a_i=b_i-(i-1)$ satisfy $1\\le a_1\\le a_2\\le\\dots\\le a_5\\le 5$, so they form a number of the second kind.\n\nThis is a one-to-one correspondence between the two sets. Therefore each set contains exactly $126$ numbers.",
+      "answer": "Neither: there are equally many, 126 numbers of each kind.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the two kinds of numbers are equal in quantity. The student also says neither kind is more numerous and that there are equally many. The count of 126 of each kind is extra detail that does not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "Проведемо перпендикуляр $CK$ до прямої $AM$. Оскільки $\\angle MAC=30^\\circ$, то в прямокутному трикутнику $AKC$ катет $CK=\\frac{AC}{2}$.\n\nНехай $\\varphi\\le 90^\\circ$ — кут між прямими $AM$ і $BC$. З прямокутних трикутників $BHM$ і $CKM$ маємо\n$$BH=BM\\sin\\varphi,\\qquad CK=CM\\sin\\varphi.$$\n(Ці рівності правильні й тоді, коли $\\varphi=90^\\circ$.)\n\nЗа умовою $BM=AC$ і $BH=CM$, тому\n$$CM=AC\\sin\\varphi,\\qquad \\frac{AC}{2}=CM\\sin\\varphi.$$\nПідставивши перше в друге, дістанемо $\\frac{AC}{2}=AC\\sin^2\\varphi$. Отже, $\\sin\\varphi=\\frac{1}{\\sqrt2}$, тобто $\\varphi=45^\\circ$.\n\nТому $\\angle AMB=45^\\circ$ або $\\angle AMB=135^\\circ$. Кут $AMB$ є зовнішнім кутом трикутника $AMC$, тож\n$$\\angle AMB=\\angle MAC+\\angle ACB=30^\\circ+\\angle ACB.$$\nЗвідси $\\angle ACB=15^\\circ$ або $\\angle ACB=105^\\circ$.\n\n**Обидва випадки можливі.** Побудуємо трикутник $AMC$ з $\\angle MAC=30^\\circ$ та $\\angle ACM=15^\\circ$ (тоді $\\angle AMC=135^\\circ$) або $\\angle ACM=105^\\circ$ (тоді $\\angle AMC=45^\\circ$). В обох випадках за теоремою синусів\n$$CM=AC\\cdot\\frac{\\sin30^\\circ}{\\sin\\angle AMC}=\\frac{AC}{\\sqrt2}.$$\nНа продовженні відрізка $CM$ за точку $M$ відкладемо $MB=AC$. Тоді\n$$BH=BM\\sin45^\\circ=\\frac{AC}{\\sqrt2}=CM,$$\nтобто всі умови задачі виконуються.\n\nПри $\\angle ACB=15^\\circ$ точка $H$ лежить на промені $MA$, а при $\\angle ACB=105^\\circ$ — на продовженні $AM$ за точку $M$. За умовою $H$ лежить на **прямій** $AM$, тому обидва розташування допустимі.",
+      "answer": "$\\angle ACB=15^\\circ$ або $\\angle ACB=105^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two possible values, 15° or 105°. The student only adds the label ∠ACB to name the angle, which does not change the values."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "**Case $m=0$.** Here $3^n+1=5^k$. The left side is even and the right side is odd, so there are no solutions. Hence $m\\ge 1$.\n\n**Case $n=0$.** Here $5^k=4^m+1$. Since $4^m+1\\equiv 2 \\pmod 3$ and $5^k\\equiv(-1)^k \\pmod 3$, the exponent $k$ is odd. Then\n$$4^m=5^k-1=4\\,(5^{k-1}+5^{k-2}+\\dots+5+1).$$\nThe bracket is a sum of $k$ odd terms, and $k$ is odd, so the bracket is odd. It equals $4^{m-1}$, hence $4^{m-1}=1$. So $m=1$ and $k=1$, which gives $(0,1,1)$.\n\n**Case $n\\ge 1$** (with $m\\ge 1$).\n\nModulo $3$: $5^k=3^n+4^m\\equiv 1$, so $k=2t$.\n\nModulo $4$: $5^k\\equiv 1$ and $4^m\\equiv 0$, so $3^n\\equiv 1$, hence $n=2s$.\n\nTherefore\n$$(5^t-3^s)(5^t+3^s)=4^m=2^{2m}.$$\nBoth factors are positive, so $5^t-3^s=2^a$ and $5^t+3^s=2^b$, where $a<b$ and $a+b=2m$. Subtracting the first equation from the second gives\n$$2\\cdot 3^s=2^a\\,(2^{b-a}-1).$$\nSince $3^s$ and $2^{b-a}-1$ are odd, $a=1$. Then $b=2m-1$ and\n$$3^s=2^{2m-2}-1=(2^{m-1}-1)(2^{m-1}+1).$$\nBoth factors must be powers of $3$, and they differ by $2$. The only such pair is $1$ and $3$. Hence $2^{m-1}=2$, so $m=2$ and $s=1$. Then $5^t=3^s+2=5$, so $t=1$. This gives $(2,2,2)$.\n\n**Check:** $3^0+4^1=5^1$ and $3^2+4^2=5^2$.",
+      "answer": "$(n,m,k)=(0,1,1)$ and $(n,m,k)=(2,2,2)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the same solution set of two ordered triples, (0,1,1) and (2,2,2). The order in which they are listed does not matter, and the student's labeling (n,m,k) only names the components."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "**Last digit.** Since $2008n^2\\equiv 8n^2 \\pmod{10}$, we need $n+8n^2\\equiv 4 \\pmod{10}$. For $n\\equiv 0,1,\\dots,9$ the last digits of $n+8n^2$ are $0,9,4,5,2,5,4,9,0,7$. Hence $n\\equiv 2$ or $6 \\pmod{10}$.\n\n**Tens digit.** Take $n=10k+2$. Then\n$$n+2008n^2=10k+2+2008(100k^2+40k+4)\\equiv 30k+34 \\pmod{100}.$$\nFor $k=0,1,\\dots,9$ the last two digits are $34, 64, 94, 24, 54, 84, 14, 44, 74, 04$. So every tens digit from $0$ to $9$ occurs.\n\nFor example, $n=2$ gives $8034$ (tens digit $3$), while $n=12$ gives $289164$ (tens digit $6$). Both numbers end in $4$, so the problem as written has no single answer and evidently contains a misprint.\n\n**Likely intended problem: $n^2+2008n$.** Here $n^2+8n\\equiv 4 \\pmod{10}$ holds only when $n\\equiv 6 \\pmod{10}$. Writing $n=10k+6$ gives\n$$n^2+2008n=100k^2+20200k+12084\\equiv 84 \\pmod{100}.$$\nSo in that version the tens digit is always $8$.",
+      "answer": "As stated, the tens digit is not uniquely determined: it can be any of $0,1,2,3,4,5,6,7,8,9$. (For the apparently intended expression $n^2+2008n$, the digit is $8$.)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the single digit 8. The student's main answer is that the tens digit is not uniquely determined and can be any of 0 through 9, which is a substantively different result. The parenthetical 8 applies only to an altered expression that the student assumes was intended, so it does not make the answer to the stated problem equal to 8."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "Кожна операція замінює купки на таку саму кількість купок, тому купок завжди п'ять.\n\n**1) По 2008 камінців отримати не можна.**\n\nУсі початкові числа діляться на 7: $42=7\\cdot 6$, $70=7\\cdot 10$, $105=7\\cdot 15$, $462=7\\cdot 66$, $2009=7\\cdot 287$.\n\nЦя властивість зберігається:\n- якщо $7\\mid a$ і $7\\mid b$, то $7\\mid (a+b)$ і $7\\mid |a-b|$;\n- при третій операції сума $nk$ обраних купок ділиться на 7, а $k\\le 5$, тобто $k$ взаємно просте з 7. Отже, $7\\mid n$.\n\nТому в кожній купці завжди кількість камінців, кратна 7. Але $2008=7\\cdot 286+6$ не ділиться на 7.\n\n**2) По 2009 камінців отримати можна.**\n\n*Крок 1.* Беремо купки з 42 і 2009 камінців. Виконуємо 47 разів операцію $(a,b)\\to(a,|a-b|)$ з $a=42$. Замість 2009 отримаємо $2009-47\\cdot 42=35$. Потім застосовуємо ту саму операцію з $a=35$, $b=42$ і отримуємо купки 35 та 7. Тепер маємо купки $7,\\ 35,\\ 70,\\ 105,\\ 462$.\n\n*Крок 2.* Операцією $(a,b)\\to(a,a+b)$ з $a=7$ можна збільшувати будь-яку іншу купку на 7. Таким чином:\n- купку 70 доводимо до 2009 (277 операцій);\n- купку 105 доводимо до 2009 (272 операції);\n- купку 462 доводимо до 2009 (221 операція);\n- купку 35 доводимо до 4011 (568 операцій).\n\nОтримуємо купки $7,\\ 2009,\\ 2009,\\ 2009,\\ 4011$.\n\n*Крок 3.* Обираємо $k=2$ купки з 7 та 4011 камінців. Їхня сума дорівнює $4018=2\\cdot 2009$, тому замінюємо їх двома купками по 2009 камінців.\n\nУ результаті всі п'ять купок містять по 2009 камінців. Порожні купки під час цих дій не виникають.",
+      "answer": "1) Ні, не можна. 2) Так, можна.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that in part 1 it is not possible and in part 2 it is possible. The student's added \"Ні\" and \"Так\" agree with these conclusions and do not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "Відрізки $AC$ і $BD$ перетинаються, тому чотирикутник опуклий і промінь $DB$ лежить усередині кута $ADC$. Оскільки $BD\\perp AD$, то $\\angle ADB=90^\\circ$, а отже $\\angle BDC=135^\\circ-90^\\circ=45^\\circ$.\n\nУ $\\triangle ABD$ маємо $\\angle ABD=30^\\circ$, а в $\\triangle BCD$: $\\angle DBC=180^\\circ-60^\\circ-45^\\circ=75^\\circ$. Тому $\\angle ABC=30^\\circ+75^\\circ=105^\\circ$.\n\nНехай $AD=a$. З прямокутного трикутника $ABD$: $AB=2a$, $BD=a\\sqrt3$. За теоремою синусів у $\\triangle BCD$:\n$$\\frac{BC}{\\sin45^\\circ}=\\frac{CD}{\\sin75^\\circ}=\\frac{BD}{\\sin60^\\circ}=2a,$$\nзвідки $BC=a\\sqrt2$, $CD=2a\\sin75^\\circ$.\n\nТрикутники $ACD$ і $ACB$ мають спільну основу $AC$, а їхні висоти, проведені з вершин $D$ і $B$, відносяться як $DO:OB$. Тому\n$$\\frac{DO}{OB}=\\frac{S_{ACD}}{S_{ACB}}=\\frac{\\frac12\\,AD\\cdot CD\\cdot\\sin135^\\circ}{\\frac12\\,AB\\cdot BC\\cdot\\sin105^\\circ}=\\frac{a\\cdot 2a\\sin75^\\circ\\cdot\\frac{\\sqrt2}{2}}{2a\\cdot a\\sqrt2\\cdot\\sin75^\\circ}=\\frac12$$\n(враховано, що $\\sin105^\\circ=\\sin75^\\circ$).\n\nОтже, $DO:OB=1:2$.",
+      "answer": "$DO:OB=1:2$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's ratio DO:OB = 1:2 has the value 1/2, which equals the reference answer. The reference gives only the number, and there is no indication that it refers to the inverse ratio."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "Write 1 for a red cell and 0 for a blue cell.\n\nUpper bound. A row of 4 cells can be coloured in only $2^4=16$ ways. If there are $k$ squares, they contain $4k$ rows, which must all be different. Hence $4k\\le 16$, so $k\\le 4$.\n\nConstruction for $k=4$. Each square is listed row by row, from top to bottom:\n\nA: 0000, 1011, 1101, 1110\n\nB: 0111, 0011, 0101, 0110\n\nC: 1111, 0100, 0010, 0001\n\nD: 1000, 1100, 1010, 1001\n\nCheck of rows. The 16 rows listed are exactly all 16 binary strings of length 4, so no two rows coincide.\n\nCheck of columns. B is the transpose of A, and D is the transpose of C. So the columns of A, B, C, D are exactly the rows of B, A, D, C respectively. Therefore the 16 columns are also all different.\n\nHence the largest possible number of squares is 4.",
+      "answer": "$4$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 4; the only difference is LaTeX formatting."
+      }
+    }
+  ]
+}

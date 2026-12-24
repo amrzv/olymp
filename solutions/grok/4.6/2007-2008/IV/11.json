@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/11.md#1",
+      "solution": "The left-hand side $f(x)=|x-1/2|+|x-\\sin\\alpha|$ equals the sum of distances from the point $x$ to the points $1/2$ and $\\sin\\alpha$. Consequently $f(x)\\ge|\\sin\\alpha-1/2|$ for all real $x$, with equality throughout the closed interval with endpoints $1/2$ and $\\sin\\alpha$ whenever these endpoints are distinct, and with equality only at the single point $x=1/2$ when they coincide. Moreover $f(x)\\to+\\\\infty$ as $|x|\\to+\\\\infty$.\n\nLet $c=\\cos 3\\alpha$. Since $f\\ge0$, there are no solutions when $c<0$. When $\\sin\\alpha\\ne1/2$ the minimising set of $f$ is a non-degenerate interval, so the equation $f(x)=c$ has either infinitely many solutions (if $c$ equals the minimum), exactly two solutions (if $c$ strictly exceeds the minimum), or none. When $\\sin\\alpha=1/2$ one has $f(x)=2|x-1/2|$, whose graph is a V-shaped function with vertex at height $0$. In this case there is a unique root if and only if $c=0$, and that root is $x=1/2$.\n\nIt remains only to check the simultaneous conditions $\\sin\\alpha=1/2$ and $\\cos 3\\alpha=0$. The first holds precisely when\n$$\\alpha=\\frac{\\pi}{6}+2k\\pi\\qquad\\text{or}\\qquad\\alpha=\\frac{5\\pi}{6}+2k\\pi,\\qquad k\\in\\mathbb{Z}.$$\nFor every such $\\alpha$ one has $3\\alpha\\equiv\\pi/2\\pmod{2\\pi}$, hence $\\cos 3\\alpha=0$ automatically. Therefore these are exactly the values of the parameter for which the original equation possesses a unique real root, and that root is always $x=1/2$.",
+      "answer": "$\\alpha=\\dfrac{\\pi}{6}+2k\\pi$ or $\\alpha=\\dfrac{5\\pi}{6}+2k\\pi$ ($k\\in\\mathbb{Z}$); unique solution $x=\\dfrac12$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The two descriptions of alpha are the same set: expanding the reference formula for even n=2k and odd n=2k+1 yields exactly alpha=pi/6+2k pi and alpha=5pi/6+2k pi. Both answers state that for those alpha the unique solution is x=1/2."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#2",
+      "solution": "Substitute \\(z=x+1\\). The functional equation becomes\n\\[f\\bigl(f(y)+1+z\\bigr)+f\\bigl(f(y)+1-z\\bigr)=yf(y)\\,z\\]\nfor all real \\(z\\) and \\(y\\). The left-hand side is an even function of \\(z\\), while the right-hand side is an odd function of \\(z\\). An even function that equals an odd function for all real arguments must be identically zero, so\n\\[yf(y)=0\\qquad\\text{for all }y\\in\\mathbb{R}.\\]\nHence \\(f(y)=0\\) for every \\(y\\neq0\\).\n\nIt remains only to check the value at zero. For any \\(y\\neq0\\) the original equation reduces to\n\\[f(x+2)+f(-x)=0\\qquad\\text{for all }x.\\]\nEvaluating at \\(x=-2\\) yields \\(f(0)=0\\). Consequently \\(f\\) is identically zero.\n\nThe zero function satisfies the original equation, and the argument above shows it is the only solution.",
+      "answer": "f(x)=0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that f(x) is identically 0; they differ only in LaTeX vs plain notation."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#4",
+      "solution": "Let \\(d=\\gcd(a,b,c)\\), and write \\(a=da_1\\), \\(b=db_1\\), \\(c=dc_1\\) with \\(\\gcd(a_1,b_1,c_1)=1\\). Set \\(\\alpha=\\gcd(a_1,b_1)\\), \\(\\beta=\\gcd(b_1,c_1)\\), \\(\\gamma=\\gcd(c_1,a_1)\\). These quantities are pairwise coprime. The remaining coprime parts of \\(a_1,b_1,c_1\\) may then be written uniquely as\n\\[a_1=\\alpha\\gamma x,\\qquad b_1=\\alpha\\beta y,\\qquad c_1=\\beta\\gamma z,\\]\nwhere the six positive integers \\(\\alpha,\\beta,\\gamma,x,y,z\\) are pairwise coprime. Substituting these expressions yields\n\\[[a_1,b_1]=\\alpha\\beta\\gamma\\,xy,\\qquad[b_1,c_1]=\\alpha\\beta\\gamma\\,yz,\\qquad[c_1,a_1]=\\alpha\\beta\\gamma\\,zx.\\]\nThe original equation simplifies to the Diophantine condition\n\\[(xy)^2+(yz)^2+(zx)^2=d^4.\\]\nOne solution of the latter is \\((x,y,z,d)=(3,5,8,7)\\). For this quadruple the pairwise-coprimality constraints on \\(\\alpha,\\beta,\\gamma\\) are satisfied as soon as \\(\\beta=\\gamma=1\\) and \\(\\alpha=k\\) runs through all positive integers coprime to \\(120\\). The corresponding triples\n\\[(a,b,c)=(21k,35k,56)\\]\nare then distinct solutions of the original equation. There are infinitely many such \\(k\\), hence infinitely many solutions in natural numbers.",
+      "answer": "\\infty",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that there are infinitely many solutions. The student answer is only the symbol infinity, which is not the same complete mathematical claim (even allowing for language and notation)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#5",
+      "solution": "The given sequence is $f_1=1$, $f_2=2$ and $f_{n+2}=f_{n+1}+f_n$ for $n\\ge 1$. Thus\n\\[f_n=F_{n+1}\\qquad(n\\ge 2),\\]\nwhere $F_k$ denotes the Fibonacci sequence normalized so that $F_1=1$, $F_2=1$, $F_3=2$, $F_4=3$, $F_5=5$, \\dots (the single term $f_1=1$ coincides with $F_1$ or $F_2$). In particular the set $\\{f_n\\}$ consists of all positive Fibonacci numbers (with the duplicate $1$ omitted).\n\nAny two distinct terms form a (trivial) arithmetic progression. Three-term arithmetic progressions exist; for instance\n\\[1,2,3,\\qquad 1,3,5,\\qquad 2,5,8,\\qquad 3,8,13,\\qquad 5,13,21,\\dots.\\]\nIn fact every triple of the form $F_m,F_{m+2},F_{m+3}$ ($m\\ge 1$) is an arithmetic progression, since the addition formula $F_m+F_{m+3}=2F_{m+2}$ holds identically. These are the only three-term arithmetic progressions of distinct positive Fibonacci numbers. To see this, suppose $F_r<F_s<F_t$ satisfy $2F_s=F_r+F_t$. Binet’s formula $F_n=(\\varphi^n-\\psi^n)/\\sqrt{5}$ (with $\\varphi=(1+\\sqrt{5})/2$ and $|\\psi|<1$) yields\n\\[\\varphi^{t-s}+\\varphi^{r-s}\\approx 2.\\]\nThe only integers $t-s\\ge 1$ and $r-s\\le -1$ for which the left-hand side can be sufficiently close to $2$ (taking the error term involving $\\psi$ into account) are $t-s=1$ and $r-s=-2$. This forces the indices to be of the shape $m$, $m+2$, $m+3$. Direct inspection of all small values confirms that no other triples exist.\n\nConsequently there cannot exist four distinct terms of $\\{f_n\\}$ in arithmetic progression. If $A<B<C<D$ were such a four-term progression then both $(A,B,C)$ and $(B,C,D)$ would be three-term Fibonacci progressions, hence of the form above. Equating indices immediately produces a contradiction ($F_{m+3}=F_{m+4}$).\n\n(The same conclusion follows by examining the first three and the last three terms of any putative four-term progression.) Therefore the longest arithmetic progression that can be formed from the sequence is of length $3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical number 3, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#6",
+      "solution": "The required network is a simple undirected connected $k$-regular graph $G$ on $n$ vertices for some $k\\ge 2$. The company chooses such a $G$ so as to minimise the edge-connectivity $\\lambda(G)$ (the size of a smallest edge-cut).\n\nIf $G$ has a bridge then each component obtained by deleting the bridge has $m$ vertices for some $m$, and the handshaking lemma forces $km-1$ to be even. Thus both $k$ and $m$ are odd, so $n$ is even. Consequently every regular graph on an odd number of vertices satisfies $\\lambda\\ge 2$. The cycle $C_n$ realises $\\lambda=2$, and therefore the minimum is exactly $2$ when $n=2007$.\n\nWhen $n$ is even a $3$-regular graph with a bridge exists (hence $\\lambda=1$). Explicitly: a $3$-regular graph on any even number of vertices $\\ge 4$ exists (e.g., the circulant graph with connections $\\pm 1$ and $n/2$). Subdividing one edge of a $3$-regular graph on $4$ vertices and of a $3$-regular graph on $2002$ vertices produces two graphs of odd orders $5$ and $2003$ in which all degrees are $3$ except for a single vertex of degree $2$. Joining those two degree-$2$ vertices by an edge yields a $3$-regular graph on $2008$ vertices whose unique connecting edge is a bridge. Thus the minimum is $1$ when $n=2008$.",
+      "answer": "1; 2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same two results (1 and 2). Numbering and punctuation are only formatting differences, so they are mathematically equivalent."
+      }
+    }
+  ]
+}

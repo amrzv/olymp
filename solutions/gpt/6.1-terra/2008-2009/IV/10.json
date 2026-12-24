@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/10.md#1",
+      "solution": "Прості дільники добутку Альоші — це прості дільники чисел від 200 до 900. Оскільки $n^2-1=(n-1)(n+1)$, прості дільники добутку Варі — це прості дільники чисел від 199 до 901.\n\nПри цьому $199\\mid398$, а $901=17\\cdot53$, де $17\\mid204$ і $53\\mid212$. Отже, числа 199 і 901 не додають нових простих дільників, тому множини простих дільників обох добутків збігаються.",
+      "answer": "У них вийде однакова кількість.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the resulting quantities are equal."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#2",
+      "solution": "Нумеруємо стовпці та рядки від 1 до 2009, починаючи з лівого нижнього кута. Для кожного \\(k=0,1,\\ldots,501\\) виконаємо чотири ходи:\n\\[\n(4k+1,4k+1)\\to(4k+2,4k+3)\\to(4k+4,4k+2)\\to(4k+3,4k+4)\\to(4k+5,4k+5).\n\\]\nКожна стрілка є ходом коня. У кожному блоці він потрапляє в чотири нові стовпці та чотири нові рядки з номерами від \\(4k+2\\) до \\(4k+5\\), тому жодне поле призначення не є червоним. Після 502 блоків використано всі рядки та стовпці до \\(2009=4\\cdot502+1\\), отже вся шахівниця зафарбована.",
+      "answer": "Так.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are affirmative: “It is possible” and “Yes.”"
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#4",
+      "solution": "Write \\(P(x,y)\\) for the given equation. A constant solution \\(f\\equiv c\\) would satisfy \\(c^2+\\frac14=0\\), which is impossible. Thus \\(P(x,-1)\\) implies \\(f(-1)=-\\frac12\\) and \\(f(-\\frac12)=0\\).\n\nIf \\(f(a)=-\\frac12\\) for some \\(a\\ne-1\\), then \\(P(x,a)\\) gives \\(f((1+a)x-\\frac12)=0\\) for every \\(x\\), forcing \\(f\\equiv0\\), a contradiction. Hence \\(-1\\) is the unique preimage of \\(-\\frac12\\).\n\nFrom \\(P(x,-\\frac12)\\), we get \\(f(x/2)=\\frac12f(x)+\\frac14\\), so \\(f(0)=\\frac12\\). Then \\(P(x,0)\\) gives \\(f(x+\\frac12)=f(x)+\\frac12\\). Consequently, if \\(f(t)=0\\), then \\(f(t-\\frac12)=-\\frac12\\), so \\(t=-\\frac12\\). Thus \\(-\\frac12\\) is the unique zero of \\(f\\).\n\nFinally, \\(P(-1,y)\\) yields \\(f(f(y)-y-1)=0\\). Therefore \\(f(y)-y-1=-\\frac12\\), giving \\(f(y)=y+\\frac12\\). Substitution verifies that this function satisfies the equation: both sides equal \\((x+1)(y+1)\\).",
+      "answer": "\\(f(x)=x+\\frac12\\quad(x\\in\\mathbb R)\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same function: the input plus one-half."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#5",
+      "solution": "З умови, оскільки всі числа ненульові, маємо\n\\[bc(a-b)=b-c,\\qquad ca(b-c)=c-a,\\qquad ab(c-a)=a-b.\\]\nПеремноживши рівності та скоротивши ненульовий добуток \\((a-b)(b-c)(c-a)\\), дістаємо \\((abc)^2=1\\).\n\nОбидва значення досягаються: трійка \\((2,-1,\\tfrac12)\\) дає добуток \\(-1\\), а трійка \\((-2,1,-\\tfrac12)\\) — добуток \\(1\\). Обидві задовольняють умову.\n\nЯкби \\(a,b,c>0\\), то наведені рівності показували б, що різниці \\(a-b\\), \\(b-c\\), \\(c-a\\) мають однаковий знак. Але їхня сума дорівнює нулю, що неможливо, бо числа попарно різні. Отже, додатних трійок немає.",
+      "answer": "1. \\(\\{-1,1\\}\\); 2. \\(\\varnothing\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the values −1 and 1 for part 1 and no such numbers for part 2."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#6",
+      "solution": "Для $p=2$ і $p=3$ вираз $2p^2+p+9$ дорівнює відповідно $19$ і $30$, тому не є квадратом.\n\nНехай $p\\ge 5$. Тоді $p^2<2p^2+p+9<4p^2$, отже, $p<m<2p$. З рівняння маємо $m^2\\equiv 9\\pmod p$. Оскільки $p$ просте, то $m\\equiv 3$ або $m\\equiv-3\\pmod p$. У проміжку $p<m<2p$ це дає відповідно $m=p+3$ або $m=2p-3$.\n\nУ першому випадку підстановка дає $p(p-5)=0$, звідки $p=5$ і $m=8$. У другому випадку отримуємо $p(2p-13)=0$, що неможливо для цілого додатного $p$. Знайдена пара задовольняє рівняння: $2\\cdot5^2+5+9=8^2$.",
+      "answer": "$(p,m)=(5,8)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give p = 5 and m = 8."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#8",
+      "solution": "Оскільки \\(AC^{2}-BD^{2}=4AB\\cdot AD\\cos\\angle DAB>0\\), кут \\(DAB\\) гострий. За теоремою Фалеса \\(DO\\perp AC\\) і \\(CF\\perp AD\\), тому \\(F\\in k_1\\). Кути \\(DAC\\) і \\(DCA=45^\\circ\\) гострі, отже \\(O\\) лежить між \\(A\\) і \\(C\\).\n\nДля напрямлених кутів за модулем \\(180^\\circ\\) маємо\n\\[\\angle EFC\\equiv\\angle EAC\\equiv\\angle ODC\\equiv\\angle OFC.\\]\nПерша й остання рівності випливають із вписаності відповідних четвірок точок у \\(k_1\\) і \\(k_2\\), а середня — з \\(AE\\parallel DC\\), \\(DO\\perp AC\\) та \\(\\angle EAC=45^\\circ\\). Отже, \\(E,O,F\\) колінеарні.\n\nТочка \\(O\\) внутрішня для \\(k_1\\), тому вона лежить між \\(E\\) та \\(F\\). За вертикальними і вписаними кутами \\(\\triangle AOE\\sim\\triangle FOC\\). Звідси\n\\[\\frac{[AOE]}{[COF]}=\\left(\\frac{AO}{FO}\\right)^2=\\frac{a^2}{b^2}.\\]",
+      "answer": "\\(\\dfrac{a^{2}}{b^{2}}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both expressions equal a squared divided by b squared, with b nonzero."
+      }
+    }
+  ]
+}

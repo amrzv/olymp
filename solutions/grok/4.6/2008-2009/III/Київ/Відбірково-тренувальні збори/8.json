@@ -1,0 +1,135 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.1",
+      "solution": "Let \\(A=a^4+1\\) and \\(B=b^2-1\\). The conditions require that \\(39\\nmid A\\), \\(39\\nmid B\\), but \\(39\\mid AB\\). Since \\(39=3\\cdot13\\), this is equivalent to requiring that the factors of \\(3\\) and \\(13\\) in \\(AB\\) are split between \\(A\\) and \\(B\\) (neither of \\(A\\) nor \\(B\\) may be divisible by both primes).\n\nFirst consider residues modulo \\(3\\). For any integer \\(a\\) one has \\(a\\equiv0,1,\\) or \\(2\\pmod{3}\\), whence \\(a^4\\equiv0\\) or \\(1\\pmod{3}\\) and therefore \\(A\\equiv1\\) or \\(2\\pmod{3}\\). In particular \\(3\\nmid A\\) for every natural number \\(a\\).\n\nNext consider residues modulo \\(13\\). Direct computation of all fourth powers yields\n\\[\n\\{x^4\\bmod13:x=0,\\dots,12\\}=\\{0,1,3,9\\}.\n\\]\nIn particular \\(-1\\equiv12\\) never appears, so \\(a^4\\not\\equiv-1\\pmod{13}\\) and therefore \\(13\\nmid A\\) for every natural number \\(a\\).\n\nConsequently \\(A\\) is always coprime to \\(39\\). It follows that \\(39\\mid AB\\) if and only if \\(39\\mid B\\). This contradicts the requirement that \\(39\\nmid B\\). Hence no such pairs of natural numbers exist.",
+      "answer": "\\emptyset",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states there are no such pairs. The empty set denotes the same result: the set of those pairs is empty."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.4",
+      "solution": "Серед шести різних натуральних чисел рівно \\(k\\) парних і \\(6-k\\) непарних. Сума двох чисел є простим (і більшим за 2) лише тоді, коли один доданок парний, а другий непарний. Отже, кількість простих попарних сум не перевищує числа мішаних пар \\(k(6-k)\\), яке набуває лише значень 0, 5, 8, 9. Зокрема, 10 простих сум неможливі, тому Дехто не може говорити правду.\n\nДев’ять простих сум можливі: для чисел 5, 6, 7, 11, 12, 36 усі дев’ять мішаних сум\n\\[\n5+6=11,\\;5+12=17,\\;5+36=41,\\;7+6=13,\\;7+12=19,\\;7+36=43,\\;11+6=17,\\;11+12=23,\\;11+36=47\n\\]\nє простими. Вісім простих сум також можливі: для чисел 5, 6, 7, 11, 12, 17 усі вісім мішаних сум прості. Таким чином, правду могли сказати Хтоде (9) і Будьде (8).",
+      "answer": "Хтоде і Будьде",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference asserts that Dekhto is wrong and that Khtode and Budde may tell the truth. The student only names Khtode and Budde, omitting Dekhto and the claim that those two only possibly tell the truth. That is a substantive difference in meaning, not a language or formatting difference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.1",
+      "solution": "The value of the final product is invariant under swapping the second and third entries of an ordered triple. To see this, factor each of the three numbers into primes. For a single prime the contribution to the product is completely determined by the three exponents \\((x,y,z)\\). Direct computation of the three successive GCD-divisions yields the final exponent\n\\[\n|x-|y-z||,\n\\]\nwhich is unchanged when \\(y\\) and \\(z\\) are interchanged. Consequently the product itself depends only on which of the three numbers occupies the first position.\n\nThere are therefore at most three distinct products. The bound is attained, for example, by the ordered triples that are permutations of \\((24,54,6)\\):\n\\[\n\\begin{align*}\n(24,*,*)&\\mapsto 24,\\\\\n(54,*,*)&\\mapsto 54,\\\\\n(6,*,*)&\\mapsto 6.\n\\end{align*}\n\\]\n(The two possible orders of the remaining pair produce identical products.) Hence the maximum number of distinct answers is exactly 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 3 and are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.3",
+      "solution": "Let \\(v=1-u\\). Then the expression becomes\n\\[f(u)=(1+u^2)\\bigl(1+(1-u)^2\\bigr)=u^4-2u^3+3u^2-2u+2.\\]\nDifferentiating yields\n\\[f'(u)=4u^3-6u^2+6u-2.\\]\nThe equation \\(f'(u)=0\\) is equivalent to \\(2u^3-3u^2+3u-1=0\\). The only real root is \\(u=1/2\\) (the remaining quadratic factor \\(u^2-u+1\\) has negative discriminant). Thus the only critical point occurs at \\(u=v=1/2\\), where\n\\[f(1/2)=(5/4)^2=25/16.\\]\nSince \\(f(u)\\to+\\\\infty\\) as \\(|u|\\to+\\\\infty\\), this critical value is the global minimum.\n\nAlternatively, set \\(t=uv\\). Then \\(u^2+v^2=1-2t\\) and the product equals \\(t^2-2t+2\\). The constraint \\(u+v=1\\) forces \\(t\\le1/4\\). On \\((-\\infty,1/4]\\) the quadratic \\(t^2-2t+2\\) attains its smallest value at the right endpoint \\(t=1/4\\), which is again \\(25/16\\).",
+      "answer": "\\dfrac{25}{16}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same rational number 25/16; they differ only in LaTeX fraction command (\\frac vs \\dfrac) and math delimiters, which do not change the mathematical value."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.4",
+      "solution": "Label the people by distinct names \\(1,2,\\dots,n\\) in alphabetical order and arrange them in a circle. An unordered pair \\(\\{i,j\\}\\) with \\(i<j\\) is wonderful if and only if the two people are non-adjacent and at least one of the two arcs between them contains only labels strictly larger than \\(j\\). Equivalently, \\(i\\) and \\(j\\) are consecutive in the circular order of the subset \\(\\{1,2,\\dots,j\\}\\) and the corresponding arc is nonempty.\n\nFor each \\(m\\in\\{3,\\dots,n-1\\}\\) let \\(d_m\\) be the number of neighbours of \\(m\\) that are larger than \\(m\\). Each such neighbour determines a unique wonderful pair whose larger element is \\(m\\). The pair \\(\\{1,2\\}\\) is wonderful if and only if \\(1\\) and \\(2\\) are non-adjacent. Consequently the total number \\(W\\) of wonderful pairs satisfies\n\\[\nW=I+\\sum_{m=3}^{n-1}d_m,\n\\]\nwhere \\(I=1\\) if \\(1\\) and \\(2\\) are non-adjacent and \\(I=0\\) otherwise.\n\nThe sum equals the number of edges of the seating cycle that are not incident to \\(1\\) or \\(2\\). This number is \\(n-3\\) when \\(1\\) and \\(2\\) are adjacent and \\(n-4\\) otherwise. In both cases one obtains \\(W=n-3\\).\n\nThus every seating realises exactly \\(n-3\\) wonderful pairs, so the minimal number is \\(n-3\\).",
+      "answer": "n-3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same algebraic expression n minus 3; the reference parentheses are grouping only and do not change the value."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.2",
+      "solution": "The given condition is equivalent to the linear recurrence\n\\[e_{n+5}=e_n+e_{n+3}-e_{n+2}\\]\non the sequence of valuations of each prime. The characteristic polynomial factors as\n\\[(x-1)(x+1)^2(x^2-x+1).\\]\nThe general term therefore has the form\n\\[e_n=A+(B+Cn)(-1)^n+P\\cos(n\\pi/3)+Q\\sin(n\\pi/3).\\]\nThe coefficient \\(C\\) of the unbounded term must vanish (otherwise some valuations become negative). The remaining expression is periodic of period 6. Consequently every positive-integer sequence satisfying the original condition is periodic of period 6,\n\\[(a,b,c,d,e,f,a,b,c,\\dots),\\]\nand the three products of opposite terms are equal:\n\\[ad=be=cf.\\]\nThe sum in question consists of the 2550 consecutive pair-products\n\\[a_1a_2+a_3a_4+\\dots+a_{5099}a_{5100}.\\]\nThese pair-products themselves form a sequence of period 3, and 2550 is divisible by 3. Hence the sum equals\n\\[850(ab+cd+ef).\\]\nThe possible values of \\(T=ab+cd+ef\\) include both 3 (constant sequences) and 7 (the sequence \\((1,1,1,2,2,2)\\)). Therefore\n\\[\\gcd T=1,\\]\nand the greatest common divisor of all admissible sums is 850.",
+      "answer": "850",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical number 850."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.3",
+      "solution": "The required equality is equivalent to\n\\[\\sum_{m=0}^{2005}b_m2^m=251,\\qquad b_m:=a_{m+3}=\\pm1.\\]\nEvery integer of the form \\(\\sum_{m=0}^N\\varepsilon_m2^m\\) with \\(\\varepsilon_m=\\pm1\\) is odd. There are exactly \\(2^{N+1}\\) such sums and exactly \\(2^{N+1}\\) odd integers in the interval \\([-(2^{N+1}-1),2^{N+1}-1]\\). All the sums are distinct (they are congruent to distinct residues modulo successively higher powers of \\(2\\)), hence they exhaust the interval. In particular, for \\(N=2005\\) the odd number \\(251\\) admits a unique representation of the required form, which already proves uniqueness of the original coefficients \\(a_k\\).\n\nThe signs themselves are recovered recursively from the residue modulo \\(4\\). For a sum with at least two terms one has\n\\[\\sum\\varepsilon_m2^m\\equiv\\begin{cases}3\\pmod4&\\text{if the constant term is }+1,\\\\1\\pmod4&\\text{if the constant term is }-1.\\end{cases}\\]\nThus \\(251\\equiv3\\pmod4\\) forces \\(b_0=+1\\). Subtracting and dividing by \\(2\\) produces the new target \\(125\\equiv1\\pmod4\\), so \\(b_1=-1\\). Continuing in the same way yields\n\\[b_2=b_3=b_4=b_5=b_6=+1.\\]\nThe remaining target is then equal to \\(1\\) and must be written with the remaining \\(1999\\) coefficients. The identity\n\\[-\\sum_{j=0}^{t-1}2^j+2^t=1\\]\nshows that all those coefficients except the very last one equal \\(-1\\), while the last coefficient equals \\(+1\\). Translating back to the original indices gives the claimed values of the \\(a_k\\).\n\n(The representation can be verified directly:\n\\[1-2+4+8+16+32+64-\\sum_{m=7}^{2004}2^m+2^{2005}=123+128=251.)",
+      "answer": "a_3=1,\\ a_4=-1,\\ a_5=a_6=a_7=a_8=a_9=1,\\ a_{10}=\\cdots=a_{2007}=-1,\\ a_{2008}=1",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference sets every listed term equal to 1, so a_3 through a_2008 are all 1. The student instead has a_4=-1 and a_10 through a_2007=-1 (with the remaining terms 1). The sequences of values are therefore different."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.2",
+      "solution": "The equation is \\(m^3+m^2=2^n+16\\), or equivalently \\(m^2(m+1)-16=2^n\\). The right-hand side of the original equation is at least \\(17\\) for every integer \\(n\\ge 0\\) and is never an integer for \\(n<0\\). The left-hand side is negative for all integers \\(m\\le -2\\) and vanishes at \\(m=0,-1\\). Thus it is enough to consider integers \\(m\\ge 1\\) and \\(n\\ge 0\\).\n\nDirect inspection shows that the values of the left-hand side for \\(m=1,2,3\\) are strictly smaller than \\(17\\) or else fail to be of the form \\(2^n+16\\). Hence \\(m\\ge 4\\) and necessarily \\(n>4\\).\n\nWrite \\(2^n+16=2^4(2^{n-4}+1)\\). The 2-adic valuation of the left-hand side of the rewritten equation is then exactly \\(4\\). Since \\(m\\) and \\(m+1\\) are coprime this forces one of the two mutually exclusive possibilities\n\\[v_2(m)=2\\qquad\\text{or}\\qquad v_2(m+1)=4.\\]\n\nIn the first case \\(m\\equiv 4\\pmod 8\\). Set \\(d=m-4\\) (so \\(d\\ge 0\\) is a multiple of \\(8\\)). The identity\n\\[2^n-64=d(d^2+13d+56)\\]\nholds. For \\(n>6\\) the left-hand side has valuation exactly \\(6\\). The right-hand side, however, has valuation at least \\(7\\), a contradiction. The remaining subcase \\(n=6\\) recovers the solution \\((m,n)=(4,6)\\). Thus there are no further solutions with \\(m\\) even.\n\nIn the second case \\(m=16u-1\\) with \\(u\\) odd and positive. Substitution produces the auxiliary equation\n\\[256u^3-32u^2+u-1=2^k\\qquad(k=n-4).\\]\nWrite \\(u=2t+1\\). The 2-adic valuation of the left-hand side is too small to equal \\(k\\) (which grows like \\(3\\log_2 u\\)) unless \\(v_2(t)=4\\). The surviving candidates may be written \\(u=32s+1\\) with \\(s\\) odd. Further successive lifting modulo increasing powers of \\(2\\) forces \\(s\\equiv 25\\pmod{64}\\). For every such \\(s\\) the same left-hand side, after the factor \\(32\\) is removed, is congruent to either \\(32\\) or \\(96\\) modulo \\(128\\) and therefore has 2-adic valuation exactly \\(5\\). The remaining odd factor is strictly greater than \\(1\\), so the original expression is never a pure power of \\(2\\).\n\nThe finitely many values of \\(u\\) excluded by the lifting (in particular \\(u=1\\)) are checked directly and fail. Consequently there are no solutions with \\(m\\) odd.\n\nThe only integer solution is therefore the pair \\((4,6)\\).",
+      "answer": "(4,6)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ordered pair (4,6) is the same as assigning m=4 and n=6 in the conventional order of the two variables."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.3",
+      "solution": "The numbers are $1,4,\\dots,28$, or equivalently $3b_i+1$ where $\\{b_i\\}=\\{0,1,\\dots,9\\}$. Each triple sum of the original numbers is $3(T'+1)$ where $T'$ is the corresponding triple sum of the $b_i$. Thus it is equivalent to minimise the maximum $T$ of three consecutive $b_i$ (in a circle), after which the original $S$ equals $3(T+1)$. All original triple sums are multiples of $3$, so possible values of $S$ are $45,48,\\dots$.\n\nThe sum of all ten $b$-triples is $135$, so $T\\ge 14$. For $T=14$ the values $7,8,9$ are pairwise at circular distance at least $3$ (they cannot appear together in any triple) and $9$ cannot be at distance $1$ or $2$ from $6$. Exhaustive examination of the possible neighbour-pairs of $9$ (pairs from $\\{0,1,\\dots,5\\}$ summing to at most $5$) and of the consequent placements of $6,7,8$ in the five positions at distance $\\ge 3$ from $9$ yields a contradiction in every case. Hence $T\\ge 15$.\n\nThe arrangement\n$$4,1,6,8,0,7,5,3,2,9$$\nof $\\{0,1,\\dots,9\\}$ has all ten triple sums at most $15$, so $T=15$ is attainable. The corresponding original arrangement\n$$13,4,19,25,1,22,16,10,7,28$$\nhas all ten triple sums at most $48$. Therefore the minimal possible $S$ is $48$.",
+      "answer": "48",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical numerical value 48."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.4",
+      "solution": "The answer is negative: such a polynomial need not factor non-trivially in \\(\\mathbb{Z}[x]\\).\n\nConsider the quadratic\n\\[P(x)=x^2+x+4.\\]\nIt is primitive of degree 2. By the rational-root theorem the only possible rational roots are \\(\\pm1,\\pm2,\\pm4\\), none of which satisfy \\(P(x)=0\\). Hence \\(P\\) is irreducible over \\(\\mathbb{Q}\\) and therefore irreducible in \\(\\mathbb{Z}[x]\\). In particular it cannot be written as a product of two non-unit elements of \\(\\mathbb{Z}[x]\\).\n\nOn the other hand, for every integer \\(n\\) the value \\(n(n+1)\\) is even, so \\(P(n)\\) is even. Completing the square shows that the real minimum of \\(P\\) is \\(15/4>3\\), therefore\n\\[|P(n)|\\ge4\\]\nand is even. Consequently \\(|P(n)|\\) is never \\(0\\), never \\(1\\) and never prime.\n\nThus \\(P\\) satisfies the hypotheses of the problem yet does not factor as required.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference 'Не обов’язково' means 'not necessarily', while the student answer 'ні' means 'no'. These are distinct conclusions, not translations of the same result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.1",
+      "solution": "The left-hand side of the equation is an integer, so any solution \\(x\\) must be an integer.\n\nLet \\(s(x)=\\bigl[\\frac{x}{2}\\bigr]+\\bigl[\\frac{x}{3}\\bigr]+\\bigl[\\frac{x}{5}\\bigr]\\). Then\n\\[\n\\frac{31}{30}x-3<s(x)\\le\\frac{31}{30}x.\n\\]\nIf \\(x<0\\), the right-hand inequality yields \\(s(x)\\le\\frac{31}{30}x<x\\), so equality is impossible. If \\(x\\ge90\\), the left-hand inequality yields \\(s(x)>x\\), so equality is again impossible. Thus it remains only to examine the integers \\(x=0,1,\\dots,89\\).\n\nWrite \\(x=30q+r\\) with \\(q\\in\\{0,1,2\\}\\) and \\(r=0,1,\\dots,29\\). Then\n\\[\ns(x)=31q+s(r),\n\\]\nand the equation \\(s(x)=x\\) becomes \\(s(r)=r-q\\). Direct computation of \\(s(r)\\) for each residue \\(r\\) shows that\n\\[\nr-s(r)\\in\\{0,1\\}\n\\]\n(with each value attained for exactly fifteen residues). Consequently:\n- for \\(q=0\\) there are exactly fifteen solutions (those \\(r\\) with \\(s(r)=r\\));\n- for \\(q=1\\) there are exactly fifteen solutions (those \\(r\\) with \\(s(r)=r-1\\));\n- for \\(q=2\\) there are none.\n\nThis produces thirty integers in \\([0,89]\\), each of which satisfies the original equation. Hence there are exactly thirty real solutions.",
+      "answer": "30",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical number 30."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.2",
+      "solution": "A natural number is divisible by \\(5^k\\) if and only if the number formed by its last \\(k\\) digits is divisible by \\(5^k\\). Thus it is enough to produce, for every \\(k\\), a \\(k\\)-digit number consisting solely of odd digits that is divisible by \\(5^k\\).\n\nSuch numbers exist for every \\(k\\) by induction. For \\(k=1\\) the number \\(5\\) works. Suppose a \\(k\\)-digit number \\(a_k=m\\cdot5^k\\) with all digits odd has been constructed. The next number is of the form\n\\[a_{k+1}=d\\cdot10^k+a_k=5^k(d\\cdot2^k+m),\\]\nwhere the new leading digit \\(d\\) is required to be odd. The congruence\n\\[d\\cdot2^k+m\\equiv0\\pmod5\\]\nhas a unique solution modulo \\(5\\) because \\(2^k\\not\\equiv0\\pmod5\\). The five odd digits \\(\\{1,3,5,7,9\\}\\) are pairwise incongruent modulo \\(5\\) and therefore represent every residue class exactly once. Hence there is always a unique admissible digit \\(d\\), and \\(a_{k+1}\\) has \\(k+1\\) odd digits and is divisible by \\(5^{k+1}\\).\n\nIn particular the number obtained for \\(k=2009\\) consists only of odd digits and is divisible by \\(5^{2009}\\).",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are an affirmative yes to existence. Ukrainian «так» matches the reference «Так, існує» (Yes, it exists); the extra word does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.4",
+      "solution": "Оскільки п’ятикутник $ABCDE$ вписаний у коло $\\Omega$, позначимо міри дуг $AB=\\alpha$, $BC=\\gamma$, $CD=\\delta$, $DE$, $EA$. Точки $A$, $K$, $L$, $E$ лежать на одному колі тоді й лише тоді, коли протилежні кути опуклого чотирикутника $AKLE$ в сумі дають $180^\\circ$. Обчислення цих кутів через вписані кути та кут між хордами дає\n\\[\n\\angle AKL=180^\\circ-(\\alpha+\\delta)/2,\\qquad\\angle AEL=(\\alpha+\\gamma)/2.\n\\]\nЇхня сума дорівнює $180^\\circ$ precisely тоді, коли $\\gamma=\\delta$. Отже, $\\overset{\\frown}{BC}=\\overset{\\frown}{CD}$, тобто $BC=CD$.\n\nНехай $R$ — радіус $\\Omega$. Тоді\n\\[\nBC^2=2R^2(1-\\cos\\gamma).\n\\]\nПараметризація прямої $AC$ показує, що відношення $CK/CA$ дорівнює\n\\[\n\\frac{1-\\cos\\gamma}{1-\\cos(\\alpha+\\gamma)}.\n\\]\nДобуток (степінь точки $C$ відносно $\\Gamma$) тому дорівнює\n\\[\nCA\\cdot CK=2R^2(1-\\cos\\gamma)=BC^2=49.\n\\]\n(Ця величина не залежить від положення точок $A$ і $E$.) Отже, довжина дотичної з $C$ до $\\Gamma$ дорівнює $7$.\n\n(Перевірка в правильному п’ятикутнику: діагональ ділиться у відношенні золотого перерізу, і той самий добуток знову дає $49$.)",
+      "answer": "7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 7, so they denote the same mathematical result."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#1",
+      "solution": "-3",
+      "answer": "-3",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer provides a comparison between two numbers (300 and 200), stating that the first is larger than the second. The student's answer, however, is a single number (-3). Since -3 does not provide any information about the relationship between the two given numbers or address the statement that they are different, it cannot be considered mathematically equivalent to the reference answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#2",
+      "solution": "The passenger train needs to overtake the fast train on a distance of 128 km from station A.",
+      "answer": "128",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer specifies a distance of 432 km that needs to be covered, while the student's answer is a numerical value without units or context, making it impossible to determine equivalence."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#4",
+      "solution": "The maximum number of identical gifts is 80. Each gift will contain 20 цукеток, 10 горіха and 2 пироги.",
+      "answer": "$80$, $20$ цукерок, $10$ горіхів і $2$ пироги.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer does not match the reference answer. The student claims to have found 40 total gifts with 20 sugar candies, 10 chocolate bars, and 2 pastries per gift, which is incorrect as the reference solution specifies each gift contains 8 chocolates, 6 candy canes, and 5 gingerbreads. Furthermore, the student's numbers result in a different total count of treats used (80*8 + 20*6 + 2*5 = 790 instead of 40*(8+6+5) = 1400), thus they are not mathematically equivalent."
+      }
+    }
+  ]
+}

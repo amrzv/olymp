@@ -1,0 +1,135 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.1",
+      "solution": "Маємо $39=3\\cdot 13$. Покажемо, що при жодному натуральному $a$ число $a^4+1$ не ділиться ні на $3$, ні на $13$.\n\n1) Подільність на 3. Число $a^4=(a^2)^2$ є квадратом, а квадрати дають при діленні на $3$ лише остачі $0$ або $1$. Тому $a^4+1\\equiv 1$ або $2 \\pmod 3$, тобто $3\\nmid a^4+1$.\n\n2) Подільність на 13. Припустимо, що $13\\mid a^4+1$, тобто $a^4\\equiv -1 \\pmod{13}$. Тоді $13\\nmid a$. Піднісши конгруенцію до куба, отримаємо $a^{12}\\equiv -1 \\pmod{13}$. Але за малою теоремою Ферма $a^{12}\\equiv 1 \\pmod{13}$. Суперечність, отже $13\\nmid a^4+1$.\n\nТаким чином, $\\gcd(a^4+1,\\,39)=1$ для кожного натурального $a$.\n\nТому якщо $39\\mid (a^4+1)(b^2-1)$, то обов'язково $39\\mid b^2-1$. Це суперечить умові, що $b^2-1$ не ділиться на $39$. Отже, шуканих пар не існує.",
+      "answer": "Таких пар натуральних чисел $(a,b)$ не існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that no such pairs exist. The student only adds that the pairs (a,b) are of natural numbers, which presumably restates the problem's domain and does not change the result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.4",
+      "solution": "**1. Чому 10 неможливо.** Усього є $C_6^2=15$ пар. Числа натуральні й різні, тому сума кожної пари не менша за $1+2=3$. Отже, проста сума обов'язково непарна, тобто її доданки мають різну парність.\n\nЯкщо серед шести чисел є $k$ непарних і $6-k$ парних, то пар із числами різної парності\n$$k(6-k)=9-(k-3)^2\\le 9.$$\nТому простих сум не більше 9, і «Дехто» помиляється.\n\n**2. Рівно 9 простих сум можливо.** Візьмемо числа $1,4,7,13,40,60$. Прості суми:\n$1+4=5,\\; 4+7=11,\\; 4+13=17,$\n$1+40=41,\\; 7+40=47,\\; 13+40=53,$\n$1+60=61,\\; 7+60=67,\\; 13+60=73.$\nРешта 6 сум парні й більші за 2, тобто складені.\n\n**3. Рівно 8 простих сум можливо.** Візьмемо числа $1,4,7,13,22,40$. Прості суми:\n$1+4=5,\\; 4+7=11,\\; 4+13=17,\\; 1+22=23,$\n$7+22=29,\\; 1+40=41,\\; 7+40=47,\\; 13+40=53.$\nСума $13+22=35$ складена, а решта 6 сум парні й більші за 2.\n\nУ обох прикладах усі прості суми різні, тому висновок не залежить від того, чи рахувати пари, чи різні значення сум.",
+      "answer": "Правду могли сказати «Хтоде» (9 простих сум) і «Будьде» (8 простих сум). «Дехто» (10 простих сум) правду сказати не міг.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that «Дехто» cannot be telling the truth, while «Хтоде» and «Будьде» could be. The numbers of prime sums in parentheses are only supplementary detail about each person's claim and do not change the conclusion."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.1",
+      "solution": "Let a student receive the triple $(x,y,z)$. Put $d=\\gcd(y,z)$, $y=du$, $z=dv$, where $\\gcd(u,v)=1$.\n\n**Step 1** gives $(x,u,v)$.\n\n**Step 2.** Let $e=\\gcd(x,v)$. We get $\\left(\\frac{x}{e},\\,u,\\,\\frac{v}{e}\\right)$.\n\n**Step 3.** Let $f=\\gcd\\left(\\frac{x}{e},u\\right)$. Since $e\\mid v$ and $\\gcd(u,v)=1$, the number $e$ is coprime to $u$, so $f=\\gcd(x,u)$. The final triple is $\\left(\\frac{x}{ef},\\,\\frac{u}{f},\\,\\frac{v}{e}\\right)$.\n\nTherefore the student's answer is\n$$P=\\frac{xuv}{\\gcd(x,u)^2\\,\\gcd(x,v)^2}.$$\n\nSwapping $y$ and $z$ only swaps $u$ and $v$, and this does not change $P$. So the answer depends only on which of the three numbers is in the first position. Hence there are **at most 3** different answers.\n\n**Three answers are attainable.** Take the numbers $60, 90, 150$:\n\n- $(60,90,150)\\to(60,3,5)\\to(12,3,1)\\to(4,1,1)$, product $4$;\n- $(90,60,150)\\to(90,2,5)\\to(18,2,1)\\to(9,1,1)$, product $9$;\n- $(150,60,90)\\to(150,2,3)\\to(50,2,1)\\to(25,1,1)$, product $25$.\n\nSo the greatest possible number of different answers is $3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 3."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.3",
+      "solution": "Here $u$ and $v$ are real numbers. Let $p=uv$. Since $u+v=1$,\n$$u^2+v^2=(u+v)^2-2uv=1-2p.$$\nTherefore\n$$(1+u^2)(1+v^2)=1+(u^2+v^2)+u^2v^2=p^2-2p+2=(1-p)^2+1.$$\n\nThe possible values of $p$ are restricted by\n$$0\\le (u-v)^2=(u+v)^2-4uv=1-4p,$$\nso $p\\le \\frac14$. Hence $1-p\\ge \\frac34>0$, and\n$$(1+u^2)(1+v^2)=(1-p)^2+1\\ge \\left(\\frac34\\right)^2+1=\\frac{25}{16}.$$\n\nEquality holds when $p=\\frac14$, that is, when $u=v=\\frac12$. So the smallest possible value of the product is $\\frac{25}{16}$.",
+      "answer": "$\\frac{25}{16}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 25/16."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.4",
+      "solution": "Replace the names by the numbers $1,2,\\dots ,n$ in alphabetical order. A pair $\\{A,B\\}$ is then wonderful if $A$ and $B$ are not neighbours and, on at least one of the two arcs between them, every number is greater than both $A$ and $B$.\n\nWe prove by induction on $n$ that **every** seating has exactly $n-3$ wonderful pairs.\n\n**Base case, $n=3$.** Any two people are neighbours, so there are $0=n-3$ wonderful pairs.\n\n**Inductive step, $n\\ge 4$.** Assume the claim holds for $n-1$ people. Take any seating of $1,\\dots ,n$, and let $x$ and $y$ be the neighbours of $n$.\n\n1. The number $n$ belongs to no wonderful pair. If $n$ and $B$ are not neighbours, both arcs between them are non-empty and consist of numbers smaller than $n$.\n\n2. The pair $\\{x,y\\}$ is wonderful. Since $n\\ge 4$, $x$ and $y$ are not neighbours, and one arc between them consists of $n$ alone, where $n>x$ and $n>y$.\n\n3. Now remove $n$ from the table. Then $x$ and $y$ become neighbours, so $\\{x,y\\}$ is no longer wonderful. Consider any other pair $\\{A,B\\}$ not containing $n$.\n - Whether $A$ and $B$ are neighbours does not change.\n - If they are not neighbours, each of their two arcs contains someone other than $n$, because only the pair $\\{x,y\\}$ has an arc consisting of $n$ alone.\n - Deleting $n$, which is larger than both $A$ and $B$, does not affect whether all numbers on an arc exceed $A$ and $B$.\n\n So $\\{A,B\\}$ is wonderful before the removal exactly when it is wonderful after it.\n\nHence the original seating has exactly one more wonderful pair than the seating of the remaining $n-1$ people. By the induction hypothesis, this number is $(n-4)+1=n-3$.\n\nTherefore every seating gives exactly $n-3$ wonderful pairs, so the smallest possible number is $n-3$.",
+      "answer": "$n-3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the expression n - 3; the parentheses in the reference answer do not change its value."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.2",
+      "solution": "Let $b_n=a_na_{n+3}$. The condition says $b_{n+2}=b_n$, so $b_n=p$ for all odd $n$ and $b_n=q$ for all even $n$.\n\n**The sequence has period 6.** Since $\\dfrac{a_{n+6}}{a_n}=\\dfrac{b_{n+3}}{b_n}$, we get $a_{n+6}=\\dfrac{q}{p}\\,a_n$ for odd $n$, and $a_{n+6}=\\dfrac{p}{q}\\,a_n$ for even $n$.\n\n- If $p>q$, then $a_1,a_7,a_{13},\\dots$ is an infinite strictly decreasing sequence of natural numbers, which is impossible.\n- If $p<q$, the same is true of $a_2,a_8,a_{14},\\dots$, which is also impossible.\n\nHence $p=q$, and therefore $a_{n+6}=a_n$.\n\n**The sum.** The products $a_{2k-1}a_{2k}$ repeat with period 3 in $k$. The sum has $2550=3\\cdot 850$ terms, so\n$$S=850\\,(a_1a_2+a_3a_4+a_5a_6).$$\nThus every such sum is divisible by $850$.\n\n**No larger common divisor exists.**\n\n1. The sequence $a_n\\equiv 1$ satisfies the condition and gives $S=850\\cdot 3$.\n2. The periodic sequence $1,1,1,2,2,2,1,1,1,2,2,2,\\dots$ also satisfies it, because $a_na_{n+3}=2$ for every $n$. It gives $S=850\\cdot(1+2+4)=850\\cdot 7$.\n\nSince $\\gcd(3,7)=1$, we have $\\gcd(850\\cdot 3,\\;850\\cdot 7)=850$. Therefore the greatest common divisor of all possible sums is $850$.",
+      "answer": "$850$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 850; the student's version differs only in LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.3",
+      "solution": "**Part 1.** Dividing the equation by $2^3$ gives\n$$\\sum_{i=3}^{2008}a_i2^{i-3}=251.$$\nFor $k=0,1,\\dots,2005$ put $c_k=\\frac{a_{k+3}+1}{2}\\in\\{0,1\\}$, so that $a_{k+3}=2c_k-1$. Then\n$$\\sum_{k=0}^{2005}(2c_k-1)2^k=2\\sum_{k=0}^{2005}c_k2^k-(2^{2006}-1)=251,$$\nthat is,\n$$\\sum_{k=0}^{2005}c_k2^k=2^{2005}+125.\\qquad (*)$$\nSince $125=64+32+16+8+4+1$,\n$$2^{2005}+125=2^{2005}+2^6+2^5+2^4+2^3+2^2+2^0.$$\nSo $c_k=1$ for $k\\in\\{0,2,3,4,5,6,2005\\}$ and $c_k=0$ otherwise. Hence\n$$a_3=a_5=a_6=a_7=a_8=a_9=a_{2008}=1,\\qquad a_4=a_{10}=a_{11}=\\dots=a_{2007}=-1.$$\n\n**Check.** $2^{2008}-(2^{10}+2^{11}+\\dots+2^{2007})=2^{10}=1024$, and $8-16+32+64+128+256+512=984$. Indeed, $1024+984=2008$.\n\n**Part 2 (uniqueness).** Suppose two different sets $(a_i)$ and $(a_i')$ of numbers $\\pm1$ both satisfy the equation. Subtracting the two equalities gives\n$$\\sum_{i=3}^{2008}(a_i-a_i')2^i=0.$$\nLet $m$ be the largest index with $a_m\\ne a_m'$. All terms with $i>m$ vanish, and $|a_m-a_m'|\\,2^m=2^{m+1}$. The remaining terms satisfy\n$$\\Big|\\sum_{i=3}^{m-1}(a_i-a_i')2^i\\Big|\\le\\sum_{i=3}^{m-1}2^{i+1}=2^{m+1}-16<2^{m+1}.$$\nThey therefore cannot cancel the term with index $m$, so the sum is not $0$. This is a contradiction.\n\nHence the numbers $a_3,a_4,\\dots,a_{2008}$ are determined uniquely. (Equivalently, this is the uniqueness of the binary representation in $(*)$.) $\\blacksquare$",
+      "answer": "$a_3=1,\\ a_4=-1,\\ a_5=a_6=a_7=a_8=a_9=1,\\ a_{10}=a_{11}=\\dots=a_{2007}=-1,\\ a_{2008}=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Read literally, the reference assigns 1 to both index groups. That is evidently a typographical loss of a minus sign, since there would be no reason to split the indices into two interleaved groups with the same value. With the second group equal to -1, the student's answer matches exactly: a_3, a_5 to a_9 and a_2008 equal 1, while a_4 and a_10 to a_2007 equal -1. This judgment depends on that reading of the reference as a typo."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.2",
+      "solution": "1) The left side is an integer, but for $n<0$ the number $2^n+16$ is not. Hence $n\\ge 0$.\n\n2) Work modulo 7. For $m\\equiv 0,1,2,3,4,5,6 \\pmod 7$, the value of $m^3+m^2$ is congruent to $0,2,5,1,3,3,0$ respectively. For $n\\equiv 0,1,2 \\pmod 3$ we have $2^n\\equiv 1,2,4 \\pmod 7$, so $2^n+16\\equiv 3,4,6 \\pmod 7$. The only common residue is $3$, which forces $n\\equiv 0 \\pmod 3$. So $n=3k$ with an integer $k\\ge 0$.\n\n3) The equation becomes $m^3+m^2-16=(2^k)^3$. If $m\\ge 5$, then $m^2>16$, so\n$$m^3<m^3+m^2-16<m^3+3m^2+3m+1=(m+1)^3.$$\nA perfect cube cannot lie strictly between two consecutive cubes, so there are no solutions with $m\\ge 5$.\n\n4) It remains to check $m\\le 4$, where we need $m^3+m^2-16=2^n>0$.\nIf $m\\le 2$, then $m^2(m+1)\\le 12<16$, so this is impossible.\nIf $m=3$, then $2^n=20$, which is impossible.\nIf $m=4$, then $2^n=64$, so $n=6$.\n\nCheck: $4^3+4^2=80=2^6+16$. Therefore the only solution is $(m,n)=(4,6)$.",
+      "answer": "$(m,n)=(4,6)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The pair (m,n)=(4,6) states m = 4 and n = 6, exactly matching the reference answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.3",
+      "solution": "**Lower bound.** The sum of all ten numbers is $\\frac{(1+28)\\cdot 10}{2}=145$.\n\nSet aside the number $1$. The other nine numbers occupy nine consecutive places on the circle, so they split into three blocks of three neighbouring numbers. Each block is one of the ten sums in the problem (its middle number plus that number's two neighbours).\n\nThe three blocks add up to $145-1=144$, so at least one of them is at least $144:3=48$. Hence $S\\ge 48$ for every arrangement.\n\n**Construction.** Place the numbers around the circle in the order\n$$1,\\;28,\\;13,\\;7,\\;22,\\;16,\\;10,\\;4,\\;25,\\;19.$$\nThe ten sums of three consecutive numbers, starting with $1+28+13$, are\n$$42,\\;48,\\;42,\\;45,\\;48,\\;30,\\;39,\\;48,\\;45,\\;48.$$\nThe largest of them is $48$, so the bound is attained.\n\nTherefore the minimum possible value of $S$ is $48$.",
+      "answer": "$48$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 48; the only difference is LaTeX math-mode formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.4",
+      "solution": "**Контрприклад:** $P(x)=x^2+x+4$.\n\n**1. Умова виконується.** Для цілого $x$ число $x^2+x=x(x+1)$ є добутком двох послідовних цілих чисел, тому воно парне та невід’ємне. Отже, $P(x)=x(x+1)+4$ є парним числом, не меншим за $4$. Тому $|P(x)|$ не дорівнює ні $0$, ні $1$ і не є простим числом (єдине парне просте число — це $2$). Тобто всі значення $P(x)$ у цілих точках складені.\n\n**2. Потрібного розкладу немає.** Припустимо, що $P(x)=Q(x)R(x)$, де $Q,R$ мають цілі коефіцієнти та обидва відмінні від $\\pm1$. Тоді $\\deg Q+\\deg R=2$. Можливі два випадки.\n\n- Один із множників сталий, наприклад $Q(x)=c$. Тоді ціле число $c$ ділить усі коефіцієнти многочлена $P$, зокрема старший коефіцієнт $1$. Отже, $c=\\pm1$, що суперечить припущенню.\n\n- Обидва множники мають степінь $1$. Тоді многочлен $P$ має дійсний (навіть раціональний) корінь. Але для всіх дійсних $x$\n$$x^2+x+4=\\left(x+\\tfrac12\\right)^2+\\tfrac{15}{4}>0.$$\nЗнову суперечність.\n\nОтже, многочлен $x^2+x+4$ задовольняє умову задачі, але його не можна подати у вигляді добутку двох многочленів з цілими коефіцієнтами, кожен з яких відмінний від $\\pm1$.",
+      "answer": "Ні, не обов’язково.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the claim does not necessarily hold. The reference says \"Не обов’язково\" (not necessarily), and the student says \"Ні, не обов’язково\" (no, not necessarily). The added \"No\" does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.1",
+      "solution": "**Reduction to integers.** The left-hand side is always an integer, so every solution $x$ must be an integer.\n\n**Division by 30.** Write $x=30q+r$, where $q\\in\\mathbb{Z}$ and $r\\in\\{0,1,\\dots,29\\}$. Since $30$ is divisible by $2$, $3$ and $5$,\n$$\\left[\\tfrac{x}{2}\\right]=15q+\\left[\\tfrac{r}{2}\\right],\\quad \\left[\\tfrac{x}{3}\\right]=10q+\\left[\\tfrac{r}{3}\\right],\\quad \\left[\\tfrac{x}{5}\\right]=6q+\\left[\\tfrac{r}{5}\\right].$$\n\nThe equation becomes\n$$31q+\\left[\\tfrac{r}{2}\\right]+\\left[\\tfrac{r}{3}\\right]+\\left[\\tfrac{r}{5}\\right]=30q+r,$$\nthat is,\n$$q=r-\\left[\\tfrac{r}{2}\\right]-\\left[\\tfrac{r}{3}\\right]-\\left[\\tfrac{r}{5}\\right].$$\n\n**Count.** For each of the $30$ remainders $r$, this formula gives exactly one integer $q$, so there is exactly one solution $x=30q+r$ with that remainder. Different remainders give different solutions. Hence the equation has exactly $30$ solutions.\n\nFor reference, they are: $0, 6, 10, 12, 15, 16, 18, 20, 21, 22, 24, 25, 26, 27, 28, 31, 32, 33, 34, 35, 37, 38, 39, 41, 43, 44, 47, 49, 53, 59$.",
+      "answer": "30",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 30."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.2",
+      "solution": "Доведемо сильніше твердження: для кожного натурального $n$ існує $n$-цифрове число $N_n$, усі цифри якого непарні, що ділиться на $5^n$. Застосуємо індукцію за $n$.\n\n**База.** Для $n=1$ підходить $N_1=5$.\n\n**Крок.** Нехай $N_n=5^n k$ — потрібне $n$-цифрове число. Припишемо до нього зліва непарну цифру $a$:\n$$N_{n+1}=a\\cdot 10^n+N_n=5^n\\,(a\\cdot 2^n+k).$$\nДостатньо підібрати $a$ так, щоб число $a\\cdot 2^n+k$ ділилося на $5$.\n\nЦифри $1,3,5,7,9$ дають при діленні на $5$ остачі $1,3,0,2,4$, тобто всі п'ять різних остач. Оскільки $2^n$ взаємно просте з $5$, числа $a\\cdot 2^n+k$ при $a\\in\\{1,3,5,7,9\\}$ також дають усі п'ять різних остач. Отже, одне з них ділиться на $5$.\n\nДля такої цифри $a$ число $N_{n+1}$ має $n+1$ цифру, всі вони непарні, і $5^{n+1}\\mid N_{n+1}$. Індукцію завершено.\n\nОтже, при $n=2009$ існує $2009$-цифрове число, яке складається лише з непарних цифр і ділиться на $5^{2009}$.",
+      "answer": "Так, таке число існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are affirmative existence statements in Ukrainian: \"Yes, it exists\" and \"Yes, such a number exists.\" They express the same result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.4",
+      "solution": "Точки $K$ і $L$ лежать на відрізках $CA$ та $CE$, тому $C$ лежить поза колом $\\Gamma$. За теоремою про дотичну та січну\n$$CO^2=CK\\cdot CA.$$\nНа діагоналі $BD$ точки розташовані в порядку $B,K,L,D$. Оскільки чотирикутник $AKLE$ вписаний, то\n$$\\angle CKL=180^\\circ-\\angle AKL=\\angle AEC.$$\nТепер розглянемо дуги описаного кола п’ятикутника. $\\angle CKL=\\angle CKD$ є кутом між хордами $AC$ і $BD$, тому\n$$\\angle CKL=\\tfrac12\\left(\\overset{\\frown}{CD}+\\overset{\\frown}{AB}\\right).$$\nВписаний кут $AEC$ дорівнює\n$$\\angle AEC=\\tfrac12\\left(\\overset{\\frown}{AB}+\\overset{\\frown}{BC}\\right).$$\nПрирівнявши ці вирази, дістаємо $\\overset{\\frown}{CD}=\\overset{\\frown}{BC}$, тобто $C$ є серединою дуги $BD$.\n\nТоді $\\angle CBK=\\angle CBD=\\angle CAB$ як вписані кути, що спираються на рівні дуги. Кут при вершині $C$ у трикутників $CBK$ і $CAB$ спільний, тому $\\triangle CBK\\sim\\triangle CAB$. Звідси\n$$\\frac{CB}{CA}=\\frac{CK}{CB}\\quad\\Rightarrow\\quad CK\\cdot CA=CB^2=49.$$\nОтже, $CO^2=49$ і $CO=7$.",
+      "answer": "$CO=7$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer CO = 7 gives the value 7, which matches the reference answer 7. The label CO only names the requested quantity."
+      }
+    }
+  ]
+}

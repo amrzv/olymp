@@ -1,0 +1,25 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#1",
+      "solution": "Нехай тепер брат має b років, а сестра s. Рік тому: b-1=2(s-1), отже b=2s-1. Через п’ять років: (b+5)/(s+5)=8/7, тобто 7(b+5)=8(s+5), або 7b-8s=5. Підставляємо b=2s-1: 14s-7-8s=5; 6s=12; s=2; b=3. Перевірка: рік тому було 2 і 1 (брат удвічі старший), через п’ять років буде 8 і 7.",
+      "answer": "Брату — 3 роки, сестрі — 2 роки",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same result: brother is 3 years old and sister is 2 years old; only dash style/spacing differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#4",
+      "solution": "The 1-digit numbers contribute 9 digits and the 2-digit numbers contribute 180 more, so positions 1 through 189 are occupied by numbers 1 through 99. Position 2009 is therefore the (2009-189)=1820th digit of the three-digit block starting at 100. Since 3*606=1818 and 3*607=1821, this is the second digit of the 607th three-digit number, namely 706. Its second digit is 0.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states the requested digit is 0 (with parenthetical context indicating where it occurs), while the student gives just 0. Both denote the same value/digit, so they are mathematically equivalent; formatting and language differences do not matter."
+      }
+    }
+  ]
+}

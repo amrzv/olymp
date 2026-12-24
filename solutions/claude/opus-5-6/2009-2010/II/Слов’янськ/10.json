@@ -1,0 +1,35 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "Область допустимих значень: $x\\ne 0$. На ній $\\left|\\frac{x-5}{x}\\right|\\ge 0$, причому рівність нулю досягається лише при $x=5$.\n\n1) Якщо $x=5$, то ліва частина дорівнює $0\\cdot(25-5-12)=0$, і нерівність $0\\le 0$ правильна. Отже, $x=5$ є розв’язком.\n\n2) Якщо $x\\ne 0$ і $x\\ne 5$, то $\\left|\\frac{x-5}{x}\\right|>0$. Поділивши на цей додатний множник, дістанемо рівносильну нерівність $x^2-x-12\\le 0$, тобто $(x+3)(x-4)\\le 0$, звідки $-3\\le x\\le 4$. З урахуванням умови $x\\ne 0$ маємо $x\\in[-3;0)\\cup(0;4]$ (число $5$ до цього проміжку не входить).\n\nОб’єднуючи обидва випадки, отримуємо $x\\in[-3;0)\\cup(0;4]\\cup\\{5\\}$.",
+      "answer": "$x\\in[-3;0)\\cup(0;4]\\cup\\{5\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the identical set [-3;0) ∪ (0;4] ∪ {5}, with the same endpoints, exclusions, and isolated point."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "The discriminant is $D=a^2-4(a-1)=(a-2)^2\\ge 0$, so for every real $a$ the equation has two real roots $x_1,x_2$. They coincide only when $a=2$, and as usual the double root is then counted twice.\n\nBy Vieta's formulas, $x_1+x_2=a$ and $x_1x_2=a-1$. Hence\n$$x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2=a^2-2(a-1)=a^2-2a+2=(a-1)^2+1\\ge 1,$$\nwith equality exactly when $a=1$.\n\nCheck: for $a=1$ the equation becomes $x^2-x=0$, with roots $0$ and $1$. The sum of their squares is $1$, which is the minimum value. So the sum of squares of the roots is smallest at $a=1$.",
+      "answer": "$a=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state a = 1, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "Нехай $N$ — кількість книжок, $1 \\le N \\le 5000$. За умовою $N-1$ ділиться на 5, на 6 і на 7. Ці числа попарно взаємно прості, тому $N-1$ ділиться на $5\\cdot 6\\cdot 7=210$, тобто $N=210k+1$, де $k\\ge 0$ — ціле. Крім того, $N$ ділиться на 11. Оскільки $210=11\\cdot 19+1$, маємо $N=11\\cdot 19k+(k+1)$. Отже, $N$ ділиться на 11 тоді й лише тоді, коли $k+1$ ділиться на 11, тобто $k=11m-1$, де $m\\ge 1$ — ціле. Тоді $N=210(11m-1)+1=2310m-209$. З умови $N\\le 5000$ отримуємо $2310m\\le 5209$, тобто $m\\le 2$. При $m=1$ маємо $N=2101$, при $m=2$ маємо $N=4411$ (при $m=3$ було б $6721>5000$). Перевірка: $2101=210\\cdot 10+1=11\\cdot 191$ і $4411=210\\cdot 21+1=11\\cdot 401$. Обидва числа задовольняють усі умови, тому задача має дві можливі відповіді: 2101 або 4411 книжок.",
+      "answer": "$2101$ або $4411$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two possible values, 2101 or 4411; the reference merely adds the unit word 'книжок' (books), which is not a substantive difference."
+      }
+    }
+  ]
+}

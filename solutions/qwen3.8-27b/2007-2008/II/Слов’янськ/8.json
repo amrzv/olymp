@@ -1,0 +1,25 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Нехай точка спільного перетину — точка \\(P\\), і позначимо \\(\\angle A=\\alpha\\). Оскільки \\(P\\) лежить на серединному перпендикулярі до \\(AB\\), маємо \\(PA=PB\\), тобто трикутник \\(APB\\) — рівнобежний, і \\(\\angle PAB=\\angle ABP\\). Але \\(AP\\) — бісектриса кута \\(A\\), тому \\(\\angle PAB=\\alpha/2\\), звідки \\(\\angle ABP=\\alpha/2\\). З іншого боку, \\(BP\\) — висота до сторони \\(AC\\), тобто \\(BP\\perp AC\\). Кут між прямою \\(AB\\) і перпендикуляром до прямої \\(AC\\) дорівнює \\(90^\\circ-\\alpha\\) (якщо \\(\\alpha\\) тупий, то отримується рівняння, яке дає \\(\\alpha=180^\\circ\\), що неможливо для трикутника). Тому \\(\\alpha/2=90^\\circ-\\alpha\\), звідки \\(3\\alpha/2=90^\\circ\\) і \\(\\alpha=60^\\circ\\).",
+      "answer": "60^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer provides the same numerical angle value, 60^°, as the reference answer, with only the label “§ A” omitted."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "О 9:00 хвилинна стрілка стоїть на 12, а годинна на 9, тобто між ними 270 градусів (45 хвилинних поділів). Швидкість хвилинної стрілки 6 градусів за хвилину, годинної 0,5 градусів за хвилину. Отже, хвилинна наздоганяє годинну зі швидкістю 5,5 = 11/2 градуса за хвилину. Час до збігу дорівнює 270 / (11/2) = 540/11 = 49 1/11 хвилини.",
+      "answer": "49\\frac{1}{11}\\text{ хв}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers express the same numerical value and unit: 49 1/11 minutes. The student's abbreviated 'хв' is equivalent to 'хвилин', and the omission of the word 'через/after' does not change the mathematical result."
+      }
+    }
+  ]
+}

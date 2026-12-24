@@ -1,0 +1,55 @@
+{
+  "model": "gemini-4-carbon",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "Нехай початкова ціна батона становить $P_0 = 1{,}5\\text{ грн}$. Після першого підвищення на $5\\%$ ціна стала рівною $P_1 = 1{,}5 \\cdot \\left(1 + \\frac{5}{100}\\right) = 1{,}5 \\cdot 1{,}05 = 1{,}575\\text{ грн}$. Після другого підвищення на $6\\%$ ціна склала $P_2 = 1{,}575 \\cdot \\left(1 + \\frac{6}{100}\\right) = 1{,}575 \\cdot 1{,}06 = 1{,}6695\\text{ грн}$. Після зниження відразу на $11\\%$ остаточна ціна дорівнює $P_3 = 1{,}6695 \\cdot \\left(1 - \\frac{11}{100}\\right) = 1{,}6695 \\cdot 0{,}89 = 1{,}485855\\text{ грн}$. Оскільки $1{,}485855 \\neq 1{,}5$, ціна зменшилася на $1{,}5 - 1{,}485855 = 0{,}014145\\text{ грн}$ (на $0{,}943\\%$). Навіть з урахуванням округлення до копійок ($0{,}01\\text{ грн}$) — як наприкінці обчислень, так і після кожного кроку — нова ціна становить $1{,}49\\text{ грн} \\neq 1{,}50\\text{ грн}$. Отже, ціна батона в гривнях змінилася.",
+      "answer": "Так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer ('Змінилася, зменшилася' / 'It changed, it decreased') states both that the quantity changed and the direction of the change (it decreased). The student's answer ('Так' / 'Yes') at most affirms that a change occurred while omitting the direction of change, so it does not convey the full mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "Нехай $N$ — шукане тризначне натуральне число. Оскільки при діленні на $8$ воно дає остачу $3$, його можна записати у вигляді $N = 8k + 3$, де $k \\in \\mathbb{Z}$. Умова того, що $N$ є тризначним числом, рівносильна подвійній нерівності $100 \\le 8k + 3 \\le 999$. Віднімаючи $3$ від усіх частин нерівності, отримуємо $97 \\le 8k \\le 996$. Поділивши на $8$, маємо $12{,}125 \\le k \\le 124{,}5$. Оскільки $k$ — ціле число, воно може набувати усіх цілих значень від $13$ до $124$ включно. Кількість таких значень $k$, а отже, і кількість відповідних тризначних чисел $N$, становить $124 - 13 + 1 = 112$.",
+      "answer": "112",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the exact same integer, 112."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Нехай $E$, $G$ та $F$ — множини учнів ліцею, які вивчають відповідно англійську, німецьку та французьку мови. За умовою задачі загальна кількість учнів становить $100$, причому $|E| = 28$, $|G| = 30$, $|F| = 42$, $|E \\cap G| = 8$, $|F \\cap E| = 10$, $|G \\cap F| = 5$ та $|E \\cap G \\cap F| = 3$. Використаємо принцип включень і виключень. Кількість учнів, які вивчають лише англійську мову, дорівнює $|E \\setminus (G \\cup F)| = |E| - |E \\cap G| - |F \\cap E| + |E \\cap G \\cap F| = 28 - 8 - 10 + 3 = 13$. Кількість учнів, які вивчають лише французьку мову, дорівнює $|F \\setminus (E \\cup G)| = |F| - |F \\cap E| - |G \\cap F| + |E \\cap G \\cap F| = 42 - 10 - 5 + 3 = 30$. Кількість учнів, які вивчають лише німецьку мову, дорівнює $|G \\setminus (E \\cup F)| = |G| - |E \\cap G| - |G \\cap F| + |E \\cap G \\cap F| = 30 - 8 - 5 + 3 = 20$. За формулою включень і виключень для трьох множин кількість учнів, які вивчають хоча б одну мову, становить $|E \\cup G \\cup F| = |E| + |G| + |F| - |E \\cap G| - |F \\cap E| - |G \\cap F| + |E \\cap G \\cap F| = 28 + 30 + 42 - 8 - 10 - 5 + 3 = 80$. Отже, кількість учнів, які не вивчають жодної мови, дорівнює $100 - |E \\cup G \\cup F| = 100 - 80 = 20$.",
+      "answer": "лише англійську: $13$ учнів; лише французьку: $30$ учнів; лише німецьку: $20$ учнів; жодної мови: $20$ учнів",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state identical values for each category: 13 students study only English, 20 study only German, 30 study only French, and 20 study no languages. The difference in the order of listing French and German is immaterial."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "Нехай $x$ — кількість правильно розв'язаних задач, $y$ — кількість неправильно розв'язаних задач, а $z$ — кількість задач, за розв'язання яких учень не брався. Тоді $x + y$ — шукана кількість задач, які учень спробував розв'язувати. За умовою $x, y, z$ — цілі невід'ємні числа, для яких виконуються співвідношення $x + y + z = 20$ (звідки $x + y \\le 20$) та $8x - 5y = 13$. Розглянувши рівняння $8x - 5y = 13$ за модулем $5$, маємо $3x \\equiv 3 \\pmod{5}$, звідки $x \\equiv 1 \\pmod{5}$. Отже, $x = 5k + 1$ для деякого $k \\in \\mathbb{Z}$. Підставивши цей вираз у рівняння $8x - 5y = 13$, отримуємо $8(5k + 1) - 5y = 13$, звідки $y = 8k - 1$. З невід'ємності $x$ та $y$ випливає, що $k \\ge 1$. Тоді кількість задач, які учень спробував розв'язувати, дорівнює $x + y = (5k + 1) + (8k - 1) = 13k$. Оскільки $13k \\le 20$ та $k \\ge 1$ — ціле число, єдиним можливим значенням є $k = 1$. При $k = 1$ маємо $x = 6$, $y = 7$, $z = 7$, що задовольняє всі умови задачі ($8 \\cdot 6 - 5 \\cdot 7 = 13$ та $6 + 7 + 7 = 20$). Отже, учень спробував розв'язувати $x + y = 13$ задач.",
+      "answer": "13",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer specifies three numerical facts: 13 problems attempted in total, of which 6 were solved correctly and 7 were solved incorrectly. Judged purely on the answers themselves, the student's answer of '13' gives only a single number and omits the breakdown of 6 correct and 7 incorrect, so they do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "Перенесемо доданки зі змінною $x$ у ліву частину рівняння, а решту — у праву: $ax - x = a + 1$, або $(a - 1)x = a + 1$. Якщо $a = 1$, то рівняння набуває вигляду $0 \\cdot x = 2$ і не має коренів. Якщо ж $a \\in \\mathbb{N}$ та $a \\ge 2$, то $a - 1 \\ge 1$, і рівняння має єдиний корінь $x = \\frac{a + 1}{a - 1} = 1 + \\frac{2}{a - 1}$. Щоб корінь $x$ був парним цілим числом, дріб $\\frac{2}{a - 1}$ повинен бути цілим числом, тобто натуральне число $a - 1$ має бути дільником числа $2$. Можливі два випадки: 1) $a - 1 = 1$, звідки $a = 2$, але тоді $x = 1 + 2 = 3$ — непарне число; 2) $a - 1 = 2$, звідки $a = 3$, і тоді $x = 1 + 1 = 2$ — парне число. Отже, умову задачі задовольняє лише $a = 3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same numerical value, 3. Omitting the variable assignment 'a =' is purely a notational difference for a single-variable result."
+      }
+    }
+  ]
+}

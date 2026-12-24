@@ -1,0 +1,35 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#1",
+      "solution": "Нехай довжина всього шляху дорівнює $x$ км. Після першого 1 км залишилось $x-1$ км. Турист пройшов ще половину цієї решти, тобто $\\frac{x-1}{2}$ км. Отже, до кінця залишилось $\\frac{x-1}{2}$ км.\n\nЗа умовою цей залишок дорівнює $\\frac{x}{3}+1$:\n$$\\frac{x-1}{2}=\\frac{x}{3}+1.$$\nПомножимо обидві частини на 6: $3x-3=2x+6$, звідки $x=9$.\n\nПеревірка: шлях дорівнює 9 км. Після 1 км залишається 8 км, половина з них — 4 км. Отже, пройдено $1+4=5$ км і залишилось 4 км. З іншого боку, $\\frac{9}{3}+1=4$ км. Умова виконується.\n\nВідповідь: 9 км.",
+      "answer": "9 км",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same value, 9 km. The reference just phrases it as a sentence in Ukrainian (\"the length of the whole path is 9 km\")."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#2",
+      "solution": "Let $\\alpha=\\angle A$, $b=AC$ and $c=AB$. Place $A=(0,0)$, $C=(b,0)$ and $B=(c\\cos\\alpha,\\,c\\sin\\alpha)$, where $0<\\alpha<180^\\circ$. We treat the three cevians as lines, which covers every configuration.\n\n1. The bisector of angle $A$ is the line $y=x\\tan\\frac{\\alpha}{2}$. Here $0<\\frac{\\alpha}{2}<90^\\circ$, so the tangent is finite.\n\n2. The altitude from $B$ is the line $x=c\\cos\\alpha$, since it passes through $B$ and is perpendicular to $AC$.\n\n3. These two lines meet at $P=(c\\cos\\alpha,\\; c\\cos\\alpha\\tan\\frac{\\alpha}{2})$.\n\n4. A point $X$ lies on the perpendicular bisector of $AB$ exactly when $|X|^2=|X-B|^2$. This is equivalent to $2\\,X\\cdot B=|B|^2=c^2$.\n\n5. Compute the dot product:\n$P\\cdot B=c^2\\cos\\alpha\\left(\\cos\\alpha+\\sin\\alpha\\tan\\frac{\\alpha}{2}\\right)=c^2\\cos\\alpha\\left(\\cos\\alpha+2\\sin^2\\frac{\\alpha}{2}\\right)=c^2\\cos\\alpha$.\nThe last step uses $\\cos\\alpha+2\\sin^2\\frac{\\alpha}{2}=1$.\n\n6. So the three lines are concurrent if and only if $2c^2\\cos\\alpha=c^2$, i.e. $\\cos\\alpha=\\frac12$, which gives $\\alpha=60^\\circ$.\n\n7. Conversely, when $\\alpha=60^\\circ$ the condition holds for every such triangle. For example, in an equilateral triangle all three lines pass through its centre.\n\nSynthetic check (in the usual configuration): let $P$ be the common point and $H$ the foot of the altitude from $B$. Since $PA=PB$, we get $\\angle ABP=\\angle BAP=\\frac{\\alpha}{2}$. In the right triangle $ABH$, $\\angle ABH=90^\\circ-\\alpha$. Hence $\\frac{\\alpha}{2}=90^\\circ-\\alpha$, so $\\alpha=60^\\circ$.",
+      "answer": "$\\angle A = 60^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that angle A equals 60 degrees; they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#3",
+      "solution": "Equation $|A| = 5$ holds exactly when $A = 5$ or $A = -5$. Take $A = 2|x-1| - 3$.\n\n1) If $2|x-1| - 3 = 5$, then $|x-1| = 4$. This gives $x - 1 = 4$ or $x - 1 = -4$, so $x = 5$ or $x = -3$.\n\n2) If $2|x-1| - 3 = -5$, then $|x-1| = -1$. An absolute value cannot be negative, so there are no solutions here.\n\nCheck: for $x = 5$ and for $x = -3$ we have $|x-1| = 4$. Then $|2\\cdot 4 - 3| = |5| = 5$, so both values satisfy the equation.\n\nThe solutions are $x = -3$ and $x = 5$.",
+      "answer": "x = -3 \\text{ або } x = 5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same solution set, x = -3 and x = 5. The Ukrainian word \"або\" means \"or\", so the difference is only in wording."
+      }
+    }
+  ]
+}

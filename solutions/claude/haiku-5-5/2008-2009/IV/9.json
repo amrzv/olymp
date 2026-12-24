@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/9.md#1",
+      "solution": "The domain requires |x| ≤ 1 and |y| ≤ 1. Put a = √(1−x²) and b = √(1−y²), so a, b ∈ [0,1]. Since 2 − x² − y² = (1−x²) + (1−y²) = a² + b², the equation becomes a + b = a² + b², i.e. a(1−a) + b(1−b) = 0. For a, b ∈ [0,1] both terms are nonnegative, so each must vanish: a(1−a) = 0 and b(1−b) = 0, meaning a, b ∈ {0, 1}. Now a = 0 ⇔ x = ±1, and a = 1 ⇔ x = 0; similarly for y. Hence x ∈ {−1, 0, 1} and y ∈ {−1, 0, 1} independently. Check: (0,0): 1+1 = 2 = 2 ✓; (1,0): 0+1 = 1 = 2−1 ✓; (1,1): 0+0 = 0 = 2−2 ✓. So the graph is the 3×3 grid of nine points, not a curve or region.",
+      "answer": "The set consists of 9 isolated points: {(x, y) : x ∈ {−1, 0, 1}, y ∈ {−1, 0, 1}} = {(−1,−1), (−1,0), (−1,1), (0,−1), (0,0), (0,1), (1,−1), (1,0), (1,1)}.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same nine points: all (x, y) with x and y each in {-1, 0, 1}. The student's set-builder form and explicit listing match the reference's list exactly."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#2",
+      "solution": "Нехай у класі b хлопчиків і g дівчаток. Кожен хлопчик дарує кожній дівчинці «Білочку», тому всього подаровано bg «Білочок». Кожна дівчинка дарує кожному хлопчику «Караван», тому всього подаровано gb «Караванів». Усього подаровано 2bg цукерок. Хлопчики з’їли 2b цукерок, дівчатка з’їли 3g цукерок, разом 2b + 3g. За умовою з’їдена чверть: 2b + 3g = 2bg/4 = bg/2, звідки 4b + 6g = bg, або (b − 6)(g − 4) = 24. Перевіримо пари дільників 24 з b ≥ 0, g ≥ 0: (b, g) = (7, 28), (8, 16), (9, 12), (10, 10), (12, 8), (14, 7), (18, 6), (30, 5). Суми b + g дорівнюють 35, 24, 21, 20, 20, 21, 24, 35. Найбільша сума 35 досягається при (7, 28) і (30, 5). Перевірка для (7, 28): з’їдено 14 + 84 = 98, подаровано 2·7·28 = 392, а 98 = 392/4. Отже, найбільша кількість дітей становить 35.",
+      "answer": "35 дітей (наприклад, 7 хлопчиків і 28 дівчаток, або 30 хлопчиків і 5 дівчаток)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is 35, and the student's final answer is 35 children; the parenthetical examples are illustrative and consistent with a total of 35 (7+28=35, 30+5=35), so the numerical result matches."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#4",
+      "solution": "Part 1. If xt ≤ 0, then xt < 1/3 trivially. Suppose xt ≥ 1/3 > 0. Then x and t have the same sign. Since x ≤ y ≤ z ≤ t, if both are positive then all four numbers are positive. In that case xt ≤ zt ≤ yt (because x ≤ z ≤ t and y ≤ t and all are positive, so yt ≥ xt and zt ≥ xt), hence the sum satisfies 1 = xt + yt + zt + (xy+xz+yz) > xt+yt+zt ≥ 3·(1/3) = 1, a contradiction. If both are negative, then all four are negative. Put a = −t, b = −z, c = −y, d = −x, so 0 < a ≤ b ≤ c ≤ d and xt = ad. The condition becomes ab+ac+ad+bc+bd+cd = 1. Since b ≥ a and c ≥ a, we have bd ≥ ad and cd ≥ ad, so 1 ≥ ad + bd + cd ≥ 3ad. Moreover ab > 0 makes the inequality strict: 1 > 3ad, so ad < 1/3. Either way xt < 1/3.\n\nPart 2. Part 1 shows C = 1/3 works. To show it is minimal, take a = b = c = s and d = u with 3s² + 3su = 1, so su = 1/3 − s². Choose s small enough that u ≥ s (so the ordering holds). Then with x = −u, y = z = t = −s, the condition xy+xz+xt+yz+yt+zt = 1 holds, and xt = su = 1/3 − s². As s → 0⁺, xt → 1/3. So no C < 1/3 works, and the smallest value is C = 1/3.",
+      "answer": "C = 1/3. Part 1: xt < 1/3 holds for all admissible x, y, z, t. Part 2: the smallest such C is 1/3 (the bound is not attained, but xt can approach 1/3).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is C = 1/3, and the student's final answer is C = 1/3, which is the same value. The student's additional remarks (bound not attained, supremum) are consistent with the reference value being the smallest such constant, so the meaning matches."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#5",
+      "solution": "Із умови a + 1/b = b + 1/c = c + 1/a випливає a - b = (b - c)/(bc), b - c = (c - a)/(ca), c - a = (a - b)/(ab). Перемноживши ліві та праві частини, отримуємо (a-b)(b-c)(c-a) = (a-b)(b-c)(c-a)/(abc)^2. Оскільки числа попарно різні, добуток (a-b)(b-c)(c-a) ≠ 0, тому (abc)^2 = 1, тобто abc = ±1. Приклади: для спільного значення k = 1 беремо a = 2, b = -1, c = 1/2; тоді a + 1/b = b + 1/c = c + 1/a = 1 і abc = -1. Для k = -1 беремо a = 2, b = -1/3, c = -3/2; тоді всі три вирази дорівнюють -1 і abc = 1. Отже, обидва значення досягаються.",
+      "answer": "abc = 1 или abc = -1 (обидва значення можливі)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is ±1, meaning the value is either 1 or -1. The student's answer states abc = 1 or abc = -1, with both values possible. These denote the same set of values, so they are equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#6",
+      "solution": "Рівняння: m² − 9 = 2p² + p = p(2p+1). Звідси (m−3)(m+3) = p(2p+1). Нехай a = m−3, b = m+3, тоді b − a = 6, ab = p(2p+1), і 0 < a < b (бо m² > 9, оскільки 2p²+p+9 ≥ 19). Для p = 2 та p = 3 добуток ab = 10 або 21 не дає цілих a (дискримінанти 16·... не є квадратами: a²+6a−10=0 і a²+6a−21=0 не мають цілих розв'язків), тож p ≥ 5. Тоді p ділить рівно один із множників a, b, а інший має вигляд дільника 2p+1. Розглянемо два випадки. (1) a = d, b = p·e, де de = 2p+1: з pe − d = 6 отримуємо p(e²−2) = 6e+1. Для e = 2, 3, 4, 5, 6 це не дає простого p (p = 13/2, p = 1, немає цілих), а для e ≥ 7 маємо e²−2 > 6e+1, тож p < 1. Отже, випадку немає. (2) a = p·d, b = e, де de = 2p+1: з e − pd = 6 отримуємо p(d²−2) = 1−6d. При d = 1 маємо −p = −5, тобто p = 5, a = 5, b = 11, m = 8. При d ≥ 2 права частина від’ємна, а ліва додатна для d ≥ 2, тож розв’язків немає. Отже, p = 5, m = 8.",
+      "answer": "Єдина пара: p = 5, m = 8 (перевірка: 2·25 + 5 + 9 = 64 = 8²).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same unique pair p = 5, m = 8; the student's extra check 2·25 + 5 + 9 = 64 = 8² is consistent and the uniqueness claim matches the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#7",
+      "solution": "",
+      "answer": "Таня",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer names Varya as the winner (Варя), while the student answers Tanya (Таня). These are different people, so the answers do not agree."
+      }
+    }
+  ]
+}

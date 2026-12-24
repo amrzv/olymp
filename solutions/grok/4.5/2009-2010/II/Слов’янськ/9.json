@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Let $x=\\sqrt{11+6\\sqrt{2}}+\\sqrt{11-6\\sqrt{2}}$. Then\n\\[\nx^{2}=11+6\\sqrt{2}+11-6\\sqrt{2}+2\\sqrt{(11+6\\sqrt{2})(11-6\\sqrt{2})}=22+2\\sqrt{121-72}=22+2\\sqrt{49}=22+14=36.\n\\]\nSince $x>0$, it follows that $x=6$.\n\nAlternatively, note that\n\\[\n(3+\\sqrt{2})^{2}=11+6\\sqrt{2},\\qquad(3-\\sqrt{2})^{2}=11-6\\sqrt{2},\n\\]\nand $3-\\sqrt{2}>0$, so\n\\[\n\\sqrt{11+6\\sqrt{2}}+\\sqrt{11-6\\sqrt{2}}=(3+\\sqrt{2})+(3-\\sqrt{2})=6.\n\\]",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical numeral 6, denoting the same mathematical value."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "The equation is \\(x(a-1)^2=(a+4)(a-1)\\).\n\nCase \\(a=1\\): the equation reduces to the identity \\(0=0\\), which holds for every integer \\(x\\). Thus integer solutions exist.\n\nCase \\(a\\neq 1\\): divide both sides by \\(a-1\\) to obtain\n\\[x=\\frac{a+4}{a-1}.\\]\nSet \\(d=a-1\\) (so \\(d\\neq 0\\)). Then\n\\[x=1+\\frac{5}{d},\\]\nand \\(d\\) must be a nonzero integer divisor of 5. The complete list is\n\\[d\\in\\{\\pm1,\\pm5\\}.\\]\nThe corresponding values of \\(a\\) are\n\\[a=d+1\\in\\{2,0,6,-4\\}.\\]\nDirect substitution confirms that each of these four values yields an integer \\(x\\).\n\nHence the equation admits integer solutions precisely when\n\\[a\\in\\{-4,0,1,2,6\\}.\\]",
+      "answer": "a \\in \\{-4,0,1,2,6\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same solution set {-4,0,1,2,6}; the student's set-membership form is equivalent to the reference list."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "The polynomial $p(x)=x^5+x+1$ has no rational roots by the rational-root theorem (the only candidates $\\pm1$ fail). Thus any nontrivial factorization over $\\mathbb{Z}$ must be into a quadratic and a cubic factor. Expanding\n\\[(x^2+ax+b)(x^3+cx^2+dx+e)\\]\nand equating coefficients with $x^5+0\\,x^4+0\\,x^3+0\\,x^2+x+1$ yields the system\n\\begin{align*}\na+c&=0,\\\\\nd+ac+b&=0,\\\\\ne+ad+bc&=0,\\\\\nae+bd&=1,\\\\\nbe&=1.\n\\end{align*}\nThe last equation forces $b=e=\\pm1$. The choice $b=e=1$ together with $a=1$ produces the consistent solution $c=-1$, $d=0$. Hence\n\\[p(x)=(x^2+x+1)(x^3-x^2+1).\\]\n(The opposite-sign case $b=e=-1$ yields no integer solutions.) Both factors are irreducible over $\\mathbb{Q}$: $x^2+x+1$ is the third cyclotomic polynomial, and $x^3-x^2+1$ has no rational roots.",
+      "answer": "(x^2+x+1)(x^3-x^2+1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The two answers are identical polynomials written in the same factored form; only formatting (LaTeX delimiters) differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Since $AC=BC$, triangle $ABC$ is isosceles with $\\angle BAC=\\angle ABC$. Let $\\angle ACB=\\gamma$ and $AC=BC=a$, $AB=c$. Denote $k=c/a$ (where $0<k<2$ by the triangle inequality). The length of the median $CC_1$ is\n\\[m_c=\\frac12\\sqrt{4a^2-c^2},\\]\nand the length of the angle bisector $AA_1$ is given by\n\\[t_a^2=ac\\Bigl(1-\\Bigl(\\frac a{a+c}\\Bigr)^2\\Bigr).\\]\nThe given condition $AA_1=2\\,CC_1$ is equivalent to $t_a^2=4m_c^2$, which simplifies to\n\\[ac\\Bigl(1-\\Bigl(\\frac a{a+c}\\Bigr)^2\\Bigr)=4a^2-c^2.\\]\nSubstituting $c=ka$ yields the cubic equation\n\\[k^3+k^2-3k-2=0.\\]\nThe only positive root in $(0,2)$ is $k=(1+\\sqrt5)/2$. By the law of cosines,\n\\[\\cos\\gamma=\\frac{2-k^2}2=\\frac{1-\\sqrt5}4=\\cos108^\\circ.\\]\nHence $\\gamma=108^\\circ$. (This value is readily verified by direct substitution into the length formulae, which confirms that the ratio condition holds.)",
+      "answer": "108^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same measure 108°. The reference explicitly labels it as angle ACB, while the student supplies only the degree value; in context this denotes the identical mathematical result."
+      }
+    }
+  ]
+}

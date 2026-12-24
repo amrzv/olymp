@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#1",
+      "solution": "Let \\(S\\) be the pre-discount sum. Payment: \\(S\\) if \\(S<300\\); \\(0.96S\\) if \\(300\\le S<600\\); \\(0.9S\\) if \\(S\\ge600\\). For 594: max \\(S=594/0.9=660\\ge600\\). For 534: \\(534/0.9\\approx593.33<600\\) invalid; \\(534/0.96=556.25\\) valid in 4% tier.",
+      "answer": "660; 556.25",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both list the same two numerical answers (660 and 556.25) in identical order, differing only in minor formatting like labels."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#2",
+      "solution": "The 7×7 board is bipartite with parts B (black cells, |B|=25) and W (white cells, |W|=24), starting at s ∈ B. Each move alternates between parts. A walk of m moves produces m arrivals whose parities must satisfy in_v ≡ 0 (mod 2) for v ∈ B and in_v ≡ 1 (mod 2) for v ∈ W. Since |W| is even, m must be divisible by 4 to match the parity of ∑_{v∈W} in_v = m/2. The grid graph admits walks realizing these parities: order the cells of W arbitrarily (beginning with a neighbor of s) and connect consecutive cells of W by a length-2 path through a cell of B, choosing the intermediate B-cells so that each appears an even number of times among the m/2 = even number of B-arrivals (possible by reusing any B-cell adjacent to multiple W-cells an even number of times, as the grid permits). Adding pairs of back-and-forth traversals on any edge increases both in-values by 2, preserving parities. Thus such a walk exists, flipping every white cell an odd number of times and every black cell an even number of times, yielding an all-black board.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both affirm the same possibility/yes (Можна. = it is possible; так = yes)"
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#3",
+      "solution": "2009=7^2*41. Since gcd(n,n+1)=1, n^2 divides 2009, hence possible n=1,7. For n=1, m=4018; for n=7, m=328.",
+      "answer": "(4018,1) and (328,7)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The pairs (4018;1) and (328;7) are equivalent to (4018,1) and (328,7), differing only in notation (semicolon vs comma) and language ('та' vs 'and')."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#4",
+      "solution": "Let column widths be w, x, y, z and row heights p, q, r, s. Given: wp=2, xp=4 so w=(1/2)x; xq=8, yq=16 so y=2x; yr=20, zr=25 so z=(5/2)x. Then areas: row1 2,4,8,10; row2 4,8,16,20; row3 5,10,20,25; row4 (1/2)k, k, 2k, (5/2)k with k=xs. Sum 132+6k=168 so k=6. Thus bottom areas 3,6,12,15.",
+      "answer": "3, 6, 12, 15",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The answers are identical lists of numbers."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "The domain requires x\\neq0. The factor |(x-5)/x| is nonnegative, and it equals 0 only at x=5.\n\nCase 1: x=5. The product is 0, so the inequality holds.\n\nCase 2: x\\neq0 and x\\neq5. Then |(x-5)/x|>0, so we need x^2-x-12\\le0, that is (x-4)(x+3)\\le0, which gives -3\\le x\\le4. Excluding x=0 leaves [-3,0)\\cup(0,4].\n\nCombining both cases gives [-3,0)\\cup(0,4]\\cup\\{5\\}.",
+      "answer": "x\\in[-3,0)\\cup(0,4]\\cup\\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set: [-3,0) union (0,4] union {5}. The only difference is the separator in the intervals (semicolon vs comma), which is notation only."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Since $x^4+1-2x^2=(x^2-1)^2\\ge 0$, we have $x^4+1\\ge 2x^2$. Also $2x^2\\sin y\\le 2x^2$. Hence $2x^2\\ge 2x^2\\sin y=x^4+1\\ge 2x^2$, so both inequalities must be equalities. Equality in the first requires $x^2=1$. Equality in the second requires $x^2\\sin y=x^2$; since $x^2=1\\ne 0$, this gives $\\sin y=1$. So $x=\\pm1$ and $y=\\pi/2+2\\pi k$. Check: $x^4+1=2$ and $2x^2\\sin y=2$, so these pairs satisfy the equation.",
+      "answer": "$x=\\pm 1,\\ y=\\frac{\\pi}{2}+2\\pi k,\\ k\\in\\mathbb{Z}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives the solution sets (x,y) = (-1, π/2+2πk) and (1, π/2+2πk) for k in Z. The student's x=±1, y=π/2+2πk, k in Z describes the same set, since x can be either sign independently of k and y takes the same values."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Let t = 2x+1, so x = (t-1)/2. Then f(t) = 4·((t-1)/2)^2 + 14·(t-1)/2 = (t-1)^2 + 7(t-1) = t^2 - 2t + 1 + 7t - 7 = t^2 + 5t - 6. Thus f(x) = x^2 + 5x - 6 = (x+6)(x-1). Its real roots are -6 and 1, and their sum is -5. Check: the sum of the roots is -5, not -5/2, so the final answer is -5.",
+      "answer": "-\\frac{5}{2}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is -5, while the student's answer is -5/2. These are different numbers (-5 ≠ -2.5), so they are not equivalent."
+      }
+    }
+  ]
+}

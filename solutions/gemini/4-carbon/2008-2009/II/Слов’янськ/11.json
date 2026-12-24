@@ -1,0 +1,15 @@
+{
+  "model": "gemini-4-carbon",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/11.md#1",
+      "solution": "Підставивши $x = 0$ в умову $f(0) = 1$, отримуємо $\\frac{b}{d} = 1$, звідки $d \\neq 0$ та $b = d$. З умови $f(1) = 0$ маємо $\\frac{a + b}{c + d} = 0$, тому $a + b = 0$ (при $c + d \\neq 0$), і з урахуванням $b = d$ знаходимо $a = -d$. Підставимо $a = -d$ та $b = d$ у рівність $f(2) = 3$: $\\frac{2a + b}{2c + d} = \\frac{-2d + d}{2c + d} = \\frac{-d}{2c + d} = 3$. Звідси $-d = 6c + 3d$, тобто $6c = -4d$ і $c = -\\frac{2}{3}d$. Оскільки $d \\neq 0$, усі знаменники $c + d = \\frac{1}{3}d$, $2c + d = -\\frac{1}{3}d$ та $3c + d = -d$ відмінні від нуля, отже функція визначена в точках $0, 1, 2, 3$. Тоді $f(3) = \\frac{3a + b}{3c + d} = \\frac{-3d + d}{-d} = \\frac{-2d}{-d} = 2$.",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the same value, 2; the reference answer simply includes the expression f(3) on the left-hand side, which is a minor notational difference."
+      }
+    }
+  ]
+}

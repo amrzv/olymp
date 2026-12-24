@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#1",
+      "solution": "The footprints of the father and the son coincide when the distance from the starting tree is a multiple of both step lengths, 70 cm and 56 cm.\n\nSince $70=2\\cdot5\\cdot7$ and $56=2^3\\cdot7$, we have $\\operatorname{lcm}(70,56)=2^3\\cdot5\\cdot7=280$ cm. So the footprints coincide every 280 cm, that is, after every 4 steps of the father and 5 steps of the son.\n\nWe use the standard reading of the problem: the common starting point is not counted, and the 10th coincidence is at the second tree (both measure the whole distance in full steps). Therefore the distance is\n\n$$10\\cdot 280=2800\\text{ cm}=28\\text{ m}.$$\n\nCheck: this is $2800:70=40$ steps of the father and $2800:56=50$ steps of the son.",
+      "answer": "28 m",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 2520 cm, which equals 25.2 m. The student's answer is 28 m (2800 cm), a different value."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#2",
+      "solution": "У початковій рідині солі міститься $600 \\cdot 0{,}4 = 240$ г. Коли доливають воду, маса солі не змінюється, а збільшується лише маса розчину. Нехай додали $x$ г води. Тоді маса нового розчину дорівнює $(600+x)$ г, і сіль має становити 12% цієї маси: $0{,}12\\,(600+x)=240$. Звідси $600+x=2000$, тобто $x=1400$. Перевірка: $\\frac{240}{2000}=0{,}12=12\\%$. Отже, треба додати 1400 г води.",
+      "answer": "1400 г",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 1400 grams. The reference additionally names the substance (water, \"1400 грамів води\"), which is implied context, so the value and unit agree."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#4",
+      "solution": "Позначимо через $a_n$ число на дошці через $n$ хвилин, тоді $a_0=23$.\n\nОбчислюємо перші члени: $a_1=2\\cdot3+12=18$, $a_2=1\\cdot8+12=20$, $a_3=2\\cdot0+12=12$, $a_4=1\\cdot2+12=14$, $a_5=1\\cdot4+12=16$, $a_6=1\\cdot6+12=18=a_1$.\n\nКожне наступне число однозначно визначається попереднім. Тому, починаючи з $a_1$, послідовність періодична з періодом $5$: $18, 20, 12, 14, 16, 18, 20, \\ldots$\n\nГодина — це $60$ хвилин. Оскільки $60=5+5\\cdot 11$, то $a_{60}=a_5=16$.\n\nОтже, через годину на дошці буде число $16$.",
+      "answer": "$16$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 16; the only difference is LaTeX formatting."
+      }
+    }
+  ]
+}

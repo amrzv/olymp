@@ -1,0 +1,35 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "Consider the equation $(k - 1)x^2 + (k + 4)x + k + 7 = 0$ by splitting into two cases according to whether the leading coefficient is zero. Case 1: $k - 1 = 0$, i.e., $k = 1$. Substituting $k = 1$ gives the linear equation $5x + 8 = 0$, which has the unique root $x = -\\frac{8}{5}$. Thus $k = 1$ satisfies the condition. Case 2: $k - 1 \\neq 0$, i.e., $k \\neq 1$. In this case the equation is quadratic, so it has a unique root if and only if its discriminant equals zero: $D = (k + 4)^2 - 4(k - 1)(k + 7) = (k^2 + 8k + 16) - 4(k^2 + 6k - 7) = -3k^2 - 16k + 44 = 0$. Equivalently, $3k^2 + 16k - 44 = 0$, which factors as $(k - 2)(3k + 22) = 0$. This gives $k = 2$ (yielding $(x + 3)^2 = 0$ with unique root $x = -3$) and $k = -\\frac{22}{3}$ (yielding $(5x + 1)^2 = 0$ with unique root $x = -\\frac{1}{5}$). Both values satisfy $k \\neq 1$. Combining both cases, the equation has a unique root precisely for $k \\in \\left\\{-\\frac{22}{3}, 1, 2\\right\\}$.",
+      "answer": "-\\frac{22}{3}, 1, 2",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Both answers include 1 and -\\frac{22}{3} (ignoring ordering and the omitted 'k ='), but the reference answer contains 2m whereas the student's answer contains 2. Since 2m involves a variable, parameter, or unit m and is not mathematically equivalent to the constant 2, the two answers do not match."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "First, determine the domain of the inequality: the expression under the square root must satisfy $x^2 - x \\ge 0$, which factors as $x(x - 1) \\ge 0$, giving $x \\in (-\\infty, 0] \\cup [1, +\\infty)$. Let $t = \\sqrt{x^2 - x} \\ge 0$, so $t^2 = x^2 - x$. The inequality becomes $(t^2 - 2)t \\ge 0$ with $t \\ge 0$. Since $t \\ge 0$, this holds if and only if either $t = 0$ or $t^2 - 2 \\ge 0$ (which automatically implies $t \\ge \\sqrt{2} > 0$). Case 1: $t = 0 \\iff x^2 - x = 0 \\iff x(x - 1) = 0$, giving $x = 0$ or $x = 1$; both lie in the domain and make the left-hand side equal to $0$. Case 2: $t^2 \\ge 2 \\iff x^2 - x \\ge 2 \\iff x^2 - x - 2 \\ge 0 \\iff (x + 1)(x - 2) \\ge 0$, giving $x \\in (-\\infty, -1] \\cup [2, +\\infty)$, all of which satisfy $x^2 - x \\ge 2 > 0$ and thus lie in the domain. Combining both cases, the solution set is $(-\\infty, -1] \\cup \\{0, 1\\} \\cup [2, +\\infty)$.",
+      "answer": "(-\\infty, -1] \\cup \\{0, 1\\} \\cup [2, +\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The two sets are not mathematically equivalent. The reference answer (-infinity, 1] U [2, +infinity) includes all real numbers in (-1, 0) and (0, 1), whereas the student's answer (-infinity, -1] U {0, 1} U [2, +infinity) excludes those open intervals (for example, 0.5 belongs to the reference set but not to the student's set)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "We solve the system over the real numbers. Consider the expression $(x - 1)^2 + (y - 1)^2 + (z - 1)^2$. Expanding it and using the two given equations $x + y + z = 3$ and $x^2 + y^2 + z^2 = 3$, we obtain $(x - 1)^2 + (y - 1)^2 + (z - 1)^2 = (x^2 + y^2 + z^2) - 2(x + y + z) + 3 = 3 - 2 \\cdot 3 + 3 = 0$. Since $x, y, z \\in \\mathbb{R}$, each square is nonnegative: $(x - 1)^2 \\ge 0$, $(y - 1)^2 \\ge 0$, and $(z - 1)^2 \\ge 0$. A sum of nonnegative real numbers equals zero if and only if each term equals zero. Therefore, $x - 1 = 0$, $y - 1 = 0$, and $z - 1 = 0$, which gives $x = 1$, $y = 1$, and $z = 1$. Substituting $(1, 1, 1)$ into the original system confirms $1 + 1 + 1 = 3$ and $1^2 + 1^2 + 1^2 = 3$. Hence, the unique real solution is $(x, y, z) = (1, 1, 1)$.",
+      "answer": "(x, y, z) = (1, 1, 1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the exact same values for the variables (x = 1, y = 1, z = 1), differing only in tuple notation versus individual equations."
+      }
+    }
+  ]
+}

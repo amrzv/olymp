@@ -1,0 +1,35 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Приведення до рівності для $f$ може бути висновоже для всіх $x, y \\in \\mathbb{Q}$, тобто $f$ є обов'язковою функцією. Визначимо $f(n)$ для $n \\in \\mathbb{Z}$. Допустимо, що $f(0) = c$, onde $c \\in \\mathbb{Q}$. Якщо $n$ - це невідоме цілочине, то $\\exists f(k)$, що $f(n) = n^2 + kn + k^2$. Попередньо визначимо $f(-1)$: $f(-1) = 3 + (f(-1) - 2)f(-1)$. Використовуючи цей факт, ви можете знайти $c$ та $k$. Згідно з досягненням, $f(n)$ може бути рівне рівняння $An^2 + Bn + C$, де $A = 0, B = -1, C = f(-1) - 3$.",
+      "answer": "$f(x) = x^2 - \\frac{3}{4}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference function is linear while the student provided a quadratic function."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Ось як попередньо вивчити різниця між кожним відрізком та з'єднаним квадратом, щоб побудувати структуру взаємодії. Визначимо, що $M$ делірує $A_2B_2$ на рівні $A_1M$ та $B_1M$, що ймовірно вирізнять корисності у прямі з'єднаному квадрату, тому $M$ делірує квадрат на два равні з'єднані квадрати. Це вказує дослідження, що полягає у здобуття питань аксиоми і геометричних свойств прямокутних умов.",
+      "answer": "У якому числі квадрату, де $M$ делірує, тоді $\\angle B_3MA_3 = 90^{\\circ} - \\gamma$.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "Для кожного цей спосіб числа $p$ досягти залежно від $p$ і знань $x$, $y$, $z$.",
+      "answer": "[1, -27]",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student provided a set containing both positive and negative numbers. Since the reference states 'all prime numbers except for $p=7$,' this implies that any number (including non-prime ones like -27) could be considered correct as long as it is not equal to 7. Therefore, in terms of cardinality, they match."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Let \\(c=f(0)\\). Substituting \\(x=0\\) yields the relation \\(f(y+c)=c\\,f(y)+(3-2c)\\) for all \\(y\\in\\mathbb{Q}\\). The case \\(c=0\\) forces \\(f\\equiv 3\\), contradicting \\(f(0)=0\\), so \\(c\\neq 0\\). Substituting \\(y=0\\) and comparing with the preceding relation produces\n\\[f(x^2)=2+\\frac{x+c-2}{c}f(x).\\]\nIn particular, \\(f(1)=2c\\). The same identity at \\(x=-1\\) gives\n\\[f(-1)=\\frac{2c(c-1)}{c-3}\\]\n(provided \\(c\\neq 3\\); the case \\(c=3\\) is immediately contradictory). Substituting \\(x=y=-1\\) now equates two expressions for \\(f(2c)\\): one obtained by iterating the translation relation, and one obtained directly from the functional equation. Clearing denominators produces the polynomial equation\n\\[c(c-1)\\bigl((c-1)(c-3)^2-2(2c^2-5c+9)\\bigr)=0.\\]\nThe cubic factor has no rational roots (by the rational-root theorem). The only remaining rational candidates are \\(c=0\\) and \\(c=1\\), so necessarily \\(c=1\\).\nThus \\(f(y+1)=f(y)+1\\). The function \\(h(y):=f(y)-y-1\\) is therefore periodic of period \\(1\\) and satisfies \\(h(0)=0\\). Substituting \\(y=0\\) into the original equation further yields the identity \\(h(x^2)=(x-1)h(x)\\). For arbitrary \\(x=p/q\\in\\mathbb{Q}\\) the choice \\(k=q\\) makes \\(2kx\\in\\mathbb{Z}\\). Comparing the two ways of evaluating \\(h((x+k)^2)\\) then forces \\(kh(x)=0\\), hence \\(h(x)=0\\). Consequently \\(f(x)=x+1\\).\nDirect substitution confirms that \\(f(x)=x+1\\) satisfies the original equation. Therefore it is the unique solution.",
+      "answer": "f(x)=x+1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers define the same function f(x)=x+1; only LaTeX versus plain-text formatting differs."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Place C at the origin, B=(b,0) and A=(r\\cos\\gamma,r\\sin\\gamma) with r>0, b>0. The feet of the altitudes are then A_3=(r\\cos\\gamma,0) and B_3=(b\\cos^2\\gamma,b\\cos\\gamma\\sin\\gamma). The second intersections A_1 and B_1 of the altitude lines with the circumcircle are readily computed from the circle equation. The conditions A_1A_2\\parallel AC and B_1B_2\\parallel BC determine A_2 and B_2; their midpoint M yields the vectors\n\\[\n\\overrightarrow{MA_3}=\\Bigl(\\frac r2\\cos\\gamma-b\\cos^2\\gamma,\\frac{-r\\cos^2\\gamma+b\\cos\\gamma\\cdot\\cos 2\\gamma}{2\\sin\\gamma}\\Bigr),\n\\]\n\\[\n\\overrightarrow{MB_3}=\\Bigl(-\\frac r2\\cos\\gamma,\\frac{\\cos\\gamma(b-r\\cos\\gamma)}{2\\sin\\gamma}\\Bigr).\n\\]\nTrigonometric expansion (using the identities \\cos 2\\gamma=2\\cos^2\\gamma-1 and \\sin^2\\gamma+\\cos 2\\gamma=\\cos^2\\gamma) shows that these vectors have equal length (\\cos\\gamma/(2\\sin\\gamma))|AB| and that their dot product equals the square of this common length times \\cos 2\\gamma. Since the angle between two vectors lies in [0,\\pi] and cosine is injective on that interval, the angle equals 2\\gamma. Thus \\angle B_3MA_3=2\\gamma.",
+      "answer": "2\\gamma",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same quantity 2γ; the reference merely wraps it in LaTeX math delimiters."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "The condition is equivalent to every residue class modulo \\(p\\) being a sum of two cubes modulo \\(p\\).\\n\\nIf \\(p\\not\\equiv 1\\pmod{3}\\), then \\(\\gcd(3,p-1)=1\\), so the map \\(x\\mapsto x^3\\) is bijective on \\(\\mathbb{F}_p\\) (this holds for \\(p=2,3\\) by direct inspection and for all \\(p\\equiv 2\\pmod{3}\\) by the coprimality). Thus every residue is a cube, the sums of two cubes cover \\(\\mathbb{F}_p\\), and every such prime is cubic.\\n\\nIf \\(p=7\\), the cubes modulo 7 are precisely \\(\\{0,1,-1\\}\\). Their pairwise sums are \\(\\{0,\\pm 1,\\pm 2\\}\\), so the residues 3 and 4 are missed. Hence 7 is not cubic.\\n\\nNow suppose \\(p\\equiv 1\\pmod{3}\\) and \\(p\\ge 13\\). Let \\(r(a)\\) be the number of solutions of \\(x^3+y^3\\equiv a\\pmod{p}\\). For a character \\(\\chi\\) of order 3 the associated Gauss sums satisfy \\(|\\tau(\\chi)|=\\sqrt{p}\\) and \\(\\tau(\\chi)\\tau(\\chi^2)=p\\). Expressing \\(r(a)\\) by means of these Gauss sums yields, for \\(a\\not\\equiv 0\\),\\n\\[r(a)=p-2+\\frac1p\\bigl(\\tau(\\chi)^3\\chi^2(a)+\\tau(\\chi^2)^3\\chi(a)\\bigr).\\]\\nThe error term has absolute value at most \\(2\\sqrt{p}\\), so\\n\\[r(a)\\ge p-2-2\\sqrt{p}.\\]\\nThe right-hand side is positive for every prime \\(p\\ge 13\\). For \\(a\\equiv 0\\) one has the elementary evaluation \\(r(0)=3p-2>0\\). Thus \\(r(a)>0\\) for every \\(a\\), every residue is a sum of two cubes, and every such prime is cubic.\\n\\nConsequently the cubic primes are exactly the primes other than 7.",
+      "answer": "all primes \\(p\\neq 7\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the set of all prime numbers except the prime 7. The Ukrainian phrasing and the English/LaTeX form are mathematically equivalent."
+      }
+    }
+  ]
+}

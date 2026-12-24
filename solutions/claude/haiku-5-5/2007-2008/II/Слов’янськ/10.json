@@ -1,0 +1,35 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "Case 1: k = 1. The equation becomes 5x + 8 = 0, which is linear and has exactly one root x = -8/5. So k = 1 works.\\n\\nCase 2: k \\neq 1. The equation is quadratic, so it has exactly one root when its discriminant is zero: D = (k+4)^2 - 4(k-1)(k+7) = -3k^2 - 16k + 44 = 0, i.e. 3k^2 + 16k - 44 = 0. The discriminant of this equation is 256 + 528 = 784 = 28^2, so k = (-16 \\pm 28)/6, giving k = 2 or k = -22/3.\\n\\nCheck: for k = 2 the equation is x^2 + 6x + 9 = (x+3)^2 = 0, with root x = -3. For k = -22/3 the equation is -\\frac{25}{3}x^2 - \\frac{10}{3}x - \\frac{1}{3} = 0, equivalent to (5x+1)^2 = 0, with root x = -1/5.\\n\\nTherefore the equation has a unique root exactly for k = -22/3, k = 1, and k = 2.",
+      "answer": "k \\in \\left\\{-\\frac{22}{3},\\ 1,\\ 2\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's set {-22/3, 1, 2} matches the reference's values 1 and -22/3, but the reference lists '2m' where the student has 2. Taken literally, '2m' is not the number 2 unless m = 1, so the sets differ. The reference may contain a typo for '2', which would make them equivalent, but as written the answers do not agree."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "Domain: the square root requires x^2 - x >= 0, i.e. x(x-1) >= 0, so x <= 0 or x >= 1. Factor x^2 - x - 2 = (x-2)(x+1). Case 1: x^2 - x = 0, i.e. x = 0 or x = 1. Then the product is 0, so both values satisfy the inequality. Case 2: x^2 - x > 0, i.e. x < 0 or x > 1. Then sqrt(x^2 - x) > 0, so we need (x-2)(x+1) >= 0, which gives x <= -1 or x >= 2. Intersect with x < 0: x <= -1. Intersect with x > 1: x >= 2. Combining both cases: the solution set is (-infinity, -1] together with {0}, {1}, and [2, infinity). Check: x = -1 and x = 2 give x^2 - x - 2 = 0, so the product is 0; for x in (-1, 0) and (1, 2) the first factor is negative while the square root is positive, so the inequality fails.",
+      "answer": "x \\in (-\\infty, -1] \\cup \\{0\\} \\cup \\{1\\} \\cup [2, +\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the set (-∞, 1] ∪ [2, +∞), while the student's answer is (-∞, -1] ∪ {0} ∪ {1} ∪ [2, +∞). These differ: the reference includes the whole interval (-1, 1), whereas the student's set omits most of it (e.g., x = -0.5 is in the reference but not the student's set). The student's set is not equal to the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "Rewrite the second equation using the first. Since x+y+z=3, we have (x-1)+(y-1)+(z-1)=0. Expanding the sum of squares of these shifted variables gives (x-1)^2+(y-1)^2+(z-1)^2 = (x^2+y^2+z^2) - 2(x+y+z) + 3 = 3 - 6 + 3 = 0. Over the real numbers, a sum of squares equals zero only if each term is zero, so x-1=0, y-1=0, z-1=0. Hence x=y=z=1. Check: 1+1+1=3 and 1+1+1=3, so the system holds. This is the only real solution. (Over the complex numbers the same identity would require (x-1)^2+(y-1)^2+(z-1)^2=0 with the constraint, which admits further complex solutions; the standard reading of the problem is over the reals.)",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same unique solution x=1, y=1, z=1; the student's ordered-triple notation is just a different format for the same values."
+      }
+    }
+  ]
+}

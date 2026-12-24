@@ -1,0 +1,45 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "[\"\\tan\\frac{x}{2}\\colon \\operatorname{PI}n 2, dE k a k o n\"]",
+      "answer": "[\\\\tan\\\\frac{x}{2}+\\\\dots+\\\\tan\\\\frac{x}{2]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is an expression involving the sum of two tangent terms, while the reference answer includes specific values for x. The expressions cannot be directly compared as they do not represent the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "$5 < x \neq 1$",
+      "answer": "$\boxed{x > 5}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer specifies a lower bound greater than 5, while the reference answer is the exact value -5. The answers do not represent the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "\\boxed{-\\sqrt{3}}",
+      "answer": "\\frac{y}{x}|_{min} = \\frac{-1-\\sqrt{3}}{1}\\times i = -i(1+\\sqrt{3}) \\,",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer involves complex numbers and presents a minimum value in terms of y/x. However, the reference answer is a real number (-2.4), indicating that they are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "[\text {У трикуті }\triangle ABE \text {mee рi } h_A = AE = 2R_A; \text{ paл iこ }\triangle DCE = h_D = EC = 2R_D\"]",
+      "answer": "BC $= 1$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer differs from the reference answer in terms of value. While both answers pertain to the same variable BC, the numerical values are 3 and 1 respectively, which are not mathematically equivalent."
+      }
+    }
+  ]
+}

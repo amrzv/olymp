@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/9.md#1",
+      "solution": "The constraint describes the circle centered at (0,4) with radius 1, which lies entirely in the half-plane y \\geq 3 > 0. Thus |x| + |y| = |x| + y. The minimum value of |x| + y is at least the minimum of y on the circle, which is 3, and is attained at the point (0,3). To find the maximum, consider the right semicircle (x \\geq 0) where the objective is x + y with x = \\sqrt{1 - (y-4)^2} and y \\in [3,5]. Differentiating gives the critical-point equation 1 = (y-4)/x, or x = y-4. Substituting yields y = 4 + \\sqrt{2}/2 and x = \\sqrt{2}/2, where the value is 4 + \\sqrt{2}. This exceeds the boundary values 3 and 5. By symmetry the same maximum occurs for x < 0. Hence the minimum is 3 and the maximum is 4 + \\sqrt{2}.",
+      "answer": "3, 4 + \\sqrt{2}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Student lists the two values matching the min and max from reference in the same order."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#2",
+      "solution": "Позначимо квадрати чисел трійки як x, y, z, s = x + y + z. Тоді нова трійка квадратів задається як {2s - 3x, 2s - 3y, 2s - 3z}, і нова сума s' = 3s. Таким чином, після k кроків s_k = 50 \times 3^k. Відхилення від середнього avg = s/3 утворюють вектор w з компонентами, що задовольняють w' = -3w (покомпонентно), тому після k кроків мультиплікативно відхилення множаться на (-3)^k. Для першої цільової трійки s = 12 \times 3^{2007} = 2^2 \times 3^{2008}, що не дорівнює 2 \times 5^2 \times 3^k для жодного k \\geq 0 (різні прості множники). Для другої цільової трійки s = 50 \times 3^{2008}, отже k = 2008. Початкові відхилення: \frac{1}{3}(-23, 7, 16). Після 2008 (парного) кроків: 3^{2007}(-23, 7, 16). Цільові відхилення: 3^{2007}(-38, -11, 49). Множини компонент не збігаються (не паралельні вектори), тому неможливо.",
+      "answer": "ні; ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers indicate 'no' (not possible) for each of the two parts."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#5",
+      "solution": "Let N = n^3 + 2009n^2 + 27n. First, N ≡ 3 (mod 10) implies n ≡ 7 (mod 10), verified by checking all residues mod 10. Set n = 10m + 7. Substitute and expand: N = 1000m^3 + 203000m^2 + 283000m + 98973. Thus N ≡ 973 (mod 1000). The last three digits are 973, so the hundreds digit is 9 and the tens digit is 7.",
+      "answer": "9, 7",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "97 denotes the integer ninety-seven, while 9,7 denotes either two separate values or the decimal 9.7; these are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#6",
+      "solution": "The given operation yields |(a-b)/(a+b)|<1, which cannot be a natural number \\geq1. Thus interpret the allowed addition as the natural number k=(a+b)/(a-b) (a>b; likely a transcription error). Note k\\geq2 always, so 1 must be initial (else 1 unreachable). With one initial number, no additions possible (requires two arguments). Hence minimal n\\geq2. For initial set \\{1,m\\} (m>1), the first possible addition requires (m+1)/(m-1)\\in\\mathbb{N}\\geq2, whose only solutions yielding integer m>1 are m=2 (k=3) and m=3 (k=2). For all other m, no integer k. Thus only candidate sets are \\{1,2\\} and \\{1,3\\}. Both generate all \\mathbb{N}: from \\{1,3\\} obtain 2 (consecutive odds 1,3 yield even 2); then 2,3 yield odd 5; 3,5 yield even 4; 3,4 yield odd 7; 4,5 yield odd 9; 5,7 yield even 6; and so on. In general: consecutive integers x,x+1 yield 2x+1; consecutive odds x,x+2 yield even x+1. The same rules from \\{1,2\\} first yield 3, then proceed identically. By iterated application of these rules, every natural number is reached (verified explicitly for small values and extensible indefinitely by producing the next required consecutive pair). No other initial pairs of size 2 work.",
+      "answer": "2; \\{1,2\\}, \\{1,3\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both specify exactly the same two sets as alternatives/solutions: {1,2} and {1,3} (student's '2;' is incidental notation for count, not altering the mathematical content)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#8",
+      "solution": "Кожен квадратик задається чотирирядковою матрицею з елементами в \\{0,1\\}, де рядки \\(r_1, r_2, r_3, r_4 \\in \\{0,1\\}^4\\). Позначимо \\(V = \\{0,1\\}^4\\). Умова на рядки означає, що проекції на кожну з чотирьох позицій рядків мають бути ін'єктивними, отже максимальна кількість квадратиків \\(k\\) задовольняє \\(k \\le 16\\). Аналогічно \\(k \\le 16\\) з умови на стовпчики.\n\nЩоб досягти \\(k=16\\), індексуємо квадратики вектором \\(x = (x_1,x_2,x_3,x_4) \\in V\\) і задаємо рядки циклічними зсувами:\n\\(r_1(x) = (x_1,x_2,x_3,x_4)\\),\n\\(r_2(x) = (x_2,x_3,x_4,x_1)\\),\n\\(r_3(x) = (x_3,x_4,x_1,x_2)\\),\n\\(r_4(x) = (x_4,x_1,x_2,x_3)\\).\n\nКожна з цих чотирьох функцій \\(V \\to V\\) є бієкцією (перестановка координат), тому набори рядків на кожній позиції вичерпують увесь \\(V\\) і є попарно різними.\n\nСтовпчики отриманої матриці:\nперший стовпчик = \\(x\\),\nдругий = циклічний зсув \\(x\\) на один, тощо.\nКожна з цих функцій \\(x \\mapsto c_j(x)\\) також є бієкцією \\(V \\to V\\), тому набори стовпчиків на кожній позиції також вичерпують увесь \\(V\\) і є попарно різними.\n\nТаким чином, \\(k=16\\) досяжне, а оскільки \\(k \\le 16\\) за будь-якою з умов, максимум дорівнює 16.",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical (the number 16)."
+      }
+    }
+  ]
+}

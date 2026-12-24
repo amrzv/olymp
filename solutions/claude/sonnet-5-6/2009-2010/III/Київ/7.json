@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.2",
+      "solution": "Let $S(m)$ denote the sum of the digits of $m$.\n\n**1. $n=999$ works.** The numbers in the list are $899,\\dots,1099$, and $S(999)=27$. Every other three-digit number has digit sum at most $26$. Every number from $1000$ to $1099$ has digit sum at most $1+0+9+9=19$. So $999$ has the largest digit sum.\n\n**2. No $n$ with $100<n<999$ works.** Write $n=100a+r$, where $1\\le a\\le 9$ and $0\\le r\\le 99$.\n\n• If $r\\ne 99$, take $m=100a+99$. Since $0<m-n=99-r\\le 99$, the number $m$ is in the list. Among the numbers $0,\\dots,99$ only $99$ has digit sum $18$, so $S(r)<18$. Hence $S(m)=a+18>a+S(r)=S(n)$.\n\n• If $r=99$, then $a\\le 8$, because $n<999$. The number $n+100=100(a+1)+99$ is a three-digit number in the list, and $S(n+100)=(a+1)+18>a+18=S(n)$.\n\nIn both cases some number in the list has a strictly larger digit sum than $n$. Therefore the smallest such number is $n=999$.",
+      "answer": "$n=999$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer n=999 gives the same value, 999, as the reference answer; labeling it with the variable n does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.3",
+      "solution": "Нехай $ABCD$ — прямокутник, $AB=CD=2010$, $BC=AD=10$. Вважаємо, що частини можна повертати й перевертати (заборонено лише накладати їх одна на одну). Перевертання потрібне у випадках 1 і 2.\n\n1) Розріжемо прямокутник по діагоналі $AC$. Отримаємо два рівні прямокутні трикутники з катетами $2010$ і $10$. Сумістимо їхні катети довжини $10$ так, щоб катети довжини $2010$ утворили один відрізок. Дістанемо рівнобедрений трикутник зі сторонами $\\sqrt{2010^2+10^2},\\ \\sqrt{2010^2+10^2},\\ 4020$.\n\n2) Ті самі частини, прикладені одна до одної катетами довжини $2010$, дають рівнобедрений трикутник зі сторонами $\\sqrt{2010^2+10^2},\\ \\sqrt{2010^2+10^2},\\ 20$.\n\n3) Нехай $M$ — середина $CD$. Розріжемо прямокутник по $AM$ і повернемо трикутник $ADM$ на $180^\\circ$ навколо точки $M$. Тоді $D$ перейде в $C$, а $A$ — у точку $A_1$ на продовженні $BC$ за точку $C$, причому $CA_1=10$. Оскільки $M$ — середина $AA_1$, утворюється прямокутний трикутник $ABA_1$ з катетами $2010$ і $20$.\n\n4) Нехай $N$ — середина $BC$. Розріжемо прямокутник по $AN$ і повернемо трикутник $ABN$ на $180^\\circ$ навколо точки $N$. Тоді $B$ перейде в $C$, а $A$ — у точку $A_2$ на продовженні $DC$ за точку $C$, причому $CA_2=2010$. Оскільки $N$ — середина $AA_2$, утворюється прямокутний трикутник $ADA_2$ з катетами $10$ і $4020$.\n\nНайбільші сторони цих чотирьох трикутників дорівнюють відповідно $4020,\\ \\sqrt{2010^2+10^2},\\ \\sqrt{2010^2+20^2},\\ \\sqrt{4020^2+10^2}$. Це чотири різні числа, тому трикутники попарно різні.\n\nОтже, дівчатка могли отримати чотири попарно різні трикутники.",
+      "answer": "Так, могли.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say \"Yes, it was possible\". The reference also points to examples in a figure as supporting justification, but the final answer itself is the same."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.4",
+      "solution": "**Оцінка.** Кожна фігурка складається з 5 клітинок, а квадрат має 64 клітинки. Для 13 фігурок потрібно було б $13\\cdot 5=65>64$ клітинки. Отже, фігурок не більше ніж 12.\n\n**Приклад для 12 фігурок.** Однакові літери утворюють одну фігурку, крапки позначають вільні клітинки.\n\n$$\\begin{array}{|c|c|c|c|c|c|c|c|}\\hline A&A&A&A&B&B&B&B\\\\\\hline A&\\cdot&\\cdot&C&B&\\cdot&\\cdot&D\\\\\\hline C&C&C&C&D&D&D&D\\\\\\hline E&E&G&G&I&I&K&K\\\\\\hline F&E&H&G&J&I&L&K\\\\\\hline F&E&H&G&J&I&L&K\\\\\\hline F&E&H&G&J&I&L&K\\\\\\hline F&F&H&H&J&J&L&L\\\\\\hline\\end{array}$$\n\nУ верхньому прямокутнику $3\\times 8$ розміщено фігурки $A, B, C, D$. Нижній прямокутник $5\\times 8$ розрізано на чотири прямокутники $5\\times 2$, кожен з яких складається з двох фігурок: $E$ і $F$, $G$ і $H$, $I$ і $J$, $K$ і $L$.\n\nУсі фігурки в прикладі отримано з даної лише поворотами, тобто перевертати їх не потрібно.\n\nОтже, найбільша кількість фігурок дорівнює **12**.",
+      "answer": "$12$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is \"12 figurines\" and the student's answer is 12. The numerical value is the same, and omitting the unit word does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.1",
+      "solution": "Let $n$ be the number of schools, so there are $3n$ participants.\n\nAndriy has the same number of participants, say $m$, in front of him and behind him. So $3n=2m+1$, Andriy's number is $m+1$, and $3n$ is odd.\n\nBohdan (No. 19) stands behind Andriy, so $m+1<19$. Hence $m\\le 17$ and $3n=2m+1\\le 35$.\n\nOlesya has No. 28, so there are at least 28 participants: $3n\\ge 28$.\n\nTherefore $28\\le 3n\\le 35$. The multiples of 3 in this range are 30 and 33, and only 33 is odd. So $3n=33$ and $n=11$.\n\nCheck: with 33 participants, Andriy is No. 17, with 16 participants in front of him and 16 behind. Bohdan (No. 19) and Olesya (No. 28) both stand behind him, so all the conditions hold.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 11."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.2",
+      "solution": "**Побудова.** Нехай квадрат має вершини $A(0,0)$, $B(5,0)$, $C(5,5)$, $D(0,5)$. Позначимо точки $K\\left(\\tfrac{16}{5},\\tfrac{12}{5}\\right)$, $L\\left(\\tfrac{13}{5},\\tfrac{16}{5}\\right)$, $M\\left(\\tfrac{9}{5},\\tfrac{13}{5}\\right)$, $N\\left(\\tfrac{12}{5},\\tfrac{9}{5}\\right)$ і проведемо відрізки $AK$, $BL$, $CM$, $DN$ та $KM$.\n\nТоді $ABK$, $BCL$, $CDM$, $DAN$ є рівними прямокутними трикутниками з катетами $3$ і $4$: $AK=BL=CM=DN=4$, $AN=BK=CL=DM=3$. (Це відомий рисунок із доведення теореми Піфагора.) При цьому точка $N$ лежить на $AK$, $K$ на $BL$, $L$ на $CM$, $M$ на $DN$. У центрі залишається квадрат $KLMN$ зі стороною $1$, який діагональ $KM$ ділить на трикутники $KLM$ і $KMN$.\n\n**Перевірка** (у дужках вказано спільний відрізок):\n\n- $ABK$: сусіди $BCL$ ($BK$), $DAN$ ($AN$), $KMN$ ($NK$);\n- $BCL$: сусіди $ABK$ ($BK$), $CDM$ ($CL$), $KLM$ ($KL$);\n- $CDM$: сусіди $BCL$ ($CL$), $DAN$ ($DM$), $KLM$ ($LM$);\n- $DAN$: сусіди $CDM$ ($DM$), $ABK$ ($AN$), $KMN$ ($MN$);\n- $KLM$: сусіди $BCL$ ($KL$), $CDM$ ($LM$), $KMN$ ($KM$);\n- $KMN$: сусіди $KLM$ ($KM$), $DAN$ ($MN$), $ABK$ ($NK$).\n\nУсі інші пари трикутників або не мають спільних точок, або мають лише одну спільну точку. Отже, кожен із шести трикутників має рівно три сусідні трикутники.\n\nДля квадрата іншого розміру достатньо пропорційно збільшити або зменшити цей рисунок.",
+      "answer": "Квадрат зі стороною $5$ розрізається на $6$ трикутників: чотири рівні прямокутні трикутники з катетами $3$ і $4$ (їхні гіпотенузи є сторонами квадрата), розташовані «млинком», та дві половини центрального квадрата $1\\times1$, розрізаного по діагоналі.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says many valid partitions exist and shows only one in a figure that is not available here, so a different construction can be acceptable. The student's construction is geometrically consistent: four 3-4-5 right triangles in a pinwheel leave a central 1×1 square in a 5×5 square, and its diagonal splits it into two triangles, giving 6 in total. This verdict is provisional, because neither the problem's conditions nor the figure is given, so it cannot be checked that the partition meets every requirement."
+      }
+    }
+  ]
+}

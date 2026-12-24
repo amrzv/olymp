@@ -1,0 +1,25 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#1",
+      "solution": "Нехай сестрі зараз $x$ років.\n\nРік тому їй було $x-1$ років, а брат був удвічі старший, тобто мав $2(x-1)$ років. Отже, зараз братові $2(x-1)+1=2x-1$ років.\n\nЧерез п'ять років братові буде $2x+4$ роки, а сестрі $x+5$ років. За умовою\n\n$$\\frac{2x+4}{x+5}=\\frac{8}{7}.$$\n\nОскільки $x+5>0$, маємо:\n\n$$7(2x+4)=8(x+5),$$\n\n$$14x+28=8x+40,$$\n\n$$6x=12,$$\n\n$$x=2.$$\n\nОтже, сестрі зараз 2 роки, а братові $2\\cdot 2-1=3$ роки.\n\nПеревірка: рік тому братові було 2 роки, а сестрі 1 рік, тобто брат був удвічі старший. Через п'ять років їм буде 8 і 7 років, тобто їхні вікові дані відносяться як $8:7$.",
+      "answer": "Брату 3 роки, сестрі 2 роки.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the brother is 3 years old and the sister is 2 years old; they differ only in punctuation (the dash)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#4",
+      "solution": "The number is formed by writing the positive integers one after another, so we count how many places each group of numbers occupies.\n\n- The one-digit numbers $1,\\dots,9$ occupy $9$ places.\n- The two-digit numbers $10,\\dots,99$ occupy $90\\cdot 2=180$ places, ending at place $189$.\n- The three-digit numbers $100,\\dots,999$ occupy $900\\cdot 3=2700$ places, ending at place $2889$.\n\nSince $189<2009\\le 2889$, the required digit belongs to a three-digit number. Its position within the three-digit block is\n\n$$2009-189=1820=3\\cdot 606+2.$$\n\nSo the first $606$ three-digit numbers, from $100$ to $705$, are written completely and end at place $189+1818=2007$. The next number is $706$. Its digit $7$ is at place $2008$, and its digit $0$ is at place $2009$.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states that the required digit is 0, with the parenthetical only illustrating where the sequence is cut (after \"70\" within 706). The student's answer is 0, which is the same."
+      }
+    }
+  ]
+}

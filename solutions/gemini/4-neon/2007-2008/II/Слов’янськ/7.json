@@ -1,0 +1,55 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "Позначимо початкову ціну батона як $P_0 = 1.5$ грн. Після першого підвищення на $5\\%$ ціна стала $P_1 = 1.5 \\cdot (1 + 0.05) = 1.5 \\cdot 1.05 = 1.575$ грн. Після другого підвищення на $6\\%$ ціна стала $P_2 = 1.575 \\cdot (1 + 0.06) = 1.575 \\cdot 1.06 = 1.6695$ грн. Після зниження відразу на $11\\%$ остаточна ціна становить $P_3 = 1.6695 \\cdot (1 - 0.11) = 1.6695 \\cdot 0.89 = 1.485855$ грн. (Загальний множник зміни ціни дорівнює $1.05 \\cdot 1.06 \\cdot 0.89 = 0.99057 < 1$.) Оскільки $1.485855 < 1.5$, ціна батона змінилася: вона зменшилася на $1.5 - 1.485855 = 0.014145$ грн (або на $0.943\\%$). Навіть з урахуванням округлення до копійок — як у кінцевому результаті, так і на кожному кроці ($1.50$, $1.58$, $1.67$, $1.49$ грн) — нова ціна становить $1.49$ грн, що також менше за початкову ціну $1.50$ грн.",
+      "answer": "Так, зменшилася на 0.014145 грн",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers convey the same qualitative conclusion: that the quantity changed ('Змінилася' corresponds to 'Так' as an affirmative response to whether it changed) and decreased ('зменшилася'). The student's answer merely includes an additional positive quantitative detail ('на 0.014145 грн'), which is consistent with the purely qualitative reference answer."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "Any natural number that leaves a remainder of $3$ when divided by $8$ can be written in the form $n = 8k + 3$ for some integer $k$. Since $n$ must be a three-digit natural number, we require $100 \\le 8k + 3 \\le 999$. Subtracting $3$ gives $97 \\le 8k \\le 996$, and dividing by $8$ yields $12.125 \\le k \\le 124.5$. Because $k$ is an integer, the possible values of $k$ satisfy $13 \\le k \\le 124$. The smallest such three-digit number is $8 \\cdot 13 + 3 = 107$ and the largest is $8 \\cdot 124 + 3 = 995$. The total number of valid integers $k$ is $124 - 13 + 1 = 112$.",
+      "answer": "112",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the exact same integer, 112."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Нехай $A$, $N$ і $F$ — множини учнів, які вивчають відповідно англійську, німецьку та французьку мови. За умовою загальна кількість учнів дорівнює $100$, $|A| = 28$, $|N| = 30$, $|F| = 42$, $|A \\cap N| = 8$, $|F \\cap A| = 10$, $|N \\cap F| = 5$ та $|A \\cap N \\cap F| = 3$. Знайдемо кількість учнів, які вивчають рівно дві мови: лише англійську та німецьку вивчають $|A \\cap N| - |A \\cap N \\cap F| = 8 - 3 = 5$ учнів; лише французьку та англійську — $|F \\cap A| - |A \\cap N \\cap F| = 10 - 3 = 7$ учнів; лише німецьку та французьку — $|N \\cap F| - |A \\cap N \\cap F| = 5 - 3 = 2$ учні. Тепер знайдемо кількість учнів, які вивчають лише одну мову: лише англійську вивчають $28 - 5 - 7 - 3 = 13$ учнів (еквівалентно, $|A| - |A \\cap N| - |F \\cap A| + |A \\cap N \\cap F| = 28 - 8 - 10 + 3 = 13$); лише французьку вивчають $42 - 7 - 2 - 3 = 30$ учнів ($|F| - |F \\cap A| - |N \\cap F| + |A \\cap N \\cap F| = 42 - 10 - 5 + 3 = 30$); лише німецьку вивчають $30 - 5 - 2 - 3 = 20$ учнів ($|N| - |A \\cap N| - |N \\cap F| + |A \\cap N \\cap F| = 30 - 8 - 5 + 3 = 20$). За формулою включень і виключень кількість учнів, які вивчають хоча б одну мову, становить $|A \\cup N \\cup F| = |A| + |N| + |F| - |A \\cap N| - |F \\cap A| - |N \\cap F| + |A \\cap N \\cap F| = 28 + 30 + 42 - 8 - 10 - 5 + 3 = 80$ (перевірка за неперетинними частинами: $13 + 30 + 20 + 5 + 7 + 2 + 3 = 80$). Отже, жодної мови не вивчають $100 - 80 = 20$ учнів.",
+      "answer": "Лише англійську: 13 учнів; лише французьку: 30 учнів; лише німецьку: 20 учнів; жодної мови: 20 учнів.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the exact same counts for all four categories: 13 students studying only English, 20 only German, 30 only French, and 20 studying none of the languages. The differences are solely in formatting and the order in which the categories are listed."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "Let $x$ be the number of problems solved correctly, $y$ be the number of problems solved incorrectly, and $z$ be the number of problems not attempted. Then $x, y, z$ are non-negative integers such that $x + y + z = 20$, so the number of attempted problems $x + y$ satisfies $x + y \\le 20$. From the total score, we have $8x - 5y = 13$. Reducing modulo $5$ gives $3x \\equiv 3 \\pmod{5}$, hence $x \\equiv 1 \\pmod{5}$, so $x = 5k + 1$ for some integer $k$. Substituting into $8x - 5y = 13$ gives $40k + 8 - 5y = 13$, which simplifies to $y = 8k - 1$. Since $x \\ge 0$ and $y \\ge 0$, we need $5k + 1 \\ge 0$ and $8k - 1 \\ge 0$, so $k \\ge 1$. Then $x + y = (5k + 1) + (8k - 1) = 13k$. From $x + y \\le 20$, we get $13k \\le 20$, whose only integer solution with $k \\ge 1$ is $k = 1$. This gives $x = 6$, $y = 7$, and $z = 20 - 13 = 7$, which indeed yields $8 \\cdot 6 - 5 \\cdot 7 = 48 - 35 = 13$ points. Therefore, the student attempted $x + y = 13$ problems.",
+      "answer": "13",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states three specific mathematical values: the student attempted 13 problems, solved 6 correctly, and solved 7 incorrectly. The student's answer gives only the single number 13, omitting the breakdown into 6 correct and 7 incorrect solutions. Judging purely on the answers themselves, they are not mathematically equivalent because 13 alone does not convey the omitted values."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "Rewrite the equation $ax = a + x + 1$ as $ax - x = a + 1$, or $(a - 1)x = a + 1$. We are looking for natural numbers $a \\in \\{1, 2, 3, \\dots\\}$ for which the equation has an even integer root $x$. If $a = 1$, the equation becomes $0 \\cdot x = 2$, which has no solution. (Note that even if $0$ were included, $a = 0$ yields $x = -1$, which is odd.) For $a \\ge 2$, we have $a - 1 \\neq 0$, so the unique root is $x = \\frac{a + 1}{a - 1} = \\frac{(a - 1) + 2}{a - 1} = 1 + \\frac{2}{a - 1}$. For $x$ to be an even integer, it must in particular be an integer, so $a - 1$ must be a positive divisor of $2$. Thus, either $a - 1 = 1$ or $a - 1 = 2$. If $a - 1 = 1$, then $a = 2$ and $x = 1 + \\frac{2}{1} = 3$, which is odd. If $a - 1 = 2$, then $a = 3$ and $x = 1 + \\frac{2}{2} = 2$, which is even (checking in the original equation gives $3x = 3 + x + 1$, so $x = 2$). Therefore, $a = 3$ is the only natural value of $a$ for which the equation has an even root.",
+      "answer": "a = 3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a = 3. The only difference is the use of LaTeX math delimiters in the reference answer, which is purely formatting."
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/10.md#1",
+      "solution": "Позначимо множники через \\(P\\) і \\(Q\\). Їхні дискримінанти однакові: \\(\\Delta=4(7a+4)\\), а старший коефіцієнт добутку дорівнює \\(a(4a+1)\\). Якщо цей коефіцієнт від’ємний, добуток набуває від’ємних значень при достатньо великих \\(|x|\\). При \\(a=0\\) добуток \\((4x+1)(x^2+4x)\\) від’ємний для достатньо великих від’ємних \\(x\\), а при \\(a=-\\frac14\\) добуток \\((-\\frac14x^2+3x)(3x-\\frac14)\\) від’ємний для достатньо великих додатних \\(x\\). Тож залишаються лише \\(a< -\\frac14\\) або \\(a>0\\).\n\nЯкщо \\(a\\le-\\frac47\\), то обидва старші коефіцієнти від’ємні й \\(\\Delta\\le0\\), отже \\(P,Q\\le0\\) для всіх \\(x\\). Тому їхній добуток невід’ємний.\n\nДля решти допустимих значень, тобто \\(-\\frac47<a< -\\frac14\\) або \\(a>0\\), маємо \\(\\Delta>0\\). Кожен множник має два різні корені, а старші коефіцієнти мають однаковий знак. Добуток невід’ємний для всіх \\(x\\) лише тоді, коли інтервали між коренями множників збігаються, тобто їхні пари коренів однакові. Прирівнявши суми коренів, одержуємо\n\\[\n-\\frac{4(a+1)}a=-\\frac{4(a+1)}{4a+1},\n\\]\nзвідки \\(a=-\\frac13\\). За цього значення \\(P=Q\\), тож добуток є квадратом і невід’ємний.",
+      "answer": "\\(a\\in(-\\infty,-\\frac47]\\cup\\{-\\frac13\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same set: all a ≤ -4/7, together with the isolated value a = -1/3."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#2",
+      "solution": "Позначимо \\(b=AC\\), \\(c=AB\\), \\(\\alpha=\\angle A\\). В координатах з віссю \\(AC\\) маємо \\(A=(0,0)\\), \\(C=(b,0)\\), а \\(P=(c\\cos\\alpha,p)\\), бо \\(P\\) лежить на висоті з \\(B\\). З умови \\(\\angle APC=90^\\circ\\) випливає \\(|P|^2=P\\cdot C\\), звідки \\(AP^2=bc\\cos\\alpha\\) і \\(PC^2=b^2-bc\\cos\\alpha\\). Аналогічно, у координатах з віссю \\(AB\\), маємо \\(AQ^2=bc\\cos\\alpha\\) та \\(QB^2=c^2-bc\\cos\\alpha\\). Для прямокутного трикутника з катетами \\(u,v\\) і гіпотенузою \\(h\\) радіус вписаного кола дорівнює \\((u+v-h)/2\\). Тому, поклавши \\(k=bc\\cos\\alpha>0\\), дістаємо \\(2r_{APC}=\\sqrt{k}+\\sqrt{b^2-k}-b\\) і \\(2r_{AQB}=\\sqrt{k}+\\sqrt{c^2-k}-c\\). Гострокутність дає \\(b,c>\\sqrt{k}\\). Отже, рівність радіусів означає \\(f(b)=f(c)\\), де \\(f(x)=\\sqrt{x^2-k}-x\\). На \\(x>\\sqrt{k}\\) маємо \\(f'(x)=x/\\sqrt{x^2-k}-1>0\\), тобто \\(f\\) строго зростає. Звідси \\(b=c\\), а значить, \\(AB=AC\\).",
+      "answer": "Так, \\(AB=AC\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference says only that triangle ABC is isosceles, without specifying which sides are equal. The student specifically asserts AB = AC, which is a narrower claim and is not equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#3",
+      "solution": "",
+      "answer": "Перший гравець виграє, якщо \\(n\\) непарне; другий — якщо \\(n\\) парне.",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference says the first player wins without qualification, while the student's answer makes the winner depend on whether n is odd or even."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#4",
+      "solution": "Let the domain be either \\(\\mathbb Z\\) or \\(\\mathbb Q\\), and denote the equation by \\(P(x,y)\\). Put \\(a=f(0)\\) and \\(d=f(-1)\\). From \\(P(x,0)\\),\n\\[\nf(x)+d=(a+1)(f(x)+1).\n\\]\nIf \\(a\\ne0\\), this forces \\(f\\) to be constant, say \\(f\\equiv c\\). The equation would then give \\(2c=(c+1)^2\\), or \\(c^2+1=0\\), impossible over \\(\\mathbb R\\). Thus \\(a=0\\), and the same identity gives \\(d=1\\).\n\nUsing \\(P(-1,-1)\\) and \\(P(1,-1)\\), respectively, gives \\(f(-2)=4\\) and \\(f(1)=1\\). Now \\(P(x,1)\\) and \\(P(x,-1)\\) yield\n\\[\nf(x+1)+f(x-1)=2f(x)+2,\n\\qquad f(x-1)+f(-x-1)=2f(x)+2.\n\\]\nHence \\(f(-x)=f(x)\\). The recurrence and \\(f(0)=0, f(1)=1\\) imply \\(f(n)=n^2\\) for every integer \\(n\\). This proves uniqueness when the domain is \\(\\mathbb Z\\).\n\nSuppose now the domain is \\(\\mathbb Q\\). For every \\(x\\in\\mathbb Q\\) and integer \\(n\\), the recurrence implies\n\\[\nf(x+n)+f(x-n)=2f(x)+2n^2. \\tag{1}\n\\]\nApply the original equation to \\((x,n)\\) and \\((x,-n)\\), add the results, and use evenness and \\(f(\\pm n)=n^2\\). By (1) and the recurrence at \\(nx\\), this gives\n\\[\n2(f(x)+1)(n^2+1)\n=2f(x)+2n^2+2f(nx)+2,\n\\]\nso \\(f(nx)=n^2f(x)\\). For \\(q=a/b\\), with integers \\(a\\) and \\(b>0\\), first take \\(x=1/b,n=b\\) to obtain \\(f(1/b)=1/b^2\\), then take \\(x=1/b,n=a\\). Thus \\(f(q)=q^2\\).\n\nFinally, this function works because\n\\[\n(x+y)^2+(xy-1)^2=(x^2+1)(y^2+1).\n\\]\nTherefore it is the solution on both domains.",
+      "answer": "1. \\(f(n)=n^2\\) for every \\(n\\in\\mathbb Z\\).\n2. \\(f(q)=q^2\\) for every \\(q\\in\\mathbb Q\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives the rule f(x)=x² without restricting x to integers or rationals. The student's claims establish it only on those sets and say nothing about irrational inputs, so they do not state the same result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#5",
+      "solution": "Область визначення: \\(x\\ne 0\\). Маємо \\(\\left|\\frac{x}{x^2+1}\\right|\\le \\frac12<\\frac\\pi2\\), тому \\(\\cos\\left(\\frac{x}{x^2+1}\\right)>0\\). Аргумент синуса має той самий знак, що й \\(x\\), отже синус також має знак \\(x\\). Множник \\(\\frac{x^2+1}{x}\\) теж має знак \\(x\\). Таким чином, обидва доданки додатні при \\(x>0\\) і від’ємні при \\(x<0\\).",
+      "answer": "\\((0,+\\infty)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the set of positive real numbers: x > 0 and (0, +∞)."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#6",
+      "solution": "For any city, there must be roads to at least three distinct other cities. Otherwise, choose the carnival cities to include all its outgoing neighbors, filling the pair arbitrarily if needed. The city then has no road to any remaining city, so it cannot travel to the other remaining cities. Hence the number of roads is at least the sum of the out-degrees, which is at least 3·669 = 2007.\n\nThis bound is attained: label the cities cyclically modulo 669 and add roads from each city i to i+1, i+2, and i+3. After any two cities are removed, each remaining city has a road to the next remaining city in cyclic order, since at most two cities were skipped. These roads form a directed cycle through all 667 remaining cities, so they are mutually reachable. Thus 2007 roads suffice.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 2007."
+      }
+    }
+  ],
+  "model_date": "2026-09-22"
+}

@@ -1,0 +1,35 @@
+{
+  "model": "utter-project_eurollm-22b-instruct-2512",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#1",
+      "solution": "Спочатку знайдемо перше число: 5% від першого числа = 15. \n\nОтже, 0.05 * X1 = 15; \nX1 = 15 / 0.05;\nX1 = 300.\n\nТепер знайдемо друге число: 8% від другого числа = 16. \n\nОтже, 0.08 * X2 = 16; \nX2 = 16 / 0.08;\nX2 = 200.\n\nТепер порівняємо обидва числа: 300 більше за 200 на 100.",
+      "answer": "Перше число (300), друге число (200), різниця між ними (100)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that the first number is 300 and the second is 200, with the first being greater than the second. The student's answer provides the numbers but also adds an unnecessary difference of 100 between them, which changes their relationship to not be mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#2",
+      "solution": "{\n  \"solution\": \"Нехай відстань, на яку пасажирський поїзд повинен пропустити швидкий поїзд, буде $x$ км. Швидкісний поїзд вирушив об 11 годині ранку, тобто через 2 години після пасажирського поїзда. За ці 2 години пасажирський поїзд подолав відстань за формулою \\(d = v \\cdot t\\), де \\(v\\) – швидкість (54 км/год), а \\(t\\) – час (2 год). Тоді ця відстань дорівнює \\(x + d_1 = 54 \\cdot 2 = 108\\) км. Швидкісний поїзд за той самий час подолав би відстань \\(d_2 = v_s \\cdot t\\), де \\(v_s = 72\\) км/год, тобто \\(108\\) км. Однак швидкий поїзд ще не вирушив, тому він подолає лише \\(x\\) км за час \\(t = 2\\) год. Таким чином, швидкісний поїзд за цей час подолав би відстань \\(d_2 = v_s \\cdot t\\), але оскільки він не рухався, то \\(x = d_2 - (v_p \\cdot t)\\). Підставляючи значення \\(t = 2\\) год і \\(v_p = 54\\) км/год, отримуємо \\(x = 108 - 54 \\cdot 2 = 72\\) км. Відповідь: $72$ км\",\n  \"final_answer\": \"\\\\frac{2}{3} \\\\text{ години (or } \\\\frac{4}{6} \\\\text{ години, or } \\\\frac{8}{12} \\\\text{ години)} = 0.59 \\\\text{ годин або } 35.75 \\\\text{ хвилин)\"",
+      "answer": "72 км",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer '72 km' refers to a distance that is much smaller than the 432 km mentioned in the reference answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#4",
+      "solution": "Спочатку знайдемо найменше спільне кратне (NSК) для чисел 320, 240 і 200. \n\n1. Знайдемо прості множники: \n\\( \\frac{320}{16} = 20 \\), \\( \\frac{240}{15} = 16 \\), \\( \\frac{200}{10} = 20 \\). \n\n2. Найбільший степінь кожного простого числа: \n\\( 2^3 = 8, 5^1 = 5, 2^2 = 4 \\). \n\n3. Зведемо до NSК: \n\\( 2^3 \\times 5^1 \\times 2^2 \\times 5^1 \\) = 640.",
+      "answer": "\\boxed{640}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    }
+  ]
+}

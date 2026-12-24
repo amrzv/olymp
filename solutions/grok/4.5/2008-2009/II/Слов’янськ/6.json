@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#1",
+      "solution": "Нехай перше число дорівнює \\(x\\), друге — \\(y\\).\n\nЗа умовою:\n\\[0{,}05x=15 \\implies x=\\frac{15}{0{,}05}=300.\\]\n\\[0{,}08y=16 \\implies y=\\frac{16}{0{,}08}=200.\\]\n\nОтже, \\(x>y\\) і\n\\[x-y=300-200=100.\\]\nПерше число більше за друге на 100.",
+      "answer": "перше більше на 100",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference gives explicit values 300 and 200 with the qualitative conclusion that the first exceeds the second. Student states only that the first exceeds the second by 100. The difference is implied by the reference values but the two answers report different information and are not the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#2",
+      "solution": "Пасажирський поїзд вирушає о 9:00, швидкий — об 11:00, тобто пасажирський має фору в 2 години. За цей час він проходить \\(54 \\cdot 2 = 108\\) км.\n\nВідносна швидкість швидкого поїзда щодо пасажирського становить \\(72 - 54 = 18\\) км/год. Час, за який швидкий наздожене пасажирський:\n\\[\n\\frac{108}{18} = 6 \\text{ годин}.\n\\]\nЗа цей час (від моменту відправлення швидкого) пасажирський пройде ще \\(54 \\cdot 6 = 324\\) км. Загальна відстань від станції \\(A\\):\n\\[\n108 + 324 = 432 \\text{ км}.\n\\]\nАльтернативно: рівняння зустрічі \\(108 + 54t = 72t\\) дає \\(t = 6\\), відстань \\(72 \\cdot 6 = 432\\) км.",
+      "answer": "432 \\text{ км}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same mathematical result of 432 km from station A. The reference states it in a full Ukrainian sentence describing the scenario, while the student gives the concise numerical value with unit; these are equivalent in meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#4",
+      "solution": "Найбільша кількість однакових подарунків дорівнює НСД(320, 240, 200).\n\nРозклад на прості множники:\n\\(320 = 2^6 \\cdot 5\\),\n\\(240 = 2^4 \\cdot 3 \\cdot 5\\),\n\\(200 = 2^3 \\cdot 5^2\\).\n\nОтже, НСД \\(= 2^3 \\cdot 5 = 40\\).\n\nКількість кожного виду солодощів в одному подарунку:\nгоріхів — \\(320 : 40 = 8\\),\nцукерок — \\(240 : 40 = 6\\),\nпряників — \\(200 : 40 = 5\\).",
+      "answer": "40 подарунків; 6 цукерок, 8 горіхів, 5 пряників",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both state the maximum of 40 identical gifts, each containing 8 nuts, 6 candies and 5 gingerbreads. Ordering and wording differ but the mathematical content is identical."
+      }
+    }
+  ]
+}

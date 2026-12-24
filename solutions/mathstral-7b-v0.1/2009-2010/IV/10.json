@@ -1,0 +1,65 @@
+{
+  "model": "mathstral-7b-v0.1",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "The axis of symmetry for the given parabola is $x = -\frac{b}{2a}$. To find the values of $a$ and $b$, we use the points $A(-2,1)$ and $B(2,9)$. Plugging these points into the equation gives us two equations: \n\n$4a - 2b + c = 1$ \n\n$4a + 2b + c = 9$\n\nSolving this system of linear equations gives $a = 2$ and $b = 3$. Therefore, the axis of symmetry is $x = -\frac{b}{2a} = -\frac{3}{4}$. The abscissa of the vertex can be any value less than $-\frac{3}{4}$ as it must not intersect with the x-axis.",
+      "answer": "All values less than $-\frac{3}{4}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is a pair of specific numbers (-4 and -1), while the student's answer is a set of all values less than -3/4. These are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Yes, the number $x + y$ is also rational.",
+      "answer": "$\\boxed{\\text{Rational}}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers refer to rational numbers. The first one is in Ukrainian and the second one is in LaTeX, but they denote the same mathematical concept."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "483",
+      "answer": "483",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 'Андрій може набрати 502 очки', which means 'Andrei can score 502 points'. The student's answer is '483', which is a different number."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "The solution set for the equation is {0, 1}.",
+      "answer": "{0, 1}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is a single value x=1, while the student's answer is a set containing two values {0, 1}. These are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "The final answer is $\boxed{2}$.",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is k = 1006, whereas the student's answer is 2. These are not equal."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "The minimum value of the expression $(x_1-x_2)^2+(x_2-x_3)^2+\\ldots+(x_{n-1}-x_n)^2+(x_n-x_1)^2$, where $x_1$, $x_2$, $\\ldots$, $x_n$ are pairwise distinct integers, is 4.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is a constant number (4), while the reference answer contains the variable 'n', which indicates that it represents a function or expression varying with 'n'. Therefore, they are not mathematically equivalent."
+      }
+    }
+  ]
+}

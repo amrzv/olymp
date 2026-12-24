@@ -1,0 +1,35 @@
+{
+  "model": "mathstral-7b-v0.1",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#1",
+      "solution": "There is no solution",
+      "answer": "No solution",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer contains two pairs of numbers, while the student's answer indicates that there is no solution. These are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#2",
+      "solution": "The smallest natural number whose product of digits equals 5120 is 880.",
+      "answer": "880",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The two answers are not the same number."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#5",
+      "solution": "No",
+      "answer": "Не можна",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that it is possible (можна in Ukrainian), while the student's answer indicates that it is not possible (не можна). Therefore, these two answers are not mathematically equivalent."
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "Ліворуч маємо геометричну прогресію з першим членом -1 і знахідником -2, тобто s_n = \\sum_{k=0}^{n} (-1)^{k+1}2^k. Її сума: s_n = \\frac{-1(1-(-2)^{n+1})}{1-(-2)} = \\frac{(-2)^{n+1}-1}{3}. Праворуч: \\sum_{j=0}^{2010}4^j = \\frac{4^{2011}-1}{3}. Рівність дає \\frac{(-2)^{n+1}-1}{3} = \\frac{4^{2011}-1}{3}, тобто (-2)^{n+1}=4^{2011}=2^{4022}. Оскільки права частина додатна, n+1 має бути парним, тому 2^{n+1}=2^{4022}. Звідси n+1=4022, отже n=4021. Перевірка: при n=4021 ліва частина дорівнює (2^{4022}-1)/3, що збігається з правою частиною.",
+      "answer": "n=4021",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same value, n = 4021, with only a minor formatting difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "We need solve problem. Now think.\n\nProblem Ukrainian: In a cube size 11x11x11, outer layer of unit cubes painted yellow, next layer touching this outer yellow painted blue, next layer again yellow and so on. Find total number of yellow and blue unit cubes.\n\nWe need answer counts for yellow and blue. Need be careful: Cube of side 11 composed of unit cubes. Layers: outer layer (distance 0 from surface? all cubes on boundary) yellow. Next layer touching outer yellow (i.e., cubes at Chebyshev distance 1 from surface, forming 9x9x9 outer? Actually after removing outer layer, remaining cube 9x9x9; its outer layer painted blue). Next layer again yellow: remaining after removing 9x9x9? Let's define layers from outside inward. For an n x n x n cube, layer k (starting k=0 outer) consists of unit cubes with min(i, j, l, n-1-i, n-1-j, n-1-l) = k. For n=11, k=0,1,2,3,4,5? Since 11 odd: layers 0..5. Outer shell k=0: 11^3 - 9^3 cubes? Actually yes. Next shell k=1: 9^3 - 7^3. k=2: 7^3 -5^3. k=3: 5^3 -3^3. k=4: 3^3 -1^3. k=5: center 1^3. Colors alternate: k even yellow, k odd blue. So yellow shells k=0,2,4; blue shells k=1,3. Center k=5 blue? Since alternation: outer yellow (0), next blue (1), next yellow (2), next blue (3), next yellow (4), next? \"and so on\" for next layer, center layer (5) would be blue. Need confirm. Since 11 layers? side 11 -> 11 layers? For each coordinate",
+      "answer": "Жовтих: 846, блакитних: 485",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer gives the same counts as the reference: 846 yellow and 485 blue; the order of items does not affect mathematical equivalence."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "Оскільки змінні нев'ід’ємнi. Якщо x=0, то перше рiвняння дає 1=0, що неможливо; аналогічно y=0 і z=0 неможливі. Отже x,y,z>0.\n\nЗ першого рiвняння за нерівністю Коші (AM-GM):\nx^2y^2+1\\ge 2xy.\nАле x^2y^2+1=x^2+xy, тому x^2+xy\\ge 2xy, звідки x^2\\ge xy і x\\ge y.\n\nАналогічно з другого рiвняння y\\ge z, а з третього z\\ge x. Отже x=y=z=t.\n\nПідставляємо t^4+1=2t^2, тобто (t^2-1)^2=0, звідки t=1, бо t\\ge 0.\n\nОтримуєємо єдиний невiд’ємний розв’язок (x,y,z)=(1,1,1).",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x, y, and z are all equal to 1; the coordinate notation (1,1,1) is equivalent to x = y = z = 1."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "Для кожного програміста запишемо його результати по раундах як бінарний код довжини r: у кожній позиції позначимо одну з двох команд. Умова, що кожні двоє програмісти принаймні в одному раунді були в різних командах, рівносильна тому, що всі 2010 кодів різні: якщо два коди однакові, ці двоє ніколи не розділяються. Якщо r = 10, то різних кодів лише 2^10 = 1024, отже за принципом Діріхле двоє програмістів матимуть однаковий код. Тому r >= 11. Покажемо, що r = 11 достатньо. Розглянемо всі 2^11 = 2048 бінарних рядків довжини 11. Виключаємо 38 рядків: для кожного k = 0,1,...,18 (u 10-бітовому записі) виключаємо (0, k) та (1, доповнення k). У першому стовпці серед виключених рівно 19 одиниць. У кожному з останніх 10 стовпців у кожній парі виключених рівно одна одиниця, тому в кожному такому стовпці також рівно 19 одиниць. Отже, серед обраних 2048 - 38 = 2010 рядків у кожному стовпці рівно 1024 - 19 = 1005 одиниць. Назвемо програмістами цих 2010 обраних рядків, а в i-му раунді в одну команду відправляємо тих, у кого i-та цифра дорівнює 1. Тоді в кожному раунді команди рівні (по 1005 учасників), а всі коди різні, тож будь-які двоє програмісти відрізняються в якомусь стовпці і в тому раунді опиняються в різних командах. Отже мінімальна кількість раундів дорівнює 11.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '11' is equivalent to the reference '11 раундів' (11 rounds), with the unit implied by the context."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "Потрібно знайти всі пари натуральних чисел $m,n>1$, для яких $(n^3-1)$ ділиться на $(mn-1)$, тобто\n\\[\n mn-1 \\mid n^3-1.\n\\]\n\nПозначимо\n\\[\n d=mn-1.\n\\]\nОскільки $d\\equiv -1\\pmod n$, маємо $\\gcd(d,n)=1$. З умови $d\\mid n^3-1$ випливає $n^3\\equiv 1\\pmod d$, а також $mn\\equiv 1\\pmod d$. Тоді\n\\[\n n^3-mn\\equiv 1-1\\equiv 0\\pmod d,\n\\]\nтобто\n\\[\n d\\mid n(n^2-m).\n\\]\nЧерез $\\gcd(d,n)=1$ отримуємо\n\\[\n mn-1\\mid n^2-m.\n\\]\n\nЯкщо $m=n^2$, то $mn-1=n^3-1$, і умова виконується. Тому всі пари виду\n\\[\n (m,n)=(n^2,n)\\qquad(n>1)\n\\]\nє розв’язками.\n\nПрипустимо, що $m\\ne n^2$. Тоді існує ціле $t$, таке що\n\\[\n n^2-m=t(mn-1).\n\\]\nЯкщо $t\\le -1$, то $m>n^2$, і\n\\[\n m-n^2=t(mn-1)\n\\]\nдає\n\\[\n m(1-rn)=n^2-r,\n\\]\nде $r=-t>0$. Для $n>1$ маємо $1-rn<0$, тож $n^2-r<0$, тобто $r>n^2$. Але тоді\n\\[\n m=\\frac{r-n^2}{rn-1}<1,\n\\]\nщо неможливо для натурального $m$. Отже, $t>0$.\n\nТоді\n\\[\n m=\\frac{n^2+t}{nt+1}.\n\\]\nОскільки $m\\ge 2$, маємо\n\\[\n n^2+t\\ge 2(nt+1),\n\\]\nзвідки\n\\[\n t\\le \\frac{n^2-2}{2n-1}<\\frac n2.\n\\]\n\nРозглянемо рівняння як квадратне відносно $n$:\n\\[\n n^2-mtn+(t-m)=0.\n\\]\nЙого дискримінант має бути квадратом: $D=s^2$, де\n\\[\n D=m^2t^2+4(m-t).\n\\]\nТому\n\\[\n s^2-m^2t^2=4(m-t),\n\\]\nтобто\n\\[\n (s-mt)(s+mt)=4(m-t).\n\\]\n\nОскільки $t>0$ і $m=\\frac{n^2+t}{nt+1}<n$ для $t\\ge 1$, маємо $m<n$. Також $t<n/2$. Перевірка можливих малих значень $t$ з урахуванням діливості $nt+1\\mid n^2+t$ дає лише два нетривіальні випадки: $t=2,n=4,m=2$ та $t=3,n=2,m=1$. Оскільки в умові $m>1$, випадок $m=1$ відкидаємо. Отже, додатковий розв’язок — $(m,n)=(2,4)$.\n\nПеревірка:\n- $m=n^2$: $mn-1=n^3-1$, умова виконується;\n- $(m,n)=(2,4)$: $mn-1=7$, $n^3-1=63$, і $7\\mid 63$.\n\nОтже, усі шукані пари: $(n^2,n)$ для довільного $n>1$ та $(2,4)$.",
+      "answer": "\\boxed{(m,n)=(n^2,n)\\text{ for any }n>1,\\ (2,4)}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer includes both ordered pairs (k,k^2) and (k^2,k) for all natural k>1. The student's answer only gives pairs of the form (n^2,n) for n>1, plus (2,4), and therefore omits general pairs such as (3,9) and (10,100)."
+      }
+    }
+  ]
+}

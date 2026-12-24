@@ -1,0 +1,66 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/10.md#1",
+      "solution": "Let\n\\[p(x)=ax^2+4(a+1)x+(4a+1),\\qquad q(x)=(4a+1)x^2+4(a+1)x+a.\\]\nThe goal is to determine all real \\(a\\) such that \\(f(x):=p(x)q(x)\\ge0\\) for every real \\(x\\).\n\nThe discriminants of the quadratics \\(p\\) and \\(q\\) coincide:\n\\[\n\\Delta=16(a+1)^2-4a(4a+1)=4(7a+4).\n\\]\nThe leading coefficient of the product is \\(A=a(4a+1)\\). If \\(A<0\\) then \\(f(x)\\to-\\infty\\) as \\(|x|\\to\\infty\\), so the inequality cannot hold for all \\(x\\). Direct inspection of the degenerate cases \\(a=0\\) and \\(a=-1/4\\) (where \\(\\deg f\\le3\\)) likewise shows that \\(f\\) takes both positive and negative values. Hence a necessary condition is \\(A>0\\), i.e., \\(a<-1/4\\) or \\(a>0\\).\n\n- If \\(a<-4/7\\) then \\(\\Delta<0\\). Both quadratics have no real roots and therefore keep a constant sign. In this range one has \\(a<0\\) and \\(4a+1<0\\), so both are strictly negative and \\(f>0\\) everywhere.\n- If \\(a=-4/7\\) then \\(\\Delta=0\\). Each quadratic has a double real root (the roots are distinct) and both leading coefficients are negative, so both quadratics are non-positive and \\(f\\ge0\\) everywhere.\n\nIt remains to examine \\(\\Delta>0\\) (i.e., \\(a>-4/7\\)). Then both \\(p\\) and \\(q\\) have two distinct real roots. The only way for all real roots of \\(f\\) to have even multiplicity (necessary for \\(f\\ge0\\) identically, given \\(A>0\\)) is that \\(p\\) and \\(q\\) have exactly the same roots, i.e., that they are proportional. Comparing coefficients shows that this occurs if and only if \\(a=-1/3\\). For this value one has \\(p\\equiv q\\) and therefore \\(f=p^2\\ge0\\). (Note that \\(-1/3\\in(-4/7,-1/4)\\), so \\(A>0\\) holds automatically.)\n\nFor every other \\(a>-4/7\\) with \\(A>0\\) the polynomials \\(p\\) and \\(q\\) are not proportional, hence share at most one root. Consequently \\(f\\) possesses at least two simple real roots and therefore changes sign. Thus \\(f\\) takes negative values.\n\nCombining the cases yields precisely the values \\(a\\le-4/7\\) and \\(a=-1/3\\).",
+      "answer": "a\\in\\left(-\\infty,-\\dfrac{4}{7}\\right]\\cup\\left\\{-\\dfrac{1}{3}\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same set of a: the unbounded interval (-infinity,-4/7] together with the isolated point -1/3. Differences are only in LaTeX spacing and frac vs dfrac."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#2",
+      "solution": "Нехай $BC=a$, $AC=b$, $AB=c$. Оскільки $\\angle APC=90^\\circ$, точка $P$ лежить на колі з діаметром $AC$. Аналогічно $Q$ лежить на колі з діаметром $AB$. Прямокутні трикутники $APC$ і $AQB$ мають інрадіуси $r=(AP+CP-b)/2$ та $r=(AQ+BQ-c)/2$ відповідно. З умови рівності радіусів випливає $AP+CP-b=AQ+BQ-c$.\n\nПрямі висот і кола з діаметрами сторін дають\n\\[\nAP=AQ=\\sqrt{bc\\cos A},\\qquad\nCP=\\sqrt{\\frac{a^2+b^2-c^2}{2}},\\qquad\nBQ=\\sqrt{\\frac{a^2+c^2-b^2}{2}}.\n\\]\nОтже $AP=AQ$, і рівність радіусів еквівалентна\n\\[\nBQ=CP+(c-b).\n\\]\nПозначимо $p=BQ$, $q=CP$. Тоді завжди\n\\[\np^2-q^2=c^2-b^2.\n\\]\nЯкщо $p-q=c-b$, то або $b=c$, або $p+q=c+b$. У другому випадку отримуємо $a^2=b^2+c^2$, тобто $\\angle A=90^\\circ$, що суперечить гострокутності. Отже необхідно $b=c$, тобто $AB=AC$, і трикутник рівнобедрений.\n\n(При $b=c$ рівність радіусів виконується автоматично.)",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that triangle ABC is isosceles; the student answer is only the word 'yes' (так). Those are not the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#3",
+      "solution": "By Pick's theorem any lattice polygon of area 1 satisfies I+B/2-1=1, hence I=0 and B=4. Consequently every legal move occupies a simply-connected region whose boundary contains exactly four lattice points and whose interior contains none.\n\nThe square admits the 180-degree rotational symmetry s about its centre. For every n\\ge1 there exists a first-move polygon P that is either s-invariant or separates the remaining region into two components that are equivalent under s (a central unit square when n is odd; a triangle or parallelogram whose sides realise a cut from boundary to boundary when n is even). After this move the position is a disjoint sum G+G of two identical impartial games.\n\nIn any impartial game the sum G+G is a second-player win under the mirroring strategy: whenever the opponent plays in one copy the reply is the image under s in the other copy. The two regions remain disjoint from each other and from the original P, so the reply is always legal. Therefore the position after the first move is a P-position, and the first player wins.",
+      "answer": "перший гравець",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the first player as the winner. The student omits the explicit verb \"wins\" (виграє), which is implied and does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#4",
+      "solution": "Let $f:X\\to\\mathbb{R}$ satisfy\n\\[f(x+y)+f(xy-1)=(f(x)+1)(f(y)+1)\\]\nfor all $x,y\\in X$. Substituting $x=0$ yields\n\\[-f(0)\\,f(y)=f(0)+1-f(-1)\\]\nfor all $y$. If $f(0)\\ne0$ then $f$ is constant, but no constant function satisfies the original equation. Hence $f(0)=0$ and $f(-1)=1$.\n\nSubstituting $x=y=-1$ gives $f(-2)=4$. Substituting $x=1$ produces the relation\n\\[f(y+1)+f(y-1)=(f(1)+1)(f(y)+1)\\]\nvalid for all $y\\in X$. Setting $y=-1$ in this relation forces $f(1)=1$. Consequently the sequence $u_n=f(n)$ ($n\\in\\mathbb{Z}$) satisfies the linear recurrence\n\\[u_{n+1}=2u_n+2-u_{n-1}\\]\nwith initial data $u_0=0$, $u_1=1$. The unique solution is $u_n=n^2$. Thus $f(n)=n^2$ for every integer $n$. Direct substitution confirms that $f(x)=x^2$ satisfies the original equation on $\\mathbb{Z}$. Since every solution is uniquely determined by the recurrence, this is the only solution when $X=\\mathbb{Z}$.\n\nNow let $X=\\mathbb{Q}$. The same substitutions still yield $f(0)=0$, $f(-1)=1$ and $f(1)=1$, and the shift relation\n\\[f(x+1)+f(x-1)=2(f(x)+1)\\]\nholds for all rational $x$. Write $h(x)=f(x)-x^2$. Then $h$ vanishes on $\\mathbb{Z}$ and satisfies the homogeneous recurrence\n\\[h(x+1)+h(x-1)=2h(x).\\]\nOn each coset $\\alpha+\\mathbb{Z}$ ($\\alpha\\in\\mathbb{Q}$) one therefore has\n\\[h(x)=C_\\alpha+D_\\alpha x.\\]\nFix an arbitrary rational $y=p/q$ in lowest terms ($q\\ge2$) and set $n=q$. Then $ny\\in\\mathbb{Z}$, so the identity obtained by substituting an integer into the equation for $h$ simplifies to\n\\[D=n\\,h(y),\\]\nwhere $D=D_\\alpha$ is the coefficient belonging to the coset of $y$. The same identity applied at the point $y+1$ (which lies in the same coset and still satisfies $n(y+1)\\in\\mathbb{Z}$) yields $D=n\\,h(y+1)$. But $h(y+1)=h(y)+D$, whence\n\\[D=n h(y)+n D=D+n D.\\]\nThus $nD=0$, so $D=0$. Then $h(y)=0$ as well, and therefore $C_\\alpha=0$. Hence $h$ vanishes identically on $\\mathbb{Q}$, i.e., $f(x)=x^2$. Direct substitution confirms that this function works on $\\mathbb{Q}$. Consequently it is the unique solution when $X=\\mathbb{Q}$.\n\nIn both cases the only solution is therefore $f(x)=x^2$.",
+      "answer": "1. $f(x)=x^{2}$\n2. $f(x)=x^{2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same function f(x)=x^2. Duplicate listing and numbering do not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#5",
+      "solution": "Let \\( t=\\dfrac{x}{x^2+1} \\). The expression is defined for all \\( x\\neq 0 \\), and in this domain one has \\( |t|\\le\\dfrac12 \\) with \\( t=0 \\) never attained. The original inequality rewrites as\n\\[ \\dfrac{t\\sin t+\\cos t}{t}\\ge 0.\\]\nSet \\( f(t)=t\\sin t+\\cos t \\). Then \\( f(0)=1 \\) and \\( f'(t)=t\\cos t \\). On the interval \\( (0,1/2] \\) one has \\( f'>0 \\), so \\( f \\) is strictly increasing and therefore \\( f(t)>1>0 \\). On the interval \\( [-1/2,0) \\) one has \\( f'<0 \\), so \\( f \\) is strictly decreasing from the value \\( f(-1/2)>1 \\) down to \\( 1 \\); hence again \\( f(t)>1>0 \\). Consequently \\( f(t)/t>0 \\) if and only if \\( t>0 \\). Since \\( x^2+1>0 \\) for all real \\( x \\), the condition \\( t>0 \\) is equivalent to \\( x>0 \\). Equality never holds. Thus the inequality is satisfied precisely on \\( (0,+∞) \\).",
+      "answer": "$x>0$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same inequality x>0; the only difference is spacing in the LaTeX."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#6",
+      "solution": "The road network is a directed graph D on n=669 vertices. The given condition means that D remains strongly connected after the deletion of any two vertices, i.e., D is 3-vertex-strongly connected.\n\nConsequently every vertex has in-degree and out-degree at least 3. Indeed, if some vertex v had out-degree at most 2, the deletion of its (at most two) out-neighbours would leave v with out-degree 0 in the remaining graph on 667 vertices, which therefore could not be strongly connected. The same argument applied to in-degrees shows that D has at least 3n=2007 arcs.\n\nThe bound is realised by the circulant digraph with vertex set \\mathbb{Z}/n\\mathbb{Z} and arcs i\\to i+1, i\\to i+2, i\\to i+3 (mod n). This digraph is 3-regular, hence has exactly 2007 arcs. After the deletion of any two vertices the remaining vertices still appear in cyclic order, and the gap between any two consecutive remaining vertices is at most 3. Therefore each remaining vertex has a direct arc to the next remaining vertex, so the remaining graph contains a directed Hamilton cycle and is strongly connected.\n\nThus the minimal number of roads is 2007.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student answer is identical to the reference answer (the number 2007)."
+      }
+    }
+  ],
+  "model_date": "2026-08-06"
+}

@@ -1,0 +1,65 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/11.md#1",
+      "solution": "Позначимо $M(a,b)=\bigl(3a^{2}+2b,\tfrac{3b^{2}+2a}{}\bigr)$.  Тоді\n$M(a,b)\\ge\backslashdfrac{f+g}{2}$ з $f=3a^{2}+2b$, $g=3b^{2}+2a$, тобто\n\n$$M(a,b)\\\\ge\\dfrac{3a^{2}+3b^{2}+2a+2b}{2}=\\dfrac{(3a^{2}+2a)+(3b^{2}+2b)}{2}.$$ \n\n$3t^{2}+2t=3\bigl(t+\\tfrac13\\bigr)^{2}-\\tfrac13\\ge -\\tfrac13$ і рівність досягається при $t=-\\tfrac13$. Отже\n\n$$M(a,b)\\ge\\dfrac{-\\tfrac13-\\tfrac13}{2}=-\\tfrac13,$$ \nа рівність у нерівності $M\\ge (f+g)/2$ можлива лише при $f=g$.\n\nПри $f=g$ маємо $3a^{2}+2b=3b^{2}+2a$.  Рівність $M=-\\tfrac13$ вимагає\n\n$$3a^{2}+2b\\le-\\tfrac13,\\qquad 3b^{2}+2a\\le-\\tfrac13,$$\nтобто $b\\le -\\tfrac16-\\tfrac32a^{2}$, $a\\le -\\tfrac16-\\tfrac32b^{2}$.\nПокладемо $a=-\\tfrac13+u$, $b=-\\tfrac13+v$. Тоді\n\n$$3u^{2}-2u+2v\\le0,\\qquad 3v^{2}-2v+2u\\le0,$$ \nзвідки $v\\le u-\\tfrac32u^{2}$ та $u\\le v-\\tfrac32v^{2}$ і тому\n$u+v\\le(u+v)-\\tfrac32(u^{2}+v^{2})$, звідки $u=v=0$.\n\nОтже $f=g=-\\tfrac13$ тільки при $a=b=-\\tfrac13$, і\n\n$$M_{\rm min}=3\\Bigl(-\\tfrac13\\Bigr)^{2}+2\\Bigl(-\\tfrac13\\Bigr)=-\\tfrac13,$$\nщо співпадає з нижньою оцінкою $(f+g)/2$. Єдиність мінімізатора випливає з попередньої нерівності.",
+      "answer": "$a=b=-\\dfrac13$,\\; $\\displaystyle\\min_{a,b}\\max\\{3a^{2}+2b,\\,3b^{2}+2a\\}=-\\dfrac13$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same solution a = b = -1/3. The additional statement min_{a,b} max{3a^2+2b, 3b^2+2a} = -1/3 is true for that pair and is a consequence of a = b = -1/3, so the core mathematical content coincides with the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#2",
+      "solution": "t=2^{k}>0,\n n^{2}=2t^{2}+9t+5,\n d^{2}-8n^{2}=41,\n d=4t+9>0,\n d^{2}=8n^{2}+41.\n Якщо k\\ge 3 то t\\equiv0\\pmod 8 і\n n^{2}=2t^{2}+9t+5\\equiv5\\pmod 8,\n а квадрат mod 8 може бути 0,1,4. Отже k\\le2.\n k=0:\\;t=1\\;n^{2}=16\\;n=4;\n k=1:\\;t=2\\;n^{2}=31;\n k=2:\\;t=4\\;n^{2}=73.\n Тож у невід’ємних цілих єдиний розв’язок\n t=1,\\;k=0,\\;n=4, і з знаком n=\\pm4.  Для k\\ge3 рівняння\n неможливе, бо n^{2}\\equiv5\\;(8).",
+      "answer": "k=0,\\;n=4\\;(n=\\pm4 з врахуванням знаку)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference specifies a unique value n = 4 together with k = 0. The student’s statement adds the claim n = ±4 «з врахуванням знаку», i.e. it allows n = -4 in addition to n = 4. That enlarges the solution set compared with the reference, so the mathematical content is not the same."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#4",
+      "solution": "Позначимо $s_{k}=x^{k}+y^{k}$ , $s_{1}=x+y=\rho$, $p=xy$ . Тоді\n$s_{k}=s_{1}s_{k-1}-p s_{k-2}$ і $s_{2}=\rho^{2}-2p$, $s_{3}=\rho^{3}-3p\rho$ .\n\n$s_{2}=r_{2}\ne 0$ раціональне дає $p=\frac{\rho^{2}-r_{2}}2$, а\n$s_{3}=r_{3}$ раціональне дає\n$\\rho^{3}-3p\\rho=r_{3}\\iff-\\frac12\\rho^{3}+\\frac32r_{2}\\rho=r_{3}$,\nтобто\n$$\\rho^{3}-3r_{2}\\rho+2r_{3}=0\\tag{1}$$ \nтобто $\\rho$ алгебраїчне степеня $\\le3$.  Якщо $\\deg \\rho =2$, то\n$\\rho^{2}=a\\in\\mathbf Q$ і з $s_{3}\\in\\mathbf Q$ одержуємо $a-3p=0$,\nтобто $p=a/3\\in\\mathbf Q$.  Тоді\n$$s_{2}=a-2p=a/3,\\\ns_{3}=\\rho(a-3p)=0,\\qquad s_{4}=s_{2}^{2}-2p^{2}=-p^{2}\\in\\mathbf Q,$$\nі $s_{k}=\\rho s_{k-1}-ps_{k-2}$ дає $s_{2k+1}=c_{k}\\rho$, $s_{2k}\\in\\mathbf Q$.\nЗокрема $s_{5}=\\rho s_{4}\\ne0$, бо $\\rho$ ірраціональне, отже $s_{5}\\notin\\mathbf Q$.\nПрикладом є $\\rho=\\sqrt3$, $p=1$,\n$x,y=\\frac{\\rho\\pm i}2$, тоді $s_{k}\\in\\mathbf Q$ для $k=2,3,4$ і\n$s_{k}\\notin\\mathbf Q$ для $k\\ge5$.  Отже для комплексних $x,y$ можна\nдосягти $n=4$, а $n=5$ неможливе.\n\nДля дійсних $x,y$ потрібно $\\Delta=\\rho^{2}-4p>0$.  При $\\deg\\rho=2$\n$\\Delta=-\\rho^{2}/3<0$, тому дійсне рішення існує лише при $\\deg\\rho=3$.\nТоді $1,\\rho,\\rho^{2}$ лінійно незалежні над $\\mathbf Q$ і з\n$$s_{4}=\\rho s_{3}-p s_{2}= -\\frac{r_{2}}2\\rho^{2}+r_{3}\\rho+\\frac{r_{2}^{2}}2\\in\\mathbf Q$$ \nодержуємо $r_{2}=r_{3}=0$, звідки $\\rho=0$, суперечність.  Отже для\nдійсних $x,y$ можна мати лише $s_{2},s_{3}\\in\\mathbf Q$, наприклад\n$\\rho^{3}-6\\rho+2=0$, $p=(\\rho^{2}-2)/2$, і $s_{2},s_{3}\\in\\mathbf Q$,\nа $s_{4}\\notin\\mathbf Q$.  Це дає $n_{\rm real}^{\rm max}=3$.\n\nУ загальній комплексній постановці, яка звичайно мається на увазі,\nнайбільше можливе значення $n$ дорівнює $4$, і воно досягається, наприклад,\nпри $\\rho=\\sqrt3$, $x,y=(\\rho\\pm i)/2$.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states n = 3, whereas the student's answer is 4. The values are different, so the mathematical results are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#5",
+      "solution": "Обозначим $s_i=\begin{cases}+1\\-1\\ \text{при }i>1 \text{ и }s_1=+1 \text{ и }S=\bigsum_{i=1}^{N}s_i i$.  Тогда $\\sum_{i=1}^{N}i=T_N=N(N+1)/2$ и $S\nequiv T_N\bigl(2\bigr)$, $S=T_N-2M$, где $M$ - сумма отрицательных слагаемых.  В частности $S\nequiv T_N\bigl(\bmod2\bigr)$ и $|S|\ne T_N$.  Положим $P=\bigsum_{s_i=+1}i$.  Тогда $P+N_{neg}=T_N$, $P-N_{neg}=S$, откуда $2P=T_N+S$ и $N_{neg}=(T_N-S)/2$.  Значит $T_N+S$ четно и $N_{neg}$ должно быть суммой подмножества из $\\{2,\nu N\\}$, а $1\\in P$.  В частности $T_N\\ge S$ и $T_N\\equiv S\bigl(\\bmod2\\bigr)$.  Для $S>0$ $T_N\\ge S$ дает $N(N+1)/2\\ge S$, т.е. $N\\ge N_{0}(S)$.\n\n1) $S=2010$.  $T_N\\ge2010\\iff N\\ge63$, $T_{62}=1953<2010$, $T_{63}=2016$.  $T_{63}+S=4026$ четно и $P=(T_{63}+S)/2=2013$.  $N_{neg}=(T_{63}-S)/2=3$.  $N_{neg}=3$ реализуется подмножеством $\\{3\\}\\subset\\{2,\\dots,63\\}$, $1$ остается положительным.  Поэтому $S=T_{63}-2\\cdot3=2016-6=2010$ и\n$1+2-3+4+\\dots+63=2010$.  Меньшего $N$ не существует, так как $T_{62}<2010$.\n\n2) $S=2011$.  $T_N\\ge2011$ и $T_N\\equiv S\\bigl(\\bmod2\\bigr)$ требуется.  $T_{63}=2016\\equiv0\\not\\equiv1$, $T_{64}=2080\\equiv0\\not\\equiv1$, $T_{65}=2145\\equiv1$.  Поэтому наименьшее возможное $N$ есть $65$.  $P=(2145+2011)/2=2078$, $N_{neg}=(2145-2011)/2=67$.  $67=65+2$ - сумма двух чисел из $\\{2,\\dots,65\\}$, $1$ остается положительным, т.е.\n$S=T_{65}-2\\cdot67=2145-134=2011$, например $1-2+3+\\dots+64-65=2011$.  $N=63,64$ невозможны по четности, $N<65$ дает $T_N<2011$.  Следовательно $N_{\\min}(2011)=65$.\n",
+      "answer": "Для 2010 минимально N=63, например 1+2-3+4+…+63=2010. Для 2011 минимально N=65, например 1-2+3+…+64-65=2011, т.е. N_min(2010)=63, N_min(2011)=65.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives the minimal N values 63 and 65 for the two cases. The student's answer states N_min(2010)=63 and N_min(2011)=65, i.e. the same numerical results 63 for the first case and 65 for the second case, with explicit examples. The mathematical content is identical; only language and presentation differ."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#7",
+      "solution": "P(x,y): f(x+f(x+2y))=f(2x)+f(2y), f(0)=2.\n\nP(0,y): f(f(2y))=f(2y)+2.   (1)\nP(x,0): f(x+f(x))=f(2x)+2.  (2)\nP(0,0): f(2)=4, and from (1) f(4)=6.\n\nPut t=x+2y, t≡x (mod 2). Then for t≡x (mod 2)\n f(x+f(t))=f(2x)+f(t-x).   (A)\nIn particular with x=0\n f(t+2)=f(2)+f(t)=2+f(2t?) Wait with t=2k:\n f(2k+2)=2+f(2k) so f(2k+2)-f(2k)=2.\nWith f(0)=2 this gives f(2k)=2k+2 for every k∈Z.\nHence from (1) f(f(2k))=f(2k)+2 is satisfied.\n\nNow (A) for even t=2k is\n f(x+2k+2)=f(2x)+f(2k-x),  x,k∈Z.   (C)\nFor x even we have x=2m and f(x+2y)=x+2y+2, whence\n f(x+f(x+2y))=2x+2y+4=f(2x)+f(2y).\n\nLet x,t be odd, x=2m+1, t=2n+1.  From (A) and f(2·)=·+2\n f(2m+1+f(2n+1))=4m+4+2(n-m)+2=2m+2n+6.\nPut u=2m+1, v=2n+1. Then for odd u,v\n f(u+f(v))=u+v+4.      (E)\nWrite f(v)=v+2+d(v).  Then (E) is\n f(u+v+2+d(v))=u+v+4,  u,v odd.\nFor fixed odd v, s=u+v runs through all even integers, hence\n f(s+2+d(v))=s+4 for all even s.\nIf d(v) is even then s+2+d(v) is even and f(s+2+d(v))=(s+2+d(v))+2,\nso s+4=s+4+d(v) and d(v)=0.\nIf d(v) is odd then s+2+d(v) is odd and\n f(t)=t+2-d(v) for every odd t, i.e. d(v) is independent of v,\n d(v)=d0 odd.  Then for odd x\n f(x+2y)=x+2y+2-d0 and\n f(x+f(x+2y))=2x+2y+4-2d0,\nwhile f(2x)+f(2y)=2x+2y+4.  Hence 2d0=0, impossible.\nThus d(v)=0 for every odd v and\n f(v)=v+2 for odd v.\nCombined with f(2k)=2k+2 we get f(n)=n+2 for all n∈Z.\nIndeed f(x+f(x+2y))=f(x+x+2y+2)=2x+2y+4=f(2x)+f(2y) and f(0)=2.\nHence the unique solution is f(n)=n+2.",
+      "answer": "$f(n)=n+2\\qquad n\\in\\mathbb Z$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Up to renaming of the dummy variable k↔n the two statements express the same rule f(x)=x+2. The extra explicit mention n∈ℤ is the usual way of stating that the argument is integral, which is the same functional relation as f(k)=k+2 written with the same dummy name; no value, sign or functional form differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#8",
+      "solution": "Операція переставляє два блоки довжини 2, тобто чотири різні елементи $a_{1},a_{2},b_{1},b_{2}$ відправляє в $b_{1},b_{2},a_{1},a_{2}$. Як перестановка елементів це $(a_{1}b_{1})(a_{2}b_{2})$, тобто парна перестановка. Отже з початкової перестановки $P$ можна дістатись лише перестановок $P\rtimes E$, де $E$ - парна, тобто клас $P$ за знаком інваріантний.\nДля $n\ne 4$ група, породжена перестановками $(i,i+1)(j,j+1)$, $i+1<j$, є альтернативною $A_{n}$, отже єдиний інваріант - знак.\nЗростаючий порядок $I$ досягається тоді і тільки тоді, коли $P$ парна.\nСпадаючий порядок $D=(n\boldsymbol{\rm ..}1)$ має $\frac{n(n-1)}2$ інверсій. Його знак $=(-1)^{n(n-1)/2}$. $D$ досягається з $P$ тоді і тільки тоді, коли $\rm sgn(P)=\rm sgn(D)$.\n\n$\frac{2009\bigl(2008\bigr)}2=2009\boldsymbol{\times}1004$ парне, $\rm sgn(D)=+1$. Отже $I$ і $D$ вимагають парної $P$. Для непарної початкової перестановки монотонного порядку досягти неможливо. В частності не завжди.\n\n$\frac{2010\boldsymbol{\times}2009}2=1005\boldsymbol{\times}2009$ непарне, $\rm sgn(D)=-1$. Тому $P$ парна $\to$ $I$ досяжний, $P$ непарна $\to$ $D$ досяжний. Отже для кожного початкового розташування можна досягти або зростаючого, або спадаючого порядку, а саме зростаючого при парній $P$ і спадаючого при непарній $P$.",
+      "answer": "1. n=2009 – не завжди; монотонний порядок можна отримати лише для парної початкової перестановки, а для непарної ні зростаючий, ні спадаючий досяжний, оскільки sgn(D)=+1. 2. n=2010 – завжди; sgn(D)=-1, отже при парній P досяжний зростаючий порядок, при непарній P досяжний спадаючий порядок.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference gives 1. не завжди and 2. завжди. Student states n=2009 – не завжди and n=2010 – завжди, with additional justification about parity and sign of D. The core truth values for the two cases are identical, so the answers are mathematically equivalent."
+      }
+    }
+  ]
+}

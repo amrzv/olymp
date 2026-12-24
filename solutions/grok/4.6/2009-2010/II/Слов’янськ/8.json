@@ -1,0 +1,25 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#1",
+      "solution": "Нехай зараз брату \\(B\\) років, а сестрі \\(S\\) років.\n\nЧерез 5 років відношення віків дорівнює \\(8:7\\):\n\\[\n\\frac{B+5}{S+5}=\\frac{8}{7}\\implies 7(B+5)=8(S+5)\\implies 7B-8S=5.\\]\n\nРік тому брат був удвічі старший за сестру:\n\\[\nB-1=2(S-1)\\implies B-2S=-1.\\]\n\nЗ другого рівняння \\(B=2S-1\\). Підставляємо в перше:\n\\[\n7(2S-1)-8S=5\\implies 14S-7-8S=5\\implies 6S=12\\implies S=2,\\quad B=3.\n\\]\n\nПеревірка: рік тому віки \\(2\\) і \\(1\\) (відношення \\(2:1\\)); через 5 років віки \\(8\\) і \\(7\\) (відношення \\(8:7\\)).",
+      "answer": "брат 3 роки, сестра 2 роки",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same ages: the brother is 3 years old and the sister is 2 years old. Differences are only grammatical case, punctuation, and wording, not mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#4",
+      "solution": "The infinite string is the concatenation of all positive integers in order: \\(12345678910111213\\ldots\\).\n\nThere are \\(9\\) one-digit numbers, contributing \\(9\\) digits, and \\(90\\) two-digit numbers, contributing \\(180\\) digits. These account for the first \\(189\\) positions.\n\nThe remaining \\(2009-189=1820\\) digits therefore lie among the three-digit numbers (which begin at \\(100\\)). Since \\(1820=606\\cdot 3+2\\), the first \\(606\\) three-digit numbers occupy \\(1818\\) of these digits and take us through the number \\(705\\). The next two digits are the first two digits of \\(706\\), so the \\(2009\\)th digit is the second digit of \\(706\\), which is \\(0\\).",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same result: the digit 0. The reference prefixes this with 'Цифра' (digit) and adds a parenthetical illustration of the concatenated sequence; that is extra wording, not a different mathematical value. The student's '0' is therefore equivalent."
+      }
+    }
+  ]
+}

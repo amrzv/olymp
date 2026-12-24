@@ -1,0 +1,25 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Let the three lines meet at P and let $\\angle A = 2\\alpha$. Since P lies on the perpendicular bisector of AB, $PA = PB$, so $\\angle PBA = \\angle PAB = \\alpha$, because AP is the bisector. Now P lies on the altitude from B, so BP is perpendicular to AC.\n\nCase 1: $A$ is acute. The foot H of the altitude from B lies on ray AC, and in right triangle ABH we get $\\angle ABH = 90^\\circ - 2\\alpha$. The point P lies on the bisector ray inside the angle, on the same side of AB as C, so P is on ray BH and $\\angle ABP = \\angle ABH$. Hence $\\alpha = 90^\\circ - 2\\alpha$, so $\\alpha = 30^\\circ$ and $A = 60^\\circ$.\n\nCase 2: $A = 90^\\circ$. The altitude from B is the line BA. It meets the perpendicular bisector of AB at the midpoint of AB, but it meets the bisector from A at A. These points differ, so this case is impossible.\n\nCase 3: $A$ is obtuse. The foot H lies on the extension of CA beyond A, so $\\angle ABH = 2\\alpha - 90^\\circ$. P must be on the bisector ray, which is on C's side of AB, so P lies on line BH beyond B. Then $\\angle ABP = 180^\\circ - (2\\alpha - 90^\\circ) = 270^\\circ - 2\\alpha$. Setting this equal to $\\alpha$ gives $\\alpha = 90^\\circ$, which is impossible.\n\nCheck for $A = 60^\\circ$: take P on the bisector with $\\angle PAB = \\angle PBA = 30^\\circ$. Then $PA = PB$, and $\\angle ABH = 90^\\circ - 60^\\circ = 30^\\circ$, so P lies on BH. This is consistent.\n\nTherefore $A = 60^\\circ$.",
+      "answer": "$60^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives angle A = 60°, and the student gives 60°. The value and units are the same, and the student's answer is the same result without the label \"angle A\"."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "О 9:00 годинна стрілка стоїть на 270° від 12, хвилинна — на 0°. Швидкість хвилинної стрілки 6°/хв, годинної 0,5°/хв, тож хвилинна наздоганяє годинну зі швидкістю 5,5°/хв. Потрібно надолужити 270°: t = 270/5,5 = 540/11 = 49 1/11 хв (близько 9:49:05).",
+      "answer": "\\frac{540}{11}=49\\frac{1}{11}\\text{ хв}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "540/11 = 49 + 1/11, since 49*11 = 539 and 540 - 539 = 1. So 540/11 = 49 1/11 minutes, which matches the reference answer of 49 1/11 minutes. The units (хв = minutes) also agree."
+      }
+    }
+  ]
+}

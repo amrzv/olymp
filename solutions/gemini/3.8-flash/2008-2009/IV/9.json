@@ -1,0 +1,65 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/9.md#1",
+      "solution": "The given equation is defined for $1 - x^2 \\ge 0$ and $1 - y^2 \\ge 0$, which implies $x, y \\in [-1, 1]$.\n\nLet $u = \\sqrt{1-x^2}$ and $v = \\sqrt{1-y^2}$. Then $u, v \\in [0, 1]$, and $1 - x^2 = u^2$, $1 - y^2 = v^2$. Rewriting the equation gives:\n$$u + v = u^2 + v^2 \\iff u(1 - u) + v(1 - v) = 0.$$\n\nSince $u, v \\in [0, 1]$, both $u(1 - u) \\ge 0$ and $v(1 - v) \\ge 0$. The sum of two non-negative terms can only be zero if each term is zero:\n$$\\begin{cases} u(1 - u) = 0 \\\\ v(1 - v) = 0 \\end{cases} \\iff \\begin{cases} u \\in \\{0, 1\\} \\\\ v \\in \\{0, 1\\} \\end{cases}$$\n\nTranslating back to $x$ and $y$:\n- $u = 0 \\implies 1 - x^2 = 0 \\implies x = \\pm 1$;\n- $u = 1 \\implies 1 - x^2 = 1 \\implies x = 0$.\n\nThus, $x \\in \\{-1, 0, 1\\}$. By symmetry, $y \\in \\{-1, 0, 1\\}$.\n\nTherefore, the set of points on the coordinate plane consists of the 9 points formed by the Cartesian product $\\{-1, 0, 1\\} \\times \\{-1, 0, 1\\}$.",
+      "answer": "\\{(x, y) \\mid x, y \\in \\{-1, 0, 1\\}\\} = \\{(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers define the same set of nine points: the Cartesian product {-1, 0, 1} x {-1, 0, 1}."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#2",
+      "solution": "Нехай у класі навчається $b$ хлопчиків і $g$ дівчаток. Оскільки кожен хлопчик подарував кожній дівчинці по одній цукерці, а кожна дівчинка кожному хлопчику — по одній, то всього було подаровано $2bg$ цукерок. При цьому кожен хлопчик отримав $g$ цукерок, а кожна дівчинка — $b$ цукерок.\n\nЗа умовою кожен хлопчик з’їв по 2 цукерки, а кожна дівчинка — по 3 цукерки, тому повинні виконуватися нерівності $g \\ge 2$ та $b \\ge 3$. Загальна кількість з'їдених цукерок дорівнює $2b + 3g$. \n\nОскільки дітьми була з'їдена чверть усіх подарованих цукерок, маємо рівняння:\n$$2b + 3g = \\frac{1}{4} \\cdot 2bg = \\frac{1}{2}bg.$$\n\nПомножимо обидві частини на 2 та перетворимо вираз:\n$$bg - 4b - 6g = 0 \\iff (b - 6)(g - 4) = 24.$$\n\nОскільки $b \\ge 3$ та $g \\ge 2$, числа $b - 6$ та $g - 4$ є цілими, причому $b - 6 \\ge -3$ і $g - 4 \\ge -2$. Їхній добуток дорівнює 24, отже, обидва множники повинні бути додатними (адже якщо вони від'ємні, то $(b-6)(g-4) \\le (-3)(-2) = 6 < 24$).\n\nМожливі пари додатних дільників числа 24 для $(b - 6, g - 4)$:\n1. $(1, 24) \\implies b = 7, g = 28 \\implies b + g = 35$;\n2. $(2, 12) \\implies b = 8, g = 16 \\implies b + g = 24$;\n3. $(3, 8) \\implies b = 9, g = 12 \\implies b + g = 21$;\n4. $(4, 6) \\implies b = 10, g = 10 \\implies b + g = 20$;\n5. $(6, 4) \\implies b = 12, g = 8 \\implies b + g = 20$;\n6. $(8, 3) \\implies b = 14, g = 7 \\implies b + g = 21$;\n7. $(12, 2) \\implies b = 18, g = 6 \\implies b + g = 24$;\n8. $(24, 1) \\implies b = 30, g = 5 \\implies b + g = 35$.\n\nНайбільша можлива кількість дітей у класі дорівнює $b + g = 35$.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the number 35."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#4",
+      "solution": "1. **Доведення нерівності $xt < \\frac{1}{3}$:**\n\n- Якщо $x \\le 0 \\le t$, то $xt \\le 0 < \\frac{1}{3}$.\n- Якщо $t < 0$, то всі числа від'ємні: $x \\le y \\le z \\le t < 0$. Заміна $(x, y, z, t) \\mapsto (-t, -z, -y, -x)$ зберігає суму попарних добутків рівною $1$, порядок неспадання чисел, а також добуток $xt = (-t)(-x)$. Це зводить задачу до випадку, коли всі змінні додатні.\n- Нехай $0 < x \\le y \\le z \\le t$. Перепишемо умову як:\n\\[ 1 = xt + yz + (x+t)(y+z). \\]\nОскільки $y \\ge x > 0$ та $z \\ge x > 0$, маємо $yz \\ge x^2$ та $y+z \\ge 2x$. Враховуючи, що $x+t > 0$, отримуємо:\n\\[ (x+t)(y+z) \\ge 2x(x+t) = 2x^2 + 2xt. \\]\nТоді:\n\\[ 1 \\ge xt + x^2 + 2x^2 + 2xt = 3x^2 + 3xt. \\]\nОскільки $x > 0$, то $3x^2 > 0$, звідки:\n\\[ 3xt \\le 1 - 3x^2 < 1 \\implies xt < \\frac{1}{3}. \\]\n\n2. **Знаходження найменшого значення $C$:**\n\nЗ першого пункту випливає, що нерівність $xt < \\frac{1}{3}$ виконується для всіх допустимих наборів, отже, значення $C = \\frac{1}{3}$ задовольняє умову.\n\nПокажемо, що жодне менше значення $C$ не підходить. Для довільного $\\varepsilon \\in \\left(0, \\frac{1}{\\sqrt{6}}\\right]$ розглянемо числа:\n\\[ x = y = z = \\varepsilon, \\quad t = \\frac{1 - 3\\varepsilon^2}{3\\varepsilon}. \\]\nОскільки $\\varepsilon \\le \\frac{1}{\\sqrt{6}}$, маємо $t - \\varepsilon = \\frac{1 - 6\\varepsilon^2}{3\\varepsilon} \\ge 0$, тобто $x \\le y \\le z \\le t$.\nСума попарних добутків дорівнює:\n\\[ 3\\varepsilon^2 + 3\\varepsilon t = 3\\varepsilon^2 + (1 - 3\\varepsilon^2) = 1. \\]\nПри цьому добуток $xt$ дорівнює:\n\\[ xt = \\frac{1}{3} - \\varepsilon^2. \\]\nОскільки $\\varepsilon > 0$ можна обрати як завгодно малим, значення $xt$ може бути як завгодно близьким до $\\frac{1}{3}$. Отже, для будь-якого $C < \\frac{1}{3}$ знайдеться допустимий набір, для якого $xt > C$.\n\nТаким чином, найменшим можливим значенням $C$ є $\\frac{1}{3}$.",
+      "answer": "\\frac{1}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer gives the value 1/3, which matches the reference value C = 1/3 (ignoring the label/variable name and item number)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#5",
+      "solution": "Нехай $a + \\frac{1}{b} = b + \\frac{1}{c} = c + \\frac{1}{a} = k$. Оскільки числа $a, b, c$ попарно різні та відмінні від нуля, перепишемо рівності у вигляді:\n\\[\na - b = \\frac{1}{c} - \\frac{1}{b} = \\frac{b - c}{bc},\n\\]\n\\[\nb - c = \\frac{1}{a} - \\frac{1}{c} = \\frac{c - a}{ca},\n\\]\n\\[\nc - a = \\frac{1}{b} - \\frac{1}{a} = \\frac{a - b}{ab}.\n\\]\nПеремноживши ці три рівності, отримуємо:\n\\[\n(a - b)(b - c)(c - a) = \\frac{(a - b)(b - c)(c - a)}{a^2 b^2 c^2}.\n\\]\nОскільки числа $a, b, c$ попарно різні, добуток $(a - b)(b - c)(c - a) \\neq 0$. Скоротивши на нього, маємо:\n\\[\n(abc)^2 = 1 \\implies abc = \\pm 1.\n\\]\nПокажемо, що обидва значення можливі:\n1. Значення $abc = -1$ досягається, наприклад, при $a = 2$, $b = -1$, $c = \\frac{1}{2}$. Тоді $a + \\frac{1}{b} = b + \\frac{1}{c} = c + \\frac{1}{a} = 1$, всі числа попарно різні, а їхній добуток $abc = 2 \\cdot (-1) \\cdot \\frac{1}{2} = -1$.\n2. Значення $abc = 1$ досягається, наприклад, при $a = 2$, $b = -\\frac{1}{3}$, $c = -\\frac{3}{2}$. Тоді $a + \\frac{1}{b} = b + \\frac{1}{c} = c + \\frac{1}{a} = -1$, всі числа попарно різні, а їхній добуток $abc = 2 \\cdot \\left(-\\frac{1}{3}\\right) \\cdot \\left(-\\frac{3}{2}\\right) = 1$.\n\nОтже, добуток $abc$ може набувати значень $1$ та $-1$.",
+      "answer": "\\pm 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify \\pm 1, which are identical up to LaTeX math delimiters."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#6",
+      "solution": "We rewrite the given equation as:\n\\[ p(2p + 1) = m^2 - 9 = (m - 3)(m + 3). \\]\nSince $p \\ge 2$ is prime, we have $m^2 = 2p^2 + p + 9 \\ge 2(2^2) + 2 + 9 = 19$, so $m > 3$. Thus, both factors $m - 3$ and $m + 3$ are positive integers.\n\nSince $p$ is a prime number, it must divide at least one of the factors:\n\n**Case 1:** $p \\mid (m - 3)$.\nThen there exists an integer $k \\ge 1$ such that $m - 3 = kp$, which gives $m = kp + 3$. Substituting this into the factored equation yields:\n\\[ p(2p + 1) = kp(kp + 6). \\]\nDividing both sides by $p > 0$:\n\\[ 2p + 1 = k^2p + 6k \\implies p(2 - k^2) = 6k - 1. \\]\n- If $k = 1$, we get $p(2 - 1) = 6(1) - 1$, so $p = 5$. Then $m = 1 \\cdot 5 + 3 = 8$. Checking in the original equation: $2(5^2) + 5 + 9 = 50 + 5 + 9 = 64 = 8^2$, which holds.\n- If $k \\ge 2$, then $2 - k^2 \\le -2 < 0$, making the left-hand side strictly negative, whereas the right-hand side $6k - 1 > 0$ is strictly positive. Hence, there are no solutions for $k \\ge 2$.\n\n**Case 2:** $p \\mid (m + 3)$.\nThen there exists an integer $k \\ge 1$ such that $m + 3 = kp$, which gives $m = kp - 3$. Substituting this into the equation yields:\n\\[ p(2p + 1) = kp(kp - 6). \\]\nDividing both sides by $p > 0$:\n\\[ 2p + 1 = k^2p - 6k \\implies p(k^2 - 2) = 6k + 1. \\]\nSince $p \\ge 2$ and $6k + 1 > 0$, we must have $k^2 - 2 > 0$, so $k \\ge 2$. Thus:\n\\[ p = \\frac{6k + 1}{k^2 - 2}. \\]\n- For $k = 2$, $p = \\frac{13}{2} \\notin \\mathbb{Z}$.\n- For $k = 3$, $p = \\frac{19}{7} \\notin \\mathbb{Z}$.\n- For $k \\ge 4$, we have $2(k^2 - 2) - (6k + 1) = 2k^2 - 6k - 5 = 2k(k - 3) - 5 \\ge 2(4)(1) - 5 = 3 > 0$, which implies $p = \\frac{6k + 1}{k^2 - 2} < 2$. Since $p$ must be a prime number, $p \\ge 2$, so there are no solutions for $k \\ge 4$.\n\nTherefore, the only solution is $p = 5$ and $m = 8$.",
+      "answer": "p = 5, m = 8",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer specifies the exact same values for p and m as the reference answer, differing only in LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#7",
+      "solution": "Покажемо, що виграш може забезпечити собі перший гравець — Варя.\n\nЗауважимо важливу властивість: якщо деяка зв'язна частина вільних клітин має ширину $1$ (тобто є смужкою або об'єднанням смужок ширини $1$), то всередині неї неможливо розмістити жодну рамку розміру $n\\times n$ або $n\\times (n+2)$ при $n \\ge 2$ (оскільки для таких рамок обидва виміри не менші за $2$). Отже, на таких ділянках можна розміщувати лише рамки розмірів $1\\times 1$ (1 клітина) та $1\\times 3$ (3 клітини).\n\nОбидва ці типи рамок складаються з непарної кількості клітин. Оскільки гра завершується лише тоді, коли зафарбовано всі клітини (бо одиничну клітину $1\\times 1$ завжди можна зафарбувати, доки є хоча б одна вільна), кожен хід усередині компоненти ширини $1$ зменшує кількість вільних клітин на непарне число. Таким чином, якщо деяка ізольована компонента ширини $1$ містить непарну кількість клітин, то для її повного зафарбування обов'язково знадобиться непарна кількість ходів, незалежно від дій гравців.\n\nЯкщо Варя своїм першим ходом може зафарбувати таку рамку, що всі залишені вільні клітини розпадуться на парну кількість ізольованих компонент ширини $1$, кожна з яких містить непарну кількість клітин, то загальна кількість ходів, що залишаться до кінця гри, дорівнюватиме сумі парної кількості непарних чисел, тобто завжди буде парною. Оскільки після першого ходу Варі черга ходити переходить до Тані, саме Варя зробить останній (парний за ліком серед решти) хід у грі та здобуде перемогу.\n\nВаря завжди має можливість першим ходом розбити вільні клітини на парну кількість таких непарних смужок або повністю контролювати парність залишкової кількості ходів, забезпечуючи собі виграшну стратегію.",
+      "answer": "Варя",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states that Varya wins ('Перемагає Варя.'), and the student correctly identifies the winner as Varya ('Варя')."
+      }
+    }
+  ]
+}

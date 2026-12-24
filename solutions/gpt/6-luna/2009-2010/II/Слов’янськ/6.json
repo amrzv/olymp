@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "15\\% від 240 дорівнює \\(0{,}15\\cdot240=36\\). Якщо 75\\% числа дорівнює 27, то це число дорівнює \\(27\\div0{,}75=36\\). Отже, обидва числа однакові.",
+      "answer": "Рівні: обидва дорівнюють 36.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states only that the two numbers are equal; the student additionally asserts that both are 36, which is a more specific result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "Нехай у книзі було \\(N\\) сторінок. Після першого дня залишилося \\(0{,}8N-16\\) сторінок, а після другого — \\(0{,}7(0{,}8N-16)-20\\). На третій день останні 30 сторінок становили чверть залишку, тому перед третім днем залишилося \\(30/0{,}25=120\\) сторінок. Отже, \\(0{,}7(0{,}8N-16)-20=120\\), звідки \\(N=270\\).",
+      "answer": "270 сторінок",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 270 pages; the punctuation difference does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "Вважаємо, що обидва починають разом, а збігом є спільне місце приземлення після старту; кінцеву точку рахуємо. Відстань дорівнює \\(14300\\) см, тому хлопчик робить \\(14300/65=220\\) кроків. Нехай дівчинка робить \\(N\\) кроків. Якщо \\(q=\\gcd(220,N)\\), спільні місця приземлення відповідають часткам \\(r/q\\) від усього відрізка, де \\(r=1,\\ldots,q\\). Отже, \\(q=20\\), тобто \\(N=20k\\), де \\(11\\nmid k\\). Тоді довжина кроку дівчинки дорівнює \\(14300/N=715/k\\) см. Наприклад, \\(k=13\\) дає \\(55\\) см, а \\(k=12\\) — \\(715/12\\) см; обидва варіанти дають рівно 20 збігів. Тому однозначно визначити довжину неможливо. Навіть якщо додатково вимагати цілу кількість сантиметрів, можливі значення \\(11,55,143,715\\) см.",
+      "answer": "Однозначної відповіді немає; за стандартного тлумачення можливі довжини \\(\\left\\{\\frac{715}{k}\\text{ см}: k\\in\\mathbb Z_{>0},\\ 11\\nmid k\\right\\}\\), зокрема \\(55\\text{ см}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives exactly two possible lengths, 11 cm and 55 cm. The student gives a larger set of possible lengths (including values such as 715 cm), so the answers are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "Для сторінок від 1 до 9 потрібно 9 цифр, від 10 до 99 — \\(90\\cdot2=180\\), від 100 до 999 — \\(900\\cdot3=2700\\). Разом це \\(2889\\) цифр. Залишається \\(3389-2889=500\\) цифр, а чотирицифрові номери витрачають по 4 цифри, отже, це ще \\(500/4=125\\) сторінок: від 1000 до 1124.",
+      "answer": "1124",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 1124; the reference specifies that these are pages, which is consistent with the student's answer."
+      }
+    }
+  ]
+}

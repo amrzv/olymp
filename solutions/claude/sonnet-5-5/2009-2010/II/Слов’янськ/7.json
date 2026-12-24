@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#1",
+      "solution": "Нехай минулої зими ціна лиж була P. Влітку її знизили на 10%, тож вона стала 0,9P. Взимку цю ціну підняли на 10%: 0,9P·1,1 = 0,99P. Отже, нинішня ціна становить 99% від минулорічної, тобто вона на 1% менша.",
+      "answer": "Ціна цієї зими на 1% нижча за минулорічну (становить 99% від неї).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say the price decreased by 1%. The student's version states that the price is 1% lower than last year's, which is 99% of it, and this agrees with the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#4",
+      "solution": "Rewrite the equation as bc = 7a − 105 = 7(a − 15). Since 7 divides bc and 7 is prime, one of b, c equals 7. By symmetry take b = 7; then c = a − 15, so c > 0 forces a > 15.\n\nBecause a > 15, a is not 2, so a is odd. Then c = a − 15 is even, and being prime it equals 2. This gives a = 17.\n\nCheck: 7·17 − 7·2 = 119 − 14 = 105, which holds.\n\nIf b = c = 7, then a = 22, which is not prime, so this case gives nothing new.\n\nSwapping b and c gives the second triple.",
+      "answer": "(a,b,c)=(17,7,2) and (17,2,7)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the same two triples, (17,7,2) and (17,2,7), as the reference answer. Only the notation differs: the student labels the variables (a,b,c) and uses commas instead of semicolons."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#5",
+      "solution": "Число ділиться на 8 тоді й лише тоді, коли на 8 ділиться число, утворене його трьома останніми цифрами.\n\nМінімум. Сума цифр шестицифрового числа не менша за 1, бо перша цифра ненульова. Число 100000 = 8·12500 ділиться на 8 і має суму цифр 1. Отже, мінімум дорівнює 1.\n\nМаксимум. Три перші цифри дають суму щонайбільше 27 (999). Залишається знайти найбільшу суму цифр трицифрового закінчення abc (допускаються нулі на початку), яке ділиться на 8.\n- Сума 27: лише 999, а 999 mod 8 = 7, не підходить.\n- Сума 26: 998, 989, 899 мають остачі 6, 5, 3, не підходять.\n- Сума 25: 997, 979, 799, 988, 898, 889 мають остачі 5, 3, 7, 4, 2, 1, не підходять.\n- Сума 24: 888 = 8·111 підходить.\n\nОтже, сума останніх трьох цифр не перевищує 24, а загальна сума не перевищує 27 + 24 = 51. Число 999888 ділиться на 8 і має суму цифр 51. Отже, максимум дорівнює 51.",
+      "answer": "Найменша сума цифр: 1 (наприклад, 100000); найбільша сума цифр: 51 (наприклад, 999888).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the minimum digit sum as 1 and the maximum as 51, which match the reference answer '1; 51'. The extra examples (100000 and 999888) do not change the result. The digit sum of 999888 is 27+24=51, so the example is consistent."
+      }
+    }
+  ]
+}

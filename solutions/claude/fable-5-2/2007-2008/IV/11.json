@@ -1,0 +1,55 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/11.md#1",
+      "solution": "Позначимо $a=\\tfrac12$, $b=\\sin\\alpha$, $c=\\cos 3\\alpha$ і розглянемо $f(x)=|x-a|+|x-b|$.\n\n1) Нехай $a\\ne b$. Тоді $f$ дорівнює сталій $|a-b|$ на всьому відрізку між $a$ і $b$, строго спадає ліворуч від нього і строго зростає праворуч. Тому рівняння $f(x)=c$ не має розв’язків при $c<|a-b|$, має нескінченно багато розв’язків (увесь відрізок) при $c=|a-b|$ і рівно два розв’язки при $c>|a-b|$. Єдиного розв’язку в цьому випадку не буває.\n\n2) Нехай $a=b$, тобто $\\sin\\alpha=\\tfrac12$. Тоді рівняння має вигляд $2|x-\\tfrac12|=c$. Воно має єдиний розв’язок тоді й лише тоді, коли $c=0$ (при $c>0$ розв’язків два, при $c<0$ жодного), і цей розв’язок $x=\\tfrac12$.\n\nОтже, потрібно одночасно $\\sin\\alpha=\\tfrac12$ і $\\cos3\\alpha=0$. Оскільки $\\cos3\\alpha=4\\cos^3\\alpha-3\\cos\\alpha=\\cos\\alpha\\,(1-4\\sin^2\\alpha)$, то при $\\sin\\alpha=\\tfrac12$ умова $\\cos3\\alpha=0$ виконується автоматично.\n\nВідповідь: $\\alpha=(-1)^k\\dfrac{\\pi}{6}+\\pi k$, $k\\in\\mathbb{Z}$; єдиний розв’язок $x=\\dfrac12$.",
+      "answer": "$\\alpha = (-1)^k\\dfrac{\\pi}{6} + \\pi k,\\ k\\in\\mathbb{Z}$ (тобто $\\sin\\alpha = \\tfrac12$); єдиний розв’язок $x = \\dfrac12$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the same set of alpha values, (-1)^n \\pi/6 + \\pi n with n an integer (equivalently sin alpha = 1/2), and the same unique solution x = 1/2. The only differences are the index letter and the order of presentation."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#2",
+      "solution": "Replace $x$ by $-2-x$ in the given equation. The left-hand side does not change, because $f(f(y)+2+(-2-x))=f(f(y)-x)$ and $f(f(y)-(-2-x))=f(f(y)+2+x)$. The right-hand side becomes $yf(y)(-x-1)=-yf(y)(x+1)$. Hence $yf(y)(x+1)=-yf(y)(x+1)$ for all real $x,y$, i.e. $2yf(y)(x+1)=0$. Taking $x=0$ gives $yf(y)=0$ for every $y$, so $f(y)=0$ for all $y\\neq 0$.\n\nNow put $y=1$ and $x=0$ in the original equation. Since $f(1)=0$, it reads $f(2)+f(0)=1\\cdot f(1)\\cdot 1=0$. As $f(2)=0$, we get $f(0)=0$. Therefore $f(x)=0$ for all real $x$.\n\nCheck: for $f\\equiv 0$ both sides of the equation equal $0$, so it is a solution.\n\nAnswer: the only such function is $f\\equiv 0$.",
+      "answer": "f(x)=0 \\text{ for all } x\\in\\mathbb{R}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the function is identically zero, f(x)=0 for all x; the student's explicit quantifier does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#4",
+      "solution": "Since $[m^2,n^2]=[m,n]^2$ and $(m^2,n^2)=(m,n)^2$ (compare prime exponents), the equation is equivalent to\n$$[a,b]^2+[b,c]^2+[c,a]^2=\\big((a,b)(b,c)(c,a)\\big)^2.$$\n\nHow a solution is found: writing $g=(a,b,c)$ and $a=g\\,pr\\,u,\\ b=g\\,pq\\,v,\\ c=g\\,qr\\,w$ with $u,v,w$ pairwise coprime reduces the equation to $u^2v^2+v^2w^2+w^2u^2=g^4$. The identity $u^2v^2+(u+v)^2(u^2+v^2)=(u^2+uv+v^2)^2$ with $w=u+v$ and $3^2+3\\cdot5+5^2=7^2$ gives $(u,v,w,g)=(3,5,8,7)$, i.e. $15^2+40^2+24^2=2401=7^4$.\n\nExplicit infinite family: let $p$ be any odd natural number and take $a=21p,\\ b=35p,\\ c=56$. Then\n$(a,b)=7p$, $(b,c)=7(5p,8)=7$, $(c,a)=7(8,3p)=7$,\nso $[a,b]=105p$, $[b,c]=280p$, $[c,a]=168p$.\n\nLeft side: $p^2(105^2+280^2+168^2)=49p^2(15^2+40^2+24^2)=49p^2\\cdot 2401=7^6p^2$.\nRight side: $(7p\\cdot7\\cdot7)^2=7^6p^2$.\n\nThe two sides are equal for every odd $p$ (for $p=1$: $(21,35,56)$ gives $11025+78400+28224=117649=49^3$). Hence the equation has infinitely many solutions in natural numbers.",
+      "answer": "Infinitely many solutions (безліч розв'язків)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that there are infinitely many solutions; the difference is only in language."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#5",
+      "solution": "Interpretation: we seek the largest number of consecutive terms of an increasing arithmetic progression that can all be terms of the sequence $\\{f_n\\}$. (Read literally with no restriction, the question is trivial: the progression $1,2,3,4,\\dots$ contains every $f_n$.)\n\nThe sequence is $1,2,3,5,8,13,\\dots$; it is strictly increasing and all terms are positive.\n\nExample with 3 terms: $1,2,3$ are consecutive terms of a progression with difference $1$. More generally $f_k, f_{k+2}, f_{k+3}$ work, since $f_{k+2}-f_k=f_{k+1}=f_{k+3}-f_{k+2}$.\n\nFour terms are impossible. Suppose $a<b<c<e$ are terms of $\\{f_n\\}$ forming consecutive terms of an arithmetic progression with difference $d>0$. Let $e=f_n$ and $c=f_m$ with $m<n$. Since three smaller terms of the sequence exist, $n\\ge 4$.\n\nIf $m\\le n-2$, then $b=2c-e\\le 2f_{n-2}-f_n=f_{n-2}-f_{n-1}<0$, which is impossible.\n\nHence $m=n-1$, so $d=f_n-f_{n-1}=f_{n-2}$. Then $a=e-3d=f_n-3f_{n-2}=f_{n-1}-2f_{n-2}=f_{n-3}-f_{n-2}<0$, which is again impossible because all terms of the sequence are positive.\n\nTherefore the maximum is $3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 3."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#6",
+      "solution": "Cities are vertices and routes are edges: we have a connected simple $k$-regular graph on $n$ vertices, and the company chooses it so that the number of edges whose removal disconnects it is as small as possible. We find this minimum.\n\n1) $n=2008$. The graph is connected, so at least one edge must be removed. Example where one suffices: for even $2t\\ge 4$ take the cycle $v_1v_2\\dots v_{2t}$ together with the diagonals $v_iv_{i+t}$ ($i=1,\\dots,t$); this graph is connected and 3-regular. Delete the edge $v_1v_2$ and add a new vertex $w$ joined to $v_1$ and $v_2$. The result is a connected graph $H_{2t+1}$ on $2t+1$ vertices in which $w$ has degree 2 and all other vertices have degree 3. Take $H_{1003}$ and $H_{1005}$ ($1003+1005=2008$) and join their two vertices $w$ by an edge. We obtain a connected 3-regular graph on 2008 vertices in which this last edge is a bridge, so closing 1 route disconnects it. Answer: 1.\n\n2) $n=2007$. Let $k$ be the common degree. The sum of degrees $2007k$ is even, so $k$ is even. Suppose removing a single edge $uv$ disconnects the graph. Then in the component containing $u$, the vertex $u$ has degree $k-1$ (odd) and every other vertex has degree $k$ (even), so the sum of degrees in this component is odd, which is impossible. Hence at least 2 routes must be closed. Example: a cycle through all 2007 cities is connected and 2-regular, and closing any two of its routes disconnects it. Answer: 2.",
+      "answer": "1) n = 2008: 1 рейс; 2) n = 2007: 2 рейси",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives 1 for part 1 and 2 for part 2, matching the reference answers 1 and 2; the added labels (n = 2008, n = 2007, 'рейс') are only context."
+      }
+    }
+  ]
+}

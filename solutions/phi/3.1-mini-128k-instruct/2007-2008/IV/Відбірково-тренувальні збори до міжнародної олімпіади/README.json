@@ -1,0 +1,35 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "```json\n{\"solution\": \"Це потрібно знайти кількість символів, що з'єднаються в ряд, де не буде допусканий нижче значення у символі, а також не буде допускано повторування символів. Відповідно, в рядку в першому місці можна зайняти значення від 33 по 9 (10 разів), декілька разів яке можливо з'єднати символів з різними цифрами і буквами. Звідси, кількість таких комбінацій буде ${9 \\\\choose 10}^2 = 1,348,571,662,51.\", \"final_answer\": \"1,348,571,662,51\"}\n```",
+      "answer": "${33 \\choose 19} + {33 \\choose 18}^{10} = 9,953,472,630,859,375$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The answer does not follow the binomial theorem or any known combinatorial identity; it appears incorrect."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Будите $f(x) = x$ для всіх $x \\in \\mathbb{R}^+$",
+      "answer": "$f(x) = x$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's function does not have the correct coefficient in front of 'x'. The reference answer multiplies by 2 while the student's answer has a coefficient of 1."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#8",
+      "solution": "```json\n{\n  \"final_answer\": \"[1052673, 1052674, 1052675, ...]\",\n  \"solution\": \"Проте за умову $f(m+n) \\ge f(m) + f(f(n)) - 1$ для всіх $m, n \\in \\mathbb{N}$, $f$ може досягти значення 1052673. Для інших значень $f$ неможливе, оскільки це не може бути невимірна функція.\"\n}\n```",
+      "answer": "1052673, 1052674, 1052675, ...",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer represents a sequence starting at 1052673 and incremented by 1 for each subsequent number while the reference indicates an arithmetic progression beginning with 1 and ending with 2009. The two sequences do not denote the same mathematical result."
+      }
+    }
+  ]
+}

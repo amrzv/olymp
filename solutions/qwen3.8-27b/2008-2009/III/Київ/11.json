@@ -1,0 +1,35 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "Let $x=\\sqrt{2008}$ and $y=\\sqrt{2009}$, so $x<y$. Define $F(t)=\\sqrt{t+y}-\\sqrt{t+x}$. Then\n$$F(t)=\\frac{y-x}{\\sqrt{t+y}+\\sqrt{t+x}},$$\nwhich is strictly decreasing as $t$ increases because the denominator is strictly increasing. Since $2008<2009$, we have $F(2008)>F(2009)$. But\n$$F(2008)-F(2009)=(\\sqrt{2008+y}+\\sqrt{2009+x})-(\\sqrt{2008+x}+\\sqrt{2009+y}),$$\nwhich is exactly the difference of the two given numbers. Hence the first number is greater than the second.",
+      "answer": "\\sqrt{2008 + \\sqrt{2009}} + \\sqrt{2009 + \\sqrt{2008}} > \\sqrt{2008 + \\sqrt{2008}} + \\sqrt{2009 + \\sqrt{2009}}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the first number is greater. The student's answer asserts an inequality in which the first expression is on the left and is greater than the second expression, so it expresses the same conclusion."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "Let a = 2009/n^2. Then\nf(x)=cos(nx)sin(ax)=1/2[sin((n+a)x)+sin((a-n)x)].\nSuppose 3π is a period. Put A=n+a and B=a-n. For n≥1 we have A>0, B≠0, and A≠±B, because A=B would imply n=0 and A=-B would imply a=0. Hence the two sinusoidal components have distinct frequencies up to sign, so their linear independence forces each component to be invariant under x→x+3π. Thus\nsin(A(x+3π))=sin(Ax) and sin(B(x+3π))=sin(Bx) for all x,\nwhich is equivalent to A·3π and B·3π being multiples of 2π. Therefore\n3A/2=3(n+a)/2 ∈ Z and 3B/2=3(a-n)/2 ∈ Z.\nSince 3A/2+3B/2=3n is already an integer, it is enough to require\n3(n+2009/n^2)/2=(3n^3+6027)/(2n^2) ∈ Z.\nHence 2n^2 | 3n^3+6027.\n\nIf n were even, the numerator would be odd while the denominator is even, impossible. Thus n is odd. For any odd prime p^e || n, the condition gives p^{2e} | 3n^3+6027. But p^{2e} | 3n^3, so p^{2e} | 6027. Now\n6027=3·2009=3·7^2·41.\nTherefore n may contain only the prime 7, and at most to the first power. Hence n=1 or n=7.\n\nCheck: n=1 gives 3(1+2009)/2=3015∈Z, and n=7 gives 3(7+2009/49)/2=3(7+41)/2=72∈Z. Both are valid.",
+      "answer": "\\{1,7\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same set of values, {1, 7}."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "Нумеруємо рядки й стовпці від 0 до 2008; центр має індекси (1004,1004). Відстань короля — це Чебішівська відстань max(|i-1004|,|j-1004|). Оскільки в кожному рядку та стовпчику кожне число зустрічається рівно один раз, клітини з числом 1 утворюють перестановку: рівно по одній 1 у кожному рядку та в кожному стовпчику.\n\nВерхня межа. Припустімо, що найближча 1 віддалена щонайменше на 503 клітини. Тоді жодна 1 не може стояти одночасно в рядку з |i-1004|≤502 і в стовпці з |j-1004|≤502. Рядків із |i-1004|≤502 є 1005 (від 502 до 1506 включно). У кожній із цих 1005 рядків 1 має стояти в одному зі стовпців із |j-1004|≥503, тобто в 2009-1005=1004 стовпцях. Але в цих 1005 рядках рівно 1005 клітинок з числом 1, і вони мають бути в різних стовпцях. Це неможливо. Отже максимальна відстань не більше 502.\n\nПриклад для 502. Визначимо таблицю a_{i,j}=1+((i-j+1003) mod 2009), де mod повертає остачу 0,...,2008. Для фіксованого i значення i-j+1003 пробігає всі остачі при j=0,...,2008, і те саме для фіксованого j; отже, в кожному рядку та стовпчику присутні всі числа 1,...,2009.\n\nЧисло 1 стоїть тоді і тільки тоді, коли i-j+1003≡0 (mod 2009), тобто j≡i+1003 (mod 2009). Для рядків 503≤i≤1505, які віддалені від центру на ≤501, відповідні стовпці j є 1506,...,2008,0,...,499, тобто жоден не лежить у проміжку 503≤j≤1505. Тому в цих рядках відстань до 1 по стовпцю щонайменше 502. У всіх інших рядках відстань до 1 по рядку вже щонайменше 502. Отже в цьому заповненні найближча 1 знаходиться на відстані щонайменше 502.\n\nОскільки значення більше 502 неможливе, а значення 502 досягається, максимальна відстань дорівнює 502.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical number 502."
+      }
+    }
+  ]
+}

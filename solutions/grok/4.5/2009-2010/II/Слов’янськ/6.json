@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "Обчислимо 15% від 240: \\(0{,}15 \\cdot 240 = 36\\).\n\nНехай шукане число дорівнює \\(x\\). Тоді \\(0{,}75x = 27\\), звідки \\(x = 27 / 0{,}75 = 27 \\cdot \\frac{4}{3} = 36\\).\n\nОбидва значення рівні 36, отже вони рівні.",
+      "answer": "вони рівні (обидва = 36)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the two numbers are equal. The student's parenthetical that both equal 36 is extra detail that does not contradict the reference's claim of equality; the core mathematical conclusion matches across languages."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "Let the total number of pages be \\(x\\).\n\nAfter the first day the student has read \\(0.2x + 16\\) pages, so the remainder is\n\\[0.8x - 16.\\]\n\nOn the second day the student reads \\(0.3(0.8x - 16) + 20\\) pages. The remainder after the second day is therefore\n\\[0.7(0.8x - 16) - 20.\\]\n\nOn the third day the student reads \\(0.75\\) of this remainder together with the final \\(30\\) pages. Consequently the quarter of the remainder that is left equals \\(30\\):\n\\[0.25\\bigl(0.7(0.8x - 16) - 20\\bigr) = 30.\\]\nSolving the equation step by step yields\n\\[0.7(0.8x - 16) - 20 = 120,\\]\n\\[0.7(0.8x - 16) = 140,\\]\n\\[0.8x - 16 = 200,\\]\n\\[0.8x = 216,\\]\n\\[x = 270.\\]\n\nVerification:\n- Day 1: \\(0.2\\cdot 270 + 16 = 70\\), remainder \\(200\\);\n- Day 2: \\(0.3\\cdot 200 + 20 = 80\\), remainder \\(120\\);\n- Day 3: \\(0.75\\cdot 120 + 30 = 120\\).\n\nAll pages are accounted for, confirming that the book contains \\(270\\) pages.",
+      "answer": "270",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number 270. The reference appends the Ukrainian word сторінок (pages), a language/unit label that does not alter the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "Convert the distance to centimetres: \\(D=143\\,\\mathrm{m}=14300\\,\\mathrm{cm}\\). Let the boy's step length be \\(a=65\\,\\mathrm{cm}\\) and the girl's step length be \\(b\\,\\mathrm{cm}\\). Both children cover the distance with an integer number of steps, so \\(a\\mid D\\) and \\(b\\mid D\\). Consequently the least common multiple \\(L=\\operatorname{lcm}(a,b)\\) also divides \\(D\\).\n\nThe points at which their footprints coincide (excluding the common starting point) are exactly the positive multiples of \\(L\\) that do not exceed \\(D\\). The problem states that there are precisely 20 such points, therefore\n\\[\n\\frac{D}{L}=20\\implies L=\\frac{14300}{20}=715\\,\\mathrm{cm}.\n\\]\nThus we must solve\n\\[\n\\operatorname{lcm}(65,b)=715.\n\\]\nBy the relation \\(\\operatorname{lcm}(x,y)=xy/\\gcd(x,y)\\) this equation becomes\n\\[\n\\frac{65\\,b}{\\gcd(65,b)}=715\\implies\\frac{b}{\\gcd(65,b)}=11.\n\\]\nLet \\(d=\\gcd(65,b)\\). Then \\(b=11d\\) where \\(d\\mid 65\\), and the coprimality condition\n\\[\n\\gcd\\Bigl(\\frac{65}{d},11\\Bigr)=1\n\\]\nholds automatically because \\(11\\nmid 65\\). The positive divisors of \\(65=5\\cdot13\\) are \\(1,5,13,65\\), giving the four candidates\n\\[\nb=11,55,143,715.\n\\]\nEach of them divides \\(D\\) and satisfies \\(\\operatorname{lcm}(65,b)=715\\), so each is a mathematically admissible length of the girl's step.",
+      "answer": "11\\text{ cm},\\ 55\\text{ cm},\\ 143\\text{ cm},\\ 715\\text{ cm}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference gives only 11 or 55 cm; student lists four lengths including two extras (143 cm, 715 cm), so the solution sets differ."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "Сторінки нумеруються, починаючи з 1.\n\nЦифри для сторінок 1–9: \\(9 \\times 1 = 9\\).\n\nЦифри для сторінок 10–99: \\(90 \\times 2 = 180\\).\n\nРазом до 99: \\(9 + 180 = 189\\).\n\nЦифри для сторінок 100–999: \\(900 \\times 3 = 2700\\).\n\nРазом до 999: \\(189 + 2700 = 2889\\).\n\nЗалишок цифр: \\(3389 - 2889 = 500\\).\n\nЦі цифри припадають на 4-значні номери (починаючи з 1000). Кількість таких сторінок: \\(500 / 4 = 125\\).\n\nОтже, останні сторінки — від 1000 до \\(1000 + 125 - 1 = 1124\\).\n\nПеревірка: \\(125 \\times 4 = 500\\), загальна кількість цифр \\(2889 + 500 = 3389\\).",
+      "answer": "1124",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the number 1124; 'сторінок' is only a language/unit label for pages and does not change the mathematical value."
+      }
+    }
+  ]
+}

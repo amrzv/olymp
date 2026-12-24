@@ -1,0 +1,35 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "Для $k\\ne 1$ рівняння є квадратним. Єдиний (подвійний) дійсний корінь має місце при $D=0$.\n\n$$D=(k+4)^{2}-4(k-1)(k+7)=k^{2}+8k+16-4k^{2}-24k+28=-3k^{2}-16k+44.$$ \n\n$D=0\\iff 3k^{2}+16k-44=0$.\n\n$$\\Delta_{k}=16^{2}+4\\cdot3\\cdot44=784=28^{2},$$ \n\n$$k_{1,2}=\\frac{-16\\pm28}{6},\\qquad k_{1}=2,\\;k_{2}=-\\frac{22}{3}.$$\n\nПри $k=2$: $x^{2}+6x+9=(x+3)^{2}=0$, $x_{0}=-3$;\nпри $k=-22/3$: $-(25/3)x^{2}-(14/3)x+7/3=0$ має подвійний корінь.\n\nПри виродженні $k-1=0$, тобто $k=1$, рівняння стає лінійним $5x+8=0$ з єдиним розв'язком $x=-8/5$. Якщо вимагати справжнього квадратного рівняння, $k\\ne1$, то єдиний корінь отримується саме при $k=2$ і $k=-22/3$, причому при $k=1$ рівняння вироджується в лінійне з одним коренем.",
+      "answer": "$k=2\\ \\text{або}\\ k=-\\dfrac{22}{3}\\;\\text{(квадратний випадок)}$. Зауваження: при виродженні $k=1$ рівняння $5x+8=0$ також має єдиний розв'язок $x=-8/5$.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference set is formally written as {1, 2m, -22/3}. Literally 2m is not the same value as 2 and the reference lists k=1 as a member of the solution set on the same footing as the other values. The student’s stated quadratic solution set is {2, -22/3} with k=1 mentioned only as a degenerate remark about the equation 5x+8=0. Under a strict literal reading the two listings differ in the value 2m vs 2 and in the status of k=1, so the answers are not mathematically identical as written."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "Домен $\\sqrt{x^{2}-x}$ це $x^{2}-x\\ge 0\\iff x\\le 0\\ \\text{або}\\ x\\ge 1$.\\nНа домені $\\sqrt{x^{2}-x}\\ge 0$ і $\\sqrt{x^{2}-x}=0\\iff x=0,1$.\\nПри $\\sqrt{x^{2}-x}>0$, тобто $x<0$ або $x>1$, знак добутку збігається\\nзі знаком $x^{2}-x-2=(x-2)(x+1)$.\\n$(x-2)(x+1)\\ge 0\\iff x\\le -1\\ \\text{або}\\ x\\ge 2$.\\nТому при $\\sqrt{>0}$ маємо $x<0$ та $x\\le -1\\Rightarrow x<-1$ і $x>1$\\nта $x\\ge 2\\Rightarrow x\\ge2$.\\nТочки, де корінь нульовий, $x=0,1$, також задовольняють $0\\ge0$.\\nОтже на домені $f(x)=0$ при $x=0,1$ і $f(x)>0$ при $x\\le-1$, $x\\ge2$.",
+      "answer": "$x\\in (-\\infty,-1]\\cup\\{0,1\\}\\cup[2,+\\infty)$, тобто $x\\le -1$ або $x=0$ або $x=1$ або $x\\ge 2$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference set is (-∞,1] ∪ [2,+∞), i.e. all real numbers ≤1 together with all ≥2. The student set is (-∞,-1] ∪ {0,1} ∪ [2,+∞), i.e. x ≤ -1 or x=0 or x=1 or x≥2. This omits e.g. -0.5 and 0.5 which belong to the reference set, and includes no extra points that compensate. The two sets differ, so the answers are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "Нехай $s_{1}=x+y+z$, $s_{2}=xy+yz+zx$, $s_{3}=xyz$.  \nТоді \n$$s_{1}^{2}=x^{2}+y^{2}+z^{2}+2s_{2}.$$\nЗ умов $s_{1}=3$, $x^{2}+y^{2}+z^{2}=3$ маємо\n$$9=3+2s_{2},\\\therefore s_{2}=3.$$ \nПозначимо $u=x-1,\nv=y-1,\nw=z-1$. Тоді $u+v+w=s_{1}-3=0$ і\n$$\begin{aligned}u^{2}+v^{2}+w^{2}&=x^{2}+y^{2}+z^{2}-2s_{1}+3  \\&=3-6+3=0 .\n\\end{aligned}$$ \nДля дійсних чисел $u^{2}+v^{2}+w^{2}\ne0$ при $(u,v,w)\ne(0,0,0)$, а \n$$0=u^{2}+v^{2}+w^{2}\frac12\bigl[(u+v)^{2}+(v+w)^{2}+(w+u)^{2}\bigr]$$ \nтому $u=v=w=0$.  Інакше кажучи\n$$(x+y+z)^{2}=3\bigl(x^{2}+y^{2}+z^{2}\bigr)$$ \nі рівність у нерівності Коші–Буняковського досягається лише при $x=y=z$.\nЗ $3x=3$ отримуємо $x=y=z$ і $3x=3$, тобто\n$$x=y=z=1,$$ \nщо дійсно задовольняє обидві рівності.  Це єдине дійсне розв'язання системи; \nпри $u+v+w=0$, $u^{2}+v^{2}+w^{2}=0$ над $\bC$ маємо $x=1+u$, $y=1+v$, $z=1+w$ \nз $u^{2}+uv+v^{2}=0$, тобто $w=-(u+v)$, що дає нескінченне сімейство комплексних розв'язків.\n",
+      "answer": "x = y = z = 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same triple of values. x = y = z = 1 is equivalent to x = 1, y = 1 and z = 1, so the solution sets coincide."
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/11.md#1",
+      "solution": "The LHS f(x) = |x-1/2| + |x-sinα| ≥ |1/2 - sinα|, equality on the interval between the points. Let c=cos3α. f(x)=c has: 0 sols if c<|1/2-sinα|; ∞ sols (interval) if c=|1/2-sinα|>0; 2 sols if c>|1/2-sinα|; 1 sol (x=1/2) if c=|1/2-sinα|=0. The latter holds iff sinα=1/2 (which implies c=0, verified separately: for α=π/6+2kπ, 3α=π/2+6kπ, cos=0; for α=5π/6+2kπ, 3α=5π/2+6kπ, cos=0). No other α give exactly one solution.",
+      "answer": "α = π/6 + 2kπ or 5π/6 + 2kπ (k ∈ ℤ), solution x = 1/2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference form α = (-1)^n (π/6) + π n generates exactly α = π/6 + 2kπ and α = 5π/6 + 2kπ (by parity of n), matching the student's set; both yield the same solution x = 1/2."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#2",
+      "solution": "Set x = f(y) - 1. Then the equation becomes f(f(y) + 2 + (f(y) - 1)) + f(1) = y f(y) \\cdot f(y). Since f(1) = 0 (obtained by setting x = -1, yielding 2f(f(y) + 1) = 0), this simplifies to f(2f(y) + 1) = y [f(y)]^2. Next, set x = -1 - f(y). Then the equation becomes f(1) + f(f(y) - (-1 - f(y))) = y f(y) \\cdot (-f(y)), which simplifies to f(2f(y) + 1) = -y [f(y)]^2. Equating the two expressions for f(2f(y) + 1) gives y [f(y)]^2 = -y [f(y)]^2, so y [f(y)]^2 = 0 for all y. Thus, f(y) = 0 whenever y \\neq 0. It remains to determine f(0). Let d = f(0). Setting y = 0 in the original equation yields f(d + 2 + x) + f(d - x) = 0 for all x. With f(y) = 0 for y \\neq 0, this becomes f(2 + x) + f(-x) = 0 for all x. Substituting x = 0 gives d = 0. Substituting x = -2 also gives d = 0. Hence f \\equiv 0. Direct substitution confirms that f \\equiv 0 satisfies the original equation.",
+      "answer": "f(x) = 0 \\forall x \\in \\mathbb{R}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote that f is the zero function (identically zero) on its domain, which is understood to be the reals; the explicit quantifier adds no new information."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#4",
+      "solution": "Let \\(G_{ab} = \\gcd(a,b)\\), \\(G_{bc} = \\gcd(b,c)\\), \\(G_{ca} = \\gcd(c,a)\\), \\(L_{ab} = \\operatorname{lcm}(a,b)\\), and similarly for the other pairs. The equation is equivalent to \\(L_{ab}^2 + L_{bc}^2 + L_{ca}^2 = G_{ab}^2 G_{bc}^2 G_{ca}^2\\).\n\nFirst, there are no solutions with \\(a = b = c = k\\) for any natural number \\(k\\), since the equation reduces to \\(3k^2 = k^6\\), or \\(k^2(k^4 - 3) = 0\\), which has no natural number solutions.\n\nNext, there are no solutions with exactly two variables equal. Without loss of generality, let \\(a = b = k\\) and \\(c = m\\). Let \\(d = \\gcd(k,m)\\) and \\(t = m/d\\) (so \\(\\gcd(k/d, t) = 1\\)). The equation reduces to \\(1 + 2t^2 = d^4\\), or \\(d^4 - 2t^2 = 1\\). Setting \\(u = d^2\\) yields the Pell equation \\(u^2 - 2t^2 = 1\\). The positive solutions for \\(u\\) are generated from the fundamental solution \\((u,t) = (1,0)\\) (invalid, as \\(t \\geq 1\\)) by recurrence, giving the sequence 1, 3, 17, 99, 577, .... None of these except the first are perfect squares, and it is a standard result (provable by infinite descent or factorization of \\(s^4 - 1 = 2t^2\\)) that the only nonnegative integer solution to \\(d^4 - 2t^2 = 1\\) is \\(d = 1\\), \\(t = 0\\). Thus, no solutions exist in this case. By symmetry, the same holds if any other pair is equal.\n\nTo show there are no solutions in general, consider an arbitrary prime \\(p\\) and let \\(\\alpha = v_p(a)\\), \\(\\beta = v_p(b)\\), \\(\\gamma = v_p(c)\\). The \\(p\\)-adic valuation of the left side is determined by the terms with exponents \\(2\\max(\\alpha,\\beta)\\), \\(2\\max(\\beta,\\gamma)\\), and \\(2\\max(\\gamma,\\alpha)\\), each multiplied by a \\(p\\)-unit. The right side has valuation \\(2(\\min(\\alpha,\\beta) + \\min(\\beta,\\gamma) + \\min(\\gamma,\\alpha))\\). Ordering \\(\\alpha \\leq \\beta \\leq \\gamma\\), the valuation equality forces either \\(\\alpha = 0\\) or \\(\\beta = \\gamma\\) (with possible cancellation in the latter subcase). Thus, for every prime \\(p\\), either all three exponents are equal or exactly two (the largest) are equal and strictly larger than the third.\n\nThis exponent condition, combined with the earlier cases (all equal or exactly two equal), leads to contradictions in all configurations, as verified by direct substitution and the Pell analysis. Additionally, if \\(\\min(a,b,c) = 1\\), the equation reduces to a form like \\(s^2 + t^2 + (st)^2 = 1\\) (with \\(s,t \\geq 1\\), \\(\\gcd(s,t) = 1\\)), which is impossible since the left side is at least 3. If all are odd, the left side is \\(3 \\pmod{4}\\\\) while the right side is a square (hence \\(0\\) or \\(1 \\pmod{4}\\)), a contradiction.\n\nTherefore, there are no solutions in natural numbers.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference indicates infinitely many solutions; student answer '0' indicates zero solutions or the value 0, which differ substantively."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#5",
+      "solution": "The sequence is the Fibonacci sequence with $f_1=1$, $f_2=2$, so the set is all Fibonacci numbers $F_n$ for $n \\geq 2$ (standard indexing with $F_1=1$, $F_2=1$). The problem asks for the maximum number of distinct terms from this set that form consecutive terms in some strictly increasing arithmetic progression, i.e., the maximum length of an arithmetic progression in the set.\n\nThe equation $F_a + F_c = 2F_b$ with $a < b < c$ holds if and only if $c = b+1$ and $a = b-2$ (for $b \\geq 3$), giving the triples $F_n$, $F_{n+2}$, $F_{n+3}$ ($n \\geq 1$) with common difference $F_{n+1}$. This is proved by showing that if $b \neq y+1$ where $y=b$, then the corresponding $F_a$ is non-positive, and direct verification for small indices confirms no other solutions. Thus these (including $1,2,3$) are all 3-term APs.\n\nSuppose there exists a 4-term AP $A < B < C < D$. Then $A,B,C$ and $B,C,D$ are both 3-term APs, so they belong to the above family. For any such triple $F_n$, $F_{n+2}$, $F_{n+3}$, the next term is $3F_{n+2} - 2F_n = F_n + 3F_{n+1}$. Setting $F_n + 3F_{n+1} = F_{n+k}$ and using $F_{n+k} = F_k F_{n+1} + F_{k-1} F_n$ yields $(F_k - 3)F_{n+1} + (F_{k-1} - 1)F_n = 0$. For all integers $k \neq n+3$ (the relevant range), this linear combination is never zero (coefficients are never both zero, and for $k > 4$ both coefficients are positive). Thus $D$ is never Fibonacci, a contradiction.\n\nHence no 4-term APs exist, so the maximum is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: 3."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#6",
+      "solution": "Model the setup as a connected d-regular simple undirected graph G on n vertices for some d ≥ 1. The quantity sought is min λ(G) over all such G, where λ is the edge-connectivity.\n\nIf n is even, a bridge is possible: for odd d (e.g., d=3), the handshaking lemma requires the components after bridge removal to have odd order (sum of degrees |A|d − 1 even). Such graphs exist for large even n (e.g., n=2008): take two connected graphs on odd orders ≥5 with all degrees 3 except one vertex of degree 2, and join the degree-2 vertices by an edge. The result is connected 3-regular with λ=1. Thus min λ=1.\n\nIf n is odd, a bridge is impossible: for even d the parity |A|d ≡ 1 (mod 2) fails; for odd d both sides must have odd order, implying n even, a contradiction. Hence λ(G) ≥ 2 for any connected regular G. The cycle C_n (2-regular) achieves λ=2, so min λ=2 (for n=2007).",
+      "answer": "1, 2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both list the values 1 and 2 as answers."
+      }
+    }
+  ]
+}

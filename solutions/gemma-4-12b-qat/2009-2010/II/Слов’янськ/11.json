@@ -1,0 +1,35 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "To solve the inequality $\\left|\\frac{x-5}{x}\\right|(x^2-x-12) \\le 0$, we first identify the domain of the expression. The denominator of the fraction $\\frac{x-5}{x}$ must not be zero, so $x \\neq 0$.\n\nThe expression consists of two parts: the absolute value $\\left|\\frac{x-5}{x}\\right|$ and the quadratic factor $(x^2-x-12)$. Since an absolute value is always non-negative, $\\left|\\frac{x-5}{x}\\right| \\ge 0$ for all $x$ in the domain. \n\nWe analyze the inequality in two cases:\n\nCase 1: $\\left|\\frac{x-5}{x}\\right| = 0$.\nThis happens when the numerator is zero: $x-5 = 0$, which gives $x=5$. \nSubstituting $x=5$ into the original inequality: $\\left|\\frac{5-5}{5}\\right|(5^2-5-12) = 0 \\cdot 8 = 0$, which satisfies $0 \\le 0$. Thus, $x=5$ is a solution.\n\nCase 2: $\\left|\\frac{x-5}{x}\\right| > 0$.\nThis happens when $x \\neq 0$ and $x \\neq 5$. \nIn this case, for the product $\\left|\\frac{x-5}{x}\\right|(x^2-x-12) \\le 0$ to hold, the quadratic factor must satisfy $x^2-x-12 \\le 0$.\nTo solve $x^2-x-12 \\le 0$, we first find the roots of the quadratic equation $x^2-x-12 = 0$:\n$$x = \\frac{-(-1) \\pm \\sqrt{(-1)^2 - 4(1)(-12)}}{2(1)} = \\frac{1 \\pm \\sqrt{1 + 48}}{2} = \\frac{1 \\pm 7}{2}$$\nThe roots are $x_1 = \\frac{1+7}{2} = 4$ and $x_2 = \\frac{1-7}{2} = -3$.\nThe parabola $x^2-x-12$ opens upwards, so the inequality $x^2-x-12 \\le 0$ is satisfied for $x$ in the interval $[-3, 4]$.\n\nCombining the conditions for Case 2 ($x \\neq 0$ and $x \\neq 5$) with the interval $[-3, 4]$, we find the solutions:\n$$x \\in [-3, 0) \\cup (0, 4]$$\n\nFinally, combining the solutions from both cases, we have:\n$$x \\in [-3, 0) \\cup (0, 4] \\cup \\{5\rv\bourn\rv\bourn\rv\bourn\rv\bourn\rv\bourn\rv\bourn\rv\bourn\rv\bourn\rv\bourn\rv\bourn\rv\bourn\rv\bourn",
+      "answer": "x \fez{[-3, 0) \thickcup (0, 4] \thickcup \\{5\\}",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer contains some character encoding issues (e.g., 'ez' for '∈' and 'hickcup' for '∪'), but the underlying mathematical expressions are identical. The use of a comma (,) instead of a semicolon (;) in the interval notation is a standard notation difference and does not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "To solve the equation $x^4 + 1 = 2x^2 \text{sin } y$, we treat it as a quadratic equation in terms of $x^2$. Let $u = x^2$. Then the equation becomes $u^2 - (2 \text{sin } y)u + 1 = 0$. For $u$ to have real solutions, the discriminant $D$ of this quadratic equation must be non-negative: $D = (2 \text{sin } y)^2 - 4(1)(1) = 4 \text{sin}^2 y - 4 ≥ 0$. This simplifies to $\text{sin}^2 y ≥ 1$. Since the range of the sine function is $[-1, 1]$, the only possible values for $\text{sin}^2 y$ are $\text{sin}^2 y = 1$, which means $\text{sin } y = 1$ or $\text{sin } y = -1$. \n\nCase 1: $\text{sin } y = 1$. Substituting this back into the quadratic equation for $u$, we get $u^2 - 2u + 1 = 0$, which simplifies to $(u - 1)^2 = 0$. This gives $u = 1$, and thus $x^2 = 1$, which means $x = 1$ or $x = -1$. The condition $\text{sin } y = 1$ gives $y = \frac{\\pi}{2} + 2k→$, where $k → ∞$ (or $k −∞$ for integers). \n\nCase 2: $\text{sin } y = -1$. Substituting this back into the quadratic equation for $u$, we get $u^2 + 2u + 1 = 0$, which simplifies to $(u + 1)^2 = 0$. This gives $u = -1$, and thus $x^2 = -1$, which has no real solutions for $x$. \n\nTherefore, the real solutions to the equation are $x = ∓1$ and $x = 1$ with $y = \frac{\\pi}{2} + 2k∞$ for any integer $k$.",
+      "answer": "x = ∓1, x = 1, y = \frac{\\pi}{2} + 2k∞, k −∞ −∞",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer for y, 'y = π/2 + 2k∞', uses the infinity symbol (∞) instead of π. While it might be a typo, mathematically ∞ and π are not equivalent. Additionally, 'k - ∞ - ∞' is not a standard or equivalent notation for 'k ∈ ℝ' (k is an integer)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "To find the sum of the real roots of the equation $f(x)=0$, we first determine the explicit form of the function $f(x)$ from the given identity $f(2x+1) = 4x^2 + 14x$. Let $u = 2x + 1$. Then $x = \frac{u-1}{2}$. Substituting this into the identity, we get: \\begin{aligned} f(u) &= 4\begin{aligned} &\\left(\\frac{u-1}{2}\\right)^2 \\end{aligned} + 14\begin{aligned} &\\left(\\frac{u-1}{2}\\right) \\end{aligned} \\\\ &= 4 \frac{(u-1)^2}{4} + 14 \frac{u-1}{2} \\\\ &= (u-1)^2 + 7(u-1) \\\\ &= u^2 - 2u + 1 + 7u - 7 \\\\ &= u^2 + 5u - 6. \\end{aligned} Thus, the function is $f(x) = x^2 + 5x - 6$. We want to find the roots of $f(x) = 0$, which is the quadratic equation $x^2 + 5x - 6 = 0$. The discriminant of this quadratic is $D = 5^2 - 4(1)(-6) = 25 + 24 = 49$. Since $D > 0$, there are two distinct real roots. By Vieta's formulas, the sum of the roots of a quadratic equation $ax^2 + bx + c = 0$ is given by $-b/a$. For our equation, $a=1$ and $b=5$, so the sum of the roots is $-5/1 = -5$. Alternatively, we can solve the equation: $(x+6)(x-1) = 0$, giving roots $x_1 = -6$ and $x_2 = 1$. Their sum is $-6 + 1 = -5$.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '-5' is mathematically equivalent to the reference answer '$-5$'."
+      }
+    }
+  ]
+}

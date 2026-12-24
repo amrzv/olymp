@@ -1,0 +1,75 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.2",
+      "solution": "Нехай (a, b) — результат кидання: a — очки Олесі, b — очки Андрія. Усього є 6·6 = 36 рівноймовірних упорядкованих пар.\n\nПідрахуємо сприятливі пари, де a > b: якщо в Олесі випало a = k, то в Андрія може бути будь-яке з k−1 менших значень. Отже, сприятливих пар 0+1+2+3+4+5 = 15.\n\n(Перевірка через симетрію: у 6 парах a = b, решта 30 пар порівну діляться на випадки a > b та a < b, тобто по 15.)\n\nШукана ймовірність: 15/36 = 5/12.",
+      "answer": "\\frac{5}{12}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, \\frac{5}{12}; only the formatting differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.3",
+      "solution": "Якщо $n=1$, маємо лише число $1$; якщо $n=2$, маємо лише числа $2,3,4$. В обох випадках чисел менше чотирьох, тому вибрати 4 попарно різних числа неможливо.\n\nНехай $n\\ge 3$. Візьмемо $a=n$, $b=2n+2$, $c=n+1$, $d=2n$. Тоді $ab=n(2n+2)=2n(n+1)=(n+1)\\cdot 2n=cd$.\n\nЦі числа попарно різні, бо при $n\\ge 2$ маємо $n<n+1<2n<2n+2$.\n\nУсі вони лежать серед чисел $n, n+1,\\ldots,n^2$: найменше з них дорівнює $n$, а для найбільшого $n^2-(2n+2)=(n-1)^2-3\\ge 4-3>0$ при $n\\ge 3$, тобто $2n+2\\le n^2$.\n\nНаприклад, для $n=3$: $3\\cdot 8=4\\cdot 6$.\n\nОтже, шукані $n$ — це всі натуральні $n\\ge 3$.",
+      "answer": "При всіх натуральних $n \\ge 3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the result holds for all n ≥ 3; the student's explicit mention of natural numbers is consistent with the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.4",
+      "solution": "Let BC = 3a, so BD = OD = a, and let M be the midpoint of BC. Then BM = 3a/2 > BD, so D lies between B and M and DM = a/2. Since O is the circumcenter, OM \\perp BC.\\n\\nIn the right triangle OMD the hypotenuse is OD = a and the leg is DM = a/2 = OD/2, hence \\angle DOM = 30^\\circ and \\angle ODM = 60^\\circ. Therefore \\angle ODB = 120^\\circ.\\n\\nTriangle ODB is isosceles (OD = BD), so \\angle DBO = \\angle DOB = (180^\\circ - 120^\\circ)/2 = 30^\\circ. Since OB = OC, \\angle OCB = \\angle OBC = 30^\\circ, so \\angle BOC = 120^\\circ. The triangle is acute, so O lies inside it and \\angle BAC = \\frac12 \\angle BOC = 60^\\circ.\\n\\nSince O lies inside the triangle, O is between A and D, so \\angle AOB = 180^\\circ - \\angle DOB = 150^\\circ, and hence \\angle ACB = \\frac12 \\angle AOB = 75^\\circ. Then \\angle ABC = 180^\\circ - 60^\\circ - 75^\\circ = 45^\\circ.\\n\\nCheck: in the triangle with angles A = 60^\\circ, B = 45^\\circ, C = 75^\\circ and circumradius R we have \\angle OBC = 30^\\circ and \\angle BOD = 180^\\circ - 2C = 30^\\circ, so OD = BD = R/(2\\cos 30^\\circ) = R/\\sqrt3, while BC = 2R\\sin 60^\\circ = R\\sqrt3 = 3BD. The triangle is acute and satisfies the condition.\\n\\nAnswer: \\angle A = 60^\\circ, \\angle B = 45^\\circ, \\angle C = 75^\\circ.",
+      "answer": "\\angle A = 60^\\circ,\\ \\angle B = 45^\\circ,\\ \\angle C = 75^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give angle A = 60°, angle B = 45°, angle C = 75°; the notation differs (∠BAC vs ∠A, etc.) but the assignments are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.7",
+      "solution": "Key observation: if $ab=2010$, then $\\frac{2010}{a}=b$ and $\\frac{2010}{b}=a$, so $a+b=2010\\left(\\frac1a+\\frac1b\\right)$.\n\n1. For $k=2$ the equation is $a_1+a_2=2010\\cdot\\frac{a_1+a_2}{a_1a_2}$, i.e. $a_1a_2=2010$. For example $a_1=30$, $a_2=67$: $30+67=97$ and $2010\\left(\\frac1{30}+\\frac1{67}\\right)=67+30=97$. So such numbers exist.\n\n2. Since $2010=2\\cdot3\\cdot5\\cdot67$ has 16 divisors, there are 7 pairs $(d,\\,2010/d)$ with $1<d<2010/d$: $(2,1005),(3,670),(5,402),(6,335),(10,201),(15,134),(30,67)$. Take six of them, e.g. the numbers $2,1005,3,670,5,402,6,335,10,201,15,134$. These are 12 pairwise distinct natural numbers greater than 1. For each pair, $d+\\frac{2010}{d}=2010\\left(\\frac1d+\\frac1{2010/d}\\right)$ by the observation above; adding the six equalities gives the required equality. Direct check: the sum of the numbers is $1007+673+407+341+211+149=2788$, and $2010\\sum\\frac1{a_i}=1005+2+670+3+402+5+335+6+201+10+134+15=2788$. So such numbers exist.\n\nAnswer: yes in both cases.",
+      "answer": "1. Так, існують (yes), наприклад 30 і 67. 2. Так, існують (yes), наприклад 2, 3, 5, 6, 10, 15, 134, 201, 335, 402, 670, 1005.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Part 1: 30·67 = 2010, so the student's pair is a valid pair of divisors of 2010 with product 2010, as the reference requires. Part 2: the student's list equals the reference list except 335 in place of 339. Since 2010 = 2·3·5·67, 335 = 5·67 is a divisor and pairs with 6 (6·335 = 2010), whereas 339 is not a divisor, so the reference's 339 is evidently a typo for 335. The student's answer matches the intended reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.1",
+      "solution": "Let n be the number of schools; then there are 3n participants. If Andriy has number k, there are k-1 participants before him and 3n-k after him, so k-1 = 3n-k, i.e. 3n = 2k-1. Hence 3n is odd.\n\nBogdan (number 19) stands after Andriy, so k < 19, i.e. k ≤ 18, and therefore 3n = 2k-1 ≤ 35. Olesya has number 28, so there are at least 28 participants: 3n ≥ 28.\n\nThus 28 ≤ 3n ≤ 35, and 3n is an odd multiple of 3. The multiples of 3 in this range are 30 and 33, and only 33 is odd. So 3n = 33 and n = 11.\n\nCheck: with 33 participants Andriy has number 17, with 16 participants before him and 16 after him; Bogdan (19) and Olesya (28) are indeed after him.\n\nAnswer: 11 schools.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 11."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.2",
+      "solution": "1. Yes. An explicit chain: $256=16^2$, so write $16$; then $3\\cdot 16+13=61$; then $3\\cdot 61+13=196=14^2$, so write $14$; then $3\\cdot 14+13=55$. Thus $256\\to 16\\to 61\\to 196\\to 14\\to 55$.\n\n2. No. We show by induction that every number that ever appears on the board is congruent to $2$ or $3$ modulo $4$.\n\nBase: $55\\equiv 3 \\pmod 4$.\n\nStep: suppose all numbers currently on the board are $\\equiv 2$ or $3 \\pmod 4$. A perfect square is $\\equiv 0$ or $1 \\pmod 4$, so no number on the board is a perfect square and the square-root rule cannot be applied. The only possible move is $n\\mapsto 3n+13$. If $n\\equiv 3$, then $3n+13\\equiv 22\\equiv 2 \\pmod 4$; if $n\\equiv 2$, then $3n+13\\equiv 19\\equiv 3 \\pmod 4$. So the new number is again $\\equiv 2$ or $3 \\pmod 4$.\n\nSince $256\\equiv 0 \\pmod 4$, it can never appear on the board.",
+      "answer": "1. Так (Yes), 55 can be obtained from 256.  2. Ні (No), 256 cannot be obtained from 55.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says part 1 is possible and part 2 is not possible; the student answers Yes for part 1 and No for part 2, which is the same meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.3",
+      "solution": "Let $\\alpha=\\angle A$, $\\gamma=\\angle C$, so $\\alpha+\\gamma=150^\\circ$ and, the triangle being acute, $60^\\circ<\\alpha,\\gamma<90^\\circ$. Let $R$ be the circumradius; then $AC=2R\\sin30^\\circ=R$. \n\n1) $\\angle BAH=\\angle BCH=90^\\circ-30^\\circ=60^\\circ$, so $AO_1$ and $CO_2$ make angles of $30^\\circ$ with $AH$ and $CH$. Since $\\angle HAC=90^\\circ-\\gamma$ and $\\angle HCA=90^\\circ-\\alpha$, we get $\\angle O_1AC=120^\\circ-\\gamma=:u$ and $\\angle O_2CA=120^\\circ-\\alpha=90^\\circ-u$, with $30^\\circ<u<60^\\circ$. Hence lines $AO_1$ and $CO_2$ meet at a point $P$ with $\\angle APC=90^\\circ$, $PA=R\\cos u$, $PC=R\\sin u$. \n\n2) In triangle $ABH$: $\\angle ABH=90^\\circ-\\alpha$, $\\angle AHB=180^\\circ-\\gamma$, so $\\angle AO_1B=90^\\circ+\\tfrac12\\angle AHB=180^\\circ-\\tfrac{\\gamma}{2}$. By the law of sines in $ABO_1$ (with $AB=2R\\sin\\gamma$): $AO_1=AB\\cdot\\dfrac{\\sin(45^\\circ-\\alpha/2)}{\\sin(\\gamma/2)}=4R\\cos\\tfrac{\\gamma}{2}\\sin\\left(45^\\circ-\\tfrac{\\alpha}{2}\\right)=2R\\left[\\sin\\left(45^\\circ+\\tfrac{\\gamma-\\alpha}{2}\\right)-\\sin30^\\circ\\right]=2R\\sin(\\gamma-30^\\circ)-R=2R\\cos u-R.$ Similarly $CO_2=4R\\cos\\tfrac{\\alpha}{2}\\sin\\left(45^\\circ-\\tfrac{\\gamma}{2}\\right)=2R\\sin(\\alpha-30^\\circ)-R=2R\\sin u-R$. Since $AO_1<PA$ and $CO_2<PC$, the points $O_1$, $O_2$ lie on segments $AP$, $CP$, and $PO_1=R(1-\\cos u)$, $PO_2=R(1-\\sin u)$. \n\n3) In the right triangles $APO_2$ and $CPO_1$: $\\tan\\angle PAO_2=\\dfrac{PO_2}{PA}=\\dfrac{1-\\sin u}{\\cos u}=\\tan\\left(45^\\circ-\\tfrac u2\\right)$ and $\\tan\\angle PCO_1=\\dfrac{PO_1}{PC}=\\dfrac{1-\\cos u}{\\sin u}=\\tan\\tfrac u2$. So $\\angle PAO_2+\\angle PCO_1=45^\\circ$. \n\n4) Let $Q=AO_2\\cap CO_1$ (two cevians of triangle $APC$, so $Q$ is inside it). Then $\\angle QAC+\\angle QCA=(\\angle PAC+\\angle PCA)-(\\angle PAO_2+\\angle PCO_1)=90^\\circ-45^\\circ=45^\\circ$, hence $\\angle AQC=135^\\circ$. Therefore the angle between lines $AO_2$ and $CO_1$ is $45^\\circ$.",
+      "answer": "$45^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 45 degrees; the only difference is trailing punctuation."
+      }
+    }
+  ]
+}

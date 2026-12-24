@@ -1,0 +1,25 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Place $\\triangle ABC$ in the coordinate plane with $A$ at $(0,0)$ and $B$ at $(2b,0)$ where $b>0$, so that the midpoint of $AB$ is $(b,0)$ and the perpendicular bisector of $AB$ is the line $x=b$. Let $C=(p,q)$ with $q>0$, and write $\\alpha=\\angle BAC$, so that the ray $AC$ makes angle $\\alpha$ with the positive $x$-axis. Then $p=r\\cos\\alpha$ and $q=r\\sin\\alpha$, where $r=|AC|$.\n\nThe line $AC$ has slope $\\tan\\alpha$, so the altitude from $B$ to the line $AC$ has slope $-\\cot\\alpha$ and equation\n$$y=-\\cot\\alpha\\,(x-2b).$$\nIts intersection with the perpendicular bisector $x=b$ is the point\n$$P=\\bigl(b,b\\cot\\alpha\\bigr).$$\nThe ray $AP$ therefore makes angle $\\theta$ with the positive $x$-axis satisfying\n$$\\tan\\theta=\\cot\\alpha,$$\nhence $\\theta=90^\\circ-\\alpha$ (the configuration with $q>0$ forces the acute or obtuse case to be interpreted so that $P$ lies in the half-plane of the triangle precisely when $\\alpha<90^\\circ$).\n\nThe internal angle bisector of $\\angle BAC$ is the ray from $A$ that makes angle $\\alpha/2$ with the positive $x$-axis. For $P$ to lie on this bisector it is necessary and sufficient that\n$$90^\\circ-\\alpha=\\alpha/2.$$\nSolving yields $\\alpha=60^\\circ$. When $\\alpha=60^\\circ$ the identity holds for every admissible position of $C$, so the three lines are concurrent.\n\nIf $\\alpha\\ge90^\\circ$ then $P$ lies on the opposite side of $AB$ from $C$ and cannot lie on the internal bisector. Thus the only possibility is $\\angle A=60^\\circ$.",
+      "answer": "60^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same measure of 60 degrees for the angle; the reference merely labels it as angle A while the student reports the bare value, which is equivalent in meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "At 9:00 the hour hand is at \\(9 \\times 30^\\circ = 270^\\circ\\) from the 12-o'clock position, while the minute hand is at \\(0^\\circ\\).\n\nThe minute hand moves at a constant speed of \\(6^\\circ\\) per minute and the hour hand moves at a constant speed of \\(0.5^\\circ\\) per minute. After \\(m\\) minutes the positions are therefore\n\\[\n6m \\qquad\\text{and}\\qquad 270 + 0.5m\n\\]\nrespectively. Setting these equal gives the equation\n\\[\n6m = 270 + 0.5m.\n\\]\nSolving for \\(m\\),\n\\[\n5.5m = 270 \\implies m = \\frac{270}{5.5} = \\frac{2700}{55} = \\frac{540}{11}.\n\\]\nThus the minute hand coincides with the hour hand after exactly \\(\\frac{540}{11}\\) minutes.",
+      "answer": "\\dfrac{540}{11}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference mixed number 49 1/11 equals 540/11; both denote the same quantity (in minutes). Language/units differences are ignored."
+      }
+    }
+  ]
+}

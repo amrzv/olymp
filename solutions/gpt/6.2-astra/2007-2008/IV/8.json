@@ -1,0 +1,85 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "Let \\(a=x-y\\), \\(b=y-z\\), and \\(c=z-x\\). Since \\(a+b+c=0\\) and all three differences are nonzero, \\(\\frac{1}{ab}+\\frac{1}{bc}+\\frac{1}{ca}=\\frac{a+b+c}{abc}=0\\). Thus the cross terms vanish when we square the given sum, yielding \\[\\frac{1}{a^2}+\\frac{1}{b^2}+\\frac{1}{c^2}=\\left(\\frac{1}{a}+\\frac{1}{b}+\\frac{1}{c}\\right)^2=\\frac{9}{4}.\\] This value is attained for \\((x,y,z)=(2,1,0)\\), since \\(1+1-\\frac{1}{2}=\\frac{3}{2}\\).",
+      "answer": "\\frac{9}{4}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the fraction 9/4."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "В обох випадках нулів немає, бо всі цифри не менші за першу, а вона додатна. Число першого виду однозначно задається вибором п’яти цифр із \\(1,\\ldots,9\\): їх треба записати в порядку зростання. Отже, таких чисел \\(\\binom{9}{5}=126\\).\n\nДодавши до цифр числа другого виду відповідно \\(0,1,2,3,4\\), одержимо строго зростаючі цифри від 1 до 9. Це бієкція: для цифр \\(b_1<\\cdots<b_5\\) будь-якого числа першого виду маємо \\(1\\le b_1\\le b_2-1\\le b_3-2\\le b_4-3\\le b_5-4\\le5\\), тому віднімання тих самих чисел дає обернене перетворення.",
+      "answer": "Порівну: по 126 чисел кожного виду.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Both answers assert equal counts, but the student also asserts that each count is 126. Equality alone does not imply that value."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "Let \\(\\theta=\\angle AMC\\). Since \\(MB\\) and \\(MC\\) are opposite rays, the distance from \\(B\\) to the line \\(AM\\) is \\(BH=BM\\sin(180^\\circ-\\theta)=AC\\sin\\theta\\). The sine rule in triangle \\(AMC\\) gives \\(CM=AC\\sin 30^\\circ/\\sin\\theta\\). Thus \\(BH=CM\\) is equivalent to \\(\\sin^2\\theta=\\tfrac12\\), so \\(\\theta=45^\\circ\\) or \\(135^\\circ\\). Hence \\(\\angle ACB=\\angle ACM=150^\\circ-\\theta\\) is \\(105^\\circ\\) or \\(15^\\circ\\).\n\nBoth values occur: for either choice of \\(\\theta\\), construct triangle \\(AMC\\) with angles \\(30^\\circ\\) at \\(A\\) and \\(\\theta\\) at \\(M\\), then extend \\(CM\\) past \\(M\\) to \\(B\\) with \\(BM=AC\\). The equivalence above ensures \\(BH=CM\\).",
+      "answer": "\\{15^\\circ,\\,105^\\circ\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian word “або” means “or,” so both answers give exactly the same two possible angles: 15° and 105°."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "If \\(m=0\\), the left side is even and the right side is odd, so \\(m\\ge1\\). If \\(n=0\\), then \\(5^k=1+4^m\\equiv2\\pmod3\\), so \\(k\\) is odd. Thus \\(5^k\\equiv5\\pmod8\\), forcing \\(4^m\\equiv4\\pmod8\\). Hence \\(m=1\\) and \\(k=1\\).\n\nNow suppose \\(n>0\\). Modulo \\(4\\), we get \\(3^n\\equiv1\\), so \\(n=2a\\). Modulo \\(3\\), we get \\(5^k\\equiv1\\), so \\(k=2b\\). Then\n\\[(5^b-2^m)(5^b+2^m)=3^{2a}.\\]\nThe factors are positive and odd, and their difference is \\(2^{m+1}\\), so they are coprime. Since their product is a power of \\(3\\), the smaller factor is \\(1\\) and the larger is \\(3^{2a}\\). Subtracting gives\n\\[(3^a-1)(3^a+1)=3^{2a}-1=2^{m+1}.\\]\nThese two factors are powers of \\(2\\) differing by \\(2\\), so they must be \\(2\\) and \\(4\\). Hence \\(a=1\\), \\(n=2\\), and \\(m=2\\), giving \\(k=2\\). Both listed triples satisfy the equation.",
+      "answer": "\\((n,m,k)\\in\\{(0,1,1),(2,2,2)\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify exactly the same two ordered triples, (2,2,2) and (0,1,1), merely listed in a different order."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "Take \\(n=10k+2\\). Since \\(2008\\equiv 8\\pmod{100}\\), we have \\(n+2008n^2\\equiv 10k+2+8(40k+4)\\equiv 10(3k+3)+4\\pmod{100}\\). Thus the units digit is 4, and the tens digit is the remainder of \\(3k+3\\) modulo 10. As \\(k\\) runs from 0 to 9, this remainder takes every value from 0 to 9 because \\(\\gcd(3,10)=1\\). Hence the tens digit is not uniquely determined.",
+      "answer": "\\{0,1,2,3,4,5,6,7,8,9\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives only 8, while the student's set includes 8 and nine other values."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "1. Initially every pile size is divisible by \\(7\\). Sums and absolute differences preserve this property. In an averaging move, the selected piles have total \\(kn\\), so \\(7\\mid kn\\). Since \\(1\\le k\\le 5\\), it follows that \\(7\\mid n\\). Thus every pile size remains divisible by \\(7\\), ruling out \\(2008\\).\n\n2. The initial total is \\(2688\\), and the required increase is \\(5\\cdot 2009-2688=3\\cdot 2009+19\\cdot 70\\). Using the addition move, increase the pile initially containing \\(462\\) by \\(2009\\) three times and by \\(70\\) nineteen times, leaving the other piles unchanged. The total is now \\(5\\cdot 2009\\), so averaging all five piles gives exactly \\(2009\\) stones in each.",
+      "answer": "1. No. 2. Yes.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "In part 1, «не можна» means “not possible,” matching “No.” In part 2, «можна» means “possible,” matching “Yes.”"
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "In the right triangle \\(ABD\\), we have \\(\\angle ABD=30^\\circ\\). Since \\(\\angle BDC=135^\\circ-90^\\circ=45^\\circ\\), ray \\(DC\\) bisects the exterior angle of \\(\\triangle ABD\\) at \\(D\\). In \\(\\triangle BCD\\), we then have \\(\\angle DBC=180^\\circ-45^\\circ-60^\\circ=75^\\circ\\), so ray \\(BC\\) bisects the \\(150^\\circ\\) exterior angle of \\(\\triangle ABD\\) at \\(B\\).\n\nThus \\(C\\) is equidistant from the lines \\(AB\\) and \\(AD\\): each distance equals its distance from \\(BD\\). Since \\(AC\\) lies inside \\(\\angle BAD\\), it bisects that angle. The angle bisector theorem in \\(\\triangle ABD\\) now gives \\(\\frac{DO}{OB}=\\frac{AD}{AB}=\\cos 60^\\circ=\\frac12\\).",
+      "answer": "\\(1:2\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ratio 1:2 denotes 1 divided by 2, which equals 1/2."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "Represent the colors by 0 and 1. There are only \\(2^4=16\\) possible rows, and each square uses four distinct rows that cannot occur in any other square. Hence there are at most four squares.\n\nTo attain this bound, take the identity matrix \\(I_4\\), the matrix \\(B\\) with successive rows \\(0000,0011,0101,0110\\), and the bitwise complements of these two matrices. The rows of \\(I_4\\) and its complement are exactly the words with one or three ones, respectively. The rows of \\(B\\) are exactly the words with an even number of ones beginning with 0, and its complement gives all such words beginning with 1. Thus every possible row occurs exactly once. Since all four matrices are symmetric, every possible column also occurs exactly once.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 4."
+      }
+    }
+  ]
+}

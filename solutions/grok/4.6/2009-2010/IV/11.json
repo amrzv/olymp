@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/11.md#1",
+      "solution": "Let \\(f(a,b)=\\max(3a^2+2b,3b^2+2a)\\). The goal is to minimize \\(f\\) over all real \\(a,b\\).\n\nSuppose there exist \\(a,b\\) such that \\(f(a,b)\\le m\\). Then\n\\[3a^2+2b\\le m,\\qquad 3b^2+2a\\le m,\\]\nand adding these inequalities yields\n\\[3(a^2+b^2)+2(a+b)\\le 2m.\\]\nCompleting the square on the left-hand side gives\n\\[3(a^2+b^2)+2(a+b)=3\\Bigl(a+\\frac13\\Bigr)^2+3\\Bigl(b+\\frac13\\Bigr)^2-\\frac23\\ge-\\frac23,\\]\nwith equality if and only if \\(a=b=-1/3\\). Consequently\n\\[-\\frac23\\le 2m\\implies m\\ge-\\frac13.\\]\nThus no value of \\(f\\) smaller than \\(-1/3\\) is possible.\n\nWhen \\(a=b=-1/3\\) one has\n\\[3a^2+2b=3b^2+2a=-\\frac13,\\]\nso \\(f(-1/3,-1/3)=-1/3\\). Moreover, the equality case of the completed-square identity shows that this pair is the unique point at which the bound \\(m=-1/3\\) is attained.\n\nTherefore the minimal value of the maximum is \\(-1/3\\), achieved solely at \\(a=b=-1/3\\).",
+      "answer": "a=b=-\\dfrac{1}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a and b are equal to -1/3. Differences are only LaTeX/formatting (frac vs dfrac, spacing), not mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#2",
+      "solution": "The equation is considered modulo 8. Squares modulo 8 are only 0, 1 or 4.\n\n- If \\(k\\ge 3\\), then both \\(2^{2k+1}\\) and \\(9\\cdot 2^k\\) are divisible by 8, so the left-hand side is congruent to 5 modulo 8, which is impossible.\n- If \\(k=1\\), the left-hand side equals 31, which is congruent to 7 modulo 8, which is impossible.\n- If \\(k=2\\), the left-hand side equals 73, which is not a square.\n- If \\(k=0\\), the left-hand side equals 16 = \\(4^2\\).\n\nThus the only solution in non-negative integers is \\(k=0\\), \\(n=4\\).",
+      "answer": "(k,n)=(0,4)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same pair of values k=0 and n=4; pair notation is equivalent to listing the assignments."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#4",
+      "solution": "Нехай \\(s=x+y=\\alpha\\notin\\mathbb{Q}\\) і \\(p_k=x^k+y^k\\). Припускаємо, що \\(x,y\\in\\mathbb{R}\\) (як це прийнято в шкільних олімпіадах, якщо не вказано інше). Тоді \\(p=xy\\in\\mathbb{R}\\) і виконується рекурентне співвідношення Ньютона\n\\[p_k=s\\,p_{k-1}-p\\,p_{k-2}\\qquad(k\\ge2).\\]\nЗ умови \\(p_2=q\\in\\mathbb{Q}\\) випливає \\(p=(\\alpha^2-q)/2\\). Якщо додатково \\(p_3\\in\\mathbb{Q}\\), то \\(\\alpha\\) є алгебраїчним числом степеня не більше \\(3\\).\n\nСтепінь \\(1\\) неможливий, бо \\(\\alpha\\) ірраціональне. Якщо степінь дорівнює \\(3\\), то \\(\\{1,\\alpha,\\alpha^2\\}\\) лінійно незалежні над \\(\\mathbb{Q}\\), і тоді вже \\(p_4\\) містить ненульову кратну \\(\\alpha^2\\) (або \\(\\alpha\\)) і не може бути раціональним. Якщо степінь дорівнює \\(2\\), мінімальний многочлен має вигляд \\(t^2-dt-c=0\\) з \\(d,c\\in\\mathbb{Q}\\). Умова \\(p_3\\in\\mathbb{Q}\\) фіксує \\(q=(d^2+c)/3\\). Подальша вимога \\(p_4\\in\\mathbb{Q}\\) змушує \\(d=0\\) (інакше дискримінант квадратного рівняння для \\(\\alpha\\) перетворюється на повний квадрат і \\(\\alpha\\) стає раціональним). Випадок \\(d=0\\) означає \\(\\alpha^2\\in\\mathbb{Q}\\), тоді обов’язково \\(q=\\alpha^2/3\\) і дискримінант рівняння для \\(x,y\\) дорівнює \\(-\\alpha^2/3<0\\), тобто \\(x,y\\) не можуть бути дійсними.\n\nОтже, при дійсних \\(x,y\\) неможливо забезпечити раціональність усіх \\(p_k\\) для \\(k=2,3,4\\). З іншого боку, для \\(n=3\\) існує приклад: \\(\\alpha=(1-\\sqrt{5})/2\\), \\(q=2/3\\). Тоді \\(p=(\\alpha+1/3)/2\\), дискримінант додатний, тому \\(x,y\\) дійсні, \\(p_2=2/3\\in\\mathbb{Q}\\) і \\(p_3=-1/2\\in\\mathbb{Q}\\).\n\nТаким чином найбільше можливе \\(n\\) дорівнює \\(3\\).",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student reports the same numerical value as the reference; n=3 and 3 denote the same result when the unknown is n."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#5",
+      "solution": "Let \\(S=N(N+1)/2\\) denote the sum of the integers from 1 to \\(N\\). Replacing each asterisk by \\(+\\) or \\(-\\) produces a value of the form \\(S-2M\\), where \\(M\\) is the sum of a subset of \\{\\,2,3,\\dots,N\\,\\} (the leading 1 remains positive). Consequently a target \\(T\\) is attainable if and only if \\(S\\ge T\\), \\(S\\equiv T\\pmod{2}\\) and the corresponding integer \\(M=(S-T)/2\\) can be realized as such a subset sum.\n\nThe quadratic inequality \\(N(N+1)/2\\ge2010\\) first holds at \\(N=63\\), where \\(S=2016\\). Then \\(M=3\\), which is simply the singleton \\{\\,3\\,\\}. Thus\n\\[1+2-3+4+\\dots+63=2016-6=2010.\\]\nFor every smaller \\(N\\) one has \\(S<2010\\), so 63 is minimal.\n\nFor the odd target 2011 the same bound \\(S\\ge2011\\) together with the necessary parity condition \\(S\\) odd first holds at \\(N=65\\), where \\(S=2145\\). Then \\(M=67=2+65\\), which is a subset of \\{\\,2,\\dots,65\\,\\}. Thus\n\\[1-2+3+\\dots+64-65=2145-134=2011.\\]\nAll smaller admissible \\(N\\) satisfy either \\(S<2011\\) or the wrong parity, so 65 is minimal.",
+      "answer": "63; 65",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers report the same two values of N (63 and 65). Numbering, the explicit N=, and punctuation are formatting differences only."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#7",
+      "solution": "The condition \\(f(0)=2\\) and the functional equation with \\(x=0\\) yield \\(f(f(n))=f(n)+2\\) for every even integer \\(n\\). Substituting further even values (in particular \\(x=0\\) followed by successive substitutions that remain inside the even integers, such as \\(x=2\\) together with previously determined even arguments) shows by induction in both directions that\n\\[f(n)=n+2\\qquad\\text{for all even }n\\in\\mathbb{Z}.\\]\nConsequently the original equation simplifies to\n\\[f\\bigl(x+f(x+2y)\\bigr)=2x+2y+4\\]\nfor all integers \\(x,y\\).\n\nWrite \\(f(n)=n+h(n)\\). Then \\(h\\) vanishes on no even argument: \\(h\\equiv 2\\) on \\(2\\mathbb{Z}\\). Substituting the expression for \\(f\\) produces the identity\n\\[h(z)+h\\bigl(x+z+h(z)\\bigr)=4\\]\nwhenever \\(x\\equiv z\\pmod{2}\\).\n\nIt remains only to determine \\(h\\) on the odd integers. Fix an arbitrary odd \\(z\\) and let \\(c=h(z)\\). Letting the odd variable \\(x\\) run through all odd integers shows that \\(h\\) is constant and equal to \\(4-c\\) on the whole residue class of parity equal to the parity of \\(c\\).\n- If \\(c\\) is even then this residue class is the even integers, so \\(h\\equiv 4-c\\) on \\(2\\mathbb{Z}\\). But \\(h\\equiv 2\\) there, hence \\(c=2\\).\n- If \\(c\\) is odd then this residue class is the odd integers, so \\(h\\) is the constant \\(4-c\\) on all odds. In particular \\(h(z)=4-c\\), i.e., \\(c=4-c\\), so \\(c=2\\), which contradicts that \\(c\\) is odd.\n\nThus no odd value of \\(h\\) on an odd argument is possible, and every even value must equal 2. Therefore \\(h\\equiv 2\\) on all of \\(\\mathbb{Z}\\), that is, \\(f(x)=x+2\\) for every integer \\(x\\).\n\nDirect substitution confirms that this function satisfies both given conditions. The preceding arguments show it is the only such function.",
+      "answer": "f(x)=x+2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers define the same function (add 2 to the input); they differ only in the dummy variable name (k vs x), which is notationally equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#8",
+      "solution": "Нехай \\(\\pi\\) — перестановка, що відповідає поточній розстановці: \\(\\pi(i)\\) дорівнює числу на позиції \\(i\\). Операція відповідає заміні \\(\\pi\\mapsto\\pi\\circ g^{-1}\\), де \\(g=(i\\,j)(i+1\\,j+1)\\) для допустимих індексів (дві транспозиції, отже парна перестановка позицій). Таким чином група \\(G\\), породжена всіма такими \\(g\\), міститься в \\(A_n\\), і з даної \\(\\pi\\) досяжні всі перестановки того самого знака, що й \\(\\pi\\), тоді і тільки тоді, коли \\(G=A_n\\).\n\nДля \\(n\\ge5\\) справді \\(G=A_n\\). База \\(n=5\\): явні добутки генераторів дають 3-цикли \\((1\\,2\\,3)\\) і \\((2\\,3\\,4)\\), звідки \\(A_4\\) на \\{\\,1,2,3,4\\,\\}; аналогічно \\(A_4\\) на \\{\\,2,3,4,5\\,\\}; ці дві підгрупи породжують \\(A_5\\). Індуктивний крок: група для \\(n-1\\) міститься в групі для \\(n\\) і за припущенням індукції дорівнює \\(A_{n-1}\\) (на перших \\(n-1\\) позиціях); локальні генератори на останніх п’яти позиціях дають \\(A_5\\) там, зокрема 3-цикл \\((n-2\\,n-1\\,n)\\). Стабілізатор точки в \\(A_n\\) максимальний, отже \\(\\langle A_{n-1},(n-2\\,n-1\\,n)\\rangle=A_n\\).\n\nЗнак тотожної перестановки парний. Знак зворотної дорівнює \\((-1)^{n(n-1)/2}\\). При \\(n=2009\\equiv1\\pmod{4}\\) цей знак парний, обидва монотонні набори парні, отже непарні розстановки (які існують) недосяжні до жодного з них. При \\(n=2010\\equiv2\\pmod{4}\\) знак зворотної непарний, тому з парної розстановки досяжна зростаюча, з непарної — спадна.",
+      "answer": "1. ні; 2. так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference: 'not always' then 'always'. Student: 'no' then 'yes'. These are not the same meanings (quantifier vs bare yes/no); they are not language-equivalent translations of each other."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Маємо \\(11\\pm6\\sqrt{2}=(3\\pm\\sqrt{2})^2\\). Оскільки \\(3>\\sqrt{2}\\), обидва числа \\(3\\pm\\sqrt{2}\\) додатні, тому сума коренів дорівнює \\((3+\\sqrt{2})+(3-\\sqrt{2})=6\\).",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are exactly 6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "If \\(a=1\\), both sides are zero, so every integer \\(x\\) is a solution. If \\(a\\ne1\\), dividing by \\((a-1)^2\\) gives \\(x=\\frac{a+4}{a-1}=1+\\frac{5}{a-1}\\). Thus \\(x\\) is an integer exactly when \\(a-1\\) divides \\(5\\). The divisors are \\(-5,-1,1,5\\), giving \\(a=-4,0,2,6\\), respectively.",
+      "answer": "a\\in\\{-4,0,1,2,6\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the same five values: -4, 0, 1, 2, and 6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "Додамо й віднімемо \\(x^2\\) та застосуємо тотожність \\(x^3-1=(x-1)(x^2+x+1)\\). Тоді \\[x^5+x+1=x^2(x^3-1)+(x^2+x+1)=(x^2+x+1)(x^3-x^2+1).\\] Обидва множники незвідні над \\(\\mathbb{Q}\\): вони мають степені \\(2\\) і \\(3\\), а жодне з чисел \\(1,-1\\) — єдиних можливих раціональних коренів — не є коренем жодного з них.",
+      "answer": "(x^2+x+1)(x^3-x^2+1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the product of the same two polynomial factors."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Let \\(\\alpha=\\angle CAB=\\angle ABC\\), and let \\(D\\) be the midpoint of \\(BA_1\\). In triangle \\(ABA_1\\), the midsegment \\(C_1D\\) is parallel to \\(AA_1\\) and has length \\(AA_1/2\\). Thus the given condition is equivalent to \\(C_1D=C_1C\\), or \\(\\angle CDC_1=\\angle C_1CD\\).\n\nThe median \\(CC_1\\) is perpendicular to \\(AB\\), so \\(\\angle C_1CD=90^\\circ-\\alpha\\). Since \\(C_1D\\parallel AA_1\\) and \\(AA_1\\) bisects the angle at \\(A\\), we have \\(\\angle BC_1D=\\alpha/2\\). The exterior angle theorem in triangle \\(BC_1D\\) then gives \\(\\angle CDC_1=\\alpha+\\alpha/2\\). Equating the two angles yields \\(90^\\circ-\\alpha=3\\alpha/2\\), so \\(\\alpha=36^\\circ\\) and \\(\\angle ACB=180^\\circ-2\\alpha=108^\\circ\\).",
+      "answer": "\\(108^\\circ\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives 108°, the same measure stated for ∠ACB."
+      }
+    }
+  ]
+}

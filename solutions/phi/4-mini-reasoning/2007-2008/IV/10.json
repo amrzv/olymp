@@ -1,0 +1,55 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "8",
+      "answer": "-8",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer provides the minimum and maximum values of the function f(x, y) = x² -  Sixth - 6x + y² - 6y. The student's answer is a single number (-8), which does not provide both the minimum and maximum values required, hence they are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "-\frac{a}{2} \tan^2 (\tfrac{\beta - \theta}{2})",
+      "answer": "-\\frac{a}{2} \\tan^2 \\left(\\frac{\\boldsymbol{\\phi}-\\boldsymbol{\\theta}}{2}\\right)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer involves a tangent squared function, whereas the reference answer is an expression involving sine of double angle. Although there might be some form equivalence under certain transformations and conditions, as presented in their respective forms, they are not directly mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "-1",
+      "answer": "-1",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer (-1) and the reference answer (11) are not mathematically equivalent as they do not hold the same value or content."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "-1230",
+      "answer": "-\\mathrm I_{}^{30}\\mathrm{DE} \\colon -1-20",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer contains two distinct elements '-1' and '20', whereas the reference answer is a single integer value of 97. The notation used in the student's answer also seems incorrect for representing either negative numbers or indices, leading to a mismatch."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "-1",
+      "answer": "\boxed{-1}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is -1, whereas the reference answer is 25. These values are not mathematically equivalent."
+      }
+    }
+  ]
+}

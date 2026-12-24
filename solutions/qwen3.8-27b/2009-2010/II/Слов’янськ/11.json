@@ -1,0 +1,35 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "Область визначення: x≠0. Оскільки |(x-5)/x|≥0, добуток недовід’ємний лише тоді, коли |(x-5)/x|=0, тобто x=5, або x^2-x-12≤0. Розв’язуємо x^2-x-12≤0: (x-4)(x+3)≤0, отже -3≤x≤4. Виключаємо x=0 і додаємо x=5. Тоді x∈[-3,0)∪(0,4]∪{5}.\n",
+      "answer": "x\\in[-3,0)\\cup(0,4]\\cup\\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The only difference is the interval separator (semicolon versus comma), which does not change the meaning; both denote the same set of x values."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Assume x and y are real. Since x^2 \\ge 0 and \\sin y \\le 1, we have 2x^2\\sin y \\le 2x^2. Also, x^4+1 \\ge 2x^2 because (x^2-1)^2 \\ge 0. Therefore x^4+1 \\ge 2x^2\\sin y, so equality in the given equation can occur only when both inequalities are equalities. The equality x^4+1=2x^2 holds iff x^4=1, i.e. x=\\pm1. With x^2=1, the equality 2x^2=2x^2\\sin y forces \\sin y=1. Hence y=\\frac{\\pi}{2}+2\\pi k, k\\in\\mathbb{Z}. These values indeed satisfy the equation.",
+      "answer": "x=\\pm 1,\\quad y=\\frac{\\pi}{2}+2\\pi k,\\quad k\\in\\mathbb{Z}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's compact notation x=±1 with y=π/2+2πk, k∈Z represents exactly the two solution branches x=-1 and x=1 with the same y-values as the reference answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Оскільки за умови для всіх дійсних x виконується f(2x+1)=4x^2+14x, позначимо t=2x+1. Тоді x=(t-1)/2 і, оскільки 2x+1 проходить по всіх дійсних t, отримуємо f(t)=4((t-1)/2)^2+14((t-1)/2)=(t-1)^2+7(t-1)=t^2+5t-6. Тому f(x)=x^2+5x-6. Рівняння f(x)=0 має корені x^2+5x-6=0, тобто (x-1)(x+6)=0. Дійсні корені: 1 та -6, їхня сума дорівнює -5.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are exactly -5, so they denote the same value."
+      }
+    }
+  ]
+}

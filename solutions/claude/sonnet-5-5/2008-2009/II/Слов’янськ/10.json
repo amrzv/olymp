@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#3",
+      "solution": "Assuming x, y, z are real, compute (x-1)^2+(y-1)^2+(z-1)^2 = (x^2+y^2+z^2) - 2(x+y+z) + 3 = 3 - 6 + 3 = 0. A sum of squares of real numbers is zero only if each term is zero, so x=y=z=1. This satisfies both equations: 1+1+1=3 and 1+1+1=3. (Over the complex numbers the system would have infinitely many solutions, so the real case is the one intended.)",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives x=1, y=1, z=1, which is the same solution as the student's ordered triple (x,y,z)=(1,1,1). Only the notation differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#4",
+      "solution": "Оскільки D>0, P має два корені x_1<x_2, причому x_2−x_1=√D, і P(x)=(x−x_1)(x−x_2). Тоді P(x+√D)=(x+√D−x_1)(x+√D−x_2)=(x+x_2−2x_1)(x−x_1). Сума: P(x)+P(x+√D)=(x−x_1)[(x−x_2)+(x+x_2−2x_1)]=(x−x_1)(2x−2x_1)=2(x−x_1)^2. Рівняння 2(x−x_1)^2=0 має єдиний (кратний) корінь x=x_1=(−p−√D)/2.",
+      "answer": "Рівно один корінь (x = (−p−√D)/2, менший корінь P)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both state there is exactly one root, x = (−p−√D)/2 with D presumably p²−4q (the discriminant), which matches −(p+√(p²−4q))/2. The student's definition of D is not stated explicitly, and \"smaller root of P\" is an added remark consistent with the formula. This is a minor notational gap, so the answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#5",
+      "solution": "Each row is increasing, so the entry in the third column is the third smallest in its row. Let the third-column entries be a_1<a_2<...<a_5 after sorting.\n\nLower bound: take the k rows whose third entries are a_1,...,a_k. In each such row, the first three entries are all at most a_k. Those k rows therefore contain at least 3k distinct numbers that are at most a_k, so a_k >= 3k. Summing over k=1..5 gives a_1+...+a_5 >= 3(1+2+3+4+5) = 45.\n\nExample: rows (1,2,3,16,17), (4,5,6,18,19), (7,8,9,20,21), (10,11,12,22,23), (13,14,15,24,25). Each row is increasing, and the third column is 3,6,9,12,15 with sum 45.\n\nSo the minimum is 45.",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 45, so they are identical."
+      }
+    }
+  ]
+}

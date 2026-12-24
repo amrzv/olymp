@@ -1,0 +1,55 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "By the triangle inequality, $2|x| = |(x + y) + (x - y)| \\le |x + y| + |x - y| = 1$ and $2|y| = |(x + y) - (x - y)| \\le |x + y| + |x - y| = 1$. Hence $|x| \\le \\frac{1}{2}$ and $|y| \\le \\frac{1}{2}$, i.e., $-\\frac{1}{2} \\le x, y \\le \\frac{1}{2}$. Completing the square gives $x^2 - 6x + y^2 - 6y = (x - 3)^2 + (y - 3)^2 - 18$. From $-\\frac{1}{2} \\le x \\le \\frac{1}{2}$, we obtain $-\\frac{7}{2} \\le x - 3 \\le -\\frac{5}{2}$, or equivalently $\\frac{5}{2} \\le 3 - x \\le \\frac{7}{2}$, and squaring yields $\\frac{25}{4} \\le (x - 3)^2 \\le \\frac{49}{4}$. Similarly, $\\frac{25}{4} \\le (y - 3)^2 \\le \\frac{49}{4}$. Adding these inequalities and subtracting $18$, we get $\\frac{25}{4} + \\frac{25}{4} - 18 \\le x^2 - 6x + y^2 - 6y \\le \\frac{49}{4} + \\frac{49}{4} - 18$, which simplifies to $-\\frac{11}{2} \\le x^2 - 6x + y^2 - 6y \\le \\frac{13}{2}$. Both bounds are attained: for $x = y = \\frac{1}{2}$, we have $|x + y| + |x - y| = |1| + |0| = 1$ and $x^2 - 6x + y^2 - 6y = -\\frac{11}{2}$; for $x = y = -\\frac{1}{2}$, we have $|x + y| + |x - y| = |-1| + |0| = 1$ and $x^2 - 6x + y^2 - 6y = \\frac{13}{2}$. Thus, the minimum value is $-\\frac{11}{2}$ and the maximum value is $\\frac{13}{2}$.",
+      "answer": "minimum: $-\\frac{11}{2}$, maximum: $\\frac{13}{2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the exact same minimum (-11/2) and maximum (13/2). The student's omission of the expression being optimized is merely a formatting difference and does not alter the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "By symmetry with triangle CBL having base CL (and as required for the circumradius to depend only on \\alpha and a), the base of isosceles triangle CDK is CK, so DC = DK and BC = BL. Let \\angle ABC = \\theta. In parallelogram ABCD, we have AB = CD, AD = BC, \\angle ADC = \\theta, and \\angle BAD = \\angle BCD = 180^\\circ - \\theta. Since K lies on the extension of BC beyond C and L lies on the extension of DC beyond C, the supplementary angles satisfy \\angle DCK = \\angle BCL = 180^\\circ - \\angle BCD = \\theta. Because BC = BL in triangle CBL, \\angle BLC = \\angle BCL = \\theta, which implies 0^\\circ < \\theta < 90^\\circ and \\angle CBL = 180^\\circ - 2\\theta. Similarly, since DC = DK in triangle CDK, \\angle DKC = \\angle DCK = \\theta and \\angle CDK = 180^\\circ - 2\\theta. Let M and N be the midpoints of CL and CK, respectively. In isosceles triangle CBL (BC = BL), the angle bisector of \\angle LBC coincides with the perpendicular bisector BM of CL (so BM \\perp CD); likewise, the angle bisector of \\angle CDK is the perpendicular bisector DN of CK (so DN \\perp BC). Hence their intersection Q is the circumcenter of triangle CKL. Note that \\angle KCL = \\angle BCD = 180^\\circ - \\theta > 90^\\circ (vertically opposite angles), so \\angle CKL and \\angle CLK are both acute. Therefore the circumcenter Q lies on the same side of line CD as K and on the same side of line BC as L, meaning Q lies strictly inside \\angle KCL. Since B lies on the opposite side of CD from K (as C is between B and K), B and Q are on opposite sides of CD, so M lies on segment BQ. Symmetrically, N lies on segment DQ. Thus CMQN is a convex quadrilateral with \\angle CMQ = \\angle CNQ = 90^\\circ and \\angle MCN = 180^\\circ - \\theta, whence \\alpha = \\angle BQD = \\angle MQN = 360^\\circ - 90^\\circ - 90^\\circ - (180^\\circ - \\theta) = \\theta. Thus \\theta = \\alpha \\in (0^\\circ, 90^\\circ). Next, since L lies on the extension of DC beyond C and AD \\parallel BC, points A and L lie on opposite sides of line BC, so \\angle ABL = \\angle ABC + \\angle CBL = \\alpha + (180^\\circ - 2\\alpha) = 180^\\circ - \\alpha. Symmetrically, \\angle ADK = \\angle ADC + \\angle CDK = 180^\\circ - \\alpha. Comparing triangles ABL and KDA, we have AB = CD = KD, BL = BC = DA, and \\angle ABL = \\angle KDA = 180^\\circ - \\alpha, so \\triangle ABL \\cong \\triangle KDA by SAS. In particular, \\angle KAD = \\angle ALB. Because K lies on line BC \\parallel AD (same side of AD as C) and beyond C from B (same side of diagonal AC as D), point K lies strictly inside \\angle CAD. Symmetrically, L lies strictly inside \\angle BAC. Thus the rays AB, AL, AC, AK, AD appear in that order inside \\angle BAD, so \\angle BAD = \\angle BAL + \\angle LAK + \\angle KAD. Since \\angle BAL + \\angle KAD = \\angle BAL + \\angle ALB = 180^\\circ - \\angle ABL = \\alpha, we obtain \\angle LAK = \\angle BAD - \\alpha = (180^\\circ - \\alpha) - \\alpha = 180^\\circ - 2\\alpha. Finally, by the extended Law of Sines in triangle ALK, the circumradius is R = \\frac{KL}{2\\sin\\angle LAK} = \\frac{a}{2\\sin(180^\\circ - 2\\alpha)} = \\frac{a}{2\\sin 2\\alpha}.",
+      "answer": "\\frac{a}{2\\sin 2\\alpha}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the exact same mathematical expression, \\frac{a}{2\\sin 2\\alpha}, differing only in formatting such as LaTeX delimiters, whitespace, and a trailing period."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "We claim that $M = 11$. First, the strictly increasing geometric progression $b_n = 2^{n-1}$ ($n \\ge 1$) has first term $1$ and common ratio $2 > 1$. Its common elements with $A = \\{1, 2, \\ldots, 2008\\}$ are $2^0, 2^1, \\ldots, 2^{10}$ (since $2^{10} = 1024 \\le 2008 < 2048 = 2^{11}$), giving $11$ common elements. Hence $M \\ge 11$. Now consider any strictly increasing geometric progression $(b_n)$ with common ratio $q$ that shares $k$ elements with $A$. If $k \\le 2$, then $k \\le 11$ holds trivially, so assume $k \\ge 3$. Since $(b_n)$ is strictly increasing of length at least $3$ and contains positive terms, we must have $b_n > 0$ for all $n$ and $q > 1$. Let the common elements with $A$ be $x_1 < x_2 < \\cdots < x_k$, where $x_i = b_{n_i}$ for indices $n_1 < n_2 < \\cdots < n_k$. Set $d_i = n_i - n_1$ for $i = 1, 2, \\ldots, k$, so that $0 = d_1 < d_2 < \\cdots < d_k$ are integers and $q^{d_i} = x_i / x_1 \\in \\mathbb{Q}$. Since $d_2 > 0$ and $q^{d_2} \\in \\mathbb{Q}$, there exists a smallest positive integer $d$ such that $q^d \\in \\mathbb{Q}$. For each $i \\in \\{1, \\ldots, k\\}$, divide $d_i$ by $d$ to write $d_i = m_i d + s_i$ with $m_i, s_i \\in \\mathbb{Z}$ and $0 \\le s_i < d$. Then $q^{s_i} = q^{d_i} / (q^d)^{m_i} \\in \\mathbb{Q}$. By the minimality of $d$, we must have $s_i = 0$, so $d_i = m_i d$ for all $i$. Since $0 = d_1 < d_2 < \\cdots < d_k$ and $d > 0$, the integers $m_i$ satisfy $0 = m_1 < m_2 < \\cdots < m_k$, which implies $m_k \\ge k - 1$. Put $r = q^d$. Since $q > 1$ and $d \\ge 1$, $r$ is a rational number greater than $1$, so we can write $r = u/v$ where $u, v$ are positive integers with $\\gcd(u, v) = 1$ and $u > v \\ge 1$; in particular, $u \\ge 2$. Then $x_k = x_1 q^{d_k} = x_1 r^{m_k} = x_1 u^{m_k} / v^{m_k}$, so $x_k v^{m_k} = x_1 u^{m_k}$. Because $\\gcd(u, v) = 1$, we have $\\gcd(u^{m_k}, v^{m_k}) = 1$, whence $u^{m_k} \\mid x_k$. Since $x_k \\in A$, it follows that $2^{k-1} \\le u^{k-1} \\le u^{m_k} \\le x_k \\le 2008$. As $2^{11} = 2048 > 2008$, we obtain $k - 1 \\le 10$, i.e., $k \\le 11$. Therefore $M = 11$.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the exact same integer, 11."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "Let $A = n^3 + 2009n^2 + 27n$. Separating $2000n^2$ and using the identity $(n + 3)^3 = n^3 + 9n^2 + 27n + 27$, we rewrite $A$ as $A = 2000n^2 + (n^3 + 9n^2 + 27n) = 2000n^2 + (n + 3)^3 - 27$. Since the decimal representation of $A$ ends with the digit $3$, we have $A \\equiv 3 \\pmod{10}$. Because $2000n^2 \\equiv 0 \\pmod{10}$, this gives $(n + 3)^3 - 27 \\equiv 3 \\pmod{10}$, so $(n + 3)^3 \\equiv 30 \\equiv 0 \\pmod{10}$. Thus $10 \\mid (n + 3)^3$. Since $2$ and $5$ are primes dividing $(n + 3)^3$, both $2$ and $5$ must divide $n + 3$, whence $10 \\mid (n + 3)$. Write $n + 3 = 10k$ for an integer $k$; since $n \\ge 1$, we have $k \\ge 1$ and $n = 10k - 3 \\ge 7$. Substituting $(n + 3)^3 = 1000k^3$ back into $A$ yields $A = 2000n^2 + 1000k^3 - 27 = 1000(2n^2 + k^3 - 1) + 973$. Since $n \\ge 7$ and $k \\ge 1$, we have $2n^2 + k^3 - 1 \\ge 98 > 0$ (for instance, $n = 7$ gives $A = 98973$). Therefore, $A$ is a positive integer whose last three digits are $973$, meaning its hundreds digit is $9$ and its tens digit is $7$.",
+      "answer": "hundreds digit: 9, tens digit: 7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "Let $R$ be any grid-aligned rectangle of dimensions $a \\times b$ (spanning $a$ rows and $b$ columns, where $a, b \\ge 1$ are integers) on the $10 \\times 10$ board that contains no colored cell. Let $A$ be the set of colored cells located in the $a$ rows spanned by $R$, and let $B$ be the set of colored cells located in the $b$ columns spanned by $R$. Because every row and every column contains exactly one colored cell, we have $|A| = a$ and $|B| = b$. Any cell belonging to $A \\cap B$ lies simultaneously in one of the $a$ rows and one of the $b$ columns of $R$, so it lies inside $R$. Since $R$ contains no colored cells, $A \\cap B = \\emptyset$. Therefore, $|A \\cup B| = |A| + |B| = a + b$. As there are only $10$ colored cells on the entire board, it follows that $a + b \\le 10$. By the AM-GM inequality (or directly from $ab \\le a(10 - a) = 25 - (a - 5)^2$), the area of $R$ satisfies $ab \\le \\left(\\frac{a + b}{2}\\right)^2 \\le \\left(\\frac{10}{2}\\right)^2 = 25$. Hence, for every valid coloring, the largest empty rectangle has area at most $25$. To show that $25$ is achievable, label the cells by $(i, j)$ with $1 \\le i, j \\le 10$ and color the $10$ main diagonal cells $(1, 1), (2, 2), \\dots, (10, 10)$. This coloring has exactly one colored cell in each row and each column. Consider the $5 \\times 5$ grid-aligned rectangle formed by rows $1$ through $5$ and columns $6$ through $10$. For every cell $(i, j)$ in this rectangle, $i \\le 5 < 6 \\le j$, so $i \\ne j$, meaning the rectangle contains no colored cells and has area $5 \\times 5 = 25$. Since no empty rectangle can have area exceeding $25$, the largest empty rectangle for this coloring has area $25$. Thus, the maximum possible value is $25$.",
+      "answer": "25",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are identical, equal to 25."
+      }
+    }
+  ]
+}

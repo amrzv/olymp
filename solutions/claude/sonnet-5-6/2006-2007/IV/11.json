@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/11.md#1",
+      "solution": "Позначимо задану фігуру через $F$. Вирази в дужках одночасно дорівнюють нулю, коли $x+y+4=0$ і $x-y+2=0$, тобто при $x=-3$, $y=-1$. Доведемо, що точка $C(-3;-1)$ є центром симетрії фігури $F$.\n\n1) Симетрія. Нехай $M(x;y)\\in F$. Точка, симетрична $M$ відносно $C$, це $M'(x';y')$, де $x'=-6-x$, $y'=-2-y$ (тоді $C$ є серединою відрізка $MM'$). Маємо\n$$x'+y'+4=-x-y-4=-(x+y+4),$$\n$$x'-y'+2=-x+y-2=-(x-y+2).$$\nКвадрати не змінюються при зміні знака, тому\n$$9(x'+y'+4)^2+4(x'-y'+2)^2=9(x+y+4)^2+4(x-y+2)^2=36.$$\nОтже, $M'\\in F$. Таким чином, фігура $F$ симетрична відносно точки $C(-3;-1)$, що й треба було довести. Фігура непорожня: наприклад, їй належить точка $\\left(-\\tfrac32;-\\tfrac52\\right)$.\n\n2) Єдиність центра. З рівняння випливає, що $|x+y+4|\\le 2$ і $|x-y+2|\\le 3$, тому фігура $F$ обмежена. Якби вона мала два різні центри симетрії $C_1$ і $C_2$, то композиція симетрій відносно них, тобто паралельне перенесення на ненульовий вектор $2\\overrightarrow{C_1C_2}$, переводила б $F$ у себе. Повторюючи це перенесення, ми отримали б як завгодно віддалені точки фігури, що суперечить її обмеженості. Отже, центр симетрії єдиний.\n\nЗауваження. Заміна $u=\\dfrac{x+y+4}{\\sqrt2}$, $v=\\dfrac{x-y+2}{\\sqrt2}$ задає перехід до нової прямокутної системи координат з початком у точці $C$. У ній рівняння набуває вигляду $\\dfrac{u^2}{2}+\\dfrac{v^2}{9/2}=1$. Отже, $F$ є еліпсом з півосями $\\sqrt2$ і $\\dfrac{3}{\\sqrt2}$ та центром $(-3;-1)$.",
+      "answer": "$(-3;\\,-1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the center of symmetry as the point (-3, -1). The differences are only in notation (semicolon vs. comma) and the reference's descriptive wording in Ukrainian."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#2",
+      "solution": "Regard the board as the square $[0,n]^2$; the grid nodes are the integer points.\n\nIf $n=1$, the first player draws the whole square, and no further move exists. Now let $n\\ge 2$.\n\n**First move.** The first player draws the quadrilateral $M=ABCD$ with\n$$A=(1,0),\\quad B=(n,n),\\quad C=(0,1),\\quad D=(n-1,n-1).$$\nSince $(2n-1)D=A+C+(2n-3)B$, the point $D$ lies inside triangle $ABC$. So $M$ is a simple non-convex quadrilateral with area\n$$[ABC]-[ADC]=\\tfrac{2n-1}{2}-\\tfrac{2n-3}{2}=1.$$\n$M$ is symmetric about the diagonal $y=x$.\n\n**The rest of the board.** Let $E=(0,0)$. What remains outside $M$ consists of three pieces:\n- $U$: the triangle with vertices $C,(0,n),B$, without the side $CB$;\n- $V$: the triangle with vertices $A,(n,0),B$, without the side $AB$;\n- $K$: the quadrilateral $EADC$, without the sides $AD$ and $DC$.\n\n(The square is the union of those two triangles and the quadrilateral $EABC$, and $EABC$ consists of $M$ and $EADC$.) The closures of $U,V,K$ meet one another only at the points $A,B,C$, which belong to $M$. Hence any polygon having no common points with $M$, being connected, lies entirely in one of $U,V,K$.\n\n**No polygon fits in $K$.** All vertices of $EADC$ satisfy $|x-y|\\le 1$, so the whole quadrilateral lies in this strip. It meets the lines $x-y=1$ and $x-y=-1$ only at $A$ and $C$, which belong to $M$. So all nodes in $K$ lie on the line $y=x$. They are collinear, so no polygon can have all its vertices among them.\n\n**Mirror strategy.** $U$ lies strictly above the line $y=x$, and $V$ strictly below it. Whenever the second player draws a polygon $P$, the first player draws its reflection $P'$ in the line $y=x$. This move is always legal:\n- $P'$ has area $1$, and its vertices are nodes of the board;\n- $P$ lies in $U$ or in $V$, so $P'$ lies in the other one, hence $P\\cap P'=\\varnothing$;\n- before the move $P$, the picture was symmetric about $y=x$, and $P$ met none of the drawn polygons, so $P'$ meets none of them either.\n\nThus the first player always has a reply. The game is finite, since each polygon occupies new nodes. Therefore it is the second player who eventually cannot move, and **the first player wins**.",
+      "answer": "The first player (the one who moves first) wins, for every $n$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer \"виграє перший гравець\" means \"the first player wins\". The student says the same, that the player who moves first wins. The added \"for every n\" is consistent with the reference's unconditional statement."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#3",
+      "solution": "Для всіх натуральних $n\\ge 2$ виконується $P(n)-P(n-1)=n^{2008}$. Два многочлени, що збігаються в нескінченній кількості точок, тотожно рівні, тому для всіх дійсних $x$\n$$P(x)-P(x-1)=x^{2008}.$$\nПри $x=1$ маємо $P(1)-P(0)=1$. Оскільки $P(1)=1$, то $P(0)=0$. При $x=0$ маємо $P(0)-P(-1)=0$, тому $P(-1)=0$.\n\nТепер у рівність $P(x-1)=P(x)-x^{2008}$ послідовно підставимо $x=-1,-2,\\ldots,-n$, додамо отримані рівності та врахуємо, що показник $2008$ парний:\n$$P(-n-1)=P(-1)-\\sum_{k=1}^{n}(-k)^{2008}=-\\sum_{k=1}^{n}k^{2008}=-P(n).$$\n\nОтже, многочлен $R(x)=P(x)+P(-1-x)$ дорівнює нулю в усіх натуральних точках, тому $R(x)\\equiv 0$, тобто\n$$P(-1-x)=-P(x).$$\n\nПри $x=-\\frac12$ маємо $-1-x=-\\frac12$. Тому $P\\left(-\\frac12\\right)=-P\\left(-\\frac12\\right)$, звідки\n$$P\\left(-\\frac12\\right)=0.$$",
+      "answer": "$0$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is that P_2008(-1/2) = 0, and the student's answer is the value 0, which is the same result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#4",
+      "solution": "Let $P(x,y)$ denote the equation $f(f(x)y+x)=xf(y)+f(x)$.\n\n**1) $f(0)=0$.** $P(0,y)$ gives $f(f(0)y)=f(0)$. If $f(0)\\ne 0$, then $f(0)y$ takes every real value, so $f$ is a constant $k=f(0)$. Then $P(x,y)$ reads $k=xk+k$ for all $x$, so $k=0$, a contradiction. Hence $f(0)=0$.\n\nThe function $f\\equiv 0$ satisfies the equation. From now on let $f\\not\\equiv 0$.\n\n**2) $f(a)=0$ only for $a=0$.** If $f(a)=0$, then $P(a,y)$ gives $af(y)=0$ for all $y$. Choosing $y$ with $f(y)\\ne0$ gives $a=0$.\n\n**3) $f(1)=1$.** Let $c=f(1)\\ne 0$. $P(1,y)$ reads $f(cy+1)=f(y)+c$. If $c\\ne1$, take $y=\\frac{1}{1-c}$. Then $cy+1=y$, so $c=0$, a contradiction. Thus $c=1$ and $f(y+1)=f(y)+1$. In particular, $f(-1)=f(0)-1=-1$.\n\n**4) $f$ is odd.** $P(-1,y)$ gives $f(-y-1)=-f(y)-1$. By step 3 the left side equals $f(-y)-1$. Hence $f(-y)=-f(y)$.\n\n**5) $f$ is additive.** Adding $P(x,y)$ and $P(x,-y)$ and using oddness, we get $f(x+f(x)y)+f(x-f(x)y)=2f(x)$. For $x\\ne0$ we have $f(x)\\ne0$, so $z=f(x)y$ runs over all of $\\mathbb{R}$. Hence $f(x+z)+f(x-z)=2f(x)$. For $x=0$ this also holds, by oddness. Putting $z=x$ gives $f(2x)=2f(x)$. Now take $x=\\frac{u+v}{2}$ and $z=\\frac{u-v}{2}$: $$f(u)+f(v)=2f\\left(\\tfrac{u+v}{2}\\right)=f(u+v).$$\n\n**6) Conclusion.** By additivity, $P(x,y)$ becomes $f(f(x)y)=xf(y)$. With $y=1$ this gives $f(f(x))=x$. Replacing $x$ by $f(x)$ in $f(f(x)y)=xf(y)$ gives $f(xy)=f(x)f(y)$. Hence $f(t^2)=f(t)^2\\ge0$, so $f$ is nonnegative on $[0,\\infty)$ and therefore, by additivity, nondecreasing. A monotone additive function is linear, so $f(x)=f(1)x=x$.\n\n**Check.** For $f\\equiv0$ both sides of the equation are $0$, and $f(t)=-t$ holds only for $t=0$. For $f(x)=x$ both sides equal $xy+x$, and $t=-t$ holds only for $t=0$. So both functions satisfy both conditions. (Condition 2 turns out not to be needed to derive them.)",
+      "answer": "$f(x)=0$ for all $x\\in\\mathbb{R}$, or $f(x)=x$ for all $x\\in\\mathbb{R}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two solutions on all of ℝ: the zero function f(x)=0 and the identity function f(x)=x. They differ only in notation and language."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#6",
+      "solution": "We need a directed graph on $669$ vertices that stays strongly connected after deleting any $2$ vertices, with as few arcs as possible.\n\nLower bound. Suppose some city $A$ has at most $2$ outgoing roads. Hold the carnival in the cities where these roads lead (if there are fewer than two such cities, add any other cities different from $A$). Then no open road leaves $A$, so from $A$ one cannot reach any other open city, which is a contradiction. Hence every city has at least $3$ outgoing roads, and the total number of roads is at least $3\\cdot 669=2007$.\n\nConstruction. Number the cities $0,1,\\dots,668$ around a circle. From each city $i$ draw roads to the cities $i+1,\\ i+2,\\ i+3 \\pmod{669}$. This uses exactly $2007$ roads, and no pair of cities is joined in both directions, since $669>6$.\n\nNow close any two cities and take any two open cities $X$ and $Y$. Go around the circle from $X$ to $Y$ in the direction of increasing numbers, and list the open cities in order: $X=w_0,w_1,\\dots,w_m=Y$. Between $w_j$ and $w_{j+1}$ there are only closed cities, so there are at most two of them. Hence $w_{j+1}-w_j$ is congruent to $1$, $2$ or $3$ modulo $669$, so there is a road $w_j\\to w_{j+1}$. Therefore $X\\to w_1\\to\\dots\\to Y$ is a valid route.\n\nThus the smallest possible number of roads is $2007$.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 2007."
+      }
+    }
+  ]
+}

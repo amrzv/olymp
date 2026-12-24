@@ -1,0 +1,85 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.1",
+      "solution": "Область визначення рівняння задається умовами $x \\neq 0$ та $y \\neq 0$. Зазначимо, що $\\frac{x}{|x|} = \\operatorname{sgn}(x)$ та $\\frac{|y|}{y} = \\operatorname{sgn}(y)$. Розглянемо можливі випадки залежно від знаків змінних $x$ та $y$:\n\n1. $x > 0, y > 0$ (I чверть):\nРівняння набуває вигляду $1 + 1 = 2y \\implies 2y = 2 \\implies y = 1$. Оскільки $y = 1 > 0$, ця умова задовольняється для всіх $x > 0$. Отримуємо горизонтальний промінь $y = 1$ при $x > 0$ (без точки $(0, 1)$).\n\n2. $x < 0, y > 0$ (II чверть):\nРівняння набуває вигляду $-1 + 1 = 2y \\implies 2y = 0 \\implies y = 0$, що суперечить умові $y > 0$. Розв'язків немає.\n\n3. $x < 0, y < 0$ (III чверть):\nРівняння набуває вигляду $-1 - 1 = 2y \\implies 2y = -2 \\implies y = -1$. Оскільки $y = -1 < 0$, ця умова задовольняється для всіх $x < 0$. Отримуємо горизонтальний промінь $y = -1$ при $x < 0$ (без точки $(0, -1)$).\n\n4. $x > 0, y < 0$ (IV чверть):\nРівняння набуває вигляду $1 - 1 = 2y \\implies 2y = 0 \\implies y = 0$, що суперечить умові $y < 0$. Розв'язків немає.\n\nОтже, графіком рівняння є об'єднання двох відкритих променів: $y = 1$ при $x > 0$ та $y = -1$ при $x < 0$.",
+      "answer": "\\{(x, 1) \\mid x > 0\\} \\cup \\{(x, -1) \\mid x < 0\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer describes the geometric figure as two open rays: y = -1 for x < 0 and y = 1 for x > 0. The student's answer specifies the exact same set of points in standard set-builder notation as the union of {(x, 1) | x > 0} and {(x, -1) | x < 0}, which is mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.2",
+      "solution": "Прямокутник розбивається на послідовні концентричні шари клітин товщиною в 1 клітину. Після зняття кожного шару товщиною в 1 клітину розміри внутрішнього прямокутника зменшуються на 2 за кожним виміром:\n\n1. Перший шар (жовтий) має зовнішні розміри $2010 \\times 11$, а внутрішній прямокутник — $2008 \\times 9$. Кількість клітин у ньому:\n   $$S_1 = 2010 \\times 11 - 2008 \\times 9 = 22110 - 18072 = 4038.$$\n\n2. Другий шар (блакитний) має зовнішні розміри $2008 \\times 9$, внутрішній прямокутник — $2006 \\times 7$. Кількість клітин:\n   $$S_2 = 2008 \\times 9 - 2006 \\times 7 = 18072 - 14042 = 4030.$$\n\n3. Третій шар (жовтий) має зовнішні розміри $2006 \\times 7$, внутрішній прямокутник — $2004 \\times 5$. Кількість клітин:\n   $$S_3 = 2006 \\times 7 - 2004 \\times 5 = 14042 - 10020 = 4022.$$\n\n4. Четвертий шар (блакитний) має зовнішні розміри $2004 \\times 5$, внутрішній прямокутник — $2002 \\times 3$. Кількість клітин:\n   $$S_4 = 2004 \\times 5 - 2002 \\times 3 = 10020 - 6006 = 4014.$$\n\n5. П'ятий шар (жовтий) має зовнішні розміри $2002 \\times 3$, внутрішній прямокутник — $2000 \\times 1$. Кількість клітин:\n   $$S_5 = 2002 \\times 3 - 2000 \\times 1 = 6006 - 2000 = 4006.$$\n\n6. Шостий шар (блакитний) — це залишок розміром $2000 \\times 1$. Оскільки його ширина дорівнює 1 клітині, він повністю складається з клітин цього шару. Кількість клітин:\n   $$S_6 = 2000 \\times 1 = 2000.$$\n\nОбчислюємо загальну кількість клітин кожного кольору:\n- Жовті клітини: $S_1 + S_3 + S_5 = 4038 + 4022 + 4006 = 12066$.\n- Блакитні клітини: $S_2 + S_4 + S_6 = 4030 + 4014 + 2000 = 10044$.",
+      "answer": "12066 жовтих, 10044 блакитних",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the exact same quantities for the same categories: 12066 yellow and 10044 blue."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.3",
+      "solution": "Областю визначення даної функції є множина значень $x$, при яких підкореневі вирази є невід'ємними:\n\\[\nx \\ge 0 \\quad \\text{та} \\quad 1 - x \\ge 0 \\iff x \\in [0, 1].\n\\]\nДля будь-якого $t \\in [0, 1]$ та цілого числа $n \\ge 2$ виконується нерівність $t^n \\le t^2$, причому рівність досягається тоді й лише тоді, коли $t = 0$ або $t = 1$.\n\nОскільки $\\sqrt{x} \\in [0, 1]$ та $\\sqrt{1 - x} \\in [0, 1]$, маємо:\n\\[\n(\\sqrt{x})^{2009} \\le (\\sqrt{x})^2 = x,\n\\]\n\\[\n(\\sqrt{1 - x})^{2010} \\le (\\sqrt{1 - x})^2 = 1 - x.\n\\]\nДодавши ці дві нерівності, отримуємо:\n\\[\ny = (\\sqrt{x})^{2009} + (\\sqrt{1 - x})^{2010} \\le x + (1 - x) = 1.\n\\]\nКрім того, оскільки $\\sqrt{x} \\ge 0$ та $\\sqrt{1 - x} \\ge 0$, і вони не можуть одночасно дорівнювати нулю (бо $(\\sqrt{x})^2 + (\\sqrt{1 - x})^2 = 1$), то $y > 0$.\n\nОтже, $0 < y \\le 1$. Єдиним цілим числом у цьому проміжку є $y = 1$. Рівність $y = 1$ досягається тоді й лише тоді, коли обидві нерівності перетворюються на рівності:\n\\[\n(\\sqrt{x})^{2009} = (\\sqrt{x})^2 \\iff \\sqrt{x} \\in \\{0, 1\\} \\iff x \\in \\{0, 1\\},\n\\]\n\\[\n(\\sqrt{1 - x})^{2010} = (\\sqrt{1 - x})^2 \\iff \\sqrt{1 - x} \\in \\{0, 1\\} \\iff x \\in \\{0, 1\\}.\n\\]\nПеревірка:\n- При $x = 0$: $y = 0^{2009} + 1^{2010} = 1 \\in \\mathbb{Z}$;\n- При $x = 1$: $y = 1^{2009} + 0^{2010} = 1 \\in \\mathbb{Z}$.\n\nТаким чином, шуканими значеннями є $x = 0$ та $x = 1$.",
+      "answer": "x = 0, \\, x = 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states 'For x = 0 and x = 1' in Ukrainian, which specifies the same values as the student's answer 'x = 0, x = 1'."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.6",
+      "solution": "Нехай $R$ — радіус описаного навколо $\\triangle ABC$ кола, тобто $OA = OB = OC = R$. Нехай $OD = BD = x$, тоді $BC = 3x$. Оскільки трикутник $ABC$ гострокутний, його центр описаного кола $O$ лежить всередині трикутника, а отже, промінь $AO$ перетинає сторону $BC$ у внутрішній точці $D$, і точка $O$ лежить між $A$ та $D$.\n\nНехай $M$ — середина сторони $BC$. Оскільки $O$ — центр описаного кола, $OM \\perp BC$, і $BM = MC = \\frac{3}{2}x$. Точка $D$ лежить на відрізку $BM$, тому довжина відрізка $DM = BM - BD = \\frac{3}{2}x - x = \\frac{1}{2}x$.\n\nРозглянемо прямокутний трикутник $OMD$ ($\\angle OMD = 90^\\circ$):\n$$\\cos \\angle ODM = \\frac{DM}{OD} = \\frac{x/2}{x} = \\frac{1}{2} \\implies \\angle ODM = 60^\\circ.$$\nЗвідси $OM = OD \\sin 60^\\circ = \\frac{\\sqrt{3}}{2}x$.\n\nЗ прямокутного трикутника $OMB$ знайдемо радіус $R$:\n$$R^2 = OB^2 = BM^2 + OM^2 = \\left(\\frac{3}{2}x\\right)^2 + \\left(\\frac{\\sqrt{3}}{2}x\\right)^2 = 3x^2 \\implies R = x\\sqrt{3}.$$\n\nЗа теоремою синусів для $\\triangle ABC$:\n$$\\sin A = \\frac{BC}{2R} = \\frac{3x}{2x\\sqrt{3}} = \\frac{\\sqrt{3}}{2}.$$\nОскільки трикутник гострокутний, $\\angle A = 60^\\circ$.\n\nОскільки $O$ лежить між $A$ і $D$, маємо:\n$$AD = AO + OD = R + x = (\\sqrt{3} + 1)x.$$\nКут $\\angle ADB$ є суміжним до $\\angle ODM = 60^\\circ$, отже, $\\angle ADB = 120^\\circ$.\n\nЗа теоремою косинусів у $\\triangle ABD$:\n$$AB^2 = BD^2 + AD^2 - 2 BD \\cdot AD \\cos 120^\\circ = x^2 + (4 + 2\\sqrt{3})x^2 + (\\sqrt{3} + 1)x^2 = (6 + 3\\sqrt{3})x^2.$$\n\nЗа теоремою синусів у $\\triangle ABD$:\n$$\\sin B = \\frac{AD \\sin 120^\\circ}{AB} = \\frac{(\\sqrt{3} + 1)x \\cdot \\frac{\\sqrt{3}}{2}}{\\sqrt{6 + 3\\sqrt{3}}x} = \\frac{\\sqrt{3}+1}{2\\sqrt{2+\\sqrt{3}}} = \\frac{\\sqrt{3}+1}{2 \\cdot \\frac{\\sqrt{3}+1}{\\sqrt{2}}} = \\frac{\\sqrt{2}}{2}.$$\nОскільки трикутник гострокутний, $\\angle B = 45^\\circ$.\n\nТоді третій кут трикутника:\n$$\\angle C = 180^\\circ - \\angle A - \\angle B = 180^\\circ - 60^\\circ - 45^\\circ = 75^\\circ.$$",
+      "answer": "\\angle A = 60^\\circ, \\angle B = 45^\\circ, \\angle C = 75^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer specifies the angles of the triangle using three-letter notation: angle B (ABC) is 45 degrees, angle A (BAC) is 60 degrees, and angle C (ACB) is 75 degrees. The student's answer lists the exact same angle measures for vertices A, B, and C."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.7",
+      "solution": "Нехай $d = n - 2010$. Оскільки $n > 2010$ — ціле число, маємо $d \\ge 1$. \n\nЗа властивістю найбільшого спільного дільника,\n\\[\n\\gcd(n + k, 2010 + k) = \\gcd((n + k) - (2010 + k), 2010 + k) = \\gcd(d, 2010 + k).\n\\]\nУмова задачі означає, що для кожного $k \\in \\{1, 2, \\ldots, d\\}$ виконується $\\gcd(d, 2010 + k) = 1$.\n\nЯкщо $d = 1$, то $n = 2011$. У цьому випадку $k = 1$, і $\\gcd(1, 2010 + 1) = \\gcd(1, 2011) = 1$, отже, $n = 2011$ задовольняє умову.\n\nЯкщо $d > 1$, то число $d$ має хоча б один простий дільник $p$. Оскільки $p$ — простий дільник $d$, маємо $p \\le d$. Розглянемо остачу від ділення $2010$ на $p$:\n- Якщо $2010$ ділиться на $p$, оберемо $k = p$. Тоді $1 \\le k = p \\le d$ і $2010 + k = 2010 + p$ ділиться на $p$.\n- Якщо $2010 \\equiv r \\pmod p$, де $1 \\le r \\le p - 1$, оберемо $k = p - r$. Тоді $1 \\le k < p \\le d$ і $2010 + k \\equiv r + (p - r) \\equiv 0 \\pmod p$, тобто $2010 + k$ ділиться на $p$.\n\nВ обох випадках існує таке $k \\in \\{1, 2, \\ldots, d\\}$, що $p \\mid (2010 + k)$. Оскільки $p \\mid d$, то $\\gcd(d, 2010 + k) \\ge p > 1$, що суперечить умові задачі.\n\nОтже, єдиним можливим значенням є $n = 2011$.",
+      "answer": "2011",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical integers (2011)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.1",
+      "solution": "Нехай записано 16 послідовних натуральних чисел: $n, n+1, \\ldots, n+15$, де $n \\in \\mathbb{N}$.\n\nСума цих чисел дорівнює:\n$$S = \\sum_{k=0}^{15} (n+k) = 16n + \\frac{15 \\cdot 16}{2} = 16n + 120 = 16(n+7) + 8.$$\nДобуток цих чисел позначимо через $P = n(n+1)\\dots(n+15)$.\n\n1. **Три останні цифри:**\nЗнайдемо, чи може виконуватися $P \\equiv S \\pmod{1000}$.\nОскільки $1000 = 8 \\times 125$, а $S = 8(2n+15) \\equiv 0 \\pmod 8$ та $P$ містить щонайменше 8 парних чисел, то $P \\equiv S \\equiv 0 \\pmod 8$ для будь-якого $n$.\nРозглянемо $n = 55$. Тоді:\n$$S = 16 \\cdot 55 + 120 = 880 + 120 = 1000.$$\nСеред чисел від 55 до 70 є чотири числа, що діляться на 5: це 55, 60, 65 та 70. Отже, $v_5(P) \\ge 4 \\ge 3$, а також $v_2(P) \\ge 15 \\ge 3$, звідки $P$ ділиться на $1000$, тобто останні три цифри числа $P$ — це 000. Оскільки $S = 1000$, його останні три цифри також 000. Отже, останні три цифри можуть співпасти.\n\n2. **Чотири останні цифри:**\nЯкби останні чотири цифри співпали, то різниця $P - S$ ділилася б на $10000 = 16 \\times 625$, а отже, й на 16.\nПроте серед будь-яких 16 послідовних цілих чисел одне обов'язково ділиться на 16, тому $P \\equiv 0 \\pmod{16}$ (насправді $v_2(P) \\ge 15$).\nВодночас $S = 16(n+7) + 8 \\equiv 8 \\pmod{16}$.\nОскільки $P \\equiv 0 \\pmod{16}$, а $S \\equiv 8 \\pmod{16}$, маємо $P \\not\\equiv S \\pmod{16}$, звідки $P \\not\\equiv S \\pmod{10000}$. Отже, чотири останні цифри співпасти не можуть.",
+      "answer": "1. Так; 2. Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers convey the same results for both parts: 'Yes' for part 1 and 'No' for part 2."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.2",
+      "solution": "1. Олеся може одержати число 55 за таку послідовність кроків:\n- Оскільки $256 = 16^2$, за другим правилом записуємо $\\sqrt{256} = 16$.\n- За першим правилом: $3 \\times 16 + 13 = 61$.\n- За першим правилом: $3 \\times 61 + 13 = 196$.\n- Оскільки $196 = 14^2$, за другим правилом записуємо $\\sqrt{196} = 14$.\n- За першим правилом: $3 \\times 14 + 13 = 55$.\nОтже, число 55 одержати можна.\n\n2. Розглянемо величину $2n + 13$ за модулем 41. Для початкового числа $n = 55$ маємо:\n$$2 \\times 55 + 13 = 123 = 3 \\times 41 \\equiv 0 \\pmod{41}.$$\nПеревіримо дію обох правил:\n- Якщо число $n$ записане на дошці і $2n + 13$ ділиться на 41, то після застосування першого правила одержуємо число $m = 3n + 13$, для якого\n$$2m + 13 = 2(3n + 13) + 13 = 6n + 39 = 3(2n + 13),$$\nщо також ділиться на 41.\n- Чи може число $n$, для якого $2n + 13$ ділиться на 41, бути повним квадратом? Нехай $n = k^2$, тоді $2k^2 + 13 \\equiv 0 \\pmod{41}$, звідки $2k^2 \\equiv -13 \\equiv 28 \\pmod{41}$, тобто $k^2 \\equiv 14 \\pmod{41}$. Обчислимо символ Лежандра:\n$$\\left(\\frac{14}{41}\\right) = \\left(\\frac{2}{41}\\right)\\left(\\frac{7}{41}\\right) = (+1) \\left(\\frac{41}{7}\\right) = \\left(\\frac{-1}{7}\\right) = -1.$$\nОтже, 14 є квадратичним нелишком за модулем 41, і конгруенція $k^2 \\equiv 14 \\pmod{41}$ не має розв'язків. Це означає, що жодне число, для якого $2n + 13$ ділиться на 41, не є повним квадратом, тому друге правило застосувати неможливо взагалі.\n\nТаким чином, будь-яке число $n$, яке Олеся може отримати на дошці, задовольняє умову $2n + 13 \\equiv 0 \\pmod{41}$. Але для числа 256 маємо:\n$$2 \\times 256 + 13 = 525 = 41 \\times 12 + 33 \\not\\equiv 0 \\pmod{41}.$$\nОтже, отримати число 256 неможливо.",
+      "answer": "1. Так; 2. Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "In Ukrainian, 'можна' (it is possible) and 'не можна' (it is not possible) are equivalent to 'Так' (Yes) and 'Ні' (No) when answering a possibility question."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.3",
+      "solution": "Since the result must be invariant for any acute triangle with $\\angle B = 30^\\circ$, we consider the symmetric case where $\\triangle ABC$ is isosceles with $AB = BC$ and $\\angle A = \\angle C = 75^\\circ$.\n\nLet $M$ be the midpoint of $AC$, and set coordinates such that $M = (0, 0)$, $A = (-c, 0)$, and $C = (c, 0)$ for some $c > 0$. The altitude from $B$ to $AC$ lies on the $y$-axis. In the right triangle $\\triangle MBC$, $\\angle MBC = 15^\\circ$, so\n\\[ BM = \\frac{c}{\\tan 15^\\circ} = c(2 + \\sqrt{3}), \\quad B = (0, c(2+\\sqrt{3})). \\]\nThe orthocenter $H$ also lies on the $y$-axis. In $\\triangle HMC$, $\\angle HCM = 90^\\circ - \\angle A = 15^\\circ$, which gives\n\\[ MH = c \\tan 15^\\circ = c(2 - \\sqrt{3}), \\quad H = (0, c(2-\\sqrt{3})). \\]\nNow consider $\\triangle CBH$ with vertices $C(c, 0)$, $B(0, c(2+\\sqrt{3}))$, and $H(0, c(2-\\sqrt{3}))$. Its side lengths are:\n\\[ BH = y_B - y_H = 2\\sqrt{3}c, \\]\n\\[ CH = \\sqrt{c^2 + MH^2} = c\\sqrt{1 + (2-\\sqrt{3})^2} = c(\\sqrt{6}-\\sqrt{2}), \\]\n\\[ CB = \\sqrt{c^2 + BM^2} = c\\sqrt{1 + (2+\\sqrt{3})^2} = c(\\sqrt{6}+\\sqrt{2}). \\]\nThe perimeter of $\\triangle CBH$ is\n\\[ P = BH + CH + CB = 2\\sqrt{3}c + 2\\sqrt{6}c = 2\\sqrt{3}(\\sqrt{2}+1)c. \\]\nThe coordinates of the incenter $O_2 = (x_2, y_2)$ of $\\triangle CBH$ are given by:\n\\[ x_2 = \\frac{BH \\cdot x_C + CH \\cdot x_B + CB \\cdot x_H}{P} = \\frac{2\\sqrt{3}c \\cdot c}{2\\sqrt{3}(\\sqrt{2}+1)c} = c(\\sqrt{2}-1), \\]\n\\[ y_2 = \\frac{BH \\cdot y_C + CH \\cdot y_B + CB \\cdot y_H}{P} = \\frac{c^2(\\sqrt{6}-\\sqrt{2})(2+\\sqrt{3}) + c^2(\\sqrt{6}+\\sqrt{2})(2-\\sqrt{3})}{2\\sqrt{3}(\\sqrt{2}+1)c} = \\frac{2\\sqrt{6}c^2}{2\\sqrt{3}(\\sqrt{2}+1)c} = c(2-\\sqrt{2}). \\]\nThe slope $m$ of the line $AO_2$ passing through $A(-c, 0)$ and $O_2(c(\\sqrt{2}-1), c(2-\\sqrt{2}))$ is:\n\\[ m = \\frac{c(2-\\sqrt{2}) - 0}{c(\\sqrt{2}-1) - (-c)} = \\frac{2-\\sqrt{2}}{\\sqrt{2}} = \\sqrt{2} - 1. \\]\nSince $\\tan 22.5^\\circ = \\sqrt{2} - 1$, the angle that the line $AO_2$ makes with the line $AC$ is $22.5^\\circ$.\n\nBy symmetry with respect to the line $BM$ (the $y$-axis), the line $CO_1$ makes an angle of $22.5^\\circ$ with the line $CA$. Therefore, in $\\triangle APC$, where $P$ is the intersection of lines $AO_2$ and $CO_1$, the angles at the base $AC$ are both $22.5^\\circ$. The angle between the intersecting lines at $P$ is:\n\\[ 180^\\circ - 2(22.5^\\circ) = 135^\\circ. \\]\nThe acute angle between the straight lines $AO_2$ and $CO_1$ is therefore $180^\\circ - 135^\\circ = 45^\\circ$.",
+      "answer": "45^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same angle, 45 degrees, differing only in LaTeX math delimiters and punctuation."
+      }
+    }
+  ]
+}

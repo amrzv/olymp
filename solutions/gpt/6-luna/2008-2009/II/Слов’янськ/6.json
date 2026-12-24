@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#1",
+      "solution": "Нехай перше число дорівнює \\(a\\), а друге — \\(b\\). Тоді \\(0{,}05a=15\\), звідки \\(a=300\\), а \\(0{,}08b=16\\), звідки \\(b=200\\). Отже, \\(300-200=100\\).",
+      "answer": "Перше число більше за друге на \\(100\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference specifies the numbers as 300 and 200. The student's answer gives only their difference (100), which does not determine those individual values."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#2",
+      "solution": "Пасажирський поїзд мав фору 2\\cdot54=108 км. Швидкий поїзд наздоганяє його зі швидкістю 72-54=18 км/год, тому на це потрібно 108/18=6 годин після його відправлення. За цей час швидкий поїзд проїде 6\\cdot72=432 км.",
+      "answer": "432 км",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the distance, 432 km, which matches the reference answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#4",
+      "solution": "Щоб подарунки були однаковими й використати всі продукти, їхню кількість має ділити 320, 240 і 200. Найбільша така кількість — \\(\\gcd(320,240,200)=40\\). У кожному подарунку буде \\(240/40=6\\) цукерок, \\(320/40=8\\) горіхів і \\(200/40=5\\) пряників.",
+      "answer": "40 подарунків; у кожному — 6 цукерок, 8 горіхів і 5 пряників.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 40 gifts, each containing 8 nuts, 6 candies, and 5 gingerbread cookies. The item order differs, but the quantities match."
+      }
+    }
+  ]
+}

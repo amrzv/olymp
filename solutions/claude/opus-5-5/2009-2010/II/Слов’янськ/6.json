@@ -1,0 +1,45 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "Перше число: 15\\% від 240 дорівнює $240 \\cdot 0{,}15 = 36$.\\nДруге число $x$ задовольняє $0{,}75x = 27$, тому $x = \\frac{27}{0{,}75} = \\frac{27 \\cdot 4}{3} = 36$.\\nОбидва числа дорівнюють 36, отже жодне з них не більше за інше — вони рівні.",
+      "answer": "Вони рівні: обидва числа дорівнюють 36.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the two numbers are equal, and the student also says they are equal. The student's extra claim that both equal 36 cannot be checked without the problem statement, and it does not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "Work backwards from the third day.\n\nThird day. Let $R_2$ be the pages left after day 2. On day 3 the student read $0.75R_2$ and then the last 30 pages. So $0.25R_2=30$, which gives $R_2=120$.\n\nSecond day. Let $R_1$ be the pages left after day 1. After reading $0.3R_1+20$, the remainder is $0.7R_1-20=120$. Hence $0.7R_1=140$ and $R_1=200$.\n\nFirst day. Let $N$ be the number of pages in the book. After reading $0.2N+16$, the remainder is $0.8N-16=200$. Hence $0.8N=216$ and $N=270$.\n\nCheck.\n- Day 1: $54+16=70$ pages, leaving $200$.\n- Day 2: $60+20=80$ pages, leaving $120$.\n- Day 3: $90+30=120$ pages.\n- Total: $70+80+120=270$ pages, as required.",
+      "answer": "270 сторінок",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state 270 pages (\"270 сторінок\"); they are identical apart from the trailing period."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "Відстань: 143 м = 14300 см. Хлопчик робить 14300 : 65 = 220 кроків. Нехай крок дівчинки дорівнює x см; вважаємо, як заведено в таких задачах, що x — ціле число.\n\nСліди хлопчика стоять у точках, кратних 65, а сліди дівчинки — у точках, кратних x. Отже, кроки збігаються в точках, кратних L = НСК(65, x).\n\nСтартову точку не рахуємо. Тоді на відрізку довжиною 14300 см кількість збігів дорівнює [14300/L] = 20. Звідси 14300/21 < L ≤ 14300/20, тобто 680,9… < L ≤ 715. Число L кратне 65, і в цьому проміжку таке лише 65·11 = 715. Тому НСК(65, x) = 715 = 5·11·13.\n\nОскільки 65 = 5·13, число x має ділити 715 і містити множник 11. Отже, x ∈ {11, 55, 143, 715}. Реальною довжиною кроку дівчинки є лише 55 см: 11 см — замало, а 143 см і 715 см — неможливо великі кроки.\n\nПеревірка: дівчинка робить 14300 : 55 = 260 кроків. НСК(65, 55) = 715, і 14300 : 715 = 20, тобто кроки збігаються 20 разів.",
+      "answer": "55 см",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer gives two possible values, 11 cm or 55 cm. The student gives only 55 cm and omits 11 cm, so the answer is incomplete."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "Count how many digits each block of page numbers uses.\n\n1. Pages 1–9 are single-digit numbers: $9$ pages give $9$ digits.\n2. Pages 10–99 are two-digit numbers: $90$ pages give $180$ digits. The running total is $189$.\n3. Pages 100–999 are three-digit numbers: $900$ pages give $2700$ digits. The running total is $2889$.\n\nThis leaves $3389-2889=500$ digits for four-digit page numbers. Each such page uses 4 digits, so there are $500/4=125$ of them. These are pages $1000$ to $1124$.\n\nCheck: $9+180+2700+125\\cdot4=3389$.\n\nTherefore the work has $999+125=1124$ pages.",
+      "answer": "1124",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 1124; the only difference is that the reference adds the unit 'сторінок' (pages), which is a wording difference, not a mathematical one."
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/8.md#1",
+      "solution": "From the domain of the second equation, the expression under the square root must be non-negative: $x^2 + y - 1 \\ge 0$, which gives $x^2 + y \\ge 1$. Consequently, $\\sqrt{x^2 + y} \\ge 1$. Since we also have $|y + 3| \\ge 0$, the left-hand side of the first equation satisfies $\\sqrt{x^2 + y} + |y + 3| \\ge 1 + 0 = 1$. For the first equation $\\sqrt{x^2 + y} + |y + 3| = 1$ to hold, equality must occur in both inequalities simultaneously: $\\sqrt{x^2 + y} = 1$ and $|y + 3| = 0$. From $|y + 3| = 0$, we obtain $y = -3$. Substituting $y = -3$ into $x^2 + y = 1$ gives $x^2 - 3 = 1$, so $x^2 = 4$, which yields $x = 2$ or $x = -2$. Now we substitute $x^2 + y = 1$ into the second equation to obtain $\\sqrt{0} + |x + 3| = 1$, or $|x + 3| = 1$. Checking our two candidates: for $x = 2$, $|2 + 3| = 5$, which does not equal $1$; for $x = -2$, $|-2 + 3| = 1$, which satisfies the equation. Direct substitution verifies that $(x, y) = (-2, -3)$ satisfies both equations: $\\sqrt{(-2)^2 + (-3)} + |-3 + 3| = 1 + 0 = 1$ and $\\sqrt{(-2)^2 + (-3) - 1} + |-2 + 3| = 0 + 1 = 1$. Thus, the unique solution is $(-2, -3)$.",
+      "answer": "(-2, -3)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the exact same ordered pair (-2, -3), differing only in the presence of LaTeX math delimiters."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#2",
+      "solution": "У цій грі виграє перший гравець. Пронумеруємо вертикалі шахівниці зліва направо числами від $1$ до $8$, а горизонталі знизу вгору — також від $1$ до $8$; клітину на перетині $x$-ї вертикалі та $y$-ї горизонталі позначимо через $(x, y)$. Початкова клітина $(1, 1)$ уже зайнята турою, тому вважається відвіданою. Виграшна стратегія першого гравця полягає в тому, щоб на кожному своєму ході пересувати туру по вертикалі якнайдалі (до краю дошки або до вже відвіданої клітини). Назвемо оточеним прямокутником непорожній прямокутник клітин $R = [x_1, x_2] \\times [y_1, y_2]$ ($1 \\le x_1 \\le x_2 \\le 8$, $1 \\le y_1 \\le y_2 \\le 8$), якщо всі його клітини ще не відвідані, а всі клітини чотирьох суміжних із ним зовнішніх меж — лівої $\\{x_1 - 1\\} \\times [y_1, y_2]$, правої $\\{x_2 + 1\\} \\times [y_1, y_2]$, нижньої $[x_1, x_2] \\times \\{y_1 - 1\\}$ та верхньої $[x_1, x_2] \\times \\{y_2 + 1\\}$ — або вже відвідані, або виходять за межі дошки. Позначимо ширину $R$ через $W = x_2 - x_1 + 1$, а висоту через $H = y_2 - y_1 + 1$. Доведемо за індукцією, що після кожного ходу першого гравця, коли тура зупиняється в клітині $(c, r)$, виконується інваріант: у кожному з двох горизонтальних напрямків (ліворуч і праворуч від $(c, r)$) або сусідня клітина недоступна (відвідана чи за межами дошки), або в цьому напрямку прилягає оточений прямокутник $R = [x_1, x_2] \\times [y_1, y_2]$, для якого $(c, r)$ горизонтально сусідня з його кутовою клітиною ($x_2 = c - 1$ ліворуч або $x_1 = c + 1$ праворуч, і $r \\in \\{y_1, y_2\\}$) та виконується нерівність $H > W$. База індукції: першим ходом перший гравець пересуває туру з $(1, 1)$ у $(1, 8)$, відвідуючи всю вертикаль $\\{1\\} \\times [1, 8]$. Ліворуч від $(1, 8)$ — край дошки, а праворуч прилягає оточений прямокутник $R = [2, 8] \\times [1, 8]$ (його ліва межа $\\{1\\} \\times [1, 8]$ відвідана, а інші три межі є краями дошки), клітина $(1, 8)$ сусідня з кутом $(2, 8)$, і $H = 8 > 7 = W$. Крок індукції: нехай інваріант виконується перед ходом другого гравця, коли тура перебуває в $(c, r)$. Якщо обидві горизонтально сусідні клітини недоступні, другий гравець програє. Інакше він пересуває туру в межах одного з прилеглих оточених прямокутників $R = [x_1, x_2] \\times [y_1, y_2]$ (вийти за протилежну вертикальну межу $R$ неможливо, бо вона перекрита). З міркувань симетрії без обмеження загальності вважатимемо, що він рухається праворуч уздовж верхнього краю $R$, тобто $x_1 = c + 1$ і $r = y_2$, зупиняючись у $(c', y_2)$, де $x_1 \\le c' \\le x_2$. При цьому відвідуються клітини $[x_1, c'] \\times \\{y_2\\}$. Оскільки $W \\ge 1$ і $H > W$, маємо $H \\ge 2$, звідки $y_1 < y_2$. Клітини $(c', y_2 + 1)$ і $(c', y_1 - 1)$ належать відповідно верхній та нижній межам $R$, а всі клітини $\\{c'\\} \\times [y_1, y_2 - 1]$ невідвідані. Отже, перший гравець може (і згідно зі стратегією робить) хід до упору вниз — у клітину $(c', y_1)$, відвідуючи вертикальний відрізок $\\{c'\\} \\times [y_1, y_2]$. Перевіримо інваріант у клітині $(c', y_1)$. Ліворуч: якщо $c' = x_1$, то $(c' - 1, y_1) = (x_1 - 1, y_1)$ належить лівій межі $R$ і тому недоступна; якщо $c' > x_1$, то ліворуч утворюється непорожній прямокутник $R'_L = [x_1, c' - 1] \\times [y_1, y_2 - 1]$ із невідвіданих клітин, чиї ліва та нижня межі є частинами меж $R$, верхня межа $[x_1, c' - 1] \\times \\{y_2\\}$ щойно відвідана другим гравцем, а права межа $\\{c'\\} \\times [y_1, y_2 - 1]$ — першим, причому $(c', y_1)$ сусідня з кутом $(c' - 1, y_1)$ і $W'_L = c' - x_1 \\le x_2 - x_1 = W - 1 < H - 1 = H'_L$. Праворуч: якщо $c' = x_2$, то $(c' + 1, y_1) = (x_2 + 1, y_1)$ належить правій межі $R$ і недоступна; якщо $c' < x_2$, то праворуч утворюється прямокутник $R'_R = [c' + 1, x_2] \\times [y_1, y_2]$ із невідвіданих клітин, чиї права, верхня та нижня межі є частинами меж $R$, а ліва межа $\\{c'\\} \\times [y_1, y_2]$ щойно відвідана, причому $(c', y_1)$ сусідня з кутом $(c' + 1, y_1)$ і $W'_R = x_2 - c' \\le x_2 - x_1 = W - 1 < H = H'_R$. Таким чином, інваріант зберігається, і перший гравець завжди має відповідний хід. Оскільки на дошці скінченна кількість клітин ($64$), а кожен хід відвідує хоча б одну нову клітину, гра завершиться за скінченну кількість ходів перемогою першого гравця.",
+      "answer": "Перший гравець",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer means 'The first player wins' and the student's answer means 'The first player'. As a final answer to a game problem, concisely naming the winning player conveys the exact same result as stating that the first player wins."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#4",
+      "solution": "Consider the equation $\\tau^2(m) + \\tau^2(n + 15) + 1 = 3\\tau^2(n^2 + 3n)$ modulo $4$. For any integer $x$, we have $x^2 \\equiv 0$ or $1 \\pmod{4}$. Hence $\\tau^2(m) + \\tau^2(n + 15) + 1$ is congruent to $1$, $2$, or $3$ modulo $4$; in particular, the left-hand side is never divisible by $4$. If $\\tau(n^2 + 3n)$ were even, then $\\tau^2(n^2 + 3n) \\equiv 0 \\pmod{4}$ and the right-hand side would be divisible by $4$, a contradiction. Therefore, $\\tau(n^2 + 3n)$ must be odd. For any positive integer $k$, pairing each positive divisor $d$ of $k$ with $k/d$ shows that every divisor is paired with a distinct divisor except when $d = k/d$, i.e., $d^2 = k$; thus $\\tau(k)$ is odd if and only if $k$ is a perfect square. Consequently, $n^2 + 3n$ must be a perfect square. For every integer $n \\ge 2$, we have $(n + 1)^2 = n^2 + 2n + 1 < n^2 + 3n < n^2 + 4n + 4 = (n + 2)^2$, so $n^2 + 3n$ lies strictly between two consecutive perfect squares and cannot be a square. Since $n$ is a positive integer, the only remaining case is $n = 1$. For $n = 1$, we have $n^2 + 3n = 4$ with $\\tau(4) = 3$, and $n + 15 = 16$ with $\\tau(16) = 5$. Substituting into the original equation yields $\\tau^2(m) + 5^2 + 1 = 3 \\cdot 3^2$, so $\\tau^2(m) = 27 - 26 = 1$. Since $\\tau(m)$ is a positive integer, $\\tau(m) = 1$, which implies $m = 1$ (as every integer $m \\ge 2$ has at least two distinct positive divisors, $1$ and $m$). Finally, checking $(m, n) = (1, 1)$ gives $\\tau^2(1) + \\tau^2(16) + 1 = 1 + 25 + 1 = 27 = 3 \\cdot 3^2 = 3\\tau^2(4)$, so $(1, 1)$ is the unique solution.",
+      "answer": "(1, 1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the identical expression (1, 1), differing only in the presence of LaTeX math mode delimiters."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#5",
+      "solution": "Consider the equation $n^3 + 7m^2 = 2007$ modulo $7$. Since $7m^2 \\equiv 0 \\pmod{7}$ for every integer $m$, any integer solution must satisfy $n^3 \\equiv 2007 \\pmod{7}$. Dividing $2007$ by $7$ gives $2007 = 7 \\cdot 286 + 5$, so $n^3 \\equiv 5 \\pmod{7}$. However, computing $n^3 \\pmod{7}$ for all residue classes modulo $7$ yields: $0^3 \\equiv 0$, $1^3 \\equiv 1$, $2^3 = 8 \\equiv 1$, $3^3 = 27 \\equiv 6$, $4^3 \\equiv (-3)^3 = -27 \\equiv 1$, $5^3 \\equiv (-2)^3 = -8 \\equiv 6$, and $6^3 \\equiv (-1)^3 = -1 \\equiv 6 \\pmod{7}$. (Equivalently, if $7 \\mid n$ then $n^3 \\equiv 0 \\pmod{7}$, and if $7 \\nmid n$ then by Fermat's Little Theorem $(n^3)^2 = n^6 \\equiv 1 \\pmod{7}$, so $n^3 \\equiv \\pm 1 \\pmod{7}$.) Thus, for every integer $n$, we have $n^3 \\equiv 0, 1,$ or $6 \\pmod{7}$. Since $5 \\notin \\{0, 1, 6\\}$, the congruence $n^3 \\equiv 5 \\pmod{7}$ has no integer solutions. Therefore, there are no pairs of integers $(m, n)$ satisfying the equation.",
+      "answer": "No solutions",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer in Ukrainian ('рівняння розв’язків немає') translates to 'the equation has no solutions', which is mathematically equivalent to the student's English answer 'No solutions'."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#6",
+      "solution": "Suppose there exists a real number $x$ such that both $a = x - \\sqrt{3}$ and $b = x^3 + \\sqrt{3}$ are rational numbers. Then $x = a + \\sqrt{3}$. Substituting this into the expression for $b$, we obtain $b = (a + \\sqrt{3})^3 + \\sqrt{3} = a^3 + 3a^2\\sqrt{3} + 9a + 3\\sqrt{3} + \\sqrt{3} = (a^3 + 9a) + (3a^2 + 4)\\sqrt{3}$. Rearranging gives $(3a^2 + 4)\\sqrt{3} = b - a^3 - 9a$. Since $a$ is rational (and hence real), we have $3a^2 + 4 \\ge 4 > 0$, so $3a^2 + 4$ is nonzero. Dividing both sides by $3a^2 + 4$ yields $\\sqrt{3} = \\frac{b - a^3 - 9a}{3a^2 + 4}$. Because $a$ and $b$ are rational, both the numerator $b - a^3 - 9a$ and the nonzero denominator $3a^2 + 4$ are rational, so their quotient is rational. This implies that $\\sqrt{3}$ is rational, which is a contradiction. Therefore, no such real number $x$ exists.",
+      "answer": "No",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian phrase 'не можуть' means '(they) cannot', which is the standard negative answer to a 'Can ...?' yes/no question and is mathematically equivalent in meaning to 'No'."
+      }
+    }
+  ]
+}

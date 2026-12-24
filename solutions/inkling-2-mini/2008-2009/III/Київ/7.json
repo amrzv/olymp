@@ -1,0 +1,45 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#1",
+      "solution": "Let S be the pre-discount price and C the cash. The payment is P(S)=0.96S for 300<=S<600 and P(S)=0.90S for S>=600 (no discount below 300). For C=594, the 10% tier gives 0.90S<=594, so S<=660; this is >=600, hence maximal. For C=534, the 10% tier would require S>=600 and 0.90S<=534, impossible since 0.90*600=540>534. Thus use the 4% tier: 0.96S<=534, so S<=556.25; this is in [300,600), hence maximal.",
+      "answer": "1) 660 грн; 2) 556,25 грн",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 660 for part 1 and 556.25 for part 2; the student's comma decimal \"556,25\" is the same value as the reference's \"556.25\", and the extra currency unit \"грн\" does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#2",
+      "solution": "Перевіримо можливість перефарбування всіх клітин у чорний колір. Позначимо координати клітини (i,j), i,j=1,...,7, де лівий нижній куток має координати (1,1). Клітина початково чорна рівно тоді, коли i+j парне; біла — коли непарне. Щоб усі клітини стали чорними, фішка повинна потрапляти на кожну початково білу клітину непарну кількість разів і на кожну початково чорну клітину — парну кількість разів. Отже потрібний вектор парності входжень у клітини дорівнює характеристичній функції множини білих (за координатною парністю) клітин; його вага дорівнює кількості таких клітин, тобто 24, що парне. Тому загальна довжина шляху має бути парною, і фішка в кінці повинна опинитися на клітині з парним i+j (у тому числі у початковій). Це необхідна умова; вона не виключає можливості. Достатньо побудувати такий шлях. Розглянемо шахівницю як зв'язний біпартитний граф із частинами B={i+j парне} і W={i+j непарне}, |W|=24. Для будь-якого парного підмножини A⊂V у зв'язному графі існує мультиграф з непарними вершинами рівно A (наприклад, попаримо елементи A шляхами і візьмімо симетричну різницю цих шляхів). Оскільки |A| парне, цей мультиграф має всі степені парні; додавши до нього довільний замкнений цикл через початкову клітину (або вибравши відповідний Eulerian-маршрут), отримаємо маршрут із заданими парностями входжень. У нашому випадку A=W є парним підмножиною, тому потрібний вектор реалізований: можна пройти так, що кожна біла за координатною парністю клітина відвідається непарну кількість разів, а кожна чорна — парну. Тоді після всіх ходів усі початково білі клітини залишаються чорними (перефарбувалися парну кількість разів), а всі початково білі? точніше: початково білі клітини перефарбувалися парну кількість разів і лишилися чорними, а початково білі за координатною парністю — непарну кількість разів і стали чорними. Отже усі клітини можна зробити чорними.",
+      "answer": "Так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers express a positive/yes response (\"Можна\" = it is possible / yes; \"Так\" = yes), so they denote the same meaning despite wording differences."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#3",
+      "solution": "2009=7^2\\cdot41. З рівності n^2\\mid2009(n+1) і \\gcd(n^2,n+1)=1 (простий дільник n не ділить n+1) випливає n^2\\mid2009. Квадратні дільники 7^2\\cdot41 — лише 1 і 49, тому n=1 або n=7. Для n=1: m=4018; для n=7: m=328. Обидва задовольняють рівність.",
+      "answer": "(m,n)=(4018,1), (328,7)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same two ordered pairs: (4018,1) and (328,7). The reference uses Ukrainian punctuation/wording ('та' = 'and', semicolons as separators) while the student writes them as (m,n)=(4018,1), (328,7); this is only a formatting/language difference with identical mathematical content."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#4",
+      "solution": "Нехай ширини стовпців дорівнюють w1,w2,w3,w4, а висоти рядків r1,r2,r3,r4. З умови: w1*r1=2, w2*r1=4, w2*r2=8, w3*r2=16, w3*r3=20, w4*r3=25. Тому w2=2w1, r2=2r1, w3=2w2=4w1; далі r3/r2=20/16=5/4, отже r3=(5/2)r1; і w4=(25/20)w3=5w1. Сума ширин дорівнює 12w1, сума висот (11/2)r1+r4. Загальна площа: 12w1((11/2)r1+r4)=168. Оскільки w1*r1=2, маємо 132+12w1*r4=168, тобто w1*r4=3. Тоді нижній ряд має площі: w1*r4=3, w2*r4=6, w3*r4=12, w4*r4=15.",
+      "answer": "3, 6, 12, 15 (зліва направо)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same numbers 3, 6, 12, 15 in the same order; the student's parenthetical note means \"from left to right\" and does not change the mathematical result."
+      }
+    }
+  ]
+}

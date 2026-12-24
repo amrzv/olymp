@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/8.md#1",
+      "solution": "The second radical requires \\(x^2+y\\ge 1\\), while the first equation gives \\(\\sqrt{x^2+y}\\le 1\\). Thus \\(x^2+y=1\\), and the first equation forces \\(|y+3|=0\\). Hence \\(y=-3\\) and \\(x=\\pm2\\). The second radical is now zero, so the second equation reduces to \\(|x+3|=1\\). Only \\(x=-2\\) satisfies this condition. Substituting \\((-2,-3)\\) gives left-hand sides \\(1+0\\) and \\(0+1\\), so the pair satisfies both equations.",
+      "answer": "\\(\\{(-2,-3)\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference denotes an ordered pair, while the student's answer denotes a singleton set containing that pair. As written, they are different mathematical objects."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#2",
+      "solution": "Перший гравець веде туру до верхнього лівого кута, проходячи весь лівий стовпець. Тепер другий може увійти лише в прямокутник із 7 стовпців і 8 рядків, рухаючись від його кута вздовж верхнього рядка.\n\nПідтримуватимемо таку властивість: кожен можливий хід другого починається входом через кут у прямокутну компоненту непройдених клітин, висота \\(h\\) якої більша за її ширину \\(w\\). Після цього ходу тура стоїть у крайньому рядку вибраного прямокутника. Оскільки \\(h\\ge2\\), перший може пройти її стовпцем до протилежного крайнього рядка.\n\nПройдений стовпець відділяє одну частину прямокутника від іншої. З боку входу крайній рядок уже пройдено горизонтальним ходом, тому там залишається прямокутник висоти \\(h-1\\); з іншого боку висота залишається \\(h\\). Ширина кожного з непорожніх прямокутників не перевищує \\(w-1\\), тож їхня висота знову більша за ширину. Інші непройдені клітини відокремлені, а в кожен із цих прямокутників тура може увійти лише через кут. Отже, властивість зберігається.\n\nПерший завжди може відповісти, а ширина вибраного прямокутника щоразу зменшується. Тому зрештою без ходу залишиться другий.",
+      "answer": "Виграє перший гравець.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the first player wins."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#4",
+      "solution": "Квадрати за модулем \\(4\\) мають остачі \\(0\\) або \\(1\\), тому ліва частина рівняння не ділиться на \\(4\\). Отже, \\(\\tau(n^2+3n)\\) непарне. Оскільки дільники числа \\(N\\) утворюють пари \\(d\\) і \\(N/d\\), їхня кількість непарна тоді й лише тоді, коли \\(N\\) є квадратом.\n\nДля \\(n\\ge 2\\) маємо \\((n+1)^2<n^2+3n<(n+2)^2\\), тому єдине можливе значення — \\(n=1\\). При цьому \\(\\tau(4)=3\\) і \\(\\tau(16)=5\\), тож рівняння рівносильне \\(\\tau(m)^2=3\\cdot3^2-5^2-1=1\\). Лише число \\(1\\) має рівно один натуральний дільник, отже \\(m=1\\).",
+      "answer": "\\((m,n)=(1,1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the ordered pair (1, 1); the student simply labels its coordinates m and n."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#5",
+      "solution": "За модулем \\(7\\) рівняння дає \\(n^3\\equiv 2007\\equiv 5\\pmod 7\\). Проте куби чисел \\(0,\\pm1,\\pm2,\\pm3\\), які представляють усі класи лишків за модулем \\(7\\), дають лише лишки \\(0,1,6\\). Отже, \\(n^3\\) не може мати лишок \\(5\\).",
+      "answer": "Цілих розв’язків немає.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference says the equation has no solutions. The student rules out only integer solutions, leaving open the possibility of non-integer solutions."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#6",
+      "solution": "Нехай \\(a=x-\\sqrt{3}\\) — раціональне число. Тоді \\(x=a+\\sqrt{3}\\), звідки \\[x^3+\\sqrt{3}=a^3+9a+(3a^2+4)\\sqrt{3}.\\] Числа \\(a^3+9a\\) і \\(3a^2+4\\) раціональні, причому \\(3a^2+4>0\\). Тому раціональність \\(x^3+\\sqrt{3}\\) означала б, що після віднімання \\(a^3+9a\\) і ділення на \\(3a^2+4\\) ми отримали б раціональне число \\(\\sqrt{3}\\). Це суперечить ірраціональності \\(\\sqrt{3}\\).",
+      "answer": "Ні, такого дійсного \\(x\\) не існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say the stated situation is impossible. The student makes this explicit by saying that no real x satisfies the conditions."
+      }
+    }
+  ]
+}

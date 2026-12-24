@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "The given equation is quadratic when \\(k\\neq 1\\) and linear when \\(k=1\\).\n\nIf \\(k=1\\), the equation reduces to \\(5x+8=0\\), which has the unique root \\(x=-8/5\\). Thus \\(k=1\\) is admissible.\n\nIf \\(k\\neq 1\\), a unique root occurs precisely when the discriminant vanishes:\n\\[\nD=(k+4)^2-4(k-1)(k+7)=-3k^2-16k+44.\n\\]\nSetting \\(D=0\\) yields the quadratic \\(3k^2+16k-44=0\\), whose roots are\n\\[\nk=2,\\qquad k=-\\frac{22}{3}.\n\\]\nBoth values are different from \\(1\\), so each produces a genuine quadratic with a double (hence unique) root.\n\nNo other values of \\(k\\) make the original equation identically zero or reduce it to a contradiction. Consequently the equation has a unique root if and only if\n\\[\nk=1,\\quad k=2,\\quad k=-\\frac{22}{3}.\n\\]",
+      "answer": "k=1,\\;2,\\;-\\dfrac{22}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference lists the values 1, 2m, and -22/3, while the student lists 1, 2, and -22/3. 2m and 2 are not the same quantity, so the solution sets differ."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "The expression under the square root requires the domain condition \\(x^2-x\\ge0\\), i.e., \\(x\\le0\\) or \\(x\\ge1\\). On this domain one has \\(\\sqrt{x^2-x}\\ge0\\) identically. Factor the remaining polynomial as \\(x^2-x-2=(x+1)(x-2)\\). The product of a real number and a non-negative quantity is non-negative precisely when either the square-root factor vanishes or the polynomial factor is non-negative. The square root vanishes at the domain points \\(x=0\\) and \\(x=1\\). The inequality \\((x+1)(x-2)\\ge0\\) holds for \\(x\\le-1\\) or \\(x\\ge2\\); intersecting with the domain yields the closed rays \\((-\\infty,-1]\\) and \\([2,+\\infty)\\). The two isolated roots of the square root lie outside these rays, so they must be adjoined separately. Direct substitution confirms that the original expression equals zero (hence satisfies the inequality) at both points. Consequently the solution set is \\((-\\infty,-1]\\cup\\{0,1\\}\\cup[2,+\\infty)\\).",
+      "answer": "(-\\infty,-1]\\cup\\{0,1\\}\\cup[2,+\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's set is a proper subset of the reference: it omits the open intervals (-1,0) and (0,1), which lie in (-\\infty,1]."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "From the identity\n\\[(x+y+z)^2=x^2+y^2+z^2+2(xy+yz+zx)\\]\nit follows that\n\\[9=3+2(xy+yz+zx)\\implies xy+yz+zx=3.\\]\nEquivalently, the mean of the three numbers is \\(1\\) and\n\\[(x-1)^2+(y-1)^2+(z-1)^2=x^2+y^2+z^2-2(x+y+z)+3=3-6+3=0.\\]\nHence each squared term vanishes, so \\(x=y=z=1\\).\nDirect substitution confirms that this triple satisfies both original equations. Thus it is the unique real solution.",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers uniquely specify the same triple of values x=1, y=1, z=1; the tuple notation is equivalent to listing the three equations."
+      }
+    }
+  ]
+}

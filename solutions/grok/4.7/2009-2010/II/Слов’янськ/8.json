@@ -1,0 +1,25 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#1",
+      "solution": "Let the brother's current age be $B$ and the sister's current age be $S$. The conditions of the problem yield the system\n\\[\n\\frac{B+5}{S+5}=\\frac{8}{7},\\qquad B-1=2(S-1).\n\\]\nThe second equation simplifies at once to $B=2S-1$. Substituting into the first equation gives\n\\[\n7(2S-1+5)=8(S+5)\\implies 7(2S+4)=8S+40\\implies 14S+28=8S+40\\implies 6S=12\\implies S=2.\n\\]\nHence $B=3$. These ages satisfy both original conditions.",
+      "answer": "3, 2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the brother is 3 years old and the sister is 2 years old. The student's answer 3, 2 denotes the same pair of ages in the same order, so the mathematical results agree."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#4",
+      "solution": "The infinite string is the concatenation of the positive integers in order. The 1-digit numbers (1 through 9) contribute 9 digits and the 2-digit numbers (10 through 99) contribute 180 digits, for a total of 189 digits. Thus the desired digit lies among the 3-digit numbers, specifically in position 2009-189=1820 of that block. These numbers begin at 100. The first 606 of them (100 through 705) contribute exactly 1818 digits and therefore occupy positions 190 through 2007 of the whole string. The next number is 706, whose digits occupy positions 2008, 2009 and 2010. The digit in position 2009 is therefore 0.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same digit 0. The reference states this in Ukrainian (“Цифра 0”) and appends an illustrative concatenation with a position marker; the student reports only the digit. The extra illustration does not change the mathematical result."
+      }
+    }
+  ]
+}

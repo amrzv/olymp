@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/11.md#1",
+      "solution": "Позначимо задані числа через \\(X\\) і \\(Y\\). Тоді \\(\\max(X,Y)\\ge \\frac{X+Y}{2}\\), причому\n\\[\n\\frac{X+Y}{2}=\\frac32(a^2+b^2)+(a+b)\n=\\frac32\\left(\\left(a+\\frac13\\right)^2+\\left(b+\\frac13\\right)^2\\right)-\\frac13\\ge -\\frac13.\n\\]\nРівність можлива лише при \\(a=b=-\\frac13\\). Для цих значень обидва числа дорівнюють \\(-\\frac13\\), тож нижня межа досягається.",
+      "answer": "\\(a=b=-\\frac13\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a and b are equal to -1/3."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#2",
+      "solution": "For $k\\ge 3$, the terms $2^{2k+1}$ and $9\\cdot 2^k$ are divisible by $8$, so the right-hand side of the equation is congruent to $5\\pmod 8$. But a square is congruent to $0$, $1$, or $4\\pmod 8$, a contradiction. Thus $k\\le 2$. Checking these values gives $k=0$: $n^2=16$, so $n=4$; $k=1$: $n^2=31$; and $k=2$: $n^2=73$. Hence only $(k,n)=(0,4)$ works.",
+      "answer": "$(k,n)=(0,4)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify k=0 and n=4."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#4",
+      "solution": "Using the usual olympiad convention that the unspecified numbers \\(x,y\\) are real, let \\(p_k=x^k+y^k\\), \\(q=xy\\), \\(a=p_2\\in\\mathbb Q\\), and \\(b=p_3\\in\\mathbb Q\\). Suppose \\(n\\ge4\\), so also \\(p_4\\in\\mathbb Q\\). From \\(p_2=\\alpha^2-2q\\) and \\(p_3=\\alpha^3-3q\\alpha\\),\n\\[\n\\alpha^3-3a\\alpha+2b=0. \\tag{1}\n\\]\nAlso, using \\(p_4=\\alpha p_3-qp_2\\),\n\\[\np_4=b\\alpha-\\frac a2\\alpha^2+\\frac{a^2}{2}. \\tag{2}\n\\]\nThus \\(\\alpha\\) has algebraic degree at most \\(3\\). If its degree were \\(3\\), (2), together with \\(p_4\\in\\mathbb Q\\), would give a rational polynomial of degree at most \\(2\\) vanishing at \\(\\alpha\\); it must be identically zero, forcing \\(a=b=0\\). Then (1) gives \\(\\alpha=0\\), a contradiction.\n\nSo \\(\\alpha\\) has degree \\(2\\). Write its minimal polynomial as \\(t^2-ut+v\\), with \\(u,v\\in\\mathbb Q\\). Reducing (1) modulo this polynomial gives \\(u^2-v=3a\\) and \\(uv=2b\\). Reducing (2), its coefficient of \\(\\alpha\\) must vanish, so \\(b=au/2\\). Hence \\(u(a-v)=0\\). If \\(u\\ne0\\), then \\(a=v\\) and \\(u^2=4v\\), making the minimal polynomial \\((t-u/2)^2\\), impossible. Therefore \\(u=0\\), and \\(\\alpha^2=3a\\). But for real \\(x,y\\),\n\\[\na=x^2+y^2\\ge\\frac{(x+y)^2}{2}=\\frac{\\alpha^2}{2},\n\\]\ncontradicting \\(a=\\alpha^2/3\\). Thus \\(n\\le3\\).\n\nTo attain \\(n=3\\), take a root \\(\\alpha\\in(0,1)\\) of \\(t^3-3t+1=0\\). It is irrational by the rational root theorem. Set\n\\[\nx=\\frac{\\alpha+\\sqrt{2-\\alpha^2}}2,\\qquad y=\\frac{\\alpha-\\sqrt{2-\\alpha^2}}2.\n\\]\nThen \\(x+y=\\alpha\\), \\(x^2+y^2=1\\), and, since \\(\\alpha^3-3\\alpha+1=0\\),\n\\[\nx^3+y^3=\\frac{3\\alpha-\\alpha^3}{2}=\\frac12.\n\\]\nHence \\(n=3\\) is attainable.\n\nIf complex \\(x,y\\) are allowed instead, the same algebra shows that \\(n\\ge4\\) forces \\(u=0\\), \\(b=0\\), and \\(q=a=\\alpha^2/3\\ne0\\). Then \\(p_5=-\\alpha a^2\\notin\\mathbb Q\\), so \\(n\\le4\\); equality is attained by \\(\\alpha=\\sqrt3\\), \\(x=(\\sqrt3+i)/2\\), \\(y=(\\sqrt3-i)/2\\), for which \\(p_2=1,p_3=0,p_4=-1\\).",
+      "answer": "\\(3\\) for real \\(x,y\\) (the usual convention); \\(4\\) if complex \\(x,y\\) are allowed.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives n=3, while the student additionally claims n=4 when complex x,y are allowed. That extra conditional result means the answers are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#5",
+      "solution": "Позначимо \\(S_N=1+2+\\cdots+N=\\frac{N(N+1)}2\\). Будь-який результат після розстановки знаків має абсолютне значення не більше \\(S_N\\) і ту саму парність, що й \\(S_N\\).\n\n1. Для \\(N\\le 62\\) маємо \\(S_N\\le S_{62}=1953<2010\\). А для \\(N=63\\): \\(1+2-3+4+\\cdots+63=S_{63}-2\\cdot3=2016-6=2010\\). Отже, найменше \\(N\\) — 63.\n\n2. Для \\(N\\le62\\) сума всіх чисел менша за 2011. При \\(N=63,64\\) суми всіх чисел дорівнюють відповідно 2016 і 2080, тобто парні, тому результат 2011 отримати неможливо. При \\(N=65\\): \\(1-2+3+\\cdots+64-65=S_{65}-2(2+65)=2145-134=2011\\). Отже, найменше \\(N\\) — 65.",
+      "answer": "1) \\(N=63\\); 2) \\(N=65\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give N=63 for item 1 and N=65 for item 2."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#7",
+      "solution": "Set \\(g(n)=f(2n)\\). Taking \\(x=0\\) gives \\(f(g(n))=g(n)+2\\). Since \\(g(0)=2\\), induction shows \\(g(n)=2n+2\\) for all \\(n\\ge 0\\): if this holds for \\(n\\), then \\(g(n+1)=f(2n+2)=f(g(n))=g(n)+2\\). Setting \\((x,y)=(2n,-n)\\) in the equation gives \\(g(n+1)=g(2n)+g(-n)\\). For \\(n\\ge1\\), the values already established imply \\(g(-n)=g(n+1)-g(2n)=2-2n\\). Hence \\(g(n)=2n+2\\) for every integer \\(n\\), so \\(f(2m)=2m+2\\) for all \\(m\\in\\mathbb Z\\).\n\nFix an odd integer \\(z\\). For any odd \\(x\\), put \\(y=(z-x)/2\\). The equation and the values of \\(f\\) on even inputs give\n\\[f(x+f(z))=f(2x)+f(2y)=2x+2y+4=x+z+4.\\]\nIf \\(f(z)\\) were even, choosing the odd integer \\(x=z-f(z)\\) would yield \\(f(z)=2z+4-f(z)\\), hence \\(f(z)=z+2\\), which is odd—a contradiction. Thus \\(f(z)\\) is odd. Taking \\(x=z\\) above, the input \\(z+f(z)\\) is even, so \\(z+f(z)+2=f(z+f(z))=2z+4\\), giving \\(f(z)=z+2\\). Therefore \\(f(n)=n+2\\) for all integers. This function satisfies the equation and \\(f(0)=2\\), completing the proof.",
+      "answer": "\\(f(n)=n+2\\quad(n\\in\\mathbb Z)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The variable names are interchangeable, and both give the rule that the function value is its input plus 2. The student's explicit integer domain does not conflict with the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#8",
+      "solution": "Нехай \\(G_n\\) — група перестановок позицій, породжена дозволеними ходами. Обмін пар на позиціях \\(i,i+1\\) і \\(j,j+1\\), де \\(j\\ge i+2\\), задається перестановкою \\(t_{ij}=(i\\,j)(i+1\\,j+1)\\), яка є парною. Тому \\(G_n\\subseteq A_n\\).\n\nПокажемо, що для всіх \\(n\\ge5\\) маємо \\(G_n=A_n\\). Для \\(n=5\\) серед дозволених ходів є\n\\[\na=t_{13}=(1\\,3)(2\\,4),\\quad b=t_{14}=(1\\,4)(2\\,5),\\quad c=t_{24}=(2\\,4)(3\\,5).\n\\]\nТоді \\(x=ac=(1\\,3\\,5)\\) і \\(y=bxb^{-1}=(2\\,4\\,3)\\) належать \\(G_5\\). Нехай \\(H=\\langle x,y\\rangle\\). Група \\(H\\) транзитивна: \\(x\\) переміщує позиції \\(1,3,5\\), а \\(y\\) сполучає їх із \\(2,4\\). Крім того, \\(z=xyx^{-1}=(2\\,4\\,5)\\), тож \\(y,z\\) фіксують позицію 1. У стабілізаторі \\(H_1\\) містяться\n\\[\nyz=(2\\,3)(4\\,5),\\qquad y(yz)y^{-1}=(2\\,4)(3\\,5),\n\\]\nа також добуток цих перестановок \\((2\\,5)(3\\,4)\\). Разом із тотожною перестановкою вони утворюють групу \\(V_4\\). Оскільки \\(y\\) має порядок 3 і не належить \\(V_4\\), маємо \\(|H_1|\\ge12\\). Отже, \\(|H|=5|H_1|\\ge60\\). Але \\(H\\subseteq A_5\\) і \\(|A_5|=60\\), тому \\(G_5=A_5\\).\n\nТепер нехай \\(G_m=A_m\\), де \\(m\\ge5\\). У \\(G_{m+1}\\) міститься \\(A_m\\), що фіксує останню позицію, а також хід \\(t_{m-2,m}\\), який переміщує позицію \\(m+1\\). Підгрупа, породжена ними, транзитивна на \\(m+1\\) позиціях, а її стабілізатор позиції \\(m+1\\) містить \\(A_m\\). Тому її порядок не менший за \\((m+1)|A_m|=|A_{m+1}|\\). Вона міститься в \\(A_{m+1}\\), отже дорівнює \\(A_{m+1}\\). Індукцією одержуємо \\(G_n=A_n\\) для всіх \\(n\\ge5\\).\n\nОтже, два ряди можна перетворити один в одного тоді й лише тоді, коли їхні перестановки мають однакову парність. Зростаючий ряд парний, а спадний має знак \\((-1)^{\\binom n2}\\).\n\nДля \\(n=2009\\), \\(\\binom{2009}{2}=2009\\cdot1004\\) парне, тому обидва монотонні ряди парні. Наприклад, ряд \\(2,1,3,\\ldots,2009\\) непарний і не може перейти в жоден із них.\n\nДля \\(n=2010\\), \\(\\binom{2010}{2}=1005\\cdot2009\\) непарне, тож зростаючий і спадний ряди мають різну парність. Будь-який початковий ряд можна перетворити на монотонний ряд тієї самої парності.",
+      "answer": "1. Ні; 2. Так.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "“Not always” and “always” express quantifiers, while “no” and “yes” are generic negative and affirmative answers. Without the question context, they do not state the same mathematical results."
+      }
+    }
+  ]
+}

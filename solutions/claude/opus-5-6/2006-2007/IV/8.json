@@ -1,0 +1,55 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/8.md#1",
+      "solution": "**Оцінка виразу $x^2+y$.** З другого рівняння підкореневий вираз невід'ємний: $x^2+y-1\\ge 0$, тобто $x^2+y\\ge 1$, а отже $\\sqrt{x^2+y}\\ge 1$.\n\nЗ першого рівняння, оскільки $|y+3|\\ge 0$, маємо $\\sqrt{x^2+y}=1-|y+3|\\le 1$.\n\nОтже, $\\sqrt{x^2+y}=1$, тобто $x^2+y=1$, і тоді з першого рівняння $|y+3|=0$, звідки $y=-3$.\n\n**Знаходження $x$.** З $x^2+y=1$ отримуємо $x^2=4$, тобто $x=\\pm 2$. Друге рівняння набуває вигляду $0+|x+3|=1$.\n\n- Якщо $x=2$, то $|x+3|=5\\ne 1$, тому це значення не підходить.\n- Якщо $x=-2$, то $|x+3|=1$, тому це значення підходить.\n\n**Перевірка** для $(-2,-3)$: $\\sqrt{4-3}+|-3+3|=1+0=1$ і $\\sqrt{4-3-1}+|-2+3|=0+1=1$. Обидва рівняння виконуються.\n\nОтже, система має єдиний розв'язок $x=-2,\\ y=-3$.",
+      "answer": "$(x,y)=(-2,-3)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same ordered pair (-2, -3); the student's version only adds the explicit variable labels (x,y), which is a notational difference."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#2",
+      "solution": "Початкову клітину вважаємо вже пройденою. Стратегія першого гравця: щоразу пересувати туру по вертикалі до упору. Покажемо, що тоді він завжди матиме хід.\n\nОзначення. Прямокутник із $w\\ge 1$ стовпців і $h$ рядків назвемо добрим, якщо всі його клітини ще не пройдені, $h\\ge w+1$, а кожна сусідня з ним по стороні клітина вже пройдена або лежить за межами дошки.\n\nІнваріант. Після кожного ходу першого гравця з кожного боку від тури (ліворуч і праворуч) або ходу немає, або впритул до стовпця тури лежить добрий прямокутник, для якого рядок тури є крайнім (верхнім чи нижнім).\n\nПочаток. Перший ходить a1–a8. Ліворуч ходу немає. Праворуч лежить прямокутник зі стовпців b–h, для нього $w=7$, $h=8$. Він добрий, і тура стоїть на рівні його верхнього рядка.\n\nКрок. Нехай інваріант виконано і другий гравець зробив хід. З міркувань симетрії вважаємо, що він пішов праворуч уздовж верхнього рядка доброго прямокутника $R$ з $w$ стовпцями та $h$ рядками. Вийти за межі $R$ він не міг, бо далі лежить пройдена клітина або край дошки. Отже, він зупинився в $k$-му зліва стовпці $R$, де $1\\le k\\le w$, і в $R$ пройдено лише перші $k$ клітин верхнього рядка. Оскільки $h\\ge w+1\\ge 2$, перший може піти вниз $k$-м стовпцем до нижнього рядка $R$ (це і є хід до упору). Після цього:\n\n1) праворуч від тури лишається вільний прямокутник із $w-k$ стовпців і $h$ рядків, причому $h\\ge w+1>(w-k)+1$;\n\n2) ліворуч від тури лишається вільний прямокутник із $k-1$ стовпців і $h-1$ рядків (частина $R$ без верхнього рядка), причому $h-1\\ge w\\ge k=(k-1)+1$.\n\nСусідні клітини кожного з цих прямокутників лежать або в повністю пройденому $k$-му стовпці $R$, або в пройденій частині верхнього рядка $R$, або є сусідніми для самого $R$. Тому всі вони пройдені або лежать за межами дошки. Тура стоїть на рівні нижнього рядка обох прямокутників. Отже, кожен непорожній із них добрий. Якщо ж якийсь порожній ($k=w$ або $k=1$), то ходу в той бік немає. Інваріант зберігся.\n\nВисновок. На кожен хід другого гравця перший має відповідь. За кожен хід тура проходить принаймні одну нову клітину, тому гра триває не більше ніж 63 ходи й обов'язково закінчується. Отже, черговий хід не зможе зробити саме другий гравець, тобто виграє перший.",
+      "answer": "Виграє перший гравець",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state in Ukrainian that the first player wins; 'Перемагає' and 'Виграє' are synonyms, so the meaning is identical."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#4",
+      "solution": "Let $a=\\tau(m)$, $b=\\tau(n+15)$, $c=\\tau(n^2+3n)$. The equation becomes $a^2+b^2+1=3c^2$.\n\nStep 1 (c is odd). Squares are congruent to $0$ or $1$ modulo $4$. If $c$ were even, then $a^2+b^2\\equiv -1\\equiv 3\\pmod 4$, which is impossible, since a sum of two squares is $0$, $1$ or $2$ modulo $4$. Hence $c=\\tau(n^2+3n)$ is odd.\n\nStep 2 (finding n). The number $\\tau(N)$ is odd exactly when $N$ is a perfect square, because the divisors of $N$ pair up as $d\\leftrightarrow N/d$, and a divisor is paired with itself only when $d=\\sqrt N$. So $n^2+3n$ is a perfect square. For every natural $n\\ge 1$ we have $(n+1)^2=n^2+2n+1\\le n^2+3n<n^2+4n+4=(n+2)^2$. Therefore $n^2+3n=(n+1)^2$, which gives $n=1$.\n\nStep 3 (finding m). For $n=1$ we have $\\tau(n+15)=\\tau(16)=5$ and $\\tau(n^2+3n)=\\tau(4)=3$. The equation becomes $\\tau^2(m)+25+1=27$, so $\\tau(m)=1$ and $m=1$.\n\nCheck: $\\tau^2(1)+\\tau^2(16)+1=1+25+1=27=3\\cdot 3^2=3\\tau^2(4)$. Hence the only solution is $(m,n)=(1,1)$.",
+      "answer": "$(m,n)=(1,1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same single ordered pair (1, 1); the student merely labels the variables as (m, n), which does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#5",
+      "solution": "Розглянемо рівняння за модулем 7. Оскільки $7m^2 \\equiv 0 \\pmod 7$ і $2007 = 7\\cdot 286 + 5$, то з рівняння випливає $n^3 \\equiv 5 \\pmod 7$. Знайдемо можливі остачі кубів цілих чисел при діленні на 7: якщо $n \\equiv 0 \\pmod 7$, то $n^3 \\equiv 0$; якщо $n \\equiv \\pm 1$, то $n^3 \\equiv \\pm 1$; якщо $n \\equiv \\pm 2$, то $n^3 \\equiv \\pm 8 \\equiv \\pm 1$; якщо $n \\equiv \\pm 3$, то $n^3 \\equiv \\pm 27 \\equiv \\mp 1$. Отже, куб цілого числа при діленні на 7 може давати лише остачі $0$, $1$ або $6$, а остача $5$ неможлива. Отримали суперечність, тому жодна пара цілих чисел $(m, n)$ не задовольняє рівняння.",
+      "answer": "Таких пар цілих чисел не існує (рівняння не має розв'язків у цілих числах)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the equation has no solutions; the student says no such pairs of integers exist, i.e., the equation has no solutions in integers. The integer domain mentioned by the student reflects the problem's setting, so both answers denote the same result: an empty solution set."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#6",
+      "solution": "Припустімо, що для деякого дійсного $x$ обидва числа раціональні. Позначимо $a = x-\\sqrt{3}\\in\\mathbb{Q}$ та $b = x^3+\\sqrt{3}\\in\\mathbb{Q}$. Тоді $x = a+\\sqrt{3}$ і $$b=(a+\\sqrt{3})^3+\\sqrt{3}=a^3+3a^2\\sqrt{3}+9a+3\\sqrt{3}+\\sqrt{3}=(a^3+9a)+(3a^2+4)\\sqrt{3}.$$ Оскільки $3a^2+4\\ge 4>0$, на це число можна поділити: $$\\sqrt{3}=\\frac{b-a^3-9a}{3a^2+4}.$$ Числа $a$ і $b$ раціональні, тому права частина є раціональним числом. Але $\\sqrt{3}$ — ірраціональне число, тож маємо суперечність. Отже, такого дійсного $x$ не існує, тобто ці числа не можуть одночасно бути раціональними.",
+      "answer": "Ні, не можуть",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says 'не можуть' (they cannot), and the student's answer 'Ні, не можуть' (No, they cannot) conveys the same negative conclusion."
+      }
+    }
+  ]
+}

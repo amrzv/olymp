@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "Позначимо \\(p=\\sqrt{2008}\\), \\(q=\\sqrt{2009}\\), тож \\(q>p\\), і введемо \\(H(t)=\\sqrt{t+q}-\\sqrt{t+p}=\\dfrac{q-p}{\\sqrt{t+q}+\\sqrt{t+p}}\\). Знаменник зростає зі збільшенням \\(t\\), тому \\(H(2008)>H(2009)\\). Різниця першого числа і другого дорівнює \\(H(2008)-H(2009)>0\\), отже перше число більше.",
+      "answer": "\\(\\sqrt{2008 + \\sqrt{2009}} + \\sqrt{2009 + \\sqrt{2008}} > \\sqrt{2008 + \\sqrt{2008}} + \\sqrt{2009 + \\sqrt{2009}}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the first number is greater. The student's inequality states that the expression on the left is greater than the expression on the right, matching that comparison."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "Позначимо \\(b=\\frac{2009}{n^2}\\). Тоді\n\\[\nf(x)=\\frac12\\bigl(\\sin((b+n)x)+\\sin((b-n)x)\\bigr).\n\\]\nОскільки \\(12^3<2009<13^3\\), жодне натуральне \\(n\\) не задовольняє \\(n^3=2009\\), тож обидві частоти ненульові. Їхні модулі різні, тому період суми мусить бути періодом кожної синусоїди окремо. Для \\(3\\pi\\) це означає\n\\[\n\\frac32(b+n),\\ \\frac32(b-n)\\in\\mathbb Z.\n\\]\nРізниця цих чисел дорівнює \\(3n\\in\\mathbb Z\\), отже достатньо й необхідно, щоб\n\\[\n\\frac32(b+n)=\\frac{3n+6027/n^2}{2}\\in\\mathbb Z.\n\\]\nТому \\(n^2\\mid6027\\), а \\(6027=3\\cdot7^2\\cdot41\\), звідки \\(n=1\\) або \\(n=7\\). Для них відповідно \\(3n+6027/n^2=6030\\) і \\(144\\), обидва числа парні, тож обидва значення підходять.",
+      "answer": "\\(n\\in\\{1,7\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify that n belongs to the set containing 1 and 7; the semicolon versus comma is only a notation difference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "Index rows and columns by residues \\(0,1,\\ldots,2008\\), so the center is \\((1004,1004)\\). Each row and column contains exactly one \\(1\\).\n\nIf every \\(1\\) were at distance at least \\(503\\), then each of the \\(1005\\) rows with \\(|r-1004|\\le 502\\) would have its \\(1\\) in a column with \\(|c-1004|\\ge 503\\). There are only \\(2009-1005=1004\\) such columns, which is impossible since those rows' \\(1\\)s must occupy distinct columns. Thus the distance is at most \\(502\\).\n\nFor the matching lower bound, take the \\(1003\\) rows with \\(|r-1004|\\le501\\) and assign their \\(1\\)s to distinct columns with \\(|c-1004|\\ge502\\); there are \\(1006\\) such columns. Pair the remaining rows bijectively with the remaining columns. This gives a permutation \\(p\\) of the columns, one chosen column \\(p(r)\\) for each row \\(r\\), and every chosen cell is at distance at least \\(502\\).\n\nThis placement extends to a valid filling: define the permutation \\(q\\) by \\(q(p(r))\\equiv-r\\pmod{2009}\\), and set the entry in cell \\((r,c)\\) to \\(1+((r+q(c))\\bmod 2009)\\). Each row and column then contains every number, and the \\(1\\)s occur precisely at \\((r,p(r))\\). Hence distance \\(502\\) is attainable.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 502."
+      }
+    }
+  ]
+}

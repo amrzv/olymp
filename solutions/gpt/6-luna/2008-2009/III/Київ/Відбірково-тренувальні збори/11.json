@@ -1,0 +1,75 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#1.2",
+      "solution": "Визначимо\n\\[\nf(n)=\\begin{cases}n,&n\\ge 0,\\\\-3n,&n<0.\\end{cases}\n\\]\nЯкщо \\(n>0\\), то \\(f(n)-2n=-n<0\\), отже \\(f(f(n)-2n)=f(-n)=3n=2f(n)+n\\). Якщо \\(n<0\\), то \\(f(n)-2n=-5n>0\\), тому \\(f(f(n)-2n)=f(-5n)=-5n=2(-3n)+n=2f(n)+n\\). Для \\(n=0\\) рівність також виконується. Отже, така функція існує.",
+      "answer": "Так: \\(f(n)=\\begin{cases}n,&n\\ge 0,\\\\-3n,&n<0.\\end{cases}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The functions differ for n>0: the reference gives f(n)=-n, while the student's answer gives f(n)=n. Their negative branches agree."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.2",
+      "solution": "Позначимо \\(p=x+y+z\\), \\(q=xy+yz+zx\\), а ліву суму — через \\(S\\). За нерівністю середнього арифметичного та геометричного маємо \\(p\\ge 3\\) і \\(q\\ge 3\\), оскільки \\(xyz\\ge1\\) та \\((xy)(yz)(zx)=(xyz)^2\\ge1\\).\n\nСума виразів у дужках дорівнює \\(3+2p\\), тому за нерівністю Коші\n\\[\nS\\ge \\frac{(3+2p)^2}{3}\\ge \\frac{9^2}{3}=27.\n\\]\n\nРозкриваючи дужки, дістаємо\n\\[\nS=3+4p+2p^2-2q,\n\\]\nа отже\n\\[\n3p^2-S=(p-1)(p-3)+2(q-3)\\ge0,\n\\]\nбо \\(p\\ge3\\) і \\(q\\ge3\\). Це доводить і верхню межу.\n\nЯкщо в будь-якій із меж досягається рівність, то з наведених оцінок маємо \\(p=3\\). Разом із \\(xyz\\ge1\\) це дає рівність у нерівності AM–GM для \\(x,y,z\\), звідки \\(x=y=z=1\\). При цих значеннях обидві межі є рівностями.",
+      "answer": "\\(x=y=z=1\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that equality is attained when x = y = z = 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.3",
+      "solution": "Якщо \\(n=3q\\), таблицю можна розбити на \\(q^2\\) неперетинних квадратів \\(3\\times3\\). Кожна з їхніх сум від’ємна, тому й сума всієї таблиці від’ємна — суперечність.\n\nНехай тепер \\(n\\) не ділиться на \\(3\\). Для \\(n=3q+1\\) візьмемо послідовність \\(a_1,\\ldots,a_n\\), утворену з \\(q\\) повторень трійки \\((q+1,0,-q-2)\\) і останнього числа \\(q+1\\). Для \\(n=3q+2\\) візьмемо ті самі \\(q\\) трійок, а потім числа \\(q+1,0\\). У кожному випадку сума послідовності дорівнює \\(1\\), а сума будь-яких трьох послідовних членів — \\(-1\\). При \\(q=0\\) це дає послідовності для \\(n=1,2\\); умова про квадрати \\(3\\times3\\) тоді порожня.\n\nЗапишемо число \\(a_i\\) у кожну клітинку \\(i\\)-го рядка. Будь-який квадрат \\(3\\times3\\) має суму \\(3(-1)=-3\\), а сума всієї таблиці дорівнює \\(n\\sum_i a_i=n>0\\). Отже, можливі саме ті додатні \\(n\\), що не діляться на \\(3\\).",
+      "answer": "\\(n\\in\\mathbb Z_{>0},\\quad n\\not\\equiv 0\\pmod 3\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student restricts n to positive integers, while the reference does not specify that restriction. Taken literally, the reference also includes negative integers not divisible by 3."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.4",
+      "solution": "For each prime p, let x_n=v_p(a_n). The lcm/gcd formula gives x_n=|x_{n-1}-x_{n-2}|. If (u,v)=(x_m,x_{m+1}) with v≥u, then x_{m+2}=v-u, x_{m+3}=u, and x_{m+4}=|v-2u|. Thus after three steps the pair becomes (u,|v-2u|).\n\nWrite P_q=(x_{560+3q},x_{561+3q}). Since 1040=3·346+2, x_1600 is the absolute difference of the entries of P_346. Since 2007-560=3·482+1, x_2007 is the second entry of P_482.\n\nFor p=5 or 7, P_0=(1,v). Its first coordinate remains 1 under each three-step move: if v≥1 use the formula above, and if v=0, direct calculation gives (1,0). Hence P_346=(1,t). For p=5, |t-1|=v_5(1600)=2, so t=3; the next pair is (1,1), which remains fixed under three-step moves. Thus x_2007=1. For p=7, |t-1|=v_7(1600)=0, so t=1, and again x_2007=1.\n\nFor p=2, P_0=(4,v). Once both entries of a pair are at most 4, all later terms are at most 4. Until that happens, the pairs have form (4,w), and for w≥4 the three-step rule gives (4,|w-8|). Since x_1600=6, the sequence cannot have entered the bounded range by P_346. Therefore P_346=(4,t) with t>4, and |t-4|=v_2(1600)=6 gives t=10. Consequently P_347=(4,2), and three more steps give P_348=(0,2), which is fixed under the three-step evolution. Hence x_2007=2.\n\nFor any other prime p, x_560=x_1600=0. If x_559=s, the recurrence gives the repeating pattern 0,s,s from x_560 onward. Since 1040≡2 (mod 3), x_1600=s=0, so x_2007=0.\n\nThus the only nonzero exponents at index 2007 are v_2(a_2007)=2, v_5(a_2007)=1, and v_7(a_2007)=1. Therefore a_2007=2²·5·7=140.",
+      "answer": "140",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the value 140 for the referenced quantity."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#3.2",
+      "solution": "Нехай \\(x=\\frac{a-1}{a+1}\\), \\(y=\\frac{b-1}{b+1}\\), \\(z=\\frac{c-1}{c+1}\\). Тоді \\(x,y,z\\in[-1,1)\\), отже \\(D=(1-x)(1-y)(1-z)>0\\), і\n\\[\n\\frac{1+a^2}{1+a}=\\frac{1+x^2}{1-x},\\qquad \\frac{1+abc}{2}=\\frac{1+xy+yz+zx}{D}.\n\\]\nТож нерівність рівносильна\n\\[\n(1+x^2)(1+y^2)(1+z^2)\\ge 1+xy+yz+zx.\n\\]\nСправді, різниця лівої та правої частин дорівнює\n\\[\n\\frac{(x-y)^2+(y-z)^2+(z-x)^2}{2}+x^2y^2+y^2z^2+z^2x^2+x^2y^2z^2\\ge0.\n\\]\nРівність можлива лише коли \\(x=y=z\\) і \\(x^2y^2=0\\), тобто \\(x=y=z=0\\). Це відповідає \\(a=b=c=1\\), і при цих значеннях рівність справді досягається.",
+      "answer": "\\((a,b,c)=(1,1,1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that equality is attained when a=b=c=1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.2",
+      "solution": "Write P(x,y) for the given equation. Taking y=0 and then x=0 gives, respectively,\n\\[\nf(x)\\ne0\\implies f(f(x))=x,\\tag{1}\n\\]\n\\[\nf(y)f(c-y)=-y f(y),\\qquad c:=f(0).\\tag{2}\n\\]\n\nFirst suppose c=0. If y\\ne0 and f(y)\\ne0, (2) gives f(-y)=-y\\ne0; applying (2) at -y then gives f(y)=y. Thus every nonzero input with nonzero output is fixed by f.\n\nIf there is no such input, f is identically zero. Otherwise choose a\\ne0 with f(a)\\ne0, so f(a)=a and f(-a)=-a. If some x\\ne0 had f(x)=0, then P(x,a) would give\n\\[\nf(x+a)f(-a)=-a^2,\n\\]\nso f(x+a)=a\\ne0. Hence x+a\\ne0, and the fact just proved gives f(x+a)=x+a, forcing x=0, a contradiction. Therefore f(x)=x for every x\\ne0, and also f(0)=0.\n\nNow suppose c\\ne0. By (1), f(c)=0. We claim that for every u\\ne0 with f(u)\\ne0,\n\\[\nf(u)=c+u.\\tag{3}\n\\]\nIndeed, u\\ne c, and (2) gives f(c-u)=-u. By (1), f(-u)=c-u\\ne0. Applying (2) at -u yields f(c+u)=u, and (1) then gives (3).\n\nIf such a u existed, then f(c+u)=u\\ne0. Also c+u\\ne0, since otherwise f(0)=u=-c would contradict c\\ne0. Applying (3) to c+u gives f(c+u)=c+(c+u)=u+2c, contradicting f(c+u)=u. Thus f(x)=0 for every x\\ne0, while f(0)=c.\n\nFinally, f(x)=x satisfies the equation. For the functions f(0)=a and f(x)=0 for x\\ne0, the right-hand side is always zero; if the first factor on the left is nonzero, then x+y=0, and the second factor is zero (for a\\ne0, check separately x=0 and x\\ne0). The case a=0 is the zero function. Hence all listed functions work.",
+      "answer": "\\(f(x)=x\\) for all \\(x\\in\\mathbb R\\), or, for any \\(a\\in\\mathbb R\\), \\(f(0)=a\\) and \\(f(x)=0\\) for \\(x\\ne0\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two possibilities: f(x)=x for every real x, or f(0)=a for an arbitrary real a and f(x)=0 for every nonzero x."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.3",
+      "solution": "За модулем 9 вираз з умови дорівнює \\(1+0+5\\equiv6\\pmod9\\): перший доданок дає остачу 1, а доданок із \\(m\\) — 0. Отже, цей вираз ділиться на 3, але не на 9. Натомість для будь-якого \\(k\\ge2\\), якщо \\(n^k\\) ділиться на 3, то воно ділиться і на 9. Тому вираз не може бути \\(k\\)-м степенем для жодного \\(k\\ge2\\).",
+      "answer": "Такого \\(k\\) не існує.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that k equals 3, while the student says no such k exists; these are different conclusions."
+      }
+    }
+  ]
+}

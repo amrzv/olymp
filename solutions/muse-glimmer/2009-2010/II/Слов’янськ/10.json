@@ -1,0 +1,35 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "|\\frac{x-5}{x}|\\ge 0` для $x\\ne 0$ і $|\\frac{x-5}{x}|=0\\iff x=5$.\n\nПри $x\\ne 0,5$ знак виразу збігається зі знаком $x^{2}-x-12=(x-4)(x+3)$.\n\n$$x^{2}-x-12\\le 0\\iff -3\\le x\\le 4$$.\n\nНа $[-3,4]$ вираз $\\le 0$ і визначений при $x\\ne0$, тому\n\n$$[-3,4]\\setminus\\{0\\}= [-3,0)\\cup(0,4]$$.\n\nДодатково $ |\\frac{x-5}{x}|=0$ дає нульовий добуток при $x=5$, $5\notin[-3,4]$.\n\nОтже розв’язок у області визначення $x\\ne0$ це",
+      "answer": "[-3,0)\\cup(0,4]\\cup\\{5\\}\\;\\text{тобто }-3\\le x<0\\;\\text{або}\\;0<x\\le4\\;\\text{або}\\;x=5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same set of real numbers. The reference $[-3;0)\\cup(0;4]\\cup\\{5\\}$ is identical to the student’s $[-3,0)\\cup(0,4]\\cup\\{5\\}$, i.e. $-3\\le x<0$ or $0<x\\le4$ or $x=5$. The semicolon/comma interval notation is equivalent and the textual description matches the union of the two intervals and the isolated point $5$."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "Нехай $x_{1},x_{2}$ - корені. Тоді за Вієта\n\n$x_{1}+x_{2}=a,\\\nx_{1}x_{2}=a-1.$\n\n$S=x_{1}^{2}+x_{2}^{2}=(x_{1}+x_{2})^{2}-2x_{1}x_{2}=a^{2}-2(a-1)=a^{2}-2a+2=(a-1)^{2}+1\ne 0.$\n\n$D=a^{2}-4(a-1)=(a-2)^{2}\bge0$ для всіх дійсних $a$, тому корені дійсні.\n\n$S(a)=(a-1)^{2}+1\be1$, причому рівність досягається при $a-1=0$.\n\nОтже мінімум $S_{\rm min}=1$ досягається при $a=1$, тоді $x^{2}-x=0$, $x_{1}=0,\nx_{2}=1$.",
+      "answer": "$a=1\\;\\text{, мінімальна сума квадратів }=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The core mathematical claim in both answers is a = 1. The student's answer repeats a = 1 and adds the additional true statement \"мінімальна сума квадратів = 1\", which is consistent with and does not contradict the reference value a = 1. Hence the essential result coincides."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "N ≡ 1 (mod 5), N ≡ 1 (mod 6), N ≡ 1 (mod 7) ⇒ N−1 ≡0 (mod lcm(5,6,7)).\n\nlcm(5,6,7)=210,  так що N=210m+1.\n\nN≡0 (mod 11) ⇒ 210m+1≡0 (mod 11).\n\n210≡1 (mod 11), отже m+1≡0 (mod 11), m≡10 (mod 11).\n\nm=10+11t,  t≥0.\n\nN=210(10+11t)+1=2101+2310t.\n\nДля N≤5000 маємо 2310t≤5000−2101=2899, тобто t=0,1.\n\nt=0 : N0=2101=11·191, 2101≡1 (mod 5,6,7)\n\nt=1 : N1=2101+2310=4411=11·401, 4411≡1 (mod 5,6,7)\n\nНайменше додатне розв’язання — 2101; найбільше ≤5000 — 4411.",
+      "answer": "N=2101+2310t. При N≤5000 отримуємо N=2101 та N=4411; зокрема найменше додатне розв’язання 2101, а найбільше не більше 5000 – 4411.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Обидві відповіді стверджують, що допустимі значення N це 2101 і 4411 книг при обмеженні N≤5000. Довідкова відповідь прямо перелічує 2101 або 4411 книжок, а студент виводить загальний вираз N=2101+2310t і вказує, що при N≤5000 отримуються саме N=2101 та N=4411, причому найменше додатне розв’язання 2101 і найбільше ≤5000 – 4411. Математичний зміст співпадає."
+      }
+    }
+  ]
+}

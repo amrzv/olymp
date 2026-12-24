@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#1",
+      "solution": "Since \\(BA\\) is horizontal and \\(MB\\) is vertical, draw the horizontal line \\(y=3\\) through \\(M\\) and the vertical line \\(x=6\\) through \\(A\\). Their intersection is the fourth vertex \\(K=(6,3)\\). The adjacent sides have lengths \\(MB=6-3=3\\) and \\(BA=6-(-2)=8\\), so the area is \\(3\\cdot 8=24\\) square units.",
+      "answer": "\\(K=(6,3),\\quad S_{MBAK}=24\\text{ square units}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give K the coordinates (6, 3) and the area of MBAK as 24 square units."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#2",
+      "solution": "Let \\(d\\) be the one-way distance in meters from the hollow to the nut. The squirrel takes \\(d/5\\) seconds to reach the nut and \\(d/3\\) seconds to return with it. Thus \\(\\frac{d}{5}+\\frac{d}{3}=20\\cdot60=1200\\), which gives \\(d=2250\\) m. The total distance is \\(2d=4500\\) m.",
+      "answer": "4500\\,\\mathrm{m}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote 4500 meters; the Cyrillic “м” and Latin “m” represent the same unit."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#3",
+      "solution": "Щоб порахувати учнів, які вивчають лише певну мову, від загальної кількості тих, хто її вивчає, віднімаємо кількості для обох пар із цією мовою. При цьому трьох учнів, які вивчають усі три мови, віднімаємо двічі, тому додаємо їх один раз. Отже, лише англійську вивчають \\(28-8-10+3=13\\) учнів, лише французьку — \\(42-10-5+3=30\\), а лише німецьку — \\(30-8-5+3=20\\). За формулою включень і виключень принаймні одну мову вивчають \\(28+30+42-8-10-5+3=80\\) учнів. Отже, жодної мови не вивчають \\(100-80=20\\) учнів.",
+      "answer": "Лише англійську — 13 учнів; лише французьку — 30 учнів; лише німецьку — 20 учнів; жодної мови — 20 учнів.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same counts: 13 study only English, 20 only German, 30 only French, and 20 no language. Only the order differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#5",
+      "solution": "Після першого ходу залишиться 17 олівців. Доки перед ходом суперника є щонайменше 5 олівців, відповідь \\(4-k\\) завжди можлива: це від 1 до 3 олівців, і їх вистачає. За кожну таку пару ходів учні разом беруть рівно 4 олівці. Отже, перед ходами суперника залишатиметься послідовно 17, 13, 9, 5 і 1 олівець. Останній олівець муситиме взяти суперник, тож він програє.",
+      "answer": "Першим ходом взяти один олівець, а далі, якщо суперник узяв \\(k\\) олівців, брати \\(4-k\\) олівців.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both strategies start by taking one pencil. For k = 1, 2, or 3, the rule 4 − k gives 3, 2, or 1 pencils, respectively, exactly matching the reference."
+      }
+    }
+  ]
+}

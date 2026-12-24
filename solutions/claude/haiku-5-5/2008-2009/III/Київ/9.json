@@ -1,0 +1,35 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#1",
+      "solution": "Domain: x \\neq 0, y \\neq 0, x+y \\neq 0. The first equation becomes \\frac{9}{2(x+y)} = \\frac{x+y}{xy}, so 9xy = 2(x+y)^2, i.e. 2x^2-5xy+2y^2=0, i.e. (2x-y)(x-2y)=0. Hence y=2x or x=2y.\n\nThe second equation requires \\frac{x^2-2}{x} \\ge 0 and 3-y^2 \\ge 0. Squaring gives (x^2-2)^2 = x^2(3-y^2).\n\nCase 1: y=2x. Then (x^2-2)^2 = x^2(3-4x^2), so 5x^4-7x^2+4=0. The discriminant is 49-80<0, so there are no real solutions.\n\nCase 2: x=2y, y\\neq 0. Then (4y^2-2)^2 = 4y^2(3-y^2), so 20y^4-28y^2+4=0, i.e. 5y^4-7y^2+1=0. Thus t=y^2 satisfies t=\\frac{7\\pm\\sqrt{29}}{10}, both positive. Also the sign condition: \\frac{x^2-2}{x} = \\frac{2(2y^2-1)}{2y} = \\frac{2y^2-1}{y} must be nonnegative (the right side is a nonnegative square root). The squared equation is equivalent to the original one once this sign condition holds, since then both sides are nonnegative with equal squares. Also 3-y^2 \\ge 0 holds since y^2<2 for both roots, and x+y=3y\\neq 0.\n\n- For t_1=\\frac{7+\\sqrt{29}}{10}\\approx 1.2385: 2t_1-1>0, so we need y>0. This gives y=\\sqrt{\\frac{7+\\sqrt{29}}{10}}, x=2y=\\sqrt{\\frac{14+2\\sqrt{29}}{5}}.\n- For t_2=\\frac{7-\\sqrt{29}}{10}\\approx 0.1615: 2t_2-1<0, so we need y<0. This gives y=-\\sqrt{\\frac{7-\\sqrt{29}}{10}}, x=2y=-\\sqrt{\\frac{14-2\\sqrt{29}}{5}}.\n\nNumerical check: for the first pair, (x^2-2)/x \\approx 1.327 and \\sqrt{3-y^2}\\approx 1.327. For the second pair, (x^2-2)/x \\approx 1.684 and \\sqrt{3-y^2}\\approx 1.685. Both agree up to rounding.",
+      "answer": "\\left(\\sqrt{\\frac{14+2\\sqrt{29}}{5}},\\ \\sqrt{\\frac{7+\\sqrt{29}}{10}}\\right),\\quad \\left(-\\sqrt{\\frac{14-2\\sqrt{29}}{5}},\\ -\\sqrt{\\frac{7-\\sqrt{29}}{10}}\\right)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer gives the solutions (2,1) and (-2,-1). The student's points are approximately (2.226, 1.113) and (-2.226, -1.113), which are different from the reference points, so the solution sets do not agree."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#2",
+      "solution": "Факторизуємо: 5120 = 5 · 1024 = 5 · 2^10. Оскільки 5 є простим множником, серед цифр числа має бути цифра 5 (принаймні одна), а решта цифр мають давати добуток 2^10, отже всі інші цифри належать {1, 2, 4, 8} (нуль виключається, бо добуток ненульовий). Цифра 1 не впливає на добуток, але збільшує кількість розрядів, тож для мінімального числа її не використовуємо. Оцінка кількості розрядів: максимальний внесок цифри у степінь двійки становить 2^3 = 8, тому 2^10 потребує щонайменше ⌈10/3⌉ = 4 цифр з {2,4,8}. Отже, число має щонайменше 1 + 4 = 5 цифр. Чотирицифрових варіантів немає: три цифри дають добуток не більше 8·8·8·5 = 2560 < 5120 (з урахуванням цифри 5 та трьох цифр з множника 2^10 максимум 2^9 < 2^10). Тому найменше число має 5 цифр. П'ять цифр: одна 5 і чотири цифри зі степенями двійки, сума показників яких дорівнює 10, кожен показник ≤ 3. Можливі розбиття показників: (3,3,3,1) та (3,3,2,2). Це дає набори цифр {5,8,8,8,2} та {5,8,8,4,4}. Найменше число з першого набору — 25888, з другого — 44588. Порівнюючи, 25888 < 44588. Перевірка: 2·5·8·8·8 = 10·512 = 5120.",
+      "answer": "25888",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is 25888 and the student's answer is 25888; they are identical numerical values."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#5",
+      "solution": "",
+      "answer": "Так",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer 'Можна' means 'It is possible / yes, one can', and the student's answer 'Так' means 'Yes'. Both affirm the same yes/possible answer, so they are equivalent across languages."
+      }
+    }
+  ]
+}

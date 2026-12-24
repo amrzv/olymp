@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "Consider the cases x >= 1 and x < 1. For x >= 1, the equation simplifies to x^2 + 3x - 10 = 0 with roots 2 and -5; only x=2 is valid. For x < 1, it simplifies to x^2 - 3x - 4 = 0 with roots 4 and -1; only x=-1 is valid. The sum of the roots is 1.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are exactly 1."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "Domain: x \\neq 0. Simplify LHS to x + 3. Rewrite inequality as x + 3 < 3\\sqrt{2} + \\sqrt{2} x. Rearrange: x(1 - \\sqrt{2}) + 3(1 - \\sqrt{2}) < 0, or (1 - \\sqrt{2})(x + 3) < 0. Since 1 - \\sqrt{2} < 0, dividing reverses the inequality: x + 3 > 0, so x > -3. Exclude x = 0. Thus solution is x \\in (-3,0) \\cup (0,+\\infty).",
+      "answer": "x \\in (-3,0) \\cup (0, +\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Identical interval notation; spacing difference is irrelevant."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Denote AB = c, AC = 2c. Angle bisector theorem: BE/EC = 1/2. Set EC = 2x, BE = x, BC = 3x, AE = 2x. Length formula: 4x^2 = 2c^2 (1 - (x/c)^2). Let r = x/c: 2r^2 = 1 - r^2 => 3r^2 = 1 => r = 1/sqrt(3). Thus BC = sqrt(3) c. Cosine rule at B: (c^2 + 3c^2 - 4c^2)/(2 c sqrt(3) c) = 0 => angle B = 90 degrees. Then angle C = 30 degrees, angle A = 60 degrees.",
+      "answer": "\\angle A = 60^\\circ, \\angle B = 90^\\circ, \\angle C = 30^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both specify identical angle measures: A=60°, B=90°, C=30°."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Let initial numbers a,b,c have sum S_0=6. After one operation new values are S-a, S-b, S-c so new sum S_1=2S_0. Inductively S_k=6*2^k. Set 6*2^k=3000000 ⇒ 2^k=500000=2^5*5^6, impossible for nonnegative integer k.",
+      "answer": "no",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers mean 'No' (Ukrainian 'Ні' and English 'no' are equivalent in meaning)."
+      }
+    }
+  ]
+}

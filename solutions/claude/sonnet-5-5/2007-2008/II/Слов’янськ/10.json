@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "Розглянемо два випадки.\n\n1) Якщо k=1, рівняння лінійне: 5x+8=0, тобто x=-8/5. Єдиний корінь, тож k=1 підходить.\n\n2) Якщо k≠1, рівняння квадратне, і єдиний корінь означає D=0:\nD=(k+4)^2-4(k-1)(k+7)=k^2+8k+16-4k^2-24k+28=-3k^2-16k+44.\nD=0 ⇔ 3k^2+16k-44=0. Дискримінант цього рівняння дорівнює 256+528=784=28^2, тому k=(-16±28)/6, тобто k=2 або k=-22/3. Обидва значення не дорівнюють 1, тож підходять.\n\nПеревірка: при k=2 маємо x^2+6x+9=0, корінь x=-3.\n\nВідповідь: k=-22/3, k=1, k=2.",
+      "answer": "k\\in\\{-\\frac{22}{3},\\,1,\\,2\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is k = 1, 2m, -22/3, where 2m is an expression in a parameter m (so a family of values depending on m), not the constant 2. The student gave k ∈ {-22/3, 1, 2}, replacing 2m with the specific value 2. These agree only if m = 1, so the answers are not equivalent in general."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "The square root requires x^2-x\\ge 0, so x\\le 0 or x\\ge 1. On this domain \\sqrt{x^2-x}\\ge 0, and the product is \\ge 0 in exactly two cases.\n\nCase 1: \\sqrt{x^2-x}=0. Then x=0 or x=1, and both lie in the domain.\n\nCase 2: \\sqrt{x^2-x}>0, which means x<0 or x>1. Then we need x^2-x-2=(x-2)(x+1)\\ge 0, so x\\le -1 or x\\ge 2. Both parts lie in the region x<0 or x>1, so they are all valid.\n\nCombining the two cases gives x\\in(-\\infty,-1]\\cup\\{0,1\\}\\cup[2,+\\infty).",
+      "answer": "x\\in(-\\infty,-1]\\cup\\{0,1\\}\\cup[2,+\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is (-\\infty, 1] \\cup [2, +\\infty), which includes every x \\le 1. The student's answer (-\\infty,-1] \\cup \\{0,1\\} \\cup [2,+\\infty) leaves out the open interval (-1,0) and the interval (0,1), so it is a strictly smaller set. For example, x=-0.5 is in the reference set but not in the student's."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "Assuming real numbers, add up the squares of the deviations from 1: (x-1)^2+(y-1)^2+(z-1)^2 = (x^2+y^2+z^2) - 2(x+y+z) + 3 = 3 - 6 + 3 = 0. A sum of squares of real numbers is zero only if each term is zero, so x=y=z=1. Check: 1+1+1=3 and 1+1+1=3. So the unique real solution is (1,1,1).",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's triple (x,y,z)=(1,1,1) states exactly the same solution as x=1, y=1, z=1."
+      }
+    }
+  ]
+}

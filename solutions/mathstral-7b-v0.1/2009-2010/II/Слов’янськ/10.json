@@ -1,0 +1,35 @@
+{
+  "model": "mathstral-7b-v0.1",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "The inequality is equivalent to $(x-5)(x-4)(x+3)(x)\big/ x^2\big]\big|x\big|\bigg[(x-5)(x-4)(x+3)(x)\bigg]x^2\big|\big|0\big\bigg] \bigg(x\neq 0\big)00\bigg[\bigg(x-5\big(x-4\big)(x+3\bigg[x\bigg][0, -3, 4, 5",
+      "answer": "0, -3, 4, 5",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is a list of discrete values, while the reference answer indicates an inclusive range and a single value. They are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "The sum of the squares of the roots is minimized when a = 1 or a = 3.",
+      "answer": "1 and 3",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that 'a' equals 1. The student's answer is a list of two numbers: 1 and 3. These are not the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "The number of books in the library is 435.",
+      "answer": "435",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is not mathematically equivalent to the reference answer. The reference answer specifies two possible results: 2101 or 4411 books. The student provided only one specific number, 435."
+      }
+    }
+  ]
+}

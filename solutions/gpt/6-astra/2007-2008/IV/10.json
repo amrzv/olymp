@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6-astra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "За нерівністю трикутника\n\\[\n2|x|=|(x+y)+(x-y)|\\le1,\\qquad 2|y|=|(x+y)-(x-y)|\\le1.\n\\]\nОтже, \\(-\\frac12\\le x,y\\le\\frac12\\), тому \\(\\frac52\\le3-x,3-y\\le\\frac72\\).\nЗапишемо вираз у вигляді\n\\[\nF=(3-x)^2+(3-y)^2-18.\n\\]\nТоді\n\\[\n-\\frac{11}{2}=2\\left(\\frac52\\right)^2-18\\le F\\le2\\left(\\frac72\\right)^2-18=\\frac{13}{2}.\n\\]\nНижня межа досягається при \\(x=y=\\frac12\\), а верхня — при \\(x=y=-\\frac12\\). Обидві пари задовольняють початкову умову.",
+      "answer": "Найменше значення: \\(-\\frac{11}{2}\\); найбільше значення: \\(\\frac{13}{2}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the minimum as -11/2 and the maximum as 13/2."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "У першому реченні мається на увазі основа \\(CK\\), позначення якої пропущено.\n\nНехай \\(\\varphi=\\angle DCK=\\angle BCL\\). Це кути при основах рівнобедрених трикутників, тому \\(0<\\varphi<90^\\circ\\) і \\(\\angle BCD=180^\\circ-\\varphi\\). Бісектриси при вершинах цих трикутників є також висотами, отже \\(DQ\\perp BC\\) та \\(BQ\\perp CD\\). Таким чином, \\(Q\\) — ортоцентр трикутника \\(BCD\\), тупокутного при \\(C\\). Звідси\n\\[\n\\alpha=\\angle BQD=180^\\circ-\\angle BCD=\\varphi.\n\\]\nЗа умовою та властивостями паралелограма\n\\[\nAD=BC=BL,\\qquad DK=DC=AB.\n\\]\nКрім того, паралельність сторін дає\n\\[\n\\angle ADK=\\angle LBA=180^\\circ-\\varphi.\n\\]\nОтже, \\(\\triangle ADK\\cong\\triangle LBA\\) за двома сторонами й кутом між ними. Тому \\(\\angle BAL=\\angle DKA\\), а із суми кутів трикутника \\(ADK\\) маємо\n\\[\n\\angle DAK+\\angle BAL=\\angle DAK+\\angle DKA=\\varphi.\n\\]\nПромені всередині кута \\(DAB\\) розташовані в порядку \\(AD,AK,AL,AB\\). Отже,\n\\[\n\\angle KAL=\\angle DAB-\\angle DAK-\\angle BAL\n=(180^\\circ-\\varphi)-\\varphi=180^\\circ-2\\alpha.\n\\]\nЗа розширеною теоремою синусів для трикутника \\(ALK\\),\n\\[\nR=\\frac{KL}{2\\sin\\angle KAL}\n=\\frac{a}{2\\sin(2\\alpha)}.\n\\]",
+      "answer": "\\(\\displaystyle R=\\frac{a}{2\\sin(2\\alpha)},\\qquad 0<\\alpha<90^\\circ.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The formulas coincide, but the student adds the restriction 0<α<90°, which is absent from the reference and narrows the domain."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "Прогресія \\(1,2,4,\\ldots\\) має рівно 11 спільних елементів з \\(A\\): це \\(2^0,2^1,\\ldots,2^{10}\\), оскільки \\(2^{10}=1024\\le2008<2048=2^{11}\\). Отже, \\(M\\ge11\\).\n\nДоведемо верхню межу. Нехай зростаюча геометрична прогресія зі знаменником \\(q>1\\) має спільні з \\(A\\) елементи \\(a_1<\\cdots<a_m\\), де \\(m\\ge2\\). Тоді\n\\[\na_i=a_1q^{k_i},\\qquad 0=k_1<k_2<\\cdots<k_m,\n\\]\nде всі \\(k_i\\) — цілі числа. Покладемо \\(d=\\gcd(k_2,\\ldots,k_m)\\). За тотожністю Безу \\(d\\) є цілою лінійною комбінацією цих показників. Оскільки всі \\(q^{k_i}=a_i/a_1\\) раціональні, число \\(q^d\\) також раціональне.\n\nЗапишемо \\(q^d=u/v\\), де \\(u>v\\ge1\\) — взаємно прості цілі числа. Числа \\(k_i/d\\) — різні невід’ємні цілі, тому \\(t=k_m/d\\ge m-1\\). Маємо\n\\[\na_m=a_1\\frac{u^t}{v^t}.\n\\]\nЗвідси \\(u^t\\mid a_m\\), бо \\(u^t\\) і \\(v^t\\) взаємно прості. Оскільки \\(u\\ge2\\), отримуємо\n\\[\n2^{m-1}\\le u^t\\le a_m\\le2008<2^{11}.\n\\]\nОтже, \\(m\\le11\\), а тому \\(M=11\\).",
+      "answer": "\\(M=11\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the value 11; the student simply labels it M."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "Позначимо дане число через N. Зауважимо, що\n\\[N+27=(n+3)^3+2000n^2.\\]\nОскільки N закінчується цифрою 3, число N+27 ділиться на 10. Отже, \\((n+3)^3\\) ділиться на 10, а тому й n+3 ділиться на 10 (бо ділиться на прості числа 2 і 5).\nТаким чином, \\((n+3)^3\\) ділиться на 1000. Число \\(2000n^2\\) також ділиться на 1000, тому\n\\[N\\equiv-27\\equiv973\\pmod{1000}.\\]\nОтже, останні три цифри числа — 973, тож цифра сотень — 9, а десятків — 7.",
+      "answer": "Цифра сотень — 9, цифра десятків — 7.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student specifies a hundreds digit of 9 and a tens digit of 7, whereas 97 has a tens digit of 9 and a units digit of 7."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "Нехай порожній прямокутник охоплює \\(a\\) рядків і \\(b\\) стовпчиків. Пофарбовані клітинки цих \\(a\\) рядків лежать поза \\(b\\) стовпчиками прямокутника, причому в різних стовпчиках. Отже, \\(a\\le 10-b\\), тому його площа\n\\[\nab\\le \\frac{(a+b)^2}{4}\\le 25.\n\\]\nЦя межа досягається: якщо пофарбувати всі клітинки головної діагоналі, то прямокутник на перетині перших п’яти рядків та останніх п’яти стовпчиків буде порожнім і матиме площу \\(5\\cdot5=25\\).",
+      "answer": "\\(25\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number 25."
+      }
+    }
+  ]
+}

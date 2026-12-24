@@ -1,0 +1,75 @@
+{
+  "model": "gpt-6-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#1.2",
+      "solution": "Визначимо цілозначну функцію \\(f(n)=2|n|-n\\), тобто \\(f(n)=n\\) при \\(n\\ge0\\) і \\(f(n)=-3n\\) при \\(n<0\\).\n\nЯкщо \\(n\\ge0\\), то\n\\[\nf(f(n)-2n)=f(-n)=3n=2f(n)+n.\n\\]\nЯкщо \\(n<0\\), то \\(-5n>0\\), тому\n\\[\nf(f(n)-2n)=f(-5n)=-5n=2(-3n)+n=2f(n)+n.\n\\]\nОтже, рівність виконується для кожного цілого \\(n\\).",
+      "answer": "Так. Наприклад, \\(f(n)=2|n|-n\\) для всіх \\(n\\in\\mathbb Z\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "For n>0, the student's formula gives f(n)=n, whereas the reference gives f(n)=-n. For example, at n=1 their values are 1 and -1, respectively, so the functions are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.2",
+      "solution": "Позначимо \\(p=x+y+z\\), \\(q=xy+yz+zx\\) та \\(S=(1+x+y)^2+(1+y+z)^2+(1+z+x)^2\\). За нерівністю між середнім арифметичним і геометричним,\n\\[\np\\ge3\\sqrt[3]{xyz}\\ge3,\\qquad q\\ge3\\sqrt[3]{(xyz)^2}\\ge3.\n\\]\nЗа нерівністю Коші—Буняковського,\n\\[\nS\\ge\\frac{\\bigl((1+x+y)+(1+y+z)+(1+z+x)\\bigr)^2}{3}\n=\\frac{(3+2p)^2}{3}\\ge27.\n\\]\nДля верхньої оцінки розкриємо дужки: \\(S=2p^2-2q+4p+3\\). Тому\n\\[\n3p^2-S=(p-3)(p-1)+2(q-3)\\ge0,\n\\]\nоскільки \\(p\\ge3\\) і \\(q\\ge3\\). Отже, обидві нерівності доведено.\n\nРівність у будь-якій із них вимагає \\(p=3\\). Тоді \\(3=p\\ge3\\sqrt[3]{xyz}\\ge3\\), тож рівність у нерівності між середніми дає \\(x=y=z=1\\). Для цих значень справді \\(S=27=3p^2\\).",
+      "answer": "В обох нерівностях рівність досягається лише при \\(x=y=z=1\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify x=y=z=1 as the equality case."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.3",
+      "solution": "Якщо \\(n=3k\\), таблицю можна розбити на \\(k^2\\) неперетинних квадратів \\(3\\times3\\). Сума в кожному з них від’ємна, тому й загальна сума від’ємна — суперечність.\n\nДля кожного іншого \\(n\\) побудуємо потрібну таблицю. У кожному рядку повторюватимемо послідовність \\(n,-1,-n\\), обриваючи її після \\(n\\)-го числа. Сума будь-яких трьох послідовних чисел рядка дорівнює \\(-1\\), тому сума в кожному квадраті \\(3\\times3\\) дорівнює \\(-3<0\\).\n\nЯкщо \\(n=3k+1\\), сума одного рядка становить \\(-k+n=2k+1\\). Якщо \\(n=3k+2\\), вона становить \\(-k+n-1=2k+1\\). Отже, загальна сума дорівнює \\(n(2k+1)>0\\). Конструкція також охоплює \\(n=1,2\\), для яких умова про квадрати \\(3\\times3\\) виконується автоматично.",
+      "answer": "\\(n=3k+1\\) або \\(n=3k+2\\), де \\(k\\in\\mathbb Z_{\\ge0}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The restriction k≥0 gives only positive integers not divisible by 3. The reference states no positivity restriction, so it also includes negative nonmultiples of 3, such as n=-1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.4",
+      "solution": "Для простого \\(p\\) позначимо через \\(b_n=v_p(a_n)\\) його показник у розкладі \\(a_n\\). Тоді\n\\[\nb_{n+2}=|b_{n+1}-b_n|,\n\\qquad b_{n+3}=\\bigl||b_{n+1}-b_n|-b_{n+1}\\bigr|\\le b_n.\n\\]\nЗауважимо також: якщо \\(b_{n+3}<b_n\\), то \\(b_{n+1}<b_n\\), адже при \\(b_{n+1}\\ge b_n\\) маємо рівність \\(b_{n+3}=b_n\\). У разі такого строгого спадання всі подальші члени не перевищують \\(b_n\\): операція абсолютної різниці не збільшує максимум двох чисел.\n\nОскільки \\(1601-560=3\\cdot347\\), отримуємо\n\\[\nb_{560}\\ge b_{563}\\ge\\cdots\\ge b_{1601}.\n\\]\nМаємо \\(560=2^4\\cdot5\\cdot7\\), \\(1600=2^6\\cdot5^2\\). Для \\(p=2\\) та \\(p=5\\) відповідно\n\\[\n(b_{560},b_{1600})=(4,6),\\qquad (b_{560},b_{1600})=(1,2).\n\\]\nВ обох випадках \\(b_{1600}>b_{560}\\), тому в наведеному ланцюжку не може бути строгого спадання: за попереднім зауваженням воно спричинило б \\(b_{1600}\\le b_{560}\\). Отже,\n\\[\nv_2(a_{1601})=4,\\qquad v_5(a_{1601})=1.\n\\]\nДля \\(p=7\\) маємо \\(b_{1601}\\le1\\) і \\(b_{1600}=0\\). Якби \\(b_{1601}=0\\), то два сусідні нулі за рекурентністю змусили б усі попередні члени \\(b_n\\) також бути нульовими, всупереч \\(b_{560}=1\\). Тому \\(v_7(a_{1601})=1\\). Для решти простих \\(b_{1601}\\le b_{560}=0\\). Таким чином, \\(a_{1601}=560\\).\n\nТепер безпосередньо обчислюємо:\n\\[\na_{1602}=140,\\qquad a_{1603}=4,\\qquad a_{1604}=35.\n\\]\nДалі трійка \\(140,4,35\\) повторюється, оскільки \\((4,35)=1\\) та \\(4\\cdot35=140\\). Оскільки \\(2007-1602=3\\cdot135\\), дістаємо \\(a_{2007}=140\\).\n\nДля перевірки досяжності можна взяти \\(a_{559}=1600\\cdot80^{694}\\), \\(a_{560}=560\\). Для \\(r\\ge1\\) пара \\((1600\\cdot80^{2r},560)\\) за три кроки переходить у \\((1600\\cdot80^{2r-2},560)\\), що безпосередньо перевіряється за рекурентністю. Після \\(347\\) таких переходів отримуємо \\(a_{1600}=1600\\). Попередні члени можна визначити за формулою \\(a_{k-1}=a_ka_{k+1}\\), яка забезпечує виконання початкової рекурентності.",
+      "answer": "140",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 140 as the value of a_{2007}."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#3.2",
+      "solution": "Покладемо\n\\[\nx=\\frac{a-1}{a+1},\\qquad y=\\frac{b-1}{b+1},\\qquad z=\\frac{c-1}{c+1}.\n\\]\nТоді \\(x,y,z\\in[-1,1)\\) та \\(a=(1+x)/(1-x)\\), аналогічно для \\(b,c\\). Після підстановки й множення на додатне число \\((1-x)(1-y)(1-z)\\) початкова нерівність перетворюється на\n\\[\n(1+x^2)(1+y^2)(1+z^2)\\ge 1+xy+yz+zx.\n\\]\nВона справджується, оскільки\n\\[\n\\begin{aligned}\n&(1+x^2)(1+y^2)(1+z^2)-(1+xy+yz+zx)\\\\\n&=\\frac{(x-y)^2+(y-z)^2+(z-x)^2}{2}\n+x^2y^2+y^2z^2+z^2x^2+x^2y^2z^2\\ge0.\n\\end{aligned}\n\\]\nДля рівності необхідно й достатньо, щоб усі доданки справа дорівнювали нулю. Звідси \\(x=y=z\\) та \\(xy=0\\), отже \\(x=y=z=0\\), тобто \\(a=b=c=1\\). При цих значеннях обидві частини початкової нерівності дорівнюють \\(1\\).",
+      "answer": "Рівність: \\(a=b=c=1\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that equality is attained when a=b=c=1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.2",
+      "solution": "Put \\(c=f(0)\\). Setting respectively \\(y=0\\) and \\(x=0\\) in the given equation gives\n\\[\nf(t)\\bigl(f(f(t))-t\\bigr)=0,\\qquad f(t)\\bigl(f(c-t)+t\\bigr)=0. \\tag{1}\n\\]\nWhenever \\(t\\ne0\\) and \\(f(t)\\ne0\\), the second identity implies \\(f(c-t)=-t\\ne0\\). Applying that identity again, at \\(c-t\\), yields\n\\[\nf(t)=t-c. \\tag{2}\n\\]\nIf no such \\(t\\) exists, then \\(f(x)=0\\) for every \\(x\\ne0\\), giving the stated family.\n\nOtherwise, choose \\(a\\ne0\\) with \\(f(a)\\ne0\\). By (1), \\(f(f(a))=a\\ne0\\), so (2) applies both to \\(a\\) and to \\(f(a)\\). Consequently,\n\\[\na=f(f(a))=f(a)-c=a-2c,\n\\]\nhence \\(c=0\\). Formula (2) now shows that \\(f(t)\\in\\{0,t\\}\\) for every real \\(t\\).\n\nIn particular, \\(f(a)=a\\ne0\\), and (1) gives \\(f(-a)=-a\\). If \\(f(b)=0\\), the original equation at \\((x,y)=(b,a)\\) becomes\n\\[\n-a f(a+b)=-a^2,\n\\]\nso \\(f(a+b)=a\\ne0\\). Since every nonzero value satisfies \\(f(t)=t\\), this forces \\(a+b=a\\), hence \\(b=0\\). Thus \\(f(t)=t\\) for all \\(t\\).\n\nFinally, the identity function satisfies the equation directly. For the other family, \\(xf(x)=0\\) always. The case \\(c=0\\) is immediate. If \\(c\\ne0\\), a nonzero first factor on the left requires \\(y=-x\\); the second factor is then \\(f(x)=0\\) when \\(x\\ne0\\), and \\(f(c)=0\\) when \\(x=0\\). Hence this entire family also satisfies the equation.",
+      "answer": "\\(f(x)=x\\quad(x\\in\\mathbb R),\\qquad\\text{or}\\qquad f(x)=\\begin{cases}c,&x=0,\\\\0,&x\\ne0,\\end{cases}\\quad c\\in\\mathbb R.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the identity function or a function that is zero for every nonzero input and has an arbitrary real value at zero. The parameter names a and c are interchangeable."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.3",
+      "solution": "Для будь-якого натурального \\(m\\) маємо\n\\[\n1324+279m+5=9(147+31m)+6.\n\\]\nОтже, це число ділиться на \\(3\\), але не ділиться на \\(9\\). Якби воно дорівнювало \\(n^k\\) для натурального \\(n\\) та \\(k\\ge2\\), то з \\(3\\mid n^k\\) випливало б \\(3\\mid n\\). Тоді \\(9\\mid n^k\\), що суперечить отриманій остачі. Тому жодне \\(k\\ge2\\) не задовольняє умову.",
+      "answer": "Такого натурального числа \\(k\\ge2\\) не існує.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives k = 3, while the student states that no such natural number k ≥ 2 exists. These conclusions contradict each other."
+      }
+    }
+  ]
+}

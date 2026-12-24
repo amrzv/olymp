@@ -1,0 +1,75 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.2",
+      "solution": "A standard die has faces \\{1,2,3,4,5,6\\}, each equally likely. The sample space consists of the 36 equally likely ordered pairs (O,A). The event O>A occurs in exactly 15 of these pairs (5 when A=1, 4 when A=2, 3 when A=3, 2 when A=4, 1 when A=5, and 0 when A=6). Hence the probability is 15/36=5/12. Equivalently, by symmetry P(O>A)=P(O<A) and P(O=A)=1/6, so 2P(O>A)+1/6=1, which again yields P(O>A)=5/12.",
+      "answer": "\\dfrac{5}{12}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same rational number 5/12; \\dfrac is only a display-style variant of \\frac and does not change the value."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.3",
+      "solution": "For \\(n=1\\) the set consists of only the number \\(1\\), and for \\(n=2\\) the set is \\(\\{2,3,4\\}\\). In both cases it is impossible to select four distinct elements.\n\nNow suppose \\(n\\geq 3\\). The four numbers \\(n\\), \\(n+1\\), \\(2n\\) and \\(2n+2\\) are pairwise distinct (the only potential coincidence \\(n+1=2n\\) would require \\(n=1\\)). Each is at least \\(n\\). The largest is \\(2n+2\\), and\n\\[n^2-(2n+2)=n^2-2n-2\\geq 3n-2n-2=n-2\\geq 1\\]\n(since \\(n^2\\geq 3n\\)), so \\(2n+2\\leq n^2\\). Thus all four numbers lie in the given set. Their products satisfy\n\\[n\\cdot(2n+2)=2n(n+1)=(n+1)\\cdot(2n).\\]\nHence such a quadruple exists if and only if \\(n\\geq 3\\).",
+      "answer": "all natural numbers \\(n\\geq 3\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference phrase means “for all n ≥ 3” and does not restrict the domain to the natural numbers, while the student explicitly answers with the set of all natural numbers n ≥ 3. The domains therefore do not agree, so the two answers do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.4",
+      "solution": "Let BC=3 so that BD=OD=1 and DC=2. The point O lies on the perpendicular bisector of BC. If M is the midpoint of BC, then MD=1/2 and OM=\\sqrt{3}/2, whence R=OB=\\sqrt{3}. The extended law of sines therefore yields \\sin\\angle BAC=BC/(2R)=\\sqrt{3}/2. Since the triangle is acute, \\angle BAC=60^\\circ.\n\nIn \\triangle BOD the sides are OD=BD=1 and OB=\\sqrt{3}, so \\angle BOD=\\angle OBD=30^\\circ. In particular \\angle OBC=30^\\circ. As A, O, D are collinear with O between A and D, it follows that \\angle AOB=150^\\circ. The isosceles triangle AOB then has base angles 15^\\circ, so \\angle ABO=15^\\circ. Hence \\angle ABC=\\angle ABO+\\angle OBC=45^\\circ, and \\angle ACB=75^\\circ.\n\n(The resulting angles are all acute, so O lies inside the triangle and the configuration is consistent.)",
+      "answer": "\\angle BAC=60^\\circ,\\ \\angle ABC=45^\\circ,\\ \\angle ACB=75^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assign the same measures to the same angles: ∠ABC=45°, ∠BAC=60°, ∠ACB=75°. Order and the Ukrainian phrasing do not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.7",
+      "solution": "Direct verification shows that for k=2 the pair 2, 1005 works, as 2 + 1005 = 1007 and 2010*(1/2 + 1/1005) = 1007.\nFor k=12, consider 2, 1005, 3, 670, 5, 402, 6, 335, 10, 201, 15, 134. These are 12 pairwise distinct integers >1, grouped into pairs with products all equal to 2010: 2*1005, 3*670, 5*402, 6*335, 10*201, 15*134. For a pair with product 2010, the sum of the two numbers equals 2010 times the sum of their two reciprocals, because 1/a + 1/b = (a+b)/(ab) = (a+b)/2010. Therefore, summing over pairs, the total sum equals 2010 times the total sum of reciprocals.",
+      "answer": "1. так; 2. так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives a specific pair of divisors of 2010 (with an example) and an explicit list of twelve integers, whereas the student only answers \"yes\" to both parts. These denote different mathematical results."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.1",
+      "solution": "Let s denote the number of schools. The total number of participants is N=3s. Let m be Andriy's number. The condition of equally many participants before and after him implies m - 1 = N - m, so N = 2m - 1. Thus 3s = 2m - 1, and m = (3s + 1)/2 must be an integer.\nSince numbers 19 and 28 were assigned, N >= 28, hence s >= 10. Both remaining students of the lyceum stand behind Andriy, so m < 19. Therefore (3s + 1)/2 < 19, which yields s <= 12.\nThe candidates s = 10, 11, 12 are checked as follows. If s = 10 then N = 30 and m = 15.5, not an integer. If s = 11 then N = 33 and m = 17, an integer satisfying m < 19 and 28 <= 33; all conditions hold. If s = 12 then N = 36 and m = 18.5, not an integer.\nFor s >= 13 one has m >= 20 > 19, so the participant numbered 19 stands in front of Andriy, contradicting the given information. For s <= 9 one has N <= 27 < 28, which is impossible.\nConsequently, there are exactly 11 schools.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 11 and denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.2",
+      "solution": "The reachable numbers are generated from the starting value by successive applications of the maps \\(n\\mapsto 3n+13\\) and (when the current value is a perfect square) \\(n\\mapsto\\sqrt{n}\\).\n\nFor the first question an explicit chain exists:\n\\[\n256\\xrightarrow{\\sqrt{\\ }}16\\xrightarrow{f}61\\xrightarrow{f}196\\xrightarrow{\\sqrt{\\ }}14\\xrightarrow{f}55,\n\\]\nwhere \\(f(n)=3n+13\\). Thus 55 is reachable from 256.\n\nFor the second question set \\(\\varphi(n)=2n+13\\). Then \\(\\varphi(55)=123=3\\cdot41\\). Each application of \\(f\\) multiplies \\(\\varphi\\) by 3, so every iterate \\(f^k(55)\\) satisfies \\(41\\mid\\varphi(f^k(55))\\). Direct verification of the congruence\n\\[\n2k^2+13\\equiv0\\pmod{41}\\qquad\\Longleftrightarrow\\qquad k^2\\equiv14\\pmod{41}\n\\]\nshows that 14 is not a quadratic residue modulo 41. Consequently no perfect square \\(m\\) satisfies \\(41\\mid\\varphi(m)\\). In particular none of the numbers \\(f^k(55)\\) is a square, the square-root operation is never available, and the only reachable numbers are the iterates \\(f^k(55)\\). The closed form\n\\[\nf^k(55)=\\frac{3^k\\cdot123-13}{2}\n\\]\nequals 256 for no integer \\(k\\ge0\\). Thus 256 is unreachable from 55.",
+      "answer": "1. yes; 2. no",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian \"можна\" affirms possibility (equivalent to \"yes\") and \"не можна\" denies it (equivalent to \"no\"), so the answers denote the same results."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.3",
+      "solution": "The angle in question is uniquely determined by the given conditions, so it suffices to evaluate it for the isosceles triangle with \\(\\angle A=\\angle C=75^\\circ\\). Place \\(B=(0,0)\\) and \\(H=(1,0)\\). Then \\(\\angle ABH=\\angle CBH=15^\\circ\\). The law of sines yields \\(AB=CB=2\\cos15^\\circ/\\sqrt{3}\\) and \\(CH=2\\sin15^\\circ/\\sqrt{3}\\), so the sum of the side lengths of \\(\\triangle CBH\\) is \\(1+\\sqrt{2}\\) (using \\(\\sin15^\\circ+\\cos15^\\circ=\\sqrt{2}\\sin60^\\circ\\)). The coordinates satisfy \\(A_y=1/(2\\sqrt{3})\\), \\(C_y=-1/(2\\sqrt{3})\\) and \\(A_x=2\\cos^2 15^\\circ/\\sqrt{3}\\), while the incenter \\(O_2\\) of \\(\\triangle CBH\\) satisfies \\(O_{2y}=-1/(2\\sqrt{3}(1+\\sqrt{2}))\\) and \\(O_{2x}=2\\cos15^\\circ(1+\\cos15^\\circ)/(\\sqrt{3}(1+\\sqrt{2}))\\). Consequently\n\\[\nA_y-O_{2y}=\\frac{1}{2\\sqrt{3}}\\cdot\\frac{2+\\sqrt{2}}{1+\\sqrt{2}},\\qquad A_x-O_{2x}=\\frac{2\\cos15^\\circ(\\sqrt{2}\\cos15^\\circ-1)}{\\sqrt{3}(1+\\sqrt{2})}.\n\\]\nThe slope of \\(AO_2\\) is therefore\n\\[\nm=\\frac{2+\\sqrt{2}}{4\\cos15^\\circ(\\sqrt{2}\\cos15^\\circ-1)}.\n\\]\nSubstituting \\(\\cos15^\\circ=(\\sqrt{6}+\\sqrt{2})/4\\) produces \\(\\sqrt{2}\\cos15^\\circ-1=(\\sqrt{3}-1)/2\\) and \\(4\\cos15^\\circ(\\sqrt{2}\\cos15^\\circ-1)=\\sqrt{2}\\), whence \\(m=1+\\sqrt{2}\\). By symmetry the slope of \\(CO_1\\) is \\(-(1+\\sqrt{2})\\). The tangent of the angle \\(\\psi\\) between these lines equals \\(1\\), so \\(\\psi=45^\\circ\\). Thus the angle measures \\(45\\) degrees for every admissible triangle.",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the angle measure 45 degrees, while the student answer is the bare number 45 with no unit. Units must agree for the results to be the same mathematical quantity."
+      }
+    }
+  ]
+}

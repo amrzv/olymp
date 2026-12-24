@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Розглянемо окремо підпослідовності цифр і літер. Обидві неспадні, тому кожне входження символу після першого утворює пару однакових сусідніх символів у своїй підпослідовності.\n\nМіж двома однаковими сусідніми літерами в підпослідовності літер стоять щонайменше дві цифри. Перші дві з них різні, бо стоять підряд, тож вони дають строге зростання в підпослідовності цифр. Проміжки для різних пар не перетинаються, а строгих зростань серед цифр не більше дев’яти. Отже, літер не більше \\(33+9=42\\). Аналогічно кожна пара однакових сусідніх цифр у підпослідовності цифр потребує щонайменше двох літер у своєму проміжку. Ці проміжки не перетинаються, тому цифр не більше \\(10+\\lfloor 42/2\\rfloor=31\\). Разом маємо не більше \\(73\\) символів.\n\nЩоб досягти цієї межі, візьмемо цифрові блоки \\(0, 01, 12, \\ldots, 89, \\underbrace{9,\\ldots,9}_{12}\\) і між кожними двома сусідніми блоками вставимо по дві літери. Заповнимо ці 42 місця, починаючи з першої літери алфавіту: щоразу беремо наступну літеру, крім переходів через двоцифровий блок, де повторюємо попередню. Таких переходів рівно дев’ять, тож використаємо рівно 33 різні літери. Однакові сусідні цифри у своїй підпослідовності розділені двома літерами, а однакові сусідні літери — двома цифрами. Обидві підпослідовності неспадні, тому побудований рядок із 31 цифри та 42 літер задовольняє всі умови.",
+      "answer": "73",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number 73."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Let \\(d(y)=f(y)-y\\). With \\(t=x+y\\), the given equation becomes\n\\[\nf(t+d(y))=f(t)+f(y)\\qquad(t>y). \\tag{1}\n\\]\nFix \\(y>0\\), choose \\(u>y\\), and set \\(v=u+d(y)>0\\). By (1), \\(f(v)-f(u)=f(y)\\), so \\(d(v)-d(u)=f(y)-(v-u)=y\\). For \\(t>\\max\\{u,v\\}\\), applying (1) with parameters \\(v\\) and \\(u\\) gives\n\\[\nf(t)+f(v)=f(t+d(v))=f(t+y+d(u))=f(t+y)+f(u).\n\\]\nThus for each \\(y>0\\), we have \\(f(t+y)-f(t)=f(y)\\) for all sufficiently large \\(t\\).\n\nNow fix \\(a,b>0\\). For sufficiently large \\(t\\), computing \\(f(t+a+b)-f(t)\\) in one shift gives \\(f(a+b)\\), while computing it in two shifts gives \\(f(a)+f(b)\\). Hence \\(f\\) is additive. Since \\(f(b)-f(a)=f(b-a)>0\\) whenever \\(b>a\\), it is also injective.\n\nBy additivity, the original equation gives \\(f(f(y))=2f(y)=f(2y)\\). Injectivity yields \\(f(y)=2y\\). Conversely, for this function both sides of the original equation equal \\(2x+4y\\).",
+      "answer": "\\(f(x)=2x\\quad(x>0)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The formulas agree for x > 0, but the student adds a domain restriction that the reference does not have."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#8",
+      "solution": "Taking \\(n=1\\) shows that \\(f\\) is nondecreasing, since \\(f(f(1))\\ge 1\\). If \\(f\\not\\equiv 1\\), choose \\(a\\) with \\(f(a)>1\\). For every \\(x\\), the given inequality yields \\(f(x+a)\\ge f(a)+f(f(x))-1>f(f(x))\\). By monotonicity, this implies \\(f(x)<x+a\\).\n\nNow fix \\(n\\). Iterating the inequality gives \\(f(1+kn)\\ge f(1)+k(f(f(n))-1)\\). The bound above gives \\(f(1+kn)\\le kn+a\\), so dividing by \\(k\\) and letting \\(k\\to\\infty\\) yields \\(f(f(n))\\le n+1\\). If \\(f(n)>n\\), monotonicity gives \\(f(n)\\le f(f(n))\\). Thus \\(f(n)\u0000\\le n+1\\) in all cases, including \\(f\\equiv1\\).\n\nTo attain every value, set \\(N=2008\\) and define \\(f_c(n)=1+c\\lfloor n/N\\rfloor\\) for \\(c=0,1,\\ldots,N\\). The floor inequality gives \\(f_c(m+n)\\ge f_c(m)+f_c(n)-1\\). Moreover, if \\(q=\\lfloor n/N\\rfloor\\), then \\(f_c(n)=1+cq\\le 1+Nq<N(q+1)\\), so \\(\\lfloor f_c(n)/N\\rfloor\\le q\\) and hence \\(f_c(f_c(n))\\le f_c(n)\\). Therefore each \\(f_c\\) satisfies the required inequality, and \\(f_c(2008)=1+c\\).",
+      "answer": "\\(\\{1,2,\\ldots,2009\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify all integers from 1 through 2009, inclusive. The braces simply make the set notation explicit."
+      }
+    }
+  ]
+}

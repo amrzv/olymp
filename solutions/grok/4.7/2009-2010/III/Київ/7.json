@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.2",
+      "solution": "Let s(m) denote the sum of the decimal digits of the positive integer m. First we prove that if n ≢ 999 (mod 1000), then there exists an integer d with 1 ≤ d ≤ 100 such that s(n+d) > s(n). Consequently no such n can attain the maximal digit sum on the interval [n-100,n+100].\n\n- If the units digit of n is at most 8, then s(n+1)=s(n)+1.\n- If the units digit is 9 but the tens digit t satisfies t ≤ 8, set d=10(9-t) (so 10 ≤ d ≤ 90). Adding d increases only the tens digit (by 9-t) and generates no carry, whence s(n+d)=s(n)+(9-t)>s(n).\n- If n ends with the digits 99 but the hundreds digit h satisfies h ≤ 8, then adding 100 increases only the hundreds digit (by 1) and generates no carry, whence s(n+100)=s(n)+1.\n\nIn every case a suitable d exists. Thus any n satisfying the required condition must be of the form 1000k+999. The smallest integer n>100 of this form is 999.\n\nIt remains only to verify the condition for n=999. Here s(999)=27 and the interval in question is [899,1099]. Every integer m ∈ [899,998] has s(m)≤26 (the unique 3-digit number with digit sum 27 is 999 itself). Every integer m ∈ [1000,1099] has s(m)≤19. Therefore 999 is the unique maximizer of the digit sum on the interval, as required.\n\nHence the smallest such n is 999.",
+      "answer": "999",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 999, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.3",
+      "solution": "Yes. Let the rectangle have side lengths \\(a=2010\\) and \\(b=10\\). The following four incongruent triangles (all of area \\(ab\\)) can each be obtained by a single straight cut and a rearrangement of the resulting pieces (rotations and translations suffice).\n\n- Cut along a diagonal, yielding two right triangles with legs \\(a,b\\). Join them along the legs of length \\(b\\) so that the right angles form a straight angle (both pieces on the same side of the join). The legs of length \\(a\\) become collinear and the union is the isosceles triangle with sides \\(\\sqrt{a^2+b^2}\\), \\(\\sqrt{a^2+b^2}\\), \\(2a\\).\n- Using the same pieces, join them instead along the legs of length \\(a\\). The union is the isosceles triangle with sides \\(\\sqrt{a^2+b^2}\\), \\(\\sqrt{a^2+b^2}\\), \\(2b\\).\n- Place the rectangle in coordinates with vertices \\((0,0)\\), \\((a,0)\\), \\((a,b)\\), \\((0,b)\\). Let \\(E=(a/2,b)\\) and cut along the segment from \\(E\\) to \\((a,0)\\). Rotate the resulting right triangle \\(180^\\circ\\) about \\(E\\) and attach it along the free half of the top side. The outer boundary consists of three straight segments and the union is the right triangle with vertices \\((0,0)\\), \\((a,0)\\), \\((0,2b)\\) (legs \\(a\\), \\(2b\\)).\n- With the same coordinate placement, cut along the segment from \\((0,b)\\) to \\((a,b/2)\\). Rotate the resulting right triangle \\(180^\\circ\\) about \\((a,b/2)\\) and attach it along the lower half of the right side. The outer boundary consists of three straight segments and the union is the right triangle with vertices \\((0,0)\\), \\((2a,0)\\), \\((0,b)\\) (legs \\(2a\\), \\(b\\)).\n\nThe four side-length triples\n\\[\n\\bigl\\{\\sqrt{a^2+b^2},\\sqrt{a^2+b^2},2a\\bigr\\},\\quad\n\\bigl\\{\\sqrt{a^2+b^2},\\sqrt{a^2+b^2},2b\\bigr\\},\\quad\n\\bigl\\{a,2b,\\sqrt{a^2+4b^2}\\bigr\\},\\quad\n\\bigl\\{2a,b,\\sqrt{4a^2+b^2}\\bigr\\}\n\\]\nare pairwise distinct, so the triangles are pairwise non-congruent. Thus the four girls can obtain four pairwise different triangles.",
+      "answer": "Так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference affirms that it is possible and explicitly refers to concrete examples (via a figure). The student only answers \"Так\" (\"Yes\") and supplies none of those examples, so the two answers do not denote the same complete mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.4",
+      "solution": "The given figure is the L-pentomino (rotations permitted). An $8\\times 8$ board has $64$ cells and each copy covers $5$ cells, so at most $\\lfloor 64/5\\rfloor=12$ copies can be placed.\n\nThis number is achievable by the following explicit placement (rows and columns indexed from $1$ to $8$).\n\n- In columns $1$--$5$, for each $k\\in\\{1,3,5,7\\}$ place the two copies\n  \\[\n  \\{(2,k),(3,k),(4,k),(5,k),(5,k+1)\\},\n  \\]\n  \\[\n  \\{(1,k),(1,k+1),(2,k+1),(3,k+1),(4,k+1)\\}.\n  \\]\n  These eight copies are rotations of the given figure and together cover every cell of the $8\\times 5$ rectangle.\n\n- In columns $6$--$8$ place the four copies\n  \\[\n  \\{(8,5),(8,6),(8,7),(8,8),(7,8)\\},\n  \\]\n  \\[\n  \\{(6,5),(6,6),(6,7),(6,8),(7,5)\\},\n  \\]\n  \\[\n  \\{(8,1),(8,2),(8,3),(8,4),(7,4)\\},\n  \\]\n  \\[\n  \\{(6,1),(6,2),(6,3),(6,4),(7,1)\\}.\n  \\]\n  These are likewise rotations of the given figure; they lie entirely inside the $8\\times 3$ rectangle, are pairwise disjoint, and cover $20$ of its cells.\n\nThe twelve copies are pairwise disjoint and lie inside the board, covering $60$ cells. Thus the maximum is exactly $12$.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same numerical result 12. The reference's extra Ukrainian noun is a descriptive label, not a distinct mathematical value, unit, or condition."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.1",
+      "solution": "Нехай у районі \\(k\\) шкіл. Тоді загальна кількість учасників дорівнює \\(3k\\). Нехай номер Андрія дорівнює \\(m\\). Умова рівності кількості учасників перед ним і після нього дає рівняння \\(m-1=3k-m\\), звідки \\(m=(3k+1)/2\\). Оскільки існує учасник із номером 28, маємо \\(3k\\ge 28\\), тобто \\(k\\ge 10\\). Обидва інші учасники ліцею стоять за Андрієм, тому \\(m<19\\), звідки \\(k\\le 12\\). Крім того, \\(3k\\) непарне, отже \\(k\\) непарне. Єдине значення, що задовольняє всі умови, — \\(k=11\\) (тоді \\(m=17\\), і номери 19 та 28 дійсно більші за 17 і не перевищують 33).",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 11, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.2",
+      "solution": "An explicit dissection of the square [0,16] x [0,16] is given by the eight triangles listed in the final_answer. The triangle (0,0)(16,0)(16,16) covers the region where x >= y, while the other seven triangles all have vertices satisfying y >= x and thus lie in the complementary region; a direct computation shows that the sum of the areas of these seven triangles is 128, equal to the area of the region y >= x inside the square. Consequently the eight triangles are non-overlapping and cover the square. Moreover, each is adjacent to exactly three others via a shared boundary segment of positive length. This can be verified by determining, for each side or subsegment thereof, the unique triangle on the opposite side via orientation tests; this yields exactly three neighbors for each triangle. For instance, (4,14)(10,15)(8,12) is adjacent precisely to (0,0)(0,16)(8,12), (0,16)(4,14)(16,16) and (10,15)(16,16)(8,12), and the pattern holds similarly for all others with no extraneous contacts.",
+      "answer": "(0,0)(16,0)(16,16); (0,0)(4,4)(8,12); (4,4)(12,12)(8,12); (12,12)(16,16)(8,12); (0,0)(0,16)(8,12); (0,16)(4,14)(16,16); (4,14)(10,15)(8,12); (10,15)(16,16)(8,12)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that many partitions exist and points to an undescribed figure of one example. The student instead lists specific vertex triples for eight triangles. These do not denote the same concrete partition (nor the same overall claim)."
+      }
+    }
+  ]
+}

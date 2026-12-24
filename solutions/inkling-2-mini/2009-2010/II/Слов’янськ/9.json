@@ -1,0 +1,45 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Нехай x = sqrt(11+6√2) + sqrt(11-6√2). Обидва підкореневі вирази додатні, тому x > 0. Тоді x^2 = (11+6√2)+(11-6√2)+2·sqrt((11+6√2)(11-6√2)) = 22 + 2·sqrt(121-72) = 22 + 2·7 = 36. Отже x = 6.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 6, so they denote the identical mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "Якщо a=1, рівняння стає 0=0, тож усі цілі x є розв’язками. Якщо a\\ne1, ділимо на a-1: x(a-1)=a+4, отже x=1+\\frac{5}{a-1}. Цілість x рівносильна тому, що a-1 ділить 5; тобто a-1\\in\\{-5,-1,1,5\\}, або a\\in\\{-4,0,2,6\\}. Додаючи a=1, отримуємо відповідь.",
+      "answer": "a\\in\\{-4,0,1,2,6\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same solution set of values for a: -4, 0, 1, 2, and 6; only notation differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "x^5+x+1=(x^5-x^2)+(x^2+x+1)=x^2(x^3-1)+(x^2+x+1)=x^2(x-1)(x^2+x+1)+(x^2+x+1)=(x^2+x+1)(x^3-x^2+1). Множники не розкладаються далі над цілими коефіцієнтами: квадратний має дискримінант -3, а кубічний не має раціональних коренів (можливі лише ±1; f(1)=1, f(-1)=-1).",
+      "answer": "(x^2+x+1)(x^3-x^2+1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same polynomial expression (x^2+x+1)(x^3-x^2+1); only formatting differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Let AC=BC=s and put x=\\angle ACB/2, so 0<x<90^\\circ. Since the triangle is isosceles, CC_1 is also the altitude and angle bisector from C; hence AB=2s\\sin x and CC_1=s\\cos x. Also \\angle A=90^\\circ-x. The length of the bisector from A is AA_1=\\frac{2\\cdot AC\\cdot AB\\cos(A/2)}{AC+AB} = \\frac{4s\\sin x\\cos(45^\\circ-x/2)}{1+2\\sin x}. The condition AA_1=2CC_1 gives 4\\sin x\\cos(45^\\circ-x/2)=2\\cos x(1+2\\sin x), i.e. \\sqrt2\\sin x[\\cos(x/2)+\\sin(x/2)] = \\cos x(1+2\\sin x). Since [\\cos(x/2)+\\sin(x/2)]^2=1+\\sin x and all terms are positive, this becomes \\sqrt2\\sin x\\sqrt{1+\\sin x}=\\sqrt{1-\\sin^2 x}(1+2\\sin x). Dividing by \\sqrt{1+\\sin x} gives \\sqrt2\\sin x=\\sqrt{1-\\sin x}(1+2\\sin x). Let y=\\sin x (0<y<1). Squaring, 2y^2=(1-y)(1+2y)^2=1+3y-4y^3, so 4y^3+2y^2-3y-1=0. The function P(y)=4y^3+2y^2-3y-1 has P'(y)=12y^2+4y-3; on (0,1) it decreases then increases, with P(0)=-1 and P(1)=2, so there is exactly one root in (0,1). For y=\\cos36^\\circ, using 4\\cos^236^\\circ-2\\cos36^\\circ-1=0, we get P(y)=c(4c^2+2c-3)-1? More directly: 4c^3+2c^2-3c-1=c(4c^2)+2c^2-3c-1=c(2c+1)+2c^2-3c-1=4c^2-2c-1=0. Thus y=\\cos36^\\circ=\\sin54^\\circ, so x=54^\\circ and \\angle ACB=2x=108^\\circ.",
+      "answer": "108^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same angle measure, 108 degrees; only the notation differs."
+      }
+    }
+  ]
+}

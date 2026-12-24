@@ -1,0 +1,85 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "Позначимо $a=x-y$, $b=y-z$, $c=z-x$. Оскільки дроби в умові визначені, $a,b,c\\neq 0$; крім того, $a+b+c=0$. Тоді $\\frac{1}{ab}+\\frac{1}{bc}+\\frac{1}{ca}=\\frac{a+b+c}{abc}=0$. Піднесемо задану рівність до квадрата: $\\frac{9}{4}=\\left(\\frac1a+\\frac1b+\\frac1c\\right)^2=\\frac1{a^2}+\\frac1{b^2}+\\frac1{c^2}+2\\left(\\frac1{ab}+\\frac1{bc}+\\frac1{ca}\\right)=\\frac1{a^2}+\\frac1{b^2}+\\frac1{c^2}$. Отже, шуканий вираз може дорівнювати лише $\\frac94$. Це значення справді досягається: для $x=2$, $y=1$, $z=0$ маємо $x-y=1$, $y-z=1$, $z-x=-2$, тому $1+1-\\frac12=\\frac32$ (умова виконується) і $1+1+\\frac14=\\frac94$. Таким чином, єдине можливе значення виразу — $\\frac94$.",
+      "answer": "$\\frac{9}{4}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical fraction \\frac{9}{4}, so they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "Нехай $A$ — множина п’ятицифрових чисел, цифри яких строго зростають зліва направо, а $B$ — множина п’ятицифрових чисел, у яких кожна цифра не перевищує $5$ і цифри йдуть у неспадному порядку. Перша цифра п’ятицифрового числа не дорівнює $0$, а наступні цифри в обох випадках не менші за першу, тому всі цифри розглядуваних чисел не менші за $1$.\n\nПобудуємо взаємно однозначну відповідність між $B$ та $A$.\n\n1) Нехай число з $B$ має цифри $1\\le a_1\\le a_2\\le a_3\\le a_4\\le a_5\\le 5$. Поставимо йому у відповідність число з цифрами $b_i=a_i+(i-1)$, тобто $a_1,\\ a_2+1,\\ a_3+2,\\ a_4+3,\\ a_5+4$. Тоді $b_{i+1}-b_i=(a_{i+1}-a_i)+1\\ge 1$, $b_1=a_1\\ge 1$ і $b_5=a_5+4\\le 9$. Отже, $1\\le b_1<b_2<b_3<b_4<b_5\\le 9$, тобто всі $b_i$ справді є цифрами, і отримане число належить $A$. Наприклад, $11145\\mapsto 12379$.\n\n2) Навпаки, нехай число з $A$ має цифри $1\\le b_1<b_2<b_3<b_4<b_5\\le 9$. Покладемо $a_i=b_i-(i-1)$. Тоді $a_{i+1}-a_i=(b_{i+1}-b_i)-1\\ge 0$, $a_1=b_1\\ge 1$ і $a_5=b_5-4\\le 5$. Отже, $1\\le a_1\\le a_2\\le a_3\\le a_4\\le a_5\\le 5$, і отримане число належить $B$.\n\nЦі два перетворення взаємно обернені, тому $|A|=|B|$.\n\nЗнайдемо цю кількість. Число з $A$ однозначно задається вибором $5$ різних цифр із $1,2,\\dots,9$, бо записати їх у порядку зростання можна лише одним способом. Тому $|A|=|B|=\\binom{9}{5}=126$.\n\nОтже, чисел обох видів порівну.",
+      "answer": "Порівну (по $126$ чисел кожного виду)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the numbers are equal in quantity; the student's answer 'Порівну' states the same, that there are equally many of each kind. The added count of 126 of each kind is extra detail that does not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "Let $\\varphi=\\angle AMC$. The angle between lines $AM$ and $BC$ is $\\varphi$ or $180^\\circ-\\varphi$, so the distance from $B$ to line $AM$ is $BH=BM\\sin\\varphi$. Since $BH=CM$ and $BM=AC$, this gives $\\sin\\varphi=\\frac{CM}{AC}$. (1)\n\nThe law of sines in triangle $AMC$ gives $\\frac{AC}{\\sin\\varphi}=\\frac{CM}{\\sin 30^\\circ}=2\\,CM$, so $\\sin\\varphi=\\frac{AC}{2\\,CM}$. (2)\n\nMultiplying (1) and (2), we get $\\sin^2\\varphi=\\frac12$. Hence $\\sin\\varphi=\\frac{\\sqrt2}{2}$, and $\\varphi=45^\\circ$ or $\\varphi=135^\\circ$.\n\nSince $M$ lies on side $BC$, $\\angle ACB=\\angle ACM=180^\\circ-30^\\circ-\\varphi$. This equals $105^\\circ$ when $\\varphi=45^\\circ$ and $15^\\circ$ when $\\varphi=135^\\circ$.\n\nBoth values occur. Take a triangle $AMC$ with $\\angle MAC=30^\\circ$ and $\\angle AMC=\\varphi$, where $\\varphi$ is $45^\\circ$ or $135^\\circ$. By the law of sines, $AC=\\sqrt2\\,CM$. Extend $CM$ beyond $M$ to a point $B$ with $MB=AC$. Then $M$ lies on side $BC$, $BM=AC$, and $BH=BM\\sin\\varphi=\\sqrt2\\,CM\\cdot\\frac{\\sqrt2}{2}=CM$, so all the conditions hold.\n\nFor $\\varphi=45^\\circ$ the point $H$ lies on the extension of $AM$ beyond $M$. For $\\varphi=135^\\circ$ we have $MH=BM\\cos45^\\circ=CM$ and $MA=2\\sin15^\\circ\\cdot CM<CM$, so $H$ lies on the extension beyond $A$. Both positions are allowed, because the perpendicular is drawn to the line $AM$, not to the segment.",
+      "answer": "$15^\\circ$ or $105^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two values, 15° or 105°; the only difference is the Ukrainian word 'або' versus the English 'or'."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "**1. Випадок $m=0$.** Число $3^n+1$ парне, а $5^k$ непарне, тому розв’язків немає. Далі $m\\ge 1$.\n\n**2. Випадок $n=0$.** Маємо $1+4^m=5^k$. За модулем 3: $2\\equiv(-1)^k$, отже $k$ непарне. Оскільки $5^2\\equiv 1\\pmod 8$, то $5^k\\equiv 5\\pmod 8$, тобто $4^m=5^k-1\\equiv 4\\pmod 8$. При $m\\ge 2$ число $4^m$ ділиться на 8, тому $m=1$, звідки $5^k=5$ і $k=1$. Отримали розв’язок $(0,1,1)$.\n\n**3. Випадок $n\\ge 1$, $m\\ge 1$.** За модулем 3: $1\\equiv(-1)^k$, отже $k$ парне, $k=2l$. При цьому $l\\ge 1$, бо ліва частина рівняння більша за 1. Тоді\n$$3^n=5^{2l}-2^{2m}=(5^l-2^m)(5^l+2^m).$$\nДругий множник і добуток додатні, тому обидва множники додатні. Вони непарні, а їхній спільний дільник ділить суму $2\\cdot 5^l$ і різницю $2\\cdot 2^m$, тобто ділить 2. Отже, множники взаємно прості. Їхній добуток є степенем трійки, тому кожен із них є степенем трійки, і через взаємну простоту менший дорівнює 1:\n$$5^l-2^m=1,\\qquad 5^l+2^m=3^n.$$\nЗ першої рівності за модулем 3: $(-1)^l-(-1)^m\\equiv 1\\pmod 3$. Ліва частина може дорівнювати лише $-2$, $0$ або $2$, тому вона дорівнює $-2$, і $l$ непарне. Тоді $5^l\\equiv 5\\pmod 8$, отже $2^m=5^l-1\\equiv 4\\pmod 8$, звідки $m=2$. Далі $5^l=5$, тобто $l=1$ і $k=2$. З другої рівності $3^n=5+4=9$, тобто $n=2$. Отримали розв’язок $(2,2,2)$.\n\n**Перевірка.** $3^0+4^1=5=5^1$ і $3^2+4^2=25=5^2$. Отже, рівняння має рівно два розв’язки: $(0,1,1)$ та $(2,2,2)$.",
+      "answer": "$(n,m,k)\\in\\{(0,1,1),\\ (2,2,2)\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set of ordered triples, (0,1,1) and (2,2,2); only the listing order and set notation differ."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "The statement as written does not determine the digit. For $n=2$ the number is $2+2008\\cdot 4=8034$, and for $n=6$ it is $6+2008\\cdot 36=72294$. Both end in 4, but their tens digits are 3 and 9. More generally, for $n=10k+2$ we have $n+2008n^2\\equiv n+8n^2\\equiv 30k+34\\pmod{100}$. So the last digit is always 4, and the tens digit is the last digit of $3(k+1)$. Since $\\gcd(3,10)=1$, this takes every value from 0 to 9 as $k=0,1,\\dots,9$.\n\nMost likely the exponent was misplaced and the intended number is $n^2+2008n$, for which the answer is unique. Since $2000n\\equiv 0\\pmod{100}$, we have $n^2+2008n\\equiv n^2+8n=(n+4)^2-16\\pmod{100}$. If this number ends in 4, then $(n+4)^2$ ends in 0, so $10\\mid n+4$ and therefore $100\\mid (n+4)^2$. Hence $n^2+2008n\\equiv -16\\equiv 84\\pmod{100}$, so the number ends in 84 and its tens digit is 8. Such $n$ exist: $n=6$ gives $36+12048=12084$.",
+      "answer": "For $n+2008n^2$ as written: not uniquely determined (any digit from 0 to 9 is possible). For the likely intended $n^2+2008n$: $8$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the single value 8. The student's answer is conditional: it states that for the problem as written the result is not uniquely determined (any digit 0 to 9), and gives 8 only for a guessed alternative version of the problem. This hedged response does not commit to 8 as the answer to the stated problem, so it is not equivalent to the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "Part 1 (2008 stones each): impossible.\nInitially every pile size is divisible by 7: $42=7\\cdot 6$, $70=7\\cdot 10$, $105=7\\cdot 15$, $462=7\\cdot 66$, $2009=7\\cdot 287$. Every operation preserves this property:\n- If $7\\mid a$ and $7\\mid b$, then $7\\mid a+b$ and $7\\mid |a-b|$, so the first two operations preserve it.\n- Suppose $k$ piles with total $nk$ are replaced by $k$ piles of $n$ stones. The total is a sum of multiples of 7, so $7\\mid nk$. There are always exactly five piles, so $1\\le k\\le 5$ and $\\gcd(k,7)=1$. Hence $7\\mid n$.\nSo at every moment all pile sizes are divisible by 7. But $2008=7\\cdot 286+6$ is not divisible by 7, so five piles of 2008 stones cannot be obtained.\n\nPart 2 (2009 stones each): possible.\nLeave the pile of 2009 untouched. Apply the operation $(a,b)\\to(a,a+b)$ repeatedly, with $b$ being the pile that initially has 462 stones:\n- with $a=42$, once: $462\\to 504$;\n- with $a=70$, once: $504\\to 574$;\n- with $a=105$, 69 times: $574\\to 574+69\\cdot 105=574+7245=7819$.\nThe piles are now $42,\\ 70,\\ 105,\\ 7819,\\ 2009$. The first four contain $42+70+105+7819=8036=4\\cdot 2009$ stones in total. Apply the third operation to these four piles with $k=4$, $n=2009$: they become four piles of 2009 stones each. Together with the untouched pile this gives five piles of 2009 stones, after $1+1+69+1=72$ operations.",
+      "answer": "1) No; 2) Yes",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says part 1 is 'не можна' (not possible) and part 2 is 'можна' (possible). The student's 'No' and 'Yes' convey the same results for the respective parts, differing only in language and wording."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "Since the diagonals intersect, $ABCD$ is convex, so ray $DB$ lies inside $\\angle ADC$. Let $AD=1$.\n\nTriangle $ABD$: $\\angle ADB=90^\\circ$ and $\\angle BAD=60^\\circ$, so $\\angle ABD=30^\\circ$, $AB=2$ and $BD=\\sqrt3$.\n\nTriangle $BCD$: $\\angle BDC=135^\\circ-90^\\circ=45^\\circ$ and $\\angle BCD=60^\\circ$, so $\\angle DBC=75^\\circ$. By the law of sines, $$\\frac{BC}{\\sin45^\\circ}=\\frac{DC}{\\sin75^\\circ}=\\frac{BD}{\\sin60^\\circ}=2,$$ hence $BC=\\sqrt2$ and $DC=2\\sin75^\\circ$.\n\nRatio: $\\angle ABC=30^\\circ+75^\\circ=105^\\circ$. Triangles $ACD$ and $ABC$ share the base $AC$, so the ratio of their areas equals the ratio of the distances from $D$ and $B$ to line $AC$, which is $DO:OB$. Therefore $$\\frac{DO}{OB}=\\frac{S_{ACD}}{S_{ABC}}=\\frac{\\frac12\\cdot AD\\cdot DC\\cdot\\sin135^\\circ}{\\frac12\\cdot AB\\cdot BC\\cdot\\sin105^\\circ}=\\frac{1\\cdot 2\\sin75^\\circ\\cdot\\frac{\\sqrt2}{2}}{2\\cdot\\sqrt2\\cdot\\sin75^\\circ}=\\frac12,$$ where $\\sin105^\\circ=\\sin75^\\circ$ was used.\n\nThus $DO:OB=1:2$.",
+      "answer": "$1:2$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ratio 1:2 denotes the value 1/2, which equals the reference answer; the difference is only in notation."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "Позначимо червону клітинку через 1, а синю — через 0.\n\nОцінка. Стовпчик із 4 клітинок можна пофарбувати $2^4=16$ способами. Кожен квадратик містить 4 стовпчики, і всі стовпчики всіх квадратиків мають бути різними. Тому квадратиків не більше ніж $16:4=4$.\n\nПриклад для 4 квадратиків:\n$$A=\\begin{pmatrix}0&0&0&0\\\\0&0&1&1\\\\0&1&0&1\\\\0&1&1&0\\end{pmatrix},\\quad B=\\begin{pmatrix}1&1&1&1\\\\1&1&0&0\\\\1&0&1&0\\\\1&0&0&1\\end{pmatrix},\\quad C=\\begin{pmatrix}1&0&0&0\\\\0&1&0&0\\\\0&0&1&0\\\\0&0&0&1\\end{pmatrix},\\quad D=\\begin{pmatrix}0&1&1&1\\\\1&0&1&1\\\\1&1&0&1\\\\1&1&1&0\\end{pmatrix}.$$\n\nПеревірка рядків. Рядки $A$ і $B$: 0000, 0011, 0101, 0110, 1111, 1100, 1010, 1001. Це 8 різних наборів, у кожному з яких парна кількість одиниць. Рядки $C$ і $D$: 1000, 0100, 0010, 0001, 0111, 1011, 1101, 1110. Це 8 різних наборів, у кожному з яких непарна кількість одиниць. Отже, усі 16 рядків попарно різні.\n\nПеревірка стовпчиків. Кожна з таблиць симетрична відносно головної діагоналі, тому її $j$-й стовпчик (згори вниз) збігається з її $j$-м рядком (зліва направо). Отже, усі 16 стовпчиків також попарно різні.\n\nТаким чином, найбільша можлива кількість квадратиків дорівнює 4.",
+      "answer": "$4$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 4; the only difference is LaTeX formatting."
+      }
+    }
+  ]
+}

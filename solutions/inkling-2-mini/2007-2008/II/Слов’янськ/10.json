@@ -1,0 +1,35 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "If k=1, the equation becomes 5x+8=0, which has exactly one root x=-8/5. If k\\ne1, it is quadratic and has a unique root exactly when its discriminant is zero: (k+4)^2-4(k-1)(k+7)=0. This gives -3k^2-16k+44=0, i.e. 3k^2+16k-44=0. Hence k=\\frac{-16\\pm28}{6}=2,-\\frac{22}{3}. Both are different from 1, so they are valid. Therefore the required values are k=1,2,-22/3.",
+      "answer": "k\\in\\left\\{-\\frac{22}{3},1,2\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference lists three values {1, 2m, -22/3} while the student gives {-22/3, 1, 2}. The first and third match, but the middle value differs: 2m versus the constant 2. They are equal only if m=1 (or if '2m' is a typo for '2'), which is not given; as written they denote different sets."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "Domain: x^2-x=x(x-1)\\ge0, so x\\le0 or x\\ge1. Let y=\\sqrt{x^2-x}\\ge0. Then the inequality is (y^2-2)y\\ge0, which holds iff y=0 or y\\ge\\sqrt2. If y=0, then x(x-1)=0, giving x=0 and x=1. If y\\ge\\sqrt2, then x^2-x\\ge2, i.e. (x-2)(x+1)\\ge0, so x\\le-1 or x\\ge2; both are compatible with the domain. Combining all cases gives the solution set below.",
+      "answer": "(-\\infty,-1]\\cup\\{0,1\\}\\cup[2,\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference includes every x <= 1 and every x >= 2, so it contains the intervals (-1,0) and (0,1) as well as all points between -1 and 1. Student's set only has x <= -1, the isolated points 0 and 1, and x >= 2; it omits e.g. x = -0.5 and x = 0.5, which are in the reference. The sets differ substantively."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "Assuming x,y,z are real numbers: (x-1)^2+(y-1)^2+(z-1)^2 = x^2+y^2+z^2 - 2(x+y+z) + 3 = 3 - 6 + 3 = 0. A sum of squares is zero only when each term is zero, so x=y=z=1. This triple satisfies both equations.",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same triple (x,y,z) = (1,1,1); formatting differs but meaning is identical."
+      }
+    }
+  ]
+}

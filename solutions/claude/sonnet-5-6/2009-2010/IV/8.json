@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/8.md#1",
+      "solution": "Позначимо $a=n^2-10n+23$, $b=n^2-9n+31$, $c=n^2-12n+46$. Розглянемо парність числа $n$.\n\n**1) $n$ парне.** Тоді $c=n^2-12n+46$ також парне. Водночас $c=(n-6)^2+10\\ge 10>2$. Отже, $c$ є парним числом, більшим за $2$, тобто складеним. Тому парні $n$ не підходять.\n\n**2) $n$ непарне.** Тоді $n^2$ непарне, $10n$ парне, $23$ непарне, тому $a=n^2-10n+23$ парне. Єдине парне просте число дорівнює $2$, отже\n$$n^2-10n+23=2 \\iff n^2-10n+21=0 \\iff n=3 \\ \\text{або}\\ n=7.$$\n\n**Перевірка.**\n\nПри $n=3$: $a=2,\\; b=13,\\; c=19$. Усі три числа прості.\n\nПри $n=7$: $a=2,\\; b=17,\\; c=11$. Усі три числа прості.\n\nОтже, умову задовольняють лише $n=3$ та $n=7$.",
+      "answer": "$n=3$; $n=7$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same solution set, n = 3 and n = 7; only the separator differs (semicolon instead of comma)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#2",
+      "solution": "**Upper bound.** Suppose $n\\ge 7$, and let $a_1,\\dots,a_7$ be the first seven numbers. Arrange them in the following table:\n\n$$\\begin{array}{ccc}a_1&a_2&a_3\\\\a_2&a_3&a_4\\\\a_3&a_4&a_5\\\\a_4&a_5&a_6\\\\a_5&a_6&a_7\\end{array}$$\n\nEach row is a triple of consecutive numbers, so every row sum is positive. Hence the sum of all entries in the table is positive.\n\nThe three columns are $a_1,\\dots,a_5$, then $a_2,\\dots,a_6$, then $a_3,\\dots,a_7$. Each is a block of five consecutive numbers, so every column sum is negative. Hence the sum of all entries in the table is negative.\n\nThis is a contradiction, so $n\\le 6$.\n\n**Example for $n=6$:**\n$$4,\\,-7,\\,4,\\,4,\\,-7,\\,4.$$\n\nEvery three consecutive numbers consist of two $4$'s and one $-7$, so each such sum equals $1>0$.\n\nThere are two blocks of five consecutive numbers:\n$$4-7+4+4-7=-2<0,\\qquad -7+4+4-7+4=-2<0.$$\n\nTherefore the largest possible value is $n=6$.",
+      "answer": "$6$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is n = 6 and the student's answer is 6, which states the same value for the requested quantity."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#4",
+      "solution": "Rewrite the equation as\n$$(n+1)^n-1=2n^k+3n.$$\n\nBy the binomial theorem,\n$$(n+1)^n-1=\\sum_{i=1}^{n}\\binom{n}{i}n^i .$$\nThe term with $i=1$ equals $n\\cdot n=n^2$, and every other term contains $n^i$ with $i\\ge 2$. So the left-hand side is divisible by $n^2$. Hence $n^2\\mid 2n^k+3n$.\n\n**Case $k\\ge 2$.** Here $n^2\\mid 2n^k$, so $n^2\\mid 3n$, that is, $n\\mid 3$. Thus $n=1$ or $n=3$.\n\n- For $n=1$ the left side of the original equation is $2$ and the right side is $6$, so there is no solution.\n- For $n=3$ we get $64=2\\cdot 3^k+10$. Then $3^k=27$, so $k=3$.\n\n**Case $k=1$.** Here $n^2\\mid 5n$, so $n\\mid 5$. Thus $n=1$ or $n=5$.\n\n- For $n=1$ we get $2\\ne 6$.\n- For $n=5$ we get $6^5=7776\\ne 26$.\n\nSo there are no solutions in this case.\n\n**Check:** $(3+1)^3=64$ and $2\\cdot 3^3+3\\cdot 3+1=64$.\n\nTherefore the only solution is $n=3$, $k=3$.",
+      "answer": "$n=3,\\ k=3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that n = 3 and k = 3. The reference writes this as the chained equality n=k=3, while the student lists the two values separately."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#5",
+      "solution": "**Модель.** Периметр трикутника дорівнює $3$. Відлічуватимемо положення бігунів уздовж напряму руху від стартової вершини Третього (за модулем $3$). Третій біжить у напрямі Другого, а Другий у напрямі Першого, тому Третій стартує в точці $0$, Другий у точці $1$, Перший у точці $2$ (тоді Перший справді біжить у напрямі Третього).\n\nЯкщо швидкості дорівнюють $v_1,v_2,v_3$, то в момент $t$ координати бігунів такі:\n$$x_1=2+v_1t,\\quad x_2=1+v_2t,\\quad x_3=v_3t \\pmod 3.$$\nУсі троє перебувають в одній точці тоді й тільки тоді, коли обидві різниці $x_1-x_2$ та $x_2-x_3$ є цілими числами, кратними $3$.\n\n**1.** Нехай $v_1=2008$, $v_2=2009$, $v_3=2010$. У момент $t=1$ маємо:\n$$x_1=2+2008=2010,\\quad x_2=1+2009=2010,\\quad x_3=2010.$$\nЧисло $2010$ ділиться на $3$, тому в цей момент усі три бігуни перебувають у стартовій вершині Третього. Отже, вони обов'язково зустрінуться.\n\n**2.** Наведемо контрприклад: $v_1=4$, $v_2=3$, $v_3=1$ (це різні натуральні числа). Перший і Другий перебувають в одній точці лише тоді, коли\n$$x_1-x_2=t+1=3k,\\quad k\\in\\mathbb N,$$\nтобто $t=3k-1$. Але в такі моменти\n$$x_2-x_3=1+2t=6k-1,$$\nа це число не ділиться на $3$. Отже, щоразу, коли Перший і Другий зустрічаються, Третій перебуває в іншій точці. Тому всі три бігуни ніколи не зустрінуться одночасно.",
+      "answer": "1) Так, обов'язково. 2) Ні, не обов'язково.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the first statement necessarily holds (yes) and the second does not necessarily hold (no). The student's added \"Так\"/\"Ні\" only reinforces the same meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#6",
+      "solution": "Call one digit, or several adjacent digits, a *block*. The block sums of $n$ must include all of $1,2,\\ldots,10$.\n\n**Four digits or fewer are not enough.** With at most 3 digits there are at most 6 blocks, which is too few. Suppose a string of 4 digits $a,b,c,d$ works. It has exactly 10 blocks, so their sums are exactly $1,2,\\ldots,10$, each once. The largest block sum is $a+b+c+d$, hence $a+b+c+d=10$. Now add all 10 block sums: $a$ and $d$ are each counted 4 times, while $b$ and $c$ are each counted 6 times. Therefore\n$$55=4a+6b+6c+4d=4\\cdot 10+2(b+c),$$\nso $b+c=\\tfrac{15}{2}$, which is impossible.\n\n**Five digits.** No digit can be $0$: deleting a zero does not change the set of positive block sums, so we would get a working string of 4 digits. Every five-digit number smaller than $11111$ contains a zero, so we check from $11111$ upwards, skipping numbers with zeros.\n\n- $\\overline{1111c}$: the block sums are $1,2,3,4$ and $c,c+1,c+2,c+3,c+4$. The six numbers $5,\\ldots,10$ cannot all be among these last five values.\n- $\\overline{1112c}$: the block sums are $1,2,3,4,5$ and $c,c+2,c+3,c+4,c+5$. To obtain $6,\\ldots,10$, the last five values would have to be exactly $6,\\ldots,10$. This is impossible, since they are not five consecutive numbers.\n- $11131, 11132, 11133$: the sum of all digits is at most $9$, so $10$ cannot be obtained.\n- $11134$ works: $1=1$, $2=1+1$, $3=3$, $4=4$, $5=1+1+3$, $6=1+1+1+3$, $7=3+4$, $8=1+3+4$, $9=1+1+3+4$, $10=1+1+1+3+4$.\n\nHence the smallest such number is $n=11134$.",
+      "answer": "$11134$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same integer, 11134; the dollar signs are only LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#7",
+      "solution": "Нехай $d=(a,b)$, $a=dx$, $b=dy$, де $(x,y)=1$. Тоді $[a,b]=dxy$, і умова набуває вигляду\n$$d^2x+d^2xy^2=d^2x^2+d^2y^2.$$\nСкоротивши на $d^2$, маємо $x+xy^2=x^2+y^2$, тобто\n$$y^2(x-1)-x(x-1)=0\\iff (x-1)(y^2-x)=0.$$\nОтже, $x=1$ або $x=y^2$.\n\nЯкщо $x=y^2$, то $y$ є спільним дільником чисел $x$ та $y$. Оскільки $(x,y)=1$, то $y=1$, а тому знову $x=1$.\n\nОтже, завжди $x=1$, тобто $a=d$ і $b=ay$, а це означає, що $a\\mid b$. Навпаки, кожна пара з $a\\mid b$ задовольняє умову, бо тоді $(a,b)=a$ та $[a,b]=b$.\n\nОскільки $b=ay$, то\n$$2010^{b}-1=(2010^{a})^{y}-1=(2010^{a}-1)\\left(2010^{a(y-1)}+2010^{a(y-2)}+\\dots+2010^{a}+1\\right).$$\nТому $2010^a-1$ ділить $2010^b-1$, і, отже,\n$$(2010^a-1,\\;2010^b-1)=2010^a-1.$$",
+      "answer": "$2010^{a}-1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both expressions are 2010^a - 1. The only difference is the braces around the exponent in LaTeX, which does not change the meaning."
+      }
+    }
+  ]
+}

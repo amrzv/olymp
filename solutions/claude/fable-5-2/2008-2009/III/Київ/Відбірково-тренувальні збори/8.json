@@ -1,0 +1,135 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.1",
+      "solution": "Since $39=3\\cdot 13$, we check $a^4+1$ modulo 3 and modulo 13.\n\nModulo 3: $a^4\\equiv 0$ or $1$, so $a^4+1\\equiv 1$ or $2 \\pmod 3$; it is never divisible by 3.\n\nModulo 13: $(\\pm1)^4\\equiv(\\pm5)^4\\equiv 1$, $(\\pm2)^4\\equiv(\\pm3)^4\\equiv 3$, $(\\pm4)^4\\equiv(\\pm6)^4\\equiv 9$, and $0^4\\equiv 0$. Hence $a^4\\in\\{0,1,3,9\\}\\pmod{13}$ and $a^4+1\\in\\{1,2,4,10\\}\\pmod{13}$; it is never divisible by 13.\n\nTherefore $\\gcd(a^4+1,39)=1$ for every natural $a$. If $39\\mid (a^4+1)(b^2-1)$, it follows that $39\\mid b^2-1$, which contradicts the requirement that $b^2-1$ is not divisible by 39. Hence no such pairs exist.",
+      "answer": "No solution: such pairs $(a,b)$ do not exist.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that no such pairs exist; the difference is only in language."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.4",
+      "solution": "Upper bound. The sum of two distinct natural numbers is at least 1+2=3, so if it is prime it is odd, i.e. it is the sum of one even and one odd number. If k of the six numbers are even and 6-k are odd, the number of odd pairwise sums is k(6-k) ≤ 9 (maximum at k=3). Hence at most 9 of the 15 sums are prime, and 10 primes («Дехто») is impossible.\n\n9 primes is possible. Take 1, 3, 27, 4, 10, 16. The odd+even sums are 1+4=5, 1+10=11, 1+16=17, 3+4=7, 3+10=13, 3+16=19, 27+4=31, 27+10=37, 27+16=43: nine primes (all different). The other six sums 4, 28, 30, 14, 20, 26 are even and greater than 2, hence composite. So «Хтоде» could be right.\n\n8 primes is possible. Take 1, 3, 27, 4, 10, 14. The odd+even sums are 5, 11, 15, 7, 13, 17, 31, 37, 41: exactly eight primes (15 is composite). The other six sums 4, 28, 30, 14, 18, 24 are even composites. So «Будьде» could be right.\n\nSince all three speak about the same six numbers, at most one of them is right: it can be «Хтоде» or «Будьде», but never «Дехто».",
+      "answer": "«Хтоде» (9 primes) and «Будьде» (8 primes) could each have told the truth (though not both at once); «Дехто» (10 primes) could not.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that «Дехто» is wrong, while «Хтоде» and «Будьде» could each be telling the truth. The student's note that they cannot both be right at once is a clarification and does not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.1",
+      "solution": "Fix a prime p and let x, y, z be the exponents of p in the first, second and third numbers of a student's triple.\n\nStep 1 subtracts min(y,z) from the second and third exponents, so one of them becomes 0.\n\n- If y ≥ z, the exponents become (x, y−z, 0). Step 2 changes nothing for p (the third number is not divisible by p). Step 3 subtracts min(x, y−z) from the first two. The total exponent of p in the final product is x+(y−z)−2·min(x, y−z) = |x−(y−z)|.\n- If y < z, the exponents become (x, 0, z−y). Step 2 subtracts min(x, z−y) from the first and third. Step 3 changes nothing for p. The total exponent is |x−(z−y)|.\n\nIn both cases the exponent of p in the answer is |x−|y−z||, which is symmetric in y and z. Hence swapping the second and third numbers of the initial triple does not change the answer: it is determined solely by which of the three numbers stands first. Therefore there are at most 3 different answers.\n\nExample with 3 different answers, using the numbers 6, 12, 18:\n(6,12,18) → (6,2,3) → (2,2,1) → (1,1,1), product 1;\n(12,18,6) → (12,3,1) → (12,3,1) → (4,1,1), product 4;\n(18,12,6) → (18,2,1) → (18,2,1) → (9,1,1), product 9.\n\nSo the maximum number of different answers is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 3, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.3",
+      "solution": "Нехай u, v — дійсні числа, u + v = 1, і позначимо p = uv.\n\nМаємо тотожність\n(1+u^2)(1+v^2) = 1 + u^2 + v^2 + u^2v^2 = (u+v)^2 + (1-uv)^2 = 1 + (1-p)^2.\n\nОскільки u + v = 1, то p = uv \\le \\left(\\frac{u+v}{2}\\right)^2 = \\frac14 (бо (u-v)^2 \\ge 0). Отже, 1 - p \\ge \\frac34 > 0, звідки (1-p)^2 \\ge \\frac{9}{16}.\n\nТому (1+u^2)(1+v^2) \\ge 1 + \\frac{9}{16} = \\frac{25}{16}.\n\nРівність досягається при u = v = \\frac12: \\left(1+\\frac14\\right)^2 = \\frac{25}{16}.\n\nОтже, найменше значення дорівнює \\frac{25}{16}.",
+      "answer": "\\frac{25}{16}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, \\frac{25}{16}; the only difference is formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.4",
+      "solution": "Number the people 1,2,...,n in alphabetical order of their names (1 is alphabetically first). A non-adjacent pair {A,B} is wonderful iff on at least one of the two arcs between A and B every number is larger than both A and B.\n\nExample with n-3 pairs. Seat the people in the cyclic order 1,2,...,n. Let A<B be non-adjacent. One arc contains A+1,...,B-1; it is non-empty and all its numbers are smaller than B, so it does not qualify. The other arc contains B+1,...,n,1,...,A-1; it qualifies iff it contains no number smaller than A, i.e. iff A=1. Non-adjacency with 1 means B is neither 2 nor n. So the wonderful pairs are exactly {1,B} with 3 <= B <= n-1, which gives n-3 pairs.\n\nLower bound, by induction on n. For n=3 the bound 0 is trivial. Let n>=4 and assume every seating of n-1 people has at least n-4 wonderful pairs. In a seating of n people let P be the person with the alphabetically last name, and let X, Y be P's neighbours. Since n>=4, X and Y are distinct and not adjacent, and the arc between them consisting of P alone contains only a name that comes after those of X and Y. Hence {X,Y} is wonderful.\n\nNow remove P and close the gap. In the new seating of n-1 people X and Y are adjacent, so {X,Y} is not wonderful there. Every pair {A,B} that is wonderful in the new seating is also wonderful in the original one: A and B stay non-adjacent when P is put back, and the arc on which all names came after those of A and B keeps this property even if P is inserted into it, because P's name is last of all. By the induction hypothesis the new seating has at least n-4 wonderful pairs, all different from {X,Y}. Together with {X,Y} the original seating has at least (n-4)+1 = n-3 wonderful pairs.\n\nTherefore the least possible number of wonderful pairs is n-3.",
+      "answer": "$n-3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are n-3; the parentheses are only a formatting difference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.2",
+      "solution": "Let $b_n=a_na_{n+3}$. The condition says $b_n=b_{n+2}$, so $b_n=c_1$ for odd $n$ and $b_n=c_2$ for even $n$.\n\nSince $a_na_{n+3}=b_n$ and $a_{n+3}a_{n+6}=b_{n+3}$, we get $\\dfrac{a_{n+6}}{a_n}=\\dfrac{b_{n+3}}{b_n}$, which equals $c_2/c_1$ for odd $n$ and $c_1/c_2$ for even $n$. Hence $a_{1+6k}=a_1(c_2/c_1)^k$ and $a_{2+6k}=a_2(c_1/c_2)^k$. If $c_1\\ne c_2$, one of these positive-integer subsequences tends to $0$, which is impossible. So $c_1=c_2$ and $a_{n+6}=a_n$ for all $n$. Conversely, every 6-periodic sequence of natural numbers with $a_1a_4=a_2a_5=a_3a_6$ satisfies the condition.\n\nThe sum has $2550$ terms $a_{2k-1}a_{2k}$, and by 6-periodicity they repeat with period 3 in $k$. Since $5100=6\\cdot 850$,\n$$S=a_1a_2+a_3a_4+\\dots+a_{5099}a_{5100}=850\\,(a_1a_2+a_3a_4+a_5a_6).$$\nSo every such sum is divisible by $850$.\n\nTwo examples show the gcd is exactly $850$:\n- $a_n\\equiv 1$ gives $S=850\\cdot 3$.\n- The 6-periodic sequence $2,2,2,1,1,1,\\dots$ has $a_na_{n+3}=2$ for all $n$, so it is admissible, and $S=850\\,(4+2+1)=850\\cdot 7$.\n\nSince $\\gcd(3,7)=1$, the greatest common divisor of all the sums is $850$.",
+      "answer": "850",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 850."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.3",
+      "solution": "Part 1. Write $a_i=2c_i-1$ with $c_i\\in\\{0,1\\}$. Since $\\sum_{i=3}^{2008}2^i=2^{2009}-8$, we get $\\sum_{i=3}^{2008}a_i2^i=2\\sum_{i=3}^{2008}c_i2^i-(2^{2009}-8)$. So the equation is equivalent to $\\sum_{i=3}^{2008}c_i2^i=\\frac{2008+2^{2009}-8}{2}=2^{2008}+1000=2^{2008}+2^9+2^8+2^7+2^6+2^5+2^3$. Hence we may take $c_3=1,\\ c_4=0,\\ c_5=\\dots=c_9=1,\\ c_{10}=\\dots=c_{2007}=0,\\ c_{2008}=1$, i.e. $a_3=1,\\ a_4=-1,\\ a_5=\\dots=a_9=1,\\ a_{10}=\\dots=a_{2007}=-1,\\ a_{2008}=1$. Check: $2^{2008}-(2^{10}+\\dots+2^{2007})=2^{2008}-(2^{2008}-2^{10})=1024$ and $8-16+32+64+128+256+512=984$, so the total is $1024+984=2008$. Part 2. Suppose $(a_i)$ and $(a_i')$ are two different admissible sets giving the same sum, and let $k$ be the largest index with $a_k\\neq a_k'$. Subtracting the two equalities gives $\\sum_{i=3}^{k}(a_i-a_i')2^i=0$, where $a_i-a_i'\\in\\{0,\\pm 2\\}$ and $|a_k-a_k'|=2$. Then $2^{k+1}=|a_k-a_k'|\\cdot 2^k=\\left|\\sum_{i=3}^{k-1}(a_i-a_i')2^i\\right|\\le 2\\sum_{i=3}^{k-1}2^i=2^{k+1}-16<2^{k+1}$, a contradiction (for $k=3$ the sum is empty and the contradiction is $16=0$). Hence the numbers $a_3,\\dots,a_{2008}$ are determined uniquely; equivalently, this follows from the uniqueness of the binary expansion of $2^{2008}+1000$.",
+      "answer": "$a_3=1,\\ a_4=-1,\\ a_5=a_6=a_7=a_8=a_9=1,\\ a_{10}=a_{11}=\\ldots=a_{2007}=-1,\\ a_{2008}=1$; this set is the only one possible.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's grouping is identical to the reference: indices 3, 5–9 and 2008 equal 1, and indices 4, 10–2007 form the second group. The reference literally writes the second group as 1, but splitting the indices into two groups only makes sense if that group is -1, so this is almost certainly a dropped minus sign. On that reading the student's answer matches; taken literally, the reference would differ."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.2",
+      "solution": "Since $m^3+m^2$ is an integer, $2^n$ must be an integer, so $n\\ge 0$. Work modulo 7: for $m\\equiv 0,1,2,3,4,5,6 \\pmod 7$ the value $m^2(m+1)$ is $\\equiv 0,2,5,1,3,3,0 \\pmod 7$, so it lies in $\\{0,1,2,3,5\\}$. On the other hand $2^n\\equiv 1,2,4 \\pmod 7$ for $n\\equiv 0,1,2 \\pmod 3$, so $2^n+16\\equiv 3,4,6 \\pmod 7$ respectively. Only the residue 3 is attainable, hence $n\\equiv 0 \\pmod 3$, i.e. $n=3t$ and $2^n=a^3$ with $a=2^t$. Thus $a^3=m^3+m^2-16$. Since $m^2(m+1)=2^n+16\\ge 17$, we have $m+1>0$, and $m=0,1,2$ give $0,2,12<17$, so $m\\ge 3$. If $m\\ge 5$, then $m^2>16$ gives $m^3<m^3+m^2-16$, and $(m+1)^3-(m^3+m^2-16)=2m^2+3m+17>0$, so $m^3<a^3<(m+1)^3$, which is impossible for an integer $a$. Therefore $m\\in\\{3,4\\}$. For $m=3$: $2^n=20$, impossible. For $m=4$: $2^n=64$, so $n=6$. Check: $4^3+4^2=80=2^6+16$. Hence the only pair is $(m,n)=(4,6)$.",
+      "answer": "(m,n)=(4,6)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state m = 4 and n = 6; the student's ordered pair notation is equivalent to the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.3",
+      "solution": "Lower bound. The sum of all ten numbers is 1+4+...+28 = 145. Remove the number 1 from the circle. The remaining nine numbers form an arc that splits into three triples of consecutive numbers on the circle; each triple is one of the ten sums considered (the middle number together with its two neighbours). These three sums add up to 145 - 1 = 144, so at least one of them is at least 144/3 = 48. Hence S >= 48 for every arrangement.\n\nExample. Write the numbers around the circle in the order 1, 28, 16, 4, 25, 13, 10, 7, 22, 19 (and back to 1). The ten sums of three consecutive numbers are: 1+28+16=45, 28+16+4=48, 16+4+25=45, 4+25+13=42, 25+13+10=48, 13+10+7=30, 10+7+22=39, 7+22+19=48, 22+19+1=42, 19+1+28=48. The largest is 48, so S = 48 is attained.\n\nTherefore the minimum possible value of S is 48.",
+      "answer": "48",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 48."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.4",
+      "solution": "Counterexample: P(x) = x^2 + x + 4.\n\n1) Values. For every integer x the number x^2 + x = x(x+1) is a product of two consecutive integers, so it is even and non-negative. Hence P(x) = x(x+1) + 4 is an even number that is at least 4. Therefore |P(x)| is never 0 or 1 and is never prime (an even number \\ge 4 is composite). So P satisfies the condition.\n\n2) Irreducibility. Suppose P(x) = Q(x)R(x) with Q, R having integer coefficients. Then \\deg Q + \\deg R = 2.\n- If one factor, say Q, is a constant c, then c divides every coefficient of P, in particular the leading coefficient 1, so c = \\pm 1, which is not allowed.\n- If \\deg Q = \\deg R = 1, then P would have a real (rational) root. But the discriminant of P is 1 - 16 = -15 < 0, so P has no real roots. Contradiction.\n\nThus P(x) = x^2 + x + 4 satisfies the condition but cannot be written as a product of two integer polynomials each different from \\pm 1. The answer is: no, not necessarily.",
+      "answer": "Ні, не обов'язково (No, not necessarily).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that it is not necessarily so ('Не обов’язково' = 'not necessarily'); the student's answer conveys the same meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.1",
+      "solution": "The left-hand side is an integer, so any solution $x$ is an integer. Write $x = 30q + r$ with $q\\in\\mathbb{Z}$ and $r\\in\\{0,1,\\dots,29\\}$.\n\nSince $\\frac{30q}{2}=15q$, $\\frac{30q}{3}=10q$, $\\frac{30q}{5}=6q$ are integers,\n$$\\left[\\frac{x}{2}\\right]+\\left[\\frac{x}{3}\\right]+\\left[\\frac{x}{5}\\right] = 31q + f(r),\\qquad f(r)=\\left[\\frac{r}{2}\\right]+\\left[\\frac{r}{3}\\right]+\\left[\\frac{r}{5}\\right].$$\n\nThe equation becomes $31q + f(r) = 30q + r$, i.e. $q = r - f(r)$.\n\nSo for each of the 30 values of $r$ there is exactly one integer $q$, giving exactly one solution $x = 30(r-f(r)) + r = 31r - 30f(r)$. Conversely, every such $x$ satisfies the equation. Different $r$ give different $x$, because they have different residues modulo 30.\n\nHence the equation has exactly 30 real solutions (for example, $r=0$ gives $x=0$, $r=1$ gives $x=31$, $r=29$ gives $x=59$).",
+      "answer": "30",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 30."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.2",
+      "solution": "We prove by induction on $n$ that there is an $n$-digit number $A_n$, all of whose digits are odd, with $5^n \\mid A_n$.\n\nBase: $n=1$, take $A_1=5$.\n\nStep: let $A_n=5^n a$ be an $n$-digit number with only odd digits. For $d\\in\\{1,3,5,7,9\\}$ consider the $(n+1)$-digit number\n$$d\\cdot 10^n + A_n = 5^n\\,(d\\cdot 2^n + a).$$\nThe digits $1,3,5,7,9$ give all five residues modulo $5$ (namely $1,3,0,2,4$), and $\\gcd(2^n,5)=1$, so the five numbers $d\\cdot 2^n + a$ are pairwise incongruent modulo $5$ and thus cover all residues modulo $5$. Hence for exactly one odd digit $d$ we have $5 \\mid d\\cdot 2^n + a$. For this $d$, the number $A_{n+1}=d\\cdot 10^n + A_n$ is divisible by $5^{n+1}$, has $n+1$ digits, and all its digits are odd (the new leading digit $d$ is odd, the rest are the digits of $A_n$).\n\nTaking $n=2009$ gives a 2009-digit number consisting only of odd digits and divisible by $5^{2009}$. So such a number exists.",
+      "answer": "Так, існує (Yes, such a number exists).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that yes, such an object exists; the student's answer is the same affirmative with an English translation added."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.4",
+      "solution": "The points on $BD$ lie in the order $B, K, L, D$, and $AKLE$ is a convex cyclic quadrilateral. $C$ lies on the extension of $AK$ beyond $K$, so by the power of the point $C$ with respect to $\\Gamma$: $CO^2 = CK\\cdot CA$.\n\n1) Since $AKLE$ is cyclic, the exterior angle at $K$ equals the opposite interior angle: $\\angle CKL = 180^\\circ - \\angle AKL = \\angle AEL = \\angle AEC$.\n\n2) In the circumcircle of the pentagon, $\\angle AEC = \\tfrac12(\\overset{\\frown}{AB}+\\overset{\\frown}{BC})$ (inscribed angle), while $\\angle CKL=\\angle CKD = \\tfrac12(\\overset{\\frown}{AB}+\\overset{\\frown}{CD})$ (angle between the intersecting chords $AC$ and $BD$). Hence $\\overset{\\frown}{BC}=\\overset{\\frown}{CD}$.\n\n3) Therefore the inscribed angles on these equal arcs are equal: $\\angle CBK=\\angle CBD=\\angle CAB$. Triangles $CBK$ and $CAB$ share the angle at $C$, so they are similar, and $\\dfrac{CB}{CA}=\\dfrac{CK}{CB}$, i.e. $CK\\cdot CA = CB^2 = 49$.\n\nThus $CO^2 = CK\\cdot CA = 49$, so $CO = 7$.",
+      "answer": "7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 7."
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.1",
+      "solution": "The expressions are undefined for x=0 or y=0, so the domain excludes the coordinate axes. Note that x/|x|=sgn(x) and |y|/y=sgn(y). Thus the equation is equivalent to sgn(x)+sgn(y)=2y with x\\neq0 and y\\neq0. The left-hand side takes only the values 2, 0 or -2. The value 0 forces y=0, which is excluded, so there are no solutions when sgn(x) and sgn(y) have opposite signs. The value 2 forces y=1 (which is positive) and requires both signs positive, hence the open half-line x>0, y=1. The value -2 forces y=-1 (which is negative) and requires both signs negative, hence the open half-line x<0, y=-1. Direct substitution confirms that every point of these two half-lines satisfies the original equation and that no other points do.",
+      "answer": "half-lines y=1 (x>0) and y=-1 (x<0)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same sets of points: the open half-line/ray y=1 for x>0 and the open half-line/ray y=-1 for x<0 (endpoints excluded). Language, order, and terminology differences (промені vs half-lines) do not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.2",
+      "solution": "The color of each cell is determined by its layer index, equivalently the value $r=\\min(d_t,d_b,d_l,d_r)$ where the four quantities are the distances to the four sides of the $11\\times 2010$ rectangle. Layer $r+1$ is yellow when $r$ is even and blue when $r$ is odd. The cells satisfying $r\\ge k$ form a rectangle of size $(11-2k)\\times(2010-2k)$ (for $0\\le k\\le 5$). Subtracting successive sizes therefore yields the exact layer cardinalities\n\\[\n\\begin{align*}\nr=0&:4038,\\\\\nr=1&:4030,\\\\\nr=2&:4022,\\\\\nr=3&:4014,\\\\\nr=4&:4006,\\\\\nr=5&:2000.\n\\end{align*}\n\\]\nSumming the even-$r$ layers and the odd-$r$ layers separately produces $12066$ yellow cells and $10044$ blue cells. (The two quantities add to the total number of cells $11\\times 2010=22110$, confirming the count.)",
+      "answer": "12066 yellow, 10044 blue",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The numbers and color meanings agree: жовтих = yellow (12066) and блакитних = blue (10044). Language and word order do not affect equivalence."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.3",
+      "solution": "The domain is \\([0,1]\\). For \\(0 \\leq b \\leq 1\\) and \\(r > 1\\), \\(b^r \\leq b\\), since \\(b^r - b = b(b^{r-1} - 1) \\leq 0\\), with equality iff \\(b=0\\) or \\(b=1\\). Applying this to \\(b = x\\), \\(r = 2009/2\\) and to \\(b = 1 - x\\), \\(r = 1005\\), we obtain \\(y \\leq 1\\), with equality if and only if \\(x = 0\\) or \\(x = 1\\). Moreover, \\(y \\geq 0\\), and \\(y\\) cannot be \\(0\\), as that would require \\(x = 0\\) and \\(1 - x = 0\\) simultaneously. Hence if \\(y\\) is an integer then \\(y = 1\\), so \\(x = 0\\) or \\(x = 1\\). These values give \\(y = 1\\), which is an integer, while for other \\(x\\) in the domain \\(y\\) is not an integer.",
+      "answer": "\\{0,1\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same solution set: the values x=0 and x=1. The reference states these values in prose, while the student presents them as the set {0,1}; the mathematical meaning is identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.6",
+      "solution": "Нехай \\(BC=a\\). Тоді \\(BD=OD=a/3\\), отже точка \\(D\\) має координати \\((a/3,0)\\) при розміщенні \\(B\\) у початку координат і \\(C\\) у точці \\((a,0)\\). Центр \\(O\\) лежить на серединному перпендикулярі до \\(BC\\), тому \\(O=(a/2,k)\\). Умова \\(OD=a/3\\) дає\n\\[\nk^{2}+\\Bigl(\\frac{a}{6}\\Bigr)^{2}=\\Bigl(\\frac{a}{3}\\Bigr)^{2}\\implies k=\\frac{a}{2\\sqrt{3}}\n\\]\n(додатний знак обирається, оскільки трикутник гострокутний і лежить над \\(BC\\)). Звідси радіус описаного кола дорівнює \\(R=a/\\sqrt{3}\\). Точка \\(A\\) є точкою перетину прямої \\(DO\\) з колом радіуса \\(R\\) з центром \\(O\\), що лежить по інший бік від \\(D\\) відносно \\(O\\). Її координати:\n\\[\nA=\\Bigl(\\frac{a(3+\\sqrt{3})}{6},\\frac{a(3+\\sqrt{3})}{6}\\Bigr).\n\\]\nОбчислення скалярних добутків векторів дає\n\\[\n\\cos\\angle BAC=\\frac12,\\qquad\\cos\\angle ABC=\\frac{\\sqrt{2}}{2},\n\\]\nтому \\(\\angle BAC=60^{\\circ}\\) і \\(\\angle ABC=45^{\\circ}\\). Отже \\(\\angle ACB=75^{\\circ}\\). Усі кути гострі, тож \\(O\\) лежить усередині трикутника, і побудова задовольняє всі умови задачі. Оскільки положення точок \\(B\\), \\(C\\), \\(D\\) і \\(O\\) однозначно визначаються даними довжинами, а точка \\(A\\) однозначно відновлюється за ними, інших розв’язків немає.",
+      "answer": "\\angle A=60^{\\circ},\\ \\angle B=45^{\\circ},\\ \\angle C=75^{\\circ}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both assign the same angles: 60° at A, 45° at B, and 75° at C. The reference's ∠BAC, ∠ABC, and ∠ACB are exactly the angles at A, B, and C."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.7",
+      "solution": "Let m=n-2010. Then m is a positive integer and the condition is equivalent to gcd(m,2010+k)=1 for all k=1,2,...,m. If m=1, this holds, so n=2011 works. If m>1, let p be a prime divisor of m. Then p<=m, so the integers k=1 to m include a complete set of residues modulo p. Hence there exists k in this range such that p divides 2010+k, and therefore gcd(m,2010+k)>=p>1, a contradiction. Thus the only such number is 2011.",
+      "answer": "2011",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 2011 and therefore denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.1",
+      "solution": "Let the numbers be n, n+1, ..., n+15 with n a natural number. Their sum is S = 16n + 120 and their product is P. These 16 numbers include every residue class modulo 16 exactly once, so P is divisible by 16. On the other hand S ≡ 8 (mod 16). Consequently P and S lie in distinct residue classes modulo 16 and therefore also modulo 10000, so their last four digits can never coincide.\n\nIn the opposite direction, any 16 consecutive integers contain at least three multiples of 5 and satisfy v_2(P) ≥ 15. Hence 1000 always divides P, i.e., the last three digits of P are invariably 000. The last three digits of S are likewise 000 precisely when S ≡ 0 (mod 1000). The congruence 16n + 120 ≡ 0 (mod 1000) is equivalent to n ≡ 55 (mod 125). For every such n (for instance n = 55, where S = 1000) both results therefore end with the digits 000. Thus the last three digits can coincide, while the last four digits cannot.",
+      "answer": "1. так; 2. ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm the first part and deny the second. The student's shorter 'так'/'ні' conveys the same yes/no meaning as the reference's 'так, могло'/'ні, не могло'."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.2",
+      "solution": "1. Yes. Starting from 256, extract the square root to obtain 16. Then apply the map n↦3n+13 to obtain 61 and again to obtain 196. Since 196=14^{2}, extract the square root to obtain 14. Finally apply the map once more to obtain 3·14+13=55.\n\n2. No. Observe that 55≡3 (mod 4). The map n↦3n+13 sends residue 3 to residue 2 and residue 2 to residue 3 (mod 4), so every iterate remains congruent to 2 or 3 (mod 4). No perfect square is congruent to 2 or 3 (mod 4), so the square-root operation can never be applied. The only numbers reachable from 55 are therefore the iterates of the map, none of which can equal 256≡0 (mod 4).",
+      "answer": "1. так; 2. ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "\"Можна\"/\"не можна\" and \"так\"/\"ні\" are equivalent Ukrainian affirmations and denials for the same yes/no possibility questions."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.3",
+      "solution": "Consider the isosceles case \\(\\angle A=\\angle C=75^\\circ\\) (the desired angle is independent of the specific acute triangle with \\(\\angle B=30^\\circ\\)). The triangle is symmetric across the angle bisector \\(L\\) of \\(\\angle B\\), which has inclination \\(15^\\circ\\). This symmetry interchanges \\(A\\) with \\(C\\) and \\(O_1\\) with \\(O_2\\), hence interchanges the lines \\(AO_2\\) and \\(CO_1\\). Thus these lines are reflections of one another across \\(L\\).\n\nPlace the triangle in coordinates with \\(B=(0,0)\\), \\(C=(2,0)\\) and \\(A=(\\sqrt{3},1)\\). The line \\(CH\\) is perpendicular to \\(AB\\), so has inclination \\(120^\\circ\\). Moreover \\(\\angle BCH=60^\\circ\\) (if \\(F\\) is the foot of the perpendicular from \\(C\\) to \\(AB\\), then \\(\\triangle BCF\\) has angles \\(30^\\circ\\), \\(90^\\circ\\), \\(60^\\circ\\)). The angle bisector of \\(\\angle BCH\\) therefore has inclination \\(150^\\circ\\). By symmetry \\(\\angle CBH=15^\\circ\\), so its bisector has inclination \\(7.5^\\circ\\). Hence \\(O_2\\) is the intersection of these two bisectors.\n\nLet \\(u=\\tan 7.5^\\circ\\). The resulting slope of \\(AO_2\\) is\n\\[\nm=\\frac{(2-\\sqrt{3})u-1}{2-\\sqrt{3}-3u}.\n\\]\nThe double-angle formula gives \\(\\tan 15^\\circ=2-\\sqrt{3}=\\frac{2u}{1-u^2}\\), which forces \\(m=\\frac{1}{u}=\\tan 82.5^\\circ\\). Thus \\(AO_2\\) has inclination \\(82.5^\\circ\\). Its reflection across \\(L\\) has inclination \\(30^\\circ-82.5^\\circ=-52.5^\\circ\\). The inclinations differ by \\(135^\\circ\\), so the angle between the lines is \\(45^\\circ\\).",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer denotes an angle of 45 degrees, while the student answer is the bare number 45. The missing unit is a substantive distinction, so the results are not equivalent."
+      }
+    }
+  ]
+}

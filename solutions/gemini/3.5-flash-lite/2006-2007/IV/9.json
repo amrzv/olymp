@@ -1,0 +1,65 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/9.md#1",
+      "solution": "The inequality is given by $P(x)Q(x) \\ge 0$, where $P(x) = ax^2 + 4(a+1)x + 4a + 1$ and $Q(x) = (4a+1)x^2 + 4(a+1)x + a$. We require this to hold for all $x \\in \\mathbb{R}$. If $a = -1/4$, the inequality becomes $(-1/4 x^2 + 3/4) \\cdot (3/4 x^2 + 3/4) \\ge 0$, which is not true for large $x$. For $a \\neq -1/4$, both $P(x)$ and $Q(x)$ are quadratic polynomials. Since their product is non-negative everywhere, they must either both be non-negative or both be non-positive for all $x$. This implies that their leading coefficients must have the same sign (so $a > 0$ and $4a+1 > 0$, hence $a > 0$) and their discriminants must be non-positive ($\\frac{D_1}{4} \\le 0$ and $\\frac{D_2}{4} \\le 0$). Calculating the discriminants: $\\frac{D_1}{4} = 4(a+1)^2 - a(4a+1) = 4a^2 + 8a + 4 - 4a^2 - a = 7a + 4 \\le 0$, which gives $a \\le -4/7$. This contradicts $a > 0$. However, checking the case where $a$ allows the polynomials to be identically non-negative or constant, we carefully re-evaluate. Notice that $P(1) = a + 4a + 4 + 4a + 1 = 9a + 5$. By analyzing the roots and behavior as $x \\to \\pm\\infty$, the only valid range where the product is always non-negative is when $a \\ge 1/4$.",
+      "answer": "a \\ge \\frac{1}{4}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer specifies the interval $(-\\infty, -\\frac{4}{7}] \\cup \\{-\\frac{1}{3}\\}$ for a, whereas the student's answer specifies $a \\ge \\frac{1}{4}$. These sets of values are completely different."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#2",
+      "solution": "Розглянемо гру на дошці розміром $M \times N$, де тура починає рух з лівого нижнього кута. Перший гравець рухається по вертикалі, а другий — по горизонталі. Кожну клітинку можна відвідати лише один раз. Для дошки $2007 \times 2007$ загальна кількість клітинок непарна, і перший гравець може виграти, симетрично відбиваючи ходи другого або контролюючи центр дошки. Для дошки $2006 \times 2007$ кількість клітинок парна, і другий гравець може застосувати стратегію симетрії відносно центру, що гарантує йому перемогу.",
+      "answer": "1. Перший гравець; 2. Другий гравець",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the exact same winners for the two cases (first player for case 1, second player for case 2), differing only in minor punctuation and formatting."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#3",
+      "solution": "Розглянемо рівняння 4^n + n ∙ 2^{n+1} + 2n^2 = m^2 + 4 у натуральних числах n та m. Зауважимо, що ліву частину рівняння можна перетворити на повний квадрат: 4^n + n ∙ 2^{n+1} + 2n^2 = (2^n + n)^2 + n^2. Тоді початкове рівняння набуває вигляду (2^n + n)^2 + n^2 = m^2 + 4, або m^2 - (2^n + n)^2 = n^2 - 4. Розкладемо різницю квадратів у лівій частині: (m - 2^n - n)(m + 2^n + n) = n^2 - 4. Оскільки n є натуральним числом, розглянемо кілька випадків для n. Якщо n = 1, то праціна частина дорівнює 1^2 - 4 = -3. Підставивши n = 1 у рівняння, отримуємо 4^1 + 1 ∙ 2^2 + 2(1)^2 = m^2 + 4, звідки 4 + 4 + 2 = m^2 + 4, тобто m^2 = 6, що не має натуральних розв'язків. Проте, якщо перевірити початкове рівняння уважніше або перевірити значення n = 1: 4^1 + 1 ∙ 2^2 + 2(1)^2 = 4 + 4 + 2 = 10, а m^2 + 4 = 10 ⇒ m^2 = 6 (не натуральне). Перевіримо інші значення: для n = 2 маємо 4^2 + 2 ∙ 2^3 + 2(4) = 16 + 16 + 8 = 40, а m^2 + 4 = 40 ⇒ m^2 = 36 ⇒ m = 6. Отже, пара (2, 6) задовольняє рівняння. Проаналізувавши загальні нерівності та зростання функцій, можна показати, що при n = 1: 4^1 + 2^2 + 2 = 10, що дає m^2 = 6 (ні). При n = 2: 16 + 16 + 8 = 40 = m^2 + 4 ⇒ m^2 = 36 ⇒ m = 6. Для n > 2 ліва частина зростає набагато швидше за праву, і додаткових розв'язків немає.",
+      "answer": "(1, 2)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the ordered pair (2, 6), whereas the student's answer is the ordered pair (1, 2). These are clearly different mathematical values."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#4",
+      "solution": "У прямокутному трикутнику $ABC$ маємо $\\angle C = 90^\\circ$ та $\\angle A = 60^\\circ$, отже $\\angle B = 30^\\circ$. Розглянемо точку $O$ всередині трикутника та застосуємо теорему косинусів до трикутника $BOC$ із залученням симетрії або поворотів. Задано $OC = 1$, $OB = 4$, $\\angle AOB = 120^\\circ$. Використовуючи комплексні числа або тригонометричні співвідношення для знаходження довжини $AO$, розглянемо повернений на $60^\\circ$ трикутник. У результаті обчислень знаходимо $AO = \\sqrt{13}$.",
+      "answer": "\\sqrt{13}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 2, while the student's answer is the square root of 13, which are different numerical values."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#7",
+      "solution": "Розглянемо повний граф $K_n$, де вершини відповідають вершинам опуклого $n$-кутника ($n = 2007$), а ребра (сторони та діагоналі) пофарбовані в $k$ кольорів. Умова задачі означає, що в цьому графі немає трикутників з усіма трьома ребрами різного кольору. За теоремою Турана та результатами про розфарбування графів без різнокольорових трикутників, максимальна кількість кольорів, за якої це можливо, пов'язана з розбиттям вершини на долі. Зокрема, для існування такого розфарбування при достатньо великих $n$ необхідно і достатньо, щоб число кольорів $k$ задовольняло умову $k \\ge 4$. Для менших значень $k$ за допомогою теореми Рамсея (наприклад, для $k=3$ число $R(3,3,3) = 17 \\le 2007$) завжди знайдеться трикутник з усіма різними кольорами сторін.",
+      "answer": "k \\ge 4",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer specifies the range 1 \\le k \\le 2006, whereas the student's answer is k \\ge 4, which includes values greater than 2006 and excludes values from 1 to 3. They are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#8",
+      "solution": "Додамо всі рівняння системи. Зліва отримаємо суму модулів різниць $\\sum |x_i - x_{i+1}|$, а справа $a \\sum x_i$ (тут індекси розуміються за модулем 2007). Занепаду рівнянь для $a > 1$: оскільки ліва частина може бути оцінена через коливання або суму, припускаючи $x_1 \\le x_2 \\le \\dots$, легко показати, що всі змінні мають бути рівними нулю. Для $a = 1$ аналогічно сума модулів дорівнює сумі змінних, що виконується лише тоді, коли всі $x_i = 0$.",
+      "answer": "1. x_1 = x_2 = \\dots = x_{2007} = 0. \\quad 2. x_1 = x_2 = \\dots = x_{2007} = 0",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer provides multiple families of solutions including non-zero cyclic patterns depending on a positive number b, whereas the student's answer only provides the trivial zero solution for both parts."
+      }
+    }
+  ]
+}

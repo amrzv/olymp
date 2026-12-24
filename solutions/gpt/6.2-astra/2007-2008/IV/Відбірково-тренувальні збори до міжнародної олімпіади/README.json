@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Let \\(L\\) and \\(D\\) be the numbers of letters and digits. Since the letter subsequence is nondecreasing, every occurrence of a letter after its first equals the preceding letter in that subsequence. The gap between these two letters must contain at least two digits and nothing else. The first two digits in the gap are adjacent, so they are distinct and form a strict increase. Different gaps account for different strict increases in the digit subsequence, of which there are at most nine. Thus \\(L\\le 33+9=42\\).\n\nLikewise, every occurrence of a digit after its first equals the preceding digit in the digit subsequence, and the gap between them contains at least two letters. These gaps have disjoint interiors, so \\(D\\le 10+\\lfloor L/2\\rfloor\\le 31\\). Hence \\(L+D\\le 73\\).\n\nTo attain the bound, denote the letters in order by \\(a_1,\\ldots,a_{33}\\). Concatenate the ten blocks \\(i\\,a_{i+1}a_{i+2}\\,i\\) for \\(i=0,\\ldots,9\\), then append the eleven blocks \\(a_{12}a_{13}\\,9,\\ a_{14}a_{15}\\,9,\\ldots,\\ a_{32}a_{33}\\,9\\). Both subsequences are nondecreasing. Successive occurrences of the same digit are separated by two letters, and each repeated letter occurs across a boundary between two of the initial blocks, separated by two digits. The length is \\(10\\cdot4+11\\cdot3=73\\).",
+      "answer": "73",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the integer 73."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Set \\(g(x)=f(x)-x\\). Substituting \\(x=t-y\\) into the given equation and subtracting \\(t+g(y)\\) gives\n\\[g(t+g(y))=g(t)+y\\qquad(t>y>0).\\]\nThus \\(g\\) is injective: if \\(g(a)=g(b)\\), take \\(t>\\max(a,b)\\) to obtain \\(g(t)+a=g(t)+b\\).\n\nFor \\(a,b>0\\), choose \\(t>a+b\\). Since \\(g(a)=f(a)-a>-a\\), we have \\(t+g(a)>b\\). Applying the identity twice yields\n\\[g(t+g(a)+g(b))=g(t+g(a))+b=g(t)+a+b=g(t+g(a+b)).\\]\nInjectivity gives \\(g(a)+g(b)=g(a+b)\\), so \\(f(x)=x+g(x)\\) is additive as well.\n\nSince \\(f\\) is positive, additivity implies \\(f(v)-f(u)=f(v-u)>0\\) whenever \\(v>u>0\\). Writing \\(c=f(1)>0\\), additivity gives \\(f(q)=cq\\) for every positive rational \\(q\\), and monotonicity extends this to all positive reals. Substitution gives \\(c^2=2c\\), hence \\(c=2\\). Conversely, for \\(f(x)=2x\\), both sides equal \\(2x+4y\\).",
+      "answer": "\\(f(x)=2x\\quad(x>0)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The formulas agree for x > 0, but the reference has no such restriction. For example, it gives f(0) = 0, while the student's answer does not specify f(0)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#8",
+      "solution": "Since \\(f(f(n))\\ge1\\), the hypothesis gives \\(f(m+n)\\ge f(m)\\), so \\(f\\) is nondecreasing. Taking \\(m=1\\) also gives \\(f(r+1)\\ge f(f(r))\\).\n\nSuppose \\(f(s)\\ge s+2\\) for some \\(s\\). Then \\(f(f(s))\\ge f(s)\\ge s+2\\), so \\(f(t+s)\\ge f(t)+s+1\\) for every \\(t\\). In particular, \\(f(r+s+1)>f(r+1)\\ge f(f(r))\\). By monotonicity, this forces \\(f(r)\\le r+s\\) for every \\(r\\). Yet iterating the same increment bound gives \\(f(1+ks)\\ge f(1)+k(s+1)\\ge 1+ks+k\\), a contradiction when \\(k>s\\). Thus \\(f(n)\\le n+1\\) for all \\(n\\), and in particular \\(f(2008)\\le2009\\).\n\nFor each integer \\(0\\le c\\le2008\\), define \\(f_c(n)=1+c\\lfloor n/2008\\rfloor\\). If \\(q=\\lfloor n/2008\\rfloor\\), then \\(f_c(n)\\le1+2008q<2008(q+1)\\), so \\(\\lfloor f_c(n)/2008\\rfloor\\le q\\) and hence \\(f_c(f_c(n))\\le f_c(n)\\). By superadditivity of the floor, \\(f_c(m+n)\\ge f_c(m)+f_c(n)-1\\ge f_c(m)+f_c(f_c(n))-1\\). Thus each \\(f_c\\) satisfies the condition, and \\(f_c(2008)=1+c\\) realizes every value in the stated range.",
+      "answer": "\\(\\{1,2,\\ldots,2009\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the integers from 1 through 2009, inclusive. The braces simply make the set notation explicit."
+      }
+    }
+  ]
+}

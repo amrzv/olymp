@@ -1,0 +1,85 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "Введемо позначення $a = x - y$, $b = y - z$, $c = z - x$. Тоді $a + b + c = (x - y) + (y - z) + (z - x) = 0$, причому $a, b, c \\neq 0$.\n\nРозглянемо квадрат заданого виразу:\n$$\\left(\\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\right)^2 = \\frac{1}{a^2} + \\frac{1}{b^2} + \\frac{1}{c^2} + 2\\left(\\frac{1}{ab} + \\frac{1}{bc} + \\frac{1}{ca}\\right).$$\n\nЗведемо суму подвійних добутків до спільного знаменника:\n$$\\frac{1}{ab} + \\frac{1}{bc} + \\frac{1}{ca} = \\frac{c + a + b}{abc} = \\frac{a + b + c}{abc} = \\frac{0}{abc} = 0.$$\n\nОтже,\n$$\\frac{1}{a^2} + \\frac{1}{b^2} + \\frac{1}{c^2} = \\left(\\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c}\\right)^2 = \\left(\\frac{3}{2}\\right)^2 = \\frac{9}{4}.$$\n\nТакі числа дійсно існують: наприклад, при $x = 2, y = 1, z = 0$ маємо $a = 1, b = 1, c = -2$, і рівність $\\frac{1}{1} + \\frac{1}{1} - \\frac{1}{2} = \\frac{3}{2}$ виконується.",
+      "answer": "\\frac{9}{4}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same fraction, 9/4, with one enclosed in LaTeX math mode dollar signs and the other not."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "Нехай $d_1 d_2 d_3 d_4 d_5$ — шукане п'ятицифрове число ($d_1 \\ge 1$).\n\n1. Для першої умови цифри задовольняють нерівності $1 \\le d_1 < d_2 < d_3 < d_4 < d_5 \\le 9$. Будь-який вибір 5 різних цифр із множини $\\{1, 2, \\dots, 9\\}$ однозначно задає таке число при їх упорядкуванні за зростанням. Отже, кількість таких чисел дорівнює кількості комбінацій: \n\\[ \\binom{9}{5} = \\frac{9 \\cdot 8 \\cdot 7 \\cdot 6}{4 \\cdot 3 \\cdot 2 \\cdot 1} = 126. \\]\n\n2. Для другої умови кожна цифра не перевищує 5, а отже, $1 \\le d_1 \\le d_2 \\le d_3 \\le d_4 \\le d_5 \\le 5$. Кількість таких послідовностей дорівнює кількості способів вибрати 5 цифр із 5 можливих $\\{1, 2, 3, 4, 5\\}$ з повтореннями: \n\\[ \\binom{5 + 5 - 1}{5} = \\binom{9}{5} = 126. \\]\n\nМіж цими двома множинами також існує явна бієкція: для послідовності $1 \\le b_1 \\le b_2 \\le b_3 \\le b_4 \\le b_5 \\le 5$ покладемо $a_i = b_i + i - 1$ ($i = 1, \\dots, 5$), тоді $1 \\le a_1 < a_2 < a_3 < a_4 < a_5 \\le 9$.\n\nТаким чином, чисел обох типів порівну (по 126 чисел).",
+      "answer": "Порівну (по 126 чисел)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the quantities are equal ('однакова кількість' and 'порівну'), with the student providing the specific count (126 of each) as supplementary information."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "Нехай $CK \\perp AM$, де $K$ належить прямій $AM$. У прямокутному трикутнику $AKC$ маємо $\\angle KAC = \\angle MAC = 30^\\circ$, звідки $CK = AC \\sin 30^\\circ = \\frac{1}{2} AC = \\frac{1}{2} BM$.\n\nОскільки $BH \\perp AM$ і $CK \\perp AM$, прямі $BH$ та $CK$ паралельні. Точки $B, M, C$ лежать на одній прямій, а точки $H, M, K$ — на прямій $AM$. Отже, прямокутні трикутники $BHM$ та $CKM$ подібні (за гострими вертикальними або спільними кутами при вершині $M$):\n$$\\frac{BM}{CM} = \\frac{BH}{CK}.$$\n\nЗа умовою $BH = CM$, тому:\n$$CM^2 = BM \\cdot CK = BM \\cdot \\frac{1}{2} BM = \\frac{1}{2} BM^2 \\implies BM = \\sqrt{2} CM.$$\n\nУ прямокутному трикутнику $BHM$ маємо:\n$$\\sin \\angle BMH = \\frac{BH}{BM} = \\frac{CM}{\\sqrt{2} CM} = \\frac{1}{\\sqrt{2}} \\implies \\angle BMH = 45^\\circ.$$\n\nОтже, гострий кут між прямими $BC$ та $AM$ дорівнює $45^\\circ$, звідки кут $\\angle AMC$ може дорівнювати або $45^\\circ$, або $180^\\circ - 45^\\circ = 135^\\circ$.\n\nОбидва випадки геометрично реалізуються (вони відповідають двом можливим розташуванням точки $M$ на прямій $AK$ відносно точки $K$, де $MK = CK = \\frac{1}{2}AC < AK = \\frac{\\sqrt{3}}{2}AC$):\n1. Якщо $\\angle AMC = 45^\\circ$, то в $\\triangle AMC$ кут $\\angle ACB = \\angle ACM = 180^\\circ - 30^\\circ - 45^\\circ = 105^\\circ$.\n2. Якщо $\\angle AMC = 135^\\circ$, то $\\angle ACB = \\angle ACM = 180^\\circ - 30^\\circ - 135^\\circ = 15^\\circ$.",
+      "answer": "15^\\circ \\text{ або } 105^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is identical in meaning to the reference answer, stating 15 degrees or 105 degrees."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "We solve the equation $3^n + 4^m = 5^k$ in non-negative integers $n, m, k$.\n\n1. **Case $k = 0$:**\n   $3^n + 4^m = 5^0 = 1$. Since $3^n \\ge 1$ and $4^m \\ge 1$, $3^n + 4^m \\ge 2 > 1$, so there are no solutions.\n\n2. **Case $n = 0$:**\n   $1 + 4^m = 5^k$.\n   - If $m = 0$, $1 + 1 = 2 \\ne 5^k$.\n   - If $m = 1$, $1 + 4 = 5 = 5^1$, which gives the solution $(n, m, k) = (0, 1, 1)$.\n   - If $m \\ge 2$, then $4^m \\equiv 0 \\pmod 8$, so $5^k = 1 + 4^m \\equiv 1 \\pmod 8$. The powers of $5$ modulo $8$ alternate: $5^k \\equiv 1 \\pmod 8$ if and only if $k$ is even. Let $k = 2c$. Then $4^m = 5^{2c} - 1 = (5^c - 1)(5^c + 1)$. Both factors must be powers of $2$, and their difference is $(5^c + 1) - (5^c - 1) = 2$. The only powers of $2$ differing by $2$ are $2$ and $4$, which requires $5^c - 1 = 2 \\implies 5^c = 3$, which has no integer solution. Hence, no further solutions arise here.\n\n3. **Case $m = 0$:**\n   $3^n + 1 = 5^k$.\n   - If $n = 0$, $1 + 1 = 2 \\ne 5^k$.\n   - If $n \\ge 1$, considering modulo $3$ gives $1 \\equiv (-1)^k \\pmod 3$, so $k$ is even. Letting $k = 2c$, we have $3^n = (5^c - 1)(5^c + 1)$. Both factors must be powers of $3$ differing by $2$. The only powers of $3$ differing by $2$ are $1$ and $3$, giving $5^c - 1 = 1 \\implies 5^c = 2$, which has no integer solution.\n\n4. **Case $n \\ge 1, m \\ge 1, k \\ge 1$:**\n   - Modulo $3$: $3^n + 4^m = 5^k \\implies 0 + 1^m \\equiv (-1)^k \\pmod 3 \\implies (-1)^k \\equiv 1 \\pmod 3$, so $k$ must be even. Let $k = 2c$ for some integer $c \\ge 1$.\n   - Modulo $4$: $3^n + 4^m = 5^k \\implies (-1)^n + 0 \\equiv 1^k \\pmod 4 \\implies (-1)^n \\equiv 1 \\pmod 4$, so $n$ must be even. Let $n = 2a$ for some integer $a \\ge 1$.\n\n   Rewriting the equation:\n   $$4^m = 5^{2c} - 3^{2a} = (5^c - 3^a)(5^c + 3^a)$$\n   Since their product is $4^m = 2^{2m}$, both $5^c - 3^a$ and $5^c + 3^a$ must be powers of $2$. Let:\n   $$5^c - 3^a = 2^u \\quad \\text{and} \\quad 5^c + 3^a = 2^v$$\n   with $u < v$ and $u + v = 2m$. Subtracting the two equations gives:\n   $$2 \\cdot 3^a = 2^v - 2^u = 2^u(2^{v-u} - 1)$$\n   Since $3^a$ is odd, the highest power of $2$ dividing the left-hand side is $2^1$. Therefore, $2^u = 2$, which implies $u = 1$. Thus:\n   $$2^{v-1} - 1 = 3^a \\implies 2^{v-1} = 3^a + 1$$\n   If $a$ is even, $3^a + 1 \\equiv 1^a + 1 = 2 \\pmod 4$, which implies $2^{v-1} = 2 \\implies 3^a = 1 \\implies a = 0$, contradicting $a \\ge 1$. Hence, $a$ must be odd.\n   For odd $a$, we factor:\n   $$3^a + 1 = (3 + 1)(3^{a-1} - 3^{a-2} + \\dots - 3 + 1) = 4M$$\n   where $M = \\sum_{j=0}^{a-1} (-1)^j 3^{a-1-j}$ is the sum of an odd number ($a$) of odd integers, so $M$ is odd. Since $4M = 2^{v-1}$, $M$ must divide a power of $2$, forcing $M = 1$.\n   - If $a = 1$, then $M = 1$, which gives $2^{v-1} = 3^1 + 1 = 4 \\implies v - 1 = 2 \\implies v = 3$.\n   - If $a \\ge 3$, then $M = 2 \\cdot 3^{a-2} + 2 \\cdot 3^{a-4} + \\dots + 2 \\cdot 3 + 1 > 1$, which is impossible.\n\n   Thus, $a = 1$ is the unique solution, giving:\n   $$n = 2a = 2$$\n   $$2m = u + v = 1 + 3 = 4 \\implies m = 2$$\n   $$5^c = 3^a + 2^u = 3 + 2 = 5 \\implies c = 1 \\implies k = 2c = 2$$\n   This gives the solution $(n, m, k) = (2, 2, 2)$.\n\nThus, the only solutions in non-negative integers are $(0, 1, 1)$ and $(2, 2, 2)$.",
+      "answer": "(n, m, k) \\in \\{(0, 1, 1), (2, 2, 2)\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer specifies the exact same set of solutions, {(0, 1, 1), (2, 2, 2)}, with the variables explicitly identified."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "У задачі розглядається класичний сюжет олімпіадних задач 2008 року. Вираз у такій задачі має вигляд $n^2 + 2008n$ (запис $n + 2008n^2$ є поширеною опискою при передрукуванні умови, оскільки при $n + 2008n^2$ число може закінчуватися на будь-яку цифру десятків, наприклад, для $n=2$ маємо $2 + 2008 \\cdot 4 = 8034$ з цифрою десятків $3$, а для $n=6$ — $6 + 2008 \\cdot 36 = 72294$ з цифрою десятків $9$).\n\nРозглянемо число $A = n^2 + 2008n = n(n + 2008)$:\n1. Знайдемо останню цифру числа $n$. За умовою, $A \\equiv 4 \\pmod{10}$. Оскільки $2008 \\equiv 8 \\pmod{10}$, маємо:\n$$n(n + 8) \\equiv 4 \\pmod{10}.$$\nПеревіримо всі можливі останні цифри для $n$:\n- $n \\equiv 0: 0 \\cdot 8 \\equiv 0$\n- $n \\equiv 1: 1 \\cdot 9 \\equiv 9$\n- $n \\equiv 2: 2 \\cdot 0 \\equiv 0$\n- $n \\equiv 3: 3 \\cdot 1 \\equiv 3$\n- $n \\equiv 4: 4 \\cdot 2 \\equiv 8$\n- $n \\equiv 5: 5 \\cdot 3 \\equiv 5$\n- $n \\equiv 6: 6 \\cdot 4 = 24 \\equiv 4$\n- $n \\equiv 7: 7 \\cdot 5 \\equiv 5$\n- $n \\equiv 8: 8 \\cdot 6 \\equiv 8$\n- $n \\equiv 9: 9 \\cdot 7 \\equiv 3$\nОтже, єдиною можливою останньою цифрою числа $n$ є $6$, тобто $n = 10k + 6$ для деякого цілого невід'ємного $k$.\n\n2. Знайдемо дві останні цифри числа $A$, тобто його остачу за модулем $100$:\n$$n^2 = (10k + 6)^2 = 100k^2 + 120k + 36 \\equiv 20k + 36 \\pmod{100},$$\n$$2008n \\equiv 8n = 8(10k + 6) = 80k + 48 \\pmod{100}.$$\nДодаючи ці вирази:\n$$A = n^2 + 2008n \\equiv (20k + 36) + (80k + 48) = 100k + 84 \\equiv 84 \\pmod{100}.$$\n\nТаким чином, дві останні цифри числа завжди дорівнюють $84$, звідки цифра десятків однозначно дорівнює $8$.",
+      "answer": "8",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is identical to the reference answer."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "Помітимо, що всі початкові кількості камінців діляться на 7: $42 = 7 \\times 6$, $70 = 7 \\times 10$, $105 = 7 \\times 15$, $462 = 7 \\times 66$, $2009 = 7 \\times 287$.\n\nДоведемо за індукцією, що за будь-яких дозволених операцій кількість камінців у кожній купці завжди залишається кратною 7:\n1. Якщо $a$ і $b$ діляться на 7, то $a+b$ та $|a-b|$ також діляться на 7.\n2. Кількість купок у будь-який момент часу дорівнює 5. Тому при виборі $k$ купок маємо $1 \\le k \\le 5$. Оскільки кожна з вибраних купок містить кількість камінців, кратну 7, їхня сума $nk$ ділиться на 7. Оскільки 7 — просте число і $k \\le 5$, то $\\gcd(k, 7) = 1$, звідки за лемою Евкліда випливає, що $n$ ділиться на 7. Отже, утворені $k$ купок по $n$ камінців також мають розміри, кратні 7.\n\n**1.** Число $2008 = 7 \\times 286 + 6$ не ділиться на 7. Оскільки розмір кожної купки завжди кратний 7, отримати купки по 2008 камінців неможливо.\n\n**2.** Покажемо, що отримати 5 купок по 2009 камінців можливо:\n- Застосуємо операцію $(a, b) \\to (a, |a-b|)$ до купок 42 і 70: отримаємо 42 і $70 - 42 = 28$. Потім до 42 і 28: отримаємо 28 і $42 - 28 = 14$.\n- Використовуючи купку з 14 камінців, послідовно віднімаємо 14 від купки з 105 камінців: $105 \\to 91 \\to 77 \\to 63 \\to 49 \\to 35 \\to 21 \\to 7$. Тепер одна з купок містить 7 камінців.\n- Використовуючи купку з 7 камінців, за допомогою операції $(a, b) \\to (a, a+b)$ (додавання по 7 камінців) можемо змінити розміри решти 4 купок на будь-які більші числа, кратні 7:\n  - першу купку (розміру 14) збільшуємо до 2009;\n  - другу купку (розміру 28) збільшуємо до 2009;\n  - четверту купку (розміру 462) збільшуємо до 2009;\n  - п'яту купку (розміру 2009) збільшуємо до $4011 = 2009 + 7 \\times 286$.\n- Тепер маємо 5 купок розмірами 2009, 2009, 7, 2009, 4011. Їхня сума дорівнює $2009 + 2009 + 7 + 2009 + 4011 = 10045 = 5 \\times 2009$.\n- Застосовуємо операцію усереднення для всіх $k = 5$ купок ($n = 2009$) і отримуємо 5 купок по 2009 камінців.",
+      "answer": "1. Ні; 2. Так.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "In the context of a mathematical question typically phrased as 'Is it possible to...?', 'не можна' (it is not possible) is equivalent to 'Ні' (No), and 'можна' (it is possible) is equivalent to 'Так' (Yes)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "Оскільки діагоналі чотирикутника $ABCD$ перетинаються в точці $O$, чотирикутник $ABCD$ є опуклим, а промінь $DB$ проходить між променями $DA$ та $DC$. \n\n1. Розглянемо прямокутний трикутник $\\triangle ABD$ ($BD \\perp AD$, $\\angle ADB = 90^\\circ$):\nОскільки $\\angle BAD = 60^\\circ$, маємо:\n$$\\angle ABD = 90^\\circ - 60^\\circ = 30^\\circ,$$\n$$BD = AD \\tan 60^\\circ = AD\\sqrt{3}.$$\n\n2. Знайдемо кути трикутника $\\triangle BCD$:\n$$\\angle BDC = \\angle ADC - \\angle ADB = 135^\\circ - 90^\\circ = 45^\\circ.$$\nОскільки $\\angle BCD = 60^\\circ$, то:\n$$\\angle CBD = 180^\\circ - 45^\\circ - 60^\\circ = 75^\\circ.$$\n\n3. За теоремою синусів у $\\triangle BCD$:\n$$\\frac{CD}{\\sin 75^\\circ} = \\frac{BD}{\\sin 60^\\circ} \\implies CD = BD \\frac{\\sin 75^\\circ}{\\sin 60^\\circ} = AD\\sqrt{3} \\cdot \\frac{\\frac{\\sqrt{6}+\\sqrt{2}}{4}}{\\frac{\\sqrt{3}}{2}} = AD \\frac{\\sqrt{6}+\\sqrt{2}}{2}.$$\n\n4. Розглянемо $\\triangle ACD$. Нехай $\\angle CAD = \\alpha$. Тоді:\n$$\\angle ACD = 180^\\circ - \\angle ADC - \\alpha = 45^\\circ - \\alpha.$$\nЗа теоремою синусів у $\\triangle ACD$:\n$$\\frac{CD}{\\sin \\alpha} = \\frac{AD}{\\sin(45^\\circ - \\alpha)} \\implies \\frac{\\sin \\alpha}{\\sin(45^\\circ - \\alpha)} = \\frac{CD}{AD} = \\frac{\\sqrt{6}+\\sqrt{2}}{2}.$$\nОскільки $\\sin(45^\\circ - \\alpha) = \\frac{\\sqrt{2}}{2}(\\cos \\alpha - \\sin \\alpha)$, маємо:\n$$\\frac{\\sin \\alpha}{\\cos \\alpha - \\sin \\alpha} = \\frac{\\sqrt{3}+1}{2} \\implies \\frac{\\tan \\alpha}{1 - \\tan \\alpha} = \\frac{\\sqrt{3}+1}{2}.$$\nЗвідси:\n$$2\\tan \\alpha = (\\sqrt{3}+1)(1 - \\tan \\alpha) \\implies (3+\\sqrt{3})\\tan \\alpha = \\sqrt{3}+1 \\implies \\tan \\alpha = \\frac{\\sqrt{3}+1}{\\sqrt{3}(\\sqrt{3}+1)} = \\frac{1}{\\sqrt{3}}.$$\nОскільки $0^\\circ < \\alpha < 45^\\circ$, отримуємо $\\alpha = \\angle CAD = 30^\\circ$.\n\n5. У прямокутному трикутнику $\\triangle ADO$ (де $\\angle ADO = 90^\\circ$ та $\\angle OAD = 30^\\circ$):\n$$DO = AD \\tan 30^\\circ = \\frac{AD}{\\sqrt{3}}.$$\nОскільки $OB = BD - DO$, маємо:\n$$OB = AD\\sqrt{3} - \\frac{AD}{\\sqrt{3}} = \\frac{2AD}{\\sqrt{3}} = 2 DO.$$\n\nОтже, шукане відношення:\n$$\\frac{DO}{OB} = \\frac{1}{2}, \\quad \\text{тобто} \\quad DO : OB = 1 : 2.$$",
+      "answer": "1:2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "In many mathematical contexts and regional conventions, the colon denotes division (1:2 = 1/2), or the ratio 1:2 whose value is 1/2. They are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "Оскільки кожна клітинка фарбується в один із двох кольорів (червоний або синій), загальна кількість можливих різних розфарбувань рядка довжини $4$ дорівнює $2^4 = 16$. За умовою, серед усіх рядків усіх квадратиків немає двох однаково розфарбованих. Якщо Петрик зафарбував $k$ квадратиків, то всього розфарбовано $4k$ рядків, звідки $4k \\le 16$, тобто $k \\le 4$.\n\nПокажемо, що $k = 4$ квадратики зафарбувати можливо. Закодуємо кольори клітинок числами $0$ та $1$. Розглянемо чотири симетричні матриці розміру $4 \\times 4$:\n$$M_1 = \\begin{pmatrix} 0 & 0 & 0 & 0 \\\\ 0 & 0 & 1 & 1 \\\\ 0 & 1 & 0 & 1 \\\\ 0 & 1 & 1 & 0 \\end{pmatrix}, \\quad M_2 = \\begin{pmatrix} 0 & 0 & 0 & 1 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 1 & 0 & 0 \\\\ 1 & 0 & 0 & 0 \\end{pmatrix},$$\n$$M_3 = \\begin{pmatrix} 1 & 1 & 1 & 1 \\\\ 1 & 1 & 0 & 0 \\\\ 1 & 0 & 1 & 0 \\\\ 1 & 0 & 0 & 1 \\end{pmatrix}, \\quad M_4 = \\begin{pmatrix} 1 & 1 & 1 & 0 \\\\ 1 & 1 & 0 & 1 \\\\ 1 & 0 & 1 & 1 \\\\ 0 & 1 & 1 & 1 \\end{pmatrix}.$$\n\nОскільки кожна з матриць $M_i$ є симетричною ($M_i = M_i^T$), набір її стовпчиків збігається з набором її рядків. Легко бачити, що всі $16$ рядків цих чотирьох матриць є попарно різними (і вичерпують усі $2^4 = 16$ двійкових послідовностей довжини $4$):\n- $M_1$: $0000, 0011, 0101, 0110$;\n- $M_2$: $0001, 0010, 0100, 1000$;\n- $M_3$: $1111, 1100, 1010, 1001$;\n- $M_4$: $1110, 1101, 1011, 0111$.\n\nЧерез симетрію матриць усі $16$ стовпчиків також є попарно різними. Отже, найбільша кількість квадратиків дорівнює $4$.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identically the number 4."
+      }
+    }
+  ]
+}

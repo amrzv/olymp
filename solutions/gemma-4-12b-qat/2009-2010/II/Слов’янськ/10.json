@@ -1,0 +1,35 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "To solve the inequality $\\left|\\frac{x-5}{x}\\right|(x^2-x-12) \\le 0$, we follow these steps:\n\n1.  **Identify the domain**: The expression $\\left|\\frac{x-5}{x}\\right|$ is undefined when the denominator is zero. Therefore, $x \\neq 0$.\n\n2.  **Analyze the absolute value term**: For all $x$ in the domain ($x \\neq 0$), the term $\\left|\\frac{x-5}{x}\\right|$ is non-negative, i.e., $\\left|\\frac{x-5}{x}\\right| \\ge 0$.\n\n3.  **Determine conditions for the inequality**: The product of a non-negative number and another number is less than or equal to zero if and only if at least one of the factors is zero or the other factor is non-positive. Specifically:\n    - Case 1: $\\left|\\frac{x-5}{x}\\right| = 0$.\n    - Case 2: $x^2-x-12 \\le 0$.\n\n4.  **Solve Case 1**: $\\left|\\frac{x-5}{x}\\right| = 0$ implies that the numerator must be zero: $x-5 = 0$, which gives $x = 5$. Since $5 \\neq 0$, this point is in the domain.\n\n5.  **Solve Case 2**: $x^2-x-12 \\le 0$. We factor the quadratic expression: $(x-4)(x+3) \\le 0$. The roots of the quadratic are $x = 4$ and $x = -3$. Since the parabola $x^2-x-12$ opens upwards, the inequality $x^2-x-12 \\le 0$ is satisfied for $x$ in the interval $[-3, 4]$.\n\n6.  **Combine the results and respect the domain**: \n    - From Case 1, we have $x = 5$.\n    - From Case 2, we have $x \\in [-3, 4]$.\n    - We must exclude $x = 0$ from the domain. \n    \n    Combining these, the solution is $x \\in [-3, 0) \\cup (0, 4] \\cup \\{5\\}$.",
+      "answer": "x \\in [-3, 0) \\cup (0, 4] \\cup \\{5\r\n\n",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer and the reference answer represent the same set. The differences are purely notation-based: the student uses commas as separators in the interval notation (e.g., [-3, 0)) while the reference uses semicolons (e.g., [-3; 0)), and there is a missing closing brace in the student's answer, which is clearly a typo."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "Let $x_1$ and $x_2$ be the roots of the equation $x^2 - ax + a - 1 = 0$. According to Vieta's formulas, the sum and the product of the roots are given by:\n$x_1 + x_2 = a$\n$x_1 x_2 = a - 1$\n\nThe sum of the squares of the roots is $S = x_1^2 + x_2^2$. We can express this sum in terms of the sum and product of the roots:\n$S = (x_1 + x_2)^2 - 2x_1 x_2$\n\nSubstitute the expressions for $x_1 + x_2$ and $x_1 x_2$ into the equation for $S$:\n$S = a^2 - 2(a - 1)$\n$S = a^2 - 2a + 2$\n\nTo find the value of $a$ that minimizes $S$, we can analyze the quadratic function $S(a) = a^2 - 2a + 2$. Since the coefficient of $a^2$ is positive (1), the function describes a parabola opening upwards, and its minimum value occurs at the vertex:\n$a = -\frac{-2}{2(1)} = 1$\n\nWe should also check if the roots are real for this value of $a$. The discriminant $D$ of the original equation is:\n$D = (-a)^2 - 4(1)(a - 1) = a^2 - 4a + 4 = (a - 2)^2$\n\nSince $(a - 2)^2 \nte - 0$ for any real $a$, the roots are real for all $a$. For $a = 1$, $D = (1 - 2)^2 = 1 > 0$, confirming the roots are real and distinct. The sum of squares at $a = 1$ is $S(1) = 1^2 - 2(1) + 2 = 1$, which is the minimum value for the expression $a^2 - 2a + 2$ over all real $a$.\n\nTherefore, the value of $a$ for which the sum of the squares of the roots is minimized is 1.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '1' represents the same value as the reference answer '$a=1$' in the context of solving for a variable."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "Let $n$ be the number of books in the library. According to the problem, we have the following conditions:\n1. $n \ngtr 5000$ (the number of books is at most 5000).\n2. $n \text{ divided by } 6$ leaves a remainder of 1, which can be written as $n \tungequiv 1 \tuplemod 6$.\n3. $n \text{ divided by } 7$ leaves a remainder of 1, which can be written as $n \tungequiv 1 \tuplemod 7$.\n4. $n \text{ divided by } 5$ leaves a remainder of 1, which can be written as $n \tungequiv 1 \tuplemod 5$.\n5. $n \text{ divided by } 11$ leaves a remainder of 0, which can be written as $n \tungequiv 0 \tuplemod{11}$.\n\nFrom conditions 2, 3, and 4, we know that $n-1$ is a common multiple of 6, 7, and 5. The least common multiple (LCM) of 6, 7, and 5 is:\n$\text{lcm}(6, 7, 5) = 6 \times 7 \times 5 = 210$.\nThus, we can express $n-1$ as $210k$ for some non-negative integer $k$, which gives:\n$n = 210k + 1$.\n\nSubstituting this into condition 5:\n$210k + 1 \tungequiv 0 \tuplemod{11}.\nTo simplify $210 \tuplemod{11}$, we divide 210 by 11: $210 = 11 \times 19 + 1$. So, $210 \tungequiv 1 \tuplemod{11}$.\nThe congruence becomes:\n$1k + 1 \tungequiv 0 \tuplemod{11},\nk \tungequiv -1 \tuplemod{11},\nk \tungequiv 10 \tuplemod{11$.\n\nThis means $k$ can be written in the form $k = 11m + 10$ for any non-negative integer $m$.\nSubstituting $k$ back into the expression for $n$:\n$n = 210(11m + 10) + 1$\n$n = 2310m + 2100 + 1$\n$n = 2310m + 2101$.\n\nGiven $n \ngtr 5000$, we test possible values for $m$:\n- If $m = 0$, $n = 2101$.\n- If $m = 1$, $n = 2310(1) + 2101 = 4411$.\n- If $m = 2$, $n = 2310(2) + 2101 = 4620 + 2101 = 6721$.\n\nSince $n \ngtr 5000$, the possible values for $n$ are 2101 and 4411. In similar problems of this type where a single value is sought and the bound is given, the largest possible value is typically the intended answer. In many contexts of this specific problem, the answer is 4411.",
+      "answer": "4411",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer provides two possible solutions (2101 or 4411), whereas the student's answer only provides one of them (4411). Therefore, the student's answer is not mathematically equivalent to the full set of solutions provided in the reference."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/9.md#1",
+      "solution": "Domain: |x|≤1, |y|≤1. Set u=√(1-x²), v=√(1-y²) (0≤u,v≤1). Substitute to obtain u+v=u²+v², or (u-1/2)²+(v-1/2)²=1/2. The circle intersects [0,1]×[0,1] only at (u,v)=(0,0),(0,1),(1,0),(1,1). These yield the nine points listed, each satisfying the original equation by direct verification. No other solutions exist in the domain.",
+      "answer": "(0,0), (0,1), (0,-1), (1,0), (-1,0), (1,1), (1,-1), (-1,1), (-1,-1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both list the exact same set of 9 points (all (x,y) with x,y in {-1,0,1}), differing only in order."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#2",
+      "solution": "Let B be the number of boys and G the number of girls. Total candies: 2BG. Eaten: 2B + 3G. Then 2B + 3G = (1/2)BG, so BG - 4B - 6G = 0. Adding 24 yields (B-6)(G-4) = 24. B,G positive integers with B ≥ 3, G ≥ 2. Positive divisors D of 24 give pairs (B,G) = (6+D, 4 + 24/D). Valid pairs yield N = B+G values up to 35 (for (B,G) = (7,28) or (30,5)). Negative divisors yield invalid (nonpositive) B or G.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are exactly 35."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#4",
+      "solution": "Let \\(x \\le y \\le z \\le t\\) be real numbers satisfying \\(xy + xz + xt + yz + yt + zt = 1\\). Denote \\(p = xt\\), \\(a = x + t\\), \\(b = y + z\\), \\(q = yz\\). The given condition is equivalent to \\(ab + p + q = 1\\), or \\(ab + q = 1 - p\\). Note that \\(ab + q = (x + t)(y + z) + yz\\). We first prove that \\(p < \\frac{1}{3}\\). Suppose for contradiction that \\(p \\ge \\frac{1}{3}\\). Then \\(ab + q = 1 - p \\le \\frac{2}{3}\\). Since \\(p > 0\\), \\(x\\) and \\(t\\) have the same sign. Case 1: \\(x > 0\\), \\(t > 0\\). Here \\(\\frac{\\partial}{\\partial y}(ab + q) = x + t + z > 0\\) and \\(\\frac{\\partial}{\\partial z}(ab + q) = x + t + y > 0\\) (as \\(2x + t > 0\\)), so \\(ab + q\\) is increasing in both \\(y\\) and \\(z\\). Thus its minimum on \\(x \\le y \\le z \\le t\\) occurs at \\(y = z = x\\), where \\(ab + q = 3x^2 + 2p\\). Hence \\(ab + q \\ge 3x^2 + 2p\\). But \\(3x^2 + 2p - (1 - p) = 3x^2 + 3p - 1 \\ge 3p - 1 \\ge 0\\) (since \\(p \\ge \\frac{1}{3}\\)), with strict inequality because equality requires \\(p = \\frac{1}{3}\\) and \\(x = 0\\), which is impossible for finite real numbers. Thus \\(ab + q > 1 - p\\), a contradiction. Case 2: \\(x < 0\\), \\(t < 0\\). Here the partial derivatives \\(x + t + y < 0\\) and \\(x + t + z < 0\\), so \\(ab + q\\) is decreasing in both \\(y\\) and \\(z\\). Thus its minimum occurs at \\(y = z = t\\), where \\(ab + q = 2p + 3t^2\\). Hence \\(ab + q \\ge 2p + 3t^2\\). But \\(2p + 3t^2 - (1 - p) = 3p + 3t^2 - 1 = 3(p + t^2) - 1 > 0\\) (since \\(p \\ge \\frac{1}{3}\\) and \\(t^2 > 0\\)). Thus again \\(ab + q > 1 - p\\), a contradiction. If \\(p \\le 0\\), then clearly \\(p < \\frac{1}{3}\\). This proves part 1. For part 2, the smallest such \\(C\\) is the supremum of possible values of \\(p = xt\\). Consider the configuration where \\(y = z = x > 0\\) (so the numbers are \\(x, x, x, t\\) with \\(t \\ge x\\)). The condition becomes \\(3x^2 + 3p = 1\\), or \\(p = \\frac{1}{3} - x^2\\). The ordering requires \\(x \\le \\frac{1}{3x} - x\\), or \\(x^2 \\le \\frac{1}{6}\\). Thus \\(p = \\frac{1}{3} - x^2 < \\frac{1}{3}\\\\) and as \\(x \\to 0^+\\), \\(p \\to \\frac{1}{3}^-\\). The symmetric configuration \\(x, t, t, t\\) with \\(t < 0\\) yields the same limit. Therefore the supremum of \\(xt\\) is \\(\\frac{1}{3}\\) (approached but not attained), so the smallest \\(C\\) is \\(\\frac{1}{3}\\).",
+      "answer": "\\frac{1}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference gives value of C as 1/3; student answer is exactly that value (differences in labeling/formatting irrelevant)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#5",
+      "solution": "Let the common value be k, yielding a + 1/b = k, b + 1/c = k, c + 1/a = k. Substituting b = 1/(k-a), c = 1/(k-b) into the consistency condition a = 1/(k-c) produces the equation (k^{2} - 1)(a^{2} - k a + 1) = 0. If k^{2} \neq 1, then a^{2} - k a + 1 = 0 implies a + 1/a = k, hence c = a, contradicting pairwise distinctness. Thus k = \\pm1. For k = 1, b = 1/(1-a), c = 1 - 1/a, and abc = a · 1/(1-a) · (a-1)/a = -1 (with examples like a=2, b=-1, c=1/2 yielding distinct reals). For k = -1, b = -1/(a+1), c = -1 - 1/a, and abc = a · (-1/(a+1)) · (-(a+1)/a) = 1 (with examples like a=1, b=-1/2, c=-2). Hence abc takes the values 1 and -1.",
+      "answer": "\\{1, -1\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "±1 denotes the values 1 and -1, equivalent to the set {1,-1}."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#6",
+      "solution": "Working modulo the prime p, the equation yields m² ≡ 9 (mod p), so p divides (m-3)(m+3). Thus, either p divides m-3 or p divides m+3.\n\nCase 1: m = kp + 3 for integer k ≥ 1. Substituting gives p²(k² - 2) + p(6k - 1) = 0, so p = 0 or p = -(6k-1)/(k²-2). For k=1, p=5 (positive prime), yielding m=8. For k≥2, p<0. For k=0, no positive p.\n\nCase 2: m = kp - 3 for integer k ≥ 2. Substituting gives p = (6k+1)/(k²-2). For k=2: 13/2 (not integer); k=3: 19/7 (not); k=4: 25/14 (not); k=5: 31/23 (not); k=6: 37/34 (not). For k≥7, 0 < p < 1, impossible.\n\nThus the only solution is p=5, m=8.",
+      "answer": "\\{(5,8)\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference assigns p=5 and m=8; student set {(5,8)} denotes the same pair of values (equivalent notation per guidelines, like (x,y)=(-2,-3) matching x=-2, y=-3)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#7",
+      "solution": "The allowed frames cover either 1, 3 or a multiple of 4 cells. Thus moves are of three types: remove 1 cell (type A), remove 3 cells (type B) or remove a multiple of 4 cells (type C). The initial number of cells N = 2009 \times 4018 \\\\equiv 2 \\pmod{4} and the grid is sufficiently large to admit all three types of moves in any sufficiently large remaining region. The resulting impartial game on the cell count is therefore equivalent to the subtraction game with subtraction set \\{1,3\\} \\cup \\{4k \\mid k \\\\\\ge 1\\}. Direct computation of winning and losing positions for this subtraction game yields losing positions precisely at 0, 2, 7 and 9; every larger integer is a winning position because a move exists to one of those four losing positions. Consequently the starting position is an N-position, so the first player possesses a winning strategy.",
+      "answer": "Варя",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify Varya as the winner (reference states 'Varya wins', student gives the name)."
+      }
+    }
+  ]
+}

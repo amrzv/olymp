@@ -1,0 +1,45 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "The equation is defined when 2 - x - x^2 \\ge 0, i.e. (x+2)(x-1) \\le 0, so x \\in [-2, 1].\n\nOn this domain the product is zero iff one of the factors is zero.\n\n1) \\sqrt{2 - x - x^2} = 0 gives x = -2 or x = 1; both lie in the domain.\n\n2) \\cos x = 0 gives x = \\frac{\\pi}{2} + \\pi k, k \\in \\mathbb{Z}. Checking against [-2, 1]: \\frac{\\pi}{2} \\approx 1.57 > 1 is outside; -\\frac{\\pi}{2} \\approx -1.57 \\in [-2, 1] is inside; -\\frac{3\\pi}{2} \\approx -4.71 < -2 is outside, and all other values are farther away. So only x = -\\frac{\\pi}{2} qualifies.\n\nHence the solutions are x = -2, x = -\\frac{\\pi}{2}, x = 1.",
+      "answer": "x=-2,\\quad x=-\\frac{\\pi}{2},\\quad x=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the same solution set: x = -2, x = -\\frac{\\pi}{2}, x = 1. Only the notation differs."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "Both sides are non-negative, so the inequality is equivalent to the one obtained by squaring:\n$(x^2-3x-3)^2-(x^2+7x-13)^2>0$.\nFactor as a difference of squares:\n$\\big((x^2-3x-3)-(x^2+7x-13)\\big)\\big((x^2-3x-3)+(x^2+7x-13)\\big)>0$,\ni.e. $(-10x+10)(2x^2+4x-16)>0$, i.e. $-20(x-1)(x+4)(x-2)>0$, i.e.\n$(x+4)(x-1)(x-2)<0$.\nBy the method of intervals, $x\\in(-\\infty,-4)\\cup(1,2)$.\nThe interval $(1,2)$ contains no integers, and $x=-4$ is excluded (there both sides equal $25$), so the integer solutions are exactly the integers $x\\le -5$. The largest is $x=-5$.\nCheck: for $x=-5$, $|25+15-3|=37>|25-35-13|=23$.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer -5 is the same value as the reference x = -5; only the notation differs."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "Let k = y/x (so x \\ne 0), i.e. y = kx. Substituting into the equation gives\n(1+k^2)x^2 - (10+2k)x + 1 = 0.\nSince 1+k^2 > 0, this is a quadratic in x, and it has a real root iff its discriminant is nonnegative:\n(10+2k)^2 - 4(1+k^2) \\ge 0 \\iff 96 + 40k \\ge 0 \\iff k \\ge -\\frac{12}{5}.\nAny root x is nonzero, because x = 0 would give 1 = 0. Hence every admissible value of y/x is at least -12/5.\nEquality is attained: for k = -12/5 the quadratic becomes \\frac{169}{25}x^2 - \\frac{26}{5}x + 1 = 0, i.e. (13x-5)^2 = 0, so x = \\frac{5}{13}, y = -\\frac{12}{13}. Check: x^2 + y^2 = 1 and -10x - 2y + 1 = -\\frac{50}{13} + \\frac{24}{13} + 1 = -1, so the equation holds.\n(Geometrically: the equation is the circle (x-5)^2 + (y-1)^2 = 25, and y = -\\frac{12}{5}x is its tangent through the origin.)\nTherefore the minimum value of y/x is -12/5.",
+      "answer": "-\\frac{12}{5}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "-12/5 = -2.4, so the student's answer equals the reference answer."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "Позначимо $S_{BCE}=x$, $S_{ADE}=y$; за умовою $S_{ABE}=S_{DCE}=1$.\n\nТрикутники $ABE$ і $CBE$ мають спільну висоту з вершини $B$ на пряму $AC$, тому $\\frac{S_{ABE}}{S_{CBE}}=\\frac{AE}{EC}$. Так само трикутники $ADE$ і $CDE$ мають спільну висоту з вершини $D$, тому $\\frac{S_{ADE}}{S_{CDE}}=\\frac{AE}{EC}$. Отже $\\frac{1}{x}=\\frac{y}{1}$, тобто $xy=1$.\n\nТоді $S_{ABCD}=2+x+y\\ge 2+2\\sqrt{xy}=4$. За умовою $S_{ABCD}\\le 4$, тому досягається рівність, що можливо лише при $x=y=1$.\n\nЗвідси $\\frac{AE}{EC}=\\frac{S_{ABE}}{S_{CBE}}=1$ і $\\frac{BE}{ED}=\\frac{S_{ABE}}{S_{ADE}}=1$, тобто діагоналі точкою перетину діляться навпіл. Отже, $ABCD$ — паралелограм, і $BC=AD=3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer 3 is the same value as the reference BC = 3."
+      }
+    }
+  ]
+}

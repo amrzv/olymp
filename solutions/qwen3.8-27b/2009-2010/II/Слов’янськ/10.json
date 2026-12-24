@@ -1,0 +1,35 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "The expression is defined for x \\ne 0. Since \\left|\\frac{x-5}{x}\\right| \\ge 0 and is equal to 0 only when x=5, the product is \\le 0 exactly when either x=5, or when the quadratic factor is \\le 0. We have x^2-x-12=(x-4)(x+3) \\le 0, which gives -3 \\le x \\le 4. Excluding the undefined point x=0 and adding the zero point x=5, the solution is [-3,0)\\cup(0,4]\\cup\\{5\\}.",
+      "answer": "[-3,0)\\cup(0,4]\\cup\\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer specifies the same set as the reference; the only difference is the use of a comma instead of a semicolon inside intervals, which does not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "Let the roots be x_1 and x_2. By Vieta's formulas, x_1+x_2=a and x_1x_2=a-1. Hence x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2=a^2-2(a-1)=a^2-2a+2=(a-1)^2+1. Since (a-1)^2\\ge0, this expression is minimized when a=1.",
+      "answer": "a=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same mathematical condition that a is equal to 1, differing only in formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "Нехай N — кількість книжок. За умовою N дає остачу 1 при діленні на 5, 6 і 7, тому N \\equiv 1 (mod 210), оскільки НОК(5,6,7)=210. Отже N=210k+1. Також N ділиться на 11: 210k+1 \\equiv k+1 (mod 11), звідси k \\equiv 10 (mod 11). Тому k=10+11t і N=2101+2310t. Обмеження N \\le 5000 дає t=0 або t=1, тобто N=2101 або N=4411. Обидва числа задовольняють умови: вони мають остачу 1 при діленні на 5, 6, 7 і діляться на 11.",
+      "answer": "2101, 4411",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two possible values, 2101 and 4411; the reference uses 'or' while the student lists them with a comma."
+      }
+    }
+  ]
+}

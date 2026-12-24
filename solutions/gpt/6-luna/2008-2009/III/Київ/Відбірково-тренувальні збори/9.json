@@ -1,0 +1,75 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#1.4",
+      "solution": "Нехай серед шести чисел є \\(k\\) парних і \\(6-k\\) непарних. Сума двох різних чисел однакової парності є парною і більшою за 2, тому не є простою. Отже, простими можуть бути лише суми парного з непарним, яких не більш як \\(k(6-k)\\le 9\\). Тож 10 простих сум неможливі.\n\nЧисло 9 можливе для \\(2,8,14,3,5,9\\): дев’ять сум між парними й непарними — \\(5,7,11,11,13,17,17,19,23\\), усі прості; решта сум складені.\n\nЧисло 8 можливе для \\(2,8,14,3,5,21\\): суми між парними й непарними — \\(5,7,23,11,13,29,17,19,35\\), і рівно вісім із них прості; решта сум складені. Отже, правду могли сказати ті, хто назвав 9 і 8.",
+      "answer": "«Хтоде» і «Будьде».",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference also states that “Дехто” is mistaken. The student's answer names only “Хтоде” and “Будьде,” so it omits that claim."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.1",
+      "solution": "Візьмемо \\(m=985,\\ n=1393\\). Маємо\n\\[\n\\frac{1393}{985}<\\sqrt2<\\frac{1970}{1393},\\qquad 1970\\cdot985-1393^2=1.\n\\]\nЯкщо \\(a/b<c/d\\) і \\(bc-ad=1\\), то будь-який нескоротний дріб \\(u/v\\) строго між ними має \\(v\\ge b+d\\): для додатних цілих \\(A=bu-av\\), \\(B=cv-du\\) маємо \\(v=dA+bB\\ge d+b\\). Тут це означає, що дріб між \\(1393/985\\) і \\(1970/1393\\) має знаменник щонайменше \\(985+1393=2378\\).\n\nОскільки \\(1393/985<\\sqrt2\\), якби для деякого \\(k\\le2009\\) підлоги відрізнялися, то існувало б ціле \\(t\\) з\n\\[\n\\frac{1393}{985}<\\frac tk\\le\\sqrt2<\\frac{1970}{1393}.\n\\]\nПісля скорочення знаменник дробу \\(t/k\\) не перевищував би \\(k\\le2009\\), що суперечить наведеній межі \\(2378\\). Отже, підлоги збігаються для всіх потрібних \\(k\\). Нарешті, \\(\\gcd(985,1393)=1\\), оскільки спільний дільник ділить \\(1970\\cdot985-1393^2=1\\).",
+      "answer": "Так: \\((m;n)=(985;1393)\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm that such values exist. The student additionally gives a specific pair as a witness, which is consistent with the reference answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.2",
+      "solution": "Якщо \\(n\\ge4\\), то \\(m\\ge4\\), тож розглянемо блок \\(4\\times4\\). Сума всіх його \\(2\\times2\\) квадратів дорівнює сумі всіх його \\(3\\times3\\) квадратів: кожна клітинка входить до обох сум з однаковою кратністю, що дорівнює добутку відповідних ваг з набору \\((1,2,2,1)\\). Але перша сума від’ємна, а друга додатна — суперечність. Отже, \\(n=3\\).\n\nДля будь-якого \\(m\\ge3\\) запишемо в кожному стовпці зверху вниз числа \\(2,-3,2\\). Тоді сума в кожному квадраті \\(2\\times2\\) дорівнює \\(-2\\), а в кожному квадраті \\(3\\times3\\) — \\(3\\). Отже, всі такі пари підходять.",
+      "answer": "\\(\\{(3,m)\\mid m\\in\\mathbb N,\\ m\\ge3\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer explicitly restricts m to natural numbers, while the reference gives only m ≥ 3. Without a stated natural-number domain in the reference, these describe different sets."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.4",
+      "solution": "For a prime \\(p\\), let \\(x,y,z\\) be its exponents in the initial first, second, and third entries. If \\(y\\le z\\), after the first operation the exponents are \\((x,0,z-y)\\), and the final total exponent is \\(|x-(z-y)|\\). If \\(z\\le y\\), the final total exponent is \\(|x-(y-z)|\\). Thus in either case it is \\(|x-|y-z||\\), which is symmetric in \\(y,z\\). Swapping the second and third initial entries therefore does not change the answer, so there are at most three answers, one for each choice of first entry.\n\nThis bound is attained by \\(a=2^3\\cdot3\\cdot5\\), \\(b=2\\cdot3^3\\cdot5\\), and \\(c=2\\cdot3\\cdot5^3\\). Taking \\(a,b,c\\) first, respectively, gives final products \\(120,270,750\\), which are distinct.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 3."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#3.3",
+      "solution": "Let \\(b_k=a_{k+3}\\) for \\(0\\le k\\le2005\\). Dividing the given equation by \\(8\\) gives \\(\\sum_{k=0}^{2005}b_k2^k=251\\). If \\(T\\) is the sum of the powers \\(2^k\\) for which \\(b_k=-1\\), then\n\\[\n251=(2^{2006}-1)-2T,\n\\qquad T=2^{2005}-126=2+\\sum_{k=7}^{2004}2^k.\n\\]\nThus the negative signs occur exactly at \\(k=1,7,8,\\ldots,2004\\), giving the stated values. The subset of powers of two representing \\(T\\) is unique: its largest differing power, if two representations existed, would exceed the sum of all smaller powers. Hence the signs are uniquely determined.",
+      "answer": "\\(a_i=1\\) for \\(i\\in\\{3,5,6,7,8,9,2008\\}\\), and \\(a_i=-1\\) for \\(i=4\\) or \\(10\\le i\\le2007\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that all listed terms, including a_4 and a_{10} through a_{2007}, equal 1. The student assigns those terms -1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.1",
+      "solution": "For n<0, 2^n+16 is not an integer, so n≥0. The equation is m^2(m+1)=2^n+16; its positive right side forces m≥1. For n=0,1,2,3,4, the right side is 17,18,20,24,32, while m^2(m+1) is 2 for m=1, 12 for m=2, and at least 36 for m≥3. Thus none of these n work.\n\nNow suppose n≥5. Since v₂(2^n+16)=4, if m is even then 2v₂(m)=4, so m=4k for an odd positive k. Dividing the equation by 16 gives k^2(4k+1)-1=2^(n-4). The left side is 4 modulo 8, so n-4=2. Then k^2(4k+1)=5, which forces k=1. This gives (m,n)=(4,6).\n\nIf m is odd, then v₂(m+1)=4. Write m+1=16q with q odd and set t=n-4≥1. Dividing by 16 gives m^2q=2^t+1, and m≡15 (mod 16), hence m≡7 (mod 8). For every prime p dividing m, 2^t≡-1 (mod p). If t is even, -1 is a square modulo p, so the quadratic-residue criterion gives p≡1 (mod 4). Hence m≡1 (mod 4), a contradiction. If t is odd, -2 is a square modulo p, so p≡1 or 3 (mod 8). A product of primes each congruent to 1 or 3 modulo 8 is itself congruent to 1 or 3 modulo 8, again contradicting m≡7 (mod 8). Thus m cannot be odd. Finally, 4^3+4^2=80=2^6+16.",
+      "answer": "\\(\\{(4,6)\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify m = 4 and n = 6; the singleton ordered pair (4, 6) expresses the same result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.2",
+      "solution": "Позначимо через \\(a_i\\in\\{0,\\ldots,9\\}\\) індекс числа на місці \\(i\\), тобто саме число дорівнює \\(3a_i+1\\). Індекси розглядаємо за модулем 10, а \\(T_i=a_{i-1}+a_i+a_{i+1}\\). Відповідна сума трьох чисел дорівнює \\(3T_i+3\\).\n\nПрипустімо, що всі \\(T_i\\le14\\), і покладемо \\(d_i=14-T_i\\ge0\\). Оскільки \\(\\sum_iT_i=3(0+1+\\cdots+9)=135\\), маємо \\(\\sum_i d_i=140-135=5\\). Крім того,\n\\[\nd_i-d_{i+1}=T_{i+1}-T_i=a_{i+2}-a_{i-1},\n\\]\nтому\n\\[\n\\sum_i|d_i-d_{i+1}|=\\sum_j|a_{j+3}-a_j|\\ge18.\n\\]\nСправді, кроком \\(+3\\) за модулем 10 обходимо всі десять індексів, тож ці різниці утворюють замкнений обхід чисел від 0 до 9; його загальна зміна щонайменше \\(2(9-0)=18\\). Але водночас \\(\\sum_i|d_i-d_{i+1}|\\le2\\sum_i d_i=10\\), суперечність. Отже, \\(\\max T_i\\ge15\\), а шуканий максимум сум не менший за \\(3\\cdot15+3=48\\).\n\nЦя межа досягається для циклічного порядку \\(28,16,4,25,10,13,22,7,19,1\\): суми трьох сусідніх чисел у ньому дорівнюють \\(48,45,39,48,45,42,48,27,48,45\\).",
+      "answer": "48",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the value 48."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "The parabola passes through the given points, so\n\\[4a-2b+c=1,\\qquad 4a+2b+c=9.\\]\nSubtracting these equations yields \\(b=2\\). Adding them yields \\(c=5-4a\\). Thus the parabola is\n\\[y=ax^2+2x+(5-4a)\\]\nwith \\(a\\neq 0\\). The abscissa of the vertex is therefore\n\\[x_v=-\\frac{b}{2a}=-\\frac{1}{a}.\\]\nThe condition that the parabola has no points in common with the \\(x\\)-axis is equivalent to a strictly negative discriminant:\n\\[D=4-4a(5-4a)=16a^2-20a+4=4(4a-1)(a-1)<0.\\]\nHence \\(\\frac14<a<1\\). In this interval one has \\(a>0\\), so\n\\[x_v=-\\frac1a\\in(-4,-1).\\]\n(The endpoints \\(a=\\frac14\\) and \\(a=1\\) give \\(D=0\\) and are therefore excluded.) No other values of \\(a\\) are possible.",
+      "answer": "(-4,-1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same ordered pair (-4,-1); the only difference is LaTeX versus plain parentheses."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Нехай $a=x+y$, $b=xy$, $q=x^2+y^2\\in\\mathbb{Q}$, $r=x^3+y^3\\in\\mathbb{Q}$, $t=x^4+y^4\\in\\mathbb{Q}$. Тоді $b=(a^2-q)/2$ і підстановка в тотожність для $r$ дає, що $a$ є коренем кубічного многочлена $C(X)=X^3-3qX+2r\\in\\mathbb{Q}[X]$. Підстановка в тотожність для $t$ дає, що $a$ є також коренем квадратичного многочлена $D(X)=qX^2-2rX+(2t-q^2)\\in\\mathbb{Q}[X]$ (при $q=0$ безпосередня перевірка показує $a\\in\\mathbb{Q}$).\n\nОтже $C(a)=D(a)=0$. Многочлени $C$ і $D$ мають спільний корінь, тому їхній НСД (обчислений алгоритмом Евкліда) має додатний степінь. Остача від ділення $C$ на $D$ є лінійним многочленом $\\alpha X+\\beta$ з раціональними коефіцієнтами. Якщо ця остача не є тотожним нулем, то спільний корінь раціональний. Якщо остача тотожно нульова, то $D$ ділить $C$; аналіз коефіцієнтів показує, що тоді обов’язково $r^2=q^3$ (або $r=0$), звідки $D$ є квадратом лінійного многочлена з раціональними коефіцієнтами, і знову $a\\in\\mathbb{Q}$.\n\nУ всіх випадках $a\\in\\mathbb{Q}$. (Нереальні $x,y$ або від’ємне $t$ відкидаються умовою дійсності.) Таким чином $x+y$ завжди раціональне.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference asserts that the number must be rational. The student answer is only 'yes' (так). Those are not the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "Let \\(n=1005\\). Label Andriy's odd numbers \\(1,3,\\dots,2n-1\\) by the integers \\(1,\\dots,n\\) (so that label \\(k\\) corresponds to the odd number \\(2k-1\\)) and likewise label Lesya's even numbers \\(2,4,\\dots,2n\\) by \\(1,\\dots,n\\). Then Andriy wins a pair if and only if his label is strictly larger than Lesya's label.\n\nLesya's possible sequences are precisely the cyclic shifts of \\((1,2,\\dots,n)\\). Andriy therefore selects a permutation \\(P=(P_1,\\dots,P_n)\\) of \\(1,\\dots,n\\) and, for each cyclic shift \\(E^s\\), counts the number of positions in which \\(P_i>E^s_i\\). The quantity to be determined is the maximum, over all choices of \\(P\\), of the minimum of these \\(n\\) counts.\n\nThe sum of the counts over all shifts equals \\(\\sum_i(P_i-1)=n(n-1)/2\\), so the average count is exactly \\((n-1)/2=502\\). Consequently no permutation can guarantee more than \\(502\\) wins.\n\nThe same average is attained for every shift by the permutation\n\\[\nP_i=\\begin{cases}\n2i\\bmod n&\\text{if }2i\\not\\equiv0\\pmod n,\\\\\nn&\\text{if }2i\\equiv0\\pmod n.\n\\end{cases}\n\\]\n(Since \\(n\\) is odd this is indeed a permutation.) To see that every count equals \\(502\\), set \\(n=2m+1\\) (so \\(m=502\\)) and work throughout with residues in \\(\\{0,1,\\dots,n-1\\}\\), interpreting the residue \\(0\\) as the largest label \\(n\\). Direct case analysis on the size of the shift parameter relative to \\(m\\), splitting the positions into those less than \\(n/2\\) and those greater than \\(n/2\\), shows that the number of strict inequalities is identically \\(m\\).\n\nThus Andriy can guarantee exactly \\(502\\) points.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that Andriy can score 502 points; the student's answer is the same numerical result 502. Language and extra wording do not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "The domain of the equation is the closed interval \\([0,2]\\). Define\n\\[\ng(x)=\\sin\\frac{\\pi\\sqrt{x}}{4}+\\cos\\frac{\\pi\\sqrt{2-x}}{4}.\n\\]\nDirect substitution shows that \\(g(1)=\\sqrt{2}\\). Differentiating on the open interval \\((0,2)\\) yields\n\\[\ng'(x)=\\frac{\\pi}{8}\\Biggl(\\frac{\\cos(\\pi\\sqrt{x}/4)}{\\sqrt{x}}+\\frac{\\sin(\\pi\\sqrt{2-x}/4)}{\\sqrt{2-x}}\\Biggr).\n\\]\nEvery factor appearing in the expression is strictly positive, so \\(g'(x)>0\\). Thus \\(g\\) is strictly increasing on \\([0,2]\\). Consequently the horizontal line \\(y=\\sqrt{2}\\) intersects the graph of \\(g\\) at exactly one point, which is \\(x=1\\).",
+      "answer": "x=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x equals 1; they differ only in LaTeX delimiters versus plain text."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "Let \\(n=2010\\) and let \\(A=\\{a_1,\\dots,a_n\\}\\) be a set of distinct positive integers. The required condition is equivalent to the assertion that, for every prime \\(p\\) and every subset \\(S\\subset A\\) with \\(|S|=k\\),\n\\[\n\\sum_{a\\in S}v_p(a)\\ge\\frac12\\sum_{a\\in A}v_p(a).\n\\]\nIn particular the sum of the \\(k\\) smallest \\(p\\)-adic valuations must be at least half the total sum of valuations.\n\nWrite \\(S_p=\\sum v_p(a_i)\\). For any tuple of non-negative integers the sum of the \\(k\\) smallest entries is at most \\((k/n)S_p\\), with equality if and only if all entries are equal. Consequently:\n\n- if \\(k<n/2\\) then the minimal \\(k\\)-sum is strictly less than \\(S_p/2\\) whenever \\(S_p>0\\). Hence every valuation must vanish, so all elements of \\(A\\) equal \\(1\\), which is impossible;\n- if \\(k=n/2\\) the same inequality forces all valuations of every prime to be equal, hence all elements of \\(A\\) are equal, again impossible.\n\nThus no such set exists for any \\(k\\le 1005\\).\n\nIt remains only to exhibit a set for \\(k=1006\\). Take the consecutive powers\n\\[\nA=\\{2^{N+1},\\dots,2^{N+n}\\}\n\\]\nwith \\(N\\) sufficiently large (e.g., \\(N\\ge 504007\\)). The single prime \\(p=2\\) then satisfies\n\\[\n\\text{sum of the }1006\\text{ smallest exponents}\\ge\\text{sum of the }1004\\text{ largest exponents},\n\\]\nand therefore every \\(1006\\)-sum of exponents is at least half the total. All other primes have vanishing valuations, so the divisibility condition holds.\n\nHence the smallest possible \\(k\\) is \\(1006\\).",
+      "answer": "1006",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student reports the same numerical value 1006 as the reference k=1006; omitting the variable name is only a notation/formatting difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "Let \\(n\\ge 2\\) and let\n\\[S=\\sum_{i=1}^n(x_i-x_{i+1})^2,\\]\nwhere \\(x_{n+1}=x_1\\) and the \\(x_i\\) are pairwise distinct integers. Write \\(d=\\max x_i-\\min x_i\\ge n-1\\) and \\(L=\\sum|x_i-x_{i+1}|\\ge 2d\\). For every integer \\(k\\ge 1\\) one has the identity\n\\[k^2=3k-2+(k-1)(k-2),\\]\nwith \\((k-1)(k-2)\\ge 0\\). Consequently\n\\[S=3L-2n+\\sum(|\\delta_i|-1)(|\\delta_i|-2)\\ge 3L-2n\\ge 6d-2n\\ge 6(n-1)-2n=4n-6.\\]\nEquality holds if and only if every consecutive difference satisfies \\(|\\delta_i|\\in\\{1,2\\}\\), \\(L=2d\\) and \\(d=n-1\\). The last two conditions force the set \\(\\{x_i\\}\\) to be \\(n\\) consecutive integers (say \\(\\{1,2,\\dots,n\\}\\)) arranged so that the cyclic sequence has total variation exactly \\(2(n-1)\\).\n\nSuch an arrangement exists: list the odd numbers from \\(1\\) to at most \\(n\\) in increasing order, followed by the even numbers from at most \\(n\\) down to \\(2\\). All consecutive differences are then \\(1\\) or \\(2\\), the two differences equal to \\(1\\) occur at the unique odd-even junction and at the closing step from \\(2\\) to \\(1\\), and the total variation equals \\(2(n-1)\\). Hence equality is attained and the minimal value of \\(S\\) is exactly \\(4n-6\\).",
+      "answer": "4n-6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same algebraic expression 4n-6; the only difference is LaTeX delimiters versus plain text."
+      }
+    }
+  ]
+}

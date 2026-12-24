@@ -1,0 +1,35 @@
+{
+  "model": "gemini-4-argon",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "Знайдемо область допустимих значень (ОДЗ) нерівності: знаменник дробу не може дорівнювати нулю, тому $x \\neq 0$.\n\nРозкладемо квадратний тричлен на множники:\n$$x^2 - x - 12 = (x - 4)(x + 3)$$\nТоді нерівність набуває вигляду:\n$$\\left|\\frac{x-5}{x}\\right|(x - 4)(x + 3) \\le 0$$\n\nОскільки модуль завжди невід'ємний, розглянемо два випадки:\n1) $\\left|\\frac{x-5}{x}\\right| = 0 \\iff x = 5$. При $x = 5$ ліва частина нерівності перетворюється на нуль, що задовольняє умову $\\le 0$ та належить ОДЗ. Отже, $x = 5$ є розв'язком.\n\n2) При $x \\neq 5$ та $x \\neq 0$ маємо $\\left|\\frac{x-5}{x}\\right| > 0$. Поділивши обидві частини нерівності на цей додатний вираз, отримаємо:\n$$(x - 4)(x + 3) \\le 0$$\nРозв'язком цієї нерівності є проміжок $x \\in [-3; 4]$. Враховуючи ОДЗ ($x \\neq 0$), отримуємо $x \\in [-3; 0) \\cup (0; 4]$.\n\nОб'єднуючи знайдені розв'язки, маємо остаточну відповідь:\n$$x \\in [-3; 0) \\cup (0; 4] \\cup \\{5\\}$$",
+      "answer": "[-3; 0) \\cup (0; 4] \\cup \\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the exact same set of real numbers: the union of the intervals [-3, 0) and (0, 4] with the singleton {5}. Omitting 'x \\in' is a minor notation difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Перепишемо дане рівняння у вигляді:\n$$x^4 - 2x^2\\sin y + 1 = 0$$\nВикористаємо основну тригонометричну тотожність $1 = \\sin^2 y + \\cos^2 y$ та виділимо повний квадрат:\n$$x^4 - 2x^2\\sin y + \\sin^2 y + \\cos^2 y = 0$$\n$$(x^2 - \\sin y)^2 + \\cos^2 y = 0$$\nОскільки квадрат будь-якого дійсного числа є невід'ємним, сума двох квадратів дорівнює нулю тоді і тільки тоді, коли кожен із доданків дорівнює нулю:\n$$\\begin{cases} x^2 - \\sin y = 0, \\\\ \\cos y = 0. \\end{cases}$$\nЗ другого рівняння маємо $\\sin y = \\pm 1$. Оскільки з першого рівняння $\\sin y = x^2 \\ge 0$, то можливий лише випадок $\\sin y = 1$.\n\nТоді отримуємо:\n1) $x^2 = 1 \\implies x = \\pm 1$;\n2) $\\sin y = 1 \\implies y = \\frac{\\pi}{2} + 2\\pi k, \\, k \\in \\mathbb{Z}$.",
+      "answer": "\\left(\\pm 1; \\frac{\\pi}{2} + 2\\pi k\\right), \\quad k \\in \\mathbb{Z}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer combines the two solution families from the reference answer into a single ordered-pair notation using \\pm 1 for x. Both represent the exact same set of solutions: x = 1 or x = -1, and y = \\frac{\\pi}{2} + 2\\pi k for k \\in \\mathbb{Z}."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Нехай $t = 2x+1$. Тоді $x = \\frac{t-1}{2}$. Підставимо цей вираз у задану рівність:\n$$f(t) = 4\\left(\\frac{t-1}{2}\\right)^2 + 14\\left(\\frac{t-1}{2}\\right) = (t-1)^2 + 7(t-1) = t^2 - 2t + 1 + 7t - 7 = t^2 + 5t - 6.$$\nТаким чином, функція має вигляд $f(x) = x^2 + 5x - 6$.\n\nРівняння $f(x) = 0$ набуває вигляду:\n$$x^2 + 5x - 6 = 0.$$\nОскільки дискримінант $D = 5^2 - 4 \\cdot 1 \\cdot (-6) = 49 > 0$, рівняння має два дійсні корені. За теоремою Вієта сума коренів цього квадратного рівняння дорівнює $-5$.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the exact same numerical value, -5, differing only in LaTeX math mode formatting."
+      }
+    }
+  ]
+}

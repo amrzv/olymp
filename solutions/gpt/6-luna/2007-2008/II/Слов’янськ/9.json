@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "Розглянемо два випадки. Якщо \\(x\\ge 1\\), маємо \\(x^2+3x-10=0\\), звідки з урахуванням умови підходить лише \\(x=2\\). Якщо \\(x<1\\), маємо \\(x^2-3x-4=0\\), звідки підходить лише \\(x=-1\\). Сума коренів: \\(2+(-1)=1\\).",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 1."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "Область визначення: \\(x\\ne0\\). Для таких \\(x\\), \\(\\frac{x^2+3x}{x}=x+3\\), а \\(\\sqrt{18}+\\sqrt2x=\\sqrt2(x+3)\\). Отже, \\((1-\\sqrt2)(x+3)<0\\), звідки \\(x>-3\\). Виключивши \\(x=0\\), дістаємо \\((-3,0)\\cup(0,+\\infty)\\).",
+      "answer": "\\((-3,0)\\cup(0,+\\infty)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same set: all real x greater than -3 except x=0."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Let \\(AB=x\\) and \\(BC=a\\). By the angle-bisector theorem, \\(BE:EC=AB:AC=1:2\\), so \\(BE=a/3\\) and \\(EC=2a/3\\). Stewart's theorem gives\n\\[\nAB^2\\cdot EC+AC^2\\cdot BE=BC\\bigl(AE^2+BE\\cdot EC\\bigr).\n\\]\nUsing \\(AC=2x\\) and \\(AE=EC=2a/3\\), this becomes\n\\[\n2ax^2=a\\left(\\frac{4a^2}{9}+\\frac{2a^2}{9}\\right)=\\frac{2a^3}{3},\n\\]\nso \\(a=\\sqrt3x\\). Thus \\(AB^2+BC^2=x^2+3x^2=4x^2=AC^2\\), and \\(\\angle B=90^\\circ\\). Since \\(AB/AC=1/2\\), \\(\\angle C=30^\\circ\\), hence \\(\\angle A=60^\\circ\\).",
+      "answer": "\\(\\angle A=60^\\circ,\\quad \\angle B=90^\\circ,\\quad \\angle C=30^\\circ\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same angles: A = 60°, B = 90°, and C = 30°."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Нехай після чергової операції сума чисел дорівнює \\(S\\). У сумі нових чисел кожне старе число враховується двічі, тому нова сума дорівнює \\(2S\\). Початкова сума — \\(1+2+3=6\\), отже після \\(n\\) операцій вона становитиме \\(6\\cdot 2^n\\). Для отримання \\(3000000\\) потрібно було б, щоб \\(2^n=3000000/6=500000\\), але \\(500000\\) не є степенем двійки. Тому це неможливо.",
+      "answer": "Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say “No” (Ні), so they are equivalent."
+      }
+    }
+  ]
+}

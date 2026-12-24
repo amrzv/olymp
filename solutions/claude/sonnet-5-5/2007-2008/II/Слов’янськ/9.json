@@ -1,0 +1,45 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "Розглянемо два випадки.\n\nВипадок 1: x ≥ 1. Тоді |x−1| = x−1, і рівняння має вигляд x^2+3x−3−7=0, тобто x^2+3x−10=0. Звідси x=2 або x=−5. Умові x ≥ 1 задовольняє лише x=2.\n\nВипадок 2: x < 1. Тоді |x−1| = 1−x, і рівняння має вигляд x^2+3−3x−7=0, тобто x^2−3x−4=0. Звідси x=4 або x=−1. Умові x < 1 задовольняє лише x=−1.\n\nОтже, коренями є 2 і −1, а їхня сума дорівнює 2+(−1)=1.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are 1, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "The expression is defined only for x\\neq 0. For such x, \\frac{x^2+3x}{x}=x+3. Since \\sqrt{18}=3\\sqrt2, the inequality becomes x+3<3\\sqrt2+\\sqrt2 x. Rearranging gives x(1-\\sqrt2)<3(\\sqrt2-1)=-3(1-\\sqrt2). Since 1-\\sqrt2<0, dividing by it reverses the inequality sign, so x>-3. Excluding x=0 from the domain gives x\\in(-3,0)\\cup(0,+\\infty).",
+      "answer": "x\\in(-3,0)\\cup(0,+\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set: the open interval (-3,0) union (0,+∞). The student's answer differs only in formatting, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Since AE = EC, triangle AEC is isosceles, so \\angle EAC=\\angle C=\\gamma. AE is the bisector, so \\angle A=2\\gamma and \\angle B=180^\\circ-3\\gamma. By the law of sines, AC/AB=\\sin B/\\sin C=\\sin 3\\gamma/\\sin\\gamma=3-4\\sin^2\\gamma. Setting this equal to 2 gives \\sin^2\\gamma=1/4. Since 3\\gamma<180^\\circ, \\gamma is acute, so \\gamma=30^\\circ. Then \\angle A=60^\\circ and \\angle B=90^\\circ. Check: in the right triangle with \\angle C=30^\\circ, AB=AC/2, which agrees with AC=2AB.",
+      "answer": "\\angle A=60^\\circ,\\ \\angle B=90^\\circ,\\ \\angle C=30^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer gives the same angle values as the reference: A = 60°, B = 90°, C = 30°. Only the LaTeX spacing differs."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Нехай у вершинах стоять числа a, b, c із сумою S = a+b+c. Після операції числа стають b+c, a+c, a+b, тому нова сума дорівнює 2(a+b+c) = 2S. Отже, сума подвоюється при кожній операції. Початкова сума дорівнює 1+2+3 = 6, тому після n операцій сума дорівнює 6·2^n = 3·2^{n+1}. Якби вона дорівнювала 3000000, то 2^{n+1} = 1000000 = 2^6·5^6. Але ліва частина є степенем двійки, а права ділиться на 5, тому рівність неможлива.",
+      "answer": "Ні, не може.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is \"Ні\" (No). The student's \"Ні, не може\" means \"No, it cannot\", which is the same negative answer with only a slight elaboration."
+      }
+    }
+  ]
+}

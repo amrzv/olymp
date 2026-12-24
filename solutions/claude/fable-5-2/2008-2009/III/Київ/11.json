@@ -1,0 +1,35 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "Let $a=2008$, $b=2009$, $A=\\sqrt{a+\\sqrt b}+\\sqrt{b+\\sqrt a}$, $B=\\sqrt{a+\\sqrt a}+\\sqrt{b+\\sqrt b}$. Both numbers are positive, so it suffices to compare their squares.\n\n$A^2=a+b+\\sqrt a+\\sqrt b+2\\sqrt{(a+\\sqrt b)(b+\\sqrt a)}$,\n$B^2=a+b+\\sqrt a+\\sqrt b+2\\sqrt{(a+\\sqrt a)(b+\\sqrt b)}$.\n\nSo we only need to compare the products under the roots:\n$(a+\\sqrt b)(b+\\sqrt a)-(a+\\sqrt a)(b+\\sqrt b)=a\\sqrt a+b\\sqrt b-a\\sqrt b-b\\sqrt a=(a-b)(\\sqrt a-\\sqrt b)>0$,\nbecause $a\\ne b$ and the two factors have the same sign.\n\nHence $A^2>B^2$, and since $A,B>0$, we get $A>B$, i.e.\n$\\sqrt{2008+\\sqrt{2009}}+\\sqrt{2009+\\sqrt{2008}}>\\sqrt{2008+\\sqrt{2008}}+\\sqrt{2009+\\sqrt{2009}}$.",
+      "answer": "$\\sqrt{2008+\\sqrt{2009}}+\\sqrt{2009+\\sqrt{2008}} > \\sqrt{2008+\\sqrt{2008}}+\\sqrt{2009+\\sqrt{2009}}$ (the first number is greater)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the first number is greater. The student's explicit inequality is consistent with this claim (the mixed-radical sum is indeed the larger one), so the meaning agrees with the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "Suppose $3\\pi$ is a period of $f$. Then $f(3\\pi)=f(0)=0$. We have $f(3\\pi)=\\cos(3\\pi n)\\cdot\\sin\\frac{2009\\cdot 3\\pi}{n^2}=(-1)^n\\sin\\frac{6027\\pi}{n^2}$, so $\\sin\\frac{6027\\pi}{n^2}=0$, i.e. $\\frac{6027}{n^2}$ is an integer. Since $6027=3\\cdot 7^2\\cdot 41$, the condition $n^2\\mid 6027$ gives $n=1$ or $n=7$.\n\nCheck (the function is defined on all of $\\mathbb{R}$):\n\n$n=1$: $f(x+3\\pi)=\\cos(x+3\\pi)\\sin(2009x+6027\\pi)=(-\\cos x)(-\\sin 2009x)=f(x)$.\n\n$n=7$: $f(x)=\\cos 7x\\cdot\\sin 41x$, and $f(x+3\\pi)=\\cos(7x+21\\pi)\\sin(41x+123\\pi)=(-\\cos 7x)(-\\sin 41x)=f(x)$.\n\nHence $3\\pi$ is a period exactly for $n=1$ and $n=7$.",
+      "answer": "n = 1,\\ n = 7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the solution set n = 1 and n = 7; only the notation differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "Number the rows and columns 1,…,2009; the central cell is (1005,1005). The king distance from the centre to the cell (i,j) is max(|i−1005|,|j−1005|). In a \"correct\" filling the cells containing 1 lie exactly one in each row and one in each column.\n\nUpper bound. Suppose every 1 is at distance at least 503 from the centre. Then the 1005×1005 square formed by rows 503,…,1507 and columns 503,…,1507 (all cells at distance ≤ 502) contains no 1. Each of the 1005 rows 503,…,1507 contains a 1, and it must lie in one of the remaining 2009−1005 = 1004 columns. By the pigeonhole principle two of these 1's lie in the same column, a contradiction. Hence the distance is at most 502.\n\nExample. Put in cell (i,j) the number from {1,…,2009} congruent to j−i−1003 modulo 2009. Each row and each column then contains every number exactly once, so the filling is correct. The 1's stand in the cells with j ≡ i+1004 (mod 2009).\n- For 1 ≤ i ≤ 1005: j = i+1004, and the distance is max(1005−i, i−1) ≥ 502, with equality at i = 503 (cell (503,1507)).\n- For 1006 ≤ i ≤ 2009: j = i−1005, and the distance is max(i−1005, 2010−i) ≥ 503.\nSo the nearest 1 is at distance exactly 502.\n\nTherefore the largest possible value is 502.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 502."
+      }
+    }
+  ]
+}

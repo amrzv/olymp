@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "The expression is undefined at \\(x=0\\). At \\(x=5\\), the absolute-value factor vanishes, so equality holds. For \\(x\\ne 0,5\\), that factor is positive, so the inequality is equivalent to \\((x-4)(x+3)\\le 0\\). This quadratic is nonpositive exactly between its roots, including both endpoints, so we take \\([-3,4]\\), remove \\(0\\), and add \\(5\\).",
+      "answer": "\\(x\\in[-3,0)\\cup(0,4]\\cup\\{5\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers include every real number from -3 through 4 except 0, plus 5. The semicolons and commas are just different interval separators."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Перепишемо рівняння у вигляді \\((x^2-1)^2+2x^2(1-\\sin y)=0\\). Оскільки \\(\\sin y\\le 1\\), обидва доданки невід’ємні, тому кожен із них має дорівнювати нулю. З першого маємо \\(x^2=1\\), а тоді з другого — \\(\\sin y=1\\), тобто \\(y=\\frac{\\pi}{2}+2\\pi k\\), де \\(k\\in\\mathbb{Z}\\). Навпаки, за цих значень обидва доданки дорівнюють нулю.",
+      "answer": "\\((x,y)=\\left(\\pm 1,\\frac{\\pi}{2}+2\\pi k\\right),\\quad k\\in\\mathbb{Z}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ± sign gives both x = −1 and x = 1, and each is paired with y = π/2 + 2πk for every integer k."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Покладемо \\(t=2x+1\\). Коли \\(x\\) пробігає всі дійсні числа, \\(t\\) також набуває всіх дійсних значень. Підставивши \\(x=\\frac{t-1}{2}\\), дістаємо \\(f(t)=(t-1)^2+7(t-1)=(t-1)(t+6)\\). Отже, корені рівняння — \\(1\\) і \\(-6\\), а їхня сума дорівнює \\(-5\\).",
+      "answer": "\\(-5\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number -5; only the LaTeX delimiters differ."
+      }
+    }
+  ]
+}

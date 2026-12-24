@@ -1,0 +1,35 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "The coefficient of $x^2$ can be zero, so there are two cases.\n\n**Case 1: $k=1$.** The equation is linear: $5x+8=0$. It has exactly one root, $x=-\\frac{8}{5}$, so $k=1$ works.\n\n**Case 2: $k\\ne 1$.** The equation is quadratic, so it has exactly one root (a double root) if and only if its discriminant is zero:\n$$D=(k+4)^2-4(k-1)(k+7)=k^2+8k+16-4(k^2+6k-7)=-3k^2-16k+44=0.$$\nThis gives $3k^2+16k-44=0$, so\n$$k=\\frac{-16\\pm\\sqrt{256+528}}{6}=\\frac{-16\\pm 28}{6}.$$\nHence $k=2$ or $k=-\\frac{22}{3}$. Both differ from $1$.\n\n**Check.**\n- For $k=2$ the equation is $x^2+6x+9=(x+3)^2=0$, so $x=-3$.\n- For $k=-\\frac{22}{3}$, multiplying the equation by $-3$ gives $25x^2+10x+1=(5x+1)^2=0$, so $x=-\\frac15$.",
+      "answer": "$k\\in\\left\\{-\\dfrac{22}{3};\\ 1;\\ 2\\right\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference lists k = 1, 2m, -22/3, while the student gives k = 1, 2, -22/3. The values 1 and -22/3 agree, but 2m is not equal to 2 unless m = 1, and nothing in the answers establishes that. The \"m\" may be a typo in the reference, which should be checked against the problem statement, but as written the two sets differ."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "**Область допустимих значень:** $x^2-x\\ge 0$, тобто $x(x-1)\\ge 0$, звідки $x\\in(-\\infty;0]\\cup[1;+\\infty)$.\n\nОскільки $\\sqrt{x^2-x}\\ge 0$, розглянемо два випадки.\n\n**1)** $\\sqrt{x^2-x}=0$, тобто $x=0$ або $x=1$. Тоді ліва частина дорівнює нулю, і нерівність виконується. Отже, обидва значення є розв’язками.\n\n**2)** $\\sqrt{x^2-x}>0$. Тоді можна поділити обидві частини на цей додатний множник:\n$$x^2-x-2\\ge 0 \\iff (x-2)(x+1)\\ge 0 \\iff x\\le -1 \\text{ або } x\\ge 2.$$\nДля всіх таких $x$ маємо $x^2-x\\ge 2>0$, тому вони входять до області допустимих значень і задовольняють умову цього випадку.\n\nОб’єднавши обидва випадки, отримуємо:\n$$x\\in(-\\infty;-1]\\cup\\{0\\}\\cup\\{1\\}\\cup[2;+\\infty).$$",
+      "answer": "$x\\in(-\\infty;-1]\\cup\\{0\\}\\cup\\{1\\}\\cup[2;+\\infty)$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The sets differ. The reference answer includes all of (-∞, 1], but the student's set includes only (-∞, -1] and the isolated points 0 and 1 from that range. For example, x = 0.5 and x = -0.5 are in the reference set but not in the student's."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "We solve over the real numbers, the standard convention for a school problem of this kind. Using both equations,\n\n$$(x-1)^2+(y-1)^2+(z-1)^2=(x^2+y^2+z^2)-2(x+y+z)+3=3-2\\cdot 3+3=0.$$\n\nA sum of squares of real numbers is zero only if every term is zero. Hence $x-1=y-1=z-1=0$, that is, $x=y=z=1$.\n\nCheck: $1+1+1=3$ and $1^2+1^2+1^2=3$. So the system has exactly one real solution.\n\nRemark: the restriction to real numbers is essential. Over the complex numbers there are infinitely many solutions, for example $x=1+t,\\ y=1+\\omega t,\\ z=1+\\omega^2 t$, where $\\omega^2+\\omega+1=0$ and $t$ is arbitrary.",
+      "answer": "$(x,y,z)=(1,1,1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the single solution x = 1, y = 1, z = 1; the student only writes it as an ordered triple."
+      }
+    }
+  ]
+}

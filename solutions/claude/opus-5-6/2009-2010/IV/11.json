@@ -1,0 +1,65 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/11.md#1",
+      "solution": "Let $M=\\max\\{3a^2+2b,\\;3b^2+2a\\}$. The larger of two numbers is at least their arithmetic mean, so $$2M\\ge (3a^2+2b)+(3b^2+2a)=3\\left(a+\\tfrac13\\right)^2+3\\left(b+\\tfrac13\\right)^2-\\tfrac23\\ge-\\tfrac23,$$ hence $M\\ge-\\tfrac13$ for all real $a,b$. If $M=-\\tfrac13$, then equality holds throughout, so both squares must be zero, which gives $a=b=-\\tfrac13$. Conversely, for $a=b=-\\tfrac13$ both numbers equal $3\\cdot\\tfrac19-\\tfrac23=-\\tfrac13$, so $M=-\\tfrac13$ is attained. Therefore the least possible value of the larger number is $-\\tfrac13$, and it is attained only at $a=b=-\\tfrac13$.",
+      "answer": "$a=b=-\\frac{1}{3}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state a = b = -1/3; the only difference is LaTeX formatting of the fraction (\\frac13 vs \\frac{1}{3})."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#2",
+      "solution": "We work modulo 8 to bound $k$, then check the remaining small cases.\n\n**Case $k\\ge 3$.** Here $2k+1\\ge 7$, so both $2^{2k+1}$ and $9\\cdot 2^k$ are divisible by $8$. Hence $n^2\\equiv 5 \\pmod 8$. But the square of an integer is congruent only to $0$, $1$ or $4$ modulo $8$, so there are no solutions with $k\\ge 3$.\n\n**Cases $k=0,1,2$.**\n\n- $k=0$: $2+9+5=16=4^2$, so $n=4$ (since $n\\ge 0$).\n- $k=1$: $8+18+5=31$, and $5^2<31<6^2$, so this is not a perfect square.\n- $k=2$: $32+36+5=73$, and $8^2<73<9^2$, so this is not a perfect square.\n\nTherefore the only solution in non-negative integers is $k=0,\\ n=4$.",
+      "answer": "$(k,n)=(0,4)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's ordered pair (k,n)=(0,4) means k=0 and n=4, which is exactly the reference answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#4",
+      "solution": "As is standard in olympiad problems, $x,y$ are taken to be real numbers.\n\n**Example for $n=3$.** Let $s=\\sqrt3-1$ and let $x,y$ be the roots of $t^2-st-s=0$. Since $s>0$, the discriminant $s^2+4s$ is positive, so $x,y$ are real, with $x+y=s$ and $xy=-s$. Here $\\alpha=s$ is irrational, while\n$$x^2+y^2=s^2+2s=(s+1)^2-1=2,$$\n$$x^3+y^3=s^3+3s^2=s^2(s+3)=(4-2\\sqrt3)(2+\\sqrt3)=2.$$\nBoth sums are rational, so $n=3$ is possible.\n\n**Why $n\\ge4$ is impossible.** Suppose $A=x^2+y^2$, $B=x^3+y^3$ and $C=x^4+y^4$ are all rational, and put $p=xy$. Then\n$$p^2=\\frac{A^2-C}{2}\\in\\mathbb Q,\\qquad x^6+y^6=A^3-3p^2A\\in\\mathbb Q,\\qquad p^3=\\frac{B^2-(x^6+y^6)}{2}\\in\\mathbb Q.$$\nIf $p\\ne0$, then $p=p^3/p^2\\in\\mathbb Q$. If $p=0$, then $p$ is rational as well. So $p\\in\\mathbb Q$ in every case.\n\nNext, $B=(x+y)(x^2-xy+y^2)=\\alpha(A-p)$, where\n$$A-p=\\left(x-\\frac y2\\right)^2+\\frac34y^2.$$\nSince $\\alpha=x+y$ is irrational, $x$ and $y$ are not both zero, so $A-p>0$. Hence $\\alpha=\\dfrac{B}{A-p}$ is a quotient of rational numbers, so it is rational. This is a contradiction.\n\nTherefore the largest possible value is $n=3$.\n\n**Remark.** Realness of $x,y$ is used only to get $A-p\\ne0$. If complex numbers were allowed, $x,y=e^{\\pm i\\pi/6}$ would give the sums $\\sqrt3,\\,1,\\,0,\\,-1$ for $k=1,2,3,4$, so the restriction to real numbers matters.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer n=3 and the student's answer 3 denote the same value; the only difference is the omitted variable name."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#5",
+      "solution": "Let $S_N=1+2+\\dots+N=\\frac{N(N+1)}{2}$. If the numbers preceded by a minus sign have sum $M$, the value of the expression is $S_N-2M$. Hence the value never exceeds $S_N$ and always has the same parity as $S_N$. (The number 1 always enters with a plus sign.)\n\nSince $S_N$ is increasing and $S_{62}=1953<2010$, both parts require $N\\ge 63$.\n\n**1. Value 2010.** For $N=63$ we have $S_{63}=2016$, so we need $2M=2016-2010=6$, i.e. $M=3$. It is enough to put a minus only before 3:\n$$1+2-3+4+5+\\dots+63=2016-6=2010.$$\nSo the smallest value is $N=63$.\n\n**2. Value 2011.** Since 2011 is odd, $S_N$ must be odd. But $S_{63}=2016$ and $S_{64}=2080$ are even, so $N=63$ and $N=64$ are impossible, and $N\\ge 65$. For $N=65$ we have $S_{65}=2145$, so we need $2M=2145-2011=134$, i.e. $M=67=2+65$. Put minuses before 2 and 65 only:\n$$1-2+3+4+\\dots+64-65=2145-134=2011.$$\nSo the smallest value is $N=65$.",
+      "answer": "1) $N=63$; 2) $N=65$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give N=63 for part 1 and N=65 for part 2; the only difference is the numbering format."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#7",
+      "solution": "**Check.** If $f(x)=x+2$, then $f(0)=2$ and $f(x+f(x+2y))=x+(x+2y+2)+2=2x+2y+4=(2x+2)+(2y+2)=f(2x)+f(2y)$, so this function works.\n\n**Uniqueness.** Let $f$ satisfy the conditions.\n\n*Step 1: even $m\\ge 0$.* Setting $x=0$ gives $f(f(2y))=f(2y)+2$. (1)\nWe prove $f(2n)=2n+2$ for $n\\ge 0$ by induction. For $n=0$ this is given. If $f(2n)=2n+2$, then (1) with $y=n$ gives $f(2n+2)=f(f(2n))=f(2n)+2=2n+4$.\n\n*Step 2: even $m<0$.* For $k\\ge 1$ put $x=2k$, $y=-k$. Then $x+2y=0$ and $f(2k+f(0))=f(4k)+f(-2k)$, i.e. $f(2k+2)=f(4k)+f(-2k)$. By Step 1, $2k+4=4k+2+f(-2k)$, so $f(-2k)=-2k+2$.\nHence $f(m)=m+2$ for every even integer $m$.\n\n*Step 3: odd arguments.* Let $x,z$ be any odd integers and put $y=\\frac{z-x}{2}\\in\\mathbb{Z}$, so that $x+2y=z$. Since $2x$ and $2y$ are even, the equation gives\n$f(x+f(z))=(2x+2)+(2y+2)=x+z+4$. (2)\n\nFix an odd $z$.\n\n- Suppose $f(z)$ is even. Then $x=z-f(z)$ is odd, and (2) gives $f(z)=2z-f(z)+4$, so $f(z)=z+2$. This is odd, a contradiction.\n\n- So $f(z)$ is odd. Take $x=1$. Then $1+f(z)$ is even, so by Steps 1 and 2, $f(1+f(z))=f(z)+3$. By (2), $f(1+f(z))=z+5$. Hence $f(z)=z+2$.\n\nTherefore $f(x)=x+2$ for all integers $x$, and this is the only solution.",
+      "answer": "$f(x)=x+2$ for all $x\\in\\mathbb{Z}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same function, adding 2 to its argument; the variable name (k vs x) is immaterial, and the student's explicit integer domain is consistent with the reference, which states no conflicting domain."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#8",
+      "solution": "Invariant. Swapping two disjoint pairs $(x,y)$ and $(z,t)$ amounts to the two transpositions $x\\leftrightarrow z$, $y\\leftrightarrow t$. Each transposition changes the parity of the number of inversions, so every operation preserves this parity. The increasing order has $0$ inversions, and the decreasing order has $\\frac{n(n-1)}{2}$.\n\n1) $n=2009$. Here $\\frac{n(n-1)}{2}=2009\\cdot 1004$ is even, so both monotone orders have an even number of inversions. The arrangement $2,1,3,4,\\dots,2009$ has exactly one inversion, so it can never be turned into a monotone one. The answer is no.\n\n2) $n=2010$.\n\nLemma. Any three consecutive elements can be cyclically rotated with all other elements left in place.\n\nProof. Suppose the triple $a,b,c$ is followed by at least two more elements $d,e$. Perform five operations within these five places:\n$abcde\\to decab$ (swap $ab$ and $de$),\n$decab\\to cadeb$ (swap $de$ and $ca$),\n$cadeb\\to cebad$ (swap $ad$ and $eb$),\n$cebad\\to adbce$ (swap $ce$ and $ad$),\n$adbce\\to bcade$ (swap $ad$ and $bc$).\nThus $abc\\to bca$, and repeating this gives $cab$. If fewer than two elements follow the triple, then at least two precede it (since $n\\ge 6$), and the mirror-image sequence works, because an operation read from right to left is again an operation of the same kind. The lemma is proved.\n\nSorting. Suppose $1,\\dots,k-1$ already occupy the first $k-1$ places, where $k\\le n-2$. While $k$ stands at a place $p\\ge k+2$, rotate the triple at places $p-2,p-1,p$ so that $k$ moves to place $p-2$. If $k$ ends up at place $k+1$, rotate the triple at places $k,k+1,k+2$ so that $k$ moves to place $k$. The first $k-1$ places are not touched. Doing this for $k=1,2,\\dots,n-2$, we get $1,2,\\dots,n-2$ followed by $n-1,n$ in some order. In the same way, placing $n,n-1,\\dots,3$ in turn, we can get $n,n-1,\\dots,3$ followed by $1,2$ in some order.\n\nConclusion. If the initial number of inversions is even, the first procedure must end with $1,2,\\dots,n$, because $1,\\dots,n-2,n,n-1$ has one inversion, an odd number. If the initial number of inversions is odd, the second procedure must end with $n,n-1,\\dots,1$: this order has $\\frac{2010\\cdot 2009}{2}=1005\\cdot 2009$ inversions, an odd number, while $n,\\dots,3,1,2$ has one inversion fewer, an even number. So a monotone arrangement can always be reached. The answer is yes.",
+      "answer": "1. No, not always ($n=2009$); 2. Yes, always ($n=2010$)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says part 1 is 'not always' and part 2 is 'always'. The student gives the same conclusions: 'No, not always' for part 1 and 'Yes, always' for part 2. The added values n=2009 and n=2010 appear only to label the cases and do not contradict the reference."
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#1.2",
+      "solution": "Покладемо \\(g(n)=f(n)-2n\\). Тоді початкова рівність набуває вигляду \\(g(g(n))+2g(n)=2g(n)+5n\\), тобто \\(g(g(n))=5n\\).\n\nВизначимо \\(g(n)=-n\\) для \\(n\\ge 0\\) та \\(g(n)=-5n\\) для \\(n<0\\). Якщо \\(n>0\\), то \\(g(g(n))=g(-n)=5n\\); якщо \\(n<0\\), то \\(g(g(n))=g(-5n)=5n\\). Для \\(n=0\\) рівність також виконується. Отже, шукана функція існує: підходить \\(f(n)=2n+g(n)=2|n|-n\\).",
+      "answer": "Так.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm that such a function exists. The piecewise function in the reference is an example that supports the same conclusion."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.2",
+      "solution": "Позначимо \\(s=x+y+z\\), \\(p=xy+yz+zx\\), а суму трьох квадратів — через \\(S\\). За нерівністю між середнім арифметичним і геометричним маємо \\(s\\ge 3(xyz)^{1/3}\\ge3\\) і \\(p\\ge 3(xyz)^{2/3}\\ge3\\).\n\nЗа нерівністю Коші–Буняковського \\(S\\ge \\frac{(3+2s)^2}{3}\\ge27\\). З іншого боку, після розкриття дужок отримуємо \\(S=2s^2+4s+3-2p\\). Тому\n\\[3s^2-S=(s-3)(s-1)+2(p-3)\\ge0.\\]\n\nРівність у будь-якій із двох нерівностей можлива лише за \\(s=3\\). Тоді \\(s\\ge3(xyz)^{1/3}\\ge3\\) є ланцюжком рівностей, отже \\(x=y=z\\), а тому \\(x=y=z=1\\). При цих значеннях обидві межі досягаються.",
+      "answer": "\\((x,y,z)=(1,1,1)\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same equality case: x, y, and z are all 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.3",
+      "solution": "Якщо \\(3\\mid n\\), таблицю можна розбити на неперетинні квадрати \\(3\\times3\\). Сума в кожному з них від’ємна, тому й сума всієї таблиці від’ємна — суперечність.\n\nНехай \\(n=3k+r\\), де \\(r\\in\\{1,2\\}\\). Заповнимо кожен рядок першими \\(n\\) членами періодичної послідовності з періодом \\((k+1,0,-k-2)\\). Будь-які три послідовні члени мають суму \\(-1\\), тож сума в кожному квадраті \\(3\\times3\\) дорівнює \\(-3\\). Водночас у кожному рядку \\(k\\) повних періодів дають суму \\(-k\\), а останні \\(r\\) членів — суму \\(k+1\\). Отже, сума рядка дорівнює \\(1\\), а сума всієї таблиці — \\(n>0\\). Ця побудова підходить і для \\(n=1,2\\), коли квадратів \\(3\\times3\\) немає.",
+      "answer": "\\(\\{n\\in\\mathbb Z_{>0}: 3\\nmid n\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference does not restrict n to positive integers. For example, −1 is not a multiple of 3, but the student's set excludes it."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.4",
+      "solution": "For each prime \\(p\\), write \\(x_i=v_p(a_{560+i})\\), \\(A=v_p(560)\\), and \\(B=v_p(1600)\\). Then \\(x_0=A\\), \\(x_{1040}=B\\), and \\(x_{i+2}=|x_{i+1}-x_i|\\). Once two consecutive terms are at most \\(A\\), all later terms are at most \\(A\\). Also, a pair \\((A,t)\\) with \\(t\\ge A\\) is followed by \\(t-A,A,|t-2A|\\).\n\nIf \\(B>A\\), then whenever \\(x_{3j}=A\\) with \\(0\\le j\\le346\\), we must have \\(x_{3j+1}\\ge A\\); otherwise \\(x_{1040}\\le A\\). Thus \\(x_{3j+3}=A\\), and induction gives \\(x_{1041}=A\\). This applies to \\(p=2,5\\). For \\(p=7\\), the gcd of two consecutive exponents is invariant and equals \\(1\\), so \\(x_{1040}=0\\) forces \\(x_{1041}=1\\). For every other prime, \\(x_0=x_{1040}=0\\). A sequence starting at \\(0\\) repeats the triple \\((0,x_1,x_1)\\), and \\(1040\\equiv2\\pmod3\\), so \\(x_1=0\\). Hence \\(a_{1601}=560\\).\n\nNow \\(a_{1602}=1600\\cdot560/80^2=140\\), followed by \\(4\\) and \\(35\\). Since \\(4\\) and \\(35\\) are coprime and their product is \\(140\\), the triple \\((140,4,35)\\) repeats. As \\(2007-1602=405\\) is divisible by \\(3\\), we get \\(a_{2007}=140\\).\n\nTo verify attainability, choose \\(a_{560}=560\\) and \\(a_{561}=560^{693}\\cdot1600\\). For each prime, the rule for \\((A,t)\\) gives by induction \\(x_{3j}=A\\) and \\(x_{3j+1}=(693-2j)A+B\\) for \\(0\\le j\\le346\\), since the latter expression is at least \\(2A\\) for \\(j<346\\). Thus \\(x_{1039}=A+B\\) and \\(x_{1040}=B\\), as required. The sequence extends back to \\(a_0\\) by taking \\(a_{n-1}=a_na_{n+1}\\), which satisfies the recurrence because \\(a_n\\mid a_{n-1}\\).",
+      "answer": "140",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives 140, the same value the reference gives for a_{2007}."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#3.2",
+      "solution": "Для кожного \\(t\\ge 0\\) маємо\n\\[\n\\left(\\frac{1+t^2}{1+t}\\right)^3-\\frac{1+t^3}{2}\n=\\frac{(t-1)^4(t^2+t+1)}{2(1+t)^3}\\ge 0,\n\\]\nпричому рівність можлива лише при \\(t=1\\). Застосувавши цю оцінку до \\(a,b,c\\), а потім нерівність Гельдера, дістаємо\n\\[\n\\frac{(1+a^2)(1+b^2)(1+c^2)}{(1+a)(1+b)(1+c)}\n\\ge \\frac{\\sqrt[3]{(1+a^3)(1+b^3)(1+c^3)}}{2}\n\\ge \\frac{1+abc}{2}.\n\\]\nОскільки всі множники додатні, рівність у першій оцінці вимагає \\(a=b=c=1\\). За цих значень обидві частини початкової нерівності дорівнюють \\(1\\).",
+      "answer": "\\((a,b,c)=(1,1,1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both identify the same equality case: a, b, and c are all 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.2",
+      "solution": "Let \\(c=f(0)\\). Setting \\(x=0\\) gives \\(f(t)(f(c-t)+t)=0\\) for every \\(t\\). In particular, \\(f(c)=0\\): if \\(c\\ne0\\), take \\(t=0\\), and if \\(c=0\\), this is immediate. If \\(t\\ne0\\) and \\(f(t)\\ne0\\), then \\(f(c-t)=-t\\ne0\\). Applying the same relation at \\(c-t\\) yields \\(f(t)=t-c\\).\n\nSuppose some \\(y\\ne0\\) satisfies \\(f(y)\\ne0\\). The original equation at \\((c,y)\\) gives \\(f(c+y)f(-y)=-yf(y)\\ne0\\). Since \\(f(-y)\\ne0\\), the relation from \\(x=0\\) gives \\(f(c+y)=y\\), so \\(f(-y)=-f(y)\\). But the formula above gives \\(f(y)+f(-y)=(y-c)+(-y-c)=-2c\\). Hence \\(c=0\\), and \\(f(t)\\in\\{0,t\\}\\) for every \\(t\\). Now if \\(f(z)=0\\), the original equation at \\((z,y)\\) gives \\(-yf(z+y)=-y^2\\). Thus \\(f(z+y)=y\\ne0\\), forcing \\(z+y=y\\). Therefore the only zero is \\(0\\), and \\(f\\) is the identity.\n\nIf no such \\(y\\) exists, then \\(f\\) vanishes off \\(0\\), so the right-hand side is always zero. When \\(c=0\\), the left-hand side is also zero. When \\(c\\ne0\\), both factors could be nonzero only if \\(x+y=0\\) and \\(f(x)=y\\), which would give \\(f(x)=-x\\). This is impossible: \\(f(0)=c\\ne0\\), while \\(f(x)=0\\) for \\(x\\ne0\\). Finally, the identity satisfies the equation by \\((x+y)(x-y)=x^2-y^2\\).",
+      "answer": "\\(f(x)=x\\quad\\text{or}\\quad f(x)=\\begin{cases}c,&x=0,\\\\0,&x\\ne0,\\end{cases}\\qquad c\\in\\mathbb{R}.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the identity function or a function that is zero for every nonzero input and takes an arbitrary real value at zero. The parameters a and c are interchangeable."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.3",
+      "solution": "Для кожного натурального \\(m\\) маємо \\(1324+279m+5\\equiv 6\\pmod{9}\\), тож цей вираз ділиться на \\(3\\), але не на \\(9\\). Якби він дорівнював \\(n^k\\) для \\(k\\ge 2\\), то з \\(3\\mid n^k\\) випливало б \\(3\\mid n\\), а отже, \\(9\\mid n^k\\). Це суперечність.",
+      "answer": "Такого числа \\(k\\) не існує.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives k = 3, while the student says no such value of k exists."
+      }
+    }
+  ]
+}

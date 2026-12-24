@@ -1,0 +1,15 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/11.md#1",
+      "solution": "Let \\(f(x)=\\frac{ax+b}{cx+d}\\). From \\(f(0)=1\\) we obtain \\(b=d\\) with \\(d\\neq 0\\). From \\(f(1)=0\\) we obtain \\(a+b=0\\), hence \\(a=-d\\). Substituting into \\(f(2)=3\\) yields \\(\\frac{-d}{2c+d}=3\\), so \\(c=-\\frac{2}{3}d\\). Therefore \\(f(3)=\\frac{3a+b}{3c+d}=2\\).",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the value of f at 3 is 2; the student reports that same value. They therefore denote the same mathematical result, differing only in how the answer is written."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#1",
+      "solution": "Позначимо на координатній площині дані точки $M(-2; 3)$, $B(-2; 6)$ та $A(6; 6)$. Точки $M$ і $B$ мають однакову абсцису $x = -2$, тому відрізок $MB$ паралельний осі ординат $Oy$. Точки $B$ і $A$ мають однакову ординату $y = 6$, тому відрізок $BA$ паралельний осі абсцис $Ox$. Оскільки осі координат взаємно перпендикулярні, то $MB \\perp BA$, тобто $\\angle MBA = 90^\\circ$. Щоб чотирикутник $MBAK$ був прямокутником, його протилежні сторони мають бути паралельними й рівними, а всі кути — прямими. Для побудови точки $K$ проведемо через точку $A(6; 6)$ пряму, перпендикулярну до $BA$ (тобто паралельну осі $Oy$, задану рівнянням $x = 6$), а через точку $M(-2; 3)$ — пряму, перпендикулярну до $MB$ (тобто паралельну осі $Ox$, задану рівнянням $y = 3$). Точка перетину цих прямих і є шуканою вершиною $K(6; 3)$. Справді, сторони $MB$ і $AK$ лежать на вертикальних прямих $x = -2$ та $x = 6$ і мають довжину $MB = AK = |6 - 3| = 3$, а сторони $BA$ і $MK$ лежать на горизонтальних прямих $y = 6$ та $y = 3$ і мають довжину $BA = MK = |6 - (-2)| = 8$; усі кути між суміжними сторонами прямі, отже $MBAK$ є прямокутником. Знайдемо його площу: $S = MB \\cdot BA = 3 \\cdot 8 = 24$.",
+      "answer": "$K(6; 3)$, $S = 24$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same coordinates (6, 3) for point K using equivalent notations K = (6;3) and K(6; 3), and both give the same area value of 24. Omitting the subscript MBAK on S and the parenthetical generic unit label for square units does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#2",
+      "solution": "To bring a nut to its hollow, the squirrel runs from the hollow to the nut without a nut at speed $v_1 = 5\\,\\mathrm{m/s}$ and returns the same distance to the hollow with the nut at speed $v_2 = 3\\,\\mathrm{m/s}$. First, convert the total time to seconds: $T = 20\\,\\mathrm{min} = 20 \\cdot 60 = 1200\\,\\mathrm{s}$. Let $s$ (in meters) be the one-way distance between the hollow and the nut. Then the time spent running without the nut is $t_1 = \\frac{s}{5}$ seconds, and the time spent returning with the nut is $t_2 = \\frac{s}{3}$ seconds. Since the total time is $1200\\,\\mathrm{s}$, we have $\\frac{s}{5} + \\frac{s}{3} = 1200$, which simplifies to $\\frac{8s}{15} = 1200$, so $s = \\frac{1200 \\cdot 15}{8} = 2250\\,\\mathrm{m}$. Because the squirrel runs both to the nut and back to the hollow, the total distance it runs is $D = 2s = 2 \\cdot 2250 = 4500\\,\\mathrm{m}$ (or $4.5\\,\\mathrm{km}$). Check: $t_1 = \\frac{2250}{5} = 450\\,\\mathrm{s}$ ($7.5\\,\\mathrm{min}$) and $t_2 = \\frac{2250}{3} = 750\\,\\mathrm{s}$ ($12.5\\,\\mathrm{min}$), giving $t_1 + t_2 = 1200\\,\\mathrm{s} = 20\\,\\mathrm{min}$.",
+      "answer": "4500\\,\\mathrm{m}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the exact same quantity of 4500 meters; the only differences are language ('м.' in Ukrainian/Cyrillic vs. 'm' in English/SI) and LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#3",
+      "solution": "Позначимо через $A$, $N$ і $F$ множини учнів, які вивчають відповідно англійську, німецьку та французьку мови. За умовою задачі загальна кількість учнів дорівнює $100$, а потужності множин та їхніх перетинів такі: $|A| = 28$, $|N| = 30$, $|F| = 42$, $|A \\cap N| = 8$, $|F \\cap A| = 10$, $|N \\cap F| = 5$ і $|A \\cap N \\cap F| = 3$. За формулою включень-виключень знайдемо кількість учнів, які вивчають лише одну мову. Лише англійську вивчають $|A \\setminus (N \\cup F)| = |A| - |A \\cap N| - |F \\cap A| + |A \\cap N \\cap F| = 28 - 8 - 10 + 3 = 13$ учнів. Лише французьку вивчають $|F \\setminus (A \\cup N)| = |F| - |F \\cap A| - |N \\cap F| + |A \\cap N \\cap F| = 42 - 10 - 5 + 3 = 30$ учнів. Лише німецьку вивчають $|N \\setminus (A \\cup F)| = |N| - |A \\cap N| - |N \\cap F| + |A \\cap N \\cap F| = 30 - 8 - 5 + 3 = 20$ учнів. За формулою включень-виключень для трьох множин кількість учнів, які вивчають принаймні одну мову, дорівнює $|A \\cup N \\cup F| = |A| + |N| + |F| - |A \\cap N| - |F \\cap A| - |N \\cap F| + |A \\cap N \\cap F| = 28 + 30 + 42 - 8 - 10 - 5 + 3 = 80$. Отже, жодної з цих мов не вивчають $100 - |A \\cup N \\cup F| = 100 - 80 = 20$ учнів.",
+      "answer": "Лише англійську: 13 учнів; лише французьку: 30 учнів; лише німецьку: 20 учнів; жодної мови: 20 учнів.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the exact same counts for each category: 13 students study only English, 20 study only German, 30 study only French, and 20 study none of the languages. They differ only in formatting and ordering."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#5",
+      "solution": "Щоб виграти, перший учень повинен залишити другому на столі рівно 1 олівець, змусивши його взяти останній. Розглянемо виграшну стратегію: першим ходом перший учень бере 1 олівець, після чого на столі залишається $18 - 1 = 17$ олівців. Надалі, якщо другий учень бере $k \\in \\{1, 2, 3\\}$ олівців, перший учень у відповідь бере $4 - k$ олівців. Оскільки $k \\in \\{1, 2, 3\\}$, то $4 - k \\in \\{1, 2, 3\\}$, тобто такий хід завжди дозволений правилами, а за кожну пару ходів (другого і першого учнів) кількість олівців на столі зменшується рівно на $k + (4 - k) = 4$. Якщо перед ходом другого учня на столі лежить $4m + 1$ олівців ($m \\ge 1$), то після його ходу залишається $4m + 1 - k = (4 - k) + 4(m - 1) + 1 > 4 - k$ олівців, отже, перший учень завжди зможе взяти $4 - k$ олівців і залишити $4(m - 1) + 1$ олівців. Таким чином, після кожного ходу першого учня на столі послідовно залишатимуться 17, 13, 9, 5 і, нарешті, 1 олівець. Після цього хід переходить до другого учня, який змушений взяти останній олівець і програти. Зауважимо також, що позиції виду $4m + 1$ ($m \\ge 0$) є програшними (при $n = 1$ гравець одразу програє, а з $4m + 1$ при $m \\ge 1$ будь-який хід дозволяє супернику звести кількість олівців до $4(m - 1) + 1$), тому описана стратегія є єдиною виграшною проти оптимальної гри суперника.",
+      "answer": "Першим ходом взяти 1 олівець, а після кожного ходу другого учня, який бере $k$ олівців ($k \\in \\{1, 2, 3\\}$), брати $4 - k$ олівців.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the exact same winning strategy for the first player: take 1 pencil on the first move, and after each move where the second player takes k pencils (for k in {1, 2, 3}), take 4 - k pencils. Evaluating 4 - k for k = 1, 2, 3 gives 3, 2, and 1 respectively, which is mathematically equivalent to the case-by-case rule in the reference answer."
+      }
+    }
+  ]
+}

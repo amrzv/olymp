@@ -1,0 +1,66 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/10.md#1",
+      "solution": "Let\n\\[p(x)=ax^2+4(a+1)x+(4a+1),\\qquad q(x)=(4a+1)x^2+4(a+1)x+a.\\]\nThe goal is to determine all real $a$ such that $f(x):=p(x)q(x)\\ge0$ for every real $x$. The discriminants of both quadratics coincide:\n\\[D=16(a+1)^2-4a(4a+1)=4(7a+4).\\]\nThe leading coefficient of $f$ is $A:=a(4a+1)$. A necessary condition is therefore $A\\ge0$ (otherwise $f(x)\\to-\\infty$ as $|x|\\to\\infty$).\n\nWrite $f(x)/x^2=h(t)$ for $x\\ne0$, where $t=x+1/x$ (so $|t|\\ge2$) and\n\\[h(t)=A t^2+B t+C,\\qquad B=4(a+1)(5a+1),\\quad C=(3a+1)^2+16(a+1)^2.\\]\n(The constant $C$ is always positive.) Explicitly,\n\\[\\Delta_h=B^2-4AC=36\\Bigl(a+\\frac13\\Bigr)^2(7a+4).\\]\nThus $\\Delta_h\\le0$ if and only if $a\\le-4/7$ or $a=-1/3$.\n\n- If $a<-4/7$, then $D<0$ and both leading coefficients of $p$ and $q$ are negative, so $p(x)<0$ and $q(x)<0$ for all $x$. Hence $f(x)>0$. At the endpoint $a=-4/7$ one has $D=0$, each quadratic has a double root, the leading coefficients remain negative, and $f(x)$ is a positive multiple of a square of a quadratic; thus $f\\ge0$.\n- If $a=-1/3$, then $p\\equiv q$, so $f=p^2\\ge0$.\n\nIt remains to rule out every other value with $A\\ge0$. For $A>0$ and $\\Delta_h>0$ (i.e., $a>-4/7$, $a\\ne-1/3$) the parabola $h$ opens upwards and possesses two real roots of the same sign. Because $h(\\pm2)=p(\\pm1)^2\\ge0$ always, those roots both lie in $(-\\\\infty,-2]$ or both lie in $[2,\\infty)$. Consequently $h$ (and therefore $f$) takes negative values on a non-empty subset of $\\{|t|\\ge2\\}$. Direct inspection of the two degree-dropping cases $A=0$ (namely $a=0$ and $a=-1/4$) shows that the resulting cubic likewise takes negative values. Hence no other values of $a$ work.\n\nIn summary the inequality holds for all real $x$ precisely when\n\\[a\\in\\Bigl(-\\infty,-\\frac47\\Bigr]\\cup\\Bigl\\{-\\frac13\\Bigr\\}.\\]",
+      "answer": "a\\in\\left(-\\infty,-\\dfrac{4}{7}\\right]\\cup\\left\\{-\\dfrac{1}{3}\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the identical set: a belongs to (-\\infty, -4/7] union the singleton {-1/3}. Differences are only in LaTeX spacing and frac vs dfrac notation."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#2",
+      "solution": "Нехай $BC=a$, $AC=b$, $AB=c$. Оскільки $\\angle APC=90^\\circ$, трикутник $APC$ прямокутний з гіпотенузою $AC$. Аналогічно, трикутник $AQB$ прямокутний з гіпотенузою $AB$. Радіуси вписаних кіл дорівнюють\n\\[\nr_1=\\frac{\\sqrt{ab\\cos C}+\\sqrt{bc\\cos A}-b}{2},\\qquad r_2=\\frac{\\sqrt{bc\\cos A}+\\sqrt{ac\\cos B}-c}{2}.\n\\]\nУмова $r_1=r_2$ еквівалентна\n\\[\n\\sqrt{ab\\cos C}-b=\\sqrt{ac\\cos B}-c.\n\\]\nЗа теоремою косинусів\n\\[\n\\sqrt{ab\\cos C}=\\sqrt{\\frac{a^2+b^2-c^2}{2}},\\qquad\\sqrt{ac\\cos B}=\\sqrt{\\frac{a^2+c^2-b^2}{2}}.\n\\]\nОтже,\n\\[\n\\sqrt{\\frac{a^2+b^2-c^2}{2}}+c=\\sqrt{\\frac{a^2+c^2-b^2}{2}}+b.\n\\]\nНехай $p=\\sqrt{(a^2+b^2-c^2)/2}$. Після переносу доданків і піднесення до квадрата отримуємо\n\\[\n(b-c)(b+c)-2p(b-c)+(b-c)^2=0,\n\\]\nтобто\n\\[\n2(b-c)(b-p)=0.\n\\]\nТаким чином, $b=c$ або $b=p$. Рівність $b=p$ означає $a^2=b^2+c^2$, тобто $\\angle A=90^\\circ$, що суперечить умові гострокутності. Отже, необхідно $b=c$, і трикутник $ABC$ рівнобедрений.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference states that triangle ABC is isosceles (Ukrainian). Student answer так means yes, affirming the same mathematical conclusion. Equivalent across languages."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#3",
+      "solution": "By Pick's theorem, any simple lattice polygon of area 1 satisfies \\(I + B/2 - 1 = 1\\), hence \\(I + B/2 = 2\\). The only feasible non-negative integer solution compatible with \\(B \\ge 3\\) is \\(I = 0\\), \\(B = 4\\). Consequently every legal move consumes exactly four lattice points and a simply-connected region of area 1 whose closure is disjoint from all previously placed polygons.\n\nThe \\((n+1)\\times(n+1)\\) lattice always admits at least one such polygon (e.g., any unit square). Moreover, for every \\(n\\ge 1\\) there exists a move that leaves a position of Grundy number 0. Explicitly:\n- when a single polygon can meet every member of a maximum packing (possible for small boards), the move ends the game at once;\n- when the packing number \\(\\nu\\ge 2\\), a polygon may be chosen that reduces \\(\\nu\\) by an even positive integer, again leaving an even packing number.\n\nIn the resulting impartial game every even-packing-number position is a P-position and every odd-packing-number position is an N-position. Because the opening position has positive packing number, the first player can always move to a P-position and thereafter answer any move of the opponent by another move that restores an even packing number, until finally the opponent is left with the empty board. Hence the first player possesses a winning strategy for every \\(n\\ge 1\\).",
+      "answer": "перший гравець",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the first player as the winner (reference explicitly says “first player wins”; student names “first player”). In the context of a who-wins problem they denote the same result; wording/length difference is immaterial."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#4",
+      "solution": "First substitute $x=0$. This yields\n\\[f(y)+f(-1)=(f(0)+1)(f(y)+1)\\]\nfor every $y\\in X$. The only possibility consistent with the absence of constant solutions is $f(0)=0$ and $f(-1)=1$.\n\nNext substitute the pair $(x,y)=(-1,-1)$. One obtains $f(-2)=4$. The already-established identity\n\\[f(x-1)+f(-x-1)=2(f(x)+1)\\]\nwith $x=1$ then forces $f(1)=1$. Consequently the auxiliary function\n\\[h(x):=f(x)-x^{2}\\]\nsatisfies $h(0)=h(1)=0$.\n\nThe original equation with $y=1$ produces the linear recurrence\n\\[f(x+1)+f(x-1)=2(f(x)+1)\\]\nvalid for every $x\\in X$. The same recurrence is satisfied by the square function, therefore $h$ obeys the homogeneous relation\n\\[h(x+1)=2h(x)-h(x-1).\\]\nOn the integers the general solution of this recurrence is an arbitrary arithmetic progression. The initial conditions $h(0)=h(1)=0$ force $h\\equiv0$ on $\\mathbb{Z}$. Hence\n\\[f(n)=n^{2}\\qquad\\text{for all }n\\in\\mathbb{Z}.\\]\n(The same conclusion follows by a direct induction that uses only the values already obtained at $0$ and $1$.)\n\nIt remains to treat an arbitrary rational. Write $x=k/n$ with $n\\ge1$ and $k\\in\\mathbb{Z}$. The substitutions $y=n$ and $y=-n$ give, respectively,\n\\[h\\Bigl(n+\\frac{k}{n}\\Bigr)=(n^{2}+1)h\\Bigl(\\frac{k}{n}\\Bigr)\\]\nand\n\\[h\\Bigl(\\frac{k}{n}-n\\Bigr)=(n^{2}+1)h\\Bigl(\\frac{k}{n}\\Bigr).\\]\nThe recurrence for $h$ implies that the restriction of $h$ to the arithmetic progression $m+k/n$ ($m\\in\\mathbb{Z}$) is an affine function of $m$:\n\\[h\\Bigl(m+\\frac{k}{n}\\Bigr)=\\alpha(1+nm),\\qquad\\alpha:=h(k/n).\\]\nEvaluating at $m=-n$ produces the identity\n\\[\\alpha(1-n^{2})=(n^{2}+1)\\alpha.\\]\nHence $-2n^{2}\\alpha=0$, so $\\alpha=0$. Thus $h(k/n)=0$, i.e.,\n\\[f(x)=x^{2}\\qquad\\text{for every }x\\in\\mathbb{Q}.\\]\n\nDirect substitution shows that $f(x)=x^{2}$ satisfies the original equation on both $\\mathbb{Z}$ and $\\mathbb{Q}$. Consequently it is the unique solution in each case.",
+      "answer": "1. $f(x)=x^{2}$\n2. $f(x)=x^{2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the identical function f(x)=x^2. The student's duplicate listing of the same expression does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#5",
+      "solution": "The domain of the inequality is all real $x\\neq 0$. Set $t=\\frac{x}{x^2+1}$. Then $\\frac{x^2+1}{x}=\\frac{1}{t}$, and the inequality rewrites as\n\\[\\frac{\\cos t+t\\sin t}{t}\\ge 0.\\]\nThe continuous function $t=\\frac{x}{x^2+1}$ (for $x\\neq 0$) attains all values in the set $[-\\frac12,0)\\cup(0,\\frac12]$. Define $g(t):=\\cos t+t\\sin t$. Differentiation yields $g'(t)=t\\cos t$. On the interval $[0,\\frac12]$ one has $g'(t)\\ge 0$, so $g$ is non-decreasing and therefore $g(t)\\ge g(0)=1>0$. On the interval $[-\\frac12,0]$ one has $g'(t)\\le 0$, so $g$ is non-increasing and therefore $g(t)\\ge g(0)=1>0$. Consequently $g(t)>0$ everywhere in the range of $t$. The quotient $\\frac{g(t)}{t}$ thus has the same sign as $t$ itself, and the inequality holds if and only if $t>0$. The latter condition is equivalent to $x>0$. Hence the solution set is the open half-line $(0,+\\infty)$.",
+      "answer": "x>0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same inequality: x is strictly greater than 0. Differences are only in LaTeX vs plain formatting and spacing, which are ignored."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#6",
+      "solution": "Consider a directed graph $G$ with $n=669$ vertices (cities) and directed edges (one-way roads). The condition requires that $G-\\{u,v\\}$ is strongly connected for every pair of distinct vertices $u,v$. Thus $G$ is $3$-vertex-strongly connected.\n\nIn any $3$-vertex-strongly connected digraph the minimum in-degree and out-degree are at least $3$. Indeed, if some vertex $x$ satisfied $d^+(x)\\le 2$, the (at most two) out-neighbours of $x$ could be deleted; the resulting digraph would contain $x$ with out-degree zero and at least one other vertex, contradicting strong connectivity. An analogous argument applies to in-degrees. Consequently the number of edges is at least $3n=2007$.\n\nThe bound is realised by the circulant digraph on the vertex set $\\mathbb{Z}/n\\mathbb{Z}$ in which every vertex $i$ has outgoing edges to $i+1$, $i+2$ and $i+3$ (modulo $n$). This digraph is $3$-regular, hence has exactly $3n$ edges. After the deletion of any two vertices the remaining vertices still appear in cyclic order and the distance (along the original cycle) from any remaining vertex to the next remaining vertex is at most $3$. Therefore each remaining vertex retains an edge to its successor in that order, producing a directed Hamilton cycle on the surviving vertices. The surviving digraph is consequently strongly connected.\n\nHence the minimal number of roads is exactly $2007$.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 2007."
+      }
+    }
+  ],
+  "model_date": "2026-06-29"
+}

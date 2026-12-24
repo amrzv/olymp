@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#3",
+      "solution": "The equations give \\((x-1)^2+(y-1)^2+(z-1)^2=(x^2+y^2+z^2)-2(x+y+z)+3=3-6+3=0\\). Each square is nonnegative, so each must vanish. Thus \\(x=y=z=1\\), and this triple satisfies both equations.",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ordered triple (x,y,z) = (1,1,1) states exactly that x = 1, y = 1, and z = 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#4",
+      "solution": "Let \\(h=\\sqrt D\\). Since \\(D=p^2-4q\\), completing the square gives \\(P(x)=(x+p/2)^2-h^2/4\\). Thus \\[P(x)+P(x+h)=(x+p/2)^2+(x+p/2+h)^2-h^2/2=2\\left(x+\\frac{p+h}{2}\\right)^2.\\] This vanishes only at \\(x=-(p+h)/2\\), a double root.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives the value of the unique root in terms of p and q. That expression is not identically equal to 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#5",
+      "solution": "Let \\(m_1<\\cdots<m_5\\) be the third-column entries in increasing order. In each of the \\(i\\) rows whose third entry is at most \\(m_i\\), the first three numbers are all at most \\(m_i\\). These are \\(3i\\) distinct positive integers, so \\(m_i\\ge 3i\\). Thus the sum is at least \\(3(1+2+3+4+5)=45\\).\n\nTo attain the bound, fill the first three positions of successive rows with the triples \\((1,2,3),(4,5,6),\\ldots,(13,14,15)\\), and the last two positions with the pairs \\((16,17),(18,19),\\ldots,(24,25)\\). Each row is increasing, and the third-column entries are \\(3,6,9,12,15\\).",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers equal 45."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "The equation has exactly one root if a=k-1 ≠ 0 and D=0, or a=0 and b=k+4 ≠ 0. Compute D=-3k^{2}-16k+44=0 yields 3k^{2}+16k-44=0 with solutions k=2 and k=-22/3 (both a ≠ 0). For k=1, a=0 but b=5 ≠ 0, yielding one root.",
+      "answer": "1, 2, -\\frac{22}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference lists k values as 1, 2m, -22/3; student lists 1, 2, -22/3. 2m differs from 2."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "Consider the domain of the expression: x^2 - x >= 0 implies x(x - 1) >= 0, hence x <= 0 or x >= 1. Let t = sqrt(x^2 - x) >= 0. The inequality is (x^2 - x - 2) t >= 0. This holds if x^2 - x - 2 >= 0 when t > 0, or when t = 0. Solving x^2 - x - 2 = (x - 2)(x + 1) >= 0 gives x <= -1 or x >= 2. t = 0 when x = 0 or x = 1. Intersecting the conditions x <= -1 or x >= 2 with the regions where t > 0 (x < 0 or x > 1) within the domain, and adding the points where t = 0, yields the solution set.",
+      "answer": "(-\\infty, -1] \\cup \\{0\\} \\cup \\{1\\} \\cup [2, \\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference denotes all x≤1 or x≥2; student denotes x≤-1 or x=0 or x=1 or x≥2. Different sets."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "Let \\( s = x+y+z = 3 \\) and \\( q = x^2 + y^2 + z^2 = 3 \\). Then \\( \\sum (x_i - 1)^2 = q - 3 \\cdot 1^2 = 3-3=0 \\). Hence each deviation is zero, so \\( x=y=z=1 \\). This satisfies both equations, and the non-negativity of the sum of squares forces uniqueness over the reals.",
+      "answer": "(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference assigns x=1, y=1, z=1; student's (1,1,1) is standard ordered triple notation for the identical values."
+      }
+    }
+  ]
+}

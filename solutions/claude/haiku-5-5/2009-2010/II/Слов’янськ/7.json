@@ -1,0 +1,35 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#1",
+      "solution": "Нехай минулорічна ціна лиж дорівнює P. Влітку ціну знизили на 10%, тобто стала P·0.9. Взимку ціну підняли на 10%, тобто стала 0.9P·1.1 = 0.99P. Отже, ціна цієї зими становить 0.99P, що на 0.01P, тобто на 1% менше за минулу зиму.",
+      "answer": "Ціна цієї зими на 1% нижча за минулу (становить 99% від минулорічної ціни).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference says the price decreased by 1%; student says this winter's price is 1% lower than last year's (99% of last year's price). Both express the same 1% decrease relative to the previous price."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#4",
+      "solution": "Since $bc=7(a-15)$, the product $bc$ is divisible by $7$, so one of the primes $b,c$ equals $7$. Also $bc>0$ forces $a>15$.\\n\\nCase 1: $b=7$. Then $7c=7(a-15)$, so $a=c+15$. If $c$ is odd, then $a=c+15$ is even and at least $17$, so it is not prime. Hence $c=2$ and $a=17$, which is prime. Check: $7\\cdot17-7\\cdot2=119-14=105$.\\n\\nCase 2: $c=7$. By symmetry in $b$ and $c$, we get $b=2$ and $a=17$. Check: $7\\cdot17-2\\cdot7=105$.\\n\\nIf $b=c=7$, then $a=22$, which is not prime, so this gives no solution (it is already covered by the case analysis).\\n\\nTherefore the only triples are $(17,7,2)$ and $(17,2,7)$.",
+      "answer": "$(a,b,c)=(17,7,2)$ and $(a,b,c)=(17,2,7)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two ordered triples (17,7,2) and (17,2,7); the student's version only adds variable names (a,b,c), which is a notational difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#5",
+      "solution": "Найменша сума: число $100000 = 8\\cdot 12500$ ділиться на 8, а сума його цифр дорівнює 1. Сума цифр будь-якого натурального числа не менша за 1, тож мінімум дорівнює 1. Найбільша сума: число ділиться на 8 тоді й лише тоді, коли його останні три цифри утворюють число, що ділиться на 8, бо $1000$ ділиться на 8. Нехай останні три цифри $a,b,c$ (сотні, десятки, одиниці). Тоді $100a+10b+c\\equiv 4a+2b+c \\pmod 8$. Перевіряємо трицифрові числа з сумою цифр $s\\ge 25$: для $s=25,26,27$ усі перестановки множин $\\{9,9,7\\},\\{9,8,8\\},\\{9,9,8\\},\\{9,9,9\\}$ дають остачі $4a+2b+c\\in\\{5,3,7,4,2,1,6,5,3,7\\}$, тобто ненульові, отже жодне не ділиться на 8. Тому сума останніх трьох цифр не перевищує 24, і число $888$ (ділиться на 8, бо $888=8\\cdot111$) має суму 24. Перші три цифри дають суму не більше $27$. Отже, сума всіх цифр не більша за $27+24=51$. Ця оцінка досягається на числі $999888 = 8\\cdot 124986$, сума цифр якого $27+24=51$. Отже, мінімум $=1$, максимум $=51$.",
+      "answer": "Найменша сума цифр: $1$ (число $100000$). Найбільша сума цифр: $51$ (число $999888$).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer gives minimum 1 and maximum 51. The student's answer states the smallest digit sum is 1 and the largest is 51, matching both values in the same order; the example numbers are extra justification and do not conflict."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/8.md#1",
+      "solution": "Якщо \\(n\\) парне, то \\(n^2-12n+46=(n-6)^2+10\\) — парне число, більше за \\(2\\), отже не просте. Тому \\(n\\) має бути непарним. Тоді \\(n^2-10n+23=(n-5)^2-2\\) парне, а щоб воно було простим, мусить дорівнювати \\(2\\). Звідси \\((n-5)^2=4\\), тож \\(n=3\\) або \\(n=7\\). Для цих значень трійки виразів дорівнюють відповідно \\((2,13,19)\\) та \\((2,17,11)\\), і всі числа в них прості.",
+      "answer": "\\(n\\in\\{3,7\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the values n = 3 and n = 7."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#2",
+      "solution": "Let $S_i=a_i+a_{i+1}+a_{i+2}>0$ and $Q_i=a_i+a_{i+1}+a_{i+2}+a_{i+3}+a_{i+4}<0$. For $1\\le i\\le n-4$, we have $Q_i=S_i+S_{i+2}-a_{i+2}$, hence $a_{i+2}=S_i+S_{i+2}-Q_i>0$. Thus if $n\\ge7$, both $a_4$ and $a_5$ are positive. But then $Q_1=S_1+a_4+a_5>0$, a contradiction. So $n\\le6$. For $n=6$, the sequence $(6,-15,10,10,-15,8)$ has triple sums $1,5,5,3$ and five-term sums $-4,-2$, so it satisfies the conditions.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student’s answer 6 gives the same value as the reference answer n=6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#4",
+      "solution": "For positive integers \\(n,k\\), the binomial theorem gives\n\\[\n(n+1)^n=1+n^2+\\sum_{j=2}^{n}\\binom{n}{j}n^j\\equiv 1\\pmod{n^2}.\n\\]\nThus the equation implies \\(n^2\\mid 2n^k+3n\\), so \\(n\\mid 2n^{k-1}+3\\). If \\(k\\ge2\\), this forces \\(n\\mid3\\), hence \\(n=1\\) or \\(3\\). If \\(k=1\\), it forces \\(n\\mid5\\), hence \\(n=1\\) or \\(5\\).\n\nFor \\(n=1\\), the equation fails. For \\(n=5, k=1\\), its sides are \\(6^5\\) and \\(26\\), so it fails. Finally, for \\(n=3\\), the equation becomes \\(64=2\\cdot3^k+10\\), giving \\(3^k=27\\) and \\(k=3\\). This pair satisfies the equation.",
+      "answer": "\\((n,k)=(3,3)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that n=3 and k=3."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#5",
+      "solution": "Вимірюємо координату вздовж периметра (його довжина дорівнює \\(3\\)) у напрямі руху, розглядаючи координати за модулем \\(3\\). Візьмемо початкову координату Першого за \\(0\\). Тоді координати Другого й Третього — \\(a\\) і \\(3-a\\), де \\(a\\in\\{1,2\\}\\).\n\n1. Маємо \\(2008\\equiv1\\), \\(2009\\equiv2\\), \\(2010\\equiv0\\pmod3\\). У момент \\(T=3-a>0\\):\n\\[\ns_1(T)\\equiv T=3-a,\\qquad\ns_2(T)\\equiv a+2T=a+2(3-a)=6-a\\equiv3-a,\\qquad\ns_3(T)\\equiv3-a.\n\\]\nОтже, усі троє зустрінуться.\n\n2. Контрприклад: швидкості Першого, Другого й Третього дорівнюють \\(1,2,4\\). Якби вони зустрілися в момент \\(t\\), то з рівності координат Першого з Другим і Третім відповідно мали б\n\\[\na+t\\equiv0\\pmod3,\\qquad 3-a+3t\\equiv0\\pmod3.\n\\]\nПерша рівність дає \\(t=3k-a\\in\\mathbb Z\\), а друга — \\(t=\\ell-\\frac{3-a}{3}\\notin\\mathbb Z\\), де \\(k,\\ell\\in\\mathbb Z\\), бо \\(3-a\\in\\{1,2\\}\\). Суперечність, тож зустріч не є обов’язковою.",
+      "answer": "1) Так. 2) Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "“Обов’язково” means “necessarily,” while “Так” means “yes”; likewise, “не обов’язково” means “not necessarily,” not simply “no.” They are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#6",
+      "solution": "Назвемо блоком будь-який непорожній фрагмент суміжних цифр. У записі з m цифр є m(m+1)/2 блоків, тому при m≤3 їх менше 10. Якщо цифр чотири, їх рівно 10, отже суми всіх блоків мають бути саме 1,...,10. Для цифр a,b,c,d сума блокових сум дорівнює 4a+6b+6c+4d, бо кожна цифра входить відповідно у 4, 6, 6, 4 блоки. Це парне число, тоді як 1+...+10=55 непарне. Тому потрібно щонайменше 5 цифр.\n\nРозглянемо 5-значні числа, менші за 11134. Перша цифра такого числа мусить бути 1. Якщо друга цифра 0, запис має вигляд 10xyz. Усі потрібні додатні суми блоків належать до значень виразів 1, x, y, z, x+y, y+z, 1+x, x+y+z, 1+x+y, 1+x+y+z. Щоб отримати всі числа 1,...,10, ці десять значень мали б бути різними, а їх сума — 55. Але сума виразів дорівнює 4+6x+6y+4z, тобто є парною. Отже, друга цифра мусить бути 1.\n\nЯкщо запис починається на 11, але третя цифра 0, то в записі 110xy можливі суми блоків належать до значень 1, 2, x, y, x+y, 1+x, 2+x, 1+x+y, 2+x+y. Це не більше дев'яти значень, тому третя цифра мусить бути 1.\n\nДля префікса 111 позначимо останню цифру через e. Якщо четверта цифра 0, можливі суми належать до множини {1,2,3,e,e+1,e+2,e+3}, тож десяти чисел не отримати. Якщо четверта цифра 1, суми блоків без останньої цифри не перевищують 4, а блоки з останньою цифрою мають суми e,e+1,...,e+4. Для отримання 10 потрібно e≥6, але тоді 5 не отримується. Якщо четверта цифра 2, суми блоків без останньої цифри не перевищують 5, а п'ять блоків із нею мають суми e,e+2,e+3,e+4,e+5. Вони не можуть дорівнювати всім числам 6,...,10, бо перші два значення відрізняються на 2. Нарешті, якщо четверта цифра 3, то при e<4 сума всіх цифр не перевищує 9, отже 10 отримати неможливо. Таким чином, жодне число менше за 11134 не підходить.\n\nДля числа 11134 суми блоків за довжинами дорівнюють: 1,1,1,3,4; 2,2,4,7; 3,5,8; 6,9; 10. Серед них є всі числа від 1 до 10.",
+      "answer": "11134",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 11134."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#7",
+      "solution": "Let $d=(a,b)$, $x=a/d$, and $y=b/d$. Then $(x,y)=1$ and $[a,b]=dxy$. Substituting into the given equation and dividing by $d^2$ gives\n\\[\nx+xy^2=x^2+y^2,\\qquad (x-1)(y^2-x)=0.\n\\]\nThus either $x=1$, or $x=y^2$. In the latter case $(x,y)=1$ forces $y=1$, hence also $x=1$. Therefore $a=d$, so $a\\mid b$ and $(a,b)=a$.\n\nFor positive integers $m,n$, the Euclidean algorithm gives $(2010^m-1,2010^n-1)=2010^{(m,n)}-1$. Applying this with $m=a$ and $n=b$ yields the result.",
+      "answer": "$2010^a-1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same expression, 2010^a - 1."
+      }
+    }
+  ]
+}

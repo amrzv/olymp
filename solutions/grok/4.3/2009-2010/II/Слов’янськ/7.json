@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#1",
+      "solution": "Let the price last winter be \\(p\\). In summer, reduced by 10\\%: \\(0.9p\\). In winter, increased by 10\\%: \\(0.9p \\times 1.1 = 0.99p\\). Thus, this winter the price is 99\\% of last winter's price.",
+      "answer": "99\\%",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference states price decreased by 1%; student answer is 99%. These denote different mathematical results (a change vs. a remaining percentage)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#4",
+      "solution": "The equation rearranges to 7(a-15)=bc. Since a,b,c are primes and bc>0, a>15. As 7 divides bc and 7 is prime, one of b or c equals 7. If b=7 then c=a-15 is prime, so a and a-15 are primes differing by 15. Similarly if c=7. The only primes differing by 15 are 2 and 17. Thus the only triples are (17,7,2) and (17,2,7).",
+      "answer": "\\{(17,7,2),(17,2,7)\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference lists the two identical ordered triples (with ; separators); student encloses the same two (with , separators) in set braces. Notation and set vs list formatting are equivalent per guidelines."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#5",
+      "solution": "A six-digit number is divisible by 8 iff its last three digits form a number divisible by 8. For the minimal digit sum, consider 100000: last three digits are 000 ≡ 0 (mod 8), so it is divisible by 8, and the digit sum is 1. No six-digit number has digit sum less than 1. For the maximal digit sum, the first three digits are 999 (sum 27) and the last three must maximize their digit sum subject to 100a + 10b + c ≡ 0 (mod 8), or equivalently 4a + 2b + c ≡ 0 (mod 8) with a,b,c ∈ {0,...,9}. Enumeration over a from 9 to 0 shows the maximum last-three digit sum is 24 (achieved at 888). Thus the maximal total sum is 27 + 24 = 51 (achieved at 999888). No last-three combination yields digit sum > 24 while satisfying the congruence.",
+      "answer": "1, 51",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference lists numbers 1 and 51 separated by semicolon; student uses comma. These are equivalent notations for the same pair of values, ignoring formatting differences."
+      }
+    }
+  ]
+}

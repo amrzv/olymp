@@ -1,0 +1,45 @@
+{
+  "model": "mathstral-7b-v0.1",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "The first expression is more than the second one.\n\nLet's calculate:\n\nFirst expression: 15% of 240 = (15/100) * 240 = 36\nSecond expression: If 75% of a number equals 27, then the original number is 27 / (75/100) = 36\n\nThe first expression is not greater than the second one. Both are equal to 36.\n\nFinal answer: \boxed{36}",
+      "answer": "36",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that both numbers are equal, while the student's answer is a single number, 36."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "160",
+      "answer": "\boxed{160}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is a page count in Ukrainian, while the student's answer is a number. They are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "The length of the step of the girl is 62 cm.",
+      "answer": "$62 \text{ cm}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 11 or 55 cm, while the student's answer is 62 cm. The numbers are not equal."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "The problem involves determining the number of pages in a large scientific work when the total number of digits used to number the pages is given as 3389.",
+      "answer": "No solution provided.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer does not provide a mathematical result, hence it cannot be compared to the reference answer."
+      }
+    }
+  ]
+}

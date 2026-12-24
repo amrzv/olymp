@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.2",
+      "solution": "Для простого $p$ позначимо через $e_n$ показник $p$ у розкладі $a_n$. У НСК беруться максимуми показників, а в НСД мінімуми, тому $e_n=|e_{n-1}-e_{n-2}|$.\n\nНехай $f_k=e_{560+k}$. Тоді $e_{1600}=f_{1040}$, $e_{2007}=f_{1447}$, причому $1040=3\\cdot346+2$, $1447=3\\cdot482+1$. Також $560=2^4\\cdot5\\cdot7$, $1600=2^6\\cdot5^2$.\n\nПарність. Оскільки $f_k\\equiv f_{k-1}+f_{k-2}\\pmod 2$, парності повторюються з періодом 3. Тому $f_{1040}\\equiv f_2\\equiv f_0+f_1$, тобто $f_1\\equiv f_0+f_{1040}\\pmod 2$.\n\n1) $p\\ne 2,5,7$. Тут $f_0=0$, $f_1=t$, і послідовність має вигляд $0,t,t,0,t,t,\\dots$. Тоді $f_{1040}=t=0$, отже й $f_{1447}=0$.\n\nДопоміжна формула. Якщо $f_0=c>0$, $f_1=y$, то (за індукцією)\n$$f_{3j}=c,\\quad f_{3j+1}=y-2jc,\\quad f_{3j+2}=y-(2j+1)c\\qquad(*)$$\nдоти, доки праві частини невід'ємні.\n\n2) $p=7$ і $p=5$. Тут $f_0=1$, а $f_{1040}$ дорівнює відповідно $0$ і $2$, тому $y=f_1$ непарне: $y=2m+1$. За $(*)$ при $j=m$ отримуємо трійку $1,1,0$, яка далі повторюється. Тому для всіх $j$:\n$$f_{3j}=1,\\quad f_{3j+1}=\\max(y-2j,1),\\quad f_{3j+2}=f_{3j+1}-1.$$\nОтже, $f_{1040}=\\max(y-692,1)-1$, $f_{1447}=\\max(y-964,1)$.\n\nДля $p=7$: з $f_{1040}=0$ маємо $y\\le 693$, тоді $f_{1447}=1$.\n\nДля $p=5$: з $f_{1040}=2$ маємо $y=695$, тоді $f_{1447}=1$.\n\n3) $p=2$. Тут $f_0=4$, $f_{1040}=6$, тому $f_1$ парне, а отже всі $f_k$ парні. Числа $g_k=f_k/2$ задовольняють те саме співвідношення, $g_0=2$, $g_{1040}=3$. Звідси $z=g_1$ непарне.\n\nЯкщо $z=4m+1$, то, починаючи з індексу $3m$, маємо $2,1,1,0,1,1,0,\\dots$\n\nЯкщо $z=4m+3$, то, починаючи з індексу $3m$, маємо $2,3,1,2,1,1,0,1,1,0,\\dots$\n\nВ обох випадках $g_{3j+2}=1$ при $j\\ge m$. Оскільки $g_{3\\cdot346+2}=3$, то $346<m$, і за $(*)$ $g_{1040}=z-1386=3$. Отже, $z=1389=4\\cdot347+1$, $m=347$. Тоді $g_{3j+1}=1$ при $j\\ge347$, зокрема $g_{1447}=g_{3\\cdot482+1}=1$, тобто $f_{1447}=2$.\n\nТаким чином, $a_{2007}=2^2\\cdot5\\cdot7=140$.\n\nІснування такої послідовності: візьмемо $a_{560}=560$, $a_{561}=2^{2778}\\cdot5^{695}\\cdot7$, а попередні члени визначимо у зворотному порядку за формулою $a_{n-2}=a_{n-1}a_n$ (тоді рекурентне співвідношення виконується). Отже, єдине можливе значення $a_{2007}$ дорівнює $140$.",
+      "answer": "$a_{2007}=140$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a_{2007} = 140, which is identical in value and meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.3",
+      "solution": "Take $m=985$, $n=1393$. Then $m\\le 2009$, and the Euclidean algorithm (remainders $408,169,70,29,12,5,2,1$) shows that $\\gcd(m,n)=1$.\n\nWe use three numerical facts:\n1) $1393^2=2\\cdot 985^2-1$, hence $\\frac{1393}{985}<\\sqrt2$;\n2) $3363^2=2\\cdot 2378^2+1$, hence $\\sqrt2<\\frac{3363}{2378}$;\n3) $3363\\cdot 985-1393\\cdot 2378=1$.\n\nLet $1\\le k\\le 2009$ and $j=[k\\sqrt2]$. Since $\\frac{1393}{985}<\\sqrt2$, we have $\\left[\\frac{1393k}{985}\\right]\\le j$.\n\nSuppose that $\\frac{1393k}{985}<j$. Since $j<k\\sqrt2$ ($\\sqrt2$ is irrational), we get\n$$\\frac{1393}{985}<\\frac{j}{k}<\\sqrt2<\\frac{3363}{2378}.$$\nThen the integers $985j-1393k$ and $3363k-2378j$ are positive, so each is at least $1$. By fact 3,\n$$k=985\\,(3363k-2378j)+2378\\,(985j-1393k)\\ge 985+2378=3363>2009,$$\na contradiction.\n\nHence $j\\le \\frac{1393k}{985}<k\\sqrt2<j+1$, that is, $\\left[\\frac{1393k}{985}\\right]=[k\\sqrt2]$ for all $k=1,2,\\dots,2009$. $\\blacksquare$\n\n**Where the numbers come from.** $\\frac{1393}{985}$ and $\\frac{3363}{2378}$ are consecutive convergents of the continued fraction of $\\sqrt2$.\n\n**The pair is in fact unique.** Taking $k=m$ gives $n=[m\\sqrt2]$, so $\\frac{n}{m}<\\sqrt2$. Taking $k=985$ gives $\\left[\\frac{985n}{m}\\right]=1393$, so $\\frac{n}{m}\\ge\\frac{1393}{985}$. If $\\frac{n}{m}>\\frac{1393}{985}$, the argument above (with $\\frac{n}{m}$ in place of $\\frac{j}{k}$) gives $m\\ge 3363$, which is impossible. So $\\frac{n}{m}=\\frac{1393}{985}$.",
+      "answer": "Yes, such a pair exists: $(m;n)=(985;1393)$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm existence: the reference says \"Так, існує\" (\"Yes, it exists\"). The student also says yes and adds an example pair (m; n) = (985; 1393). The reference gives no specific pair, and without the problem statement the example cannot be checked against the required conditions, but it does not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.4",
+      "solution": "**Construction for $n=3$ (any $m\\ge3$).** Take 3 rows and $m$ columns. Fill the first and third rows with $2$, and the middle row with $-3$.\n\n- Every $2\\times2$ square contains two cells equal to $2$ and two cells equal to $-3$, so its sum is $-2<0$.\n- Every $3\\times3$ square consists of three columns, each with sum $2-3+2=1$, so its sum is $3>0$.\n\n**Impossibility for $n\\ge4$ (then also $m\\ge 4$).** Suppose such a table exists, and take any $4\\times4$ square inside it. It contains four $3\\times3$ squares and nine $2\\times2$ squares.\n\nAlong a side of length 4, the two segments of length 3 cover positions $1,2,3,4$ exactly $1,2,2,1$ times. The three segments of length 2 also cover them exactly $1,2,2,1$ times.\n\nSo, with $c=(1,2,2,1)$, the cell $(i,j)$ is covered exactly $c_ic_j$ times both by the four $3\\times3$ squares and by the nine $2\\times2$ squares:\n$$\\begin{matrix}1&2&2&1\\\\2&4&4&2\\\\2&4&4&2\\\\1&2&2&1\\end{matrix}$$\n\nHence the sum of the four $3\\times3$ totals equals the sum of the nine $2\\times2$ totals. The first is positive and the second is negative, which is a contradiction.\n\nTherefore such a table exists exactly when $n=3$, with any $m\\ge3$.",
+      "answer": "$(n;m)=(3;m)$, where $m\\ge 3$ is any natural number.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same solution set: all pairs with first component 3 and second component m, where m ≥ 3 is a natural number. The student's wording is in English and labels the pair (n; m), which does not change the meaning; m being natural is the implicit domain in the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#3.2",
+      "solution": "**1. A one-variable inequality.** For every $x\\ge 0$, expanding gives\n$$2(1+x^2)^3-(1+x)^3(1+x^3)=x^6-3x^5+3x^4-2x^3+3x^2-3x+1=(x-1)^4(x^2+x+1)\\ge 0.$$\nHence\n$$\\left(\\frac{1+x^2}{1+x}\\right)^3\\ge\\frac{1+x^3}{2},$$\nwith equality only for $x=1$.\n\n**2.** Multiply these inequalities for $x=a,b,c$ (all sides are positive):\n$$\\left(\\frac{(1+a^2)(1+b^2)(1+c^2)}{(1+a)(1+b)(1+c)}\\right)^3\\ge\\frac{(1+a^3)(1+b^3)(1+c^3)}{8}.$$\n\n**3.** By the AM–GM inequality, $a^3+b^3+c^3\\ge 3abc$ and $a^3b^3+b^3c^3+c^3a^3\\ge 3a^2b^2c^2$. Therefore\n$$(1+a^3)(1+b^3)(1+c^3)=1+(a^3+b^3+c^3)+(a^3b^3+b^3c^3+c^3a^3)+a^3b^3c^3$$\n$$\\ge 1+3abc+3a^2b^2c^2+a^3b^3c^3=(1+abc)^3.$$\n\n**4.** From steps 2 and 3,\n$$\\left(\\frac{(1+a^2)(1+b^2)(1+c^2)}{(1+a)(1+b)(1+c)}\\right)^3\\ge\\left(\\frac{1+abc}{2}\\right)^3.$$\nTaking cube roots gives the required inequality. $\\qquad\\blacksquare$\n\n**Equality case.** Equality requires equality in step 2. Since all the factors there are positive, this means equality in step 1 for each of $a,b,c$, so $a=b=c=1$. Conversely, for $a=b=c=1$ both sides of the original inequality equal $1$.",
+      "answer": "$a=b=c=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that equality is attained at a=b=c=1, and the student gives the same values, a=b=c=1. The only difference is the accompanying wording."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#4.1",
+      "solution": "**About the statement.** As printed, $N=1324+279m+5=1329+279m$. Since $279=9\\cdot 31$, we get $N\\equiv 6\\pmod 9$. So $N$ is divisible by $3$ but not by $9$, and it is never a $k$-th power for $k\\ge 2$. The statement also mentions $n$, which does not occur in the expression, so an exponent was evidently lost: the intended expression is $1324+279m+5^{n}$. We solve this version.\n\n**$k=2$ is impossible.** Suppose $x^2=1324+279m+5^n$.\n\n* Modulo $9$: $x^2\\equiv 1+5^n$. The residues of $5^n$ have period $6$, namely $5,7,8,4,2,1$. So $1+5^n$ takes the values $6,8,0,5,3,2$. The squares mod $9$ are $0,1,4,7$, hence $n\\equiv 3\\pmod 6$.\n* Modulo $31$: now $3\\mid n$ and $5^3=125\\equiv 1$, so $5^n\\equiv 1$. Since $1324\\equiv 22$, we get $x^2\\equiv 23\\pmod{31}$.\n\nBy quadratic reciprocity, $\\left(\\frac{23}{31}\\right)=-\\left(\\frac{31}{23}\\right)=-\\left(\\frac{8}{23}\\right)=-\\left(\\frac{2}{23}\\right)=-1$. So $23$ is not a square mod $31$, a contradiction.\n\n**$k=3$ is possible.** For $n=2$ we need $x^3\\equiv 1324+25\\pmod{279}$, that is, $x^3\\equiv 8\\pmod 9$ and $x^3\\equiv 16\\pmod{31}$. The number $x=71$ satisfies both. Indeed, for $m=1278$, $n=2$:\n$$1324+279\\cdot 1278+5^2=1324+356562+25=357911=71^3.$$\n\nTherefore the smallest such $k$ is $3$.",
+      "answer": "$k=3$ (for the intended expression $1324+279m+5^{n}$; with the term $5$ exactly as printed, no such $k$ exists)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's main answer is k = 3, the same as the reference. The parenthetical only notes a suspected misprint in the problem statement: the term 5 is read as 5^n, and under that intended reading the student commits to k = 3. The reference value of 3 is consistent with that reading."
+      }
+    }
+  ]
+}

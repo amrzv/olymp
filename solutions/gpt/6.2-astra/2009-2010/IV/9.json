@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/9.md#1",
+      "solution": "The even-indexed terms increase, since \\(a_{2k+2}-a_{2k}=\\frac1{2k+1}-\\frac1{2k+2}>0\\). The odd-indexed terms decrease, since \\(a_{2k+1}-a_{2k-1}=-\\frac1{2k}+\\frac1{2k+1}<0\\). The largest even-indexed term is smaller than the smallest odd-indexed term: \\(a_{2010}=a_{2009}-\\frac1{2010}<a_{2009}\\). Thus the increasing order is \\(a_2,a_4,\\ldots,a_{2010},a_{2009},a_{2007},\\ldots,a_1\\). The 1000th term is \\(a_{2\\cdot1000}=a_{2000}\\). The 2000th term is the 11th from the end, so it is \\(a_{2\\cdot11-1}=a_{21}\\).",
+      "answer": "1) \\(a_{2000}\\); 2) \\(a_{21}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give a_{2000} for part 1 and a_{21} for part 2."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#2",
+      "solution": "Take \\(P(x)=-3x\\), \\(Q(x)=x^2\\), and \\(R(x)=9x^4\\). Both \\(Q\\) and \\(R\\) are nonnegative everywhere. Since \\(\\sqrt{R(x)}=3x^2\\), the left-hand side becomes \\(-3x+|x|+\\sqrt{4x^2}=3(|x|-x)\\). This vanishes exactly when \\(x\\ge 0\\), so there are infinitely many roots but no negative roots.",
+      "answer": "No.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "“Не обов’язково” means “not necessarily”: it denies that a result must hold. A bare “No” does not express that qualification unless the question itself asks whether the result must hold."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#5",
+      "solution": "Each interior angle is an integer number of degrees less than \\(180^\\circ\\), so its supplementary exterior angle is at least \\(1^\\circ\\). The exterior angles, one at each vertex, sum to \\(360^\\circ\\), so there are at most \\(360\\) vertices. A regular \\(360\\)-gon attains this bound: each interior angle is \\(179^\\circ\\).",
+      "answer": "360",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers equal 360."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#6",
+      "solution": "By the angle bisector theorem, \\(AB/AC=BL/LC=1/2\\). Reflect \\(B\\) across \\(AD\\) to a point \\(E\\). Since \\(AD\\) bisects \\(\\angle BAC\\), \\(E\\) lies on ray \\(AC\\), and \\(AE=AB=AC/2\\). Thus \\(E\\) is the midpoint of \\(AC\\).\n\nThe equal inscribed angles \\(\\angle BAD\\) and \\(\\angle DAC\\) subtend equal chords, so \\(BD=DC\\). Reflection gives \\(DE=DB\\), hence \\(D\\) lies on the perpendicular bisector of \\(EC\\). Since \\(DM\\perp AC\\), its foot \\(M\\) is the midpoint of \\(EC\\). Therefore \\(MC=AC/4\\) and \\(AM=3AC/4\\), giving \\(AM/MC=3\\).",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's 3 is exactly the value the reference gives for the ratio AM/MC."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#7",
+      "solution": "Identify the centers with \\(\\{1,\\ldots,n\\}^3\\). Order the \\(n\\) centers on an interesting line from one end to the other. Each nonconstant coordinate is strictly monotone, so it takes all values \\(1,\\ldots,n\\) in increasing or decreasing order. Conversely, every such pattern with at least one varying coordinate gives an interesting line: successive points differ by a fixed vector, and no line can contain more than \\(n\\) centers because a varying coordinate cannot repeat.\n\nThere are \\(3n^2\\) lines with one varying coordinate (choose the axis and the two fixed values), \\(6n\\) with two (choose the fixed coordinate, its value, and one of two diagonals in that layer), and \\(4\\) with three (the body diagonals). Thus the total is \\(3n^2+6n+4=3(n+1)^2+1\\).\n\nA square is congruent to \\(0,1\\), or \\(4\\) modulo \\(8\\), so this total is never divisible by \\(8\\). Yet it exceeds \\(4\\) for \\(n>1\\), and every power of \\(2\\) greater than \\(4\\) is divisible by \\(8\\).",
+      "answer": "No such \\(n>1\\) exists.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference rules out the requested cube, while the student rules out a suitable number n > 1. The answers do not state that the cube exists if and only if such a number exists."
+      }
+    }
+  ]
+}

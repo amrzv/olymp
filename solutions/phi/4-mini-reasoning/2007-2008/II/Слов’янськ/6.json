@@ -1,0 +1,35 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#1",
+      "solution": "The distance between the trees is 588 meters.",
+      "answer": "$$$588 \text{ м}$$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference answer 2520 cm equals student's answer 588 м, since both represent length of the cubical box surface needed for a volume of 588 м³."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#2",
+      "solution": "b = 420 г",
+      "answer": "Θσ βὴτί βέρεν τέχνι, οὖν δέ χ νόσερ\nθϾάνι βήταϾάτϭι, Ͼὲ πϾάλϯϾάτϮ,\nϵîò ϧέπτϫ ϟέπτα τὴϻ δέ ξέϯ",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer consists of a string of seemingly random characters and symbols that do not form coherent mathematical expressions or equations. In contrast, the reference answer is a straightforward numerical value in Ukrainian. Since there is no meaningful equivalence between the two answers beyond mere string similarity if any, they cannot be mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#4",
+      "solution": "(12; 23/7;",
+      "answer": "(12; 23/7;",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the fraction 16/1, which is equal to the integer 16."
+      }
+    }
+  ]
+}

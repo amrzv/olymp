@@ -1,0 +1,45 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#1",
+      "solution": "Дано точки $M(-2;3)$, $B(-2;6)$, $A(6;6)$. Знайдемо довжини відрізків $MB$ та $BA$. Відрізок $MB$ паралельний осі $Oy$, його довжина дорівнює $|6 - 3| = 3$. Відрізок $BA$ паралельний осі $Ox$, його довжина дорівнює $|6 - (-2)| = 8$. Вершина $K$ прямокутника $MBAK$ має координати $(6; 3)$, оскільки вона утворює прямокутник з вершинами $M$, $B$ і $A$. Площа прямокутника дорівнює добутку довжин його сусідніх сторін: $S = MB \\cdot BA = 3 \\cdot 8 = 24$.",
+      "answer": "24",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer contains both the coordinates of point K and the area of the polygon MBAK, whereas the student only provided the area (24). Since the student's answer is incomplete and missing the coordinates of K, they are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#2",
+      "solution": "Нехай відстань від місця знаходження горіха до дупла дорівнює $S$ метрів. Час, затрачений білкою на шлях з горіхом до дупла, становить $t_1 = \\frac{S}{3}$ секунд, а час на зворотний шлях без горіха становить $t_2 = \\frac{S}{5}$ секунд. Загальний час руху дорівнює 20 хвилин, що становить $20 \\times 60 = 1200$ секунд. Отже, маємо рівняння: \\frac{S}{3} + \\frac{S}{5} = 1200. Звідси отримуємо \\frac{8S}{15} = 1200, звідки $S = \\frac{1200 \\times 15}{8} = 150 \\times 15 = 2250$ метрів.",
+      "answer": "2250 \\text{ m}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 4500 meters, while the student's answer is 2250 meters. The numerical values do not match."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#3",
+      "solution": "Нехай A, N, F — множини учнів, що вивчають відповідно англійську, німецьку та французьку мови. За умовою: |A| = 28, |N| = 30, |F| = 42, |A \\cap N| = 8, |F \\cap A| = 10, |N \\cap F| = 5, |A \\cap N \\cap F| = 3, а загальна кількість учнів дорівнює 100. За формулою включень-виключень кількість учнів, які вивчають хоча б одну мову, дорівнює |A \\cup N \\cup F| = |A| + |N| + |F| - (|A \\cap N| + |F \\cap A| + |N \\cap F|) + |A \\cap N \\cap F| = 28 + 30 + 42 - (8 + 10 + 5) + 3 = 100 - 23 + 3 = 80. Кількість учнів, які не вивчають жодної мови: 100 - 80 = 30. Кількість учнів, які вивчають лише англійську: |A| - |A \\cap N| - |F \\cap A| + |A \\cap N \\cap F| = 28 - 8 - 10 + 3 = 13. Кількість учнів, які вивчають лише німецьку: |N| - |A \\cap N| - |N \\cap F| + |A \\cap N \\cap F| = 30 - 8 - 5 + 3 = 20. Кількість учнів, які вивчають лише французьку: |F| - |F \\cap A| - |N \\cap F| + |A \\cap N \\cap F| = 42 - 10 - 5 + 3 = 30.",
+      "answer": "Лише англійську: 13, лише французьку: 30, лише німецьку: 20, не вивчають жодної мови: 30",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that 20 students do not study any language ('20 учнів не вивчають жодної мови'), while the student's answer states this number is 30 ('не вивчають жодної мови: 30'). Therefore, the numerical values do not match."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#5",
+      "solution": "Це класична гра Нім (гра Баше). Загальна кількість олівців дорівнює 18, а за один раз можна взяти від 1 до 3 олівців. Програє той, хто бере останній, тобто виграє той, хто залишає супротивнику 1 олівець. Стратегія першого гравця полягає в тому, щоб після кожного його ходу кількість олівців, що залишилася, дорівнювала $1 \\pmod 4$. Оскільки $18 \\equiv 2 \\pmod 4$, перший гравець першим ходом повинен взяти $2 - 1 = 1$ олівець, залишивши 17. Надалі, якщо другий гравець бере $k$ олівців ($1 \\le k \\le 3$), перший гравець бере $4 - k$ олівців. Таким чином, сума взятих ними олівців за раунд дорівнює 4, і після кожного ходу першого гравця залишається 13, 9, 5 і врешті-решт 1 олівець, який доведеться взяти другому гравцеві.",
+      "answer": "Перший учень повинен першим ходом взяти 1 олівець, залишивши 17. У подальшому на кожний хід другого учня (у кількості $k \\in \\{1, 2, 3\\}$ олівців) перший повинен брати $4 - k$ олівців, щоб у сумі за два ходи брати 4 олівці.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the exact same winning strategy: the first player takes 1 pencil initially, and on each subsequent turn takes $4-k$ pencils where $k$ is the number of pencils taken by the second player, which matches the conditional rules provided in the reference answer."
+      }
+    }
+  ]
+}

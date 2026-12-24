@@ -1,0 +1,35 @@
+{
+  "model": "gemini-4-carbon",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#1",
+      "solution": "Нехай перше число дорівнює $x$, а друге число дорівнює $y$. За умовою задачі $5\\%$ першого числа дорівнюють $15$, звідки $\\frac{5}{100}x = 15$, тобто $x = \\frac{15 \\cdot 100}{5} = 300$. Аналогічно, $8\\%$ другого числа дорівнюють $16$, звідки $\\frac{8}{100}y = 16$, тобто $y = \\frac{16 \\cdot 100}{8} = 200$. Порівнюючи знайдені числа, бачимо, що $300 > 200$, отже, перше число більше за друге. Знайдемо їхню різницю: $x - y = 300 - 200 = 100$. Таким чином, перше число більше за друге на $100$.",
+      "answer": "Перше число більше на 100",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states the exact values of both numbers (300 and 200) and concludes that the first number is greater than the second. The student's answer only states that the first number is greater by 100 (a - b = 100). While consistent with 300 and 200, stating only their difference neither uniquely determines the values 300 and 200 nor is mathematically equivalent to the qualitative comparison alone."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#2",
+      "solution": "Нехай $x$ км — шукана відстань від станції $A$, на якій швидкий поїзд наздожене пасажирський (тобто де пасажирський поїзд повинен пропустити швидкий). До моменту відправлення швидкого поїзда об 11 годині пасажирський поїзд перебував у дорозі $11 - 9 = 2$ години. Час руху пасажирського поїзда до цієї точки становить $\\frac{x}{54}$ год, а швидкого — $\\frac{x}{72}$ год. Оскільки пасажирський поїзд був у дорозі на $2$ години довше, отримуємо рівняння $\\frac{x}{54} - \\frac{x}{72} = 2$. Звівши дроби у лівій частині до спільного знаменника $216$, маємо $\\frac{4x - 3x}{216} = 2$, звідки $\\frac{x}{216} = 2$ і $x = 432$. Отже, шукана відстань від станції $A$ становить $432$ км.",
+      "answer": "432 км",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the exact same mathematical result of 432 km. The reference answer embeds this distance and unit in a full sentence restating the problem context, whereas the student provides the concise value with the matching unit."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#4",
+      "solution": "Оскільки всі подарунки мають бути однаковими та містити всі наявні горіхи, цукерки й пряники без залишку, кількість подарунків повинна бути спільним дільником чисел $320$, $240$ і $200$. Щоб кількість подарунків була найбільшою, необхідно знайти найбільший спільний дільник цих трьох чисел. Розкладемо їх на прості множники: $320 = 2^6 \\cdot 5$, $240 = 2^4 \\cdot 3 \\cdot 5$, $200 = 2^3 \\cdot 5^2$. Обираючи спільні прості множники з найменшими показниками степенів, отримуємо найбільший спільний дільник: $2^3 \\cdot 5 = 8 \\cdot 5 = 40$. Отже, найбільша кількість однакових подарунків становить $40$. Тоді в кожному подарунку буде $\\frac{240}{40} = 6$ цукерок, $\\frac{320}{40} = 8$ горіхів і $\\frac{200}{40} = 5$ пряників.",
+      "answer": "40 подарунків; 6 цукерок, 8 горіхів і 5 пряників",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the exact same results: 40 gifts, with each gift containing 8 nuts, 6 candies, and 5 gingerbread cookies. The difference in wording conciseness and the order in which candies and nuts are listed does not affect mathematical equivalence."
+      }
+    }
+  ]
+}

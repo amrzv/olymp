@@ -1,0 +1,15 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/11.md#1",
+      "solution": "f(x) = (ax+b)/(cx+d),\\;f(0)=1\\Rightarrow b/d=1\\Rightarrow b=d.\\;f(1)=0\\Rightarrow a+b=0\\Rightarrow a=-b.\\;\\text{Тоді}\\;f(x)=\\frac{b(1-x)}{cx+b}.\\;f(2)=3\\Rightarrow\\frac{b(1-2)}{2c+b}=3\\Rightarrow -\\frac{b}{2c+b}=3\\Rightarrow -b=6c+3b\\Rightarrow4b=-6c\\Rightarrow b=-\\frac32c.\\;\\text{При }c\\ne0\\;f(x)=\\frac{-\\tfrac32c\\,(1-x)}{c x-\\tfrac32c}=\\frac{3(x-1)}{2x-3}.\\;f(3)=\\frac{3(3-1)}{2\\cdot3-3}=\\frac6{3}=2.",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states the value of f(3) is 2 and the student gives the value 2. In the context of finding f(3) the two denote the same mathematical result; the function notation in the reference is just the conventional way of presenting the value 2."
+      }
+    }
+  ]
+}

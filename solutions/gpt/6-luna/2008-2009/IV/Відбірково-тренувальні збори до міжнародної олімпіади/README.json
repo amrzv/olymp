@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Let \\(S=\\frac{a-b}{a+b}+\\frac{b-c}{b+c}+\\frac{c-a}{c+a}\\). Bringing the terms to a common denominator gives\n\\[\nS=-\\frac{(a-b)(b-c)(c-a)}{(a+b)(b+c)(c+a)}.\n\\]\nThus \\(|S|\\) is symmetric in the side lengths, so order them as \\(x\\le y\\le z\\). Write \\(x=t,\\ y=t+p,\\ z=t+p+q\\), where \\(t>0\\) and \\(p,q\\ge0\\). The triangle inequality is exactly \\(q<t\\), and\n\\[\n|S|=\\frac{pq(p+q)}{(2t+p)(2t+2p+q)(2t+p+q)}.\n\\]\nFor \\(p,q>0\\), put \\(u=p/t\\), \\(v=q/t\\); then \\(0<v<1\\) and\n\\[\n|S|=\\frac{u}{2+u}\\,H(v),\\qquad H(v)=\\frac{v(u+v)}{(2+2u+v)(2+u+v)}.\n\\]\nFor fixed \\(u>0\\),\n\\[\n\\frac{H'(v)}{H(v)}=\\frac1v+\\frac1{u+v}-\\frac1{2+2u+v}-\\frac1{2+u+v}>\\frac1v-\\frac1{u+v}>0,\n\\]\nso \\(|S|\\) is strictly increased by increasing \\(v\\). Consequently it is less than its limiting value at \\(v=1\\):\n\\[\n\\frac{u(u+1)}{(u+2)(2u+3)(u+3)}=g(r),\\qquad r=u+1\\ge1,\n\\]\nwhere \\(g(r)=\\frac{r(r-1)}{(r+1)(2r+1)(r+2)}\\). The cases \\(p=0\\) or \\(q=0\\) give \\(|S|=0\\).\n\nDifferentiating,\n\\[\ng'(r)=-\\frac{2(r^4-2r^3-7r^2-2r+1)}{[(r+1)(2r+1)(r+2)]^2}.\n\\]\nSet \\(w=r+r^{-1}\\ge2\\). The polynomial in the numerator divided by \\(r^2\\) is \\(w^2-2w-9\\), which has exactly one zero for \\(w\\ge2\\), namely \\(w=1+\\sqrt{10}\\). Hence \\(g\\) increases and then decreases, attaining its maximum at\n\\[\nr_* = \\frac{1+\\sqrt{10}+\\sqrt{7+2\\sqrt{10}}}{2}.\n\\]\nAt this point, using \\((r_*-1)/(r_*+1)=\\sqrt{(w-2)/(w+2)}\\), we obtain\n\\[\ng(r_*)=\\frac{2\\sqrt2-\\sqrt5}{7+2\\sqrt{10}}=\\frac{8\\sqrt2-5\\sqrt5}{3}.\n\\]\nEvery nondegenerate triangle has \\(v<1\\), so its value is strictly below this maximum. Conversely, fixing \\(u=r_*-1\\) and letting \\(v\\) tend to \\(1\\) from below gives strict triangles whose values tend to \\(g(r_*)\\). Therefore this supremum is the least admissible \\(k\\).",
+      "answer": "\\frac{8\\sqrt{2}-5\\sqrt{5}}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same value, (8√2 − 5√5)/3; the reference simply labels it k."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#3",
+      "solution": "Позначимо \\(N=2^{n-1}\\) і \\(A^c=S\\setminus A\\). Спершу розглянемо \\(n\\ge3\\); тоді в обох пунктах \\(|\\mathcal F|\\ge3\\), і з умови випливає, що будь-які два члени \\(\\mathcal F\\) перетинаються. Отже, з кожної пари доповнень \\(\\{X,X^c\\}\\) у \\(\\mathcal F\\) може бути не більш як одна множина. Таких пар рівно \\(N\\), тож при \\(|\\mathcal F|=N\\) або \\(N-1\\) порожньою може бути не більш як одна пара.\n\nПрипустімо, що \\(\\bigcap_{A\\in\\mathcal F}A=\\varnothing\\). Нехай \\(r\\) — найменше значення \\(|A\\cap B|\\) для різних \\(A,B\\in\\mathcal F\\). Якщо \\(r=1\\), то для пари з перетином \\(\\{x\\}\\) умова змушує кожний член \\(\\mathcal F\\) містити \\(x\\), що суперечить порожньому спільному перетину. Отже, \\(r\\ge2\\). Виберімо \\(A,B\\) з \\(|A\\cap B|=r\\) і позначмо \\(I=A\\cap B\\). Оскільки спільний перетин порожній, існує \\(C\\in\\mathcal F\\), що не містить \\(I\\). Нехай \\(J=I\\cap C\\). За умовою \\(J\\ne\\varnothing\\), а оскільки \\(C\\) не містить \\(I\\), маємо \\(|J|<r\\).\n\nПокладемо \\(P=A\\cap C\\), \\(Q=B\\cap C\\). Тоді \\(B\\cap P=J=A\\cap Q\\), звідки мінімальність \\(r\\) дає \\(P,Q\\notin\\mathcal F\\). Також \\(P^c,Q^c\\notin\\mathcal F\\), бо відповідно \\(A\\cap C\\cap P^c=\\varnothing\\) та \\(B\\cap C\\cap Q^c=\\varnothing\\). Отже, пари доповнень \\(\\{P,P^c\\}\\) і \\(\\{Q,Q^c\\}\\) обидві порожні. Вони мають бути тією самою єдиною порожньою парою. Оскільки \\(P\\cap Q=J\\ne\\varnothing\\), множини \\(P,Q\\) не є доповненнями одна одної, тому \\(P=Q\\). Звідси \\(P=Q=J\\). Це вже неможливо при \\(|\\mathcal F|=N\\); при \\(|\\mathcal F|=N-1\\) пара \\(\\{J,J^c\\}\\) є єдиною порожньою парою.\n\nДля кожного \\(D\\in\\mathcal F\\) маємо \\(D\\cap J\\ne\\varnothing\\), бо \\(A\\cap C=J\\). Тому для будь-якої множини \\(E\\supsetneq J\\) її доповнення \\(E^c\\), що не перетинає \\(J\\), не належить \\(\\mathcal F\\). Пара \\(\\{E,E^c\\}\\) не є \\(\\{J,J^c\\}\\), отже \\(E\\in\\mathcal F\\).\n\nОскільки \\(A\\ne B\\), маємо \\(r\\le n-1\\), а тому \\(|J|<r\\le n-1\\). Виберімо різні \\(x,y\\in S\\setminus J\\). Тоді \\(J\\cup\\{x\\}\\) і \\(J\\cup\\{y\\}\\) належать \\(\\mathcal F\\), але їхній перетин дорівнює \\(J\\) і має розмір менший за \\(r\\) — суперечність. Отже, спільний перетин непорожній і для \\(|\\mathcal F|=N\\), і для \\(|\\mathcal F|=N-1\\).\n\nДля \\(n=1,2\\) за стандартного 3-wise тлумачення, що дозволяє повторення множин у трійці, твердження перевіряється безпосередньо; при \\(n=1\\) у другому пункті \\(\\mathcal F=\\varnothing\\), і використовується домовленість \\(\\bigcap\\varnothing=S\\). Якщо ж вимагати три різні множини, доведення вище чинне для \\(n\\ge3\\), але для малих \\(n\\) формулювання має вакуозні винятки.",
+      "answer": "Ні: висновок не змінюється — при \\(|\\mathcal F|=2^{n-1}-1\\) спільний перетин також непорожній.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the conclusion does not change. The student adds that the common intersection remains nonempty under the stated condition, which is consistent with the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Let \\(m=n+1\\) and set \\(G(x)=f(x^m)-x^{m-1}f(x)\\). The given equation says \\(G(x)+G(y)=0\\); taking \\(y=x\\) gives \\(G(x)=0\\). Hence\n\\[\nf(x^m)=x^{m-1}f(x)\\qquad(x>0).\n\\]\nDefine \\(\\Phi(t)=e^{-t}f(e^t)\\). Then\n\\[\n\\Phi(mt)=e^{-mt}f(e^{mt})=e^{-mt}e^{(m-1)t}f(e^t)=\\Phi(t).\n\\]\nThus the solutions are precisely \\(f(x)=x\\Phi(\\ln x)\\), where \\(\\Phi(mt)=\\Phi(t)\\) for all real \\(t\\); the converse follows directly from this identity.\n\nFor \\(n\\ge1\\), this condition is equivalent to choosing an arbitrary value \\(c=\\Phi(0)\\) and arbitrary \\(1\\)-periodic functions \\(P_+,P_-:\\mathbb R\\to\\mathbb R\\), with \\(\\Phi(t)=P_+(\\log_m t)\\) for \\(t>0\\) and \\(\\Phi(t)=P_-(\\log_m(-t))\\) for \\(t<0\\). If \\(n=0\\) is allowed, the original equation is an identity, so every function is a solution.",
+      "answer": "For \\(n\\ge1\\), choose any \\(c\\in\\mathbb R\\) and arbitrary \\(1\\)-periodic functions \\(P_+,P_-:\\mathbb R\\to\\mathbb R\\). All solutions are\n\\[\nf(x)=\\begin{cases}\nc,&x=1,\\\\\nxP_+\\!\\left(\\log_{n+1}(\\ln x)\\right),&x>1,\\\\\nxP_-\\!\\left(\\log_{n+1}(-\\ln x)\\right),&0<x<1.\n\\end{cases}\n\\]\nIf \\(n=0\\) is included among natural numbers, every function \\(f:\\mathbb R^+\\to\\mathbb R\\) is a solution.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives only functions of the form f(x)=ax for a real constant a. The student's answer describes a broader family using arbitrary periodic functions (and different domain conditions), so the answers do not denote the same set of functions."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "Let \\(n=(p-1)/2\\), and let \\(Q\\) be the set of nonzero quadratic residues modulo \\(p\\). The numbers \\(k^2\\) for \\(1\\le k\\le n\\) enumerate \\(Q\\) without repetition, so \\(A=1+Q\\) and \\(|A|=n\\). If \\(g\\equiv0\\pmod p\\), then \\(B=\\{0\\}\\), which cannot equal \\(A\\); hence \\(g\\not\\equiv0\\pmod p\\).\n\nIf \\(p\\equiv1\\pmod4\\), then \\(-1\\in Q\\), so \\(0\\in A\\), whereas \\(B\\) contains only nonzero residues. Thus \\(p\\equiv3\\pmod4\\), and \\(n\\) is odd. Write \\(d=\\operatorname{ord}_p(g)\\). Since \\(|B|=n\\), we have \\(d\\ge n\\); as \\(d\\mid 2n\\), it follows that \\(d=n\\) or \\(d=2n\\). If \\(d=n\\), then \\(B=\\langle g\\rangle=Q\\), the unique subgroup of order \\(n\\). But \\(1\\in Q\\) and \\(1\\notin A\\), a contradiction. Therefore \\(d=2n\\), so \\(g\\) is primitive modulo \\(p\\).\n\nThe product of the elements of \\(A\\) is \\(\\prod_{q\\in Q}(1+q)=2\\): indeed, \\(\\prod_{q\\in Q}(x-q)=x^n-1\\), and evaluating at \\(x=-1\\), using that \\(n\\) is odd, gives this identity. On the other hand, the product of the elements of \\(B\\) is\n\\[\n\\prod_{k=1}^n g^k=g^{n(n+1)/2}=(g^n)^{(n+1)/2}=(-1)^{(n+1)/2}\\in\\{1,-1\\}.\n\\]\nEquality of the sets therefore implies \\(2\\equiv\\pm1\\pmod p\\), which forces \\(p=3\\). For \\(p=3\\), taking \\(g=2\\) gives \\(A=B=\\{2\\}\\).",
+      "answer": "\\(p=3\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that p equals 3."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#9",
+      "solution": "1. Позначимо через \\(g^r\\) композицію \\(g\\) із собою \\(r\\) разів. Кожне строго зростаюче відображення \\(h:\\mathbb N\\to\\mathbb N\\) задовольняє \\(h(n)\\ge n\\). За умовою та індукцією за \\(r\\ge1\\), застосовуючи початкову нерівність до \\(g^{2r}(n)\\) і використовуючи зростання \\(g\\), маємо\n\\[\nf(g^{2r}(n))<g^r(f(n)).\n\\]\nТому\n\\[\ng^r(g^r(n))=g^{2r}(n)\\le f(g^{2r}(n))<g^r(f(n)),\n\\]\nзвідки, оскільки \\(g^r\\) строго зростає, \\(g^r(n)<f(n)\\) для кожного \\(r\\). Якби \\(g(n)>n\\), то ітерації \\(g^r(n)\\) строго зростали б і були необмеженими, що суперечить нерівностям \\(g^r(n)<f(n)\\). Отже, \\(g(n)=n\\) для всіх \\(n\\), але тоді початкова нерівність перетворюється на \\(f(n)<f(n)\\). Пари не існує.\n\n2. Позначимо \\(S_a=\\{a-1/b:b\\in\\mathbb N\\}\\). Ці блоки впорядковані за \\(a\\), а в кожному блоці значення зростають за \\(b\\); представлення елемента таким чином єдине. Задамо\n\\[\nf\\left(a-\\frac1b\\right)=a+1-\\frac1b,\n\\qquad\ng\\left(a-\\frac1b\\right)=a-\\frac1{b+3^a}.\n\\]\nФункція \\(f\\) переводить кожен блок у наступний, зберігаючи порядок, а \\(g\\) зберігає блок і строго збільшує значення, тож обидві функції строго зростають. Для \\(C=3^a\\) маємо\n\\[\nf(g(g(x)))=a+1-\\frac1{b+2C},\n\\qquad\ng(f(x))=a+1-\\frac1{b+3C}.\n\\]\nОскільки \\(b+2C<b+3C\\), ліва частина строго менша за праву. Отже, така пара існує.",
+      "answer": "1. Не існує. 2. Існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that item 1 does not exist and item 2 exists."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#11",
+      "solution": "Order the cells from largest entry to smallest. Call a row or column full once m of its cells have appeared. A cell is colored both yellow and blue exactly when, just before it appears, neither its row nor its column is full. Stop when one side first has m full rows or m full columns, breaking any simultaneous event arbitrarily. At a row-full event, if c columns are already full, at most c of the row’s first m cells lie in those columns, so at least m−c cells are common to both colors. Similarly, a column-full event with r rows already full accounts for at least m−r such cells. These counted groups are disjoint: after a cell is counted at one endpoint’s event, that endpoint is full and the cell cannot be counted at the other endpoint’s later event. If R and C are the numbers of row and column events by the stopping point, the sum of these lower bounds is m(R+C)−RC: each row-event/column-event pair contributes once to the subtracted term, at whichever event occurs later. Since R=m or C=m, this sum is m². Thus at least m² cells are colored both colors.\n\nFor attainability, take m designated rows S and m designated columns T. Put the largest m² entries in S×T, the next 2m(n−m) entries in (S×Tᶜ)∪(Sᶜ×T), and the smallest (n−m)² entries in Sᶜ×Tᶜ. Assign entries arbitrarily within each block. Rows in S and columns in T select exactly S×T; each other row selects its m cells in Sᶜ×T, and each other column selects its m cells in S×Tᶜ. Hence the intersection is exactly S×T, of size m².",
+      "answer": "$m^2$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are exactly $m^2$."
+      }
+    }
+  ]
+}

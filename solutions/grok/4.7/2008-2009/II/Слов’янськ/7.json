@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#1",
+      "solution": "The points satisfy $MA^2=MB^2+BA^2$, so $\\angle MAB=90^\\circ$ and $MA$ is the diagonal of the rectangle. The unique fourth vertex completing the rectangle $MBAK$ is therefore obtained by the vector relation $K=M+A-B$, which yields the point $K(6;3)$. The side lengths are $MB=3$ and $BA=8$, so the area equals $3\\cdot8=24$.",
+      "answer": "24",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer specifies both the point K=(6;3) and the area S_MBAK=24, while the student answer only gives the number 24 and omits the coordinates. These do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#2",
+      "solution": "Let the distance from the hollow to the nut be \\(x\\) meters. The squirrel runs to the nut (without it) at \\(5\\) m/s and returns with the nut at \\(3\\) m/s. The total time for this round trip is \\(20\\) minutes \\(= 1200\\) seconds, so\n\\[\n\\frac{x}{5} + \\frac{x}{3} = 1200.\n\\]\nThis simplifies to\n\\[\nx\\cdot\\frac{8}{15} = 1200 \\implies x = 1200\\cdot\\frac{15}{8} = 2250.\n\\]\nThe distance run is therefore the round-trip length \\(2x = 4500\\) m.",
+      "answer": "4500 m",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same quantity 4500 meters; the unit abbreviations differ only by language (Ukrainian/Russian м vs English m)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#3",
+      "solution": "Let E, G and F denote the sets of students studying English, German and French respectively. The given data are the cardinalities of the sets and of their intersections (the pairwise intersections include the students who study all three languages):\n\\[|E|=28,\\quad|G|=30,\\quad|F|=42,\\]\n\\[|E\\cap G|=8,\\quad|E\\cap F|=10,\\quad|G\\cap F|=5,\\quad|E\\cap G\\cap F|=3.\\]\nThe number of students studying only English is\n\\[|E|-|E\\cap G|-|E\\cap F|+|E\\cap G\\cap F|=28-8-10+3=13.\\]\nThe number studying only French is\n\\[|F|-|E\\cap F|-|G\\cap F|+|E\\cap G\\cap F|=42-10-5+3=30.\\]\nThe number studying only German is\n\\[|G|-|E\\cap G|-|G\\cap F|+|E\\cap G\\cap F|=30-8-5+3=20.\\]\nBy the inclusion-exclusion principle the number of students studying at least one language is\n\\[|E\\cup G\\cup F|=28+30+42-8-10-5+3=80.\\]\nHence the number of students studying none of the three languages is \\(100-80=20\\).",
+      "answer": "13, 30, 20, 20",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference specifically assigns 13 only-English, 20 only-German, 30 only-French and 20 none. The bare list 13, 30, 20, 20 neither states those assignments nor reproduces the corresponding sequence 13, 20, 30, 20, so the two answers do not denote the same result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#5",
+      "solution": "Гра є мізер-варіантом гри віднімання з множиною {1,2,3}: хід, що забирає останній олівець (тобто перехід у 0), є програшним. Позиція n програшна тоді й лише тоді, коли n≡1 (mod 4). Справді, з n=4m+1 усі ходи ведуть у позиції, не конгруентні 1 за модулем 4, а з будь-якої іншої позиції існує хід саме в позицію вигляду 4m+1. Оскільки 18≡2 (mod 4), початкова позиція виграшна, і єдиний хід у програшну позицію — взяти 1 олівець (залишиться 17≡1 (mod 4)). Далі, якщо суперник бере k олівців, відповідь 4-k знову залишає кількість, конгруентну 1 за модулем 4. Так триває доти, доки суперникові не залишиться 1 олівець, який він змушений узяти і програти.",
+      "answer": "Перший учень бере 1 олівець, а далі на кожен хід суперника з k олівцями (k=1,2,3) відповідає ходом з 4-k олівцями.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the identical winning strategy: the first player starts by taking 1 pencil and thereafter always answers an opponent move of k pencils (k=1,2,3) by taking 4-k pencils."
+      }
+    }
+  ]
+}

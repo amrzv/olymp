@@ -1,0 +1,35 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "\boxed{[(-\frac{\text{{–}}}}{{3}}, -3] \text{ та } [3, (\"Pi\")]}",
+      "answer": "[-\frac{4}{3} \\text{ до } -3]\\cup[3\\text{ до }5]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's interval [-4/3 to -3] is empty and [3 to 5) does not match (0;4], hence the answers are different."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "It is impossible to answer this question in the requested format because the final answer should be a mathematical expression or statement within a JSON object (i.e., {",
+      "answer": "...",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is $x = 3$ and y-text, whereas the reference answer is $a = 1$. Since these variables are different ($x$ versus $a$) and there is no context stating they should be equal, the answers do not refer to the same mathematical entity."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "3001(book/books)",
+      "answer": "There is no solution.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer 'There is no solution' does not confirm or denies the correctness of the provided reference answer which indicates a specific numerical solution. Without additional context, such as problem statement and analysis process, it's impossible to determine if they align mathematically. Therefore, we assume that their answers do not match."
+      }
+    }
+  ]
+}

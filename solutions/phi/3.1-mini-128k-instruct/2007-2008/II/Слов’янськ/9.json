@@ -1,0 +1,45 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "\\[\nfinal_answer: \\{-4, 2\\}\n\\]\n\\end{document}",
+      "answer": "\\{-4, 2\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "Final answer: $-\\frac{7}{4} < x < -1$ or $x > 5$\n\\nSolution:\nMultiply both sides by $(x)(x+3)$ to get rid of the fraction and square root terms, assuming that we can do so without introducing extraneous solutions (i.e., when $x>0$, $x^2 + 3x > 0$):\n\\n$(x^2 + 3x)^2 < x(18+4\\sqrt{36}x+(x+3)^2 \\Rightarrow x^4 + 6x^3 + 9x^2 - 18x - 4\\sqrt{36}x^2 - 54x - (x^2 + 3x)^2 < 0$\n\\n$(x^2+3x)(x-6)(\\frac{\\sqrt{3}}{2}(x+1))^2<0 \\Rightarrow x(x-6)(\\frac{\\sqrt{3}}{2})(x+1)>0$\n\\nWe have $x<-1$, or $x=0, 6/5$, or $x>0$. Also consider that $(x+1)^2 > 0$: $\\Rightarrow (x^2+9x)(x-6)(\\frac{\\sqrt{3}}{2})(x+1)>0 \\Rightarrow x\\in (\\infty ,-\\frac{7}{4})\\cup (-1,0)\\cup (6/5,\\infty)$\n\\nTherefore the solution is $x\\in(-1, 6/5)$. However since we can't have $\\sqrt{-2}<x$ when solving an inequality with a square root term, our final answer becomes: $$-\\frac{7}{4} < x < -1 \\text{ or } x > 5$$",
+      "answer": "$-\\frac{7}{4} < x < -1 \\text{ or } x > 5$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Let's denote the length of segment $AB$ as $x$, then $AC = 2x$. Since $\\triangle ABE \\cong \\triangle CDE$ by SAS criterion (two angles and a side), we have $AE = DE$ and $BE = EC$. Also, since $|AB| + |BC| = AC$, it follows that $2x = x + BC$. Hence, $BC = x$.\n\nNow consider $\\triangle ABE \\sim \\triangle CDE$ by AA criterion (two angles are equal), so we have $\\frac{|AE|}{|EC|} = \\frac{|AB|}{|CD|}$. Substituting $|AE| = |DE|$ and expressing $BC$ in terms of $x$, the ratio becomes $\\frac{x}{x + BC} = \\frac{1}{|2 - 1/x|}$, which simplifies to $x^2 = 3$. Hence, the lengths are:\n\n$$AB = x = \\sqrt{3}, AC = 2\\sqrt{3}, |BC| = x = \\sqrt{3}.$$\n\nNow let's find angle $\\angle ABC$ using Law of Cosines in either triangle $ABC$ or $ACD$. Using the latter, we get:\n\n$$\\cos(\\angle ABC) = \\frac{|AB|^2 + |AC|^2 - |BD|^2}{2|AB||AC|} = \\frac{3+12-9}{\\sqrt{3}\\cdot 2\\sqrt{3}}=\\frac{4}{\\sqrt{6}},$$\n\nso $\\angle ABC = \\cos^{-1}(\\frac{4}{\\sqrt{6}}\\approx 0.588$ radians, or $33.7^\\circ$. Since the angles in a triangle sum to $\\pi$, we have:\n\n$$\\angle BAC = \\pi - (\\angle ABC + \\angle ACB) = \\pi - (2(0.588) \\approx 2.846$ radians, or $163.7^\\circ$. Using the Sine rule in $\\triangle ABE$, we get:\n\n$$\\frac{|AB|}{\\sin(\\angle BAE)} = \\frac{|BE|}{\\sin(\\angle AEB)}.$$\n\nSubstituting $|AB| = \\sqrt{3}$ and simplifying, we find that $2$ must be a multiple of $\\sin(163.7^\\circ)$, which is not possible since the sine function has values between $-1$ and $1$. Therefore, there's no solution for this problem with given conditions.\nFinal answer: No Solution",
+      "answer": "No Solution",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Ми побудимо рівнений рівняння для визначення суми трьох чисел, що замінили на сумму дванадцяти чисел. Виглядує так: $1+x_2+x_3 = 3000000$, $2+y_2+z_3 = 3000000$ та $3+y_3+x_1 = 3000000$, де $x_i$ і $y_i$ - сумма трьох чисел, що замінили на $i$-те вершину числа. Утворимо систему рівнихнь: $2(x_1 + x_2 + x_3) = 9000000$, $2(y_1 + y_2 + z_3) = 6000000$ і $2(x_1 + y_2 + y_3) = 9000000$. Відповідно, $x_1 + x_2 + x_3 = 4500000$, $y_1 + y_2 + z_3 = 3000000$ та $x_1 + y_2 + y_3 = 4500000$. Додавши першу й третью системи рівнихнь, отримамо $x_1 = x_2 = x_3 = y_1 = y_2 = z_3 = 1500000$. Утворимо справедливі виразі $x_i + y_j = 3000000$, де $i \\neq j$, тобто $x_1 = x_2 = x_3 = y_1 = y_2 = z_3 = 1500000$. Згідно з задані умови, усі числа рівні, тому, $1=1=2=3=1500000$.",
+      "answer": "$\\{1, \\frac{3}{2}, 3\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    }
+  ]
+}

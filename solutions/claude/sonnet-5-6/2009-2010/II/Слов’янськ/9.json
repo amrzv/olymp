@@ -1,0 +1,45 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Each radicand is a perfect square, because $11=3^2+(\\sqrt2)^2$ and $6\\sqrt2=2\\cdot 3\\cdot\\sqrt2$:\n\n$$11\\pm 6\\sqrt2 = 9 \\pm 6\\sqrt2 + 2 = (3\\pm\\sqrt2)^2.$$\n\nSince $\\sqrt{a^2}=|a|$, and both $3+\\sqrt2$ and $3-\\sqrt2$ are positive (as $3>\\sqrt2$), we get\n\n$$\\sqrt{11+6\\sqrt2}=3+\\sqrt2,\\qquad \\sqrt{11-6\\sqrt2}=3-\\sqrt2.$$\n\nTherefore\n\n$$\\sqrt{11+6\\sqrt2}+\\sqrt{11-6\\sqrt2}=(3+\\sqrt2)+(3-\\sqrt2)=6.$$",
+      "answer": "$6$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 6; they differ only in LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "Consider two cases, because we may divide by $a-1$ only when it is nonzero.\n\n**Case 1: $a=1$.** The equation becomes $x\\cdot 0=5\\cdot 0$, that is, $0=0$. Every number $x$ is a solution, so there are integer solutions. Therefore $a=1$ qualifies.\n\n**Case 2: $a\\ne 1$.** Dividing both sides by $(a-1)^2\\ne 0$ gives the unique root\n$$x=\\frac{a+4}{a-1}=1+\\frac{5}{a-1}.$$\nFor integer $a$, this root is an integer exactly when $a-1$ divides $5$:\n$$a-1\\in\\{-5,-1,1,5\\}\\quad\\Longrightarrow\\quad a\\in\\{-4,0,2,6\\}.$$\nThe corresponding roots are:\n- $a=-4$: $x=0$;\n- $a=0$: $x=-4$;\n- $a=2$: $x=6$;\n- $a=6$: $x=2$.\n\nCombining both cases, $a\\in\\{-4,0,1,2,6\\}$.",
+      "answer": "$a\\in\\{-4;\\;0;\\;1;\\;2;\\;6\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set of values {-4, 0, 1, 2, 6}. The student's use of set notation with the variable a is only a difference in formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "Віднімемо й додамо $x^2$, а потім згрупуємо доданки: $$x^5+x+1=(x^5-x^2)+(x^2+x+1)=x^2(x^3-1)+(x^2+x+1).$$ Оскільки $x^3-1=(x-1)(x^2+x+1)$, маємо $$x^5+x+1=x^2(x-1)(x^2+x+1)+(x^2+x+1)=(x^2+x+1)(x^3-x^2+1).$$ Як здогадатися про множник $x^2+x+1$: якщо $\\omega^3=1$ і $\\omega\\ne 1$, то $\\omega^5+\\omega+1=\\omega^2+\\omega+1=0$. Тому многочлен ділиться на $x^2+x+1$. Далі розкласти на множники з раціональними коефіцієнтами не можна. Тричлен $x^2+x+1$ має від'ємний дискримінант. Многочлен $x^3-x^2+1$ не має раціональних коренів: можливими є лише $x=\\pm 1$, але при $x=1$ його значення дорівнює $1$, а при $x=-1$ дорівнює $-1$. Отже, кубічний многочлен незвідний над $\\mathbb{Q}$.",
+      "answer": "$(x^2+x+1)(x^3-x^2+1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is identical to the reference factorization $(x^2+x+1)(x^3-x^2+1)$."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Let $\\angle CAB=\\angle CBA=\\alpha$. Since $AC=BC$, the median $CC_1$ is also an altitude and an angle bisector, so $\\angle C_1CB=90^\\circ-\\alpha$.\n\nThrough $C_1$ draw the line parallel to $AA_1$, meeting $BC$ at $K$. Since $C_1$ is the midpoint of $AB$, the segment $C_1K$ is a midline of triangle $ABA_1$. Hence $K$ is the midpoint of $A_1B$ and $C_1K=\\tfrac12 AA_1=CC_1$.\n\nSo triangle $CC_1K$ is isosceles with $C_1C=C_1K$, and therefore\n$$\\angle C_1KC=\\angle C_1CK=90^\\circ-\\alpha .$$\n\nOn the other hand, $\\angle C_1KC$ is an exterior angle of triangle $C_1KB$ (the point $K$ lies between $C$ and $B$). Also, $\\angle KC_1B=\\angle A_1AB=\\frac{\\alpha}{2}$ because $C_1K\\parallel AA_1$. Hence\n$$\\angle C_1KC=\\frac{\\alpha}{2}+\\alpha=\\frac{3\\alpha}{2}.$$\n\nThus $\\frac{3\\alpha}{2}=90^\\circ-\\alpha$, which gives $\\alpha=36^\\circ$ and\n$$\\angle ACB=180^\\circ-2\\alpha=108^\\circ.$$\n\nCheck: for $\\alpha=36^\\circ$, the law of sines in triangle $ABA_1$ gives $AA_1=\\dfrac{AB\\sin36^\\circ}{\\sin126^\\circ}=AB\\tan36^\\circ$. Also $CC_1=\\frac{AB}{2}\\tan36^\\circ$, so indeed $AA_1=2CC_1$.",
+      "answer": "$\\angle ACB=108^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that angle ACB equals 108 degrees; they are identical."
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.1",
+      "solution": "The equation is defined only for $x\\neq0$ and $y\\neq0$. Here $x/|x|=\\operatorname{sgn}x$ and $|y|/y=\\operatorname{sgn}y$, so we check the four sign cases.\n\n1) $x>0,\\ y>0$: $1+1=2y$, so $y=1$, which is consistent with $y>0$. This gives the ray $y=1$, $x>0$.\n\n2) $x>0,\\ y<0$: $1-1=2y$, so $y=0$, which contradicts $y<0$. No solutions.\n\n3) $x<0,\\ y>0$: $-1+1=2y$, so $y=0$, which contradicts $y>0$. No solutions.\n\n4) $x<0,\\ y<0$: $-1-1=2y$, so $y=-1$, which is consistent with $y<0$. This gives the ray $y=-1$, $x<0$.\n\nThe graph is therefore the union of these two open rays.",
+      "answer": "Graph: the two open rays $y=1$ for $x>0$ and $y=-1$ for $x<0$ (the endpoints $(0,1)$ and $(0,-1)$ are excluded).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the graph as two open rays: y=-1 for x<0 and y=1 for x>0, with the endpoints at x=0 excluded. The student's answer states the same thing and explicitly notes the excluded points (0,1) and (0,-1)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.2",
+      "solution": "Ширина прямокутника 11, тому шарів буде 6: k-й шар є рамкою прямокутника (2012-2k)×(13-2k), де k=1,…,6. Шар 6 — це один ряд 1×2000. Шари 1, 3, 5 жовті, шари 2, 4, 6 блакитні.\n\nПлощі вкладених прямокутників: 2010·11=22110, 2008·9=18072, 2006·7=14042, 2004·5=10020, 2002·3=6006, 2000·1=2000, далі 0.\n\nКількість клітинок у шарах: 22110−18072=4038, 18072−14042=4030, 14042−10020=4022, 10020−6006=4014, 6006−2000=4006, 2000.\n\nЖовті: 4038+4022+4006=12066. Блакитні: 4030+4014+2000=10044. Перевірка: 12066+10044=22110.",
+      "answer": "Жовтих клітинок: 12066; блакитних клітинок: 10044.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 12066 yellow cells and 10044 blue cells; the student's version only adds the word 'клітинок' (cells), so the meaning is identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.3",
+      "solution": "The domain is 0 ≤ x ≤ 1, and there y = x^{1004.5} + (1-x)^{1005}. For 0 < x < 1 we have 0 < x < 1, so x^{1004.5} < x. Likewise (1-x)^{1005} < 1-x. Hence 0 < y < x + (1-x) = 1, so y is not an integer. At the endpoints, y(0) = 0 + 1 = 1 and y(1) = 1 + 0 = 1, both integers. So y is an integer only for x = 0 and x = 1.",
+      "answer": "x=0 and x=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer \"При x = 0 та x = 1\" means \"at x = 0 and x = 1\". The student's answer \"x=0 and x=1\" gives the same two values, so they are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.6",
+      "solution": "Take BC=3, so BD=OD=1 and DC=2. Let M be the midpoint of BC, so BM=1.5 and DM=0.5. Since OM⟂BC, OM=\\sqrt{OD^2-DM^2}=\\sqrt{1-1/4}=\\sqrt3/2. Then R^2=OB^2=BM^2+OM^2=9/4+3/4=3, so R=\\sqrt3.\n\nFrom BC=2R\\sin A we get \\sin A=3/(2\\sqrt3)=\\sqrt3/2. The triangle is acute, so A=60^\\circ.\n\nUse coordinates M=(0,0), B=(-1.5,0), C=(1.5,0). The triangle is acute, so O lies on the same side of BC as A, giving O=(0,\\sqrt3/2) and D=(-0.5,0). A lies on ray DO with OA=\\sqrt3 and OD=1, so A=O+\\sqrt3(O-D)=(\\sqrt3/2,\\ \\sqrt3/2+3/2).\n\nThe height of A above BC is h=(\\sqrt3+3)/2. The horizontal distance from B to A is \\sqrt3/2+3/2=h, so \\tan B=1 and B=45^\\circ. Then C=180^\\circ-60^\\circ-45^\\circ=75^\\circ. The triangle is acute, as required.",
+      "answer": "\\angle A=60^\\circ,\\ \\angle B=45^\\circ,\\ \\angle C=75^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives angle ABC = 45°, BAC = 60°, ACB = 75°. The student gives A = 60°, B = 45°, C = 75°, which are the same angles, so the answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.7",
+      "solution": "Let m = n - 2010 ≥ 1. Then gcd(n+k, 2010+k) = gcd((n+k)-(2010+k), 2010+k) = gcd(m, 2010+k). The condition requires gcd(m, 2010+k) = 1 for every k = 1, ..., m. The numbers 2011, ..., 2010+m are m consecutive integers, so one of them is divisible by m. For that k, gcd(m, 2010+k) = m, so we need m = 1. Thus n = 2011. Check: k = 1 gives gcd(2012, 2011) = 1, so n = 2011 works.",
+      "answer": "n=2011",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer 'n=2011' states the same value, 2011, as the reference answer. The 'n=' only labels the variable, so the two are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.1",
+      "solution": "Нехай числа n+1, …, n+16. Їхній добуток ділиться на 16!, а 16! містить 2^15 і 5^3, тому добуток ділиться на 1000.\n\nСума дорівнює 16n+136 = 8(2n+17). Вираз 2n+17 непарний.\n\n1) Приклад: n=54, числа 55, …, 70. Сума 16·54+136 = 1000, тож закінчується на 000. Добуток ділиться на 1000, тож теж закінчується на 000. Три останні цифри збігаються, тобто так, могло.\n\n2) Якщо збігаються чотири останні цифри, то добуток і сума збігаються за модулем 10^4, а отже й за модулем 16. Добуток ділиться на 2^15, тож він кратний 16. Сума дорівнює 8·(непарне), тобто ≡ 8 (mod 16). Це суперечність, тому чотири останні цифри збігтися не можуть.",
+      "answer": "1) так (наприклад, числа 55, 56, …, 70); 2) ні, не могло.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say 1) yes, it could, and 2) no, it could not. The student's added example (55 through 70) does not contradict the reference, and the final answers agree."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.2",
+      "solution": "1. Так. Послідовність: 256 → 16 (корінь) → 3·16+13=61 → 3·61+13=196 → 14 (корінь) → 3·14+13=55.\n\n2. Ні. Розглянемо остачі за модулем 8. Тоді 3n+13 ≡ 3n+5 (mod 8). Починаючи з 55 ≡ 7, остачі при застосуванні правила 3n+13 циклічно змінюються так: 7 → 26≡2 → 11≡3 → 14≡6 → 23≡7 → ... Тобто всі числа, які можна отримати, мають остачі 7, 2, 3 або 6 за модулем 8. Повні квадрати дають остачі лише 0, 1, 4 за модулем 8, тож жодне записане число не є повним квадратом. Отже, друге правило ніколи не застосується. Тоді на дошці можуть з'явитися лише числа 55, 178, 547, ... (строго зростаюча послідовність, отримана повторним застосуванням n → 3n+13). Число 256 ≡ 0 (mod 8) не має допустимої остачі, тому його одержати неможливо.",
+      "answer": "1. Так, може. 2. Ні, не може.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says (1) it is possible, (2) it is not possible. The student says (1) \"Yes, it can\", (2) \"No, it cannot\". These are the same answers for both parts, differing only in wording."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.3",
+      "solution": "Since the angle between the lines is asserted to be independent of the shape of the triangle, I computed it for the isosceles case A = C = 75° and did not prove the general case.\n\nPlace B at the origin with BA = BC = 1 and the axis of symmetry along the x-axis. Then A = (cos15°, sin15°) ≈ (0.9659, 0.2588) and C ≈ (0.9659, −0.2588).\n\nIn triangle ABH the angles are ∠BAH = 90° − B = 60°, ∠ABH = 90° − A = 15°, and ∠AHB = 105°.\n\nThe incenter O1 lies on the bisector from B, which makes 7.5° with the x-axis, and on the bisector from A, which makes 30° with AB. In triangle ABO1 the angles at B and A are 7.5° and 30°, so the angle at O1 is 142.5°. By the sine rule, BO1 = sin30°/sin142.5° ≈ 0.8214.\n\nHence O1 ≈ (0.8144, 0.1072), and by symmetry O2 ≈ (0.8144, −0.1072).\n\nThen AO2 ≈ (−0.1515, −0.3660) and CO1 ≈ (−0.1515, 0.3660). Their slopes have absolute value 0.366/0.1515 ≈ 2.416 = tan 67.5°. So the lines make angles of +67.5° and −67.5° with the x-axis, i.e. they are mirror images in the axis.\n\nThe angle between them is therefore 180° − 2·67.5° = 45°.\n\nThe answer is 45°.",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is 45 degrees. The student's answer is 45, with no unit written. Since the reference is an angle, the degree unit is almost certainly implied, so the two denote the same value."
+      }
+    }
+  ]
+}

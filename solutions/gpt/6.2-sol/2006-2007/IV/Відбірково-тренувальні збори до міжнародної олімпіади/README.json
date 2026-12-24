@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Let \\(c=f(0)\\). Setting \\(x=0\\) gives \\(f(y+c)=3+c(f(y)-2)\\). In particular, \\(c\\ne0\\), since otherwise \\(f(y)=3\\) for every \\(y\\).\n\nSetting \\(y=0\\) and comparing the equations for \\(x\\) and \\(-x\\) gives\n\\[(x+c-2)f(x)=(-x+c-2)f(-x).\\]\nAt \\(x=c\\), this yields \\((c-1)f(c)=-f(-c)\\). The shift identity above gives \\(f(c)=c^2-2c+3\\) and \\(f(-c)=3(c-1)/c\\), so\n\\[(c-1)(c^3-2c^2+3c+3)=0.\\]\nBy the rational root theorem, the only possible rational roots of the cubic are \\(\\pm1,\\pm3\\), and none is a root. Thus \\(c=1\\).\n\nNow \\(f(y+1)=f(y)+1\\) and \\((x-1)f(x)=-(x+1)f(-x)\\). Replacing \\(x\\) by \\(x+1\\) in the latter relation gives \\(x(f(x)+1)=-(x+2)(f(-x)-1)\\). Subtracting the original relation yields \\(f(x)+f(-x)=2\\). Substituting \\(f(-x)=2-f(x)\\) back gives \\(f(x)=x+1\\) for every rational \\(x\\).\n\nFor this function, both sides of the given equation equal \\(x^2+xy+y+2\\), so it is indeed a solution.",
+      "answer": "\\(f(x)=x+1\\) for all \\(x\\in\\mathbb{Q}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The formulas agree on rational inputs, but the student asserts the identity only for rational x, while the reference gives it without that restriction."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Let \\(H\\) be the orthocenter. Its reflection across \\(BC\\) lies on \\(AA_3\\) and sees \\(BC\\) under the angle \\(\\angle BHC=180^\\circ-\\angle BAC\\) on the opposite side from \\(A\\). Thus it lies on the circumcircle and is \\(A_1\\). Similarly, \\(B_1\\) is the reflection of \\(H\\) across \\(CA\\). Hence \\(A_3\\) and \\(B_3\\) are the midpoints of \\(HA_1\\) and \\(HB_1\\), respectively.\n\nUse position vectors with origin \\(C\\), denoted by the same letters as the points. Let \\(D=A_1A_2\\cap B_1B_2\\). The parallelogram \\(CA_2DB_2\\) gives \\(D=2M\\). The point with vector \\(A_1+B_1+H\\) differs from \\(A_1\\) by \\(B_1+H=2B_3\\), parallel to \\(CA\\), and from \\(B_1\\) by \\(A_1+H=2A_3\\), parallel to \\(CB\\). It is therefore \\(D\\). Subtracting the midpoint identities gives \\(2(M-B_3)=A_1\\) and \\(2(M-A_3)=B_1\\), so \\(\\angle B_3MA_3=\\angle A_1CB_1\\).\n\nThe rays \\(CA_1\\) and \\(CB_1\\) are reflections of \\(CH\\) across \\(CB\\) and \\(CA\\). Since \\(CH\\) lies inside \\(\\angle ACB\\) and \\(2\\gamma<180^\\circ\\), the angle between these reflected rays is \\(\\angle HCB+\\gamma+\\angle ACH=2\\gamma\\).",
+      "answer": "\\(2\\gamma\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote 2γ; only the LaTeX delimiters differ."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "The condition is equivalent to every residue in \\(\\mathbb F_p\\) being a sum of two cubes: once \\(n\\equiv x^3+y^3\\pmod p\\), take \\(z=(n-x^3-y^3)/p\\). If \\(p\\not\\equiv1\\pmod3\\), then \\(\\gcd(3,p-1)=1\\), so cubing is bijective and \\(y=0\\) suffices. Modulo \\(7\\), the only cubes are \\(0,\\pm1\\), and no two sum to \\(3\\).\n\nNow let \\(p=6m+1\\) with \\(m\\ge2\\). Suppose some nonzero \\(a\\in\\mathbb F_p\\) is not a sum of two cubes. For every \\(t\\ne0\\), the identity\n\\[\\left(\\frac{1+u}{2t}\\right)^3+\\left(\\frac{1-u}{2t}\\right)^3=\\frac{1+3u^2}{4t^3}\\]\nshows that \\((4at^3-1)/3\\) must be a nonsquare. By Euler's criterion, \\((4at^3-1)^{3m}=-3^{3m}\\). Thus \\(F(T)=(4aT^3-1)^{3m}+3^{3m}\\) vanishes at every nonzero field element, so \\(T^{6m}-1\\) divides it.\n\nSince \\(F\\) has degree \\(9m\\), the quotient has degree \\(3m\\). Hence all coefficients of \\(F\\) in degrees strictly between \\(3m\\) and \\(6m\\) must vanish. But \\(3m+3\\) lies in that interval, and its coefficient is \\(-\\binom{3m}{m+1}(4a)^{m+1}\\ne0\\), since \\(3m<p\\) and \\(a\\ne0\\). This contradiction proves that every nonzero residue is represented; zero is immediate.",
+      "answer": "All primes except \\(7\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the set of all prime numbers except 7."
+      }
+    }
+  ]
+}

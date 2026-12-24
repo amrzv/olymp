@@ -1,0 +1,45 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "First, we determine the domain of the equation over $\\mathbb{R}$. Since $\\cos x$ is defined for all $x \\in \\mathbb{R}$, we only require the radicand to be non-negative: $2 - x - x^2 \\ge 0$, which is equivalent to $x^2 + x - 2 \\le 0$, or $(x + 2)(x - 1) \\le 0$. Thus, the domain is $x \\in [-2, 1]$. On this domain, the product equals zero if and only if at least one of the factors equals zero, giving two cases. Case 1: $\\sqrt{2 - x - x^2} = 0$. This gives $2 - x - x^2 = 0$, i.e., $(x + 2)(x - 1) = 0$, which yields $x = -2$ and $x = 1$. Both belong to $[-2, 1]$, so both are valid solutions. Case 2: $\\cos x = 0$. The general solution is $x = \\frac{\\pi}{2} + \\pi k$ with $k \\in \\mathbb{Z}$, and we require $-2 \\le \\frac{\\pi}{2} + \\pi k \\le 1$. Using the bounds $3 < \\pi < 4$: if $k \\ge 0$, then $\\frac{\\pi}{2} + \\pi k \\ge \\frac{\\pi}{2} > \\frac{3}{2} > 1$; if $k = -1$, then $x = -\\frac{\\pi}{2}$, which satisfies $-2 < -\\frac{\\pi}{2} < 0 < 1$ and hence lies in $[-2, 1]$; if $k \\le -2$, then $\\frac{\\pi}{2} + \\pi k \\le -\\frac{3\\pi}{2} < -\\frac{9}{2} < -2$. Therefore, $x = -\\frac{\\pi}{2}$ is the unique solution from this case. Combining both cases, the complete set of solutions is $x \\in \\{-2, -\\frac{\\pi}{2}, 1\\}$.",
+      "answer": "-2, -\\frac{\\pi}{2}, 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the exact same solution set consisting of the three values -2, -\\frac{\\pi}{2}, and 1. The difference between set notation with semicolons and a comma-separated list is purely notational."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "Since both sides of the inequality $|x^2 - 3x - 3| > |x^2 + 7x - 13|$ are non-negative, squaring both sides gives the equivalent inequality $(x^2 - 3x - 3)^2 - (x^2 + 7x - 13)^2 > 0$. Applying the difference of squares formula $a^2 - b^2 = (a - b)(a + b)$, we obtain $((x^2 - 3x - 3) - (x^2 + 7x - 13))((x^2 - 3x - 3) + (x^2 + 7x - 13)) > 0$, which simplifies to $(-10x + 10)(2x^2 + 4x - 16) > 0$. Factoring each term yields $-20(x - 1)(x + 4)(x - 2) > 0$. Dividing both sides by $-20$ reverses the inequality sign, giving $(x + 4)(x - 1)(x - 2) < 0$. The roots of the cubic polynomial are $x = -4$, $x = 1$, and $x = 2$. Checking the sign on each interval shows that $(x + 4)(x - 1)(x - 2) < 0$ if and only if $x \\in (-\\infty, -4) \\cup (1, 2)$. The open interval $(1, 2)$ contains no integers, and the integers in $(-\\infty, -4)$ are $\\dots, -7, -6, -5$. Hence, the largest integer solution is $-5$.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the same numerical solution, -5; omitting the variable prefix 'x =' is merely a difference in notation and formatting rather than a mathematical discrepancy."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "For the expression $\\frac{y}{x}$ to be defined, we must have $x \\neq 0$. Dividing both sides of $x^2 - 10x + y^2 - 2y + 1 = 0$ by $x^2$ gives $1 - \\frac{10}{x} + \\left(\\frac{y}{x}\\right)^2 - \\frac{2y}{x^2} + \\frac{1}{x^2} = 0$. Let $k = \\frac{y}{x}$ and $t = \\frac{1}{x}$. Substituting these into the equation yields $t^2 - 2(k + 5)t + k^2 + 1 = 0$. Completing the square in $t$, we obtain $(t - k - 5)^2 = (k + 5)^2 - (k^2 + 1) = 10k + 24$. Since $(t - k - 5)^2 \\ge 0$ for all real $t$ and $k$, it follows that $10k + 24 \\ge 0$, so $k \\ge -\\frac{24}{10} = -\\frac{12}{5}$. Equality is attained when $k = -\\frac{12}{5}$ and $t = k + 5 = \\frac{13}{5}$, which corresponds to $x = \\frac{1}{t} = \\frac{5}{13}$ and $y = kx = -\\frac{12}{13}$. Indeed, $\\left(\\frac{5}{13}\\right)^2 - 10\\left(\\frac{5}{13}\\right) + \\left(-\\frac{12}{13}\\right)^2 - 2\\left(-\\frac{12}{13}\\right) + 1 = \\frac{25 + 144}{169} - \\frac{50 - 24}{13} + 1 = 1 - 2 + 1 = 0$ and $\\frac{y}{x} = -\\frac{12}{5}$. Therefore, the smallest value of $\\frac{y}{x}$ is $-\\frac{12}{5}$.",
+      "answer": "-\\frac{12}{5}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The fraction -\\frac{12}{5} simplifies to the decimal -2.4, so the two answers are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "Let $S_1 = S_{ABE}$, $S_2 = S_{BCE}$, $S_3 = S_{CDE}$, and $S_4 = S_{DAE}$ denote the areas of the four triangles formed by the diagonals $AC$ and $BD$ intersecting at $E$. Because $ABCD$ is convex, $E$ lies strictly inside both diagonals, so $S_1, S_2, S_3, S_4 > 0$ and $S_{ABCD} = S_1 + S_2 + S_3 + S_4$. We are given $S_1 = S_3 = 1$ and $S_{ABCD} \\le 4$. Since $\\triangle ABE$ and $\\triangle BCE$ share the altitude from $B$ to $AC$, and $\\triangle DAE$ and $\\triangle DCE$ share the altitude from $D$ to $AC$, we have $\\frac{S_1}{S_2} = \\frac{AE}{EC} = \\frac{S_4}{S_3}$, which yields $S_2 S_4 = S_1 S_3 = 1$. By the AM-GM inequality, $S_2 + S_4 \\ge 2\\sqrt{S_2 S_4} = 2$, so $S_{ABCD} = 2 + S_2 + S_4 \\ge 4$. Combining this with $S_{ABCD} \\le 4$, we obtain $S_{ABCD} = 4$ and $S_2 + S_4 = 2$. Equality in AM-GM holds if and only if $S_2 = S_4$, and since $S_2 S_4 = 1$ with $S_2, S_4 > 0$, it follows that $S_2 = S_4 = 1$. Consequently, $\\frac{AE}{EC} = \\frac{S_1}{S_2} = 1$ and $\\frac{BE}{ED} = \\frac{S_1}{S_4} = 1$ (since $\\triangle ABE$ and $\\triangle DAE$ share the altitude from $A$ to $BD$), so $AE = EC$ and $BE = ED$. Because $\\angle BEC = \\angle DEA$ as vertical angles, we have $\\triangle BEC \\cong \\triangle DEA$ by SAS (equivalently, $ABCD$ is a parallelogram), whence $BC = AD = 3$. Such a quadrilateral exists, for instance a rectangle with $AD = BC = 3$ and $AB = CD = \\frac{4}{3}$, which has area $4$ and $S_{ABE} = S_{DCE} = 1$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same numerical value, 3. The reference answer includes the label 'BC =' for the quantity being found, whereas the student's answer states only the value; omitting the quantity label is a standard formatting difference and does not change the mathematical result."
+      }
+    }
+  ]
+}

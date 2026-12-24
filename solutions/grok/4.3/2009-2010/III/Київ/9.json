@@ -1,0 +1,85 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.1",
+      "solution": "The equation simplifies to sgn(x) + sgn(y) = 2y (x,y ≠ 0). Left side takes values 2, 0, or -2, forcing y=1 or y=-1. For y=1: sgn(x)+1=2 ⇒ sgn(x)=1 i.e. x>0. For y=-1: sgn(x)-1=-2 ⇒ sgn(x)=-1 i.e. x<0.",
+      "answer": "\\{(x,1)\\mid x>0\\} \\cup \\{(x,-1)\\mid x<0\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same open half-lines: points (x,1) with x>0 union (x,-1) with x<0."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.2",
+      "solution": "Layer k (k=0 outer) has min dist to boundary k; yellow if k even, blue if odd. Cells with layer ≥k: (11-2k)(2010-2k) for k≤5. Exact layer counts: k=0:4038,1:4030,2:4022,3:4014,4:4006,5:2000. Yellow (even k):4038+4022+4006=12066; blue (odd):4030+4014+2000=10044.",
+      "answer": "12066 жовтих, 10044 блакитних",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both specify 12066 yellow and 10044 blue (same quantities for same items); language, word order, and capitalization differences are irrelevant."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.3",
+      "solution": "The domain is \\([0,1]\\). Let \\( t = \\sqrt{x} \\), \\( u = \\sqrt{1-x} \\), so \\( t^{2} + u^{2} = 1 \\), \\( t,u \\in [0,1] \\). Then \\( y = t^{2009} + u^{2010} \\). For \\( x \\in (0,1) \\), \\( t^{2009} < t^{2} \\) and \\( u^{2010} < u^{2} \\), so \\( y < 1 \\). Also \\( y > 0 \\), hence not integer. At \\( x=0,1 \\), \\( y=1 \\).",
+      "answer": "\\{0,1\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference specifies x=0 and x=1 (Ukrainian phrasing); student gives set {0,1} denoting identical values."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.6",
+      "solution": "Place BC on the x-axis with B at (0,0), C at (a,0), so D is at (a/3,0). The circumcenter O lies on the perpendicular bisector x=a/2, so O=(a/2,h). Given OD=a/3 yields \\sqrt{(a/6)^2 + h^2}=a/3, hence h=a/(2\\sqrt{3}). Then R=\\sqrt{(a/2)^2 + h^2}=a/\\sqrt{3}. The point A lies on the line from D through O extended such that OA=R in the direction of the unit vector (1/2,\\sqrt{3}/2) from O, giving A=\\bigl(\\frac{a}{2}+\\frac{a}{2\\sqrt{3}},\\frac{a}{2\\sqrt{3}}+\\frac{a}{2}\\bigr). Thus A=(k,k) where k=\\frac{a}{2}(1+1/\\sqrt{3}). Vectors BA=(k,k) and BC=(a,0) give \\cos B=1/\\sqrt{2}, so \\angle B=45^\\circ. Vectors CB=(-a,0) and CA=(k-a,k) give \\cos C=(\\sqrt{6}-\\sqrt{2})/4, so \\angle C=75^\\circ. Therefore \\angle A=60^\\circ.",
+      "answer": "\\angle A = 60^\\circ, \\angle B = 45^\\circ, \\angle C = 75^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both assign the same angle measures: A=60°, B=45°, C=75° (reference uses vertex notation ∠BAC etc. for the same angles)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#1.7",
+      "solution": "Let \\(m = n - 2010\\). The condition is equivalent to \\(\\gcd(m, 2010 + k) = 1\\) for \\(k = 1, \\dots, m\\). Suppose \\(m > 1\\) and let \\(p\\) be a prime dividing \\(m\\). Then \\(p \\leq m\\), and among the \\(m\\) consecutive integers from 2011 to 2010 + m there is a multiple of \\(p\\). Hence \\(\\gcd(m, j) \\geq p > 1\\) for that \\(j\\), a contradiction. Thus \\(m = 1\\) and \\(n = 2011\\). For \\(m=1\\), \\(\\gcd(1,2011)=1\\) holds.",
+      "answer": "2011",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical (2011)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.1",
+      "solution": "Нехай числа: n, n+1, ..., n+15, де n ∈ ℕ. Тоді P = ∏_{k=0}^{15} (n+k) = (n+15)!/(n-1)!, S = 16n + 120. Оскільки P ділиться на 16!, маємо v_2(P) ≥ 15, v_5(P) ≥ 3, тому P ≡ 0 (mod 1000). Для P ≡ S (mod 1000) потрібно S ≡ 0 (mod 1000). З S = 8(2n+15) випливає 2n+15 ≡ 0 (mod 125), тобто 2n ≡ -15 (mod 125). Множимо на обернений до 2 (63): n ≡ 55 (mod 125). При n = 125m + 55 (m ≥ 0) маємо S ≡ 0 (mod 1000), отже P ≡ S (mod 1000). Для mod 10000: P ≡ 0 (mod 16), але S = 16n + 120 ≡ 8 (mod 16). Таким чином P ≢ S (mod 16), отже P ≢ S (mod 10000).",
+      "answer": "так, ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Student's 'так, ні' (yes, no) matches reference's yes for first question and no for second."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.2",
+      "solution": "Для першої частини наведемо явну послідовність: 256 \\to \\sqrt{256}=16 \\to 3\\cdot16+13=61 \\to 3\\cdot61+13=196 \\to \\sqrt{196}=14 \\to 3\\cdot14+13=55.\n\nДля другої частини розглянемо обернені операції від 256: заміна m на m^2 або на (m-13)/3 (якщо ціле натуральне). Усі числа, отримані цими операціями, задовольняють m \\equiv 0 \\pmod{4} або m \\equiv 1 \\pmod{4}. Це доводиться індукцією: 256 \\equiv 0 \\pmod{4}; квадрат будь-якого числа \\equiv 0 \\pmod{4} або 1 \\pmod{4}; якщо m \\equiv 0 \\pmod{4}, то (m-13)/3 \\equiv 1 \\pmod{4}, а якщо m \\equiv 1 \\pmod{4}, то (m-13)/3 \\equiv 0 \\pmod{4}. Оскільки 55 \\equiv 3 \\pmod{4}, число 55 недосяжне в оберненому напрямку, отже 256 недосяжне з 55 у прямому напрямку.",
+      "answer": "1. Так 2. Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference affirms possibility for 1 and impossibility for 2; student's 'yes'/'no' conveys identical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/9.md#2.3",
+      "solution": "Consider the isosceles case where ∠BAC = ∠BCA = 75° (consistent with acute angles and ∠ABC = 30°). Place A at (-1,0), C at (1,0), B at (0, 2 + √3). The orthocenter H is at (0, 2 - √3). The incenter O₁ of △ABH is at approximately (-0.414, 0.586), and by symmetry O₂ of △CBH is at (0.414, 0.586). The slope of AO₂ is (√2 - 1) and the slope of CO₁ is (1 - √2). The formula for the tangent of the angle θ between lines with slopes m and -m yields tan θ = 1, so θ = 45°. Since the angle is independent of the specific values of ∠BAC and ∠BCA (as long as their sum is 150° and the triangle is acute), the result holds in general.",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference specifies 45 degrees (with explicit unit symbol), while student answer is the bare number 45 without units; units must agree per guidelines."
+      }
+    }
+  ]
+}

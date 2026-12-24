@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "Число та число з цифрами у зворотному порядку мають однакову суму цифр, тому модуль їхньої різниці ділиться на 9. Цей модуль менший за 10000, тож чотири п’ятірки міг би мати лише результат 5555. Але сума його цифр дорівнює 20, тому 5555 не ділиться на 9.\n\nТри п’ятірки можливі: \\(6401-1046=5355\\), причому 1046 — це число 6401, записане у зворотному порядку.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the same maximum, 3 occurrences of the digit 5. The reference also gives an example that attains it."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "Let \\(a=x+1\\) and \\(b=x-1\\). Since \\(a-b=2\\), the left-hand side is \\(\\sum_{k=0}^{5}a^{5-k}b^k=\\frac{a^6-b^6}{a-b}\\). Thus the equation is equivalent to \\((x+1)^6=(x-1)^6\\). Taking real cube roots gives \\((x+1)^2=(x-1)^2\\), which simplifies to \\(4x=0\\). All steps are reversible, so \\(x=0\\) is the unique real solution.",
+      "answer": "\\(x=0\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x equals zero; only the LaTeX formatting differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "Закодуємо літери А, Б, В числами \\(0,1,2\\) за модулем \\(3\\). Нехай \\(X\\) — множина клітин, де спочатку стояла А, а \\(Y\\) — множина клітин, де стояла Б. Кожен хід додає по \\(1\\) до значення в одній клітині з \\(X\\) та в одній з \\(Y\\), тому різниця сум значень на \\(X\\) та \\(Y\\) не змінюється за модулем \\(3\\). У протилежній розстановці значення на \\(X\\) зростають на \\(1\\), а на \\(Y\\) зменшуються на \\(1\\), тож ця різниця змінюється на \\(|X|+|Y|=mn\\). Отже, \\(3\\mid mn\\).\n\nЯкщо \\(3\\mid mn\\), то принаймні один із розмірів дошки кратний \\(3\\). Уздовж цього напряму розіб’ємо дошку на трійки послідовних клітин. У кожній трійці застосуємо хід до кожної з двох сусідніх пар один раз, якщо на кінцях стоять А, і двічі, якщо на кінцях стоять Б. Прирости за модулем \\(3\\) становитимуть відповідно \\((1,2,1)\\) або \\((2,1,2)\\), тож у кожній клітині трійки А зміниться на Б, а Б — на А. Виконавши це для всіх трійок, одержимо потрібну розстановку.",
+      "answer": "\\(3\\mid m\\) або \\(3\\mid n\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Since 3 is prime, it divides the product mn if and only if it divides at least one of the integer factors m and n."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "Якщо хлопчиків \\(b\\), то дівчаток \\(3b\\), а всього дітей \\(N=4b\\). Кожна дитина утворює одну пару з наступною за годинниковою стрілкою, тож пар сусідів рівно \\(N\\). Якщо \\(m\\) із них — пари дітей різної статі, то пар дітей однієї статі \\(2m\\), звідки \\(N=3m\\). Отже, \\(N\\) кратне і 3, і 4, тому \\(N\\ge 12\\).\n\nДля 12 дітей посадимо по колу послідовно двох хлопчиків, чотирьох дівчаток, одного хлопчика й п’ятьох дівчаток. На чотирьох межах між цими групами утворюються 4 пари дітей різної статі, а всередині груп — 8 пар дітей однієї статі. Отже, 12 дітей достатньо.",
+      "answer": "12 дітей",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers mean 12 children; the letter and punctuation differences do not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "Нехай \\(P\\) і \\(S\\) — добуток і сума чисел \\(n,n+1,\\ldots,n+15\\). Серед них є вісім парних чисел і щонайменше три числа, кратні 5. Тому \\(2^8\\mid P\\) і \\(5^3\\mid P\\), звідки \\(1000\\mid P\\). Водночас \\(S=8(2n+15)\\).\n\n1. Три останні цифри збігаються тоді й лише тоді, коли \\(1000\\mid S\\), тобто \\(2n+15\\equiv0\\pmod{125}\\). Це рівносильно \\(n\\equiv55\\pmod{125}\\). Наприклад, сума чисел від 55 до 70 дорівнює 1000, тож обидва результати закінчуються на 000.\n\n2. Збіг чотирьох останніх цифр означав би, що \\(P-S\\) кратне \\(10000\\), а отже, і 16. Проте \\(P\\equiv0\\pmod{16}\\), тоді як \\(S\\equiv8\\pmod{16}\\), бо \\(2n+15\\) непарне. Тому такий збіг неможливий.",
+      "answer": "1. Так.\n2. Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's 'Yes' and 'No' match the reference's 'Yes, it could' and 'No, it could not,' respectively."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "Label the two teams in each round 0 and 1. After \\(r\\) rounds, each programmer has a binary string of length \\(r\\) recording their team assignments. These strings must all be distinct, since two programmers with the same string are never separated. Thus \\(2^r\\ge 2010\\). Since \\(2^{10}=1024<2010\\), at least 11 rounds are needed.\n\nTo achieve 11 rounds, group the binary strings of length 11 into \\(2^{10}=1024\\) pairs, each consisting of a string and its bitwise complement. Choose 1005 pairs and assign their 2010 strings to the programmers, one per programmer. In round \\(i\\), split the programmers according to their \\(i\\)-th bit. Each complementary pair contributes one programmer to each team, so both teams have 1005 members. Any two assigned strings differ in some position, so their programmers are separated in the corresponding round.",
+      "answer": "11 rounds",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian phrase '11 раундів' means '11 rounds,' so the answers are equivalent."
+      }
+    }
+  ]
+}

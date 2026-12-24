@@ -1,0 +1,66 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/10.md#1",
+      "solution": "Позначимо $P(x)=ax^2+4(a+1)x+4a+1$, $Q(x)=(4a+1)x^2+4(a+1)x+a$ і $F(x)=P(x)Q(x)$.\n\n1) Виняткові значення. Якщо $a=0$, то $F(x)=(4x+1)(x^2+4x)$. Якщо $a=-\\frac14$, то $F(x)=\\left(-\\frac14x^2+3x\\right)\\left(3x-\\frac14\\right)$. В обох випадках це многочлен третього степеня, тому він набуває від'ємних значень. Ці значення $a$ не підходять.\n\n2) Нехай $a\\ne0$ і $a\\ne-\\frac14$. Тоді $F$ є многочленом четвертого степеня зі старшим коефіцієнтом $a(4a+1)$. Тому необхідно, щоб $a(4a+1)>0$, тобто $a<-\\frac14$ або $a>0$.\n\nДискримінанти обох тричленів однакові: $\\frac{D}{4}=4(a+1)^2-a(4a+1)=7a+4$.\n\nа) $a<-\\frac47$. Тоді $D<0$, $a<0$ і $4a+1<0$, отже $P(x)<0$ та $Q(x)<0$ для всіх $x$. Тому $F(x)>0$, і всі такі $a$ підходять.\n\nб) $a=-\\frac47$. Тоді $P(x)=-\\frac17(2x-3)^2$, $Q(x)=-\\frac17(3x-2)^2$, тому $F(x)=\\frac{1}{49}(2x-3)^2(3x-2)^2\\ge0$. Це значення підходить.\n\nв) $a>-\\frac47$, причому $a<-\\frac14$ або $a>0$. Тоді кожен із тричленів $P$ і $Q$ має два різні дійсні корені. Якби якийсь корінь $P$ не був коренем $Q$, то він був би простим коренем $F$, і $F$ змінював би в ньому знак. Отже, корені $P$ і $Q$ збігаються, тобто $Q(x)=\\lambda P(x)$ для деякого $\\lambda$.\n\nПорівнюємо коефіцієнти при $x$: $4(a+1)=4\\lambda(a+1)$. Оскільки $a>-\\frac47$, то $a+1\\ne0$, тому $\\lambda=1$. Тоді $4a+1=a$, звідки $a=-\\frac13$. Це значення лежить у проміжку $\\left(-\\frac47;-\\frac14\\right)$, і при ньому $Q=P$, тобто $F=P^2\\ge0$. Воно підходить.\n\nОб'єднуючи всі випадки, отримуємо: $a\\in\\left(-\\infty;-\\frac47\\right]\\cup\\left\\{-\\frac13\\right\\}$.",
+      "answer": "$a\\in\\left(-\\infty;\\,-\\dfrac{4}{7}\\right]\\cup\\left\\{-\\dfrac{1}{3}\\right\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set, (-∞, -4/7] ∪ {-1/3}, with identical endpoints and inclusion. They differ only in notation (a semicolon as interval separator and \\dfrac formatting)."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#2",
+      "solution": "Позначимо $AB=c$, $AC=b$, $\\angle BAC=\\alpha$.\n\n**1. Доведемо, що $AP=AQ$.** Трикутник $APC$ прямокутний ($\\angle APC=90^\\circ$), а $PB_1\\perp AC$, тобто $PB_1$ є його висотою, проведеною до гіпотенузи. Тому $AP^2=AB_1\\cdot AC$. З прямокутного трикутника $ABB_1$ маємо $AB_1=c\\cos\\alpha$, отже\n$$AP^2=bc\\cos\\alpha .$$\nАналогічно\n$$AQ^2=AC_1\\cdot AB=b\\cos\\alpha\\cdot c=bc\\cos\\alpha .$$\nОтже, $AP=AQ=d$, причому $d>0$, бо кут $\\alpha$ гострий.\n\n**2. Радіуси вписаних кіл.** У прямокутному трикутнику з катетами $x,y$ і гіпотенузою $z$ радіус вписаного кола дорівнює $\\frac{x+y-z}{2}$. Тому\n$$r_{APC}=\\frac{d+\\sqrt{b^2-d^2}-b}{2},\\qquad r_{AQB}=\\frac{d+\\sqrt{c^2-d^2}-c}{2}.$$\n\n**3. Висновок.** З рівності $r_{APC}=r_{AQB}$ отримуємо\n$$b-\\sqrt{b^2-d^2}=c-\\sqrt{c^2-d^2},$$\nтобто\n$$\\frac{d^2}{b+\\sqrt{b^2-d^2}}=\\frac{d^2}{c+\\sqrt{c^2-d^2}}.$$\nЗвідси\n$$b+\\sqrt{b^2-d^2}=c+\\sqrt{c^2-d^2}.$$\nФункція $f(x)=x+\\sqrt{x^2-d^2}$ строго зростає при $x\\ge d$, тому $b=c$.\n\nОтже, $AB=AC$, тобто трикутник $ABC$ обов’язково рівнобедрений. $\\blacksquare$",
+      "answer": "Так, обов’язково: $AB=AC$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that triangle ABC is isosceles. The student answers \"Yes, necessarily: AB = AC\", which affirms that the triangle must be isosceles and names the equal sides. The reference does not say which sides are equal, so AB = AC is a more specific form of the same conclusion and does not contradict it. This assumes the problem does not require a different pair of equal sides, which cannot be checked from the answers alone."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#3",
+      "solution": "",
+      "answer": "Виграє перший гравець (той, хто починає).",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the first player wins. The student's parenthetical, \"the one who starts\", only clarifies who the first player is and does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#4",
+      "solution": "Let $P(x,y)$ denote the equation.\n\n**1. Values at $0$ and $-1$.** $P(x,0)$ gives $f(x)+f(-1)=(f(x)+1)(f(0)+1)$, that is, $f(-1)-1=f(0)\\,(f(x)+1)$. If $f(0)\\ne 0$, then $f$ is a constant $c$ with $2c=(c+1)^2$, so $c^2+1=0$, which is impossible. Hence $f(0)=0$ and $f(-1)=1$.\n\n**2. Evenness and a recurrence.** $P(x,-1)$ gives $f(x-1)+f(-x-1)=2f(x)+2$. The left side does not change under $x\\to -x$, so $f(-x)=f(x)$. Therefore $f(1)=1$, $f(-x-1)=f(x+1)$, and\n$$f(x+1)+f(x-1)=2f(x)+2\\qquad (x\\in X).\\quad (1)$$\n\n**3. Integers.** We have $f(0)=0$ and $f(1)=1$. By (1) and induction, $f(n+1)=2n^2-(n-1)^2+2=(n+1)^2$. So $f(n)=n^2$ for $n\\ge 0$, and by evenness for all $n\\in\\mathbb{Z}$. This solves part 1, and also gives the values at integers when $X=\\mathbb{Q}$.\n\n**4. Rationals.** Let $g(x)=f(x)-x^2$. By (1), $g(x+1)-g(x)=g(x)-g(x-1)$, so $h(x)=g(x+1)-g(x)$ has period $1$. Hence $g(x+n)=g(x)+n\\,h(x)$ for every $n\\in\\mathbb{Z}$. Also $g=h=0$ on $\\mathbb{Z}$.\n\nPut $y=n\\in\\mathbb{Z}$ in the original equation. Since $f(n)=n^2$ and $(x+n)^2+(xn-1)^2=(x^2+1)(n^2+1)$, we get\n$$g(x+n)+g(nx-1)=(n^2+1)\\,g(x).$$\nHere $g(x+n)=g(x)+n\\,h(x)$ and $g(nx-1)=g(nx)-h(nx-1)=g(nx)-h(nx)$. Therefore\n$$g(nx)-h(nx)=n^2g(x)-n\\,h(x).$$\n\nLet $x=p/q$ with $p\\in\\mathbb{Z}$, $q\\in\\mathbb{N}$. For $n=q$ and for $n=2q$ the number $nx$ is an integer, so the left side vanishes and $h(x)=n\\,g(x)$. Thus $q\\,g(x)=h(x)=2q\\,g(x)$, so $g(x)=0$. Hence $f(x)=x^2$ for all $x\\in\\mathbb{Q}$.\n\n**5. Check.** $(x+y)^2+(xy-1)^2=x^2y^2+x^2+y^2+1=(x^2+1)(y^2+1)$, so $f(x)=x^2$ satisfies the equation in both cases.",
+      "answer": "1) $f(x)=x^2$ for all $x\\in\\mathbb{Z}$; 2) $f(x)=x^2$ for all $x\\in\\mathbb{Q}$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the same function, f(x) = x^2. The student's two items appear to correspond to two parts or domains of the problem (integers and rationals), and both yield the reference formula, with no extra or different solutions. The reference does not specify a domain, so the domain statements do not conflict with it."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#5",
+      "solution": "**Domain:** $x\\ne 0$.\n\n**Substitution.** Let $t=\\dfrac{x}{x^2+1}$. Then $\\dfrac{x^2+1}{x}=\\dfrac1t$. Since $x^2+1\\ge 2|x|$, we have $0<|t|\\le\\dfrac12$. Also, $t$ has the same sign as $x$.\n\nThe inequality becomes\n$$\\sin t+\\frac{\\cos t}{t}\\ge 0.$$\n\nBecause $|t|\\le \\dfrac12<\\dfrac{\\pi}{2}$, we have $\\cos t>0$, and $\\sin t$ has the same sign as $t$.\n\n- If $x>0$, then $t\\in\\left(0,\\tfrac12\\right]$. Here $\\sin t>0$ and $\\dfrac{\\cos t}{t}>0$, so the left-hand side is positive and the inequality holds.\n- If $x<0$, then $t\\in\\left[-\\tfrac12,0\\right)$. Here $\\sin t<0$ and $\\dfrac{\\cos t}{t}<0$, so the left-hand side is negative and the inequality fails.\n\nTherefore the inequality holds exactly when $x>0$.",
+      "answer": "$x\\in(0;+\\infty)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The interval (0, +∞) is exactly the set of all real x with x > 0, so the two answers denote the same solution set."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#6",
+      "solution": "Treat the cities as vertices and the roads as directed edges. The condition says that after deleting any 2 vertices, the remaining 667 vertices form a strongly connected digraph.\n\n**Lower bound.** Suppose some city $A$ has at most 2 outgoing roads. Hold the carnival in the cities where these roads lead (if there are fewer than two such cities, add arbitrary cities other than $A$). Then no open road leaves $A$, so from $A$ one cannot reach any other city, which is a contradiction. Hence every city has at least 3 outgoing roads, and there are at least $3\\cdot 669=2007$ roads.\n\n**Construction.** Place the cities on a circle and number them $0,1,\\dots,668$. From each city $i$ draw roads to cities $i+1,\\ i+2,\\ i+3 \\pmod{669}$. This uses exactly $3\\cdot 669=2007$ roads, and no pair of cities gets two roads.\n\nLet the carnival be held in any two cities, and let $u,v$ be any two of the other cities. List the cities without a carnival in circular order from $u$ to $v$: $u=w_0,w_1,\\dots,w_k=v$. Only carnival cities lie between $w_j$ and $w_{j+1}$, so there are at most 2 cities between them. Hence $w_{j+1}\\equiv w_j+d \\pmod{669}$ with $d\\in\\{1,2,3\\}$. So there is a road $w_j\\to w_{j+1}$, and it is open. Thus $w_0\\to w_1\\to\\dots\\to w_k$ is a route from $u$ to $v$.\n\nTherefore the smallest possible number of roads is $2007$.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 2007."
+      }
+    }
+  ],
+  "model_date": "2026-12-21"
+}

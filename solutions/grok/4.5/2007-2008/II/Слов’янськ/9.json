@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "Розглянемо два випадки залежно від знаку виразу під модулем.\n\nВипадок 1: \\(x \\geq 1\\). Тоді \\(|x-1|=x-1\\), і рівняння набуває вигляду\n\\[x^2+3(x-1)-7=0 \\iff x^2+3x-10=0.\\]\nКорені: \\(x=2\\) та \\(x=-5\\). Умову \\(x\\geq 1\\) задовольняє лише \\(x=2\\).\n\nВипадок 2: \\(x<1\\). Тоді \\(|x-1|=1-x\\), і рівняння набуває вигляду\n\\[x^2+3(1-x)-7=0 \\iff x^2-3x-4=0.\\]\nКорені: \\(x=4\\) та \\(x=-1\\). Умову \\(x<1\\) задовольняє лише \\(x=-1\\).\n\nОтже, корені рівняння: \\(x=2\\) та \\(x=-1\\). Їхня сума дорівнює \\(1\\).\n\nПеревірка:\n\\(x=2\\): \\(4+3\\cdot1-7=0\\);\n\\(x=-1\\): \\(1+3\\cdot2-7=0\\).",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical value 1."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "The expression on the left-hand side is defined for all \\(x\\neq 0\\). For such \\(x\\) we have\n\\[\\frac{x^2+3x}{x}=x+3.\\]\nAlso, \\(\\sqrt{18}=3\\sqrt{2}\\), so the original inequality is equivalent to\n\\[x+3<3\\sqrt{2}+\\sqrt{2}\\,x,\\qquad x\\neq 0.\\]\nRearranging terms yields\n\\[x(1-\\sqrt{2})+3(1-\\sqrt{2})<0,\\]\nor\n\\[(x+3)(1-\\sqrt{2})<0.\\]\nSince the factor \\(1-\\sqrt{2}\\) is negative, dividing by it reverses the inequality sign and we obtain the equivalent condition\n\\[x+3>0\\qquad\\Leftrightarrow\\qquad x>-3.\\]\nTaking into account the restriction \\(x\\neq 0\\) we conclude that the solution set is\n\\[x\\in(-3,0)\\cup(0,+\\infty).\\]",
+      "answer": "(-3,0)\\cup(0,+\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same solution set: the open intervals (-3,0) union (0,+infinity). The reference explicitly writes x in that set; the student writes the set alone, which is the standard equivalent way to report the solution."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Let \\(AB=c\\), so that \\(AC=2c\\). Let \\(AE\\) be the bisector of \\(\\angle BAC\\), with \\(E\\) on \\(BC\\) and \\(AE=EC\\). Denote \\(\\angle BAC=2\\alpha\\), so that \\(\\angle BAE=\\angle CAE=\\alpha\\). Let \\(\\angle ABC=\\beta\\) and \\(\\angle ACB=\\gamma\\). Then\n\\[2\\alpha+\\beta+\\gamma=180^\\circ.\\]\n\nIn \\(\\triangle AEC\\) one has \\(AE=EC\\), so the base angles are equal: the angle opposite \\(AE\\) is \\(\\gamma\\) and the angle opposite \\(EC\\) is \\(\\alpha\\). Hence \\(\\alpha=\\gamma\\). The angle sum in \\(\\triangle ABC\\) therefore becomes\n\\[3\\alpha+\\beta=180^\\circ,\\]\nand the remaining angle of \\(\\triangle AEC\\) is\n\\[\\angle AEC=180^\\circ-2\\alpha.\\]\nConsequently\n\\[\\angle AEB=2\\alpha.\\]\n\nApply the law of sines in \\(\\triangle AEC\\):\n\\[\\frac{AC}{\\sin(180^\\circ-2\\alpha)}=\\frac{AE}{\\sin\\alpha}\\implies\\frac{2c}{\\sin 2\\alpha}=\\frac{AE}{\\sin\\alpha}.\\]\nSince \\(\\sin 2\\alpha=2\\sin\\alpha\\cos\\alpha\\), it follows that\n\\[AE=\\frac{c}{\\cos\\alpha}.\\]\n\nApply the law of sines in \\(\\triangle AEB\\):\n\\[\\frac{AB}{\\sin 2\\alpha}=\\frac{AE}{\\sin\\beta}\\implies\\sin\\beta=\\frac{AE\\cdot\\sin 2\\alpha}{c}.\\]\nSubstituting the expression already obtained for \\(AE\\) yields\n\\[\\sin\\beta=2\\sin\\alpha.\\]\nBut \\(\\beta=180^\\circ-3\\alpha\\), so \\(\\sin\\beta=\\sin 3\\alpha\\). Therefore\n\\[\\sin 3\\alpha=2\\sin\\alpha.\\]\nThe triple-angle formula gives\n\\[3\\sin\\alpha-4\\sin^3\\alpha=2\\sin\\alpha.\\]\nSince \\(\\sin\\alpha\\ne0\\),\n\\[3-4\\sin^2\\alpha=2\\implies\\sin^2\\alpha=\\frac14\\implies\\sin\\alpha=\\frac12\\]\n(the positive root is taken because \\(\\alpha\\) is an angle of a triangle). The constraints \\(\\alpha>0\\) and \\(3\\alpha<180^\\circ\\) force \\(\\alpha=30^\\circ\\). Hence\n\\[\\gamma=30^\\circ,\\qquad\\angle BAC=60^\\circ,\\qquad\\beta=90^\\circ.\\]\n\n(The configuration is consistent with the side lengths of a \\(30^\\circ\\)-\\(60^\\circ\\)-\\(90^\\circ\\) triangle and with the angle-bisector theorem.)",
+      "answer": "\\angle BAC=60^\\circ,\\ \\angle ABC=90^\\circ,\\ \\angle ACB=30^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both specify the same angles of triangle ABC: A/BAC=60°, B/ABC=90°, C/ACB=30°. Notation differences are equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Нехай у вершинах трикутника записані числа \\(a\\), \\(b\\), \\(c\\). Після однієї операції вони замінюються на \\(b+c\\), \\(a+c\\), \\(a+b\\) відповідно. Нова сума дорівнює\n\\[\n(b+c)+(a+c)+(a+b)=2(a+b+c).\n\\]\nОтже, сума чисел подвоюється на кожному кроці. Початкова сума дорівнює \\(1+2+3=6\\), тому після \\(n\\) операцій сума становить \\(6\\cdot 2^n\\).\n\nПрипустимо, що \\(6\\cdot 2^n=3000000\\). Тоді\n\\[\n2^n=\\frac{3000000}{6}=500000=2^5\\cdot 5^6.\n\\]\nПрава частина не є степенем двійки, тому рівність неможлива ні для якого цілого \\(n\\ge 0\\). Отже, сума ніколи не може дорівнювати \\(3000000\\).",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers mean \"No\" (Ukrainian \"Ні\"/\"ні\"); only capitalization and punctuation differ."
+      }
+    }
+  ]
+}

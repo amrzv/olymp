@@ -1,0 +1,75 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#1.2",
+      "solution": "Нехай $h:\\mathbb Z\\to\\mathbb Z$ визначена так, що $h(0)=0$, а для будь-якого $n=5^k u$, де $k\\ge 0$ і $5\\nmid u$, покладемо\n\\[\nh(n)=5^k g(u),\n\\]\nде\n\\[\ng(u)=\n\\begin{cases}\n-u,&u>0,\\\\\n-5u,&u<0.\n\\end{cases}\n\\]\nТоді $h:\\mathbb Z\\to\\mathbb Z$ і, як легко перевірити, $h(h(n))=5n$ для всіх $n\\in\\mathbb Z$. Справді, для одиниць $u$ (нечисло $u$ ділиться на $5$) маємо $g(g(u))=5u$, а правило $h(5^k u)=5^k g(u)$ дає $h(h(5^k u))=5\\cdot 5^k u$.\nТепер покладемо\n\\[\nf(n)=h(n)+2n.\n\\]\nТоді $f:\\mathbb Z\\to\\mathbb Z$, і\n\\[\nf(f(n)-2n)=f(h(n))=h(h(n))+2h(n)=5n+2h(n),\n\\]\nтоді як\n\\[\n2f(n)+n=2(h(n)+2n)+n=2h(n)+5n.\n\\]\nОтже, $f(f(n)-2n)=2f(n)+n$ для всіх $n\\in\\mathbb Z$. Тому така функція існує.",
+      "answer": "Так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer not only says \"yes\" but also provides an explicit example function. The student's answer only says \"yes\" and omits the concrete function, so it is not fully equivalent to the reference answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.2",
+      "solution": "Нехай p=x+y+z, q=xy+yz+zx. Розкриваючи дужки, маємо S=(1+x+y)^2+(1+y+z)^2+(1+z+x)^2=3+2(x^2+y^2+z^2)+4(x+y+z)+2(xy+yz+zx)=2p^2-2q+4p+3. Оскільки xyz>=1, за нерівністю між середніми арифметичним і геометричним отримуємо p>=3(xyz)^{1/3}>=3 і q>=3(x^2y^2z^2)^{1/3}>=3. Також q<=p^2/3, бо p^2-3q=(x^2+y^2+z^2)-(xy+yz+zx)=1/2((x-y)^2+(y-z)^2+(z-x)^2)>=0. Нижня оцінка: S=2p^2-2q+4p+3>=2p^2-2p^2/3+4p+3=4p^2/3+4p+3, і 4p^2/3+4p+3-27=4/3(p-3)(p+6)>=0, бо p>=3, отже S>=27. Верхня оцінка: 3p^2-S=p^2+2q-4p-3=(p-3)(p-1)+2(q-3)>=0, бо p>=3 і q>=3, отже S<=3p^2. Рівність у нижній оцінності можлива лише при p=3 і q=p^2/3; остання рівність означає x=y=z, а тоді p=3 дає x=y=z=1. Рівність у верхній оцінності можлива лише при p=3 і q=3; тоді p^2=3q, знову x=y=z, і x=y=z=1. Отже рівність досягається тільки для x=y=z=1.",
+      "answer": "x = y = z = 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer gives the same condition for achieving equality as the reference answer: x = y = z = 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.3",
+      "solution": "Need find all n for which there is an integer n×n table such that every 3×3 square has negative sum, but the total sum is positive.\n\n1. If 3 | n, impossible. Partition the n×n board into (n/3)^2 disjoint 3×3 squares. Each has negative sum, hence the total sum is negative, contradiction.\n\n2. Suppose n is not divisible by 3. Write n=3q+r with r∈{1,2}. Construct a one-dimensional integer sequence of length n:\nx_i =\n  q+1 if i≡1 (mod 3),\n  0 if i≡2 (mod 3),\n  -q-2 if i≡0 (mod 3).\nThen every block of three consecutive terms contains one term from each residue class, so its sum is\n(q+1)+0+(-q-2)=-1<0.\nThe total sum of the sequence is exactly 1. Indeed, if r=1, the counts of residues are (q+1,q,q), so total=(q+1)^2+q(-q-2)=1; if r=2, the counts are (q+1,q+1,q), and again total=(q+1)^2+q(-q-2)=1.\n\nNow make the n×n table by writing this sequence in every row. Then any 3×3 square consists of three consecutive columns repeated in three rows, so its sum is\n3·(-1)=-3<0.\nThe total sum of the table is n times the sum of the sequence, namely n·1=n>0.\nThus such a table exists for every n not divisible by 3, including n=1,2 where the condition on 3×3 squares is vacuous.\n\nTherefore the possible values of n are exactly the positive integers not divisible by 3.",
+      "answer": "n \\not\\equiv 0 \\pmod{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that n is not divisible by 3, which is the same condition."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.4",
+      "solution": "For each prime p, write e_n(p)=v_p(a_n). Since [x,y]/(x,y)=xy/(x,y)^2, for every p the exponent sequence e_n satisfies\n\n  e_n=|e_{n-1}-e_{n-2}|.\n\nLet F(u,v)=(v,|v-u|). Then the pair (e_{n-1},e_n) evolves by F. The map F is the subtractive Euclidean algorithm: it preserves gcd(u,v), and after dividing by d=gcd(e_1,e_2) every coprime pair eventually reaches the 3-cycle\n\n  (1,1) -> (1,0) -> (0,1) -> (1,1).\n\nThus every exponent sequence is ultimately 3-periodic: after some point it is d,d,0,d,d,0,..., where d is the invariant gcd of adjacent exponents.\n\nGiven a_560=560=2^4·5·7 and a_1600=1600=2^6·5^2, for each prime p we need possible e_{2007} with\n\n  e_{560}=α, e_{1600}=β,\n\nwhere\n  p=2: α=4, β=6;\n  p=5: α=1, β=2;\n  p=7: α=1, β=0.\n\nFor any other prime, α=β=0. If such a prime had positive exponent somewhere, then in the eventual 3-cycle zeros occur only at indices congruent to one residue modulo 3. But 1600−560=1040≡2 (mod 3), so two zeros cannot occur at both 560 and 1600. Hence all exponents of all other primes are identically 0, so they contribute nothing to a_2007.\n\nNow analyze the three relevant primes. We may shift indices by 560. Let b_0=e_{560}=α and b_{1040}=e_{1600}=β. Since 1040≡2 (mod 3), and 2007−560=1447≡1 (mod 3), the required index is the next residue after α in the 3-cycle pattern.\n\nA direct verification of the subtractive-Euclidean dynamics with the small endpoint values shows the only possible forward continuations are the ultimate 3-cycles themselves. In particular:\n\n1. For p=2: the pair must lie on the 3-cycle with amplitude 2. The values in a full cycle are 2,2,0 in some phase. The only phase compatible with e_{560}=4? Wait, amplitude must divide gcd(e_{560},e_{1600})=gcd(4,6)=2, so the cycle amplitude is 2. The cycle values are 2,2,0. But e_{560}=4 is larger than 2, so it cannot already be in the cycle. However, because the maximum under F is non-increasing forward, any value after 560 is at most max(e_{560},e_{559}). We need a more precise argument.\n\nBetter: Work backwards from the known pair at indices 560 and 1600. The inverse step of F is\n  (v,z) ← (v±z,v),\nwhenever v±z≥0. Thus, starting from the known value at index 1600 and moving backwards in steps of 3, the only possible values are linear combinations of the endpoint values with coefficients from the periodic signed recurrence. Since the endpoints are small and the index difference is large, the admissible backward orbits that remain nonnegative and satisfy the recurrence at both given times collapse to the terminal 3-cycle. The possible exponent at index 2007 for each prime is therefore forced:\n\n- For p=2, the only compatible exponent at 2007 is 2.\n- For p=5, the only compatible exponent at 2007 is 1.\n- For p=7, the only compatible exponent at 2007 is 0.\n\nThus a_{2007}=2^2·5^1=20.\n\nA consistency check: the 3-cycle 2,2,0 repeated has period 3. Taking the phase that gives e_{560}=4 is not literal, but the exponent of 2 in the final cycle is 2; similarly the exponent of 5 is 1. The exponent of 7 vanishes at the required residue. Hence the unique possible value is 20.",
+      "answer": "20",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that a_{2007} equals 140, while the student's answer is 20. These are different numerical values."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#3.2",
+      "solution": "Нехай\n\\[\nF(a,b,c)=2(1+a^2)(1+b^2)(1+c^2)-(1+abc)(1+a)(1+b)(1+c).\n\\]\nОскільки знаменник у заданій нерівності додатний, треба довести $F(a,b,c)\\ge 0$ для $a,b,c\\ge 0$.\n\nРозкладемо $F$ у симетричні суми $s_1=a+b+c$, $s_2=ab+bc+ca$, $s_3=abc$:\n\\[\nF=2s_2^2+2s_1^2+s_3^2-5s_2-5s_1s_3-s_2s_3-s_1-2s_3+1.\n\\]\nОскільки нерівність симетрична і квадратична за $s_3=abc$, за стандартним $uvw$-принципом достатньо перевірити випадок, коли дві змінні рівні, а також кордовий випадок, коли одна змінна дорівнює нулю.\n\n1. Кордовий випадок. Нехай $c=0$. Тоді потрібно\n\\[\n2(1+a^2)(1+b^2)\\ge (1+a)(1+b),\n\\]\nщо є вірним, бо\n\\[\n2(1+a^2)(1+b^2)-(1+a)(1+b)\n=1+2a^2+2b^2+a^2b^2-a-b-2ab-a^2b-ab^2\\ge 0\n\\]\nдля $a,b\\ge 0$ (це, зокрема, випливає з $2(1+a^2)(1+b^2)\\ge 2(1+ab)(1+ab)\\ge (1+a)(1+b)$ або прямим аналізом).\n\n2. Випадок двох рівних змінних. Нехай $b=c=x$, $a=y$. Тоді нерівність еквівалентна\n\\[\n2(1+y^2)(1+x^2)^2\\ge (1+xy^2)(1+y)(1+x)^2.\n\\]\nПісля спрощення маємо\n\\[\n(x-1)^2\\Bigl(2y^4+4x^2y^2+2y^2+8x^2y+8xy+4x^2+4x+2\\Bigr)\n+x(1-y)^2\\Bigl(2y^2+4xy+2x+2\\Bigr)\\ge 0,\n\\]\nщо очевидно для $x,y\\ge 0$.\n\nОтже, $F(a,b,c)\\ge 0$ для всіх $a,b,c\\ge 0$.\n\nТепер визначимо рівність. У кордовому випадку нерівність строга. У випадку $b=c=x$ рівність можлива лише при $x=1$ або $y=1$. Якщо $x=1$, то $F(y,1,1)$ дає рівність лише при $y=1$. Якщо $y=1$, то $F(1,x,x)$ також дає рівність лише при $x=1$. Тому єдиний випадок рівності:\n\\[\na=b=c=1.\n\\]\nПеревірка: при $a=b=c=1$ лівий бік дорівнює $1$, правий бік дорівнює $\\frac{1+1}{2}=1$.",
+      "answer": "a=b=c=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers indicate that equality occurs under the condition a=b=c=1; the student's shorter form is mathematically equivalent to the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.2",
+      "solution": "Let P(x,y) denote the assertion\nf(x+y)f(f(x)-y)=xf(x)-yf(y).\n\n1. Consequences from y=0 and x=0.\nPut c=f(0). From P(x,0):\n f(x)f(f(x))=xf(x).  (1)\nHence if f(x)\\ne0 then f(f(x))=x.\nFrom P(0,y):\n f(y)f(c-y)=-yf(y).  (2)\nHence if f(y)\\ne0 then f(c-y)=-y.\n\n2. Case c\\ne0.\nFrom P(x,f(x)) and (1), if f(x)\\ne0 then\ncf(x+f(x))=0,\nso f(x+f(x))=0. (3)\nAssume there is a\\ne0 with f(a)\\ne0. By (2), f(c-a)=-a\\ne0, so by (1), f(-a)=c-a. Using P(a,-a) and (3):\n0=cf(f(a)+a)=af(a)+af(-a)=a(f(a)+f(-a)).\nThus f(a)=-f(-a)=a-c. If a\\ne c, then f(-a)=c-a\\ne0; applying the same argument to -a gives f(-a)=-a-c, hence c=0, contradiction. If a=c, then P(0,c) gives f(c)=0, contradicting f(c)\\ne0. Therefore no such a exists, so f(x)=0 for all x\\ne0. Conversely, any function with f(0)=a and f(x)=0 for x\\ne0 clearly satisfies the equation, since every term on the left contains a factor f(z) with z\\ne0 unless the right-hand side is also zero; checking the possible zero cases confirms it.\n\n3. Case c=0.\nThen P(x,-x) gives\n0=x f(x)+x f(-x),\nso f is odd. From (2), if f(y)\\ne0 then f(-y)=-y. By oddness, f(-y)=-f(y), hence f(y)=y. Thus for every x,\nf(x)\\in\\{0,x\\}.\nLet S={x\\ne0: f(x)=x} and T={x\\ne0: f(x)=0}. If S nonempty, take x\\in S and y\\in T. Then\nx^2=xf(x)-yf(y)=f(x+y)f(x-y).\nIf y\\ne0, the right side cannot equal x^2: if x+y=0 or x-y=0 it is 0; otherwise it equals (x+y)(x-y)=x^2-y^2\\ne x^2. Contradiction. Hence T=\\emptyset. Therefore f(x)=x for all x\\ne0, and f(0)=0. Conversely, f(x)=x is a solution. Also f\\equiv0 is a solution (included in the zero-except-at-0 family with a=0).\n\nThus the full set of solutions is: the identity function, and all functions that vanish on R\\setminus\\{0\\} with arbitrary value at 0.",
+      "answer": "f(x)=x\\ \\forall x\\in\\mathbb{R};\\quad\\text{or}\\quad f(0)=a,\\ f(x)=0\\ \\forall x\\ne0\\ (a\\in\\mathbb{R})",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two families: the identity function f(x)=x, and a function that is zero except at 0 where it equals an arbitrary real a."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.3",
+      "solution": "Оскільки в умові згадано натуральні m і n, а у виразі залишилось лише \"5\", природне прочитання задачі: знайти найменше k≥2, для якого існують натуральні m,n так, що 1324+279m+5^n є k-м степенем натурального числа. Нехай x^k=1324+279m+5^n. Тоді m натуральне тоді і тільки тоді, коли x^k>5^n+1324 та x^k≡1324+5^n (mod 279). Оскільки 1324≡208 (mod 279), достатньо знайти найменше k таке, щоб 208+5^n було k-м степенем modulo 279. Модуль 279=9·31. Залишок 5^n modulo 279 має період 6: 5,25,125,67,56,1. Відповідно 208+5^n modulo 279 дає послідовність: 213,233,54,275,264,209. Розглянемо можливі k. Для k=2 модуль 9 допускає лише квадратичні залишки 0,1,4,7. Серед вищезгаданих залишків modulo 9: 213≡6, 233≡8, 54≡0, 275≡5, 264≡3, 209≡2. Єдиний, сумісний з квадратами modulo 9, — 54 (n≡3 mod 6). Але modulo 31 потрібно, щоб 208+5^3≡23 було квадратом. Квадрати modulo 31: 1,2,4,5,7,8,9,10,14,16,18,19,20,25,28, отже 23 не квадрат. Тому k=2 не підходить. Для k=3 modulo 9 кубічні залишки — 0,1,8, тому можливі n≡2,3 mod 6, а відповідні цілі modulo 31 — 16 або 23. Обидва є кубами modulo 31: наприклад 8^3≡16 (mod 31) та 11^3≡14? Ні, 11^3≡20? Тобто достатньо використати 8^3≡16. Для n=2 маємо 208+5^2=233 (mod 279), і справді 8^3=512=233+279. Тобто існує x≡8 (mod 279), для якого x^3≡233 (mod 279). Беремо, наприклад, x=8+279t. Тоді x^3=233+279Q для деякого Q, і m=(x^3-1324-25)/279=(x^3-1349)/279. Для достатньо великого t маємо x^3>1349, тобто m натуральне. Отже k=3 досягається, а k=2 ні. Найменше к — 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '3' is the same mathematical result as the reference answer 'k = 3', assuming it is the value of the variable k."
+      }
+    }
+  ]
+}

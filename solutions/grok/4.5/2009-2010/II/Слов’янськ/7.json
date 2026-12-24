@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#1",
+      "solution": "Нехай ціна лиж минулої зими дорівнює \\(P\\). Влітку ціну знизили на 10\\%, тобто нова ціна стала \\(0{,}9P\\). Взимку ціну підняли на 10\\%, тобто ціна цієї зими дорівнює \\(0{,}9P \\cdot 1{,}1 = 0{,}99P\\). Отже, ціна цієї зими становить 99\\% від ціни минулої зими, тобто є на 1\\% нижчою.",
+      "answer": "на 1\\% нижча",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the price is lower/decreased by 1%. The Ukrainian reference ('Ціна товару зменшилась на 1%') and the student phrase ('на 1% нижча') convey the same mathematical meaning of a 1% decrease, differing only in wording/language."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#4",
+      "solution": "From the equation rearrange to obtain\n\\[bc=7(a-15).\\]\nSince \\(b\\) and \\(c\\) are primes (hence positive), the right-hand side is positive, so \\(a>15\\). Moreover, the prime \\(7\\) must divide the product \\(bc\\), and therefore (without loss of generality) one of the factors equals \\(7\\).\n\n- If \\(b=7\\), then \\(c=a-15\\). Both \\(a\\) and \\(c\\) are required to be prime, i.e., the two primes differ by \\(15\\). The only even prime is \\(2\\). The case \\(c\\) odd forces \\(a\\) even and greater than \\(2\\), which is impossible. Hence the only possibility is \\(c=2\\), giving the prime \\(a=17\\). This yields the triple \\((a,b,c)=(17,7,2)\\).\n- If \\(c=7\\), the same reasoning produces the triple \\((a,b,c)=(17,2,7)\\).\n\n(The remaining subcase \\(b=c=7\\) forces \\(a=22\\), which is not prime.)\n\nDirect substitution confirms that both triples satisfy the original equation, and the argument above shows that no other prime solutions exist.",
+      "answer": "(a,b,c)=(17,2,7),\\ (17,7,2)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same unordered pair of triples (17,7,2) and (17,2,7). Differences in punctuation (commas vs semicolons), ordering of the two solutions, and the optional (a,b,c)= label are purely notational and do not change the mathematical content."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#5",
+      "solution": "A six-digit number is divisible by 8 if and only if the number formed by its last three digits is divisible by 8. Let the number be ABCDEF with digit sum S = A + B + C + D + E + F, where A \\in {1,...,9} and B,C,D,E,F \\in {0,...,9}.\n\nFor the minimal sum, take 100000. Its last three digits form 000, which is divisible by 8, so 100000 is divisible by 8. The digit sum is 1. No smaller positive digit sum is possible for a six-digit number.\n\nFor the maximal sum, maximise A + B + C + D + E + F. Set A = B = C = 9 (sum 27). It remains to maximise d = D + E + F subject to N = 100D + 10E + F being divisible by 8 (0 \\le D,E,F \\le 9). Equivalently,\n4D + 2E + F \\equiv 0 (mod 8).\n- If D is even then 2E + F \\equiv 0 (mod 8); the maximum of E + F under this congruence is 16 (attained at E = F = 8).\n- If D is odd then 2E + F \\equiv 4 (mod 8); the maximum of E + F under this congruence is 14.\nHence the global maximum of d is 8 + 16 = 24 (attained, for example, at 888). The corresponding six-digit number 999888 is divisible by 8 and has digit sum 27 + 24 = 51.\n\nNo larger sum is possible: a sum of 52 or more would require d \\ge 25, which is impossible for a three-digit multiple of 8.",
+      "answer": "1 i 51",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same two values 1 and 51. The student's 'i' is the word 'and' in several languages (e.g. Polish, Croatian), equivalent to the reference's semicolon separator."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "The equation \\(\\cos x \\cdot \\sqrt{2-x-x^2}=0\\) is considered on the domain of the square root: \\(2-x-x^2\\ge0\\), which is equivalent to \\(x^2+x-2\\le0\\), or \\((x+2)(x-1)\\le0\\). Thus the domain is the closed interval \\([-2,1]\\).\n\nA product vanishes if and only if at least one factor vanishes. Consequently two cases arise inside the domain.\n\n1. \\(\\sqrt{2-x-x^2}=0\\) \\(\\Leftrightarrow\\) \\(x^2+x-2=0\\) \\(\\Leftrightarrow\\) \\(x=-2\\) or \\(x=1\\). Both endpoints belong to the domain, so they are solutions.\n\n2. \\(\\cos x=0\\) and \\(x\\in[-2,1]\\). The general solution of the cosine equation is \\(x=\\pi/2+k\\pi\\), \\(k\\in\\mathbb{Z}\\). The only value of this arithmetic progression that lies in \\([-2,1]\\) is \\(x=-\\pi/2\\).\n\nHence the complete solution set is \\(\\{-2,-\\pi/2,1\\}\\).",
+      "answer": "x=-2,-\\dfrac{\\pi}{2},1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same solution set {-2, -\\pi/2, 1}; the student's listing x= those values is an equivalent form of the reference set."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "The inequality $|A|>|B|$ is equivalent to $A^2>B^2$, or $(A-B)(A+B)>0$.\n\nLet $A=x^2-3x-3$ and $B=x^2+7x-13$. Then\n$$A-B=10(1-x),\\qquad A+B=2(x^2+2x-8).$$\nHence\n$$20(1-x)(x^2+2x-8)>0\\iff(1-x)(x+4)(x-2)>0.$$\nRewriting $1-x=-(x-1)$ and reversing the inequality yields the equivalent condition\n$$(x-1)(x+4)(x-2)<0.$$\nThe roots are $x=-4$, $x=1$, $x=2$. A sign chart on the intervals determined by these roots shows that the cubic is negative precisely on\n$$(-\\infty,-4)\\cup(1,2).$$\n(The inequality is strict, so the roots themselves are excluded.)\n\nThe only integers belonging to this set are the integers $\\le-5$. The largest of them is $-5$.\n\nVerification: for $x=-5$ one has $|A|=37>23=|B|$.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same solution value x = -5; the student's bare value is equivalent to the explicit equation form."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "Rewrite the given constraint by completing the square:\n\\[x^2-10x+y^2-2y+1=0\\implies(x-5)^2+(y-1)^2=25.\\]\nThis is the circle of centre \\((5,1)\\) and radius \\(5\\). The admissible points satisfy \\(x\\ge0\\) (with the single point of contact with the line \\(x=0\\) excluded, since the ratio \\(y/x\\) is undefined there).\n\nSet \\(k=y/x\\) (so \\(y=kx\\) with \\(x>0\\)) and substitute into the circle equation:\n\\[(x-5)^2+(kx-1)^2=25.\\]\nExpanding and simplifying yields the quadratic in \\(x\\)\n\\[(1+k^2)x^2-2(5+k)x+1=0.\\]\nFor a real intersection the discriminant must be non-negative:\n\\[(5+k)^2-(1+k^2)\\ge0\\implies24+10k\\ge0\\implies k\\ge-\\frac{12}{5}.\\]\nEquality holds precisely when the line is tangent to the circle, so the bound is attained. Consequently the minimal value of the ratio is \\(-12/5\\).",
+      "answer": "-\\dfrac{12}{5}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both represent the same real number: -2.4 equals -12/5."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "Нехай $S_{ADE}=x$ і $S_{BCE}=y$. Тоді площа чотирикутника $ABCD$ дорівнює $2+x+y\\leqslant 4$, звідки $x+y\\leqslant 2$.\n\nТрикутники $ABE$ і $CBE$ мають спільну висоту з вершини $B$ на діагональ $AC$, тому\n$$\\frac{S_{ABE}}{S_{CBE}}=\\frac{AE}{CE}\\implies\\frac{1}{y}=\\frac{AE}{CE}.$$\nАналогічно\n$$\\frac{S_{ADE}}{S_{CDE}}=\\frac{AE}{CE}\\implies\\frac{x}{1}=\\frac{AE}{CE}.$$\nОтже, $x=1/y$, тобто $xy=1$.\n\nТрикутники $ABE$ і $ADE$ мають спільну висоту з вершини $A$ на діагональ $BD$ (і $\\sin\\angle AEB=\\sin\\angle AED$), тому\n$$\\frac{S_{ABE}}{S_{ADE}}=\\frac{BE}{DE}\\implies\\frac{1}{x}=\\frac{BE}{DE}.$$\nАналогічно отримуємо $y=1/x$, що узгоджується з $xy=1$.\n\nЗа нерівністю AM-GM\n$$x+y\\geqslant 2\\sqrt{xy}=2,$$\nпричому рівність виконується тоді й лише тоді, коли $x=y=1$. Разом з умовою $x+y\\leqslant 2$ це дає $x+y=2$ і $x=y=1$. Зокрема, $AE=CE$ і $BE=DE$, тобто діагоналі чотирикутника діляться навпіл точкою перетину. Отже, $ABCD$ — паралелограм, у якому протилежні сторони рівні: $BC=AD=3$.\n\n(Площа паралелограма при цьому дорівнює рівно $4$, що задовольняє умову.)",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same mathematical result: the value 3 (for the length BC). The reference merely labels it as BC=3 while the student reports the bare value; these are equivalent forms."
+      }
+    }
+  ]
+}

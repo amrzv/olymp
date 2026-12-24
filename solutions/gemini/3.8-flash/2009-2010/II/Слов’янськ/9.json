@@ -1,0 +1,45 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Помітимо, що підкореневі вирази можна подати у вигляді повних квадратів:\n$$11 \\pm 6\\sqrt{2} = 9 \\pm 2 \\cdot 3 \\cdot \\sqrt{2} + 2 = 3^2 \\pm 2 \\cdot 3 \\cdot \\sqrt{2} + (\\sqrt{2})^2 = (3 \\pm \\sqrt{2})^2.$$\n\nОскільки $3 > \\sqrt{2}$, маємо:\n$$\\sqrt{11+6\\sqrt{2}} = \\sqrt{(3+\\sqrt{2})^2} = 3+\\sqrt{2},$$\n$$\\sqrt{11-6\\sqrt{2}} = \\sqrt{(3-\\sqrt{2})^2} = |3-\\sqrt{2}| = 3-\\sqrt{2}.$$\n\nДодавши отримані значення, маємо:\n$$\\sqrt{11+6\\sqrt{2}}+\\sqrt{11-6\\sqrt{2}} = (3+\\sqrt{2}) + (3-\\sqrt{2}) = 6.$$",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are identical (6)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "Розглянемо рівняння $x(a-1)^2 = (a+4)(a-1)$ відносно змінної $x$ при цілих значеннях параметра $a$.\n\n1. Якщо $a - 1 = 0$, тобто $a = 1$:\nРівняння набуває вигляду $x \\cdot 0^2 = (1+4) \\cdot 0$, тобто $0 \\cdot x = 0$.\nРозв'язком цього рівняння є будь-яке число, зокрема будь-яке ціле число $x \\in \\mathbb{Z}$. Отже, при $a = 1$ рівняння має цілі розв'язки.\n\n2. Якщо $a - 1 \\neq 0$, тобто $a \\neq 1$:\nОскільки $(a-1)^2 \\neq 0$, поділимо обидві частини рівняння на $(a-1)^2$:\n$$x = \\frac{(a+4)(a-1)}{(a-1)^2} = \\frac{a+4}{a-1} = \\frac{(a-1) + 5}{a-1} = 1 + \\frac{5}{a-1}.$$\n\nОскільки $a$ — ціле число, $x$ буде цілим тоді і тільки тоді, коли $\\frac{5}{a-1}$ є цілим числом, тобто коли $a-1$ є цілим дільником числа $5$.\nДільниками числа $5$ є $\\pm 1$ та $\\pm 5$:\n- $a - 1 = -5 \\implies a = -4$;\n- $a - 1 = -1 \\implies a = 0$;\n- $a - 1 = 1 \\implies a = 2$;\n- $a - 1 = 5 \\implies a = 6$.\n\nУсі знайдені значення $a$ задовольняють умову $a \\neq 1$.\n\nОб'єднуючи обидва випадки, отримуємо шукані значення $a$: $-4, 0, 1, 2, 6$.",
+      "answer": "-4, 0, 1, 2, 6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the exact same set of numbers: -4, 0, 1, 2, and 6, differing only in the use of commas instead of semicolons as delimiters."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "Додамо і віднімемо $x^2$ у даному виразі:\n\\[\nx^5 + x + 1 = x^5 - x^2 + x^2 + x + 1.\n\\]\nЗгрупуємо доданки:\n\\[\nx^5 - x^2 + (x^2 + x + 1) = x^2(x^3 - 1) + (x^2 + x + 1).\n\\]\nЗастосуємо формулу різниці кубів для $x^3 - 1 = (x - 1)(x^2 + x + 1)$:\n\\[\nx^2(x - 1)(x^2 + x + 1) + (x^2 + x + 1) = (x^2 + x + 1)(x^2(x - 1) + 1) = (x^2 + x + 1)(x^3 - x^2 + 1).\n\\]\nМногочлен $x^3 - x^2 + 1$ не має раціональних коренів (можливими коренями є $\\pm 1$, жоден з яких не підходить), тому він нерозкладний над полем раціональних чисел.",
+      "answer": "(x^2+x+1)(x^3-x^2+1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is identical to the reference answer, differing only in the omission of LaTeX math mode delimiters."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Нехай кути при основі рівнобедреного трикутника $ABC$ дорівнюють $\\angle BAC = \\angle ABC = \\alpha$, де $0^\\circ < \\alpha < 90^\\circ$. Тоді шуканий кут при вершині дорівнює $\\angle ACB = 180^\\circ - 2\\alpha$.\n\nОскільки $AC = BC$, медіана $CC_1$ є також висотою, тому в прямокутному трикутнику $ACC_1$ маємо:\n\\[ CC_1 = AC \\sin\\alpha. \\]\nОснова трикутника дорівнює $AB = 2 AC_1 = 2 AC \\cos\\alpha$.\n\nОскільки $AA_1$ — бісектриса кута $\\angle A$, маємо $\\angle A_1AB = \\frac{\\alpha}{2}$. Розглянемо трикутник $ABA_1$, у якому $\\angle B = \\alpha$, а третій кут $\\angle AA_1B = 180^\\circ - \\left(\\alpha + \\frac{\\alpha}{2}\\right) = 180^\\circ - \\frac{3\\alpha}{2}$. За теоремою синусів для $\\triangle ABA_1$:\n\\[ \\frac{AA_1}{\\sin\\alpha} = \\frac{AB}{\\sin\\left(180^\\circ - \\frac{3\\alpha}{2}\\right)} = \\frac{2 AC \\cos\\alpha}{\\sin\\frac{3\\alpha}{2}}, \\]\nзвідки\n\\[ AA_1 = \\frac{2 AC \\cos\\alpha \\sin\\alpha}{\\sin\\frac{3\\alpha}{2}} = \\frac{AC \\sin 2\\alpha}{\\sin\\frac{3\\alpha}{2}}. \\]\n\nЗа умовою задачі $AA_1 = 2 CC_1$:\n\\[ \\frac{AC \\sin 2\\alpha}{\\sin\\frac{3\\alpha}{2}} = 2 AC \\sin\\alpha. \\]\nОскільки $AC \\neq 0$ та $\\sin\\alpha \\neq 0$, поділимо обидві частини на $2 AC \\sin\\alpha$:\n\\[ \\frac{\\cos\\alpha}{\\sin\\frac{3\\alpha}{2}} = 1 \\iff \\cos\\alpha = \\sin\\frac{3\\alpha}{2}. \\]\n\nОскільки $\\cos\\alpha = \\sin(90^\\circ - \\alpha)$, рівняння набуває вигляду:\n\\[ \\sin(90^\\circ - \\alpha) = \\sin\\frac{3\\alpha}{2}. \\]\nОскільки $0^\\circ < \\alpha < 90^\\circ$, обидва аргументи лежать в інтервалі $(0^\\circ, 180^\\circ)$. Можливі два випадки:\n1. $90^\\circ - \\alpha = \\frac{3\\alpha}{2} \\implies \\frac{5\\alpha}{2} = 90^\\circ \\implies \\alpha = 36^\\circ$.\n2. $(90^\\circ - \\alpha) + \\frac{3\\alpha}{2} = 180^\\circ \\implies \\frac{\\alpha}{2} = 90^\\circ \\implies \\alpha = 180^\\circ$, що неможливо для кута трикутника.\n\nОтже, $\\alpha = 36^\\circ$, звідки знаходимо:\n\\[ \\angle ACB = 180^\\circ - 2\\alpha = 180^\\circ - 72^\\circ = 108^\\circ. \\]",
+      "answer": "108^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student provides the correct angle measure of 108 degrees, omitting only the angle label."
+      }
+    }
+  ]
+}

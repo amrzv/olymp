@@ -1,0 +1,35 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "Нехай $x\\neq 0$. Тоді $\\big|\\dfrac{x-5}{x}\\big|>0$ для $x\\ne5$ і $\\big|\\dfrac{x-5}{x}\\big|=0$ для $x=5$.  При $\\big|\\dfrac{x-5}{x}\\big|>0$ знак добутку співпадає зі знаком $x^{2}-x-12$.\n\n$x^{2}-x-12=(x-4)(x+3)$\n\n$(x-4)(x+3)\\le0\\iff -3\\le x\\le4$.\n\nНа цій множині добуток $\\le0$, а $x=0$ не належить області визначення.  При $x=5$ маємо $\\big|\\dfrac{x-5}{x}\\big|=0$, отже добуток $=0$ незалежно від $x^{2}-x-12>0$.\n\nОтже $x\\ne0$, $-3\\le x\\le4$ разом з додатковою точкою $x=5$.",
+      "answer": "$x\\in[-3,0)\\cup(0,4]\\cup\\{5\\}\\,\\text{тобто }[-3,4]\\setminus\\{0\\}\\cup\\{5\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same set: [-3,0) ∪ (0,4] ∪ {5}. The student's notation [-3,0) and (0,4] is the same as [-3;0) and (0;4] in the reference, and the additional description [-3,4]\\setminus{0} ∪ {5} equals [-3,0) ∪ (0,4] ∪ {5}. No mathematical difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Для дійсних $x,y$ маємо $|\\\t sin y|\\le 1$, тому\n\\begin{equation*}\nx^{4}+1=2x^{2}\\sin y\\le 2x^{2}\\qquad\\Longrightarrow\\qquad x^{4}-2x^{2}+1\\le 0\n\\end{equation*}\nтобто $(x^{2}-1)^{2}\\le 0$.  Це можливо лише при $x^{2}=1$, причому тоді\n\\begin{equation*}\n2= x^{4}+1=2x^{2}\\sin y=2\\sin y\n\\end{equation*}\nотже $\\sin y=1$.  Звідси\n\\begin{equation*}\nx=\\pm 1,\\qquad \\sin y=1\\iff y=\\frac{\\pi}{2}+2k\\pi\\;,\\;k\\in\\mathbb Z,\n\\end{equation*}\nі при $x^{2}=1$ рівність справді виконується.  Власне $x^{2}=1$ є необхідною і достатньою умовою існування дійсного $y$.",
+      "answer": "$x=\\pm 1$, $\\sin y=1$, тобто $(x,y)=(\\pm1,\\pi/2+2k\\pi),\\;k\\in\\mathbb Z$; зокрема $x^{2}=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference describes the two solution families (x=-1, y=π/2+2πk) and (x=1, y=π/2+2πk), k∈ℤ. The student's answer states x=±1, sin y=1 i.e. (x,y)=(±1,π/2+2kπ), k∈ℤ, which is the same set of pairs. sin y=1 is equivalent to y=π/2+2πk, and x=±1 is exactly x1=-1 and x2=1. The extra remark x²=1 is consistent. Hence the mathematical content coincides."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Нехай $t=2x+1$. Тоді $x=(t-1)/2$ і для всіх дійсних $t$",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the integer -5. The reference \"$-5$\" and the student's \"-5\" are the same mathematical value, differing only in LaTeX formatting."
+      }
+    }
+  ]
+}

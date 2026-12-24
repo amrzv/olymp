@@ -1,0 +1,35 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#1",
+      "solution": "Позначимо перше число через $x$, а друге — через $y$. Оскільки $5\\%$ першого числа дорівнюють $15$, маємо рівняння $0,05x = 15$, звідки $x = \\frac{15}{0,05} = \\frac{15 \\cdot 100}{5} = 300$. Оскільки $8\\%$ другого числа дорівнюють $16$, маємо рівняння $0,08y = 16$, звідки $y = \\frac{16}{0,08} = \\frac{16 \\cdot 100}{8} = 200$. Порівнюючи знайдені числа, бачимо, що $300 > 200$, тому перше число більше за друге. Знайдемо, на скільки саме: $300 - 200 = 100$. Отже, перше число більше на $100$.",
+      "answer": "Перше число більше на 100",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states the values 300 and 200 as justification ('and therefore' / 'і тому') for its main conclusion that the first number is greater than the second. The student's answer ('The first number is greater by 100') states the same conclusion and specifies the exact difference (300 - 200 = 100), which is fully consistent with the reference answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#2",
+      "solution": "Пасажирський поїзд вирушив о 9 годині, а швидкий — об 11 годині, отже, до моменту відправлення швидкого поїзда пасажирський був у дорозі $11 - 9 = 2$ години і встиг подолати відстань $54 \\cdot 2 = 108$ км. Оскільки поїзди рухаються в одному напрямку, швидкість їх зближення становить $72 - 54 = 18$ км/год. Тому швидкий поїзд наздожене пасажирський через $108 : 18 = 6$ годин після свого виїзду. За цей час швидкий поїзд подолає відстань $72 \\cdot 6 = 432$ км (перевірка: пасажирський поїзд за $2 + 6 = 8$ годин також подолає $54 \\cdot 8 = 432$ км). Отже, пасажирський поїзд повинен пропустити швидкий на відстані $432$ км від станції $A$.",
+      "answer": "432 км",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same mathematical result, 432 km, with matching value and units. The reference answer is written as a full sentence restating the context of the word problem, whereas the student's answer states the distance concisely."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#4",
+      "solution": "Щоб розкласти всі $320$ горіхів, $240$ цукерок і $200$ пряників порівну в однакові подарунки без залишку, кількість подарунків має бути спільним дільником чисел $320$, $240$ і $200$. Найбільша можлива кількість подарунків дорівнює їхньому найбільшому спільному дільнику $\\gcd(320, 240, 200)$. Розкладемо ці числа на прості множники: $320 = 2^6 \\cdot 5$, $240 = 2^4 \\cdot 3 \\cdot 5$, $200 = 2^3 \\cdot 5^2$. Тоді $\\gcd(320, 240, 200) = 2^{\\min(6,4,3)} \\cdot 5^{\\min(1,1,2)} = 2^3 \\cdot 5 = 40$. Отже, найбільша кількість однакових подарунків дорівнює $40$. Знайдемо вміст кожного подарунка: цукерок буде $240 : 40 = 6$, горіхів — $320 : 40 = 8$, а пряників — $200 : 40 = 5$. Оскільки $\\gcd(6, 8, 5) = 1$, більшу кількість однакових подарунків з усіх наявних продуктів скласти неможливо.",
+      "answer": "40 подарунків; у кожному подарунку: 6 цукерок, 8 горіхів, 5 пряників",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same mathematical result: 40 gifts in total, with each gift containing 8 nuts (горіхів), 6 candies (цукерок), and 5 gingerbreads (пряників). The difference in ordering and wording does not affect mathematical equivalence."
+      }
+    }
+  ]
+}

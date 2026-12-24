@@ -1,0 +1,25 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Let $P$ be the common point, $M$ the midpoint of $AB$, and $H$ the foot of the altitude from $B$ on line $AC$.\n\nSince $P$ lies on the perpendicular bisector of $AB$, we have $PA=PB$, so $P\\ne A$, and $PM\\perp AB$. Since $P$ lies on the bisector of angle $A$, $\\angle PAB=\\angle PAC=\\tfrac{A}{2}$, which is acute and nonzero.\n\nFrom the right triangle $APM$: $AM=AP\\cos\\tfrac{A}{2}$.\n\nSince $P$ lies on line $BH\\perp AC$, the point $H$ is also the projection of $P$ onto line $AC$. Because $\\angle PAC=\\tfrac{A}{2}$ is acute, $H$ lies on the ray $AC$ and $AH=AP\\cos\\tfrac{A}{2}>0$.\n\nHence $AH=AM=\\tfrac12 AB$. In the right triangle $ABH$ (right angle at $H$), $\\cos\\angle BAH=\\dfrac{AH}{AB}=\\dfrac12$, so $\\angle BAH=60^\\circ$. As $H$ lies on ray $AC$, $\\angle A=\\angle BAH=60^\\circ$.\n\nConversely, if $\\angle A=60^\\circ$ (e.g. an equilateral triangle), then $AH=AB\\cos 60^\\circ=AM$, and the three lines do concur, so the configuration exists.\n\nAnswer: $\\angle A=60^\\circ$.",
+      "answer": "$60^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the angle as 60 degrees; the student merely omitted the label \\angle A."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "Вимірюємо шлях стрілок у хвилинних поділках циферблата. О 9:00 хвилинна стрілка стоїть на 12, годинна — на 9, тобто годинна випереджає хвилинну на 45 поділок (у напрямку руху стрілок).\n\nХвилинна стрілка проходить 1 поділку за хвилину, годинна — $\\frac{1}{12}$ поділки за хвилину (5 поділок за 60 хвилин). Нехай хвилинна наздожене годинну через $t$ хвилин. Тоді\n$$t = 45 + \\frac{t}{12} \\;\\Rightarrow\\; \\frac{11}{12}t = 45 \\;\\Rightarrow\\; t = \\frac{540}{11} = 49\\frac{1}{11}.$$\n\nОтже, хвилинна стрілка наздожене годинну через $49\\frac{1}{11}$ хвилини після 9-ї години.",
+      "answer": "$49\\frac{1}{11}$ хвилини (тобто $\\frac{540}{11}$ хв)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 49 1/11 minutes (= 540/11 minutes); the student's answer is the same value."
+      }
+    }
+  ]
+}

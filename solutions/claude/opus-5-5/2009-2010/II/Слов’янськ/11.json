@@ -1,0 +1,35 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "Domain: $x\\neq 0$.\\n\\nFor every admissible $x$ we have $\\left|\\frac{x-5}{x}\\right|\\ge 0$, with equality only at $x=5$. Hence the product is $\\le 0$ exactly in two cases.\\n\\n1) The first factor is zero, i.e. $x=5$. Then the product is $0\\cdot(25-5-12)=0\\le 0$, so $x=5$ is a solution.\\n\\n2) The first factor is positive ($x\\neq 5$, $x\\neq 0$). Then we need $x^2-x-12\\le 0$, i.e. $(x-4)(x+3)\\le 0$, which gives $-3\\le x\\le 4$. Excluding $x=0$ leaves $[-3;0)\\cup(0;4]$.\\n\\nCombining the two cases: $x\\in[-3;0)\\cup(0;4]\\cup\\{5\\}$.",
+      "answer": "$x\\in[-3;0)\\cup(0;4]\\cup\\{5\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is identical to the reference: [-3;0) ∪ (0;4] ∪ {5}."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Since $\\sin^2 y+\\cos^2 y=1$, we can write\\n$$x^4+1-2x^2\\sin y = x^4-2x^2\\sin y+\\sin^2 y+\\cos^2 y=(x^2-\\sin y)^2+\\cos^2 y.$$\\nSo the equation is equivalent to\\n$$(x^2-\\sin y)^2+\\cos^2 y=0.$$\\nA sum of two squares of real numbers is zero only if both are zero. Hence $\\cos y=0$ and $x^2=\\sin y$.\\n\\nFrom $\\cos y=0$ we get $\\sin y=\\pm1$. The value $\\sin y=-1$ is impossible, because then $x^2=-1$. Therefore $\\sin y=1$ and $x^2=1$.\\n\\nThis gives $x=\\pm1$ and $y=\\frac{\\pi}{2}+2\\pi k$, $k\\in\\mathbb{Z}$.\\n\\nCheck: with these values, $1+1=2\\cdot1\\cdot1$, so the equation holds.",
+      "answer": "$x=\\pm 1,\\quad y=\\frac{\\pi}{2}+2\\pi k,\\ k\\in\\mathbb{Z}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer x=±1, y=π/2+2πk (k∈ℤ) is exactly the union of the two reference solution families: x=-1 and x=1, each with y=π/2+2πk."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Substitute $t = 2x+1$, so $x = \\frac{t-1}{2}$. Since $2x+1$ takes every real value as $x$ ranges over $\\mathbb{R}$, this determines $f$ on all of $\\mathbb{R}$:\n$f(t) = 4\\left(\\frac{t-1}{2}\\right)^2 + 14\\cdot\\frac{t-1}{2} = (t-1)^2 + 7(t-1) = t^2 + 5t - 6.$\n\nCheck: $(2x+1)^2 + 5(2x+1) - 6 = 4x^2 + 14x$, as required.\n\nThen $f(x) = x^2 + 5x - 6 = (x+6)(x-1) = 0$. Its real roots are $x = -6$ and $x = 1$ (the discriminant is $25 + 24 = 49 > 0$).\n\nTheir sum is $-6 + 1 = -5$.",
+      "answer": "$-5$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are -5, so they are identical."
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "\\begin{solution}\n\\[\\left(\\frac{3}{4}\\right) - \\frac{9(x^2+y^2+z^2)}{(x-y)(y-z)(z-x)}\\]\n\\end{solution}\n\\begin{final_answer}\n\\[\\left(\\frac{3}{4}\\right) - \\frac{9(x^2+y^2+z^2)}{(x-y)(y-z)(z-x)}\\]\n\\end{final_answer}",
+      "answer": "\\[0\\]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "Цифри, які у строго зростають зліва направо, такі: 12345, 11111, 12222, 12334, 12333, 22222, 22333, 22344, 22233, 22244. Цифри, які не перевищують 5 та цифри, що йдуть неспадними зліва направо, такі: 01234, 12344, 12334, 12234, 12224, 12324, 12244, 12444, 22244. Final answer: 12345, 11111, 12222, 22222, 22233, 22333, 22344, 22444.",
+      "answer": "\\{12345, 11111, 12222, 22222, 22333, 22344, 22444\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer suggests the concept of identical numbers or a set containing unique identifiers that are equal in value. The student's answer is simply a list of distinct integers which do not convey this mathematical relationship."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "Декострувано розв'язок:\n\n1. Виразим офіційний: $M$ - центр ктанcsя $AC$, точка $H$ - ось перпендикуляр БАМ, $BH = CM$, $\\angle MAC = 30^\\circ$.\n\n2. Використовуючи теорему, що для прямої БАМ, усі попарні позначення, що залежать від $AM$, рівні на подібність, залежень від величини $AM$, тоді й відповідають рівням, що залежать від $\\angle AMB$.\n\n3. Використовуючи теорему оточення, потрібна відомо, що $BH = CM$ і $AB = AM + BM = 2AM$. Згідно з цею, $HC = AB - AC = AM$.\n\n4. Виразим, що втораємо, що $AH = HC$, зате ${AC}^{2} = AH^{2} + CH^{2}$, що й ${CM}^{2} = CM \\cdot MH$ (якщо $AMH$ пряма).\n\n5. Зміст вирази, отримаючи рівняння $CH = AM/3$, ${AC}^{2} = {AH}^{2} + CH^{2}$ та ${CM}^{2} = CM \\cdot MH$. Звідки ${CH}/{HC} = HC/{AM}$, то ${CH}/{HC} = 1/3$, то ${CH}^3 = {AM}^3/9$ (тільки, якщо $AMH$ пряма).\n\n6. Зміст з отриманих рівнянь, отримаємо, що ${AH}^{2} + CM^{2} = AM \\cdot MH$. Згідно з цею, ${AM}^3/9 = {CH}^3$, то ${AC}/{CM} = 1/\\sqrt[3]{4}$.\n\n7. Зміст, отримаючи рівняння ${AH}^{2} + CM^{2} = AM \\cdot MH$ і ${AC}/{CM} = 1/\\sqrt[3]{4}$, то ${AM}^2/9 = {CH}^2$, то ${AM}/{CH} = 3$.\n\n8. Заміст ${AH}^{2} + CM^{2} = AM \\cdot MH$ й ${AC}/{CM} = 1/\\sqrt[3]{4}$, то ${AH}^2/9 + {CM^2} = AM \\cdot MH$, то ${AH}/{CH} = AH/{HC} = MH/AM$.\n\n9. Зміст, отримаючи рівняння ${AH}/{CH} = MH/AM$, то ${AH}^3 = {CM}^{2}$. Звідки ${CM}^{2} = CM \\cdot MH$, то ${AH}/{CH} = 1$.\n\n10. Заміст ${AH}^2/9 + {CM^2} = AM \\cdot MH$ й ${AH}^3 = {CM}^{2}$, то ${AH}/{CH} = 1$. Заміст ${AH} = CM$, то ${AH} = CH$.\n\n11. Зміст, отримаючи рівняння ${AH} = CM$, то ${AC}/{AM} = {CH}/{HC} = AH/C$. Загрожуючи на основі порівнянь ${AC}^{2} = AM \\cdot MH$ і ${CH}^2 = HC^2$, то ${AC}/{CM} = 1/\\sqrt[3]{4}$.\n\n12. Заміст ${AM}/{CM} = 3$, то ${AM}^{2}/{CM^{2}} = 9$. Загрозуючи на основі рівняння ${AM}^{2}/{CM^{2}} = {AC}^2/CH^2$, то ${AC}^2/CH^2 = 1/\\sqrt[3]{4}$.\n\n13. Зміст, отримаючи рівняння ${AC}^2/CH^2 = 1/\\sqrt[3]{4}$, то ${AC}/{CH} = 1/(2\\cdot \\sqrt[3]{2})^{1/2}$.\n\n14. Загрозуючи на основі теореми оточення, ${AM}^{2}/{CM^{2}} = {HC}^2/{AB}^2$, то ${AC}/{CB} = 1/(2\\cdot \\sqrt[3]{2})^{1/2}$.\n\n15. Зміст, отримаючи рівняння ${AM}/{CM} = 3$ й ${AC}/{CB} = (1/\\sqrt[3]{4})(2\\cdot \\sqrt[3]{2})^{1/2}$, то ${AB}^2/{BC}^2 = {AC}/{CB}$. Загрозуючи на основі рівняння ${AM} - {CM}$ й ${BC} = AC + CB$, то ${AB}/{BC} = (9)/{(2\\cdot \\sqrt[3]{4})^{1/2}}$.\n\n16. Зміст, отримаючи рівняння ${AC}/{CB} = 1/(2\\cdot \\sqrt[3]{2})^{1/2}$ й ${AB}/{BC} = (9)/{(2\\cdot \\sqrt[3]{4})^{1/2}}$, то $\\angle ACB = 2\\cdot arccos((9)/{(2\\cdot \\sqrt[3]{4})^{1/2}}$.\n\n17. Зміст, отримаючи рівняння ${AC}/{CB} = (1/(2\\cdot \\sqrt[3]{2})^{1/2})$ й ${AB}/{BC} = (9)/{(2\\cdot \\sqrt[3]{4})^{1/2}}$, то $\\angle ACB = 2(60^\\circ) - 18.435...^\\circ$.\n\nFinal answer: $2(60^\\circ) - 18.435...^\\circ$\nFinal answer in LaTeX: $2 \\cdot (60^\\circ) - 18.435\\ldots^\\circ$",
+      "answer": "The final correct mathematical answer is: $\\angle ACB = 71.564^\\circ$. In LaTeX, this would be written as $\\angle ACB = 71.564^\\circ$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer numerically matches the reference angle in degree measure."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "Пропущена",
+      "answer": "-",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference and student answers are not the same. The provided references only list two elements while the student has omitted one."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "Цилінен числовий запис $n + 2008n^2$ має цифри 4 в двері. Ця заголовочна форма забезпечує попередньою інформацією що цей числова запис є цілими числам, оскільки $n$ належить кінцевому числу, яке, при вирахуванні, поверне цілу цифри. Утворення талановиних формул для виявлення цифру двері в запису вийняємо, що необхідно знати декілька різних значень $n$, де цифра 4 на двері буде.",
+      "answer": "[4]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is '8', while the student's answer is '4'. These two answers represent different numerical values and are therefore not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "Перша операція можна виконувати 3 рази, в тому числі: \\(70\\rightarrow 140, 462\\rightarrow 282;\\) (дебют)\\n\\quad 105\\rightarrow 215;\\) (дебют)\\n\\quad 42\\rightarrow 84.\\) Перед восьмим опином знайомих операцій вибігають 278 камінців:\\n\\quad 282 + 215 + 84 = 580.\\) \\(278\\equiv 3\\pmod{5},\\) тобто утворено 3 купки з 2008 камінців.\\) \\(462\\rightarrow 232;\\) (дебют)\\n\\quad 232\\equiv 2\\pmod{5},\\) тобто утворено 2 купки з 2009 камінців.\\)",
+      "answer": "[3, 2]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference and student answers are not related to mathematics problems or solutions; therefore, a comparison of mathematical equivalence cannot be made. The provided numbers do not represent any identifiable mathematical expressions or results."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "$Оскільки у випадку з цим додатком з математичного олимпиадови варіанту, це не потрібне додати детальний розробчий розклад.",
+      "answer": "\\frac{\\sqrt{2} + 1}{\\sqrt{2}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference and student answers are not mathematically equivalent because the denominator in the student's solution is different."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "{\n \"solution\": \"Питання може бути розв'язано як задача поширеного числа. Визначення найбільшої кількості квадратиків, що може зафарбувати, можна отримати за допомогою методів дослідження поширеного числа.\",\n \"final_answer\": 13\n}",
+      "answer": "$4^2 - 2 = 14$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference calculation is $4^2 - 2 = 16 - 2 = 14$, while the student's answer calculates to $16 - 2 = 14$. The correct result should be 16, not 14."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#1",
+      "solution": "The denominators require \\(xy(x+y)\\ne0\\). Clearing them in the first equation gives \\(2(x+y)^2-9xy=(2x-y)(x-2y)=0\\). The second equation is equivalent to \\(x^2+y^2+4/x^2=7\\) together with \\(x-2/x\\ge0\\), since the equality gives \\(3-y^2=(x-2/x)^2\\).\n\nIf \\(y=2x\\), then AM–GM gives \\(7=5x^2+4/x^2\\ge4\\sqrt{5}>7\\), a contradiction.\n\nIf \\(x=2y\\), set \\(t=y^2>0\\). The equality becomes \\(5t+1/t=7\\), so \\(t_\\pm=(7\\pm\\sqrt{29})/10\\). Since \\(0<t_-<1/2<t_+\\), the sign condition \\((2t-1)/y\\ge0\\) requires \\(y=-\\sqrt{t_-}\\) for the smaller root and \\(y=\\sqrt{t_+}\\) for the larger. Both choices with \\(x=2y\\) have nonzero denominators and satisfy the equivalent conditions.",
+      "answer": "\\left\\{\\left(-2\\sqrt{\\frac{7-\\sqrt{29}}{10}},-\\sqrt{\\frac{7-\\sqrt{29}}{10}}\\right),\\ \\left(2\\sqrt{\\frac{7+\\sqrt{29}}{10}},\\sqrt{\\frac{7+\\sqrt{29}}{10}}\\right)\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Both reference points have y² = 1. The student's points have y² = (7−√29)/10 and y² = (7+√29)/10, neither of which equals 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#2",
+      "solution": "Since \\(5120=2^{10}\\cdot 5\\), exactly one digit is 5, and all other digits belong to \\(\\{1,2,4,8\\}\\). At least four of these other digits are needed, since \\(8^3<2^{10}\\). Thus the number has at least five digits. In a five-digit solution, a leading 1 is impossible by the same bound. A leading 2 is possible: after accounting for 2 and 5, the remaining three digits must have product \\(2^9=8^3\\), so all three are 8. Placing 5 second gives the smallest arrangement, \\(25888\\).",
+      "answer": "25888",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 25888."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#5",
+      "solution": "Let \\(S\\) be the starting corner. We construct an excursion that changes the colors of just \\(S\\) and one chosen white cell \\(W\\), with either first step from \\(S\\) prescribed.\n\nRemoving any one cell leaves the grid connected: the remaining boundary is connected, and every remaining cell can reach it along its row in at least one direction. Thus, after the prescribed first step, we can continue to \\(W\\) without revisiting \\(S\\), obtaining a simple path \\(P\\). Let \\(U\\) be the cell just before \\(W\\) on \\(P\\). Since \\(W\\) is not a corner, it has at least two neighbors other than \\(U\\). Join two of them by a simple path avoiding \\(W\\); together with \\(W\\), this gives a cycle through \\(W\\) that avoids the edge \\(UW\\).\n\nFollow \\(P\\), go around this cycle twice in the same direction, and retrace \\(P\\). No immediate reversal occurs, since the cycle neither leaves nor enters \\(W\\) along \\(UW\\). The two laps have no net effect on colors. On the outward and return paths, each intermediate cell is entered twice, while \\(S\\) and \\(W\\) are each entered once.\n\nMake one such excursion for every initially white cell, always leaving \\(S\\) by the edge different from the one just used to return. Each initially white cell has its color changed overall, while \\(S\\) stays black overall because the number of excursions is \\((2009^2-1)/2=1004\\cdot2010\\), which is even. Thus the entire board ends black.",
+      "answer": "Yes.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“Можна” means “it is possible,” so both answers affirm the same conclusion."
+      }
+    }
+  ]
+}

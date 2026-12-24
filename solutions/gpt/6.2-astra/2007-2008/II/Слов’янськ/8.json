@@ -1,0 +1,25 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Let \\(P\\) be the common point, and let \\(D\\) be the reflection of \\(B\\) across the angle bisector \\(AP\\). Then \\(D\\) lies on ray \\(AC\\), with \\(AD=AB\\) and \\(PD=PB\\). Since \\(P\\) lies on the perpendicular bisector of \\(AB\\), we have \\(PA=PB=PD\\). Thus the perpendicular bisector of \\(AD\\) passes through \\(P\\). It must be the line \\(BP\\), since \\(BP\\perp AC\\). Hence \\(BA=BD\\), so triangle \\(ABD\\) is equilateral and \\(\\angle BAC=\\angle BAD=60^\\circ\\). An equilateral triangle \\(ABC\\) indeed satisfies the concurrence condition.",
+      "answer": "\\(60^\\circ\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the same measure for angle A: 60°."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "At 9:00 the clockwise gap from the minute hand at 12 to the hour hand at 9 is \\(270^\\circ\\). The minute hand moves at \\(6^\\circ\\) per minute and the hour hand at \\(0.5^\\circ\\) per minute, so the gap closes at \\(5.5^\\circ\\) per minute. The first meeting therefore occurs after \\(270/5.5=\\frac{540}{11}\\) minutes.",
+      "answer": "\\(\\frac{540}{11}\\,\\text{min}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same duration: 49 + 1/11 = (49 × 11 + 1)/11 = 540/11 minutes."
+      }
+    }
+  ]
+}

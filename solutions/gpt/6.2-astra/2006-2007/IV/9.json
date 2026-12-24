@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/9.md#1",
+      "solution": "Let \\(P\\) and \\(Q\\) denote the two factors. Their discriminant expression is the same: \\(D=16(a+1)^2-4a(4a+1)=4(7a+4)\\). If \\(a\\le-4/7\\), then \\(D\\le0\\) and both leading coefficients are negative. Thus both factors are nonpositive for every real \\(x\\), so their product is nonnegative.\n\nNow suppose \\(a>-4/7\\). At least one factor is quadratic, since \\(a\\) and \\(4a+1\\) cannot both vanish. As \\(D>0\\), that factor changes sign at each of its two distinct real roots. For the product to remain nonnegative, the other factor must vanish at both roots as well. Since it has degree at most two, it must be proportional to the quadratic. The factors have the same nonzero linear coefficient \\(4(a+1)\\), so the proportionality constant is \\(1\\). Comparing leading coefficients gives \\(a=4a+1\\), hence \\(a=-1/3\\). Conversely, at this value the factors coincide, so their product is a square.",
+      "answer": "\\left(-\\infty,-\\frac47\\right]\\cup\\left\\{-\\frac13\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same solution set: all values of a less than or equal to -4/7, together with -1/3."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#2",
+      "solution": "Write rectangle dimensions as height by width. Suppose a horizontal move has just covered the first $k$ cells of an edge row, counting from a corner of an otherwise empty $h\\times w$ rectangle, and play is now confined to that rectangle. If $h>w$, the vertical player can always reply by traversing column $k$ to the opposite edge, since $h\\ge 2$.\n\nThat used column separates the two possible directions for the next horizontal move. Toward the starting corner, the available rectangle is $(h-1)\\times(k-1)$, because the original edge row on that side was used. On the other side it is $h\\times(w-k)$. Each nonempty rectangle is still taller than wide. Whichever one the horizontal player enters, the move again covers an initial segment of an edge row, and the rook cannot return across the used column. Thus the strategy repeats. Since every move uses a new cell, the game is finite, so the vertical player wins. By interchanging directions, the horizontal player likewise wins after a corresponding vertical move in a wider-than-tall rectangle.\n\n1. The first player traverses the entire left column. The second player's move then covers an initial segment of the top row of the remaining $2007\\times2006$ rectangle. It is taller than wide, so the first player wins.\n\n2. The first move covers an initial segment of the left column, starting at the bottom corner. The whole board is wider than tall ($2007>2006$), so the second player wins by the horizontal strategy.",
+      "answer": "1. The first player.\n2. The second player.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the first player as the winner in case 1 and the second player as the winner in case 2."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#3",
+      "solution": "Completing the square gives \\(m^2=(2^n+n)^2+n^2-4\\). For \\(n\\ge3\\), the increment \\(n^2-4\\) is positive. Since \\(2^n\\ge\\binom n2\\) by the binomial theorem, the gap to the next square is \\(2(2^n+n)+1\\ge n(n-1)+2n+1=n^2+n+1>n^2-4\\). Thus \\(m^2\\) lies strictly between \\((2^n+n)^2\\) and \\((2^n+n+1)^2\\), which is impossible. For \\(n=1\\), we get \\(m^2=6\\), while for \\(n=2\\), we get \\(m^2=36\\), giving \\(m=6\\).",
+      "answer": "\\((n,m)=(2,6)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the ordered pair (2, 6); the student simply labels its coordinates n and m."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#4",
+      "solution": "Let \\(x=AO\\) and \\(c=AB\\). Since \\(O\\) is interior and \\(\\angle AOB=120^\\circ\\), we have \\(\\angle CAO=60^\\circ-\\angle BAO=\\angle ABO\\). Also, the right triangle \\(ABC\\) gives \\(AC=c\\cos 60^\\circ=c/2\\).\n\nApplying the cosine rule in \\(AOB\\), first at \\(O\\) and then at \\(B\\), gives\n\\[c^2=x^2+4x+16,\\qquad c\\cos\\angle ABO=\\frac{c^2+16-x^2}{8}=4+\\frac{x}{2}.\\]\nThus the cosine rule in \\(AOC\\) yields\n\\[1=OC^2=x^2+\\frac{c^2}{4}-xc\\cos\\angle CAO=x^2+\\frac{x^2+4x+16}{4}-x\\left(4+\\frac{x}{2}\\right)=1+\\frac{3}{4}(x-2)^2.\\]\nHence \\(x=2\\).",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives 2, the value of AO stated in the reference."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#7",
+      "solution": "Let \\(k\\) count the colors actually used. Reveal the vertices one at a time, together with their edges to earlier vertices. If adding a vertex \\(v\\) introduced two distinct new colors on edges \\(vx\\) and \\(vy\\), then the already revealed edge \\(xy\\) would have neither color. Triangle \\(vxy\\) would therefore have three distinct colors, a contradiction. Thus each vertex after the first introduces at most one color, so \\(k\\le 2006\\).\n\nConversely, fix \\(1\\le k\\le 2006\\) and label the vertices \\(v_1,\\ldots,v_{2007}\\). For \\(i<j\\), give \\(v_iv_j\\) color \\(\\min(i,k)\\). Each color \\(i\\in\\{1,\\ldots,k\\}\\) appears on \\(v_iv_{2007}\\), and in every triangle the two edges from its least-indexed vertex have the same color. Hence every listed value is attainable.\n\nIf \\(k\\) denotes only the size of an available palette and unused colors are allowed, a monochromatic coloring works for every positive palette size.",
+      "answer": "\\(k\\in\\{1,2,\\ldots,2006\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "As written, k = 1.5 satisfies the reference inequality but is not in the student's set. The answers would agree if k were restricted to integers."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#8",
+      "solution": "Read indices modulo \\(2007\\). Since \\(a>0\\) and every \\(ax_i\\) is an absolute value, all \\(x_i\\) are nonnegative. Choose \\(j\\) with \\(x_j=M=\\max_i x_i\\). Then \\(aM=|x_{j-2}-x_{j-1}|\\le M\\), since both preceding terms lie in \\([0,M]\\). For \\(a>1\\), this forces \\(M=0\\), and the zero tuple is indeed a solution.\n\nFor \\(a=1\\), suppose \\(M>0\\). The preceding terms differ by \\(M\\), so they are \\(0\\) and \\(M\\) in some order. Since \\(x_j=M\\), there is a consecutive pair \\((0,M)\\) in either case. Starting from this pair, the recurrence \\(x_{i+2}=|x_i-x_{i+1}|\\) forces the repeating pattern \\(0,M,M,0,M,M,\\ldots\\). As \\(2007=3\\cdot669\\), each cyclic shift of this pattern satisfies the system, and taking \\(M=0\\) includes the zero solution.",
+      "answer": "1. \\(a>1:\\quad (x_1,\\ldots,x_{2007})=(0,\\ldots,0).\\)\n2. \\(a=1:\\quad x_i=\\begin{cases}0,&i\\equiv r\\pmod 3,\\\\ t,&i\\not\\equiv r\\pmod 3,\\end{cases}\\quad t\\ge 0,\\quad r\\in\\{0,1,2\\}.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give only the zero tuple in part 1. In part 2, t = 0 gives the zero tuple, while for t > 0 the three choices of r give exactly the three listed patterns with b = t."
+      }
+    }
+  ]
+}

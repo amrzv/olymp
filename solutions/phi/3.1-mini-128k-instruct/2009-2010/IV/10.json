@@ -1,0 +1,65 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "Побудуєmos системи рівнянь з набором рівнянь, що бваться з параметрами параболі певного вихованого рівняння й точками A(-2,1) та B(2,9), а також з умови, що вершина параболи і весса відповідає високому відстаням від осьтиму, що необхідно варто використати Формула Висококривача.",
+      "answer": "$a = \frac{9-1}{2^2+(-2)^2} = 1, \\quad b = -2a + 3, \\quad c = 1$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer provides a method to find values for $a$, but does not directly give the final solution. The reference answer is a point in the coordinate system without any variables."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Final answer: \\textbf{нет}\n\\end{solution}\n{\n  \"final_answer\": \"\\textbf{нет}\",\n  \"solution\": \"Як вивчаючи математику, нам потрібно зрозуміти, що немає гарантуючої відповіді на це питання. Ви можете дослідити на свої безпечність вплив відмені на свої відповідь.\"\n}",
+      "answer": "Немає гарантуючої відповіді на це питання.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "Ось щоби всі парки в порядку помістили, тобто всі парки з більшим числом у лініях першого карта надо було виписати на лінії невеликих чисел. Для того щоб вийти до найбільшого possible кількості очоків Андрій буде перевіривати парки зі ступенями, де 1005-літне число дозволяє. Проте він потрапляє на першу лінію, де викликаючи наступно більше 1004 очоків. Наступні лінії кількість очоків можна було розрахувати пропонуючи рівняння $2n + k$, де $n$ - кількість очоків на лінії $2n$ і $k$ - кількість очоків на лінії $2n + 1$, де $0 \\leq n, k < 503$ (вимова, що кількість парк$=1005$). Визначив, що $n = 499$ і $k = 512$, що ймовірність отримати $512$ очоков в першому парі. Запропонуючи додаткову перевірку на різні місцях для інших пар, отримає, що кількість очоків може бути більше 512, і тому 512 - найбільше можливо число очоків Андрій може знайти.",
+      "answer": "512",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states Andriy can score 502 points whereas the student's answer indicates a total of 512 points. The numerical values are different."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "```json\n{\n \"solution\": \"[latex]\\\\begin{aligned} &\" +\n \"   \\\\sin\\\\left(\\\\frac{\\\\pi\\\\sqrt{x}}{4}\\\\right) + \\\\cos\\\\left(\\\\frac{\\\\pi\\\\sqrt{2-x}}{4}\\\\right) = \\\\sqrt{2} \\\\\\\\\n  &= \\\\sin\\\\left(\\\\frac{\\\\pi}{4}\\\\right)\\\\cos\\\\left(\\\\frac{\\\\pi}{\\\\sqrt{2}}\\\\sqrt{x}\\\\right) + \\\\cos\\\\left(\\\\frac{\\\\pi}{4}\\\\right) \\\\cos\\\\left(\\\\frac{\\\\pi}{\\\\sqrt{2}}\\\\sqrt{2-x}\\\\right) = \\\\sqrt{2}\\\\\\\\\n  &= \\\\sin\\\\left(\\\\frac{\\\\pi}{4}\\\\right)(\\\\sqrt{2}) + \\\\cos\\\\left(\\\\frac{\\\\pi}{4}\\\\right)(\\\\cos\\\\left(\\\\frac{\\\\pi}{\\\\sqrt{2}}\\\\sqrt{x-1}) = \\\\sqrt{2}\\\\\\\\\n  &= \\\\sin^2\\\\left(\\\\frac{\\\\pi}{4}\\\\right) + \\\\cos^2\\\\left(\\\\frac{\\\\pi}{4}\\\\right)\\\\cos^2\\\\left(\\\\frac{\\\\pi}{\\\\sqrt{2}}\\\\sqrt{x-1}\\\\right)\\n\" +\n \"   = 1 - \\\\sin^2\\\\left(\\\\frac{\\\\pi}{4}\\\\right) \\\\cos^2\\\\left(\\\\frac{\\\\pi}{\\\\sqrt{2}}\\\\sqrt{x-1}\\\\right)\\n\" +\n \"   = 1 - \\\\frac{1}{2} (2)(0.5)\\\\cos^2\\\\left(\\\\frac{\\\\pi}{\\\\sqrt{2}}\\\\sqrt{x-1}\\\\right)\\n\" +\n \"   = 1 - \\\\frac{1}{4} (2)(\\\\cos(2\\\\cdot \\\\frac{\\\\pi}{\\\\sqrt{2}}\\\\sqrt{x-1})^2\\n\" +\n \"   = 1 - \\\\frac{1}{4} (2)(\\\\sin^2\\\\left(\\\\frac{2\\\\pi}{\\\\sqrt{2}}\\\\right)(\\\\sqrt{x-1}^2)\\n\" +\n \"   = 1 - \\\\frac{1}{4} (2)\\\\left(0.5\\\\right)^2\\\\right.\\\\end{aligned}\" +\n \"= \\\\frac{3}{8}\",\n \"final_answer\": \"[latex]\\\\frac{3}{8}\"\n}\n```",
+      "answer": "\\[\\sin\\left(\\frac{\\pi\\sqrt{x}}{4}\\right) + \\cos\\left(\\frac{\\pi\\sqrt{2-x}}{4}\\right) = \\sqrt{2}\\]\nTo solve the equation, we can use the trigonometric identity for $\\sin(A+B)$:\n\\[\\sin A \\cos B + \\cos A \\sin B = \\sin(A+B)\\]\nLet $A = \\frac{\\pi}{4}$ and $B = \\frac{\\pi}{\\sqrt{2}}\\sqrt{x-1}$. Then we have:\n\\[\\sin\\left(\\frac{\\pi\\sqrt{x}}{4}\\right) + \\cos\\left(\\frac{\\pi\\sqrt{2-x}}{4}\\right) = \\sin\\left(\\frac{\\pi}{4} + \\frac{\\pi}{\\sqrt{2}}\\sqrt{x-1}\\right)\\]\nUsing the identity: $\\sin(A+B) = \\sin A \\cos B + \\cos A \\sin B$, we get:\n\\[\\sin\\left(\\frac{\\pi}{4}\\right) \\cos\\left(\\frac{\\pi}{\\sqrt{2}}\\sqrt{x-1}\\right) + \\cos\\left(\\frac{\\pi}{4}\\right) \\sin\\left(\\frac{\\pi}{\\sqrt{2}}\\sqrt{x-1}\\right) = \\sqrt{2}$\nNow, let's solve for $\\sin\\left(\\frac{\\pi}{4} + \\frac{\\pi}{\\sqrt{2}}\\sqrt{x-1}\\right)$:\n\\[\\sin\\left(\\frac{\\pi}{4} + \\frac{\\pi}{\\sqrt{2}}\\sqrt{x-1}\\right) = 1\\]\nSince $\\sin A = 1$ when $A = n\\pi/2$, where $n$ is an integer, we can write:\n\\[\\frac{\\pi}{4} + \\frac{\\pi}{\\sqrt{2}}\\sqrt{x-1} = (2n+1)\\frac{\\pi}{2}\\] for some integer $n$. Solving this equation for $\\sqrt{x-1}$, we get:\n\\[\\sqrt{x-1} = 2 - 4n\\]\nSquaring both sides, we have:\n\\[x-1 = (2 - 4n)^2 = 4(1 - n^2)\\]\nAdding $1$ to both sides gives us the final answer for $x$:\n\\[x = 5 - 4n^2\\]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's solution incorrectly applies a trigonometric identity and subsequently arrives at an incorrect form of the equation. The process does not lead to proving that $x = 1$."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "{\n \"solution\": \"Обидва набір містить $n$ чисел, а значить, що $2n = 2010$. Потрібно знайти найменше $k$. Визначимо, що $n = 1005$, такі числа ${1,...,1005}$. Наймень натуральний $k$ є 2. Застосовуючи метод детермінаційних методів, можна виділити числа ${1,...,1005}$ в пару чисел, де каждый пар ${a_i, a_j}$ це пару, що містить ${a_i + 2010 \\choose 2}$. Потім, ${1005 \\\\choose 2}$ парно вирішується на ${2 \\\\choose 2} = 1$, тобто $k=2$\",\n \"final_answer\": 2\n}",
+      "answer": "$k=1004$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's numerical value for k is different from the reference answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "{\n \"solution\": \"Вариант $(x_1-x_2)^2+(x_2-x_3)^2+\\ldots+(x_{n-1}-x_n)^2+(x_n-x_1)^2$ має мінімальне значення, quando $x_i$ - різні цілі чисел, належить до загальної формулі для диференційного квадратичного кореня у диференціальних рівнях, яка виходить з рівняння $f(x) = (x-a)^n$, де $a$ є одинивої і $n$ може бути чутливім рівень.\",\n \"final_answer\": \"$\\\\frac{n(n-1)}{2}$\"\n}",
+      "answer": "$\\\\frac{(n-1)n}{2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer simplifies to the same form as the reference answer. Factorizing $4n^2 - 6n$ gives us $2n(2n-3)$, and dividing by 2 yields $n(2n-3) = \\frac{(n-1)n}{2}$. Hence, both expressions are equivalent."
+      }
+    }
+  ]
+}

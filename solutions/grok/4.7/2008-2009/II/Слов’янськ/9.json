@@ -1,0 +1,25 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#2",
+      "solution": "The given equation requires $c\\neq\\pm d$ (so that both denominators are nonzero). Cross-multiplication then yields the equivalent condition $ad=bc$. Letting $k=ad=bc$ (an integer), it follows that $k^2=abcd$. Thus $abcd$ must be a perfect square. But $1000=2^3\\cdot5^3$ is not a perfect square, so no such integers exist.",
+      "answer": "No",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "\"No\" and \"Ні\" are the same negative answer in English and Ukrainian."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#5",
+      "solution": "Yes, they can meet. Place the starting intersection at the origin of the coordinate plane, with streets along the lines of integer coordinates. Let the first cyclist depart at global time $t=0$ and follow the path east to $(1,0)$, then north to $(1,1)$, then west. Let the second cyclist depart at global time $t=1/2$ and follow the path north to $(0,1)$, then east. At global time $t=9/4$ both are at the point $(3/4,1)$.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer \"Ні\" means \"No\" in Ukrainian, while the student's answer \"так\" means \"Yes\". These are opposite answers and not mathematically equivalent."
+      }
+    }
+  ]
+}

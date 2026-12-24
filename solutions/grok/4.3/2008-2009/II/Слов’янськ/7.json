@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#1",
+      "solution": "Points: M(-2,3), B(-2,6), A(6,6). Vector MB = (0,3), BA = (8,0). Dot product 0, so ∠MBA = 90°. For rectangle MBAK in cyclic order, K = A + MB = (6,9) wait no: actually K = A + (M - B) wait, using midpoint of diagonals MA and BK: midpoint MA is (2, 4.5), so K=(6,3). Sides: |MB|=3, |BA|=8, perpendicular. Area = 3×8=24. Other possible K for parallelograms yield non-right angles.",
+      "answer": "24",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference includes both K=(6;3) and area=24; student provides only 24, missing the coordinates."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#2",
+      "solution": "Let the distance from the hollow to the nut be \\( x \\) m. Time without nut: \\( \\frac{x}{5} \\) s. Time with nut: \\( \\frac{x}{3} \\) s. Total time: \\( \\frac{x}{5} + \\frac{x}{3} = 1200 \\) s. Solving: \\( \\frac{8x}{15} = 1200 \\), \\( x = 2250 \\) m. Total distance: \\( 2x = 4500 \\) m.",
+      "answer": "4500 м",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the value 4500 meters; the trailing period is punctuation, not a mathematical distinction."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#3",
+      "solution": "Let E, G, F denote the sets of students studying English, German and French. Given |E|=28, |G|=30, |F|=42, |E ∩ G|=8, |E ∩ F|=10, |G ∩ F|=5, |E ∩ G ∩ F|=3 and total 100 students. Then |E ∩ G \\ (E ∩ G ∩ F)| = 5, |E ∩ F \\ (E ∩ G ∩ F)| = 7, |G ∩ F \\ (E ∩ G ∩ F)| = 2. Only English: 28 - 5 - 7 - 3 = 13. Only German: 30 - 5 - 2 - 3 = 20. Only French: 42 - 7 - 2 - 3 = 30. Students studying at least one language: 13 + 20 + 30 + 5 + 7 + 2 + 3 = 80. Thus none: 100 - 80 = 20.",
+      "answer": "13, 30, 20, 20",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference gives numbers 13 (Eng), 20 (Ger), 30 (Fr), 20 (none); student lists 13,30,20,20 which are identical values, differing only in order (ignored per guidelines for solution sets)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/7.md#5",
+      "solution": "This is the misère subtraction game with subtraction set {1,2,3}, where reducing to 0 loses. Losing positions (L) are those with n ≡ 1 (mod 4), i.e., n=1,5,9,13,17,... . Winning positions (W) allow a move to an L-position. For n=18 ≡ 2 (mod 4), it is W. The first player moves to 17 (L) by taking 1. Thereafter, if the opponent takes k ∈ {1,2,3}, the first player takes 4-k to leave the next L-position (13,9,5,1). The opponent is then forced to take the last pencil from 1 and loses.",
+      "answer": "First player takes 1 initially, then always takes 4 minus the number taken by the opponent.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Student's rule (take 4 minus opponent's previous move) produces exactly the same responses as reference (3,2,1) and both begin with initial take of 1."
+      }
+    }
+  ]
+}

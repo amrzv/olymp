@@ -1,0 +1,135 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.1",
+      "solution": "Нехай 39 | (a^4+1)(b^2-1). Оскільки 39=3·13, на 3 і на 13 ділиться добуток.\n\nМодуль 3: a^4 дає остачу 0 або 1, тому a^4+1 дає остачу 1 або 2 і не ділиться на 3. Отже, 3 | b^2-1.\n\nМодуль 13: якби a^4 ≡ -1 (mod 13), то a^8 ≡ 1, а a^4 ≢ 1. Тоді порядок a mod 13 дорівнював би 8. Але порядок елемента ділить 12, а 8 не ділить 12. Тож a^4+1 не ділиться на 13, і тому 13 | b^2-1.\n\nОскільки 3 і 13 взаємно прості, 39 | b^2-1. Це суперечить умові, що b^2-1 не ділиться на 39. Отже, шуканих пар немає.",
+      "answer": "Таких пар не існує",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say that no such pairs exist. \"Таких пар немає\" and \"Таких пар не існує\" mean the same thing in Ukrainian."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.4",
+      "solution": "Усі числа різні, тому сума двох чисел не менша за 3. Сума двох чисел може бути простою лише якщо вона непарна, тобто доданки мають різну парність.\n\nНехай серед шести чисел k непарних. Тоді кількість пар із різною парністю дорівнює k(6−k) ≤ 9, причому 9 досягається лише при k=3. Отже, простих сум не більше 9, і 10 неможливо. «Дехто» збрехав.\n\n9 простих можливі. Візьмемо непарні 1, 5, 11 і парні 6, 12, 18. Усі 9 змішаних сум прості: 7, 13, 19; 11, 17, 23; 17, 23, 29. Суми однакової парності парні й більші за 2, тому не прості. Отже, рівно 9 простих, і «Хтоде» міг сказати правду.\n\n8 простих також можливі. Візьмемо непарні 1, 5, 11 і парні 6, 12, 8. Змішані суми: 7, 13, 9; 11, 17, 13; 17, 23, 19. Серед них єдина складена — 9, тож рівно 8 простих. Отже, «Будьде» міг сказати правду.",
+      "answer": "Правду могли сказати «Хтоде» (9 простих) і «Будьде» (8 простих); «Дехто» (10) казати правду не міг.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say that \"Дехто\" is mistaken (cannot be telling the truth), while \"Хтоде\" and \"Будьде\" could be telling the truth. The student's added parenthetical numbers (9, 8, 10 primes) do not contradict the reference, so the conclusions are the same."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.1",
+      "solution": "The operations act independently on each prime p. Let the exponents of p in the triple (a,b,c) be (x,y,z).\n\nCase y ≥ z. Step 1 gives (x, y−z, 0). Step 2 changes nothing, since the gcd with the 0 exponent contributes min = 0. Step 3 subtracts t = min(x, y−z) from both remaining entries. The final exponents sum to |x−(y−z)|.\n\nCase y < z. Step 1 gives (x, 0, z−y). Step 2 subtracts min(x, z−y) from both entries. Step 3 changes nothing, since the middle exponent is 0. The final exponents sum to |x−(z−y)|.\n\nSo in both cases the exponent of p in the answer is |x − |y−z||. This depends only on which number stands first and is symmetric in the other two. Hence the answer is determined by which of the three numbers is first, and the six permutations give at most 3 different answers.\n\nThree different answers do occur. Take a = 2²·3·5 = 60, b = 2·3²·5 = 90, c = 2·3·5² = 150.\n\n- With a first, the exponents are 2 for p=2 (from |2−0|), 0 for p=3 (from |1−|2−1||), and 0 for p=5 (from |1−|1−2||). The answer is 4.\n- With b first, the answer is 9.\n- With c first, the answer is 25.\n\nThese are distinct, so the maximum is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are 3, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.3",
+      "solution": "Let p = uv. Since u + v = 1, we have u^2 + v^2 = 1 - 2p. Then (1+u^2)(1+v^2) = 1 + u^2 + v^2 + u^2v^2 = 1 + (1 - 2p) + p^2 = (p-1)^2 + 1. For real u, v, we have p = u(1-u) ≤ 1/4 (AM-GM, or by the discriminant condition 1 - 4p ≥ 0). On p ≤ 1/4 the function (p-1)^2 + 1 is decreasing, so its minimum is at p = 1/4, which gives (3/4)^2 + 1 = 25/16. This is attained at u = v = 1/2.",
+      "answer": "\\frac{25}{16}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same fraction, 25/16. The student's answer only omits the dollar-sign math delimiters, which is a formatting difference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.4",
+      "solution": "Let f be the number of good pairs for a given seating. We show f ≥ n−3 by induction on n, and then give a seating with exactly n−3 good pairs.\n\nLower bound. For n=3 there are no non-adjacent pairs, so f ≥ 0 = n−3.\n\nLet n ≥ 4 and let M be the person with the alphabetically largest name. Remove M and close the gap. This gives a table with n−1 people.\n\n1. M belongs to no good pair. For any C, every arc from M to C either ends at C or passes through C's side, and in either case C is not after M. So the condition fails for the pair (M, C).\n\n2. Every good pair of the reduced table is still a good pair of the original. If A and B are non-adjacent in the reduced table, they are non-adjacent in the original. The arc that was entirely after both A and B stays so after M is put back, because M is after everyone.\n\n3. Let P and Q be the two neighbours of M. In the reduced table they are adjacent, so they do not form a good pair there. In the original table they are non-adjacent, since n ≥ 4. The arc P–M–Q contains only M, which is after both. So (P,Q) is a new good pair.\n\nHence f(n) ≥ f(n−1) + 1, and by induction f(n) ≥ n−3.\n\nConstruction. Seat the people in alphabetical order 1, 2, …, n around the table. Take a non-adjacent pair i < j.\n\n- The arc through i+1, …, j−1 has all names greater than i, but they are not all greater than j unless that arc is empty, which would mean the pair is adjacent.\n- The other arc contains j+1, …, n and 1, …, i−1. It consists only of names after both exactly when i = 1.\n\nSo the good pairs are (1, j) with 3 ≤ j ≤ n−1. Person 1 and person n are adjacent, so j = n is excluded. That gives exactly n−3 good pairs.\n\nTherefore the minimum is n−3.",
+      "answer": "n-3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer (n - 3) and the student's answer n-3 are the same expression; the parentheses are only formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.2",
+      "solution": "Let c_k=a_{2k-1}, d_k=a_{2k}. The condition says that a_n a_{n+3} is unchanged when n is replaced by n+2. So a_n a_{n+3}=P for all odd n and a_n a_{n+3}=Q for all even n. In terms of c and d this reads c_k d_{k+1}=P and d_k c_{k+2}=Q.\n\nThen d_{k+1}=P/c_k, so for k≥2 we get c_{k+2}=Q/d_k=(Q/P)c_{k-1}. Hence c_{m+3}=r c_m for all m≥1, where r=Q/P.\n\nIf r>1, the c_m grow without bound. Then d_{k+1}=P/c_k eventually drops below 1, which is impossible for natural numbers. If r<1, the c_m would eventually drop below 1, also impossible. So r=1 and Q=P.\n\nWith r=1, c has period 3 and every c_k divides P. Also d_1=Q/c_3=P/c_3 and d_k=P/c_{k-1} for k≥2.\n\nLet x_k=c_k d_k. Then x_1=P c_1/c_3, x_2=P c_2/c_1, x_3=P c_3/c_2. For k≥2, x_k=P c_k/c_{k-1}, and the period of c shows that x_k has period 3 from k=1 on.\n\nThe required sum has 2550=3·850 terms, so S=850(x_1+x_2+x_3).\n\nTherefore 850 divides every such sum.\n\nExamples:\n- The constant sequence 1 gives x_1+x_2+x_3=3.\n- Take P=2 and c=(1,1,2,1,1,2,…), d_k=2/c_{k-1} with d_1=1. This gives x=(1,2,4), so x_1+x_2+x_3=7. The sequence is valid because c_k d_{k+1}=P and d_k c_{k+2}=P hold by construction.\n\nSince gcd(3,7)=1, the gcd of S over all sequences is 850·1=850.",
+      "answer": "850",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 850, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.3",
+      "solution": "Put a_i = 2b_i - 1, where b_i ∈ {0,1}. Then the sum equals 2·Σ b_i 2^i − Σ_{i=3}^{2008} 2^i = 2·Σ b_i 2^i − (2^{2009} − 8). Setting this equal to 2008 gives 2·Σ b_i 2^i = 2000 + 2^{2009}, so Σ_{i=3}^{2008} b_i 2^i = 1000 + 2^{2008}.\n\nNow 1000 = 512+256+128+64+32+8 = 2^9+2^8+2^7+2^6+2^5+2^3, so 1000 + 2^{2008} is a sum of distinct powers of 2 with exponents in [3, 2008]. Hence b_i = 1 for i = 3, 5, 6, 7, 8, 9, 2008 and b_i = 0 for all other i. Therefore a_i = 1 for those i, and a_i = −1 for i = 4 and i = 10, ..., 2007.\n\nCheck: 2^{2008} − (2^{10} + ... + 2^{2007}) = 2^{2008} − (2^{2008} − 2^{10}) = 2^{10} = 1024. The remaining terms give 8 − 16 + 32 + 64 + 128 + 256 + 512 = 984. The total is 1024 + 984 = 2008.\n\nUniqueness: every choice of signs corresponds to a choice of b_i ∈ {0,1}, and the equation is equivalent to Σ b_i 2^i = 1000 + 2^{2008}. A positive integer has exactly one binary representation, so the b_i, and hence the a_i, are uniquely determined.",
+      "answer": "a_3=a_5=a_6=a_7=a_8=a_9=a_{2008}=1,\\quad a_4=a_{10}=a_{11}=\\ldots=a_{2007}=-1. This solution is unique.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that a_4 = a_10 = ... = a_2007 = 1, while the student says these equal -1. The first group of values matches (all 1), but the second group differs in sign. The reference as written appears to contain a typo, since both groups equal 1 and there would be no reason to separate them. Still, the grader must compare the answers as written, and they conflict on a_4, a_10, ..., a_2007 (1 vs -1). So they do not match."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.2",
+      "solution": "Since the left side is an integer, n ≥ 0. For m ≤ 0 the left side is ≤ 0 (m = 0 gives 0, m = −1 gives 0, m ≤ −1 gives m²(m+1) ≤ 0), while the right side is positive. For m = 1, 2 the left side is 2 and 12, which is less than 17. So m ≥ 3. Then m²(m+1) ≥ 36, so 2^n + 16 ≥ 36 and n ≥ 5.\n\nWrite the equation as m²(m+1) = 16(1 + 2^{n−4}). Since n ≥ 5, the factor 1 + 2^{n−4} is odd, so v₂(RHS) = 4.\n\nCase 1: m even. Then v₂(LHS) = 2·v₂(m), so v₂(m) = 2 and m = 4k with k odd. The equation becomes k²(4k+1) = 1 + 2^{n−4}, i.e. 4k³ + k² − 1 = 2^{n−4}. For k odd, k² ≡ 1 (mod 8), so the left side is ≡ 4k³ ≡ 4 (mod 8). A power of 2 that is ≡ 4 (mod 8) equals 4, so 4k³ + k² − 1 = 4, which forces k = 1. Then m = 4 and 2^{n−4} = 4, so n = 6. Check: 64 + 16 = 80 = 64 + 16. ✓.\n\nCase 2: m odd. Then v₂(m+1) = 4, so m + 1 = 16u with u odd and m ≡ 15 (mod 16). Hence m ≡ 3 (mod 4) and m > 1, so m has a prime divisor p ≡ 3 (mod 4). Put k = n − 4. From m²u = 1 + 2^k we get p | 2^k + 1, so 2^k ≡ −1 (mod p). If k were even, −1 would be a quadratic residue mod p, which is impossible for p ≡ 3 (mod 4). So k is odd and n = k + 4 is odd.\n\nNow reduce the original equation mod 5. The values of m³ + m² − 16 for m ≡ 0, 1, 2, 3, 4 are ≡ 4, 1, 1, 0, 4 (mod 5). Hence 2^n ≡ 0, 1 or 4 (mod 5). Since 2^n is never ≡ 0 mod 5, we get 2^n ≡ 1 or 4 (mod 5), which means n is even. This contradicts n odd, so there is no solution with m odd.\n\nTherefore the only solution is (m, n) = (4, 6).",
+      "answer": "(m,n)=(4,6)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's (m,n)=(4,6) states the same values as the reference, m=4 and n=6, so the two answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.3",
+      "solution": "Write the numbers as 3k+1 with k=0,…,9. A sum of three consecutive numbers equals 3(k₁+k₂+k₃)+3, so it suffices to minimize the largest sum T of three consecutive k-values around the circle.\n\nLower bound: cut the circle at k=0. The other nine numbers 1,…,9 lie in a row and split into three consecutive blocks of three. Their total is 45, so some block has sum at least 15. Hence T ≥ 15.\n\nExample with T = 15: arrange k around the circle as 9,5,1,3,8,4,2,7,6,0. The ten triple sums (cyclically) are 15, 9, 12, 15, 14, 13, 15, 13, 15, 14. The maximum is 15.\n\nThe corresponding numbers are 28,16,4,10,25,13,7,22,19,1. The largest triple sum is 3·15+3 = 48.\n\nTherefore the minimum possible S is 48.",
+      "answer": "48",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 48, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.4",
+      "solution": "Контрприклад: P(x)=x^3-x+12.\n\n1) Для будь-якого цілого n число n^3-n=(n-1)n(n+1) ділиться на 6, бо серед трьох послідовних цілих є парне і кратне 3. Отже, P(n) ділиться на 6 при кожному цілому n.\n\n2) P(n)≠0 при цілому n. Цілий корінь мав би ділити 12, тобто бути одним із ±1, ±2, ±3, ±4, ±6, ±12. Перевірка: P(1)=12, P(-1)=12, P(2)=18, P(-2)=6, P(3)=36, P(-3)=-12, P(4)=72, P(-4)=-48, а для |n|=6 і 12 значення за модулем більші за 12. Жодне з них не дорівнює 0. Інакше це випливає з того, що |n^3-n|≥6 при |n|≥2, а значення -12 для n^3-n досягається хіба що за відповідного n, якого немає в перевірці вище.\n\n3) Тому P(n) є ненульовим кратним числа 6, і |P(n)|≥6. Таке число складене: воно ділиться на 2 і на 3 та більше за 3. Значить, |P(n)| не дорівнює 0 і 1 та не є простим. Умова задачі виконана.\n\n4) Многочлен P має степінь 3 і старший коефіцієнт 1. Якби P=QR з Q,R≠±1 над Z, то обидва множники мали б ненульовий степінь. Справді, сталий множник c мав би ділити старший коефіцієнт 1, тобто c=±1, що заборонено. Тоді степені множників дорівнюють 1 і 2, тож P мав би цілий корінь. Але цілих коренів немає за п. 2. Отже, P нерозкладний.\n\nВідповідь: ні, не обов’язково.",
+      "answer": "Ні, не обов’язково.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say \"not necessarily\" (\"Не обов’язково\"). The student's extra \"Ні,\" (\"No,\") agrees with that meaning and does not change it."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.1",
+      "solution": "The left side is an integer, so x must be an integer. Write x = 30q + r with q an integer and 0 ≤ r ≤ 29. Then [x/2]+[x/3]+[x/5] = 15q + 10q + 6q + f(r) = 31q + f(r), where f(r) = [r/2]+[r/3]+[r/5]. The equation becomes 31q + f(r) = 30q + r, so q = r − f(r). For each r in 0..29 this determines exactly one integer q, so it gives exactly one solution x = 30q + r. (Here f(r) ≤ 31r/30 < r+1, so q ≥ 0, though the sign of q does not matter anyway.) Different r are different residues mod 30, so the solutions are distinct. Hence there are 30 solutions.",
+      "answer": "30",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 30, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.2",
+      "solution": "Доведемо індукцією за n: існує n-цифрове число a_n, усі цифри якого непарні, що ділиться на 5^n.\n\nБаза: a_1 = 5.\n\nКрок: нехай a_n = 5^n·k має n непарних цифр. Розглянемо a_{n+1} = d·10^n + a_n, де d ∈ {1,3,5,7,9}. Тоді a_{n+1} = 5^n(d·2^n + k). Нам потрібно, щоб d·2^n + k ділилося на 5. Числа 1,3,5,7,9 дають різні остачі 1,3,0,2,4 за модулем 5, тобто пробігають усі остачі. Число 2^n взаємно просте з 5, тому d·2^n також пробігає всі остачі за модулем 5. Отже, існує d, для якого d·2^n + k ≡ 0 (mod 5). Тоді 5^{n+1} | a_{n+1}, а a_{n+1} складається з n+1 непарних цифр.\n\nПри n = 2009 отримуємо шукане число.",
+      "answer": "Так, існує",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say \"Yes, it exists\" (Так, існує); the only difference is the trailing period, which does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.4",
+      "solution": "The power of C with respect to Γ equals CK·CA, so CO² = CK·CA. It remains to show CK·CA = CB².\n\nOn BD the points lie in the order B, K, L, D. The quadrilateral AKLE is cyclic, so ∠AKL + ∠AEL = 180°. Hence ∠CKL = 180° − ∠AKL = ∠AEL = ∠AEC.\n\nIn the circumscribed circle of the pentagon, E and B lie on opposite sides of AC. Therefore ∠AEC + ∠ABC = 180°.\n\nSince ∠CKB = 180° − ∠CKL, we get ∠CKB = 180° − ∠AEC = ∠ABC.\n\nTriangles CKB and CBA share the angle at C, because ∠BCK = ∠BCA. Also ∠CKB = ∠CBA. So the triangles are similar, and CK/CB = CB/CA. This gives CK·CA = CB² = 49.\n\nTherefore CO² = 49, so CO = 7.",
+      "answer": "7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 7, so they are identical."
+      }
+    }
+  ]
+}

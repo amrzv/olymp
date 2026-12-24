@@ -1,0 +1,45 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Зауважимо, що $11+6\\sqrt2=(3+\\sqrt2)^2$ та $11-6\\sqrt2=(3-\\sqrt2)^2$. Оскільки $3>\\sqrt2$, обидва підкореневі вирази додатні, тому $\\sqrt{11+6\\sqrt2}=3+\\sqrt2$ і $\\sqrt{11-6\\sqrt2}=3-\\sqrt2$. Додаючи їх, отримуємо $(3+\\sqrt2)+(3-\\sqrt2)=6$.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are exactly the number 6, so they are mathematically identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "Якщо a = 1, то рівняння стає 0 = 0, отже воно має цілі розв'язки (усі x). Якщо a ≠ 1, то ділимо обидві частини на (a - 1)^2 і отримуємо x = (a + 4)/(a - 1). Нехай d = a - 1; тоді x = 1 + 5/d. Щоб x було цілим, потрібно і достатньо, щоб d було цілим дільником 5, тобто d = ±1 або d = ±5. Тоді a = d + 1 дає a = 0, 2, -4, 6. Додаючи випадок a = 1, маємо a ∈ {-4, 0, 1, 2, 6}.",
+      "answer": "a \\in \\{-4, 0, 1, 2, 6\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same set of values: -4, 0, 1, 2, and 6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "Перепишемо вираз так: x^5+x+1 = x^5 - x^2 + x^2 + x + 1 = x^2(x^3-1) + (x^2+x+1). Оскільки x^3-1 = (x-1)(x^2+x+1), отримуємо x^5+x+1 = x^2(x-1)(x^2+x+1) + (x^2+x+1) = (x^2+x+1)(x^3-x^2+1). Розклад повний над полем раціональних чисел: x^2+x+1 має дискримінант -3, а кубічний многочлен x^3-x^2+1 не має раціональних коренів серед 1 і -1.",
+      "answer": "(x^2+x+1)(x^3-x^2+1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is the same polynomial factorization as the reference answer; only LaTeX formatting differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Позначимо $x=\\frac{1}{2}\\angle ACB$. Оскільки $AC=BC$, медіана $CC_1$ є також висотою, тому $CC_1=AC\\cos x$ і $AB=2AC\\sin x$. Кут $A=90^\\circ-x$.\n\nЗа формулою довжини внутрішньої бісектриси з вершини $A$:\n$AA_1=\\frac{2\\cdot AC\\cdot AB\\cdot \\cos(A/2)}{AC+AB}$. Підставляючи $AB=2AC\\sin x$ та $A/2=45^\\circ-\\frac{x}{2}$, отримуємо\n$AA_1=\\frac{4AC\\sin x\\cos(45^\\circ-\\frac{x}{2})}{1+2\\sin x}$.\n\nУмова $AA_1=2CC_1$ дає після скорочення $AC$:\n$2\\sin x\\cos(45^\\circ-\\frac{x}{2})=\\cos x(1+2\\sin x)$.\n\nОбидві сторони додатні, тому піднесення до квадрату не змінює рівняння: $2\\sin^2 x(1+\\sin x)=(1-\\sin^2 x)(1+2\\sin x)^2$. Нехай $y=\\sin x$, $0<y<1$. Тоді після скорочення на $1+y$ маємо\n$2y^2=(1-y)(1+4y+4y^2)$,\nтобто\n$4y^3+2y^2-3y-1=0=(y+1)(4y^2-2y-1)$.\n\nЗвідси додатний корінь\n$y=\\frac{1+\\sqrt5}{4}$. Оскільки $\\frac{1+\\sqrt5}{4}=\\sin54^\\circ$ і $0<x<90^\\circ$, маємо $x=54^\\circ$. Тому\n$\\angle ACB=2x=108^\\circ$.",
+      "answer": "108^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer gives the same numerical angle measure, 108 degrees, as the reference answer \\angle ACB=108^\\circ."
+      }
+    }
+  ]
+}

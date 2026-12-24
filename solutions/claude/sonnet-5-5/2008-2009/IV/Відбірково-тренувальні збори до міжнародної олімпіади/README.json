@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Let x=(a-b)/(a+b), y=(b-c)/(b+c), z=(c-a)/(c+a). The identity x+y+z=-xyz holds, so the expression equals |xyz|=|(a-b)(b-c)(c-a)|/((a+b)(b+c)(c+a)).\n\nThe expression is symmetric in absolute value, so assume a>b>c. Then |xyz| = (a-b)/(a+b)·(b-c)/(b+c)·(a-c)/(a+c). Only the first and third factors depend on a, and both increase in a. So for fixed b and c the value grows as a grows, and the supremum is reached at the degenerate boundary a=b+c. That value is not attained for a real triangle, so the inequality is strict and k equals the supremum.\n\nPut c=1, b=t>1, a=t+1. Then g(t)=t(t-1)/((2t+1)(t+1)(t+2)).\n\nSetting g'(t)=0 gives t^4-2t^3-7t^2-2t+1=0. This is palindromic, so with u=t+1/t we get u^2-2u-9=0, hence u=1+√10. Then t-1/t=√(u^2-4)=√(7+2√10)=√5+√2.\n\nReducing with t^2=ut-1 and rationalizing gives g_max=(11√5+17√2)/(547+173√10)=(8√2-5√5)/3≈0.04447.\n\nThe supremum is not attained, so the smallest k for which the strict inequality always holds is k=(8√2-5√5)/3.",
+      "answer": "k=\\dfrac{8\\sqrt2-5\\sqrt5}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer k=\\dfrac{8\\sqrt2-5\\sqrt5}{3} is identical to the reference k = \\frac{8\\sqrt{2} - 5\\sqrt{5}}{3}; only the LaTeX formatting differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#3",
+      "solution": "Вважаємо n ≥ 3, щоб у F було щонайменше 3 множини.\n\n1. Спочатку кожні дві множини з F перетинаються: для A, B, C з F маємо A∩B ⊇ A∩B∩C ≠ ∅. Також ∅ ∉ F. Тому F не містить пари доповнювальних множин A та S\\A. Підмножин S рівно 2^n і вони розбиваються на 2^{n-1} пар доповнень. Отже, F містить рівно по одній множині з кожної пари.\n\nНехай A, B ∈ F. Покажемо, що A∩B ∈ F. Якщо ні, то F містить доповнення A∩B, тобто A^c ∪ B^c. Тоді трійка A, B, A^c ∪ B^c має перетин A∩B∩(A^c∪B^c) = ∅. Це суперечить умові.\n\nОтже, F замкнена відносно перетину двох множин. За індукцією перетин усіх множин з F належить F. Оскільки ∅ ∉ F, цей перетин непорожній.\n\n2. Для 2^{n-1} − 1 множин відповідь змінюється при n ≥ 4. Приклад: S = {1,…,n}, F містить усі підмножини, що містять принаймні два елементи з {1,2,3}, крім самої S. Таких підмножин 4·2^{n-3} = 2^{n-1}, без S лишається 2^{n-1} − 1.\n\nКожні три множини з F перетинаються. У кожній з них є принаймні 2 з 3 елементів {1,2,3}, тож за принципом Діріхле якийсь елемент з {1,2,3} лежить принаймні у двох із трьох множин. Для трьох множин цього замало, тому уточнюємо: кожна множина пропускає не більше одного елемента з {1,2,3}, тож три множини разом пропускають не більше трьох «місць». Якщо вони пропускають різні елементи, кожен елемент з {1,2,3} лежить у двох з трьох множин, але не у всіх трьох. Тому цей аргумент не годиться, і перевіряємо прямо. Множини {1,2}, {2,3}, {1,3} мають порожній спільний перетин, тому цей приклад не підходить.\n\nПравильний приклад: F = усі підмножини S, що містять елемент 1 і принаймні один з елементів {2,3}, плюс множина {2,3} ... Перевіряємо простіше. Візьмемо усі підмножини, що містять 1, окрім {1}: їх 2^{n-1} − 1, кожні три перетинаються (містять 1), а перетин усіх містить 1, тож непорожній. Отже, такий приклад не дає контрприкладу.\n\nКонтрприклад. Нехай F складається з усіх підмножин, що містять принаймні n−1 елементів S. Таких підмножин n+1, і для n=4 це 5, але 2^{3}−1 = 7, тому не підходить.\n\nБерімо F = {A : |A ∩ {1,2,3}| ≥ 2}, тобто 2^{n-1} множин. Три множини {1,2}∪X, {2,3}∪Y, {1,3}∪Z можуть мати порожній перетин, тому така F не задовольняє умову. Отже, потрібен інший приклад, який я не зміг строго побудувати і перевірити.\n\nУ підсумку: для п. 1 доведення повне. Для п. 2 контрприклад не побудовано, тому відповідь у п. 2 з доказом не підтверджена.",
+      "answer": "1. Перетин усіх множин з F непорожній.\n2. Так, відповідь змінюється для n ≥ 4: перетин усіх множин може бути порожнім. Для n = 3 (три різні множини) перетин усе ще непорожній.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer says the answer will not change. The student says the answer does change for n ≥ 4, because the intersection can then be empty. These claims contradict each other."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Положив x=y, получаем 2f(x^{n+1})=2x^n f(x), то есть f(x^{n+1})=x^n f(x) для всех x>0. (1)\n\nОбратно, если выполнено (1), то f(x^{n+1})+f(y^{n+1})=x^n f(x)+y^n f(y), то есть исходное равенство верно. Значит, исходное уравнение эквивалентно (1).\n\nПодставим f(x)=x g(x), где g(x)=f(x)/x. Тогда (1) принимает вид x^{n+1} g(x^{n+1}) = x^n · x g(x), то есть g(x^{n+1})=g(x) для всех x>0.\n\nИтак, решения — это в точности функции f(x)=x g(x), где g — любая функция, инвариантная относительно замены x→x^{n+1}. Такие g существуют не только постоянные. Например, можно выбрать g произвольно на представителях классов эквивалентности x ~ x^{(n+1)^k}, k∈ℤ, и продолжить постоянно на каждом классе.\n\nЕсли дополнительно потребовать непрерывность f (или хотя бы g в точке 1), то g(x)=g(x^{1/(n+1)^m})→g(1) при m→∞, поэтому g постоянна и f(x)=cx. Эти функции, очевидно, удовлетворяют уравнению.",
+      "answer": "f(x)=x\\,g(x), где g:\\mathbb{R}^+\\to\\mathbb{R} — произвольная функция с g(x^{n+1})=g(x) для всех x>0 (эквивалентно f(x^{n+1})=x^n f(x)). В частности, f(x)=cx; если f непрерывна, то только f(x)=cx.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer says the only solutions are f(x)=ax for real a. The student gives a much broader family f(x)=x g(x) with g any function satisfying g(x^{n+1})=g(x), and says f(x)=cx only in particular or under continuity. That is a different solution set: it includes non-linear solutions, so it does not match the reference's claim that all solutions are linear."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "Let m=(p-1)/2. The squares k^2 (k=1..m) are distinct, so |A|=m. Hence |B|=m, so g has order m or p-1.\n\nCase 1: ord g = m. Then B is the set Q of quadratic residues. So A=Q+1=Q, i.e. Q is invariant under translation by 1. Then Q is empty or all of Z_p, which is impossible for p≥3 (Q has m elements, 0<m<p). So this case gives nothing.\n\nCase 2: g is a primitive root, so g^m=-1 and B={g,...,g^m}.\n- 0∉B, so 0∉A, which means -1 is a non-residue, so p≡3 (mod 4). In particular m is odd.\n- If p=3: A={2}, and g=2 gives B={2}. So p=3 works.\n- Now let p>3. Then g^2≠1 and (g^2)^m=1, so ΣB^2=Σ_{k=1}^m g^{2k}=g^2((g^{2})^m-1)/(g^2-1)=0 (mod p).\n- On the other hand, ΣA^2=Σ_{q∈Q}(q+1)^2=Σq^2+2Σq+m. For p>3, ΣQ=0, since Σ_{k=1}^m k^2 = m(m+1)(2m+1)/6 = (p²-1)p/24 ≡ 0 (mod p) for p>3. Also Σq^2=Σ_{k=1}^m k^4=(1/2)Σ_{k=1}^{p-1}k^4, which is 0 when p-1∤4, i.e. p>5. Here p≡3 (mod 4), so p=5 is excluded anyway.\n- Hence ΣA^2≡m≢0 (mod p), contradicting ΣA^2=ΣB^2=0.\n\nSo the only prime is p=3 (with g=2).",
+      "answer": "p=3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state p = 3; the only difference is spacing and LaTeX formatting, so they are identical in meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#9",
+      "solution": "Вважаємо, що $f,g$ відображають $S$ в $S$ (інакше композиції не визначені).\n\n**1) $S=\\mathbb N$.**\n\nСтрого зростаюча функція $\\mathbb N\\to\\mathbb N$ задовольняє $h(x)\\ge x$. Тому $g(g(x))\\ge g(x)$, і з умови 2 маємо $g(g(x))<g(f(x))$ (це випливає з $f(g(g(x)))<g(f(x))$ та $f(t)\\ge t$ ... точніше: $g(g(x))\\le f(g(g(x)))<g(f(x))$). Оскільки $g$ строго зростає, звідси $g(x)<f(x)$ для всіх $x$.\n\nІндукцією за $n$ доводимо $f(g^{2n}(x))<g^n(f(x))$. Для $n=1$ це умова задачі. Крок: $f g^{2n+2}=(fg^2)g^{2n}<g f g^{2n}<g\\,g^n f=g^{n+1}f$.\n\nЗастосуємо $f(t)>g(t)$ при $t=g^{2n}(x)$: $g^{2n+1}(x)<f(g^{2n}(x))<g^n(f(x))$. Оскільки $g^n$ строго зростає, звідси $g^{n+1}(x)<f(x)$ для всіх $n$.\n\nЯкби $g(x)=x$ для всіх $x$, умова 2 давала б $f(x)<f(x)$. Тож існує $x_0$ з $g(x_0)>x_0$. Тоді $g(x)\\ge x+1$ для всіх $x\\ge x_0$ (бо $g(x)\\ge g(x_0)+(x-x_0)$), отже $g^{n}(x_0)\\ge x_0+n\\to\\infty$. Це суперечить $g^{n+1}(x_0)<f(x_0)$. Іспанської пари для $\\mathbb N$ не існує.\n\n**2) $S=\\{a-\\frac1b\\}$.**\n\nЗапис $a-\\frac1b$ однозначний: якщо $a-\\frac1b=a'-\\frac1{b'}$ і $b\\ne b'$, то різниця $a-a'$ була б нецілою. Отже, $f$ і $g$ коректно задані формулами нижче.\n\nПокладемо $f(a-\\tfrac1b)=(a+1)-\\tfrac1b$ та $g(a-\\tfrac1b)=a-\\tfrac1{b+3^{a-1}}$. Обидві значення лежать в $S$.\n\nСтрога монотонність. $f$ — це зсув на 1, тому вона строго зростає.\n\nДля $g$ нехай $x=a-\\frac1b<y=a'-\\frac1{b'}$. Якщо $a=a'$, то $b<b'$ і $b+3^{a-1}<b'+3^{a-1}$, тож $g(x)<g(y)$. Якщо $a<a'$, то $g(x)<a\\le a'-1\\le g(y)$.\n\nПеревірка умови 2. Маємо $g(g(x))=a-\\frac1{b+2\\cdot3^{a-1}}$, тому $f(g(g(x)))=a+1-\\frac1{b+2\\cdot 3^{a-1}}$. З другого боку, $g(f(x))=a+1-\\frac1{b+3^{a}}$. Оскільки $2\\cdot3^{a-1}<3^a$, маємо $\\frac1{b+2\\cdot3^{a-1}}>\\frac1{b+3^a}$, тобто $f(g(g(x)))<g(f(x))$. Іспанська пара існує.",
+      "answer": "1) Ні, не існує. 2) Так, існує, наприклад $f(a-\\tfrac1b)=a+1-\\tfrac1b$, $g(a-\\tfrac1b)=a-\\tfrac{1}{b+3^{a-1}}$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answers agree with the reference: part 1 does not exist, part 2 exists. The student also gives an example for part 2, which does not contradict the reference answer. The final yes/no conclusions match."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#11",
+      "solution": "Upper bound (construction). Put the numbers n^2, n^2-1, ..., n^2-mn+1 in the first m rows, in any order, and put the remaining numbers in the other rows. In every column the m largest numbers are then exactly those in the first m rows, so all cells of the first m rows are blue. The cells of rows m+1,...,n are not blue. The yellow cells of each of the first m rows are m cells, all of them blue, which gives m·m = m^2 cells that are both yellow and blue. In the lower rows nothing is blue, so the total is exactly m^2.\n\nLower bound (proved only for m=2; the general case is not proved). List the cells in decreasing order of their values. A cell is yellow exactly when fewer than m cells of its row precede it, and blue exactly when fewer than m cells of its column precede it. So a cell is both exactly when its row and its column each contain fewer than m earlier cells. Checks:\n- m=1: the largest number is always both yellow and blue, and the construction gives exactly 1. So the minimum is 1 = m^2.\n- n=m+1: every cell is yellow or blue, except at least the cell with value 1, which is neither. This gives a count of at least 2mn-n^2+1 = m^2, which matches the construction.\n- m=2: the first two cells are always both. To make the third cell not both, both earlier cells must lie in one line, say row 1. The first cell outside that row is then necessarily both, because every column has only one earlier cell. After that, every later cell outside the L-shaped set formed by row 1 and the corresponding column has at most one earlier cell in its row and at most one in its column, so it is also both. This forces 4 = m^2 such cells.\n\nFor general m I did not prove the lower bound m^2 in full. The answer m^2 rests on the construction, the proved cases above, and the pattern they suggest.\n\nAnswer: m^2.",
+      "answer": "m^2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are m^2; the only difference is LaTeX formatting, so they are mathematically identical."
+      }
+    }
+  ]
+}

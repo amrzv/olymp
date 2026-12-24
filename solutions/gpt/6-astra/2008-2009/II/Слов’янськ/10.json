@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#3",
+      "solution": "Використовуючи обидва рівняння, отримуємо\n\\[\n(x-1)^2+(y-1)^2+(z-1)^2=(x^2+y^2+z^2)-2(x+y+z)+3=3-6+3=0.\n\\]\nКожен квадрат невід’ємний, тому всі вони дорівнюють нулю. Отже, \\(x=y=z=1\\). Ця трійка задовольняє обидва рівняння.",
+      "answer": "\\((x,y,z)=(1,1,1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x = 1, y = 1, and z = 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#4",
+      "solution": "Оскільки \\(D=p^2-4q\\), маємо \\(P(t)=\\left(t+\\frac p2\\right)^2-\\frac D4\\). Тому\n\\[\nP(x)+P(x+\\sqrt D)=\\left(x+\\frac p2\\right)^2+\\left(x+\\frac p2+\\sqrt D\\right)^2-\\frac D2\n=2\\left(x+\\frac{p+\\sqrt D}{2}\\right)^2.\n\\]\nОтже, рівняння має єдиний корінь \\(x=-\\frac{p+\\sqrt D}{2}\\), який є подвійним.",
+      "answer": "Рівно один дійсний корінь (подвійний).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference specifies the unique root x = -(p + √(p² - 4q))/2. The student omits this value and additionally asserts that the root is double, which is not implied by the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#5",
+      "solution": "Нехай $c_1<c_2<\\cdots<c_5$ — числа третього стовпчика, впорядковані за зростанням. У кожному з рядків, що містять $c_1,\\ldots,c_k$, перші три числа не перевищують $c_k$. Отже, у таблиці є щонайменше $3k$ різних чисел, не більших за $c_k$, тому $c_k\\ge 3k$.\nТаким чином, сума чисел третього стовпчика задовольняє\n\\[\nS\\ge 3+6+9+12+15=45.\n\\]\nЦя межа досягається, наприклад, у таблиці\n\\[\n\\begin{array}{ccccc}\n1&2&3&16&17\\\\\n4&5&6&18&19\\\\\n7&8&9&20&21\\\\\n10&11&12&22&23\\\\\n13&14&15&24&25\n\\end{array}\n\\]\nУсі числа від $1$ до $25$ використані рівно один раз, кожний рядок зростає, а сума третього стовпчика дорівнює $45$.",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 45."
+      }
+    }
+  ]
+}

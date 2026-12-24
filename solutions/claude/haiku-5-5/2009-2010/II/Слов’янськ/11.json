@@ -1,0 +1,35 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "Domain: x\\neq 0. Factor x^2-x-12=(x-4)(x+3). Since \\left|\\frac{x-5}{x}\\right|\\ge 0, the product is \\le 0 in two cases. (1) If \\left|\\frac{x-5}{x}\\right|=0, i.e. x=5, the left side is 0\\le 0, so x=5 works. (2) If \\left|\\frac{x-5}{x}\\right|>0, i.e. x\\neq 0,5, we need (x-4)(x+3)\\le 0, which gives -3\\le x\\le 4. Removing x=0 gives [-3,0)\\cup(0,4]. Combining the cases gives [-3,0)\\cup(0,4]\\cup\\{5\\}. Endpoints x=-3 and x=4 satisfy the inequality because the quadratic vanishes there.",
+      "answer": "x\\in[-3,0)\\cup(0,4]\\cup\\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same solution set: x in [-3,0) union (0,4] union {5}. The only differences are the separator in intervals (semicolon vs comma), which is a notation difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Rewrite the equation as x^4+1=2x^2\\sin y. By AM-GM, x^4+1\\ge 2x^2. Since \\sin y\\le 1 and x^2\\ge 0, we have 2x^2\\sin y\\le 2x^2. Hence x^4+1\\ge 2x^2\\ge 2x^2\\sin y, and equality in the original equation forces both x^4+1=2x^2 and 2x^2\\sin y=2x^2. The first gives (x^2-1)^2=0, so x=\\pm1. The second gives x^2(1-\\sin y)=0; since x^2=1\\neq0, \\sin y=1, so y=\\frac{\\pi}{2}+2\\pi k. Check: for x=\\pm1 the left side is 2 and the right side is 2\\cdot1\\cdot1=2, so all these pairs are solutions.",
+      "answer": "x=1, y=\\frac{\\pi}{2}+2\\pi k; x=-1, y=\\frac{\\pi}{2}+2\\pi k, where k\\in\\mathbb{Z}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same solution set: x = ±1 with y = π/2 + 2πk for any integer k. The student's answer lists x=1 and x=-1 in the other order, which is only a difference in ordering and does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Substitute t = 2x+1, so x = (t-1)/2. Then 4x^2 = (t-1)^2 and 14x = 7(t-1), giving f(t) = (t-1)^2 + 7(t-1) = t^2 + 5t - 6 for all real t. The equation f(x)=0 becomes x^2 + 5x - 6 = 0, i.e. (x-1)(x+6)=0, with real roots x=1 and x=-6. Their sum is 1 + (-6) = -5. By Vieta's formulas, the sum of the roots is -5 directly.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer -5 and the student's answer -5 are the same number, so they are mathematically equivalent."
+      }
+    }
+  ]
+}

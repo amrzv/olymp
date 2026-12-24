@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6-astra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Нехай \\(d,b\\) — загальні кількості цифр і букв, а \\(r\\le10\\), \\(s\\le33\\) — кількості різних цифр і букв відповідно. За умовою підпослідовності цифр і букв є неспадними.\n\nУ підпослідовності букв є \\(b-s\\) пар сусідніх однакових букв. Між буквами кожної такої пари в початковому рядку стоять лише цифри, причому щонайменше дві. Ці цифри не можуть бути однаковими, тому відповідний проміжок містить строге зростання в підпослідовності цифр. Проміжки не перетинаються, а строгих зростань серед цифр може бути щонайбільше \\(9\\). Отже,\n\\[\nb-s\\le9,\\qquad b\\le42.\n\\]\nАналогічно, підпослідовність цифр має \\(d-r\\) пар сусідніх однакових цифр. Між цифрами кожної пари стоять щонайменше дві букви; ці проміжки також не перетинаються. Тому\n\\[\n2(d-r)\\le b,\n\\qquad d+b\\le r+\\frac32b\\le10+\\frac32\\cdot42=73.\n\\]\nПобудуємо рядок цієї довжини. Позначимо українські букви в алфавітному порядку через \\(\\ell_1,\\ldots,\\ell_{33}\\). Починаємо з цифри \\(0\\), а потім для \\(i=1,2,\\ldots,9\\) послідовно дописуємо чотири символи\n\\[\n\\ell_i,\\quad\\ell_{i+1},\\quad i-1,\\quad i.\n\\]\nПісля цього дописуємо дванадцять трійок\n\\[\n(\\ell_{10},\\ell_{11},9),\\ (\\ell_{12},\\ell_{13},9),\\ \\ldots,\\ (\\ell_{32},\\ell_{33},9).\n\\]\nУ побудованому рядку цифри й букви окремо йдуть у неспадному порядку, а послідовні появи кожного повторюваного символу розділені рівно двома іншими символами. Отже, всі умови виконано. Довжина рядка дорівнює\n\\[\n1+9\\cdot4+12\\cdot3=73.\n\\]",
+      "answer": "73",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 73."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "For arbitrary \\(x,y,z>0\\), evaluate \\(f(x+f(y+f(z)))\\) in two ways using the given equation:\n\\[\n\\begin{aligned}\nf(x+f(y+f(z)))\n&=f(x+y+f(z))+f(y+f(z))\\\\\n&=f(x+y+z)+f(y+z)+2f(z),\n\\end{aligned}\n\\]\nwhile\n\\[\n\\begin{aligned}\nf(x+f(y+f(z)))\n&=f(x+f(y+z)+f(z))\\\\\n&=f(x+y+2z)+f(y+z)+f(z).\n\\end{aligned}\n\\]\nSubtracting gives \\(f(x+y+2z)=f(x+y+z)+f(z)\\). Since \\(x+y\\) can be any positive number, this means\n\\[\nf(t+z)=f(t)+f(z)\\qquad(t>z>0). \\tag{1}\n\\]\nNow take arbitrary \\(a,b>0\\) and choose \\(t>a+b\\). By (1),\n\\[\nf(t)+f(a+b)=f(t+a+b)=f(t+a)+f(b)=f(t)+f(a)+f(b).\n\\]\nThus \\(f(a+b)=f(a)+f(b)\\) for all positive \\(a,b\\). Positivity then implies strict increase: if \\(b>a>0\\),\n\\[\nf(b)-f(a)=f(b-a)>0.\n\\]\nIn particular, \\(f\\) is injective. Using additivity in the original equation yields\n\\[\nf(f(y))=2f(y)=f(2y).\n\\]\nInjectivity therefore gives \\(f(y)=2y\\) for every \\(y>0\\).\n\nConversely, for \\(f(x)=2x\\), both sides of the given equation equal \\(2x+4y\\), so this function satisfies all requirements.",
+      "answer": "\\(f(x)=2x\\quad\\text{for all }x>0\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student asserts the formula only for x>0, while the reference states it without that restriction. The domain conditions therefore do not agree."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#8",
+      "solution": "Taking \\(n=1\\), we obtain \\(f(m+1)\\ge f(m)\\), so \\(f\\) is nondecreasing.\n\nSuppose that \\(f(r)\\ge r+2\\) for some \\(r\\). Then \\(f(f(r))\\ge f(r)\\), and repeated application of the given inequality yields\n\\[\nf(kr)\\ge k(f(r)-1)+1\\ge k(r+1)+1\\qquad(k\\ge1).\n\\]\nIn particular, \\(f(r^2)\\ge r^2+r+1\\). Consequently, by monotonicity,\n\\[\nf(r^2+r)\\ge f(r)+f(f(r^2))-1\n\\ge f(r)+f(r^2+r)-1.\n\\]\nThis implies \\(f(r)\\le1\\), a contradiction. Thus \\(f(r)\\le r+1\\) for every \\(r\\), and hence\n\\[\n1\\le f(2008)\\le2009.\n\\]\n\nTo realize every value in this range, fix \\(a\\in\\{0,1,\\ldots,2008\\}\\) and define\n\\[\nf_a(n)=1+a\\left\\lfloor\\frac{n}{2008}\\right\\rfloor.\n\\]\nThe floor inequality gives\n\\[\nf_a(m+n)\\ge f_a(m)+f_a(n)-1.\n\\]\nMoreover, writing \\(q=\\lfloor n/2008\\rfloor\\), we have\n\\[\n\\left\\lfloor\\frac{f_a(n)}{2008}\\right\\rfloor\n=\\left\\lfloor\\frac{1+aq}{2008}\\right\\rfloor\\le q,\n\\]\nsince \\(a\\le2008\\). Therefore \\(f_a(f_a(n))\\le f_a(n)\\), so\n\\[\nf_a(m+n)\\ge f_a(m)+f_a(f_a(n))-1.\n\\]\nThus each \\(f_a\\) satisfies the condition, and \\(f_a(2008)=a+1\\), giving all the stated values.",
+      "answer": "\\(\\{1,2,\\ldots,2009\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the integers from 1 through 2009, inclusive."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Answer: 73.\n\nUpper bound. Split the string into maximal blocks of consecutive digits and of consecutive letters; these blocks alternate. Let s and t be the numbers of digit blocks and letter blocks, so |s - t| \\le 1. (If only one kind of symbol occurs, all symbols are distinct and the length is at most 33.) Let a and b be the numbers of digits and letters.\n\nThe digits form a non-decreasing sequence, so equal digits are consecutive in the digit subsequence. Let p be the number of pairs of neighbouring equal digits in that subsequence; then a \\le 10 + p. Between the two digits of such a pair there are only letters, and since equal symbols may be neither adjacent nor one apart, there are at least 2 of them: a whole letter block of length \\ge 2 lying between two neighbouring digit blocks. Different pairs give different letter blocks. Hence p \\le s - 1 and b \\ge t + p.\n\nSymmetrically, if q is the number of pairs of neighbouring equal letters in the letter subsequence, then b \\le 33 + q, q \\le t - 1 and a \\ge s + q.\n\nNow 10 + p \\ge a \\ge s + q \\ge (p + 1) + q, so q \\le 9. Also 33 + q \\ge b \\ge t + p \\ge (s - 1) + p \\ge 2p, so p \\le (33 + 9)/2 = 21. Therefore a + b \\le (10 + p) + (33 + q) \\le 43 + 21 + 9 = 73.\n\nExample with 73 symbols (Ukrainian alphabet А Б В Г Ґ Д Е Є Ж З И І Ї Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ь Ю Я):\n\n0АБ0 1БВ1 2ВГ2 3ГҐ3 4ҐД4 5ДЕ5 6ЕЄ6 7ЄЖ7 8ЖЗ8 9ЗИ9 ІЇ9 ЙК9 ЛМ9 НО9 ПР9 СТ9 УФ9 ХЦ9 ЧШ9 ЩЬ9 ЮЯ9\n\n(spaces are only for readability). It has 10 groups of 4 and 11 groups of 3, i.e. 40 + 33 = 73 symbols: 31 digits and 42 letters. The digits 0,0,1,1,...,9,9,9,...,9 are non-decreasing, the letters А,Б,Б,В,В,...,З,З,И,І,Ї,...,Я are in non-decreasing alphabetical order, and any two equal symbols are exactly 3 positions apart (e.g. 0АБ0, Б in АБ01Б, 9ІЇ9). So all conditions hold.\n\nHence the maximum is 73.",
+      "answer": "73",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 73."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "1) We show f(y)>y for all y. If f(y)=y, the equation gives f(x+y)=f(x+y)+f(y), impossible since f(y)>0. If f(y)<y, put x=y-f(y)>0: then f(y)=f(2y-f(y))+f(y)>f(y), a contradiction. Hence g(x):=f(x)-x>0 for all x>0.\n\n2) Put t=x+y, which can be any t>y. The equation becomes f(t+g(y))=f(t)+f(y), i.e. g(t+g(y))+t+g(y)=g(t)+t+g(y)+y, so\n(*) g(t+g(y))=g(t)+y for all t>y>0.\n\n3) g is injective: if g(y_1)=g(y_2), take t>\\max(y_1,y_2); by (*), g(t)+y_1=g(t+g(y_1))=g(t+g(y_2))=g(t)+y_2, so y_1=y_2.\n\n4) g is additive: for u,v>0 and t>u+v, applying (*) three times (valid since t+g(u)>v, t>u, t>u+v),\ng(t+g(u)+g(v))=g(t+g(u))+v=g(t)+u+v=g(t+g(u+v)).\nBy injectivity, g(u)+g(v)=g(u+v).\n\n5) Since g is additive and positive, it is strictly increasing: g(x+h)=g(x)+g(h)>g(x). Additivity gives g(q)=q\\,g(1) for positive rational q, and squeezing a real x between rationals gives g(x)=cx with c=g(1)>0. Substituting into (*): c(t+cy)=ct+y, so c^2=1 and c=1. Thus g(x)=x and f(x)=2x.\n\nCheck: f(x+f(y))=2(x+2y)=2x+4y and f(x+y)+f(y)=2(x+y)+2y=2x+4y. So the only solution is f(x)=2x.",
+      "answer": "f(x)=2x \\text{ for all } x\\in\\mathbb{R}^+",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same function f(x)=2x; the student's domain specification (positive reals) is just an explicit statement of the domain and does not change the result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#8",
+      "solution": "**Upper bound.** (1) $f$ is non-decreasing: for $m>n$, $f(m)=f(n+(m-n))\\ge f(n)+f(f(m-n))-1\\ge f(n)$.\n\n(2) If $f\\equiv 1$, then $f(2008)=1$. Otherwise let $a$ be the least number with $f(a)>1$; by monotonicity $f(b)>1$ for all $b\\ge a$, so $f(x)\\le 1$ implies $x<a$.\n\n(3) Suppose $f(n)>n$ for some $n$. Then $f(f(n))=f((f(n)-n)+n)\\ge f(f(n)-n)+f(f(n))-1$, so $f(f(n)-n)\\le 1$, hence $f(n)-n<a$. Thus $f(n)-n\\le a-1$ for all $n$, so $f(n)-n$ attains a maximum value $c$. If $c\\le 0$, then $f(n)\\le n$ for all $n$. If $c\\ge 1$, take $n$ with $f(n)=n+c$. Using monotonicity,\n$$2n+c\\ge f(2n)\\ge f(n)+f(f(n))-1=f(n)+f(n+c)-1\\ge 2f(n)-1=2n+2c-1,$$\nso $c\\le 1$. Hence $f(n)\\le n+1$ for all $n$, and in particular $f(2008)\\le 2009$.\n\n**Examples.** For $j=1,\\dots,2008$ let $f_j(n)=\\max\\{1,\\,n-k\\}$ with $k=2008-j\\ge 0$; then $f_j(2008)=j$. This function is non-decreasing and $f_j(n)\\le n$, so $f_j(f_j(n))\\le f_j(n)$, and it suffices to check $f_j(m+n)\\ge f_j(m)+f_j(n)-1$. If $f_j(m)=1$ or $f_j(n)=1$, this follows from monotonicity. Otherwise $f_j(m)+f_j(n)-1=m+n-2k-1\\le m+n-k=f_j(m+n)$.\n\nFor the value $2009$ let $f(n)=n+1$ if $2008\\mid n$ and $f(n)=n$ otherwise. Then $f(f(n))=f(n)$ (since $n+1$ is not divisible by 2008 when $n$ is), so we need $f(m+n)\\ge f(m)+f(n)-1$. If $2008$ divides both $m$ and $n$, both sides equal $m+n+1$. Otherwise the right side is at most $m+n\\le f(m+n)$. Here $f(2008)=2009$.\n\nTherefore the possible values of $f(2008)$ are exactly $1,2,\\ldots,2009$.",
+      "answer": "$f(2008)\\in\\{1,2,3,\\ldots,2009\\}$ (усі натуральні числа від 1 до 2009)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set of possible values: all natural numbers from 1 to 2009."
+      }
+    }
+  ]
+}

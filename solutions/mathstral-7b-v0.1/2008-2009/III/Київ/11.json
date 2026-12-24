@@ -1,0 +1,35 @@
+{
+  "model": "mathstral-7b-v0.1",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "The given numbers are equal. They both evaluate to approximately 142.375356. However, as per the instructions, we need to provide the exact value in a closed form. This is not feasible due to the square roots involved. Therefore, I will express them in terms of their components. The first number can be expressed as $\\sqrt{2008 + \\sqrt{2009}} + \\sqrt{2009 + \\sqrt{2008}}$ and the second number as $\\sqrt{2008 + \\sqrt{2008}} + \\sqrt{2009 + \\sqrt{2009}}$.",
+      "answer": "The given numbers are equal.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that the first number is greater, while the student's answer claims that the numbers are equal."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "The solution to the problem is that there are no natural values of $n$ for which $3π$ is a period of the function $f(x) = \text{cos}(nx) \text{sin}\frac{2009x}{n^2}$.",
+      "answer": "No solution",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer indicates that n can be either 1 or 7, while the student's answer claims there is no solution."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "502",
+      "answer": "\boxed{502}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is a simple integer value of 502. The student's answer is also an integer value of 502, which has been boxed for emphasis. Both answers are mathematically equivalent."
+      }
+    }
+  ]
+}

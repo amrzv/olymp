@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.2",
+      "solution": "Let S(m) denote the digit sum of m. We need S(n) > S(m) for every other m in [n-100, n+100].\n\nNecessary conditions:\n- If the units digit of n is not 9, then S(n+1) = S(n)+1, which is a contradiction. So the units digit is 9.\n- If the tens digit of n is not 9, then S(n+10) = S(n)+1, which is a contradiction. So the tens digit is 9.\n- If the hundreds digit of n is not 9, then adding 100 raises that digit by 1 with no carry, so S(n+100) = S(n)+1, which is a contradiction. Here n > 100 guarantees a hundreds digit exists, so it must be 9.\n\nHence n ends in 999, so n ≥ 999.\n\nCheck n = 999, where S(n) = 27:\n- For m = n-d with 1 ≤ d ≤ 100, we have m = 999-d, which lies between 899 and 998. Its digit sum is at most 26 (for example S(998) = 26 and S(899) = 26), so it is less than 27.\n- For m = n+d with 1 ≤ d ≤ 100, we have m = 1000 + (d-1) with 0 ≤ d-1 ≤ 99. Then S(m) = 1 + S(d-1) ≤ 1 + 18 = 19, which is less than 27.\n\nSo 999 works, and it is the smallest such n.",
+      "answer": "999",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 999, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.3",
+      "solution": "Нехай прямокутник ABCD має AB=2010, BC=10. Підходять такі чотири розрізи.\n\n1) Розріз по діагоналі дає два рівні прямокутні трикутники з катетами 2010 і 10. Прикладемо їх по катету 10: вийде рівнобедрений трикутник з основою 20 і висотою 2010. Це перший трикутник.\n\n2) Ті самі два трикутники прикладемо по катету 2010: вийде рівнобедрений трикутник з основою 4020 і висотою 10. Це другий трикутник.\n\n3) Нехай A=(0,0), B=(2010,0), C=(2010,10), D=(0,10). Розріжемо по відрізку AE, де E=(1005,10) — середина CD. Частини: прямокутний трикутник ADE з катетами 10 і 1005 та трапеція ABCE. Нехай Q=(2010,20). Точки A, E, Q лежать на одній прямій, бо E — середина AQ. Трикутник ECQ прямокутний з катетами EC=1005 і CQ=10, тобто він рівний трикутнику ADE (поворот на 180°). Тому трапеція разом з ADE, переміщеним у ECQ, дає прямокутний трикутник ABQ з катетами 2010 і 20. Це третій трикутник.\n\n4) Розріжемо по відрізку AM, де M=(2010,5) — середина BC. Частини: прямокутний трикутник ABM з катетами 2010 і 5 та чотирикутник AMCD. Нехай Q=(4020,10). Точки A, M, Q лежать на одній прямій, бо M — середина AQ. Трикутник MCQ прямокутний з катетами MC=5 і CQ=2010, тому він рівний ABM. Додавши його до AMCD, отримуємо прямокутний трикутник ADQ з катетами 10 і 4020. Це четвертий трикутник.\n\nУсі чотири трикутники попарно різні: їхні сторони різні, два з них рівнобедрені непрямокутні, а два прямокутні з різними катетами. Кожен утворено з двох частин одного прямолінійного розрізу без накладань.",
+      "answer": "Так, могли. Наприклад, можна отримати чотири попарно різні трикутники: рівнобедрені з основами 20 і 4020 та висотами 2010 і 10 відповідно, а також прямокутні з катетами 2010 і 20 та катетами 4020 і 10.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say \"Yes, they could\". The reference only points to a figure for examples. The student gives concrete examples whose areas are all equal (20100), which is consistent with a valid construction. The problem statement is not given, so I could not verify the examples, and the match rests on the final answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.4",
+      "solution": "Upper bound: each figure covers 5 cells and the board has 64 cells. Since 5·13 = 65 > 64, at most ⌊64/5⌋ = 12 figures fit.\n\nConstruction of 12 figures. Use (row, column) coordinates from 1 to 8.\n\nFirst, two figures tile a 2×5 rectangle. Take rows r, r+1 and columns c..c+4. The first figure is (r,c),(r,c+1),(r,c+2),(r,c+3) plus (r+1,c). The second is (r+1,c+1),…,(r+1,c+4) plus (r,c+4). Rotating this gives a 5×2 rectangle.\n\nTake four disjoint rectangles, each tiled by 2 figures (8 figures in total):\n- A: rows 1–2, columns 1–5.\n- B: rows 1–5, columns 7–8.\n- C: rows 7–8, columns 4–8.\n- D: rows 4–8, columns 1–2.\n\nAdd four more figures:\n- P1: (1,6),(2,6),(3,6),(4,6) plus (4,5).\n- P2: (3,1),(3,2),(3,3),(3,4) plus (4,4).\n- P3: (5,3),(6,3),(7,3),(8,3) plus (5,4).\n- P4: (6,5),(6,6),(6,7),(6,8) plus (5,5).\n\nIn each of these four figures the extra cell is adjacent to an end cell of the line of four, perpendicular to it, so each has the required shape.\n\nA direct check shows that P1–P4 are disjoint from each other and from A–D. The only uncovered cells are (3,5),(4,3),(5,6),(6,4). So 12 figures fit without overlapping.\n\nHence the maximum is 12.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is 12 figures (\"12 фігурок\"). The student's answer is 12. The number is the same, and the omitted unit is clear from context, so they are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.1",
+      "solution": "Let there be n participants in total. Andriy has the same number of participants before and after him, so n = 2k+1 and Andriy has number k+1. Each school sends 3 students, so n is divisible by 3. Bogdan (19) and Olesya (28) stand behind Andriy, so k+1 < 19, i.e. k ≤ 17 and n ≤ 35. Also n ≥ 28 because Olesya has number 28. The odd multiples of 3 in [28, 35] are only 33 (27 is too small, 39 is too large). So n = 33, k = 16, and Andriy has number 17 < 19, which is consistent. The number of schools is 33/3 = 11.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are 11, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.2",
+      "solution": "Нехай $A(0,0),B(1,0),C(1,1),D(0,1)$. Візьмемо точки $P_1(0.2;0.4)$, $P_2(0.6;0.2)$, $P_3(0.8;0.6)$, $P_4(0.4;0.8)$. Кожна наступна точка отримується з попередньої поворотом на $90^\\circ$ навколо центру квадрата.\n\nДвічі вдається використати «ступінчасте» сусідство, бо $P_2$ — середина відрізка $BP_1$, $P_3$ — середина $CP_2$, $P_4$ — середина $DP_3$, $P_1$ — середина $AP_4$.\n\nРозрізання: $T_1=ABP_1$, $T_2=BCP_2$, $T_3=CDP_3$, $T_4=DAP_4$, а внутрішній квадрат $P_1P_2P_3P_4$ ділимо діагоналлю $P_1P_3$ на $U=P_1P_2P_3$ і $V=P_1P_3P_4$.\n\nПеревірка площ: кожен $T_i$ має площу $\\frac12\\cdot1\\cdot0.4=0.2$, разом $0.8$. Сторона внутрішнього квадрата має квадрат довжини $0.4^2+0.2^2=0.2$, тож площа $0.2$. Сума дорівнює $1$, і трикутники не перекриваються.\n\nСусіди (спільний відрізок додатної довжини):\n- $T_1$: сторона $AP_1$ є половиною сторони $AP_4$ трикутника $T_4$, тож $T_4$ — сусід. Сторона $BP_1$ містить $BP_2$ (сторону $T_2$), тож $T_2$ — сусід. Відрізок $P_2P_1$ є стороною $U$, тож $U$ — сусід. Трикутник $V$ дотикається до $T_1$ лише в точці $P_1$. Разом рівно 3 сусіди: $T_2,T_4,U$.\n- $T_2$: аналогічно сусіди $T_3$, $T_1$, $U$ (через $P_2P_3$).\n- $T_3$: сусіди $T_4$, $T_2$, $V$ (через $P_3P_4$).\n- $T_4$: сусіди $T_1$, $T_3$, $V$ (через $P_4P_1$).\n- $U$: сусіди $T_1$ (через $P_1P_2$), $T_2$ (через $P_2P_3$), $V$ (через діагональ $P_1P_3$).\n- $V$: сусіди $T_3$ (через $P_3P_4$), $T_4$ (через $P_4P_1$), $U$.\n\nПротилежні трикутники ($T_1,T_3$; $T_2,T_4$) мають хіба що спільну точку або взагалі нічого, а $T_1$, $T_2$, $T_3$, $T_4$ з «чужим» трикутником з $\\{U,V\\}$ мають лише спільну точку, що сусідством не вважається. Отже, кожен із 6 трикутників має рівно три сусіди.",
+      "answer": "Розрізання на 6 трикутників: для квадрата $ABCD$ з $A(0,0),B(1,0),C(1,1),D(0,1)$ та точок $P_1(0.2;0.4)$, $P_2(0.6;0.2)$, $P_3(0.8;0.6)$, $P_4(0.4;0.8)$ — трикутники $ABP_1,\\ BCP_2,\\ CDP_3,\\ DAP_4,\\ P_1P_2P_3,\\ P_1P_3P_4$.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    }
+  ]
+}

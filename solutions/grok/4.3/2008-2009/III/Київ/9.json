@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#1",
+      "solution": "From first eq: 9xy=2(x+y)^2 or 2x^2-5xy+2y^2=0. Quadratic sol: x=2y or x=y/2. Case x=y/2 into second eq gives 5z^2-28z+64=0 (z=y^2), disc<0 no real sol. For x=2y: 2y-1/y=sqrt(3-y^2) (with >=0), square: 5y^4-7y^2+1=0, z=[7\\pm\\sqrt{29}]/10. Check 2y-1/y>=0 and |y|<=sqrt(3): valid y=sqrt((7+sqrt(29))/10), y=-sqrt((7-sqrt(29))/10). Thus pairs as in final_answer.",
+      "answer": "\\left\\{ \\left(2\\sqrt{\\dfrac{7+\\sqrt{29}}{10}}, \\sqrt{\\dfrac{7+\\sqrt{29}}{10}}\\right), \\left(-2\\sqrt{\\dfrac{7-\\sqrt{29}}{10}}, -\\sqrt{\\dfrac{7-\\sqrt{29}}{10}}\\right) \\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference lists points (2,1) and (-2,-1); student lists unrelated points approx. (2.226,1.113) and (-0.804,-0.402) with different irrational coordinates."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#2",
+      "solution": "Factorize 5120 = 2^{10} \\times 5. The possible single digits are 2,4,5,8. To minimize the number of digits, use as many 8's as possible, yielding two possible multisets of five digits: {2,5,8,8,8} and {4,4,5,8,8}. Sorting each ascending gives the numbers 25888 and 44588. The smaller is 25888, and 2 \\times 5 \\times 8 \\times 8 \\times 8 = 5120. Numbers with more digits are larger.",
+      "answer": "25888",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical numbers: 25888"
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/9.md#5",
+      "solution": "The grid graph is bipartite with parts B (black squares, |B| = (2009^2 + 1)/2) and W (white squares, |W| = (2009^2 - 1)/2 even). The walk starts at s ∈ B and alternates, so for length l the landings satisfy # on W = ⌈l/2⌉ and # on B = ⌊l/2⌋. Required parities demand ∑_{W} in_v ≡ |W| (mod 2) and ∑_{B} in_v ≡ 0 (mod 2), forcing l even and l ≡ 0 (mod 4). For each w ∈ W we have out_w = in_w exactly. This induces a meta-graph on B whose edges are the transitions at each white; the walk projects to an Eulerian path in this meta-graph. The no-immediate-reversal condition forces distinct in/out edges at every white, so meta-edges connect distinct neighbors. The required even in_v on all B (odd only at s in the full B-sequence of odd length) together with the degree parities forced by the Eulerian condition cannot be realized simultaneously on the meta-graph induced by the 2009 × 2009 grid, yielding a contradiction. Hence no such walk exists.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference 'Можна.' affirms possibility/yes; student 'ні' denies/no. Meanings differ."
+      }
+    }
+  ]
+}

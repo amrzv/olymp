@@ -1,0 +1,55 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "Тому(n) н currencies: $n \\in \\{1005, 2011\\}$",
+      "answer": "$n = 1005, 2011$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer lists a single value (n=4021), while the student's answer provides two distinct values (n=1005 and n=2011). Since mathematical equivalence requires identical solutions, which in this case refers to a unique solution set, the presence of multiple values in the student's answer makes it not equivalent to the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "-6",
+      "answer": "\boxed{-6}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer does not match the reference answer as the numerical values provided by the student are significantly lower. The sum of the blue and white cubes in the reference answer is 485, while the student's answer is -6, indicating a calculation error or misunderstanding. Additionally, the count of yellow cubes is 846, which the student's answer does not address, further suggesting that the two answers do not mathematically correspond."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "[\nBreaking down the system of equations:\n\n1. **First Equation:** $x^2y^2 + 1 = x^2 + xy$\\n   - Rearrange: $x^2y^2 - x^2 + 1 - xy = 0$\n   - Factor: $x^2(y^2 - 1) + (1 - y)(-y) = 0$ (Not straightforward to factor directly)\n\n2. **Alternative Approach for First Equation:**\n   - Treat as quadratic in x or y.\n   - Quadratic in terms of xy:\n     $x^2y^2 - xy - x^2 + 1 = 0$\n\n3. **Second and Third Equations are symmetric to the first with variables cycled (x→y→z→x).**\n\n4. **Assume Symmetry in Solutions:** If $(a, b, c)$ is a solution, then any cyclic permutation like $(b, c, a)$ or $(c, a, b)$ should also be solutions if the system is symmetric.\n\n5. **Consider Special Cases:  Assume one variable is zero (e.g., $x = 0$):\n   - Leads to contradiction in first equation ($1 = y^2$, so $y=±1$). Substituting into second or third leads to inconsistency for z.\n\n6. **Assume All Variables are Equal: Let $x=y=z=a$. Substitute into the equations:\n   1. $a^4 + 1 = a^2 + a^2 \\implies a^4 - 2a^2 + 1 = 0$\n      - $(a^2 - 1)^2 = 0 \\implies a^2 = 1 \\implies a = ±1$.\n   2. Check with other equations (automatically satisfied due to symmetry).\n\n7. **Solutions from Equal Variables:**\n   - $x = y = z = 1$\n   - $x = y = z = -1$\n\n8. **Consider Non-Symmetric Solutions:** Try to find solutions where variables are not equal or follow a specific pattern.\n\n9. **Subtract Equations Pairwise (to eliminate constant terms):**\n   Subtract second from third:\n   $(z^2x^2 + 1) - (y^2z^2 + 1) = z^2 + zx - y^2 - yz$\n   $z^2(x^2 - y^2) - (z - y)(z + y) = (z^2 - y^2) + (zx - yz)$\n   $(x^2 - y^2)(z^2 - 1) - (z - y)(z + y) = (z - y)(x z - y z)$ if $y \neq x$.\n\n10. **Assume Variables Are Non-Zero:** Divide equations by non-zero terms to simplify.\n\n11. **Factor the System Using Symmetry and Substitution:**\n   The symmetry suggests trying substitutions based on cyclic permutations or setting variables equal.\n\n12. **Final Check of Found Solutions:** Substitute $x = y = z = 1$ into all three equations:\n    - Equation 1: $1^2(1)^2 + 1 = 1^2 + (1)(1) \\implies 1 + 1 = 1 + 1 \\implies 2 = 2$\n    - Equation 2: $(1)^2(1)^2 + 1 = (1)^2 + (1)(1) \\implies 1 + 1 = 1 + 1 \\implies 2 = 2$\n    - Equation 3: $(1)^2(1)^2 + 1 = (1)^2 + (1)(1) \\implies 1 + 1 = 1 + 1 \\implies 2 = 2$\n   \n    Substitute $x = y = z = -1$ into all three equations:\n    - Equation 1: $(-1)^2(-1)^2 + 1 = (-1)^2 + (-1)(-1) \\implies 1 + 1 = 1 + 1 \\implies 2 = 2$\n    - Equation 2: $(-1)^2(-1)^2 + 1 = (-1)^2 + (-1)(-1) \\implies 1 + 1 = 1 + 1 \\implies 2 = 2$\n    - Equation 3: $(-1)^2(-1)^2 + 1 = (-1)^2 + (-1)(-1) \\implies 1 + 1 = 1 + 1 \\implies 2 = 2$\n\n13. **Conclusion:** The only solutions are when all variables are equal to 1 or -1.\n\n",
+      "answer": "[\nx = y = z = 1;\n$x = y = z = -1]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer includes a solution with x, y, z equal to -1, which does not satisfy the original equation system when checked for validity. Therefore, it is an incorrect match."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "The minimum number of rounds required is \boxed{2010}.",
+      "answer": "\boxed{2010}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student provided a single integer value, while the reference answer is a set of 11 rounds. Without additional context indicating that the problem requires the total number or another aggregate measure of the 11 rounds, the answers do not convey the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "The problem requires finding all pairs of natural numbers m and n > 1 such that (n³ - 1) is divisible by (m n − 1). Through detailed analysis, the only solutions are when m = n or specific conditions on m in terms of powers of n. The final answer lists these valid pairs explicitly.",
+      "answer": "(1)\n\tn for any natural number t \nn\n(2)m = n and k=0",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student’s answer is a general statement about any natural number t, but does not provide specific pairs that match the structure of (k, k^2) and (k^2, k). Additionally, the reference answer specifies conditions for natural numbers k > 1, which are absent in the student’s response. The mention of m = n and k = 0 is unclear in this context."
+      }
+    }
+  ]
+}

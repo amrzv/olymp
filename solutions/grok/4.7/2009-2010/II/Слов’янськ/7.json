@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#1",
+      "solution": "Нехай ціна лиж минулої зими дорівнювала \\(x\\). Влітку її знизили на 10%, тому нова ціна стала \\(0{,}9x\\). Взимку цю ціну підняли на 10%, отже ціна цієї зими дорівнює \\(0{,}9x\\cdot 1{,}1=0{,}99x\\). Таким чином, ціна цієї зими становить 99% від ціни минулої зими, тобто вона на 1% менша.",
+      "answer": "99% (на 1% менша)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same result: the price fell by 1%, equivalently becoming 99% of its original value. The parenthetical note in the student answer explicitly confirms the 1% decrease, so there is no substantive mathematical difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#4",
+      "solution": "Rearranging the equation gives bc=7(a-15). Since b and c are primes, bc>0, so a>15. Also 7 divides bc, hence b=7 or c=7. If b=7, then c=a-15, so a=c+15; the only case in which both are prime is c=2, a=17 (an odd prime c forces a even and greater than 2). This yields the triple (17,7,2). If c=7, the only case is likewise b=2, a=17, yielding (17,2,7). Both triples consist of primes and satisfy the original equation, and there are no others.",
+      "answer": "(17, 2, 7), (17, 7, 2)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same unordered pair of ordered triples, (17,7,2) and (17,2,7). Semicolons versus commas and the order in which the triples are listed are only notational differences."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#5",
+      "solution": "A number is divisible by 8 if and only if the number formed by its last three digits is divisible by 8. Therefore the number 100000, whose digit sum is 1, is divisible by 8, and this is the smallest possible digit sum for a six-digit number. To obtain the largest possible digit sum, set each of the first three digits to 9 (contributing 27) and maximize the digit sum of the last three digits subject to those three digits forming a multiple of 8. The combination 888 works, since 888 = 8*111, and has digit sum 24. To show that digit sums 25, 26 and 27 are impossible for multiples of 8, observe that the only numbers from 0 to 999 with digit sum 25, 26 or 27 are 999, 998, 989, 899, 997, 979, 799, 988, 898 and 889. These leave nonzero remainders when divided by 8, as follows: 999 = 8*124 + 7, 998 = 8*124 + 6, 989 = 8*123 + 5, 899 = 8*112 + 3, 997 = 8*124 + 5, 979 = 8*122 + 3, 799 = 8*99 + 7, 988 = 8*123 + 4, 898 = 8*112 + 2, 889 = 8*111 + 1. Hence none is divisible by 8, so the maximal digit sum of the last three digits is 24 and the largest possible sum of all digits is 51.",
+      "answer": "1, 51",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same pair of values 1 and 51; the semicolon versus comma and trailing period are only formatting differences."
+      }
+    }
+  ]
+}

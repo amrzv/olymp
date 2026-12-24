@@ -1,0 +1,55 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "Interpretation: the displayed summands alternate in sign starting with minus, so the $k$-th summand is $(-1)^{k+1}2^k=-(-2)^k$, $k=0,1,\\dots,n$. The last term as printed, $+(-2)^n$, does not fit this pattern; I read it according to the pattern, i.e. as $(-1)^{n+1}2^n=-(-2)^n$, which I take to be the intended meaning.\n\nThen the left side is $-\\sum_{k=0}^{n}(-2)^k=-\\frac{1-(-2)^{n+1}}{3}=\\frac{(-2)^{n+1}-1}{3}$, and the right side is $\\frac{4^{2011}-1}{3}$.\n\nEquality holds iff $(-2)^{n+1}=4^{2011}=2^{4022}$. Comparing absolute values gives $n+1=4022$, and the sign is then correct because $4022$ is even. Hence $n=4021$ is the only solution.\n\nCheck by pairing: for odd $n=2m+1$, $(-2^{2j}+2^{2j+1})=2^{2j}=4^j$, so the left side equals $4^0+4^1+\\dots+4^m$, which matches the right side exactly when $m=2010$. For even $n=2m$ the left side is $4^0+\\dots+4^{m-1}-4^m<0$, which is impossible.",
+      "answer": "$n = 4021$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state n = 4021, which are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "Шари куба — це «оболонки» між вкладеними кубами зі сторонами 11, 9, 7, 5, 3, 1. Кількість кубиків у кожному шарі (ззовні всередину):\n\n1) жовтий: $11^3-9^3=1331-729=602$;\n2) блакитний: $9^3-7^3=729-343=386$;\n3) жовтий: $7^3-5^3=343-125=218$;\n4) блакитний: $5^3-3^3=125-27=98$;\n5) жовтий: $3^3-1^3=27-1=26$;\n6) блакитний (центральний кубик): $1$.\n\nЖовтих: $602+218+26=846$. Блакитних: $386+98+1=485$.\n\nПеревірка: $846+485=1331=11^3$.",
+      "answer": "Жовтих кубиків: 846, блакитних кубиків: 485",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 485 blue cubes and 846 yellow cubes; only the order of presentation differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "1) No variable is zero: x=0 turns the first equation into 1=0, y=0 does the same to the second, z=0 to the third. So x,y,z>0.\n\n2) The first equation can be written in two ways: (A) x^2(y^2-1)=xy-1 and (B) xy(xy-1)=x^2-1. Since x>0 and xy>0, (A) shows that y-1 and xy-1 have the same sign (or are both zero), and (B) shows that xy-1 and x-1 have the same sign (or are both zero). Hence x-1 and y-1 have the same sign. By the same argument applied to the second equation, y-1 and z-1 have the same sign. So either x=y=z=1, or all three numbers are greater than 1, or all three are less than 1.\n\n3) Suppose x,y,z>1. If x\\le y, then xy-1\\le y^2-1 < x^2(y^2-1)=xy-1, a contradiction. So x>y. In the same way the second and third equations give y>z and z>x. Then x>y>z>x, which is impossible.\n\n4) Suppose 0<x,y,z<1. Write (A) as x^2(1-y^2)=1-xy. If x\\le y, then 1-xy\\ge 1-y^2 > x^2(1-y^2)=1-xy, a contradiction. So x>y, and similarly y>z and z>x, which is again impossible.\n\n5) The only remaining case is x=y=z=1, and it satisfies the system: 1+1=1+1 in each equation.\n\nAnswer: (x,y,z)=(1,1,1).",
+      "answer": "x = y = z = 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state x = y = z = 1; they are identical apart from LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "Label the two teams in each round by 0 and 1. After k rounds each programmer has a binary string of length k, whose i-th digit is the label of his team in round i. Two programmers were in different teams in some round exactly when their strings differ.\n\nLower bound. All 2010 strings must be pairwise distinct, so 2^k \\ge 2010. Since 2^{10} = 1024 < 2010, we need k \\ge 11.\n\nExample with 11 rounds. The 2^{11} = 2048 binary strings of length 11 split into 1024 pairs of complementary strings (s, \\bar s), where \\bar s is obtained from s by flipping every digit. Choose any 1005 of these pairs and assign the resulting 2010 distinct strings to the programmers. In round i put a programmer in team 0 or team 1 according to the i-th digit of his string. Each complementary pair contributes exactly one 0 and one 1 in every position, so in every round each team has exactly 1005 members. Since all strings are distinct, any two programmers differ in some position, i.e. were in different teams in some round.\n\nHence the minimum number of rounds is 11.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is 11 rounds and the student's answer is 11; the numerical value is the same, and the unit is implied."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "I read the condition as $m>1$ and $n>1$. (1) Symmetry: $m^3(n^3-1)=((mn)^3-1)-(m^3-1)$ and $mn-1\\mid (mn)^3-1$. Since $\\gcd(m,mn-1)=1$, we get $mn-1\\mid n^3-1 \\iff mn-1\\mid m^3-1$, so the condition is symmetric in $m,n$. (2) $m=n$ is impossible: $n^3-1=n(n^2-1)+(n-1)$ would give $n^2-1\\mid n-1$, but $0<n-1<n^2-1$. (3) Let $m>n$. Write $n^3-1=k(mn-1)$ with a positive integer $k$. Reducing modulo $n$ gives $k\\equiv 1\\pmod n$. If $k\\ge n+1$, then using $m\\ge n+1$ we get $k(mn-1)\\ge (n+1)(n^2+n-1)=n^3+2n^2-1>n^3-1$, a contradiction. Hence $k=1$, so $mn-1=n^3-1$ and $m=n^2$. (4) Let $m<n$. By (1), $mn-1\\mid m^3-1$, i.e. the pair $(n,m)$ satisfies the original condition with the larger number first, so by (3) $n=m^2$. (5) Check: if $m=n^2$, then $mn-1=n^3-1$; if $n=m^2$, then $mn-1=m^3-1$ divides $m^6-1=n^3-1$. Hence all solutions with $m,n>1$ are $(k,k^2)$ and $(k^2,k)$, $k\\ge 2$. Remark: if $m=1$ were permitted, the pairs $(1,n)$ also work trivially, since $n-1\\mid n^3-1$; for $m\\ge 2$ the argument above applies unchanged.",
+      "answer": "$(m,n)=(k,k^2)$ and $(m,n)=(k^2,k)$, where $k\\ge 2$ is any natural number. (If $m=1$ is also allowed, additionally the trivial pairs $(1,n)$, $n>1$.)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's main answer, (k,k^2) and (k^2,k) for natural k≥2, is exactly the reference set. The extra remark about (1,n) is only a conditional aside for the case where m=1 is allowed and is not part of the stated answer, so I judged the answers equivalent."
+      }
+    }
+  ]
+}

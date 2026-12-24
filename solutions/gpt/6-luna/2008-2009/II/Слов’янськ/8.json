@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#1",
+      "solution": "Нехай довжина всього шляху дорівнює \\(x\\) км. Після того як турист пройшов 1 км, залишилося \\(x-1\\) км. Пройшовши половину цієї решти, він залишив \\(\\frac{x-1}{2}\\) км. За умовою, це \\(\\frac{x}{3}+1\\) км, отже\n\\[\n\\frac{x-1}{2}=\\frac{x}{3}+1.\n\\]\nЗвідси \\(3x-3=2x+6\\), тому \\(x=9\\).",
+      "answer": "\\(9\\text{ км}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the total path length is 9 km."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#2",
+      "solution": "Let $P$ be the common point. Since $P$ lies on the perpendicular bisector of $AB$, we have $PA=PB$. Thus $\\triangle APB$ is isosceles, and because $AP$ bisects angle $A$, $\\angle PAB=\\angle ABP=A/2$. Therefore $\\angle APB=180^\\circ-A$.\n\nThe angle between the lines $AP$ and $BP$ is $90^\\circ-A/2$, since $BP\\perp AC$. Hence $\\angle APB$ is either $90^\\circ-A/2$ or its supplement, $90^\\circ+A/2$. The first possibility would imply $A=180^\\circ$, impossible. So $180^\\circ-A=90^\\circ+A/2$, giving $A=60^\\circ$.",
+      "answer": "$60^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the angle measure as 60°; the reference simply specifies that it is angle A."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#3",
+      "solution": "Позначимо \\(t=|x-1|\\), де \\(t\\ge 0\\). Тоді \\(|2t-3|=5\\), звідки \\(2t-3=5\\) або \\(2t-3=-5\\). У першому випадку \\(t=4\\), а в другому \\(t=-1\\), що неможливо. Отже, \\(|x-1|=4\\), тому \\(x=5\\) або \\(x=-3\\).",
+      "answer": "\\(x\\in\\{-3,5\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the values −3 and 5; the student expresses them as the solution set instead of labeling them x₁ and x₂."
+      }
+    }
+  ]
+}

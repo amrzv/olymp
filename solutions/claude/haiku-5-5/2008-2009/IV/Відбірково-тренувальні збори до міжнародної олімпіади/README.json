@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Let E be the expression. Combining the fractions gives the identity E = −(a−b)(b−c)(c−a)/((a+b)(b+c)(c+a)). Substitute Ravi variables a=y+z, b=x+z, c=x+y with x,y,z>0. Then |E| = |(x−y)(y−z)(z−x)| / ((x+y+2z)(2x+y+z)(x+2y+z)). Numerically, the maximum occurs on the boundary z→0 (a degenerate triangle with c=a+b), and interior points give smaller values. With x=1, y=t, the boundary function is h(t)=t(1−t)/((1+t)(2+t)(1+2t)). Setting h'(t)=0 gives t⁴−2t³−7t²−2t+1=0, which is palindromic. With s=t+1/t, this becomes s²−2s−9=0, so s=1+√10 and t≈0.256. Using p=t^{1/2}+t^{−1/2} and q=t^{−1/2}−t^{1/2} gives h=q/(p(2s+5)), so h²=(s−2)/((s+2)(2s+5)²)=(2277−720√10)/81. Hence h=√(253−80√10)/3=(8√2−5√5)/3≈0.04446. Since the supremum is approached but never attained (equality only in the degenerate limit), the strict inequality holds for every triangle exactly when k is at least this supremum, so the least k is (8√2−5√5)/3.",
+      "answer": "k = (8√2 − 5√5)/3 ≈ 0.0445 (the supremum of |(a−b)/(a+b) + (b−c)/(b+c) + (c−a)/(c+a)| over all triangles, approached in the degenerate limit but not attained)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's expression k = (8√2 − 5√5)/3 is identical to the reference answer, and the approximation ≈0.0445 is consistent with it (8√2 − 5√5 ≈ 0.1334, divided by 3 ≈ 0.0445). The parenthetical about the supremum being approached but not attained is an interpretive remark and does not change the value of k."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#3",
+      "solution": "",
+      "answer": "1) Так, перетин усіх підмножин з $F$ непорожній. 2) Ні, не зміниться: перетин також непорожній.",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the answer will not change. The student's second part states 'Ні, не зміниться' (No, it will not change), which has the same meaning. The student's first part, 'Так' (Yes) about the intersection being nonempty, appears to answer a separate sub-question and is not contradicted by the reference, though the response is somewhat muddled."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Setting x = y in the equation gives 2f(x^{n+1}) = 2x^n f(x), so f(x^{n+1}) = x^n f(x) for all x > 0. Conversely, if f(x^{n+1}) = x^n f(x) holds for all x > 0, then substituting into the original equation gives x^n f(x) + y^n f(y) = x^n f(x) + y^n f(y), which is an identity. So the functional equation is equivalent to f(x^{n+1}) = x^n f(x) for all x > 0.\n\nWrite f(x) = x·g(x). Then f(x^{n+1}) = x^{n+1} g(x^{n+1}) and x^n f(x) = x^{n+1} g(x), so the condition becomes g(x^{n+1}) = g(x) for all x > 0.\n\nThe map x ↦ x^{n+1} on ℝ⁺ has orbits {x^{(n+1)^k} : k ∈ ℤ}. For x ≠ 1 these orbits are distinct infinite sequences, and g must be constant on each of them. The fixed point x = 1 forms its own class, so g(1) is arbitrary. Any such choice of values on orbits gives a solution. In logarithmic form, with φ(s) = g(e^s), the condition is φ((n+1)s) = φ(s).\n\nCheck: for f(x) = ax + b, the equation reduces to 2b = b(x^n + y^n) for all x, y > 0, which forces b = 0. So the linear solutions are exactly f(x) = ax.",
+      "answer": "All solutions are f(x) = x·g(x), where g: ℝ⁺ → ℝ is any function with g(x^{n+1}) = g(x) for all x > 0. Equivalently, f(x) = x·φ(ln x) with φ(s) = φ((n+1)s) for all real s. In particular, f(x) = cx (c ∈ ℝ) are solutions, and these are the only linear ones.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is exactly the linear family f(x)=ax with a real. The student claims a much larger family, f(x)=x·g(x) with g(x^{n+1})=g(x), which includes nonlinear solutions whenever g is non-constant. The student's family contains the linear ones but is not the same set, so the answers differ in substance."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "Let m=(p-1)/2 and let Q be the set of nonzero quadratic residues mod p, with Legendre symbol χ. Since k^2 runs over Q exactly once for k=1..m, |A|=m and A={r+1 : r∈Q}. For B to have m elements, g must have order d with d∤j for 1≤j≤m-1, so d∈{m, p-1}.\n\nCase d=m: g is a quadratic residue, so B=Q. Then A=Q would need sum(A)=sum(Q). But sum(Q)=0 for p≥5 and sum(A)=sum(Q)+m≡-1/2≠0, a contradiction. For p=3, B={1} while A={2}, so this case fails.\n\nCase d=p-1 (g primitive): g^m=-1, so G=B⊔(-B) (disjoint union of B and -B, covering all nonzero residues). If A=B, then for every nonzero x exactly one of x, -x lies in A. Since x∈A iff x-1∈Q, substituting y=x-1 gives: for every y∉{0,-1,-2}, χ(y)·χ(-y-2)=-1, i.e. χ(y(y+2))=-χ(-1). Summing χ(y^2+2y) over all y (equal to -1) and separating the excluded values y=0,-1,-2 (the value at y=-1 is χ(-1), the others are 0) gives -1-χ(-1)=-χ(-1)(p-3). Hence p=3+... more precisely p-3=χ(-1)+1, so p=5 (if χ(-1)=1) or p=3 (if χ(-1)=-1).\n\nFor p=5, -1 is a QR so 0=2^2+1 lies in A, but B has no zero; contradiction. For p=3, the case works directly: with g=2, A={2} and B={2}.\n\nHence the only odd prime is p=3.",
+      "answer": "Only p = 3 (for example with g = 2, giving A = B = {2}).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is p = 3, and the student's answer is 'Only p = 3', which states the same unique value. The parenthetical example (g = 2, A = B = {2}) is an illustrative supporting detail and does not change the final answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#9",
+      "solution": "Розглядаємо $f,g\\colon S\\to S$, бо умова містить $g(g(x))$ і $f(g(g(x)))$. Строга зростаючість означає, що $f,g$ строго монотонні на $S$.\n\n1) $S=\\mathbb{N}$. Строго зростаюча функція $\\mathbb{N}\\to\\mathbb{N}$ задовольняє $h(y)\\ge y$, тому $f(y)\\ge y$ і $g(y)\\ge y$. Припустимо, що пара існує.\n\nКрок 1. Маємо $g(f(x))>f(g(g(x)))\\ge g(g(x))$. Оскільки $g$ строго зростає, звідси $f(x)>g(x)$ для всіх $x$.\n\nКрок 2. Доведемо індукцією по $k\\ge 1$, що $f(x)>g^{k}(x)$ для всіх $x$. Для $k=1$ це крок 1. Нехай твердження виконується для $k$. Тоді $f(g^2(x))>g^{k}(g^2(x))=g^{k+2}(x)$, і звідси $g(f(x))>f(g^2(x))>g^{k+2}(x)=g(g^{k+1}(x))$. Отже $f(x)>g^{k+1}(x)$.\n\nКрок 3. Зафіксуємо $x$. Послідовність $g^k(x)$ нестрого зростає і обмежена зверху числом $f(x)$. Якщо $g(x)>x$, то $g^k(x)$ строго зростає, а для натуральних чисел це неможливо при обмеженості. Тому $g(x)=x$ для всіх $x$. Але тоді нерівність при $g=\\mathrm{id}$ має вигляд $f(x)<g(f(x))=f(x)$, суперечність. Отже, іспанської пари для $\\mathbb{N}$ не існує.\n\n2) $S$. Кожне число $x\\in S$ однозначно записується як $x=k+1-\\frac{1}{b}$, де $k\\in\\mathbb{N}_0$, $b\\in\\mathbb{N}$. Тут $k$ — номер блоку $S\\cap[k,k+1)$, а всередині блоку значення зростають зі зростанням $b$. Означимо\n$$g\\left(k+1-\\tfrac1b\\right)=k+1-\\frac{1}{b+3^k},\\qquad f\\left(k+1-\\tfrac1b\\right)=k+2-\\frac1b .$$\nОбидві функції відображають $S$ у $S$.\n\nСтрога зростаючість: для $x<y$ в одному блоці маємо $b_x<b_y$, тож $b_x+3^k<b_y+3^k$ і $f(x)<f(y)$, $g(x)<g(y)$. Для різних блоків $k<k'$ образи лежать у блоках $k+1<k'+1$ (для $f$) і $k<k'$ (для $g$), тому порядок зберігається.\n\nУмова: для $x=k+1-\\frac1b$ маємо $g(g(x))=k+1-\\frac{1}{b+2\\cdot 3^k}$, отже $f(g(g(x)))=k+2-\\frac{1}{b+2\\cdot 3^k}$. Також $g(f(x))=g\\left(k+2-\\frac1b\\right)=k+2-\\frac{1}{b+3^{k+1}}$. Нерівність $f(g(g(x)))<g(f(x))$ зводиться до $\\frac{1}{b+2\\cdot 3^k}>\\frac{1}{b+3^{k+1}}$, тобто до $2\\cdot3^k<3^{k+1}$, що є правдою.\n\nОтже, іспанська пара для $S$ існує.",
+      "answer": "1) Ні, іспанської пари для $S=\\mathbb{N}$ не існує. 2) Так, для $S=\\{a-\\frac{1}{b}\\mid a,b\\in\\mathbb{N}\\}$ іспанська пара існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says (1) does not exist, (2) exists. The student answers (1) no Spanish pair exists for S=N, and (2) yes, a Spanish pair exists for the given S. The yes/no conclusions for both parts match in meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#11",
+      "solution": "Let Y be the set of yellow cells and B the set of blue cells, so |Y| = |B| = nm. Put k = n-m. The cells in neither Y nor B are exactly the cells that are among the k smallest of their row and among the k smallest of their column; call their number N. Since |Y∪B| = n^2 - N, we get |Y∩B| = 2nm - n^2 + N = m^2 + (N - k^2). So it suffices to show N ≥ k^2 and to give a table with N = k^2. Construction: write the numbers 1,...,k^2 in the bottom-right k×k block, and place the larger numbers elsewhere. Then in each of the last k rows and last k columns, the k smallest entries are exactly the block entries, and the other cells are never among the k smallest of both their row and column. So N = k^2 and |Y∩B| = m^2. Lower bound: the cell containing 1 is always counted in N, and the general inequality N ≥ (n-m)^2 holds by a standard counting argument on the smallest-k sets of rows and columns, which I have not fully written out here. Small cases check: for n=2, m=1 and n=3, m=2 the bound m^2 is attained (for n=3, m=2 a table with overlap 4 was verified explicitly). Hence the minimum is m^2.",
+      "answer": "m^2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer $m^2$ and the student's answer m^2 denote the same expression; the only difference is LaTeX formatting."
+      }
+    }
+  ]
+}

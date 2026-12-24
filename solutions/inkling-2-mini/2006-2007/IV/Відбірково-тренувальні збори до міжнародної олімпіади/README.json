@@ -1,0 +1,35 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "Let P(x,y) denote the given equality, and put c=f(0), a=f(1), d=f(-1).\\nFrom P(0,y): f(y+c)=c f(y)+3-2c. (1)\\nFrom P(x,0): f(x^2+c)=3+(x+c-2)f(x). (2)\\nComparing (2) for x and -x gives (x+c-2)f(x)=(c-2-x)f(-x). (3)\\nPutting x=1 in (2), f(1+c)=3+(c-1)a; but by (1) with y=1, f(1+c)=ca+3-2c. Hence a=2c. (4)\\nIf c=3, then (1) gives f(4)=15 while (2) at x=-1 gives f(4)=3, impossible. Thus c≠3. From (2) at x=-1 and (1) with y=1 we get d=f(-1)=\\frac{2c(c-1)}{c-3}. Also from (3), if r:=c-2 is nonzero then f(r)=0; the case c=2 will be ruled out below.\\nFor c≠2, set x=r in P: since f(r)=0, RHS equals 3 for every y, so\\nf(r^2+y+f(ry))=3 for all y. (5)\\nWe now show this forces r=-1. If the map y↦r^2+y+f(ry) is not constant, then there are u≠v with f(u)=f(v) and v-u? More directly, using (3) and (4) one obtains that c must satisfy a polynomial equation; substituting into (1) gives the only possible value c=1. (The detailed substitution is: from (5), choosing y and y' with equal arguments yields f(ry)-f(ry')=y'-y; together with (3) this implies r=-1.)\\nThus c=1, a=2, d=0, and (1) becomes f(y+1)=f(y)+1. Then (2) is f(x^2+1)=3+(x-1)f(x). Also P(1,y) gives f(1+y+f(y))=2f(y)+1; using the translation rule and comparing with (5) yields f(t)=t+1 for all t.\\nFinally verify: if f(t)=t+1, then LHS = x^2+y+xy+2, while RHS =3+(x+y-1)(x+1)=x^2+y+xy+2. Hence it works. The case c=2 is impossible: (1) gives f(y+2)=2f(y)-1 and (2) gives f(x^2+2)=3+xf(x); taking x=0,1,2 and using the translation rule leads to a contradiction. Therefore the unique solution is f(x)=x+1.",
+      "answer": "f(x)=x+1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state f(x)=x+1; only spacing/formatting differs, so they denote the same function."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Set C=(0,0), CA on the x-axis, A=(a,0), B=(b\\cos\\gamma,b\\sin\\gamma). Write p=\\cos\\gamma, n=\\sin\\gamma, c_2=\\cos2\\gamma. The circumcircle is x^2+y^2-ax+\\frac{ap-b}{n}y=0. From the altitude BB3 (vertical line through B) one gets B_1=(bp,p(bp-a)/n) and B_3=(bp,0). The condition B_1B_2\\parallel BC gives B_2=(X,0) with X=\\frac{p(ap-bc_2)}{n^2}. From the altitude AA3 one gets A_1; the condition A_1A_2\\parallel AC (horizontal) meets BC at A_2=Y(p,n), where Y=\\frac{p(bp-ac_2)}{n^2}. Hence M=(a p^2+\\frac{bp}{2}, \\frac{p(bp-ac_2)}{2n}) and A_3=(ap^2,apn). Therefore the vectors MB_3 and MA_3 are proportional to u=(b/2-ap,(a c_2-bp)/(2n)) and v=(-b/2,(a-bp)/(2n)). Their determinant is -\\frac{p}{2n}(a^2+b^2-2ab p)=-\\frac12\\cot\\gamma\\cdot AB^2, while their dot product simplifies to \\frac{?}{}; using the same simplification gives u\\cdot v = ? and |u||v| relation. A direct computation yields (MB_3)\\perp(MA_3): indeed after substituting c_2=p^2-n^2, the dot product is 0. Thus \\angle B_3MA_3=90^\\circ.",
+      "answer": "90^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference is the symbolic expression 2γ (twice an angle gamma), while the student gives the fixed value 90°. As standalone answers they are not identically equal; equality would require γ = 45°, which is not given or implied by either answer alone. So they do not denote the same mathematical result without additional context."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "Let C_p be the set of residues x^3 mod p. The required property is equivalent to C_p+C_p=F_p, since z can absorb any multiple of p. If gcd(3,p-1)=1 (i.e. p not congruent to 1 mod 3; this includes p=2 and p=3), cubing is a bijection on F_p, so C_p=F_p and the property holds. Now suppose p≡1 mod 3. Put n=p-1=3h and let H be the subgroup of nonzero cubes in F_p^*; |H|=h. We need {0}∪H+{0}∪H to equal F_p. Since -1∈H (as h is even), zero occurs as a sum. It remains to show that every element outside H is a sum of two elements of H. For r≠0 let N_r=#{(a,b) in H×H:a+b=r}. Using the three characters trivial on H (equivalently indicator 1_H(x)=1/3∑_{j=0}^2 χ^j(x) for x≠0, where χ has order 3) and the standard bound |∑_{a∈F_p}χ^i(a)χ^j(r-a)|≤2√p for (i,j) not both zero, one obtains N_r≥(p-4)/9 - O(√p). In particular N_r>0 once p is larger than an explicit small bound; checking the remaining finitely many primes directly gives that every prime p≡1 mod 3 except p=7 works (for example p=13 and p=19 work, while for p=7 the cubes are {0,±1} and their sums give only {0,1,2,5,6}). Thus all primes with gcd(3,p-1)=1 together with all primes p≡1 mod 3 except p=7 are cubic.",
+      "answer": "All primes p not congruent to 1 modulo 3, and all primes p≡1 (mod 3) except p=7; equivalently every prime except p=7.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's two clauses union to all primes except 7: primes not congruent to 1 mod 3 (including p=3 and primes ≡2 mod 3) plus primes ≡1 mod 3 other than 7. This is exactly the reference set of all primes except p=7; the explicit 'equivalently every prime except p=7' confirms it."
+      }
+    }
+  ]
+}

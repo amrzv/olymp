@@ -1,0 +1,35 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "Область допустимих значень нерівності визначається умовою $x \\neq 0$.\n\nОскільки вираз $\\left|\\frac{x-5}{x}\\right| \\ge 0$ для всіх $x \\neq 0$, розглянемо два випадки:\n1. $\\left|\\frac{x-5}{x}\\right| = 0 \\iff x = 5$. При $x = 5$ ліва частина нерівності дорівнює $0 \\le 0$, отже, $x = 5$ є розв'язком.\n2. Якщо $x \\neq 5$ і $x \\neq 0$, то $\\left|\\frac{x-5}{x}\\right| > 0$. Поділивши обидві частини нерівності на цей додатний множник, отримуємо:\n$$x^2 - x - 12 \\le 0 \\iff (x - 4)(x + 3) \\le 0 \\iff x \\in [-3, 4].$$\nВраховуючи обмеження $x \\neq 0$, маємо $x \\in [-3, 0) \\cup (0, 4]$.\n\nОб'єднуючи розв'язки з обох випадків, отримуємо множину розв'язків:\n$$x \\in [-3, 0) \\cup (0, 4] \\cup \\{5\\}.$$",
+      "answer": "[-3, 0) \\cup (0, 4] \\cup \\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same set of numbers: the union of the half-open intervals [-3, 0) and (0, 4], and the discrete point {5}. Semicolons and commas in interval notation are notationally equivalent, as is stating the set directly versus with 'x in'."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "За теоремою Вієта для коренів $x_1$ та $x_2$ квадратного рівняння $x^2 - ax + a - 1 = 0$ маємо:\n\\[x_1 + x_2 = a, \\quad x_1 x_2 = a - 1.\\]\nДискримінант даного рівняння дорівнює:\n\\[D = (-a)^2 - 4(a - 1) = a^2 - 4a + 4 = (a - 2)^2 \\ge 0,\\]\nтому рівняння має дійсні корені при будь-якому дійсному значенні $a$.\n\nСума квадратів коренів дорівнює:\n\\[x_1^2 + x_2^2 = (x_1 + x_2)^2 - 2x_1 x_2 = a^2 - 2(a - 1) = a^2 - 2a + 2 = (a - 1)^2 + 1.\\]\nОскільки $(a - 1)^2 \\ge 0$, то вираз набуває свого найменшого значення, коли $a - 1 = 0$, тобто при $a = 1$.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gave the value 1, which matches the reference value a=1 without specifying the variable name."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "Нехай $N$ — кількість книжок у бібліотеці ($0 < N \\le 5000$). \n\nЗа умовою задачі, при діленні $N$ на 6, 7 і 5 остача дорівнює 1:\n\\[\nN \\equiv 1 \\pmod 6, \\quad N \\equiv 1 \\pmod 7, \\quad N \\equiv 1 \\pmod 5.\n\\]\nОскільки числа 6, 7 і 5 є попарно взаємно простими, їхнє найменше спільне кратне дорівнює:\n\\[\n\\text{НСК}(6, 7, 5) = 6 \\times 7 \\times 5 = 210.\n\\]\nОтже, число $N - 1$ ділиться на 210, тобто $N$ має вигляд:\n\\[\nN = 210k + 1, \\quad k \\in \\mathbb{Z}_{\\ge 0}.\n\\]\n\nТакож за умовою число книжок ділиться на 11 без остачі:\n\\[\nN = 210k + 1 \\equiv 0 \\pmod{11}.\n\\]\nОскільки $210 = 19 \\times 11 + 1$, маємо $210 \\equiv 1 \\pmod{11}$. Підставимо це в конгруенцію:\n\\[\n1 \\cdot k + 1 \\equiv 0 \\pmod{11} \\implies k \\equiv -1 \\equiv 10 \\pmod{11}.\n\\]\nЗвідси $k = 11m + 10$ для деякого цілого $m \\ge 0$.\n\nПідставимо вираз для $k$ у формулу для $N$:\n\\[\nN = 210(11m + 10) + 1 = 2310m + 2101.\n\\]\n\nВраховуючи обмеження $N \\le 5000$:\n1. При $m = 0$: $N = 2101 \\le 5000$.\n2. При $m = 1$: $N = 2310 + 2101 = 4411 \\le 5000$.\n3. При $m \\ge 2$: $N \\ge 2310 \\times 2 + 2101 = 6721 > 5000$.\n\nОтже, у бібліотеці може бути 2101 або 4411 книжок.",
+      "answer": "2101 \\text{ або } 4411",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same two numerical values (2101 or 4411), with the student simply omitting the noun 'books' (книжок)."
+      }
+    }
+  ]
+}

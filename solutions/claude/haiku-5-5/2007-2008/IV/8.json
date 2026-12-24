@@ -1,0 +1,85 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "Let $p=\\frac{1}{x-y}$, $q=\\frac{1}{y-z}$, $r=\\frac{1}{z-x}$. The condition gives $p+q+r=\\frac{3}{2}$. Since $(x-y)+(y-z)+(z-x)=0$, we have $\\frac{1}{p}+\\frac{1}{q}+\\frac{1}{r}=0$, so $\\frac{pq+qr+rp}{pqr}=0$ and therefore $pq+qr+rp=0$. Hence $p^2+q^2+r^2=(p+q+r)^2-2(pq+qr+rp)=\\frac{9}{4}$, so the expression always equals $\\frac{9}{4}$. The value is attained: $p,q,r$ are the roots of $t^3-\\frac{3}{2}t^2+\\frac{1}{4}=0$, namely $t=\\frac12,\\ \\frac{1\\pm\\sqrt3}{2}$, which satisfy $p+q+r=\\frac32$ and $pq+qr+rp=0$. Taking $z=0$, $y=\\sqrt3-1$, $x=\\sqrt3+1$ gives $x-y=2$, $y-z=\\sqrt3-1$, $z-x=-(\\sqrt3+1)$, whose reciprocals are exactly $p,q,r$ in some order, so the given equality holds. Therefore the expression can only take the value $\\frac{9}{4}$.",
+      "answer": "\\frac{9}{4}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer 9/4 and the student's answer \\frac{9}{4} are the same value written in identical form, differing only in LaTeX notation (the student omitted the surrounding $ delimiters), so they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "Нехай A - множина п'ятицифрових чисел з строго зростаючими цифрами, а B - множина п'ятицифрових чисел, у яких усі цифри не перевищують 5 і йдуть у неспадному порядку. Оскільки число п'ятицифрове, його перша цифра не дорівнює 0. Приклад 01234 не належить жодній з множин через провідний нуль. Для A: строго зростаючі цифри a1<a2<a3<a4<a5 вибираються з множини {0,1,...,9}, і розташування однозначно визначене. Якщо серед них є 0, то він стоїть першим, що заборонено. Отже, A відповідає 5-елементним підмножинам {1,...,9}, тому |A| = C(9,5) = 126. Для B: цифри b1≤b2≤b3≤b4≤b5 не перевищують 5, а b1≥1, тому всі цифри належать {1,...,5}. Неспадні послідовності довжини 5 з 5 значень відповідають мультимножинам, тому |B| = C(5+5-1,5) = C(9,5) = 126. Щоб переконатися в рівності, побудуємо бієкцію: для a1<...<a5 з {1,...,9} покладемо b_i = a_i - (i-1). Тоді b_1 = a_1 ≥ 1, b_5 = a_5 - 4 ≤ 5, b_{i+1} - b_i = a_{i+1} - a_i - 1 ≥ 0, тобто послідовність неспадна з цифрами від 1 до 5. Обернене відображення a_i = b_i + (i-1) також коректне, тому відображення є бієкцією. Отже, чисел обох типів однакова кількість.",
+      "answer": "Чисел обох типів порівну: по 126 чисел.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the two types of numbers are equal in count; the student states they are equal, specifically 126 each. The specific count is an added detail consistent with equality, and the core claim (equal quantities) matches."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "Let AC = BM = b and let a = BC, so CM = a - b. Put θ = ∠AMC. In triangle AMC we have ∠MAC = 30°, AC = b, MC = a - b. By the law of sines, MC / sin30° = AC / sin θ, so (a - b)/(1/2) = b / sin θ, which gives sin θ = b / (2(a - b)).\n\nSince M lies on BC, the angle between line BM and line AM is θ or 180° - θ, and both have the same sine. In right triangle BHM, BH = BM·sin∠BMA = b·sin θ. The condition BH = CM gives a - b = b·sin θ = b·b/(2(a - b)), so 2(a - b)² = b², hence CM = a - b = b/√2 and sin θ = √2/2.\n\nThus θ = 45° or θ = 135°.\n\nIn triangle AMC, the angle at C is ∠ACB = 180° - 30° - θ, which gives 105° when θ = 45° and 15° when θ = 135°.\n\nBoth cases are consistent. Triangle AMC exists in both: with AC = b, MC = b/√2 and ∠MAC = 30°, the side AM equals b(√3 ± 1)/2, and both values are positive. In each case BM = b and BH = b/√2 = CM hold, and H lies on line AM (on the extension beyond M when θ = 135°... more precisely, the foot lies beyond M when ∠BMA is obtuse, which happens for θ = 45°). Therefore both values occur.",
+      "answer": "\\angle ACB = 15^\\circ \\text{ or } \\angle ACB = 105^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer gives 15° or 105°, and the student's answer gives ∠ACB = 15° or ∠ACB = 105°. These are the same two values, differing only in notation and the inclusion of the angle label, so they are equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "Let n, m, k be nonnegative integers with 3^n + 4^m = 5^k. Since 3^n + 4^m ≥ 2, we have k ≥ 1. Work through the cases.\n\nCase m = 0: the equation is 3^n + 1 = 5^k. The left side is even (3^n is odd), while 5^k is odd. Contradiction, so m ≥ 1.\n\nNow m ≥ 1, so 4^m ≡ 0 (mod 4) and 5^k ≡ 1 (mod 4). Hence 3^n ≡ 1 (mod 4), so n is even.\n\nCase n = 0: 1 + 4^m = 5^k. If m ≥ 2, then 4^m ≡ 0 (mod 8), so 5^k ≡ 1 (mod 8), which forces k even (since 5^k ≡ 5 mod 8 for odd k). But mod 3: 1 + 4^m ≡ 2 (mod 3) and 5^k ≡ (-1)^k (mod 3), so 2 ≡ (-1)^k forces k odd. Contradiction. So m = 1, giving 5 = 5^k, hence k = 1. This gives the solution (n,m,k) = (0,1,1), and check: 1 + 4 = 5.\n\nCase n ≥ 1: then n is even, say n = 2a with a ≥ 1. Mod 3: 4^m ≡ 1 and 3^n ≡ 0, so 5^k ≡ 1 (mod 3), which forces k even, say k = 2b with b ≥ 1. Then\n4^m = 5^{2b} - 3^{2a} = (5^b - 3^a)(5^b + 3^a).\nBoth factors are positive powers of 2: 5^b - 3^a = 2^s, 5^b + 3^a = 2^t, with s < t. Their difference is 2·3^a = 2^s(2^{t-s} - 1). Since 3^a and 2^{t-s}-1 are odd, comparing 2-adic valuations gives s = 1, and then 2^{t-1} - 1 = 3^a, i.e. 3^a + 1 = 2^{t-1}, and 5^b = 3^a + 2.\n\nSolve 3^a + 1 = power of 2. For a ≥ 2, 3^a is 1 or 3 mod 8, so 3^a + 1 is 2 or 4 mod 8; being a power of 2 it must then be at most 4, impossible for a ≥ 2 (since 3^a+1 ≥ 10). So a = 1, giving 3^a + 1 = 4 and 5^b = 5, so b = 1. Thus n = 2, k = 2, and 4^m = (5-3)(5+3) = 16, so m = 2. Check: 9 + 16 = 25.\n\nTherefore the only solutions are (n,m,k) = (0,1,1) and (2,2,2).",
+      "answer": "(n,m,k) = (0,1,1) and (n,m,k) = (2,2,2)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two solution triples: (2,2,2) and (0,1,1). The student's labeling of variables as (n,m,k) is only a notation difference from the reference's unlabeled tuples, so the mathematical content is identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "Литерально записане число n + 2008n^2 не дає однозначної відповіді, тому, ймовірно, мається на увазі число n^2 + 2008n. Розглянемо спочатку литеральну умову. Останні дві цифри n + 2008n^2 визначаються значенням n + 8n^2 за модулем 100. Для n = 2 маємо 2 + 2008·4 = 8034, тобто цифра десятків 3. Для n = 12 маємо 12 + 2008·144 = 289164, тобто цифра десятків 6. Отже, за литеральною умовою цифра десятків не визначена однозначно. Розглянемо інтерпретацію n^2 + 2008n. За модулем 10 маємо n^2 + 2008n ≡ n^2 + 8n = n(n+8) (mod 10). Перевіривши n від 0 до 9, отримуємо, що значення дорівнює 4 лише при n ≡ 6 (mod 10). Запишемо n = 10k + 6. Тоді n(n+8) = (10k+6)(10k+14) = 100k^2 + 200k + 84 ≡ 84 (mod 100). Отже, число закінчується на 84, і цифра десятків дорівнює 8. Перевірка: 6·14 = 84, 16·24 = 384, 26·34 = 884.",
+      "answer": "8",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the same value, 8, so they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "Інваріант: усі купки завжди кратні 7. Спочатку 42=7·6, 70=7·10, 105=7·15, 462=7·66, 2009=7·287, тобто всі кратні 7. Операції 1 і 2 з кратними 7 числами a, b дають a, a+b, |a-b|, також кратні 7. В операції 3 вибирають k≤5 купок (k не ділиться на 7) із сумою nk, кратною 7, тому 7 | n, і нові купки знову кратні 7. Отже, 2008 = 7·286+6 не може бути розміром жодної купки, і пункт 1 неможливий. Для пункту 2 поділимо все на 7: отримуємо купки 6, 10, 15, 66, 287 і потрібно отримати п'ять купок по 287. Операції однорідні, тому це еквівалентно вихідній задачі. Крок 1: з (6,15) отримуємо (6,9), далі (6,3); з (3,10) отримуємо (3,7), (3,4), (3,1). Маємо купку 1. Крок 2: маючи купку 1 як «інструмент», можна з операцій (1,b)→(1,b+1) або (1,|b-1|) довести будь-яку іншу купку до будь-якого натурального значення. Виставляємо купки 3→287, 66→287, а 6→573. Крок 3: операція 3 з k=2 на купки 1 і 573 (сума 574=2·287) дає 287 і 287. Тепер усі п'ять купок по 287. Множачи на 7, отримуємо п'ять купок по 2009.",
+      "answer": "1) Ні, не можна (5 купок по 2008 камінців отримати неможливо). 2) Так, можна (5 купок по 2009 камінців отримати можна).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says (1) not possible, (2) possible. The student says (1) No, not possible, and (2) Yes, possible. The yes/no pattern for both parts matches; the extra parenthetical examples in the student's answer do not change the core verdicts."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "Place D at the origin with DA along the positive x-axis and BD along the y-axis, so BD perpendicular to AD holds. Scale so that A=(1,0). Since BD is the y-axis, B=(0,b) with b>0. Because ABCD is convex, C lies on the side of BD opposite A, so C=s(cos135°, sin135°)=(-u,u) with u=s/√2>0.\n\nAngle BAD=60°: at A, AB=(-1,b) and AD=(-1,0), so cos60°=1/√(1+b²)=1/2, giving b=√3. Thus B=(0,√3).\n\nAngle BCD=60°: at C, CB=(u,√3-u) and CD=(u,-u). Then CB·CD=2u²-√3u, |CB|²=2u²-2√3u+3, |CD|²=2u². The condition cos60°=1/2 gives 4(CB·CD)²=|CB|²|CD|², i.e. 4u²(2u-√3)²=2u²(2u²-2√3u+3). Dividing by 2u² gives 8u²-8√3u+6=2u²-2√3u+3, so 2u²-2√3u+1=0, hence u=(√3±1)/2. We need CB·CD>0, i.e. u>√3/2, which excludes u=(√3-1)/2. So u=(√3+1)/2.\n\nThe point O is the intersection of AC with BD (the y-axis). Parametrize A+λ(C-A)=(1-λ(1+u), λu). Setting x=0 gives λ=1/(1+u), so O=(0, u/(1+u)).\n\nThen DO=u/(1+u) and OB=√3-u/(1+u)=(√3(1+u)-u)/(1+u). Hence DO:OB = u : (√3+(√3-1)u). Since (√3-1)u=(√3-1)(√3+1)/2=1, the denominator is √3+1, and u=(√3+1)/2, so DO:OB = (√3+1)/2 : (√3+1) = 1/2.\n\nCheck: the vertices A(1,0), B(0,√3), C(-u,u), D(0,0) form a convex quadrilateral (all consecutive cross products are positive), ∠ADC=135° holds, and O lies between B and D (y_O≈0.577 < √3). Therefore DO:OB=1:2.",
+      "answer": "DO:OB = 1:2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer DO:OB = 1:2 means the ratio DO/OB = 1/2, which matches the reference value 1/2. The problem statement is not given, so this relies on the reference 1/2 referring to the ratio DO/OB."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "Encode each coloring by 0 (red) and 1 (blue). Each row or column of a 4x4 square is a string of length 4, so there are only 16 possible strings. If k squares are colored, they contain 4k rows, and all of them must be pairwise different, so 4k <= 16, giving k <= 4.\n\nFor k = 4 this bound is attained. Take the following four squares, written row by row with rows separated by slashes:\n\nSquare A: rows 0000/0001/0010/0100. Its columns are 0000, 0001, 0010, 0100 (read top to bottom).\n\nSquare B, the complement of A: rows 1111/1110/1101/1011. Its columns are 1111, 1110, 1101, 1011.\n\nSquare C: rows 1000/0011/0101/0110. Its columns are 1000, 0011, 0101, 0110.\n\nSquare D, the complement of C: rows 0111/1100/1010/1001. Its columns are 0111, 1100, 1010, 1001.\n\nThe rows of the four squares are 0000, 0001, 0010, 0100, 1111, 1110, 1101, 1011, 1000, 0011, 0101, 0110, 0111, 1100, 1010, 1001. These are exactly the 16 strings of length 4, each appearing once, so no two rows coincide.\n\nThe columns of the four squares are the same 16 strings in the same listing order, so no two columns coincide either.\n\nHence 4 squares can be colored as required, and the maximum is 4.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the value 4, so they are mathematically identical."
+      }
+    }
+  ]
+}

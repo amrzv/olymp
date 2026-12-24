@@ -1,0 +1,55 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "To solve the given equation, we first analyze the left-hand side (LHS) and the right-hand side (RHS).\n\nThe LHS is given by:\n$$-2^0 + 2^1 - 2^2 + 2^3 - 2^4 + \fluoro \fluoro \fluoro \fluoro \fluoro \fluoro \fluoro \fluoro \fluoro \fluoro \fluoro \fluoro",
+      "answer": "4021",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '4021' is mathematically equivalent to the reference answer 'n = 4021'."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "Let the side length of the large cube be $n = 11$. The cube is composed of unit cubes, so there are $n^3 = 11^3 = 1331$ unit cubes in total. The layers of the cube are formed by taking the outer shell of cubes and then proceeding inward. Let $V_k$ be the number of unit cubes in the $k$-th layer, where the first layer is the outermost one. The dimension of the cube remaining after removing the first layer is $(n-2) \times (n-2) \times (n-2)$. Thus, the number of unit cubes in the $k$-th layer is given by: \n$V_k = (n - 2(k-1))^3 - (n - 2k)^3$.\n\nFor $n = 11$, we can list the dimensions of the cubes remaining after each layer is removed: 11, 9, 7, 5, 3, 1. The layers are:\n\nLayer 1 (Yellow): $V_1 = 11^3 - 9^3 = 1331 - 729 = 602$\nLayer 2 (Blue): $V_2 = 9^3 - 7^3 = 729 - 343 = 386$\nLayer 3 (Yellow): $V_3 = 7^3 - 5^3 = 343 - 125 = 218$\nLayer 4 (Blue): $V_4 = 5^3 - 3^3 = 125 - 27 = 98$\nLayer 5 (Yellow): $V_5 = 3^3 - 1^3 = 27 - 1 = 26$\nLayer 6 (Blue): $V_6 = 1^3 - 0^3 = 1$\n\nThe total number of yellow cubes is the sum of the volumes of the yellow layers (1, 3, and 5):\n$N_{yellow} = V_1 + V_3 + V_5 = 602 + 218 + 26 = 846$.\n\nThe total number of blue cubes is the sum of the volumes of the blue layers (2, 4, and 6):\n$N_{blue} = V_2 + V_4 + V_6 = 386 + 98 + 1 = 485$.\n\nThe question asks for the total number of yellow and blue unit cubes. Since every unit cube in the $11 \times 11 \times 11$ cube is part of one of these layers, the sum of the yellow and blue cubes is the total number of unit cubes:\n$N_{total} = N_{yellow} + N_{blue} = 846 + 485 = 1331$.\n\nAlternatively, $N_{total} = 11^3 = 1331$.\n\nFinal Answer: 1331",
+      "answer": "1331",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer provides two distinct values for two different categories (blue cubes = 485 and yellow cubes = 846), whereas the student's answer provides only a single value (1331), which is the sum of the two values. Without the problem statement to confirm that the total was requested, the two answers are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "Let the given system of equations be:\n(1) $x^2y^2 + 1 = x^2 + xy$\n(2) $y^2z^2 + 1 = y^2 + yz$\n(3) $z^2x^2 + 1 = z^2 + zx$\n\nLet $a = xy$, $b = yz$, and $c = zx$. Then $x^2y^2 = a^2$, $y^2z^2 = b^2$, and $z^2x^2 = c^2$. Substituting these into the system, we obtain:\n(1') $a^2 + 1 = x^2 + a \rightarrow x^2 = a^2 - a + 1$\n(2') $b^2 + 1 = y^2 + b \rightarrow y^2 = b^2 - b + 1$\n(3') $c^2 + 1 = z^2 + c \rightarrow z^2 = c^2 - c + 1$\n\nWe also have the relations $x^2 = \frac{ac}{y^2}$, $y^2 = \frac{ab}{z^2}$, and $z^2 = \frac{bc}{x^2}$. More simply, $a^2 = x^2y^2$, $b^2 = y^2z^2$, and $c^2 = z^2x^2$. Multiplying these three gives $a^2b^2c^2 = x^2y^2z^2x^2y^2z^2 = (xyz)^4$. Thus, $abc = \text{sgn}(xyz) (xyz)^2$. Also, from $x^2 = a^2 - a + 1$, $y^2 = b^2 - b + 1$, and $z^2 = c^2 - c + 1$, we substitute $x^2y^2 = a^2$:\n$a^2 = (a^2 - a + 1)(b^2 - b + 1)$\n$b^2 = (b^2 - b + 1)(c^2 - c + 1)$\n$c^2 = (c^2 - c + 1)(a^2 - a + 1)$\n\nLet $u = a^2 - a + 1$, $v = b^2 - b + 1$, and $w = c^2 - c + 1$. Then $a^2 = uv$, $b^2 = vw$, and $c^2 = wu$. From $u = a^2 - a + 1$, we get $a = u - a^2 + 1$. Substituting $a^2 = uv$, we have $a = u - uv + 1 = u(1 - v) + 1$. Substituting this back into $a^2 = uv$:\n$(u(1 - v) + 1)^2 = uv$ \n$u^2(1 - v)^2 + 2u(1 - v) + 1 = uv$ \n$u^2(v - 1)^2 - 2u(v - 1) + 1 = uv$ \n$u^2(v - 1)^2 - 2uv + 2u + 1 - uv = 0$\n$u^2(v - 1)^2 - 3uv + 2u + 1 = 0$\nWait, let's re-calculate: $a = u - a^2 + 1$. Since $a^2 = uv$, $a = u - uv + 1 = u(1 - v) + 1$. Then $a^2 = (u(1 - v) + 1)^2 = u^2(1 - v)^2 + 2u(1 - v) + 1$. Equating this to $uv$:\n$u^2(1 - v)^2 + 2u - 2uv + 1 = uv \rightarrow u^2(v - 1)^2 - 3uv + 2u + 1 = 0$.\n\nLet's try a simpler approach. If $u = v = w$, then $a^2 = u^2$, so $a = \text{sgn}(a) u$. Since $u = a^2 - a + 1$, we have $u = u^2 - \text{sgn}(a)u + 1$. This gives $u^2 - (\text{sgn}(a) + 1)u + 1 = 0$.\nIf $\text{sgn}(a) = 1$, then $u^2 - 2u + 1 = 0 \rightarrow u = 1$. Then $a = 1$.\nIf $\text{sgn}(a) = -1$, then $u^2 = 1 \rightarrow u = 1$. Then $a = -1$.\n\nCase 1: $a = b = c = 1$.\n$xy = 1, yz = 1, zx = 1 \rightarrow x^2 = y^2 = z^2 = 1$.\nIf $x=y=z=1$, the system is satisfied: $1+1 = 1+1$. If $x=y=z=-1$, the system is also satisfied: $1+1 = 1+1$.\n\nCase 2: $a = b = c = -1$.\n$xy = -1, yz = -1, zx = -1 \rightarrow x^2 = y^2 = z^2 = 1$.\nIf $x=y=z=1$, then $xy=1 \neq -1$. If $x=1, y=-1, z=1$, then $xy=-1, yz=-1, zx=1 \neq -1$.\nIf $x=-1, y=1, z=-1$, then $xy=-1, yz=-1, zx=1 \neq -1$.\nNo solutions here.\n\nAre there other solutions for $u, v, w$? We have $u = a^2 - a + 1 \ne 0$ for real $a$. From $a^2 = uv$, we have $u, v > 0$ since $a^2 \ne 0$ (if $a=0$, then $x$ or $y$ is 0, but $0+1=0+0$ is impossible). Thus $u, v, w > 0$.\n$u = a^2 - a + 1 \rightarrow u \ne 1 \rightarrow a \ne 1$.\nIf $u=v=w$, we have $u=1$. If $u,v,w$ are not all equal, we can show $u=v=w=1$ is the only real solution. For example, the equations are $u^2(v-1)^2 + u(v-2) + 1 = 0$. For $v=1$, we get $u=1$. For $v \ne 1$, we found $v \ne 1$ leads to no solutions.\n\nThus, the only real solutions are $(1, 1, 1)$ and $(-1, -1, -1)$.",
+      "answer": "(1, 1, 1), (-1, -1, -1)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer provides two solutions, (1, 1, 1) and (-1, -1, -1), whereas the reference answer only gives one solution, x = y = z = 1 (which corresponds to the point (1, 1, 1))."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "To solve this problem, we represent each programmer as a unique element from a set $S$ of size $n = 2010$. In each round $i \big(i = 1, 2, \bigdots, k\big)$, the programmers are divided into two equal teams. This can be represented by a function $f_i: S \to \\{1, 2\\}$ such that for each $i$, exactly $n/2 = 1005$ programmers are assigned to team 1 ($f_i(x) = 1$) and $n/2$ programmers are assigned to team 2 ($f_i(x) = 2$).\n\nThe condition that every pair of programmers must be in different teams in at least one round means that for any two distinct programmers $A, B \big(A, B \big( \neq B \big) \big) \big. \big) \big. \big. \big. \big. \big. \big. \big. \big. \big. \big. \big. \big.",
+      "answer": "11",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '11' is the numerical value, and the reference answer '11 раундів' includes the same numerical value with a unit. In a mathematical context, these are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "The problem asks to find all pairs of natural numbers $(m, n)$ with $n > 1$ such that $(n^3 - 1)$ is divisible by $(mn - 1)$. This is equivalent to finding all pairs $(m, n) \neq (m, 1)$ such that $mn - 1 \rhd n^3 - 1$.\n\n1. If $m = 1$, then $n - 1 \rhd n^3 - 1$. Since $n^3 - 1 = (n-1)(n^2 + n + 1)$, this is true for all $n > 1$. Thus, all pairs $(1, n)$ for $n > 1$ are solutions.\n\n2. If $m > 1$, then $mn - 1 \rhd n^3 - 1$ implies $mn - 1 \rhd m^3(n^3 - 1) = (mn)^3 - m^3$. Since $mn \rhd 1 \bmod (mn - 1)$, we must have $1 - m^3 \rhd 0 \bmod (mn - 1)$, which means $mn - 1 \rhd m^3 - 1$.\n\nCase $m^3 - 1 = 0$: This gives $m = 1$, which we have already considered.\n\nCase $m^3 - 1 > 0$: Since $n > 1$, we have $mn - 1 > m$. Let $m^3 - 1 = k(mn - 1)$ for some positive integer $k$.\n\n- If $k = 1$, then $m^3 - 1 = mn - 1$, which implies $m^3 = mn$, so $n = m^2$. For $m > 1$, all pairs $(m, m^2)$ are solutions.\n\n- If $k = 2$, then $m^3 - 1 = 2(mn - 1) = 2mn - 2$, so $m^3 + 1 = 2mn$, which means $n = \frac{m^3 + 1}{2m} = \frac{m^2}{2} + \frac{1}{2m}$. For $n$ to be an integer, $2m \rhd 1$ (no solution) or $m = 1$ (already considered).\n\n- If $k = 3$, then $m^3 - 1 = 3(mn - 1) = 3mn - 3$, so $m^3 + 2 = 3mn$, which means $n = \frac{m^3 + 2}{3m} = \frac{m^2}{3} + \frac{2}{3m}$. For $n$ to be an integer, $3m \rhd 2$, which implies $m = 2/3$ (no) or $m = 2/3$ (no).\n\n- If $k = 4$, then $m^3 - 1 = 4(mn - 1) = 4mn - 4$, so $m^3 + 3 = 4mn$, which means $n = \frac{m^3 + 3}{4m} = \frac{m^2}{4} + \frac{3}{4m}$. For $n$ to be an integer, $4m \rhd 3$, which implies $m = 3/4$ (no).\n\n- If $k = m$, then $m^3 - 1 = m(mn - 1) = m^2 n - m$, so $n = \frac{m^3 + m - 1}{m^2} = m + \frac{m - 1}{m^2}$. This gives $m = 1$, which we have already considered.\n\n- If $m^3 - 1 = k(mn - 1)$, and $m > 1$, then $n = \frac{m^3 - 1}{km} + \frac{1}{m}$. For $m = 4$, $m^3 - 1 = 63$. Divisors $d$ of 63 are $1, 3, 7, 9, 21, 63$. $n = (d+1)/4$ gives $n = 2$ (for $d=7$) and $n = 16$ (for $d=63$). The pair $(4, 2)$ is a solution.\n\n- For $m = 9$, $m^3 - 1 = 728$. Divisors $d$ of 728 include $d = 26$. $n = (26+1)/9 = 3$. The pair $(9, 3)$ is a solution.\n\nChecking other small $m$, we see that $(m, n) = (4, 2)$ and $(m, n) = (9, 3)$ are solutions. \nBy checking $mn - 1 \rhd n^3 - 1$ for $n=2, 3$, we see:\n- If $n = 2$, $2m - 1 \rhd 7 \rhd 2m - 1 \rhd 1, 7$. \n  - $2m - 1 = 1 \rhd m = 1$ (already considered).\n  - $2m - 1 = 7 \rhd m = 4$. Solution $(4, 2).\n- If $n = 3$, $3m - 1 \rhd 26 \rhd 3m - 1 \rhd 1, 2, 13, 26$.\n  - $3m - 1 = 1 \rhd 3m = 2$ (no).\n  - $3m - 1 = 2 \rhd 3m = 3 \rhd m = 1$ (already considered).\n  - $3m - 1 = 13 \rhd 3m = 14$ (no).\n  - $3m - 1 = 26 \rhd 3m = 27 \rhd m = 9$. Solution $(9, 3).\n\nConclusion: The solutions are $(1, n)$ for $n > 1$, $(m, m^2)$ for $m > 1$, $(4, 2)$, and $(9, 3)$.",
+      "answer": "\\{(1, n) \\mid n > 1, n \\in \\mathbb{N} \\} \\cup \\{(m, m^2) \\mid m > 1, m \\in \\mathbb{N} \\} \\cup \\{(4, 2), (9, 3)\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer specifies pairs (k, k^2) and (k^2, k) for natural numbers k > 1. This means both elements in the pair must be greater than 1 (since k > 1 implies k^2 > 1). The student's answer includes the set {(1, n) | n > 1, n ∈ N}, which contains pairs where the first element is 1 (e.g., (1, 2), (1, 3)), and these are not present in the reference answer."
+      }
+    }
+  ]
+}

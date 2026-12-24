@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "Підставляючи координати точок \\(A\\) і \\(B\\), маємо \\(4a-2b+c=1\\) і \\(4a+2b+c=9\\). Звідси \\(b=2\\) та \\(c=5-4a\\).\n\nПарабола не має спільних точок з віссю абсцис тоді й лише тоді, коли \\(D=b^2-4ac=4(4a-1)(a-1)<0\\), тобто \\(\\frac14<a<1\\). Абсциса вершини дорівнює \\(-\\frac{b}{2a}=-\\frac1a\\). Ця функція неперервна і строго зростає на \\([\\frac14;1]\\), а на кінцях набуває значень \\(-4\\) і \\(-1\\). Отже, можливі всі значення строго між \\(-4\\) та \\(-1\\).",
+      "answer": "\\((-4;\\,-1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both use parentheses with the same values, -4 and -1, in the same order. Only the separator differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Позначимо \\(a=x^2+y^2\\), \\(b=x^3+y^3\\), \\(c=x^4+y^4\\) і \\(p=xy\\). Тоді \\(p^2=(a^2-c)/2\\in\\mathbb Q\\). Оскільки \\(b=(x+y)(a-p)\\) та \\((x+y)^2=a+2p\\), маємо\n\\[\nb^2=(a+2p)(a-p)^2=a^3-3ap^2+2p^3.\n\\]\nЗвідси \\(p^3\\in\\mathbb Q\\), тож і \\(p\\in\\mathbb Q\\): якщо \\(p\\ne0\\), то \\(p=p^3/p^2\\). Якщо \\(x=y=0\\), то \\(x+y=0\\). В іншому разі \\(a-p=\\frac{x^2+y^2+(x-y)^2}{2}>0\\), тому \\(x+y=b/(a-p)\\in\\mathbb Q\\).",
+      "answer": "Так.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference says the number must be rational. “Так” means “Yes,” but without the question it does not specify what is being affirmed."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "Let \\(n=1005\\). Label Andriy's card \\(2a-1\\) by its rank \\(a\\) and Lesya's card \\(2b\\) by its rank \\(b\\). Andriy wins a pair exactly when \\(a>b\\).\n\nFor any fixed arrangement by Andriy, each of his cards of rank \\(a\\) faces every rank of Lesya exactly once across her \\(n\\) cyclic shifts, so it wins in exactly \\(a-1\\) shifts. Thus Andriy's average score over all shifts is \\(\\frac{0+1+\\cdots+(n-1)}{n}=502\\), so he cannot guarantee more.\n\nTo guarantee 502, Andriy lays his cards in decreasing order. If Lesya's ranks are \\(k+1,\\ldots,n,1,\\ldots,k\\), then above each of her two increasing blocks Andriy has the same ranks in reverse order. In a block of length \\(m\\), his rank is larger exactly in the first \\(\\lfloor m/2\\rfloor\\) positions. The block lengths \\(n-k\\) and \\(k\\) sum to the odd number \\(n\\), so his score is always \\(\\lfloor(n-k)/2\\rfloor+\\lfloor k/2\\rfloor=(n-1)/2=502\\).",
+      "answer": "502 points",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says Andriy can score 502 points. The student gives the same value and unit."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "The domain is \\([0,2]\\). Both angles lie in \\([0,\\pi/2]\\), where sine is strictly increasing and cosine is strictly decreasing. As \\(x\\) increases, the sine's argument increases and the cosine's argument decreases, so both terms increase strictly. At \\(x=1\\), both angles are \\(\\pi/4\\), and their sine and cosine sum to \\(\\sqrt2\\). Thus \\(x=1\\) is the unique solution.",
+      "answer": "\\(x=1\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x equals 1; only the LaTeX delimiters differ."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "Якщо \\(k\\le 1005\\), виберемо \\(k\\) найменших чисел. Серед решти є щонайменше \\(k\\) чисел, кожне з яких більше за будь-яке з вибраних. Тому добуток решти більший за добуток вибраних чисел і не може бути його дільником.\n\nДля \\(k=1006\\) покладемо \\(T=2010!\\) і візьмемо попарно різні числа \\(T,2T,\\dots,2010T\\). Нехай \\(S\\) — множина індексів будь-яких \\(1006\\) вибраних чисел. Тоді відношення їхнього добутку до добутку решти дорівнює \\(T^2\\frac{\\prod_{i\\in S}i}{\\prod_{i\\notin S}i}\\). Це ціле число, бо \\(\\prod_{i\\notin S}i\\) є добутком частини множників числа \\(T=1\\cdot2\\cdots2010\\), а отже, ділить \\(T\\).",
+      "answer": "\\(1006\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives 1006, the same value for k as in the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "For \\(n=1\\), the cyclic sum is zero. For \\(n\\ge2\\), set \\(x_{n+1}=x_1\\) and \\(d_i=|x_{i+1}-x_i|\\). The two routes around the cycle from its smallest entry to its largest each have total length at least \\(\\max_i x_i-\\min_i x_i\\). Since the entries are distinct integers, this difference is at least \\(n-1\\), so \\(\\sum_i d_i\\ge 2(n-1)\\).\n\nEach \\(d_i\\) is a positive integer, so \\((d_i-1)(d_i-2)\\ge0\\), or \\(d_i^2\\ge3d_i-2\\). Hence \\(\\sum_i d_i^2\\ge 3\\cdot 2(n-1)-2n=4n-6\\).\n\nTo attain the bound, list the odd numbers from \\(1\\) to \\(n\\) in increasing order, followed by the even numbers in decreasing order. The transition between the two blocks joins \\(n\\) and \\(n-1\\), and the closing step joins \\(2\\) and \\(1\\). These two steps have length \\(1\\), and the other \\(n-2\\) steps have length \\(2\\), giving \\(2+4(n-2)=4n-6\\).",
+      "answer": "\\(\\begin{cases}0,&n=1,\\\\4n-6,&n\\ge 2.\\end{cases}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "At n = 1, the reference gives -2, while the student's answer gives 0. They agree for n ≥ 2 but are not equivalent."
+      }
+    }
+  ]
+}

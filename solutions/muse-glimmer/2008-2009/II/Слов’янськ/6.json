@@ -1,0 +1,35 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#1",
+      "solution": "Нехай перше число $x$, друге $y$.\n\\[0.05x=15\\Rightarrow x=\\frac{15}{0.05}=300\\]\n\\[0.08y=16\\Rightarrow y=\\frac{16}{0.08}=200\\]\nОтже $x=300$, $y=200$.\n\\[x-y=300-200=100\\]\nПерше число більше за друге на $100$.",
+      "answer": "Перше число $=300$, друге $=200$; перше більше на $100$, $300>200$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Обидві відповіді стверджують те саме математичне твердження: перше число = 300, друге число = 200 і 300 > 200. Додаткове зауваження студента «перше більше на 100» є істинним наслідком 300 > 200, тому зміст збігається з еталонною відповіддю."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#2",
+      "solution": "Пасажирський поїзд випереджає на $t_{0}=11:00-9:00=2$ год.\nЗа цей час він проходить\n$$s_{0}=v_{p}t_{0}=54\\cdot2=108\\text{ км}$$.\nВідносна швидкість переслідування\n$$v_{від}=v_{ш}-v_{p}=72-54=18\\text{ км/год}$$\nЧас наздоганяння після відходу швидкого поїзда\n$$t_{н}=\\frac{s_{0}}{v_{від}}=\\frac{108}{18}=6\\text{ год}$$\nТобто зустріч-обігнання відбувається через $2+t_{н}=8$ год після 9:00, тобто о 17:00.\nВідстань від $A$ до точки обігнання\n$$s=v_{p}(2+t_{н})=54\\cdot8=432\\text{ км}=v_{ш}t_{н}=72\\cdot6,$$ \nтобто швидкий поїзд наздоганяє пасажирський на $432$ км від станції $A$.",
+      "answer": "432 км від станції A, тобто зустріч відбувається о 17:00, через 6 год після відходу швидкого поїзда",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same core quantitative result: the required passing point is 432 km from station A. The student's answer repeats this distance and adds an additional interpretation about the meeting time 17:00, 6 h after departure, which does not contradict the stated distance. The essential mathematical result concerning the distance from A coincides with the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#4",
+      "solution": "Найбільша кількість однакових подарунків визначається найбільшим спільним дільником кількостей складових.\n\n$N = \text{gcd}(320,240,200)$\n\n$\text{gcd}(320,240)=80$, бо $320=80\\cdot4$, $240=80\\cdot3$.\n\n$\text{gcd}(80,200)=40$, бо $80=40\\cdot2$, $200=40\\cdot5$.\n\nОтже можна скласти $40$ однакових подарунків.\n\nКількість у кожному подарунку:\n\nгоріхів: $\\displaystyle \\frac{320}{40}=8$, \nцукерок: $\\displaystyle \\frac{240}{40}=6$, \nпряників: $\\displaystyle \\frac{200}{40}=5$.\n\nПеревірка: $40\\times8=320$, $40\\times6=240$, $40\\times5=200$.",
+      "answer": "40 подарунків; у кожному 8 горіхів, 6 цукерок і 5 пряників",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the maximal number of identical gifts is 40 and that each gift contains 8 горіхів, 6 цукерок and 5 пряників. The student omits the restating of the total stocks 320/240/200, but the numerical result for the number of gifts and the composition per gift is identical to the reference."
+      }
+    }
+  ]
+}

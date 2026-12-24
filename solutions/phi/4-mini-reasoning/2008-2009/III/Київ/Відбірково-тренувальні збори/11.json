@@ -1,0 +1,75 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#1.2",
+      "solution": "$\boxed{\text{Не існує таких функцій}}$",
+      "answer": "Немає",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer 'Немає' does not provide any function or formula that matches the reference answer, which is a specific piecewise function. The student's answer is incomplete and lacks mathematical content to be compared with the provided function."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.2",
+      "solution": "The equality occurs when $x = y = z = 1$ or $x = y = z = \frac{1}{3}$.",
+      "answer": "$x=y=z=1$ або $x=y=z=\frac{1}{3}$.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer includes an extraneous solution, specifically x=y=z=1/3, which does not satisfy the original equation. Including additional solutions that do not meet the problem's criteria renders the answers inequivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.3",
+      "solution": "(0, + 1200)",
+      "answer": "n = 0kachkach",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The official reference answer lists all integers not divisible by three, which includes numbers like ..., -5, -4, -2, 1, 4, 5, ... in each equivalence class of three. The student's answer 'n = 0kachkach' does not convey a clear mathematical set or condition that corresponds to these numbers and therefore is mathematically inequivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.4",
+      "solution": "%(d=%d%s'%(d,-1,",
+      "answer": "\n\n%\n\n",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student did not perform any valid steps to arrive at the result a_2007=140. The solution provided is empty and does not demonstrate any mathematical reasoning or calculation that leads to the reference answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#3.2",
+      "solution": "The equality occurs when a = b = c = 2 or a = b = c = -2.",
+      "answer": "[[2, \\, -2], \\\\ [2, \\, -2], \\\\ [2, \\, -2]]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer provides a triplet with all elements equal to 2, whereas the reference answer states that equality is achieved when a, b, and c are all equal to 1. The values are different, so they are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.2",
+      "solution": "There are no such functions.",
+      "answer": "\boxed{\text{No solution exists.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is 'No solution exists', which is a statement about the impossibility of finding a function that meets certain criteria. In contrast, the reference answer provides specific forms for the function f(x). Since one presents a conclusion and the other a possible solution set, they are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.3",
+      "solution": "?",
+      "answer": "?",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer does not match the reference answer of k=3. Without additional context, it is impossible to determine if the student's answer is correct or not. The answers are fundamentally different as they represent different values for k."
+      }
+    }
+  ]
+}

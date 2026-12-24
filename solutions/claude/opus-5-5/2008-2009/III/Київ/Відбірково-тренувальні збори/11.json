@@ -1,0 +1,75 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#1.2",
+      "solution": "Let $g(n)=f(n)-2n$. The equation says $f(g(n))=2f(n)+n$. Then\\n$$g(g(n))=f(g(n))-2g(n)=2f(n)+n-2f(n)+4n=5n.$$\\nConversely, suppose $g:\\mathbb Z\\to\\mathbb Z$ satisfies $g(g(n))=5n$ for all $n$, and put $f(n)=g(n)+2n$. Then\\n$$f(f(n)-2n)=f(g(n))=g(g(n))+2g(n)=5n+2g(n)=2f(n)+n.$$\\nSo the problem reduces to finding $g$ with $g\\circ g=5\\cdot\\mathrm{id}$.\\n\\nDefine $g(n)=-n$ for $n\\ge 0$ and $g(n)=-5n$ for $n<0$. We check $g(g(n))=5n$ in three cases:\\n- If $n>0$, then $g(n)=-n<0$, so $g(g(n))=g(-n)=5n$.\\n- If $n<0$, then $g(n)=-5n>0$, so $g(g(n))=-(-5n)=5n$.\\n- If $n=0$, then $g(g(0))=g(0)=0$.\\n\\nThe corresponding function is $f(n)=g(n)+2n$, which gives $f(n)=n$ for $n\\ge0$ and $f(n)=-3n$ for $n<0$. Equivalently, $f(n)=2|n|-n$.\\n\\nDirect check of the original equation:\\n- If $n\\ge 0$, then $f(n)-2n=-n\\le 0$, so $f(-n)=3n$. The right-hand side is $2n+n=3n$.\\n- If $n<0$, then $f(n)-2n=-5n>0$, so $f(-5n)=-5n$. The right-hand side is $2(-3n)+n=-5n$.\\n\\nBoth sides agree for every $n\\in\\mathbb Z$, so such a function exists.",
+      "answer": "Yes, such a function exists. For example, $f(n)=2|n|-n$, that is, $f(n)=n$ for $n\\ge 0$ and $f(n)=-3n$ for $n<0$.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Both answers say such a function exists, but they give different examples. The reference uses f(n) = -n for n ≥ 0. The student uses f(n) = n for n ≥ 0. The reference function satisfies f(f(n)) = 3n. The student's function satisfies f(f(n)) = f(n) instead, so it is a different function with different properties. The problem statement isn't given, so this rests on the likely intended property, but the student's example most likely fails the required condition."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.2",
+      "solution": "Let $s=x+y+z$ and $q=xy+yz+zx$. By AM–GM, $s\\ge 3\\sqrt[3]{xyz}\\ge 3$ and $q\\ge 3\\sqrt[3]{(xyz)^2}\\ge 3$.\n\nLeft inequality. Put $a=1+x+y,\\ b=1+y+z,\\ c=1+z+x$. Then $a+b+c=3+2s\\ge 9$. By QM–AM,\n$a^2+b^2+c^2\\ge \\frac{(a+b+c)^2}{3}\\ge \\frac{81}{3}=27$.\nEquality requires $a=b=c$, i.e. $x=y=z$, and also $s=3$. Hence $x=y=z=1$.\n\nRight inequality. Expanding,\n$\\sum(1+x+y)^2=3+2\\sum(x+y)+\\sum(x+y)^2=3+4s+2(x^2+y^2+z^2)+2q=3+4s+2s^2-2q$.\nUsing $q\\ge 3$ and $s\\ge 3$,\n$3s^2-\\sum(1+x+y)^2=s^2-4s-3+2q\\ge s^2-4s+3=(s-1)(s-3)\\ge 0$.\nEquality requires $s=3$ (and $q=3$). Now $s=3$ forces equality in $s\\ge 3\\sqrt[3]{xyz}$, so $x=y=z$, and also $xyz=1$. Hence $x=y=z=1$.\n\nCheck: for $x=y=z=1$ all three expressions equal $27$. Thus both inequalities hold, and equality in either one occurs exactly when $x=y=z=1$.",
+      "answer": "$x=y=z=1$ (equality holds in both inequalities, and only for this triple)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that equality is attained at x = y = z = 1. The student's extra remark that this is the only equality case does not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.3",
+      "solution": "**$n$ cannot be divisible by 3.** If $3\\mid n$, split the table into $(n/3)^2$ disjoint $3\\times3$ squares. The total sum is then a sum of negative numbers, so it is negative. This contradicts the condition that the total is positive. In particular $n=3$ is impossible.\n\n**$n=1,2$.** There are no $3\\times3$ squares, so the first condition holds vacuously. Any table of positive numbers works.\n\n**Construction for $n\\ge4$, $3\\nmid n$.** First build integers $b_1,\\dots,b_n$ such that $b_i+b_{i+1}+b_{i+2}<0$ for every $i$ and $\\sum b_i>0$.\n\n- Case $n=3k+1$ ($k\\ge1$): set $b_i=2k+1$ if $i\\equiv1\\pmod3$, and $b_i=-(k+1)$ otherwise. Any three consecutive indices contain exactly one index $\\equiv1\\pmod 3$, so each such sum equals $2k+1-2(k+1)=-1$. The total is $(k+1)(2k+1)-2k(k+1)=k+1>0$.\n- Case $n=3k+2$ ($k\\ge1$): set $b_i=-(2k+1)$ if $3\\mid i$, and $b_i=k$ otherwise. Any three consecutive indices contain exactly one multiple of 3, so each sum is $2k-(2k+1)=-1$. The total is $2k(k+1)-k(2k+1)=k>0$.\n\nNow put $a_{ij}=b_i+b_j$.\n\n- For the $3\\times3$ square with rows $r,r+1,r+2$ and columns $c,c+1,c+2$, the sum is $3(b_r+b_{r+1}+b_{r+2})+3(b_c+b_{c+1}+b_{c+2})=-6<0$.\n- The total sum is $\\sum_{i,j}(b_i+b_j)=2n\\sum_i b_i>0$.\n\nExample for $n=4$, with $b=(3,-2,-2,3)$, the rows are $(6,1,1,6)$, $(1,-4,-4,1)$, $(1,-4,-4,1)$, $(6,1,1,6)$. Each $3\\times3$ square sums to $-6$ and the whole table sums to $16$.\n\n**Conclusion.** The conditions can be satisfied exactly when $3\\nmid n$. If one requires $3\\times3$ squares to exist ($n\\ge3$), this means $n\\ge4$ with $3\\nmid n$.",
+      "answer": "All $n$ with $3\\nmid n$. If $3\\times3$ squares must exist, these are $n\\ge 4,\\ 3\\nmid n$, i.e. $n=4,5,7,8,10,11,\\dots$. The values $n=1,2$ satisfy the conditions only vacuously.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's main answer is all $n$ with $3\\nmid n$, which matches the reference. The extra remark about $3\\times3$ squares is only a conditional aside. The student explicitly says $n=1,2$ still satisfy the conditions (vacuously), so the answer set is unchanged."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.4",
+      "solution": "Fix a prime p and let x_n=v_p(a_n). Since v_p of the lcm is the max of the exponents and v_p of the gcd is the min, we get x_n=|x_{n-1}-x_{n-2}|. Four facts follow. (1) d=\\gcd(x_n,x_{n+1}) does not depend on n, because \\gcd(x_{n+1},|x_{n+1}-x_n|)=\\gcd(x_n,x_{n+1}); if d=0, all terms are 0. (2) If d\\ge1, then z_n=x_n/d satisfies z_n\\equiv z_{n-1}+z_{n-2} \\pmod 2 and no two consecutive z_n are both even. So mod 2 the sequence is a shift of 0,1,1,0,1,1,..., and z_n is even exactly for n in one residue class mod 3. (3) \\max(x_{n+1},x_{n+2})\\le\\max(x_n,x_{n+1}). (4) If x_n=s\\ge1 and x_{n+1}=t\\ge s, then x_{n+2}=t-s, x_{n+3}=s and x_{n+4}=|t-2s|. Now 560=2^4\\cdot5\\cdot7 and 1600=2^6\\cdot5^2, with 560\\equiv2, 1600\\equiv1, 2007\\equiv0 \\pmod 3. Primes p\\notin\\{2,5,7\\}: here x_{560}=x_{1600}=0. If d\\ge1, these two even values would lie in different residue classes mod 3, contradicting (2). So d=0 and x_{2007}=0. p=7: d divides x_{560}=1, so d=1. Then x_{1601}=\\gcd(x_{1600},x_{1601})=\\gcd(0,x_{1601})=1. From n=1600 the sequence is 0,1,1,0,1,1,..., and since 2007-1600\\equiv2 \\pmod 3, x_{2007}=1. p=5: d=1 and x_n is even iff n\\equiv1 \\pmod 3, so each x_{561+3k} is odd, hence at least 1. By (4) with s=1 and induction, x_{560+3k}=1 for all k\\ge0, so x_{1598}=1. Then |x_{1599}-1|=2 gives x_{1599}=3, and so x_{1601}=1, x_{1602}=1, x_{1603}=0. After that the pattern 0,1,1 repeats with zeros at n\\equiv1 \\pmod 3, so x_{2007}=1. p=2: d divides \\gcd(4,6)=2, and d=1 is impossible by (2) because 4 and 6 are even at indices in different classes mod 3. So d=2. Put y_n=x_n/2; then the gcd is 1, y_{560}=2, y_{1600}=3, and y_n is even iff n\\equiv2 \\pmod 3, so each y_{561+3k} is odd. Suppose y_{561+3k}=1 for some k\\le346, taking the least such k. By induction y_{560+3k}=2, so the pair (2,1) appears, followed by (1,1). By (3) every later term is at most 1, contradicting y_{1600}=3. Hence y_{561+3k}\\ge3 for k\\le346, and by (4) with s=2, y_{560+3k}=2 for k\\le347. In particular y_{1598}=2. Then |y_{1599}-2|=3 gives y_{1599}=5, so y_{1601}=2, y_{1602}=1, y_{1603}=1, y_{1604}=0. The pattern 0,1,1 then repeats with zeros at n\\equiv2 \\pmod 3, so y_{2007}=1 and x_{2007}=2. Therefore a_{2007}=2^2\\cdot5\\cdot7=140. As a check, a_{1601}=560, and from a_{1602} on the sequence is 140,4,35,140,4,35,.... Existence: take exponent pairs (x_{560},x_{561}) equal to (4,2778) for p=2, (1,695) for p=5 and (1,1) for p=7. Going forward, y_{561+3k}=1389-4k for p=2 and x_{561+3k}=695-2k for p=5, which give exponents 6, 2, 0 at n=1600, i.e. a_{1600}=1600, while a_{560}=560. Going backward one can always set x_{n-1}=x_n+x_{n+1}, which satisfies the recurrence. So such a sequence exists, and 140 is the only possible value.",
+      "answer": "a_{2007}=140",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give a_{2007} = 140; the only difference is LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#3.2",
+      "solution": "Lemma. For every $x\\ge 0$,\n$$2(1+x^2)^3-(1+x)^3(1+x^3)=(x-1)^4(x^2+x+1).$$\nProof. We have $2(1+x^2)^3=2+6x^2+6x^4+2x^6$. Since $1+x^3=(1+x)(1-x+x^2)$,\n$$(1+x)^3(1+x^3)=(1+x)^4(1-x+x^2)=1+3x+3x^2+2x^3+3x^4+3x^5+x^6.$$\nThe difference is $x^6-3x^5+3x^4-2x^3+3x^2-3x+1$. Dividing by $(x-1)^2$ gives $x^4-x^3-x+1=(x-1)^2(x^2+x+1)$, which proves the identity.\n\nThe right-hand side is nonnegative. Therefore\n$$\\left(\\frac{1+x^2}{1+x}\\right)^3\\ge\\frac{1+x^3}{2},$$\nwith equality iff $x=1$.\n\nSecond step. Expand the product:\n$$(1+a^3)(1+b^3)(1+c^3)=1+(a^3+b^3+c^3)+(a^3b^3+b^3c^3+c^3a^3)+a^3b^3c^3.$$\nBy AM–GM, $a^3+b^3+c^3\\ge 3abc$ and $a^3b^3+b^3c^3+c^3a^3\\ge 3(abc)^2$. Hence\n$$(1+a^3)(1+b^3)(1+c^3)\\ge 1+3abc+3(abc)^2+(abc)^3=(1+abc)^3.$$\n\nConclusion. Let $L$ be the left-hand side of the original inequality. Multiply the lemma for $x=a,b,c$; all quantities are positive, so this is valid. Then\n$$L^3\\ge\\frac{(1+a^3)(1+b^3)(1+c^3)}{8}\\ge\\frac{(1+abc)^3}{8}.$$\nTaking cube roots gives $L\\ge\\frac{1+abc}{2}$.\n\nEquality. Suppose $L=\\frac{1+abc}{2}$. Then equality holds in the first inequality of the chain. Each factor $\\frac{1+x^3}{2}$ is positive, and each lemma factor is at least the corresponding one. So equality of the products forces equality in every factor, which means $a=b=c=1$.\n\nConversely, at $a=b=c=1$ we get $L=\\frac{8}{8}=1$ and $\\frac{1+1}{2}=1$, so equality does hold there.",
+      "answer": "The inequality holds for all $a,b,c\\ge 0$. Equality holds only for $a=b=c=1$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that equality is attained at a=b=c=1. The student's answer gives the same equality case, and its added claim that the inequality holds is consistent with the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.2",
+      "solution": "Let $P(x,y)$ denote the equation and $c=f(0)$.\n$P(x,0)$: $f(x)f(f(x))=xf(x)$.\n$P(x,f(x))$: $c\\,f(x+f(x))=xf(x)-f(x)f(f(x))=0$.\n$P(x,-x)$: $c\\,f(x+f(x))=x(f(x)+f(-x))$. The left side is $0$, so $x(f(x)+f(-x))=0$, i.e. $f(-x)=-f(x)$ for all $x\\neq 0$.\n$P(0,y)$: $f(y)\\,(f(c-y)+y)=0$. Hence $f(y)\\neq 0\\Rightarrow f(c-y)=-y$.\n\nCase $c\\neq 0$. Suppose $y\\neq 0$ and $f(y)\\neq 0$. Then $f(c-y)=-y\\neq 0$. Applying the implication to $c-y$ gives $f(y)=y-c$. Also $-y\\neq 0$ and $f(-y)=-f(y)\\neq 0$, so in the same way $f(-y)=-y-c$. Hence $c-y=-f(y)=f(-y)=-y-c$, so $c=0$, a contradiction. Thus $f(x)=0$ for all $x\\neq 0$ and $f(0)=c$.\nCheck: $xf(x)=0$ for every $x$, so the right side is $0$. The left side is nonzero only if $x+y=0$ and $f(x)=y=-x$. This is impossible: $x=0$ would give $c=0$, and $x\\neq 0$ would give $0=-x$. So all these functions work.\n\nCase $c=0$. Then $f$ is odd, and $P(0,y)$ becomes $-f(y)^2=-yf(y)$. So $f(y)\\in\\{0,y\\}$ for each $y$.\nSuppose there were $a\\neq 0$ with $f(a)=a$ and $b\\neq 0$ with $f(b)=0$. Then $P(a,b)$ gives $f(a+b)f(a-b)=a^2$. But the left side is either $0$ or $(a+b)(a-b)=a^2-b^2$, and neither equals $a^2$.\nHence $f\\equiv 0$ or $f(x)=x$ for all $x$. Both satisfy the equation: for $f(x)=x$, $(x+y)(x-y)=x^2-y^2$. Also $f\\equiv 0$ is the case $c=0$ of the family above.\n\nAnswer: $f(x)=x$, or $f(x)=0$ for $x\\neq 0$ with arbitrary $f(0)=c$.",
+      "answer": "$f(x)=x$ for all $x\\in\\mathbb{R}$; or $f(x)=0$ for all $x\\neq 0$ and $f(0)=c$, where $c\\in\\mathbb{R}$ is an arbitrary constant (in particular $f\\equiv 0$)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two families of solutions: the identity function f(x)=x, and the function equal to 0 for every x≠0 with f(0) an arbitrary real constant. The student's remark that this includes f≡0 is consistent with the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.3",
+      "solution": "The exponent was evidently lost from the statement: since $n$ is quantified, the intended expression is $N=1324+279m+5^n$. (Read literally, $1329+279m\\equiv 6 \\pmod 9$ is divisible by $3$ but not by $9$, so it is never a perfect power.) Note that $279=9\\cdot 31$.\\n\\n**$k=2$ is impossible.** Suppose $N=a^2$.\\n\\n- Mod 3: $1324\\equiv 1$ and $5^n\\equiv(-1)^n$, so $a^2\\equiv 1+(-1)^n \\pmod 3$. If $n$ is even, $a^2\\equiv 2 \\pmod 3$, which is impossible. Hence $n$ is odd and $3\\mid a^2$, so $9\\mid a^2$.\\n- Mod 9: $1324=9\\cdot147+1$, so $0\\equiv 1+5^n \\pmod 9$, i.e. $5^n\\equiv 8 \\pmod 9$. Powers of $5$ mod $9$ repeat with period $6$: $5,7,8,4,2,1$. Thus $n\\equiv 3 \\pmod 6$, and in particular $3\\mid n$.\\n- Mod 31: $5^3=125=4\\cdot 31+1$, so $5^n\\equiv 1 \\pmod{31}$. Also $1324=42\\cdot 31+22$. Hence $a^2\\equiv 22+1=23 \\pmod{31}$.\\n\\nThe nonzero squares mod $31$ are $\\{1,2,4,5,7,8,9,10,14,16,18,19,20,25,28\\}$, which does not contain $23$. Equivalently, $\\left(\\frac{23}{31}\\right)=\\left(\\frac{-1}{31}\\right)\\left(\\frac{2}{31}\\right)^3=-1$. This is a contradiction, so $N$ is never a perfect square.\\n\\n**$k=3$ is attained.** Take $m=5$, $n=2$: $1324+279\\cdot 5+5^2=1324+1395+25=2744=14^3$.\\n\\n($k=1$ is trivial, which is why $k\\ge 2$ is required.) Therefore the smallest such $k$ is $3$.",
+      "answer": "k = 3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state k = 3; the only difference is LaTeX formatting, so they give the same result."
+      }
+    }
+  ]
+}

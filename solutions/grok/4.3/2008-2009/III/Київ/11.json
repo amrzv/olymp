@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "Let a=2008, b=2009. Denote x=\\sqrt{a+\\sqrt{b}}+\\sqrt{b+\\sqrt{a}}, y=\\sqrt{a+\\sqrt{a}}+\\sqrt{b+\\sqrt{b}}. Let \\delta=\\sqrt{b}-\\sqrt{a}>0. Then p=\\sqrt{a+\\sqrt{b}}-\\sqrt{a+\\sqrt{a}}=\\delta/(\\sqrt{a+\\sqrt{b}}+\\sqrt{a+\\sqrt{a}}), q=\\sqrt{b+\\sqrt{b}}-\\sqrt{b+\\sqrt{a}}=\\delta/(\\sqrt{b+\\sqrt{b}}+\\sqrt{b+\\sqrt{a}}). Thus y-x=q-p. Let d_p=\\sqrt{a+\\sqrt{b}}+\\sqrt{a+\\sqrt{a}}, d_q=\\sqrt{b+\\sqrt{b}}+\\sqrt{b+\\sqrt{a}}. Since a+\\sqrt{b} < b+\\sqrt{a} (as a-b+\\sqrt{b}-\\sqrt{a}=-1+1/(\\sqrt{a}+\\sqrt{b})<0), it follows that \\sqrt{a+\\sqrt{b}}<\\sqrt{b+\\sqrt{a}}. Also a+\\sqrt{a}<b+\\sqrt{b}, so \\sqrt{a+\\sqrt{a}}<\\sqrt{b+\\sqrt{b}}. Hence d_p<d_q, so p>q and y-x<0, i.e. x>y.",
+      "answer": "\\sqrt{2008 + \\sqrt{2009}} + \\sqrt{2009 + \\sqrt{2008}} > \\sqrt{2008 + \\sqrt{2008}} + \\sqrt{2009 + \\sqrt{2009}}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference states 'first number is greater'; student's inequality directly asserts the same relation between the two expressions."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "Let \\(a = n\\), \\(b = \\frac{2009}{n^2}\\). Then \\(f(x) = \\cos(ax)\\sin(bx) = \\frac12\\bigl[\\sin((a+b)x) + \\sin((b-a)x)\\bigr]\\). For \\(f(x+3\\pi) = f(x)\\) for all \\(x\\) with \\(a \\ne b\\), the frequencies being distinct requires \\((a+b) \\cdot 3\\pi = 2\\pi k\\) and \\((b-a) \\cdot 3\\pi = 2\\pi m\\) for integers \\(k,m\\). This yields \\(a \\cdot 3\\pi = \\pi p\\) and \\(b \\cdot 3\\pi = \\pi q\\) with \\(p = 3n\\), \\(q = 3b\\) integers of the same parity. Thus \\(n^2 \\mid 6027\\). Factorization gives \\(6027 = 3 \\cdot 7^2 \\cdot 41\\), so the only square divisors are \\(1\\) and \\(49\\), hence \\(n=1,7\\). Both cases satisfy the parity condition (\\(p,q\\) both odd).",
+      "answer": "{1,7}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference specifies n ∈ {1;7} (solution set for n); student gives the set {1,7} itself. These denote the same mathematical result (n=1 or n=7)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "The positions of the number 1 form a permutation matrix: row \\(i\\) contains a 1 in column \\(\\pi(i)\\) for a permutation \\(\\pi\\). Let \\(n = 2009\\) and let \\(c = 1005\\) be the center. The Chebyshev distance is \\(d((i, j), (c, c)) = \\max(|i - c|, |j - c|) \\). The goal is to maximize the minimum such distance over all positions of the 1's.\n\nTo achieve minimum distance at least \\(d\\), no 1 may lie in the square of radius \\(d-1\\) centered at \\((c, c)\\). This forbidden square has side length \\(m = 2d - 1\\) and occupies the central \\(m\\) rows and central \\(m\\) columns.\n\nThe \\(m\\) central rows may receive a 1 only in one of the \\(n - m\\) outer columns. Such an assignment is possible if and only if \\(m \\le n - m\\), i.e., \\(m \\le \\lfloor n/2 \\rfloor = 1004\\). Since \\(m = 2d - 1\\) is odd, the largest admissible \\(m\\) is 1003, which gives \\(d = 502\\).\n\nFor \\(d = 502\\), \\(m = 1003 \u0003 n - m = 1006 \u0003 1003 \u0003 1006\\), so the required matching exists (assign the central rows to 1003 of the outer columns; the remaining rows may be assigned arbitrarily). For \\(d = 503\\), \\(m = 1005 > 1004 = n - m\\), which is impossible.\n\nThus the maximum attainable value is 502.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: 502"
+      }
+    }
+  ]
+}

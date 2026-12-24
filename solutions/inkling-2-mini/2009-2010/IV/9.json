@@ -1,0 +1,55 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/9.md#1",
+      "solution": "Нехай $S_n=\\sum_{k=1}^n (-1)^{k+1}/k$. Тоді $S_{2m+2}-S_{2m}=\\frac1{(2m+1)(2m+2)}>0$, тож парні члени зростають. А $S_{2m+1}-S_{2m-1}= -\\frac1{2m(2m+1)}<0$, тож непарні члени спадають. Найбільше парне число серед заданих — $S_{2010}$, найменше непарне — $S_{2009}$, і $S_{2010}=S_{2009}-\\frac1{2010}<S_{2009}$. Отже всі парні члени менші за всі непарні. Парних членів 1005, тому у порядку зростання спочатку стоять $S_2,S_4,\\ldots,S_{2010}$ (позиції 1–1005), далі — непарні члени у порядку спадання індексів: $S_{2009},S_{2007},\\ldots,S_1$ (позиції 1006–2010). На позиції 1000 стоїть $S_{2\\cdot1000}=a_{2000}$. Для позиції 2000 номер у непарному блоці дорівнює $q=2000-1005=995$; відповідний індекс $r=1006-q=11$, тобто $n=2r-1=21$. Отже на 2000-му місці стоїть $a_{21}$.",
+      "answer": "1. $a_{2000}=\\sum_{k=1}^{2000}(-1)^{k+1}/k$; 2. $a_{21}=\\sum_{k=1}^{21}(-1)^{k+1}/k$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers refer to the same two quantities, a_2000 and a_21. The reference names them by their sequence notation; the student writes the same terms in explicit partial-sum form (a_n = sum_{k=1}^n (-1)^{k+1}/k), which is just an expanded representation of those identical numbers. Only the level of explicitness differs, not the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#2",
+      "solution": "Нехай P(x)=-2x, Q(x)=x^2, R(x)=0. Тоді Q та R невід'ємні для всіх дійсних x. Рівняння набуває вигляду -2x+sqrt(x^2)+sqrt(x^2+sqrt(0)) = -2x+|x|+|x| = -2x+2|x|. Для кожного x≥0 це дорівнює 0, тож коренів нескінченно багато (усі невід'ємні числа). Але для x<0 вираз дорівнює -4x ≠ 0; наприклад, при x=-1 він дорівнює 4. Отже, не всі дійсні числа є коренями.",
+      "answer": "Ні",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference means \"not necessarily/not required\" (a necessity claim is denied, possibly allowing some cases), while the student's bare \"Ні\" is a simple negative answer; without context they are not guaranteed to denote the same quantified meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#5",
+      "solution": "Нехай \\alpha_i — внутрішні кути, i=1,\\dots,n. Для опуклого багатокутника 0<\\alpha_i<180°, а сума кутів дорівнює (n-2)\\cdot180°. Зовнішній кут при вершині \\varepsilon_i=180°-\\alpha_i є цілим числом градусів і задовольняє 1\\le\\varepsilon_i\\le179; також \\sum_{i=1}^n \\varepsilon_i = n\\cdot180°-(n-2)\\cdot180°=360°. Оскільки кожен \\varepsilon_i\\ge1, маємо n\\le\\sum_{i=1}^n\\varepsilon_i=360. Рівність досягається регулярним 360-кутником: його внутрішній кут дорівнює ((360-2)\\cdot180°)/360 =179° — ціле число градусів. Отже максимум становить 360.",
+      "answer": "360",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 360, so they denote the identical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#6",
+      "solution": "By the angle bisector theorem, \\frac{BL}{LC}=\\frac{AB}{AC}=\\frac12, so AC=2c where c=AB. Set A=(0,0), C=(2c,0), B=(u,v), u^2+v^2=c^2. The internal bisector AD has direction (u+c,v), since it is the sum of the unit vectors along AB and AC multiplied by c. The circumcircle through A and C is X^2+Y^2-2cX+\\lambda Y=0; substituting B gives \\lambda v=c(2u-c). Substituting (X,Y)=t(u+c,v) into the circle equation gives t[2c(u+c)t-3c^2]=0. For D, t\\ne0, hence X_D=t(u+c)=\\frac{3c}{2}. Because DK\\perp AC and AC is horizontal, M is the projection of D onto AC; thus AM=\\frac{3c}{2} and MC=2c-\\frac{3c}{2}=\\frac c2. Therefore \\frac{AM}{MC}=3.",
+      "answer": "\\frac{AM}{MC}=3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers express the same relation AM/MC = 3; they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#7",
+      "solution": "Let the centers be at integer points (i,j,k) with 0<=i,j,k<=n-1. If a line contains exactly n lattice points, write its primitive direction as (a,b,c), gcd(a,b,c)=1. The n points are consecutive along the line, so their coordinate span in any nonzero component is (n-1)|a| etc. Since this must be at most n-1, we have |a|,|b|,|c|<=1. Thus only directions with entries in {-1,0,1} occur.\\n\\nFix a canonical representative of each unoriented direction (first nonzero component positive). If the support has size k and z=3-k zero components, then along increasing parameter t the coordinates on the support are forced to be all values 0,...,n-1: if the sign is +1 they are r,r+? precisely x_i(r)=r; if the sign is -1 they are n-1-r. The zero components may be chosen freely in {0,...,n-1}. Hence for each such direction there are n^z lines containing exactly n points.\\n\\nCounting directions: axis directions: 3, with z=2, giving 3n^2. Plane diagonal directions: choose the pair of support axes (3 ways) and relative sign pattern up to global sign (2 ways), total 6, with z=1, giving 6n. Body diagonal directions: 4 unoriented directions, with z=0, giving 4. Therefore\\nN(n)=3n^2+6n+4=3(n+1)^2+1.\\n\\nWe need N(n) to be a power of two. Put x=n+1 (>2) and suppose 3x^2+1=2^m. Modulo 3 gives m even, say m=2r. Then (2^r)^2-3x^2=1, i.e. X^2-3Y^2=1 with X=2^r and Y=x>2. The positive solutions of this Pell equation are\\nX_j+Y_j\\sqrt3=(2+\\sqrt3)^j.\\nWe need X_j to be a power of two. For j even, write j=2s; then X_{2s}=2X_s^2-1? More directly use modulo 8/16 and the recurrence. The sequence X_j satisfies X_0=1,X_1=2,X_{j+2}=4X_{j+1}-X_j. Modulo 3 it is periodic: X_j mod3 = (-1)^j? Let's compute: X_0=1,X_1=2≡-1,X_2=7≡1,X_3=26≡-1, so X_j≡(-1)^j mod3. If j is odd and X_j=2^r with r>=? then 2^r≡±1 mod3; possible. Need stronger.\\nUse modulo 8: powers of two for r>=3 are 0 mod8, but X_j sequence mod8: X_0=1,X_1=2,X_2=7,X_3=26≡2,X_4=97≡1,X_5=362≡2? Let's compute recurrence mod8: X_{j+2}=4X_{j+1}-X_j. Starting 1,2 -> X_2=8-1=7; X_3=28-2=26≡2; X_4=104-7=97≡1; X_5=388-26=362≡2? 362 mod8=2 (360+2) yes; pattern period 3: 1,2,7,2,1,2,... Wait check X_6=4*362-97=1448-97=1351 mod8 = 7? 1344+7 yes. So residues cycle 1,2,7,2,1,2,7,... period3? Sequence j:0->1,1->2,2->7,3->2,4->1,5->2,6->7. Yes for r>=3 need X_j≡0 mod8, impossible since residues are 1,2,7 only. Thus r<=2. If r=1, X=2 -> j=1 gives Y=1 (n=0). If r=2, X=4; solve 16-3Y^2=1 =>3Y^2=15=>Y^2=5 impossible. Hence no solution with x>2.\\n\\nTherefore there is no n>1 for which the number of interesting lines is a power of two.",
+      "answer": "No. For every n>1, the number of interesting lines is 3n^2+6n+4=3(n+1)^2+1, and this is never a power of 2.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same substantive conclusion: no such cube exists / No. The student's added formula and statement that it is never a power of 2 are supporting detail rather than a different final result."
+      }
+    }
+  ]
+}

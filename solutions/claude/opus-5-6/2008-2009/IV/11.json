@@ -1,0 +1,65 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/11.md#1",
+      "solution": "We look for real solutions.\n\n**Reduction.** The first equation gives $y = -(x+z)$. Then $xy+yz = y(x+z) = -(x+z)^2$, so the second equation becomes $(x+z)^2 = axz$, i.e.\n$$x^2 + (2-a)xz + z^2 = 0. \\quad (1)$$\nThus solutions of the system correspond one-to-one to pairs $(x,z)$ satisfying (1), with $y=-(x+z)$. The pair $x=z=0$ always satisfies (1), so $(0,0,0)$ is a solution for every $a$. The system therefore has a unique solution exactly when (1) has no other real solutions.\n\n**Case $0<a<4$.** Completing the square, (1) takes the form\n$$\\left(x+\\frac{(2-a)z}{2}\\right)^2 + \\frac{a(4-a)}{4}\\,z^2 = 0.$$\nSince $\\frac{a(4-a)}{4}>0$, both terms must be zero. Hence $z=0$, then $x=0$ and $y=0$, so the solution is unique.\n\n**Case $a\\le 0$ or $a\\ge 4$.** Put $z=1$ in (1): the equation $t^2+(2-a)t+1=0$ has discriminant $(2-a)^2-4=a(a-4)\\ge 0$, so it has a real root $t$. Then $(x,y,z)=(t,\\,-t-1,\\,1)$ is a solution different from $(0,0,0)$, so the solution is not unique.\n\nTherefore the system has a unique solution exactly when $0<a<4$.",
+      "answer": "$a \\in (0, 4)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same open interval 0 < a < 4; the only difference is spacing in the notation."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#2",
+      "solution": "Множина $M$ складається з усіх десяти натуральних дільників числа $48$, тому $x\\mapsto \\frac{48}{x}$ є взаємно однозначним відображенням $M$ на себе.\n\n**1. Симетрія.** Позначимо через $P(A)$ добуток елементів підмножини $A$. Кожній чотирьохелементній підмножині $A=\\{a,b,c,d\\}$ поставимо у відповідність підмножину $A'=\\left\\{\\frac{48}{a},\\frac{48}{b},\\frac{48}{c},\\frac{48}{d}\\right\\}$. Вона теж чотирьохелементна, і $(A')'=A$, тож це взаємно однозначна відповідність на сукупності всіх чотирьохелементних підмножин. При цьому $P(A)\\cdot P(A')=48^4=2304^2$, тому $P(A)>2304$ тоді й лише тоді, коли $P(A')<2304$. Отже, підмножин із добутком, більшим за $2304$, стільки ж, скільки підмножин із добутком, меншим від $2304$. Позначимо цю кількість через $n$.\n\n**2. Порівняння.** Нехай $k$ — кількість підмножин із добутком, що дорівнює $2304$. Маємо $k\\ge 1$, бо, наприклад, $1\\cdot 2\\cdot 24\\cdot 48=2304$. Оскільки $2009<2304$, то:\n- підмножин із добутком, більшим за $2009$, не менше ніж $n+k\\ge n+1$;\n- підмножин із добутком, меншим від $2009$, не більше ніж $n$.\n\nОтже, підмножин із добутком, більшим за $2009$, більше.\n\n**Зауваження (точні кількості).** Добуток чотирьох елементів $M$ має вигляд $2^s3^t$, де $0\\le t\\le 4$. Серед таких чисел строго між $2009$ і $2304$ лежить лише $2048=2^{11}$, але воно не досягається: найбільший добуток чотирьох степенів двійки з $M$ дорівнює $2\\cdot4\\cdot8\\cdot16=1024$. Добуток $2304=2^8\\cdot 3^2$ мають саме підмножини $\\{3\\cdot2^i,3\\cdot2^j,2^p,2^q\\}$, де $i<j$, $p<q$, показники взято з $\\{0,1,2,3,4\\}$ і $i+j+p+q=8$. Кількість пар показників із сумою $1,2,\\dots,7$ дорівнює відповідно $1,1,2,2,2,1,1$, тому $k=1+1+4+4+4+1+1=16$. Усього підмножин $C_{10}^4=210$, звідки $n=\\frac{210-16}{2}=97$. Отже, підмножин із добутком, більшим за $2009$, рівно $97+16=113$, а з меншим — $97$.",
+      "answer": "Більше тих підмножин, добуток елементів у яких більший за $2009$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that there are more sets (subsets) whose product of elements is greater than 2009; the only difference is the wording 'множин' versus 'підмножин', which does not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#4",
+      "solution": "The idea is to apply the condition to one infinite family of admissible quadruples and compare leading coefficients.\n\n1) The family. For $m=3,6,9,\\ldots$ let\n$$x=m^2-1,\\quad y=2m+1,\\quad z=x+y=m^2+2m,\\quad t=m^2+m+1.$$\nThese numbers are admissible:\n(a) Since $z=x+y$, we have $x^2+y^2+z^2=2(x^2+xy+y^2)$, and $x^2+xy+y^2=(m^2-1)^2+(m^2-1)(2m+1)+(2m+1)^2=m^4+2m^3+3m^2+2m+1=(m^2+m+1)^2=t^2$. Hence $x^2+y^2+z^2=2t^2$.\n(b) They are pairwise distinct natural numbers: $x-y=(m-1)^2-3>0$, $t-x=m+2>0$, $z-t=m-1>0$, so $y<x<t<z$.\n(c) A common divisor of $x$ and $y$ divides $(2m-1)y-4x=(4m^2-1)-(4m^2-4)=3$, but $3\\nmid 2m+1=y$ because $3\\mid m$. So $\\gcd(x,y,z,t)=1$.\n\nMoreover, $xy+yz+zx=xy+(x+y)^2=(x^2+xy+y^2)+2xy=t^2+2xy$.\n\n2) Polynomial identity. The condition therefore gives, for all $m=3,6,9,\\ldots$,\n$$2P(t)+2P(t^2+2xy)=P(2t^2),\\qquad t=m^2+m+1,\\ xy=(m^2-1)(2m+1).\\quad (1)$$\nBoth sides are polynomials in $m$ that agree at infinitely many points, so (1) is an identity in $m$.\n\n3) $P$ is constant. Suppose $\\deg P=n\\ge 1$ with leading coefficient $a\\ne 0$. As polynomials in $m$, $t^2+2xy=m^4+\\ldots$ and $2t^2=2m^4+\\ldots$, while $P(t)$ has degree only $2n<4n$. Comparing the coefficients of $m^{4n}$ in (1) gives $2a=2^n a$, so $n=1$.\n\nThen $P(u)=au+b$, and (1) becomes $2at+2b+2at^2+4axy+2b=2at^2+b$, that is, $4axy+2at+3b=0$ identically in $m$. But $xy=2m^3+\\ldots$ and $t$ has degree 2, so the coefficient of $m^3$ on the left is $8a\\ne 0$, a contradiction.\n\n4) Constants. If $P\\equiv c$, the condition reads $4c=c$, so $c=0$. The zero polynomial clearly satisfies the condition.\n\nHence the only such polynomial is $P(x)\\equiv 0$.",
+      "answer": "$P(x)\\equiv 0$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer consists of three polynomials: P(x) = x, P(x) = 0, and P(x) = -2. The student gives only P(x) ≡ 0, omitting P(x) = x and P(x) = -2, so the solution sets differ."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#5",
+      "solution": "We solve over the real numbers. Let $f(t)=2t^3+t-2$. This function is strictly increasing on $\\mathbb{R}$, and the system reads $x^3=f(y),\\; y^3=f(z),\\; z^3=f(x)$.\n\n**Step 1: all variables are equal.** Suppose $x\\ge y$. Then $x^3\\ge y^3$, i.e. $f(y)\\ge f(z)$, so $y\\ge z$ because $f$ is increasing. Then $y^3\\ge z^3$, i.e. $f(z)\\ge f(x)$, so $z\\ge x$. Thus $x\\ge y\\ge z\\ge x$, which gives $x=y=z$.\n\nIf $x\\le y$, the same argument with all inequalities reversed gives $x\\le y\\le z\\le x$, so again $x=y=z$.\n\n**Step 2: finding the value.** Put $x=y=z=t$. Each equation becomes $t^3=2t^3+t-2$, i.e. $t^3+t-2=0$, which factors as $(t-1)(t^2+t+2)=0$. The quadratic $t^2+t+2$ has discriminant $1-8=-7<0$, so it has no real roots. Hence $t=1$.\n\n**Check.** For $x=y=z=1$ each equation reads $1=2+1-2$, which is true. Therefore the only real solution is $(1,1,1)$.",
+      "answer": "$(x,y,z)=(1,1,1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the single solution x = 1, y = 1, z = 1; the ordered triple (1,1,1) is just a different notation for x = y = z = 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#6",
+      "solution": "Позначимо $k=|m|$. Коли $m$ пробігає всі цілі числа, $k$ пробігає всі цілі невід'ємні числа. Тому умова рівносильна такій: для всіх $n\\in\\mathbb{Z}$ та всіх цілих $k\\ge 0$\n$$f(n(k+2))-f(n(k+1))=f(n(k+1))-f(nk).\\qquad (1)$$\n\nНеобхідність. Нехай $f$ задовольняє умову, $c=f(0)$.\n\n1) Підставимо в (1) $n=1$: $f(k+2)-f(k+1)=f(k+1)-f(k)$ для всіх $k\\ge 0$. Отже, $f(0),f(1),f(2),\\ldots$ — арифметична прогресія з різницею $a=f(1)-f(0)$, тобто $f(x)=ax+c$ для всіх цілих $x\\ge 0$.\n\n2) Підставимо в (1) $n=-1$: $f(-(k+2))-f(-(k+1))=f(-(k+1))-f(-k)$ для всіх $k\\ge 0$. Отже, $f(0),f(-1),f(-2),\\ldots$ — арифметична прогресія з різницею $f(-1)-f(0)$. Позначивши $b=f(0)-f(-1)$, маємо $f(-k)=c-bk$, тобто $f(x)=bx+c$ для всіх цілих $x\\le 0$.\n\nЧисла $a,b,c$ цілі, бо $f$ набуває цілих значень.\n\nДостатність. Нехай $a,b,c$ — довільні цілі числа, $f(x)=ax+c$ при $x\\ge 0$ і $f(x)=bx+c$ при $x<0$. Тоді $f$ набуває цілих значень, а при $x=0$ обидві формули дають те саме значення $c$. Для $k\\ge 0$ числа $nk,\\ n(k+1),\\ n(k+2)$ усі невід'ємні, якщо $n\\ge 0$, і всі недодатні, якщо $n<0$. Тому на всіх трьох числах $f$ задається однією формулою $f(x)=dx+c$, де $d=a$ при $n\\ge 0$ і $d=b$ при $n<0$. Отже,\n$$f(nk)+f(n(k+2))=dn(2k+2)+2c=2\\bigl(dn(k+1)+c\\bigr)=2f(n(k+1)),$$\nтобто умова виконується.\n\nОтже, шукані функції — це саме функції вигляду $f(x)=ax+c$ при $x\\ge 0$, $f(x)=bx+c$ при $x<0$ з довільними цілими $a,b,c$ (зокрема, при $a=b$ отримуємо всі лінійні функції з цілими коефіцієнтами).",
+      "answer": "$f(x)=\\begin{cases} ax+c, & x\\ge 0,\\\\ bx+c, & x<0,\\end{cases}$ де $a,b,c$ — довільні цілі числа",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same family: integer-valued piecewise linear functions with arbitrary integer slopes on the positive and negative integers and a common arbitrary integer constant term. The student's b and c are just the reference's c and b renamed. The reference does not explicitly list the value at 0, but the shared constant naturally gives f(0) = b, which agrees with the student's f(0) = c. The student's domain is implicitly the integers, as in the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#8",
+      "solution": "Model the cities as vertices and the roads as edges of a connected graph $G$ with $n$ vertices. As usual, each road joins two different cities, and any two cities are joined by at most one road. Every degree is at least $m$. The king's tour is a path through all vertices (he need not return to the start), so we seek the smallest $n$ for which such a graph can have no Hamiltonian path.\n\nLower bound: $n\\ge 2m+2$. Suppose $G$ has no Hamiltonian path, and let $v_1v_2\\dots v_k$ be a longest path in $G$, so $k<n$. All neighbours of $v_1$ and of $v_k$ lie on this path, since otherwise it could be extended. In particular $k\\ge m+1\\ge 4$.\n\nClaim: $G$ has no cycle whose vertex set is exactly $\\{v_1,\\dots,v_k\\}$. Suppose there is one. Since $G$ is connected and $k<n$, some vertex $u$ outside the cycle is adjacent to a vertex $w$ on it. Going from $u$ to $w$ and then around the whole cycle gives a path with $k+1$ vertices, which contradicts maximality.\n\nNow define $A=\\{i: 1\\le i\\le k-1,\\ v_1v_{i+1}\\text{ is an edge}\\}$ and $B=\\{i: 1\\le i\\le k-1,\\ v_iv_k\\text{ is an edge}\\}$. Since all neighbours of $v_1$ and $v_k$ are on the path, $|A|=\\deg v_1\\ge m$ and $|B|=\\deg v_k\\ge m$.\n\nIf some $i$ belonged to both $A$ and $B$, then $v_1v_2\\dots v_i\\,v_kv_{k-1}\\dots v_{i+1}\\,v_1$ would be a cycle through exactly the vertices $v_1,\\dots,v_k$, contradicting the claim. (For $i=1$ or $i=k-1$ this is simply the path closed by the edge $v_1v_k$.) Hence $A$ and $B$ are disjoint subsets of $\\{1,\\dots,k-1\\}$, so $2m\\le |A|+|B|\\le k-1$. Therefore $k\\ge 2m+1$ and $n\\ge k+1\\ge 2m+2$.\n\nExample with $2m+2$ cities. Split the cities into a group $X$ of $m$ cities and a group $Y$ of $m+2$ cities, and join every city of $X$ to every city of $Y$, with no other roads. The graph is connected, cities of $X$ have degree $m+2$, and cities of $Y$ have degree $m$, so the conditions hold. Any route alternates between $X$ and $Y$. A route visiting each city at most once uses at most $m$ cities of $X$, so it contains at most $m+1$ cities of $Y$. Since $|Y|=m+2$, all cities cannot be visited exactly once.\n\nHence the smallest possible number of cities is $2m+2$.",
+      "answer": "$2m+2$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference's final answer is 2m+2 (the remaining text is a proof), and the student's answer is also 2m+2, so they are identical."
+      }
+    }
+  ]
+}

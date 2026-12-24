@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "Початкова ціна \\(p=1{,}5\\). Після підвищення на \\(5\\%\\) та \\(6\\%\\) і зниження на \\(11\\%\\) нова ціна дорівнює\n\\[\n1{,}5\\cdot 1{,}05\\cdot 1{,}06\\cdot 0{,}89=1{,}5\\cdot\\frac{21}{20}\\cdot\\frac{53}{50}\\cdot\\frac{89}{100}=1{,}5\\cdot\\frac{99057}{100000}=1{,}485855.\n\\]\nОскільки \\(1{,}485855\\ne 1{,}5\\), ціна змінилася (зменшилася).",
+      "answer": "так (зменшилася до \\(1.485855\\) грн)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference states only that the quantity changed and decreased (qualitative). Student affirms yes and specifies a precise new value 1.485855 UAH. The added numerical result is a substantive difference, so the answers do not denote the same mathematical outcome."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "Тризначні натуральні числа — це числа $n$ з діапазону $100 \\leqslant n \\leqslant 999$. Потрібно знайти кількість таких $n$, для яких $n \\equiv 3 \\pmod{8}$, тобто $n = 8k + 3$ для цілого $k$.\n\nНайменше відповідне $k$: $8k + 3 \\geqslant 100 \\implies k \\geqslant 13$ (оскільки при $k = 12$ отримуємо $99$, яке не є тризначним). Отже, найменше число — $8 \\cdot 13 + 3 = 107$.\n\nНайбільше відповідне $k$: $8k + 3 \\leqslant 999 \\implies k \\leqslant 124$ (оскільки при $k = 125$ отримуємо $1003 > 999$). Отже, найбільше число — $8 \\cdot 124 + 3 = 995$.\n\nКількість цілих $k$ від $13$ до $124$ включно дорівнює $124 - 13 + 1 = 112$.\n\nАльтернативно, це арифметична прогресія $107, 115, \\dots, 995$ з різницею $8$, кількість членів якої $\\dfrac{995 - 107}{8} + 1 = 112$.",
+      "answer": "112",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 112, so they match exactly."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Позначимо множини: \\(A\\) — англійська, \\(G\\) — німецька, \\(F\\) — французька.\n\nДано: \\(|A|=28\\), \\(|G|=30\\), \\(|F|=42\\), \\(|A\\cap G|=8\\), \\(|A\\cap F|=10\\), \\(|G\\cap F|=5\\), \\(|A\\cap G\\cap F|=3\\).\n\nЛише англійська:\n\\[|A|-|A\\cap G|-|A\\cap F|+|A\\cap G\\cap F|=28-8-10+3=13.\\]\n\nЛише німецька:\n\\[|G|-|A\\cap G|-|G\\cap F|+|A\\cap G\\cap F|=30-8-5+3=20.\\]\n\nЛише французька:\n\\[|F|-|A\\cap F|-|G\\cap F|+|A\\cap G\\cap F|=42-10-5+3=30.\\]\n\nЗа принципом включення-виключення:\n\\[|A\\cup G\\cup F|=|A|+|G|+|F|-|A\\cap G|-|A\\cap F|-|G\\cap F|+|A\\cap G\\cap F|=28+30+42-8-10-5+3=80.\\]\n\nНе вивчають жодної мови: \\(100-80=20\\).\n\nОтже, лише англійську — 13, лише французьку — 30, лише німецьку — 20, жодної — 20.",
+      "answer": "13, 30, 20, 20",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers report the same four quantities 13, 20, 20 and 30 (only-English, only-German, only-French, none). Differences are only language/labels versus a bare list and the order of the middle two values, which are ignored for solution sets."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "Нехай $x$ — кількість правильно розв’язаних задач, $y$ — кількість неправильно розв’язаних задач. Тоді\n\\[x+y\\le 20,\\qquad 8x-5y=13,\\]\nде $x,y$ — невід’ємні цілі числа, а кількість спроб дорівнює $x+y$.\n\nЗ рівняння $8x-5y=13$ маємо\n\\[8x\\equiv 13\\pmod{5}\\implies 3x\\equiv 3\\pmod{5}\\implies x\\equiv 1\\pmod{5}.\\]\nОтже, $x=5k+1$ для цілого $k\\ge 0$. Підстановка дає\n\\[y=8k-1.\\]\nУмова $y\\ge 0$ вимагає $k\\ge 1$. Крім того, $x+y\\le 20$:\n\\[\n(5k+1)+(8k-1)=13k\\le 20\\implies k=1.\n\\]\nТоді $x=6$, $y=7$, кількість спроб $x+y=13$.\n\nПеревірка: $8\\cdot 6-5\\cdot 7=48-35=13$, і $6+7=13\\le 20$. Інших допустимих пар $(x,y)$ немає.",
+      "answer": "13",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference gives a full descriptive statement (attempted 13 problems: 6 correct, 7 incorrect). Student gives only the bare number 13. These do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "Розв’яжемо рівняння відносно $x$:\n$$ax-x=a+1\\implies x(a-1)=a+1.$$\nПри $a=1$ рівняння перетворюється на суперечність $0=2$, отже коренів немає. При $a\\neq 1$\n$$x=\\frac{a+1}{a-1}=1+\\frac{2}{a-1}.$$\nНехай $a$ — натуральне число, $a\\ge 2$. Тоді $d=a-1$ — натуральне число і $x=1+\\frac{2}{d}$. Для того щоб корінь $x$ був парним цілим числом, необхідно, щоб $d$ ділив $2$. Додатні дільники числа $2$ — це $1$ і $2$.\n- Якщо $d=1$, то $a=2$ і $x=3$ (непарне).\n- Якщо $d=2$, то $a=3$ і $x=2$ (парне).\nОтже, єдине натуральне значення $a$, при якому рівняння має парний корінь, є $a=3$.",
+      "answer": "a=3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state a = 3; differences are only in LaTeX/formatting."
+      }
+    }
+  ]
+}

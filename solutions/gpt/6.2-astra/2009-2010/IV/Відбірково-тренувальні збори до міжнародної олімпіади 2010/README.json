@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.1",
+      "solution": "Mark each two-red hand R and each two-white hand W. The numbers of R and W markers are equal: relative to one red card per player, each R contributes a surplus of one and each W a deficit of one.\n\nIn each round, a player retains a red card exactly when their seat was marked R, and receives a white card exactly when the seat to their right was marked W. Thus R markers stay in place, W markers move one seat to the left, and when a W reaches an R, both disappear.\n\nIf any markers remained after 2009 rounds, there would be a surviving marker of each type. The R would have stayed at its seat throughout, while the W, counting its starting seat, would have visited all 2010 seats. It could not have visited the R seat and survived. Hence all hands are mixed by round 2009.\n\nThis bound is attained by placing a single W immediately to the left of a single R, with all other hands mixed. Moving left, the W takes exactly 2009 rounds to reach the R.",
+      "answer": "2009",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 2009."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.3",
+      "solution": "Writing \\(t=x+y\\), we have\n\\[f(xf(t))=f((t-x)f(x))+x^2.\\tag{1}\\]\nSetting \\(x=0\\) gives \\(f(tf(0))=f(0)\\) for all \\(t\\). If \\(f(0)\\ne0\\), this makes \\(f\\) constant, which is impossible in (1). Thus \\(f(0)=0\\), and taking \\(t=x\\) yields\n\\[f(xf(x))=x^2.\\tag{2}\\]\nIn particular, \\(f\\) vanishes only at zero. If \\(f(s)=f(t)\\) with \\(s\\ne0\\), then (1) at \\(x=s\\) and (2) give \\(f((t-s)f(s))=0\\), hence \\(t=s\\). Thus \\(f\\) is injective. Comparing (2) at \\(x\\) and \\(-x\\) now gives \\(f(-x)=-f(x)\\).\n\nAdding (1) at \\(t\\) and \\(-t\\) and using oddness gives\n\\[f((x+t)f(x))+f((x-t)f(x))=2x^2.\\]\nFor \\(a=xf(x)\\) with \\(x\\ne0\\), the variable \\(z=tf(x)\\) ranges over all reals. Hence, by (2),\n\\[f(a+z)+f(a-z)=2f(a).\\tag{3}\\]\nThis also holds at the center \\(-a\\) by oddness, and at zero. These centers exhaust the reals: whenever \\(f(a)\\ge0\\), choose \\(x\\) with \\(x^2=f(a)\\); then (2) and injectivity give \\(a=xf(x)\\). If \\(f(a)<0\\), the same argument applies to \\(-a\\).\n\nTaking \\(z=a\\) in (3) gives \\(f(2a)=2f(a)\\). Then taking \\(a=(u+v)/2\\) and \\(z=(u-v)/2\\) gives \\(f(u)+f(v)=f(u+v)\\). By this additivity and (2), the original equation reduces to \\(f(xf(y))=f(yf(x))\\). Injectivity gives \\(xf(y)=yf(x)\\), so setting \\(y=1\\) yields \\(f(x)=cx\\) with \\(c=f(1)\\). Equation (2) forces \\(c^2=1\\), and for either such \\(c\\) both sides of the original equation equal \\(x^2+xy\\).",
+      "answer": "\\(f(x)=cx,\\qquad c\\in\\{-1,1\\}.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The choice c = 1 gives f(x) = x, and c = -1 gives f(x) = -x. These are exactly the two functions in the reference answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.1",
+      "solution": "Let \\(\\beta=\\angle ABC\\) and \\(\\gamma=\\angle ACB\\). Projecting the directed segments \\(BA\\) and \\(AC\\) onto the direction from \\(B\\) to \\(C\\) gives \\(BC=AB\\cos\\beta+AC\\cos\\gamma\\). Also, \\(h=AB\\sin\\beta=AC\\sin\\gamma\\). Hence, by the cosine difference formula,\n\\[BC\\cos\\alpha+2h\\sin\\alpha=AB\\cos(\\alpha-\\beta)+AC\\cos(\\alpha-\\gamma)\\le AB+AC.\\]\nSince both side lengths are positive, equality holds precisely when both cosines equal \\(1\\), that is, when \\(\\alpha=\\beta=\\gamma\\).",
+      "answer": "The inequality holds for every triangle, with equality exactly for equilateral triangles.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that equilateral triangles attain equality. The student makes two stronger claims: that only equilateral triangles attain equality and that the inequality holds for every triangle. Neither follows from the reference alone."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.2",
+      "solution": "For (1) and (2), index the primes as \\((p_i)_{i\\in\\mathbb Z}\\). Set \\(a_1=1\\), and for each \\(n>1\\) obtain \\(a_n\\) by replacing every prime factor \\(p_i\\) of \\(n\\) by \\(p_{i+1}\\), keeping its multiplicity. By unique factorization, this map is a bijection: its inverse shifts each prime index down by one. Moreover, \\(a_{kn}=a_k a_n\\), so \\(a_n<a_m\\) implies \\(a_{kn}<a_{km}\\). For any \\(n>1\\), let \\(j\\) be the largest index of a prime dividing \\(n\\). Then \\(p_{j+1}\\) divides \\(a_n\\) but not \\(n\\), so \\(a_n\\ne n\\). This construction answers both parts affirmatively.\n\nFor (3), take any sequence satisfying the condition, and let \\(m\\) be the index with \\(a_m=1\\). If \\(m\\ne1\\), then \\(a_m<a_1\\). Applying the condition with multiplier \\(m\\) gives \\(a_{m^2}<a_m=1\\), which is impossible. Thus \\(a_1=1\\) is unavoidable.",
+      "answer": "1. Yes. 2. Yes. 3. No.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Parts 2 and 3 match: “Так” means “Yes” and “Ні” means “No.” However, the student also answers “Yes” to part 1, which the reference does not address."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.3",
+      "solution": "Cinderella maintains this invariant after each round: the buckets can be labeled \\(A,B,C,D,E\\) in cyclic order so that \\(D,E\\) are empty, \\(B\\) holds at most 1 liter, and \\(A,C\\) together hold at most 1 liter. This holds initially, when all buckets are empty. It ensures that each bucket starts the next round with at most 1 liter, so adding 1 liter cannot make any bucket overflow.\n\nLet \\(a,b,c,d,e\\) be the amounts in liters after the addition. The four buckets other than \\(B\\) previously held at most 1 liter altogether, so \\((a+d)+(c+e)\\le 2\\). If \\(a+d\\le 1\\), Cinderella empties \\(B,C\\), leaving the consecutive triple \\(D,E,A\\). Otherwise \\(c+e\\le 1\\), and she empties \\(A,B\\), leaving \\(C,D,E\\). In either case the endpoints of the remaining triple together hold at most 1 liter, and its middle bucket holds at most 1 liter because it was empty before the addition. Thus the invariant is restored, and Cinderella can prevent overflow indefinitely.",
+      "answer": "No.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference means “No, they will not be able to.” The student's “No” gives the same negative answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#4.3",
+      "solution": "Suppose such an \\(n\\) exists. Choose rationals \\(r_k\\in(1,2)\\) tending to \\(\\sqrt{2}\\), and write \\(r_k=b_k+\\sum_{i=1}^n 1/a_{i,k}\\). Since each reciprocal has absolute value at most \\(1\\), we have \\(|b_k|\\le n+2\\). Thus we can pass to a subsequence on which \\(b_k=b\\) is constant.\n\nFor each \\(i=1,\\ldots,n\\) in turn, if some value of \\(a_{i,k}\\) occurs infinitely often on the current subsequence, restrict to those indices. Otherwise \\(|a_{i,k}|\\to\\infty\\), since every bounded interval contains only finitely many integers. After these \\(n\\) steps, each \\(1/a_{i,k}\\) therefore tends either to a fixed reciprocal or to zero. Taking limits, we obtain that \\(\\sqrt{2}\\) is the sum of \\(b\\) and finitely many rationals, a contradiction.",
+      "answer": "No such \\(n\\) exists.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“Не існує” means “does not exist,” so both answers state that no such n exists."
+      }
+    }
+  ]
+}

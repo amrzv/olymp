@@ -1,0 +1,65 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.1",
+      "solution": "Let n=2010 and let e_i=r_i-1 be the excess of rereds for player i, where r_i is the number of red cards player i holds. Then e_i in {-1,0,1}, and sum e_i=0. Call e_i=1 (RR) a plus, e_i=-1 (WW) a minus, and e_i=0 (RW) empty. Let x_i=[e_i=1] and h_i=[e_i=-1]. A player passes red iff he is not WW, so the flow across each edge is 1-h_i. Counting reds gives the update e_i' = x_i - h_{i-1}. Thus pluses stay fixed, while each minus moves one step forward each round. When a minus lands on a plus, both vanish. Minuses never overtake one another, so each minus annihilates with the first still-alive plus it reaches. The game ends when no minuses remain. The round in which a minus at p annihilates a plus at q equals the forward distance from p to q. Taking partial sums of +1 for minus and -1 for plus around the circle shows that every matched distance is at most n-1, so the game lasts at most n-1 rounds. This bound is attained: put a minus at position p, a plus at p-1, and a balanced block of adjacent pairs (minus then plus) in the remaining positions. The inside pairs annihilate in round 1, and the outer minus then needs n-1=2009 rounds to reach the plus at p-1. Check for n=3 gives 2 rounds and for n=4 gives 3 rounds, matching n-1. Hence the maximum number of rounds is 2009.",
+      "answer": "2009",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the number 2009, so they are identical in meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#1.3",
+      "solution": "Check: f(x)=x gives x(x+y)=xy+x^2 on both sides, and f(x)=-x gives f(-x(x+y))=x^2+xy=f(-xy)+x^2, so both work. Conversely, let f satisfy the equation. (1) x=0 gives f(0)=f(yf(0)) for all y. If f(0)=c\\neq0 then f is constant, contradicting x^2=0 for x\\neq0. So f(0)=0. (2) y=0 gives f(xf(x))=x^2. (3) y=-x gives f(-xf(x))=-x^2. (4) If f(z)=0 then (3) gives 0=-z^2, so z=0. (5) Surjectivity: writing the equation as f(xf(t))=x^2+f((t-x)f(x)) (A), the set V=f(\\mathbb R) satisfies x^2+V\\subseteq V for x\\neq0, and -x^2\\in V for all x; this makes V closed under adding positive reals and unbounded below, so V=\\mathbb R. (6) Injectivity: if f(a)=f(b)=c, then (A) with x=b,t=a and with x=t=b gives f((a-b)c)=0, so (a-b)c=0, hence a=b (if c=0 then a=b=0 by (4)). (7) Oddness: (3) for x and for -x gives f(xf(-x))=-x^2=f(-xf(x)), so by injectivity xf(-x)=-xf(x), i.e. f is odd. (8) Let G=\\{xf(x)\\}. From (2), f(xf(x))=x^2, so G=f^{-1}([0,\\infty)) and G\\cup(-G)=\\mathbb R. Replacing t by -t in (A) and using oddness gives f((t+x)f(x))-f((t-x)f(x))=2x^2. With s=xf(x) and p=(t-x)f(x) this reads f(p+2s)=f(p)+2f(s) for all p and all s\\in G; using oddness this extends to all s\\in\\mathbb R. Taking p=0 gives f(2s)=2f(s), hence f(p+r)=f(p)+f(r): f is additive. (9) By additivity, (A) becomes f(xf(t))=x^2+f(tf(x))-x^2=f(tf(x)). Injectivity gives xf(t)=tf(x), so f(x)=ax with a=f(1). Then f(xf(x))=a^2x^2=x^2 gives a=\\pm1.",
+      "answer": "f(x)=x \\text{ for all } x \\quad\\text{or}\\quad f(x)=-x \\text{ for all } x",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives f(x)=x and f(x)=-x; the student gives the same two functions, stated as f(x)=x for all x or f(x)=-x for all x. These denote the same solution set."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.1",
+      "solution": "Let $a=BC$, $b=CA$, $c=AB$, $R$ the circumradius, and $B,C$ the angles at $B,C$. By the law of sines, $a=2R\\sin\\alpha$, $b=2R\\sin B$, $c=2R\\sin C$, and $h=b\\sin C=2R\\sin B\\sin C$. Dividing the inequality by $2R$ turns it into $\\sin B+\\sin C\\ge \\sin\\alpha\\cos\\alpha+2\\sin\\alpha\\sin B\\sin C$. Since $\\alpha=\\pi-B-C$, we have $\\cos(B+C)=-\\cos\\alpha$, so $2\\sin B\\sin C=\\cos(B-C)+\\cos\\alpha$. Hence the right side equals $2\\sin\\alpha\\cos\\alpha+\\sin\\alpha\\cos(B-C)$. Put $d=(B-C)/2$, $x=\\cos d$, $s=\\sin(\\alpha/2)$, $c=\\cos(\\alpha/2)$. Then $\\sin B+\\sin C=2cx$ and $\\cos(B-C)=2x^2-1$. The inequality becomes $f(x)=2\\sin\\alpha\\,x^2-2cx+\\sin\\alpha(2\\cos\\alpha-1)\\le 0$. Using $\\sin\\alpha=2sc$ and $\\cos\\alpha=1-2s^2$ gives $f(x)=2c\\,g(x)$ with $g(x)=2sx^2-x+s-4s^3$. Since $|B-C|<B+C$, we have $|d|<\\frac{\\pi-\\alpha}{2}$, so $x\\in(s,1]$. The function $g$ is strictly convex because $s>0$. At the endpoints: $g(s)=-2s^3<0$, and $g(1)=3s-1-4s^3=-(s+1)(2s-1)^2\\le 0$. For $x\\in(s,1)$, strict convexity gives $g(x)<\\lambda g(s)+(1-\\lambda)g(1)\\le 0$. Therefore $g(x)\\le 0$ on $(s,1]$, which proves the inequality. Equality requires $x=1$, i.e. $B=C$, and $g(1)=0$, i.e. $(s+1)(2s-1)^2=0$, so $s=1/2$ and $\\alpha=60^\\circ$. An isosceles triangle with apex angle $60^\\circ$ is equilateral. Check: for side 1, $\\text{LHS}=2$ and $\\text{RHS}=\\frac12+2\\cdot\\frac{\\sqrt3}{2}\\cdot\\frac{\\sqrt3}{2}=2$, so equality indeed holds.",
+      "answer": "Inequality holds for every triangle. Equality holds exactly for the equilateral triangle (that is, $\\alpha=60^\\circ$ and $AB=AC$).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says equality is attained for the equilateral triangle. The student states equality holds exactly for the equilateral triangle, which matches; the extra claim that the inequality holds for every triangle is consistent with the context and does not contradict the reference. The parenthetical condition alpha=60 and AB=AC is consistent with an equilateral triangle."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.2",
+      "solution": "Notation: a_n = the position-value map. Step 1: a_1 = 1 for every consecutive sequence. Let a_c = 1. If c != 1, then a_c = 1 < a_1. Applying the definition with n = c, m = 1, k = c gives a_{c^2} < a_c = 1, impossible since all values are natural numbers. So c = 1. Consequently, part 3 (a_n != n for all n >= 1) is impossible, because a_1 = 1 always. Part 1: Let \\sigma be a bijection of N obtained by permuting the exponents of the primes via a permutation pi of the set of primes. Then \\sigma(kn) = \\sigma(k)\\sigma(n) for all k, n, since \\sigma acts additively on exponent vectors. Set a_n = \\sigma(n). If a_n < a_m, i.e. \\sigma(n) < \\sigma(m), then a_{kn} = \\sigma(k)\\sigma(n) < \\sigma(k)\\sigma(m) = a_{km}, because multiplication by the positive integer \\sigma(k) preserves order. So this sequence is consecutive. Taking pi = swap(2,3) gives a_2 = 3 != 2, so it is not the identity. Part 2: Enumerate the primes bijectively by q_i, i in Z. Let pi(q_i) = q_{i+1}, which has no finite cycles. Define a_n = \\sigma(n) with \\sigma(\\prod q_i^{e_i}) = \\prod q_{i+1}^{e_i}. As above, a_n is consecutive, and it is a bijection. If \\sigma(n) = n, comparing exponents gives e_{i+1} = e_i for all i. Since n has finite support, all e_i = 0, so n = 1. Hence a_n != n for all n >= 2, and a_1 = 1.",
+      "answer": "1) Yes, for example a_n = \\sigma(n), where \\sigma swaps the exponents of 2 and 3 in the prime factorization of n (so a_2 = 3). 2) Yes. 3) No, since a_1 = 1 for every consecutive sequence.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives 2. Yes (Так) and 3. No (Ні). The student answers 2) Yes and 3) No, which agree. The student's answer to part 1 has no counterpart in the reference, which lists only parts 2 and 3, so the comparison rests on those two parts."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#3.3",
+      "solution": "Нумеруємо відра 1,…,5 за колом, сусідні відра – це пари (i,i+1). Пари несусідніх відер (i,i+2) утворюють «зірку» з 5 ребер. Розглянемо інваріант I: усі вмісти x_i ≤ 1 і для кожної несусідньої пари x_i+x_j ≤ 1. Початковий стан (усі відра порожні) задовольняє I. Покажемо, що Попелюшка завжди може зберегти I, і тоді жодне відро ніколи не переллється. Нехай на початку раунду виконано I, і в ньому порожні два сусідні відра, скажімо 4 і 5 (це зробила Попелюшка на попередньому кроці; для початкового стану це теж так), тоді x_1+x_3 ≤ 1 і x_2 ≤ 1, отже S = x_1+x_2+x_3 ≤ 2. Мачуха додає d_i ≥ 0, Σd_i = 1, отримуємо y_i = x_i+d_i. Оскільки x_i ≤ 1 і d_i ≤ 1, маємо y_i ≤ 2, тож переливу ще немає. Нехай T = {i : y_i > 1}. Дві несусідні вершини i,j не можуть обидві бути в T, бо y_i+y_j ≤ (x_i+x_j)+(d_i+d_j) ≤ 1+1 = 2. Отже T є порожньою множиною, одиночкою або сусідньою парою. Попелюшка має вибрати сусідню пару P ⊇ T, щоб після її спорожнення всі залишки були ≤ 1 і несусідня пара в залишку (протилежна до P) мала суму ≤ 1; тоді I зберігається. Випадки: (а) T = ∅. Пари (3,5) і (1,4) неперетинні, їх сума y_1+y_3+y_4+y_5 = (x_1+x_3)+1-d_2 ≤ 2, тож одна з них ≤ 1; обираємо P={1,2} (для (3,5)) або P={2,3} (для (1,4)). (б) T = {1}. Варіанти P={5,1} (пара (2,4)) і P={1,2} (пара (3,5)); сума y_2+y_3+y_4+y_5 = S_y − y_1 < 3 − 1 = 2, тож одна з пар має суму ≤ 1. (в) T = {1,2}. Беремо P={1,2}; тоді y_3+y_5 ≤ S_y − y_1 − y_2 < 3 − 2 = 1. Отже в усіх випадках Попелюшка може зберегти I, а значить мачуха ніколи не зможе отримати більше ніж 2 літри в одному відрі.",
+      "answer": "Ні, мачуха не зможе досягти свого наміру.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer 'Ні не зможе' (No, she will not be able to) and the student's 'Ні, мачуха не зможе досягти свого наміру' (No, the stepmother will not be able to achieve her intent) both give the same negative conclusion with the same meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/Відбірково-тренувальні збори до міжнародної олімпіади 2010/README.md#4.3",
+      "solution": "",
+      "answer": "Так",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer 'Не існує' means 'does not exist', while the student's answer 'Так' means 'Yes'. These are opposite answers, so they are not equivalent."
+      }
+    }
+  ]
+}

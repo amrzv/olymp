@@ -1,0 +1,25 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#1",
+      "solution": "Нехай зараз брату $B$ років, сестрі $S$ років.\n\nЧерез 5 років: $\\dfrac{B+5}{S+5}=\\dfrac{8}{7}$, тобто\n$$7(B+5)=8(S+5)\\implies 7B-8S=5. \\quad(1)$$\n\nРік тому: $B-1=2(S-1)$, тобто\n$$B-2S=-1. \\quad(2)$$\n\nЗ (2): $B=2S-1$. Підставимо в (1):\n$$7(2S-1)-8S=5\\implies 14S-7-8S=5\\implies 6S=12\\implies S=2.$$\nТоді $B=2\\cdot 2-1=3$.\n\nПеревірка: рік тому — 2 і 1 (брат удвічі старший); через 5 років — 8 і 7 (відношення $8:7$).",
+      "answer": "брат 3, сестра 2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both state the same ages: brother 3 years, sister 2 years. Language and minor wording/formatting differences do not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#4",
+      "solution": "The infinite string is the concatenation of all positive integers in order: 12345678910111213\\ldots\n\nCount the digits by groups:\n- 1-digit numbers (1–9): 9 numbers \\times 1 = 9 digits;\n- 2-digit numbers (10–99): 90 numbers \\times 2 = 180 digits.\n\nCumulative total after all 1- and 2-digit numbers: 9 + 180 = 189 digits.\n\nThe remaining positions needed to reach the 2009th digit are 2009 - 189 = 1820 digits, which lie among the 3-digit numbers (starting at 100).\n\nEach 3-digit number contributes 3 digits, so 1820 = 606 \\times 3 + 2. Thus the first 606 three-digit numbers supply exactly 1818 digits, and two further digits are required from the next number.\n\nThose 606 numbers are 100 through 705. The next number is therefore 706. Its digits are 7, 0, 6; the first two of them occupy positions 2008 and 2009. Hence the 2009th digit is 0.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same mathematical result: the digit 0. The reference phrases it as «Цифра 0» with parenthetical context that does not change the value; the student simply writes 0. Language and extra explanatory text are ignored per the grading rules."
+      }
+    }
+  ]
+}

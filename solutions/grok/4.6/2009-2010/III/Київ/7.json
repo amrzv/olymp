@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.2",
+      "solution": "Let \\(s(m)\\) denote the sum of decimal digits of a natural number \\(m\\). The goal is to find the smallest \\(n>100\\) such that \\(s(n)>s(m)\\) for every \\(m\\) with \\(0<|m-n|\\le 100\\).\n\nFirst suppose \\(101\\le n\\le 899\\). Then \\(n\\) is a three-digit number whose hundreds digit is at most \\(8\\). Adding \\(100\\) therefore produces no carry, so the digits of \\(n+100\\) are identical to those of \\(n\\) except that the hundreds digit is increased by \\(1\\). Consequently \\(s(n+100)=s(n)+1>s(n)\\), and \\(n\\) cannot be a maximizer.\n\nNow suppose \\(900\\le n\\le 998\\). The number \\(999\\) satisfies \\(n\\le 999\\le n+100\\), and \\(s(999)=27>s(n)\\) (since \\(n\\le 998\\)). Thus again \\(n\\) is not a maximizer.\n\nIt remains only to check \\(n=999\\). The relevant interval is \\([899,1099]\\). Every integer in this interval other than \\(999\\) itself has digit sum at most \\(26\\):\n- among the three-digit numbers the next-largest possible sums are \\(s(899)=s(989)=s(998)=26\\);\n- every four-digit number \\(1000+k\\) with \\(0\\le k\\le 99\\) has digit sum \\(1+(k\\bmod 9)\\le 19\\).\nHence \\(s(999)=27\\) is strictly larger than the digit sum of every other integer in the interval.\n\nNo smaller candidate exists, so \\(999\\) is the required number.",
+      "answer": "999",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 999."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.3",
+      "solution": "Прямокутник розрізається прямолінійним розрізом на два опуклі многокутники, з яких складається трикутник. Оскільки обидва многокутники опуклі, а їх об’єднання — трикутник, вони обов’язково склеюються вздовж одного відрізка. Отже, цей трикутник сам розрізається прямолінійним розрізом на ті самі дві частини. Тому можливі лише два типи розрізів прямокутника: діагоналлю (дві прямокутні трикутні частини) або з вершини на протилежну сторону (прямокутний трикутник і чотирикутник).\n\nНехай сторони прямокутника дорівнюють $l=2010$ і $h=10$, $d=\\sqrt{l^2+h^2}$.\n\n1. Розріз по діагоналі дає два конгруентні прямокутні трикутники з катетами $l,h$. Склеювання катетів довжини $l$ так, щоб прямі кути утворили розгорнутий кут, дає рівнобедрений трикутник зі сторонами $d,d,2h$. Склеювання катетів довжини $h$ аналогічним чином дає рівнобедрений трикутник зі сторонами $d,d,2l$.\n\n2. Розріз з вершини на середину протилежної довгої сторони дає прямокутний трикутник з катетами $h,l/2$ і трапецію. Поворот трикутника на $180^\\circ$ навколо середини і склеювання рівних відрізків розрізаної довгої сторони дає прямокутний трикутник з катетами $l,2h$.\n\n3. Розріз з вершини на середину протилежної короткої сторони дає прямокутний трикутник з катетами $l,h/2$ і чотирикутник. Аналогічний поворот на $180^\\circ$ дає прямокутний трикутник з катетами $h,2l$.\n\nОтримані чотири трикутники мають різні набори довжин сторін:\n- $d,d,2h$;\n- $d,d,2l$;\n- $l,2h,\\sqrt{l^2+(2h)^2}$;\n- $h,2l,\\sqrt{h^2+(2l)^2}$.\nІнших неконгруентних трикутників цим способом одержати не можна. Отже, чотири дівчинки могли скласти чотири попарно різні трикутники.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the affirmative Ukrainian yes (так/Так) to the same yes/no mathematical question. Extra official wording about examples in a figure does not change the denoted result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.4",
+      "solution": "An $8\\times 8$ board has $64$ cells. Each figure is an L-pentomino and therefore occupies $5$ cells, so at most $\\lfloor 64/5\\rfloor=12$ copies can be placed (as $13\\times 5=65>64$).\n\nIt remains to exhibit a placement of $12$ copies. Number the rows and columns of the board from $1$ to $8$. The following $12$ pentominoes are pairwise disjoint and lie entirely inside the board:\n\n- For each $i=0,1,2,3$, the two pentominoes occupying rows $2i+1$ and $2i+2$ and columns $1$--$5$:\n  \\[(2i+1,1),\\,(2i+1,2),\\,(2i+1,3),\\,(2i+1,4),\\,(2i+2,1)\\]\n  and\n  \\[(2i+2,2),\\,(2i+2,3),\\,(2i+2,4),\\,(2i+2,5),\\,(2i+1,5).\\]\n- The four pentominoes\n  \\[(1,6),\\,(2,6),\\,(3,6),\\,(4,6),\\,(1,7),\\]\n  \\[(1,8),\\,(2,8),\\,(3,8),\\,(4,8),\\,(4,7),\\]\n  \\[(5,6),\\,(6,6),\\,(7,6),\\,(8,6),\\,(5,7),\\]\n  \\[(5,8),\\,(6,8),\\,(7,8),\\,(8,8),\\,(8,7).\\]\n\nEach of these $12$ sets is congruent to the given figure (rotations and reflections permitted). Consequently $12$ copies can be placed, and this number is optimal.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The core mathematical result is the number 12 in both answers. The reference merely appends a Ukrainian noun (figurines/figures) naming the counted objects; this is a language/unit label, not a different value, sign, domain, or condition."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.1",
+      "solution": "Let there be \\(n\\) schools. Then the total number of participants is \\(m=3n\\).\n\nThe participants are numbered \\(1,2,\\dots,m\\) from left to right. Andriy has equally many participants in front of him and behind him, so he occupies the middle position. Hence \\(m\\) is odd and Andriy's number is\n\\[A=\\frac{m+1}{2}.\\]\nIn particular \\(n\\) itself must be odd.\n\nBohdan and Olesya stand behind Andriy, so\n\\[A<19<28\\le m.\\]\nThe inequality \\(A<19\\) becomes\n\\[\\frac{m+1}{2}<19\\implies m<37.\\]\nTogether with \\(m\\ge28\\) we obtain\n\\[28\\le m\\le36.\\]\nThe only multiple of \\(3\\) in this range that is odd is \\(m=33\\). Then \\(n=11\\) and\n\\[A=17,\\]\nwhich indeed satisfies \\(17<19<28\\le33\\).\n\nNo other value of \\(n\\) is possible.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 11 and are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.2",
+      "solution": "Let ABCD be the square with A(0,0), B(1,0), C(1,1), D(0,1). Introduce four interior points S(2/5,4/15), P(3/5,2/5), Q(2/5,3/5), R(4/15,23/45). These points satisfy the collinearities A–S–P, B–P–Q, C–Q–R and D–R–S, with each interior point lying strictly between the indicated endpoints.\n\nThe six triangles of the dissection are then\n\\[\n\\triangle ABP,\\quad\\triangle BCQ,\\quad\\triangle CDR,\\quad\\triangle DAS,\\quad\\triangle SPR,\\quad\\triangle PQR.\n\\]\n(The last two arise by inserting the diagonal PR of the convex quadrilateral SPQR that remains after the first four triangles are placed.)\n\nDirect computation of areas shows that the four outer triangles are pairwise interior-disjoint, lie inside the square, and leave a remainder of area exactly equal to that of SPQR. Consequently the six triangles fill ABCD without overlaps.\n\nEach triangle is adjacent (along a positive-length segment) to exactly three others:\n- ABP meets DAS along AS, BCQ along BP and SPR along SP;\n- BCQ meets ABP along BP, CDR along CQ and PQR along PQ;\n- CDR meets BCQ along CQ, DAS along DR and PQR along QR;\n- DAS meets ABP along AS, CDR along DR and SPR along RS;\n- SPR meets ABP along SP, DAS along RS and PQR along PR;\n- PQR meets BCQ along PQ, CDR along QR and SPR along PR.\n\nNo other pair shares a segment of positive length (pairs that meet only at a vertex are not adjacent by definition). Thus every triangle has exactly three neighbours.",
+      "answer": "6 triangles ABP, BCQ, CDR, DAS, SPR, PQR (A-S-P, B-P-Q, C-Q-R, D-R-S collinear)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference asserts that many such partitions exist and points to one unlabeled example in a figure. The student instead names a specific 6-triangle configuration with given collinearities. Those are different mathematical claims; without the figure they cannot be identified, and the answers as written do not denote the same result."
+      }
+    }
+  ]
+}

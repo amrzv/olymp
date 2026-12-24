@@ -1,0 +1,75 @@
+{
+  "model": "gpt-6-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.2",
+      "solution": "Є \\(6\\cdot6=36\\) рівноймовірних упорядкованих пар результатів кидків. Якщо Олеся викинула \\(k\\) очок, то для її перемоги Андрій має викинути одне з \\(k-1\\) менших чисел. Отже, сприятливих пар є \\(0+1+2+3+4+5=15\\). Тому шукана ймовірність дорівнює \\(\\frac{15}{36}=\\frac{5}{12}\\).",
+      "answer": "\\frac{5}{12}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the same fraction, 5/12."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.3",
+      "solution": "Для \\(n=1,2\\) серед указаних чисел є відповідно лише 1 і 3 числа, тому вибрати чотири попарно різні неможливо.\n\nДля кожного \\(n\\ge3\\) візьмемо\n\\[a=n,\\qquad b=2n+2,\\qquad c=n+1,\\qquad d=2n.\\]\nУсі вони попарно різні та належать потрібному проміжку, оскільки\n\\[n<n+1<2n<2n+2\\le3n\\le n^2.\\]\nПри цьому \\(ab=n(2n+2)=(n+1)\\cdot2n=cd\\). Отже, підходять усі й лише натуральні \\(n\\ge3\\).",
+      "answer": "\\(n\\in\\{3,4,5,\\ldots\\}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify all integer values of n from 3 onward."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.4",
+      "solution": "Нехай \\(M\\) — середина \\(BC\\). Центр описаного кола гострокутного трикутника лежить усередині нього, тому \\(O\\) лежить між \\(A\\) і \\(D\\).\n\nЗа умовою \\(BD=OD=BC/3\\), отже\n\\[\nDM=\\frac{BC}{2}-\\frac{BC}{3}=\\frac{OD}{2}.\n\\]\nОскільки \\(OM\\perp BC\\), у прямокутному трикутнику \\(ODM\\) маємо \\(\\angle ODM=60^\\circ\\). Точки \\(B,D,M,C\\) розташовані саме в такому порядку, тому \\(\\angle BDO=120^\\circ\\). З рівності \\(BD=OD\\) випливає\n\\[\n\\angle OBD=\\angle BOD=30^\\circ.\n\\]\nПромені \\(OA\\) та \\(OD\\) протилежні, звідки \\(\\angle AOB=150^\\circ\\). Оскільки \\(OA=OB\\), то\n\\[\n\\angle ABO=\\frac{180^\\circ-150^\\circ}{2}=15^\\circ,\n\\qquad\n\\angle ABC=15^\\circ+30^\\circ=45^\\circ.\n\\]\nКрім того, \\(OB=OC\\), тому \\(\\angle OCB=\\angle OBC=30^\\circ\\) і \\(\\angle BOC=120^\\circ\\). За теоремою про вписаний кут, враховуючи гострокутність трикутника, \\(\\angle BAC=60^\\circ\\). Отже,\n\\[\n\\angle ACB=180^\\circ-60^\\circ-45^\\circ=75^\\circ.\n\\]",
+      "answer": "\\(\\angle A=60^\\circ,\\quad \\angle B=45^\\circ,\\quad \\angle C=75^\\circ\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assign the same angles to the same vertices: A = 60°, B = 45°, and C = 75°."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.7",
+      "solution": "Якщо \\(xy=2010\\), то\n\\[2010\\left(\\frac1x+\\frac1y\\right)=y+x.\\]\nОтже, можна об’єднувати пари чисел із добутком \\(2010\\).\n\n1) Для \\(k=2\\) беремо \\(a_1=30\\), \\(a_2=67\\). Вони різні, більші від \\(1\\), і \\(30\\cdot67=2010\\).\n\n2) Для \\(k=12\\) беремо числа із шести пар:\n\\[(2,1005),\\ (3,670),\\ (5,402),\\ (6,335),\\ (10,201),\\ (15,134).\\]\nУсі дванадцять чисел попарно різні й більші від \\(1\\). Добуток чисел у кожній парі дорівнює \\(2010\\), тому, додавши наведені вище рівності для всіх шести пар, одержуємо потрібну рівність.",
+      "answer": "1) Так.\n2) Так.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference specifies pairs of divisors whose product is 2010 in part 1 and an explicit list of numbers in part 2. The student says only “Yes” to both, which does not express either mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.1",
+      "solution": "Нехай загалом було \\(N\\) учасників, а Андрій мав номер \\(a\\). Перед ним стояли \\(a-1\\) учасників, після нього — \\(N-a\\). Тому \\(a-1=N-a\\), звідки \\(N=2a-1\\); отже, \\(N\\) непарне.\n\nБогдан стояв після Андрія й мав номер 19, тому \\(a\\le18\\), а отже, \\(N\\le35\\). Олеся мала номер 28, тому \\(N\\ge28\\). Крім того, \\(N\\) кратне 3, адже кожна школа делегувала рівно трьох учнів.\n\nЄдине непарне кратне 3 у проміжку від 28 до 35 — це 33. Отже, шкіл було \\(33:3=11\\). При цьому Андрій мав номер 17, тож Богдан і Олеся справді стояли після нього.",
+      "answer": "11 шкіл",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 11. “Шкіл” means “schools” and simply identifies what is being counted."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.2",
+      "solution": "1) Потрібне число можна одержати так:\n\\[\n256\\xrightarrow{\\sqrt{\\cdot}}16\\xrightarrow{3n+13}61\\xrightarrow{3n+13}196\\xrightarrow{\\sqrt{\\cdot}}14\\xrightarrow{3n+13}55.\n\\]\n2) Доведемо, що, починаючи з 55, можна записувати лише числа з остачами 2 або 3 за модулем 4. Початкове число задовольняє цю умову: \\(55\\equiv3\\pmod4\\). Перше правило зберігає її, адже\n\\[\nn\\equiv2\\pmod4\\Rightarrow3n+13\\equiv3\\pmod4,\\qquad\nn\\equiv3\\pmod4\\Rightarrow3n+13\\equiv2\\pmod4.\n\\]\nДруге правило застосувати неможливо: повні квадрати мають остачу лише 0 або 1 за модулем 4. Отже, за індукцією всі записані числа мають остачу 2 або 3. Оскільки \\(256\\equiv0\\pmod4\\), одержати його не можна.",
+      "answer": "1) Так.\n2) Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm item 1 (possible/yes) and negate item 2 (not possible/no)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.3",
+      "solution": "Позначимо \\(\\alpha=\\angle BAC\\), \\(\\gamma=\\angle BCA\\). Тоді \\(\\alpha+\\gamma=150^\\circ\\). Оскільки \\(AH\\perp BC\\) та \\(CH\\perp AB\\), маємо\n\\[\n\\angle BAH=\\angle BCH=60^\\circ.\n\\]\nЗа формулою кута між бісектрисами трикутника\n\\[\n\\angle BO_1H=\\angle BO_2H=90^\\circ+\\frac{60^\\circ}{2}=120^\\circ.\n\\]\nОтже, чотирикутники \\(BAHO_2\\) та \\(BCHO_1\\) є вписаними: їхні протилежні кути в сумі дорівнюють \\(180^\\circ\\).\n\nЗа рівністю вписаних кутів, що спираються на одну хорду, та властивістю бісектрис \\(HO_2\\), \\(HO_1\\), отримуємо\n\\[\n\\angle BAO_2=\\angle BHO_2=\\frac12\\angle BHC=90^\\circ-\\frac\\alpha2,\n\\]\n\\[\n\\angle BCO_1=\\angle BHO_1=\\frac12\\angle BHA=90^\\circ-\\frac\\gamma2.\n\\]\nТут використано стандартні рівності для ортоцентра: \\(\\angle BHC=180^\\circ-\\alpha\\), \\(\\angle BHA=180^\\circ-\\gamma\\).\n\nНехай \\(P=AO_2\\cap CO_1\\). Обидві прямі є внутрішніми січними трикутника з вершин \\(A,C\\), тому \\(P\\) лежить усередині нього. Тоді\n\\[\n\\angle PAC+\\angle PCA\n=\\left(\\alpha-90^\\circ+\\frac\\alpha2\\right)\n+\\left(\\gamma-90^\\circ+\\frac\\gamma2\\right)\n=\\frac32\\cdot150^\\circ-180^\\circ=45^\\circ.\n\\]\nТаким чином, \\(\\angle APC=135^\\circ\\), а менший кут між прямими \\(AO_2\\) та \\(CO_1\\) дорівнює \\(45^\\circ\\).",
+      "answer": "\\(45^\\circ\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state an angle of 45 degrees."
+      }
+    }
+  ]
+}

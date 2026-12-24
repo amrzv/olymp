@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/9.md#1",
+      "solution": "For even indices, the terms increase: \\(a_{2m+2}-a_{2m}=\\frac1{2m+1}-\\frac1{2m+2}>0\\). For odd indices, they decrease: \\(a_{2m+1}-a_{2m-1}=-\\frac1{2m}+\\frac1{2m+1}<0\\). Also \\(a_{2010}<a_{2009}\\), so every even-indexed term is smaller than every odd-indexed term. Thus the increasing order consists first of \\(a_2,a_4,\\ldots,a_{2010}\\), then \\(a_{2009},a_{2007},\\ldots,a_1\\). The 1000th term is \\(a_{2000}\\). The 2000th is the \\((2000-1005)=995\\)th odd-indexed term in descending-index order, namely \\(a_{2009-2(995-1)}=a_{21}\\).",
+      "answer": "1. \\(a_{2000}=1-\\frac12+\\frac13-\\cdots-\\frac1{2000}\\).\n2. \\(a_{21}=1-\\frac12+\\frac13-\\cdots+\\frac1{21}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student identifies the same terms, a_{2000} and a_{21}, and gives their alternating-sum expansions. The signs and final terms are consistent with those indices."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#2",
+      "solution": "Ні. Візьмемо \\(P(x)=-2x\\), \\(Q(x)=x^2\\), \\(R(x)=0\\). Обидва \\(Q\\) та \\(R\\) невід’ємні для всіх дійсних \\(x\\), а ліва частина рівняння дорівнює \\(-2x+2|x|\\). Вона дорівнює нулю для кожного \\(x\\ge 0\\), отже коренів нескінченно багато, але при \\(x=-1\\) її значення дорівнює \\(4\\).",
+      "answer": "Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "«Не обов’язково» means “not necessarily,” while «Ні» means “no”; these express different answers."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#5",
+      "solution": "Нехай \\(\\beta_i=180^\\circ-\\alpha_i\\) — зовнішній кут при \\(i\\)-й вершині. Для опуклого багатокутника \\(\\beta_i\\) — додатні цілі числа, а їх сума дорівнює \\(360^\\circ\\). Тому кількість вершин не перевищує \\(360\\). Правильний 360-кутник має всі зовнішні кути по \\(1^\\circ\\) (а внутрішні — по \\(179^\\circ\\)), тож ця межа досягається.",
+      "answer": "\\(360\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number 360; the LaTeX formatting does not change its meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#6",
+      "solution": "Let $A=\\angle BAC$, $B=\\angle ABC$, $C=\\angle ACB$, and let $R$ be the circumradius. Since $AD$ is the internal angle bisector, $\\angle BAD=A/2$. Also, $D$ lies on the arc $BC$ not containing $A$, so $C$ and $D$ lie in the same segment cut off by chord $AB$; hence $\\angle ADB=\\angle ACB=C$. Therefore $\\angle ABD=\\pi-A/2-C=B+A/2$. By the sine rule in $\\triangle ABD$,\n\\[\nAD=\\frac{AB\\sin(B+A/2)}{\\sin C}=2R\\sin(B+A/2),\n\\]\nwhere $AB=2R\\sin C$. As $DM\\perp AC$, triangle $ADM$ is right-angled at $M$, and $\\angle DAM=A/2$. Thus\n\\[\nAM=AD\\cos(A/2)=2R\\sin(B+A/2)\\cos(A/2)\n=R\\bigl(\\sin(A+B)+\\sin B\\bigr)\n=R(\\sin C+\\sin B)=\\frac{AB+AC}{2}.\n\\]\nBy the angle-bisector theorem, $AB/AC=BL/LC=1/2$. Write $AB=x$ and $AC=2x$. Then $AM=3x/2$ and $MC=AC-AM=x/2$, so $AM/MC=3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states that the ratio AM/MC equals 3; the student's answer gives 3, the same value."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#7",
+      "solution": "Нехай v=(a,b,c) — примітивний цілочисельний вектор напрямку такої прямої. Послідовні центри на ній відстоять на v, а між крайніми з n центрів є n−1 кроків. Оскільки розмах куба в кожній координаті дорівнює n−1, маємо |a|,|b|,|c|≤1. Отже, кожна ненульова координата v дорівнює ±1.\n\nЯкщо в v є k ненульових координат, то їхні місця можна вибрати binom(3,k) способами, а знаки з точністю до одночасної зміни всіх знаків — 2^(k−1) способами. Щоб пряма містила n центрів, вона має пройти від одного краю куба до протилежного в кожній ненульовій координаті; кожна з решти 3−k координат може бути фіксована на будь-якому з n рівнів. Тому\nM = ∑_{k=1}^3 binom(3,k)·2^(k−1)·n^(3−k) = 3n²+6n+4.\n\nЯкщо n непарне, M непарне й більше за 1, отже, не є степенем 2. Якщо n=2m, де m≥1, то M=4(3m²+3m+1). Вираз у дужках непарний і більший за 1, тому M також не є степенем 2. Отже, такого n>1 не існує.",
+      "answer": "Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "«Ні» (“No”) agrees with the reference statement that the sought cube does not exist."
+      }
+    }
+  ]
+}

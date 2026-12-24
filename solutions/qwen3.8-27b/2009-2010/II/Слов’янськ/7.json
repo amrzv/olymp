@@ -1,0 +1,35 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#1",
+      "solution": "Нехай ціна лиж минулою зимою дорівнювала 100%. Влітку ціну знизили на 10%, отже вона стала 90%. Взимку її підняли на 10%, тому нова ціна дорівнює 90% · 1,10 = 99%. Отже, ціна цією зимою становить 99% від ціни минулої зими, тобто на 1% нижча.",
+      "answer": "на 1% нижча",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the price is 1% lower/decreased by 1%, so they have the same mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#4",
+      "solution": "З рівняння 7a-bc=105 маємо bc=7a-105=7(a-15). Отже, 7 ділить bc. Оскільки b і c — прості числа, одна з них обов’язково дорівнює 7.\n\nЯкщо b=7, то 7c=7(a-15), тому c=a-15. Якщо c — непарне просте, то a=c+15 — парне число, більше 2, а отже не просте. Тому c=2, звідси a=17. Отримуємо трійку (17,7,2).\n\nЯкщо c=7, аналогічно b=a-15. Непарне b призводить до парного a>2, не простого, тому b=2 і a=17. Отримуємо трійку (17,2,7).\n\nОбидві трійки задовольняють умову: 7\\cdot 17-7\\cdot 2=119-14=105.",
+      "answer": "\\{(17,7,2), (17,2,7)\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the same set of ordered triples: (17,7,2) and (17,2,7); only notation differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#5",
+      "solution": "Let the six-digit number be N = 1000q + r, where q is the first three digits (100 <= q <= 999) and r is the last three digits, allowing leading zeros (0 <= r <= 999). Since 1000 is divisible by 8, N is divisible by 8 iff r is divisible by 8. The digit sum is S(q) + S(r). Minimum: S(q) >= 1, with equality for q = 100, and S(r) >= 0, with equality for r = 000, so the minimum is 1, attained by 100000. Maximum: S(q) <= 27, with equality for q = 999. Write r = 100a + 10b + c. Modulo 8, divisibility requires 4a + 2b + c = 0 mod 8. Check sums a+b+c near 27: sum 27 gives 999 = 7 mod 8; sum 26 gives digits 9,9,8, with residues 998 = 6, 989 = 5, 899 = 3 mod 8; sum 25 gives digits 9,9,7 or 9,8,8, with residues 997 = 5, 979 = 3, 799 = 7, 988 = 4, 898 = 2, 889 = 1 mod 8. Thus S(r) <= 24. This maximum is attained by r = 888, since 888 is divisible by 8. Therefore the maximum digit sum is 27 + 24 = 51, attained by 999888.",
+      "answer": "Найменша сума: 1; найбільша сума: 51",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer contains the same numerical values in the same order as the reference answer and merely adds explanatory labels ('smallest sum' and 'largest sum'), which do not change the mathematical result."
+      }
+    }
+  ]
+}

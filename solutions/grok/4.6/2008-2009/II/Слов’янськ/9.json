@@ -1,0 +1,25 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#2",
+      "solution": "The given equality is equivalent (after clearing denominators, which requires \\(c\\neq\\pm d\\)) to the relation \\(ad=bc\\). Consequently\n\\[\nabcd=(ad)(bc)=(ad)^2.\n\\]\nThe right-hand side is a perfect square. But \\(1000=2^3\\cdot5^3\\) is not a square, so no integers \\(a,b,c,d\\) (necessarily all nonzero) can satisfy both the equality and \\(abcd=1000\\). (The excluded cases \\(c=\\pm d\\) make the original fractions undefined.)",
+      "answer": "No",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "\"Ні\" is Ukrainian for \"No\"; the two answers have the same meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#5",
+      "solution": "Моделюємо місто як координатну сітку зі стартом у точці $(0,0)$. Перший велосипедист $A$ вирушає в момент $t=0$ на схід і на кожному перехресті завжди повертає ліворуч, тобто рухається проти годинникової стрілки навколо квадрата $[0,1]\\times[0,1]$:\n\\[\n(0,0)\\to(1,0)\\to(1,1)\\to(0,1)\\to(0,0)\\to\\cdots.\n\\]\nДругий велосипедист $B$ вирушає в момент $t=1/2$ на північ і на кожному перехресті завжди повертає праворуч, тобто рухається за годинниковою стрілкою навколо того самого квадрата:\n\\[\n(0,0)\\to(0,1)\\to(1,1)\\to(1,0)\\to(0,0)\\to\\cdots.\n\\]\nУ момент $t=2{,}25$ обидва перебувають на верхній стороні квадрата $y=1$. Велосипедист $A$ уже проїхав відрізок від $(1,1)$ на захід на відстань $0{,}25$, отже перебуває в точці $(0{,}75,1)$. Велосипедист $B$ уже проїхав відрізок від $(0,1)$ на схід на відстань $0{,}75$, отже теж перебуває в точці $(0{,}75,1)$. Таким чином вони зустрічаються.\n\n(Обидва рухи задовольняють умову постійної швидкості $1$ квартал за хвилину та обов’язкового повороту наліво або направо на кожному перехресті.)",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference 'Ні' means No; student 'так' means Yes. These are opposite answers, not equivalent."
+      }
+    }
+  ]
+}

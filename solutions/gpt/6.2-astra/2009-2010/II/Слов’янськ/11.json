@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "The expression is undefined at \\(x=0\\). At \\(x=5\\), the absolute-value factor is zero, so the inequality holds. At every other point in the domain, this factor is positive, so the inequality is equivalent to \\((x+3)(x-4)\\le 0\\). This gives \\(-3\\le x\\le 4\\), with \\(x=0\\) excluded.",
+      "answer": "[-3,0)\\cup(0,4]\\cup\\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers include all real numbers from -3 to 4 inclusive except 0, together with the isolated value 5."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Since \\(\\sin y\\le 1\\) and \\((x^2-1)^2\\ge 0\\), we have \\(2x^2\\sin y\\le 2x^2\\le x^4+1\\). The equation holds exactly when both inequalities are equalities. The second is an equality precisely when \\(x=\\pm1\\). For either value, the first is an equality precisely when \\(\\sin y=1\\), that is, \\(y=\\frac{\\pi}{2}+2\\pi k\\) with \\(k\\in\\mathbb{Z}\\).",
+      "answer": "\\((x,y)=\\left(\\pm1,\\frac{\\pi}{2}+2\\pi k\\right),\\quad k\\in\\mathbb{Z}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "For every integer k, the student's ±1 gives both x = -1 and x = 1, each paired with y = π/2 + 2πk, exactly as in the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Нехай \\(t=2x+1\\). Коли \\(x\\) пробігає всі дійсні числа, \\(t\\) також пробігає всі дійсні числа. Тому \\(f(t)=2x(2x+7)=(t-1)(t+6)\\). Отже, єдині корені — \\(1\\) і \\(-6\\), а їхня сума дорівнює \\(-5\\).",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the integer -5."
+      }
+    }
+  ]
+}

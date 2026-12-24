@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "The expression is undefined at \\(x=0\\). At \\(x=5\\), the absolute-value factor vanishes, so the inequality holds. Everywhere else in the domain, this factor is positive, so the inequality reduces to \\((x+3)(x-4)\\le 0\\). This holds on \\([-3,4]\\), from which we exclude \\(0\\).",
+      "answer": "[-3,0)\\cup(0,4]\\cup\\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote all real numbers from -3 to 4 inclusive except 0, together with the isolated value 5."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "Factoring gives \\(x^2-ax+a-1=(x-1)(x-(a-1))\\), so the roots are \\(1\\) and \\(a-1\\). The sum of their squares is \\(1+(a-1)^2\\ge 1\\), with equality exactly when \\(a=1\\).",
+      "answer": "a=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a equals 1."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "Let \\(N\\) be the number of books. Since \\(N-1\\) is divisible by the pairwise coprime numbers \\(5,6,7\\), we have \\(N=210k+1\\) for an integer \\(k\\). The bound \\(1\\le N\\le 5000\\) gives \\(0\\le k\\le 23\\). Since \\(210\\equiv 1\\pmod{11}\\), the requirement \\(11\\mid N\\) is equivalent to \\(k\\equiv 10\\pmod{11}\\). The only such values in range are \\(k=10\\) and \\(k=21\\), yielding \\(N=2101\\) and \\(N=4411\\), respectively.",
+      "answer": "2101 or 4411 books",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two possible counts: 2101 or 4411 books."
+      }
+    }
+  ]
+}

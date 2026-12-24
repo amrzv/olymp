@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "Let the number be abcd and its reversal dcba. Then the difference is 999(a-d)+90(b-c) = 9(111x+10y), where x=a-d and y=b-c both lie in [-9,9]. So the modulus is below 10000 and divisible by 9.\n\nFour fives are impossible. The number 5555 has digit sum 20, which is not divisible by 9.\n\nThree fives are possible. Take x=5 and y=6, so a-d=5 and b-c=6. Choose a=6, d=1, b=6, c=0. Then 6601 - 1066 = 5535, which contains three fives. The reversed number 1066 is also a four-digit number.\n\nSo the maximum number of fives is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states that the maximum number of digits 5 in the difference is three (example: 6621 - 1266 = 5355). The student's answer of 3 gives the same maximum value, so they are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "Let a=x+1, b=x-1, so a-b=2≠0. The left side is a^5+a^4b+a^3b^2+a^2b^3+ab^4+b^5=(a^6-b^6)/(a-b)=(a^6-b^6)/2. So the equation becomes (x+1)^6=(x-1)^6. For real x this means |x+1|=|x-1|, which gives x=0. Check: at x=0, 1-1+1-1+1-1=0, which holds. (Over the complex numbers, the other solutions come from (x+1)/(x-1)=ω with ω a sixth root of unity, ω≠1; the only real one is ω=-1, giving x=0.)",
+      "answer": "x=0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the solution x = 0, differing only in LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "Кодуємо букви: A=0, Б=1, В=2 (mod 3). Один хід додає 1 до двох сусідніх клітин. Розфарбуємо дошку у шаховому порядку; нехай чорних клітин $b$, білих $w$. Нехай спочатку чорні клітини містять 0, а білі 1. Для іншого вибору початку розв'язок симетричний.\n\nМета: чорні клітини мають стати 1, білі стати 0. Потрібна зміна: $+1$ на чорних і $-1\\equiv 2$ на білих.\n\nНеобхідність. Нехай клітина $v$ бере участь у $c_v$ ходах. Тоді $c_v\\equiv 1$ (mod 3) для чорних і $c_v\\equiv 2$ для білих. Кожен хід зачіпає рівно одну чорну і одну білу клітину. Тому $\\sum_{\\text{чорні}} c_v=\\sum_{\\text{білі}} c_v=N$, де $N$ — кількість ходів. Звідси $N\\equiv b$ і $N\\equiv 2w$ (mod 3). Отже $b+w\\equiv b-2w\\equiv 0$ (mod 3), тобто $3\\mid mn$.\n\nДостатність. Нехай $3\\mid mn$. Кожному ребру $e$ (парі сусідніх клітин) відповідає кратність $x_e\\ge 0$ — кількість ходів на цій парі. Потрібно розв'язати за модулем 3 систему: для кожної клітини $v$ сума $x_e$ по ребрах, що містять $v$, дорівнює $d_v$, де $d_v=1$ для чорних і $d_v=-1$ для білих. Якщо розв'язок існує за модулем 3, то додаванням кратних 3 до $x_e$ робимо всі $x_e$ невід'ємними. Додавання 3 ходів на одній парі не змінює дошку.\n\nОрієнтуємо кожне ребро від чорної клітини до білої і домножимо рівняння білих клітин на $-1$. Тоді система стає такою: для кожної вершини чистий потік назовні (по потоку $x_e$ на орієнтованих ребрах) дорівнює 1. Ґратковий граф зв'язний. Над полем $\\mathbb Z_3$ образ матриці інцидентності зв'язного графа — це всі вектори із нульовою сумою координат. Сума правих частин дорівнює $mn\\equiv 0$ (mod 3), тож розв'язок існує.\n\nПеревірка для $1\\times 3$: АБА $\\to$ БАБ. Беремо по одному ходу на парах (1,2) і (2,3): АБА $\\to$ БВА $\\to$ БАБ.\n\nВідповідь: $3\\mid mn$.",
+      "answer": "Це можливо тоді й лише тоді, коли $3\\mid mn$, тобто коли хоча б одне з чисел $m,n$ ділиться на $3$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is that mn is divisible by 3. The student says it is possible iff 3 divides mn, i.e. at least one of m, n is divisible by 3. This is the same condition, and the extra clarification is correct because 3 is prime."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "Let there be b boys and 3b girls, so n = 4b children sit around the table. A circle of n children has n adjacent pairs. If same-sex pairs are twice the different-sex pairs, then the different-sex pairs number n/3. This forces 3 | n = 4b, so 3 | b and b ≥ 3, which gives n ≥ 12.\n\nExample for n = 12 (3 boys, 9 girls): we need 4 different-sex pairs, so 2 blocks of boys and 2 blocks of girls alternate around the circle. Take boy blocks of sizes 1 and 2 and girl blocks of sizes 4 and 5, in the order B, GGGG, BB, GGGGG. The number of same-sex pairs is 0 + 1 + 3 + 4 = 8, and the number of different-sex pairs is 4. Since 8 = 2·4, the condition holds.\n\nTherefore the minimum is 12.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is 12 children (\"12 дітей\"), and the student's answer is 12. The numerical value is the same, and the unit \"children\" is implied, so they are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "Нехай числа n, n+1, …, n+15. Їхня сума S = 16n + 120 = 8(2n+15). Серед 16 послідовних чисел є щонайменше три кратні 5, тож добуток P ділиться на 5^3. Також є 8 парних, тому P ділиться на 2^8, зокрема на 2^4. Отже, P кратне 2^4·5^3 = 2000, а також кратне 1000.\n\n1) Приклад: n = 55, числа 55, …, 70. Сума = 16·55 + 120 = 1000. Добуток містить множники 55, 60, 65, 70 (чотири кратні 5) і багато парних, тому ділиться на 1000. Обидва результати закінчуються на 000. Отже, так, могло.\n\n2) Припустимо, що P ≡ S (mod 10^4). Оскільки 2000 | P і 2000 | 10^4 не потрібно перевіряти окремо: з P ≡ S (mod 10^4) випливає P ≡ S (mod 2000), тож 2000 | S. Тоді 8(2n+15) ділиться на 2000, тобто 2n+15 ділиться на 250, а це парне число. Але 2n+15 непарне. Суперечність. Отже, чотири останні цифри збігтися не могли.",
+      "answer": "1) Так, могло (наприклад, числа 55, 56, …, 70). 2) Ні, не могло.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say yes to part 1 and no to part 2. The student adds an example for part 1 (55 to 70), which is supplementary and does not change the final answers."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "Assign each programmer a binary word of length k, where the i-th digit says which team he was in during round i. Two programmers are in different teams in some round exactly when their words differ. So all 2010 words must be distinct, which requires 2^k ≥ 2010, hence k ≥ 11 because 2^10 = 1024 < 2010.\n\nk = 11 is achievable. Each round needs exactly 1005 words with digit 1 in that position and 1005 with digit 0. Among all 2^11 = 2048 words, each position has 1024 ones and 1024 zeros. Remove 19 pairs of complementary words (v and its complement), 38 words in total. Each removed pair contains exactly one 1 and one 0 in every position. So in every position the remaining 2010 words have 1024 − 19 = 1005 ones and 1005 zeros. These remaining words are distinct, so this gives 11 valid rounds.\n\nHence the minimum number of rounds is 11.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is 11 rounds (\"11 раундів\"), and the student's answer is 11. The numerical value is the same, and the unit (rounds) is implied by the context."
+      }
+    }
+  ]
+}

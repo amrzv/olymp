@@ -1,0 +1,65 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/8.md#1",
+      "solution": "Розглянемо парність. \n\n1) Якщо n парне, то n^2-12n+46=(n-6)^2+10 є парним числом, не меншим за 10, отже, воно складене. Тому парні n не підходять.\n\n2) Якщо n непарне, то n^2-10n+23=(n-5)^2-2 є парним числом (n^2 непарне, 10n парне, 23 непарне). Парне просте число лише 2, тому (n-5)^2-2=2, тобто (n-5)^2=4, звідки n=3 або n=7.\n\nПеревірка:\n- n=3: n^2-10n+23=2, n^2-9n+31=13, n^2-12n+46=19 — усі прості.\n- n=7: n^2-10n+23=2, n^2-9n+31=17, n^2-12n+46=11 — усі прості.\n\nОтже, n=3 та n=7.",
+      "answer": "n=3 \\text{ та } n=7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the same solution set: n = 3 and n = 7. The Ukrainian word 'та' just means 'and'."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#2",
+      "solution": "Upper bound. Suppose n \\ge 7 and let a_1,\\dots,a_7 be the first seven numbers. Consider the table with rows (a_1,a_2,a_3), (a_2,a_3,a_4), (a_3,a_4,a_5), (a_4,a_5,a_6), (a_5,a_6,a_7). Each row is a sum of three consecutive numbers, so each row sum is positive and the total of all entries is positive. The three columns are a_1+a_2+a_3+a_4+a_5, a_2+a_3+a_4+a_5+a_6 and a_3+a_4+a_5+a_6+a_7, each a sum of five consecutive numbers, so each is negative and the total is negative. This is a contradiction, hence n \\le 6.\n\nExample for n = 6: 3, -10, 8, 8, -10, 3. Sums of three consecutive numbers: 3-10+8=1, -10+8+8=6, 8+8-10=6, 8-10+3=1, all positive. Sums of five consecutive numbers: 3-10+8+8-10=-1 and -10+8+8-10+3=-1, both negative.\n\nTherefore the largest possible n is 6.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer 6 is the same value as the reference n=6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#4",
+      "solution": "By the binomial theorem, $(n+1)^n = 1 + n\\cdot n + \\sum_{j\\ge 2}\\binom{n}{j}n^j \\equiv 1 \\pmod{n^2}$. Hence the equation implies $n^2 \\mid 2n^k+3n$.\n\nCase $k\\ge 2$: then $n^2\\mid 2n^k$, so $n^2 \\mid 3n$, i.e. $n\\mid 3$, so $n=1$ or $n=3$. For $n=1$: the left side is $2$, the right side is $2+3+1=6$, no solution. For $n=3$: $4^3=64=2\\cdot 3^k+10$, so $3^k=27$ and $k=3$.\n\nCase $k=1$: then $n^2\\mid 5n$, i.e. $n\\mid 5$, so $n=1$ or $n=5$. For $n=1$: $2\\ne 6$. For $n=5$: $6^5=7776\\ne 26$. No solutions.\n\nCheck: $(3+1)^3=64=2\\cdot 27+9+1$. Therefore the only solution in natural numbers is $n=3$, $k=3$.",
+      "answer": "$n=3,\\ k=3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state n = 3 and k = 3; the difference is only in notation."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#5",
+      "solution": "Measure position along the perimeter (length 3) by a coordinate mod 3 that increases in the direction of running. Since the Second runs towards the First's vertex, the First towards the Third's, and the Third towards the Second's, the starting coordinates are: Second at 0, First at 1, Third at 2. With speeds $v_1,v_2,v_3$ the positions at time $t$ are\n$$x_1=1+v_1t,\\quad x_2=v_2t,\\quad x_3=2+v_3t \\pmod 3.$$\n\n1) For $v_1=2008,\\ v_2=2009,\\ v_3=2010$ take $t=1$: $x_1=2009$, $x_2=2009$, $x_3=2012\\equiv 2009 \\pmod 3$. So at time $t=1$ all three are at the same point (the vertex where the Third started). The answer is yes.\n\n2) All three are at one point at time $t$ iff $x_2-x_1\\equiv 0$ and $x_2-x_3\\equiv 0 \\pmod 3$, i.e. for some integers $k,m$\n$$(v_2-v_1)t=1+3k,\\qquad (v_2-v_3)t=2+3m.$$\nBoth $(v_2-v_3)(1+3k)$ and $(v_2-v_1)(2+3m)$ equal $(v_2-v_1)(v_2-v_3)t$, so\n$$(v_2-v_3)(1+3k)=(v_2-v_1)(2+3m).$$\nReducing mod 3 gives $v_2-v_3\\equiv 2(v_2-v_1)$, i.e. $v_1+v_2+v_3\\equiv 0 \\pmod 3$. So a triple meeting is impossible whenever the sum of the speeds is not divisible by 3.\n\nExample: speeds $1,2,4$. The First and Second coincide only when $t=1+3k$; then $x_3-x_2=2+2t=4+6k\\not\\equiv 0 \\pmod 3$, so the Third is never there at the same moment. Hence the three runners need not ever meet simultaneously. The answer is no.",
+      "answer": "1) Yes (так), they necessarily meet. 2) No (ні), not necessarily.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says 1) necessarily, 2) not necessarily. The student says 1) yes, necessarily; 2) no, not necessarily. Same meaning in both parts."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#6",
+      "solution": "Нехай число має k цифр. Груп із кількох цифр поспіль (включно з однією цифрою) є k(k+1)/2.\n\n1) k ≤ 3 неможливо: таких груп щонайбільше 6 < 10.\n\n2) k = 4 неможливо. Груп рівно 10, тому їхні суми мають бути в точності числами 1, 2, …, 10 (кожне по одному разу), і сума всіх десяти сум дорівнює 55. Але якщо цифри a, b, c, d, то a і d входять у 4 групи, а b і c — у 6 груп, тож сума всіх сум дорівнює 4a+6b+6c+4d — парне число. Суперечність. (Це міркування справедливе для будь-якої послідовності з 4 невід'ємних цілих чисел.)\n\n3) k = 5. Якщо серед цифр є нуль, то множина ненульових сум така сама, як у послідовності без цього нуля, тобто з 4 чисел, а це неможливо за п. 2. Отже, усі п'ять цифр ненульові, і число не менше за 11111. Перебираємо за зростанням.\n\n• 1111z: суми без z — це 1, 2, 3, 4; суми із z — це z, z+1, z+2, z+3, z+4, тобто лише 5 значень, а потрібно отримати 6 чисел 5, …, 10. Неможливо.\n\n• 1112z: суми без z — це 1, 2, 3, 4, 5; суми із z — це z, z+2, z+3, z+4, z+5. Вони мають дати п'ять послідовних чисел 6, 7, 8, 9, 10, але самі не є п'ятьма послідовними числами. Неможливо.\n\n• 1113z: суми без z — це 1, 2, 3, 4, 5, 6; суми із z — це z, z+3, z+4, z+5, z+6. Щоб отримати 10, потрібно z+6 ≥ 10, тобто z ≥ 4. При z = 4 маємо 4, 7, 8, 9, 10 — підходить.\n\nПеревірка для 11134: 1=1, 2=1+1, 3=3, 4=4, 5=1+1+3, 6=1+1+1+3, 7=3+4, 8=1+3+4, 9=1+1+3+4, 10=1+1+1+3+4.\n\nОтже, найменше таке число — 11134.",
+      "answer": "11134",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 11134."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/8.md#7",
+      "solution": "Let $d=(a,b)$, $a=dx$, $b=dy$ with $(x,y)=1$. Then $[a,b]=dxy$, and the condition becomes\n$$d^2x+d^2xy^2=d^2x^2+d^2y^2 \\iff x+xy^2=x^2+y^2 \\iff (x-1)(y^2-x)=0.$$\nSo $x=1$ or $x=y^2$. In the second case $(x,y)=(y^2,y)=y=1$, hence again $x=1$. Thus in every case $x=1$, i.e. $a=d$, which means $a\\mid b$. (Conversely, if $a\\mid b$ then $(a,b)=a$, $[a,b]=b$ and the equality holds.)\n\nSince $a\\mid b$, write $b=ak$. Then $2010^b-1=(2010^a)^k-1$ is divisible by $2010^a-1$. Therefore\n$$(2010^a-1,\\,2010^b-1)=2010^a-1.$$",
+      "answer": "$2010^a-1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical expression 2010^a - 1."
+      }
+    }
+  ]
+}

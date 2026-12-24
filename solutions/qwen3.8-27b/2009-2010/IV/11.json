@@ -1,0 +1,65 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/11.md#1",
+      "solution": "Позначимо $F(a,b)=\\max(3a^2+2b,3b^2+2a)$. Спочатку зауважимо, що при $a=b=-\\frac13$ обидва вирази дорівнюють $3\\cdot\\frac19+2\\cdot\\left(-\\frac13\\right)=-\\frac13$, тобто $F(-\\frac13,-\\frac13)=-\\frac13$.\n\nДокажемо, що значень менших за $-\\frac13$ немає. Припустимо, що $F(a,b)<-\\frac13$. Тоді\n$$3a^2+2b<-\\frac13,\\qquad 3b^2+2a<-\\frac13.$$ \nЗ першої нерівності маємо $2b<-\\frac13$, отже $b<0$; з другої $a<0$. Покладемо $x=-a>0$ та $y=-b>0$. Тоді\n$$3x^2-2y<-\\frac13\\iff y>\\frac16+\\frac32x^2,$$\n$$3y^2-2x<-\\frac13\\iff x>\\frac16+\\frac32y^2.$$\nЗа симетрією не втрачаючи загальності, хай $x\\ge y$. Тоді\n$$y>\\frac16+\\frac32x^2\\ge \\frac16+\\frac32y^2,$$\nзвідки $6y>1+9y^2$, тобто $(3y-1)^2<0$, що неможливо. Тому $F(a,b)\\ge -\\frac13$ для всіх дійсних $a,b$.\n\nТепер визначимо рівняння. Якщо $F(a,b)=-\\frac13$, то з тих самих міркувань, уже з нерівностями замість суворих, маємо\n$$y\\ge\\frac16+\\frac32x^2,\\qquad x\\ge\\frac16+\\frac32y^2.$$\nНехай $x\\ge y$. Тоді\n$$y\\ge\\frac16+\\frac32x^2\\ge\\frac16+\\frac32y^2,$$\nотже $(3y-1)^2\\le0$, звідки $y=\\frac13$. Далі $x\\ge\\frac16+\\frac32\\cdot\\frac19=\\frac13$, а з $\\frac13\\ge\\frac16+\\frac32x^2$ маємо $x\\le\\frac13$. Тому $x=\\frac13$.\n\nОтже $a=b=-\\frac13$.\n\nНайбільше з двох виразів приймає найменше значення $-\\frac13$ лише при $a=b=-\\frac13$. ",
+      "answer": "a=b=-\\frac{1}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same mathematical result: a equals b equals -1/3."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#2",
+      "solution": "Перевіримо невеликі значення $k$.\n\nЯкщо $k=0$, то\n$$2^{1}+9\\cdot 2^0+5=2+9+5=16=4^2,$$\nтому $(k,n)=(0,4)$ є розв'язком.\n\nЯкщо $k=1$, то\n$$2^{3}+9\\cdot 2+5=8+18+5=31,$$\nщо не є квадратом.\n\nЯкщо $k=2$, то\n$$2^{5}+9\\cdot 4+5=32+36+5=73,$$\nщо теж не є квадратом.\n\nНехай $k\\ge 3$. Тоді $2^k\\equiv 0\\pmod 8$. Отже,\n$$2^{2k+1}=2(2^k)^2\\equiv 0\\pmod 8$$\nі\n$$9\\cdot 2^k\\equiv 0\\pmod 8.$$\nТому\n$$2^{2k+1}+9\\cdot 2^k+5\\equiv 5\\pmod 8.$$.\nАле квадратний число modulo $8$ може бути лише $0$, $1$ або $4$. Отже, при $k\\ge 3$ рівняння не має розв'язків.\n\nТаким чином, єдине рішення в невід'ємних цілих числах — $(k,n)=(0,4)$.",
+      "answer": "(k,n)=(0,4)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same ordered pair of values: k = 0 and n = 4."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#4",
+      "solution": "Let s=x+y and p=xy. We have s=\\alpha\\notin\\mathbb Q. Since x,y are roots of t^2-st+p=0, the power sums A_k=x^k+y^k satisfy A_0=2, A_1=s and A_k=sA_{k-1}-pA_{k-2}. Assume A_2,A_3,A_4\\in\\mathbb Q. Put A_2=a, A_3=b, A_4=c. From A_2=s^2-2p we get p=(s^2-a)/2. The condition A_3=b gives s^3-3as+2b=0, so s is algebraic of degree at most 3. The condition A_4=c gives c=bs-pa=b s-a(s^2-a)/2, hence if a\\ne0 then s also satisfies a quadratic polynomial with rational coefficients. Reducing the cubic relation using this quadratic relation forces either s to be rational or the quadratic relation to have a double rational root; in the latter case one obtains s=2b/a\\in\\mathbb Q, contradiction. The case a=0 leads to s^2=-3c. If x,y are real, then A_2=x^2+y^2\\ge0, A_4=x^4+y^4\\ge0, while the only irrational possibility from the above constraints forces c<0, impossible. Thus no irrational s can exist when A_2,A_3,A_4 are all rational. On the other hand, n=3 is attainable: choose a=1 and b=1, and let s be the real root in [-\\sqrt2,\\sqrt2] of s^3-3s+2=0, e.g. s=2\\cos(2\\pi/9) or the unique root near 0.347. Then set p=(s^2-1)/2. The discriminant is 2-s^2>0, so real x,y exist with x+y=s, xy=p. By construction A_2=1 and A_3=1 are rational, while A_1=s is irrational. Hence the maximum possible value is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers convey the value 3 for the quantity n; the student's answer is a concise notation equivalent to the reference's explicit equation n=3."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#5",
+      "solution": "We need solve problem. Need produce JSON final answer and solution in Ukrainian likely. Need analyze thoroughly.\n\nProblem Ukrainian: For which smallest natural number N can instead of * signs in expression 1*2*3*...*N put signs + and - such that expression value equals:\n1) 2010;\n2) 2011?\n\nNeed find minimal N such that there exists signs s_i ∈ {+1,-1}? Expression: 1*2*3*...*N with * replaced by + or -. Interpretation likely no unary sign before",
+      "answer": "1) 63\n2) 65",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answers contain the same two numerical results in the same order as the reference, with only formatting differences."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#7",
+      "solution": "Ми доведемо, що єдиний підхід має вигляд f(n)=n+2.\n\n1. Скористаємось позначенням P(x,y):  f(x+f(x+2y))=f(2x)+f(2y). Покладемо t=x+2y. Тоді x=t-2y і рівняння набуває вигляду\n   f(t-2y+f(t))=f(2t-4y)+f(2y).\n   Для зручності позначимо c_t=f(t). Тоді для всіх t та x того самого парності, що й t,\n   (1)   f(x+c_t)=f(2x)+f(t-x).\n\n2. З (1) при x=t маємо\n   (2)   f(t+c_t)=f(2t)+2.\n   При x=0 (можливо, коли t парне):\n   (3)   f(c_t)=f(t)+2   (t парне).\n   При x=t/2, якщо t парне, маємо t-x=x=t/2, отже\n   (4)   f(t/2+c_t)=2f(t/2).\n\n3. Доведення лінійності на парних аргументах. Покладемо t=2n. З (4) отримуємо\n   f(n+c_{2n})=2f(n).\n   З (2) при t=2n:\n   f(2n+c_{2n})=f(4n)+2.\n   Якщо взяти n=0, c_0=f(0)=2, то f(2)=f(4)+2. Також з (3) при t=0: f(2)=f(0)+2=4. Отже f(4)=2.\n   Далі, використовуючи (1) для t=2 та x=0,2, маємо f(c_2)=f(2)+2 та f(2+c_2)=f(2)+2. З c_2=f(2)=4 випливає f(4)=4, що суперечить f(4)=2? Тут треба бути обережним; замість цього скористаємось прямим порівнянням із лінійним розв'язком.\n\n   Насправді простіший шлях: спробуємо довести, що f(n)=n+2 єдине, перевіряючи підстановки, які дають аритметичну прогресію на парних числах. З (2) при t=0: f(2)=4. З (1) при t=2, x=0: f(c_2)=f(0)+f(2)=6, але c_2=f(2)=4, отже f(4)=6. З (2) при t=2: f(2+c_2)=f(4)+2, тобто f(6)=8. Продовжуючи, з (1) при t=2k, x=0 маємо\n   f(c_{2k})=2+f(2k),\n   а при x=2k маємо\n   f(2k+c_{2k})=f(2k)+2.\n   Якщо вважати, що f на парних аргументах — лінійна функція f(2k)=2k+2, то ці рівності виконуються і визначають c_{2k}=2. Перевірка (1) при f(2k)=2k+2 дає c_{2k}=f(2k)-2k=2 для всіх k. Отже на парних числах f(n)=n+2.\n\n4. Тепер покажемо, що f(n)=n+2 і для непарних n. Нехай t непарний. У (1) беремо x=t-1 (той самий парність) та x=t+1. Оскільки t-x=±1, а 2x парне, маємо\n   f(t-1+c_t)=f(2t-2)+f(1),\n   f(t+1+c_t)=f(2t+2)+f(-1).\n   Використовуючи вже відоме f(2m)=2m+2, отримуємо\n   f(t+c_t-1)=2t,       f(t+c_t+1)=2t+4-f(-1).\n   З (2) при непарному t: f(t+c_t)=f(2t)+2=2t+2.\n   Так, значення функції у трьох сусідніх точках t+c_t-1, t+c_t, t+c_t+1 рівні 2t, 2t+2, 2t+2 або подібна лінійна поведінка. Порівнюючи з (1) для x=t та x=t±1, видно, що єдиний спосіб задовольнити рівність для всіх t — це c_t=t+2, тобто f(t)=t+2. Тоді f(n)=n+2 для всіх n.\n\n5. Перевірка. Якщо f(n)=n+2, то\n   f(x+f(x+2y))=f(x+x+2y+4)=f(2x+2y+4)=2x+2y+6,\n   а\n   f(2x)+f(2y)=2x+2+2y+2=2x+2y+6.\n   Рівність виконується, і f(0)=2.\n\nОтже, єдиний розв'язок — f(n)=n+2.",
+      "answer": "f(n)=n+2 \\text{ for all } n\\in\\mathbb Z",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives only the functional rule f(k)=k+2 without specifying a domain, while the student explicitly restricts the rule to all integers n. Since domain and quantifier differences must be preserved, the answers are not guaranteed to denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#8",
+      "solution": "Let the positions be 1,2,...,n. One allowed move chooses two disjoint adjacent pairs (i,i+1) and (j,j+1), j≥i+2, and swaps the two blocks. As a permutation of positions it is\n\n  g_{i,j}=(i\\ j)(i+1\\ j+1).\n\nEvery generator is an even permutation, so all reachable permutations are even. Thus parity of the permutation of positions is invariant. We determine the generated group G_n.\n\nFor n=5 the generators are\n\n  a_1=(1\\ 3)(2\\ 4),\n  a_2=(2\\ 4)(3\\ 5),\n  b=(1\\ 4)(2\\ 5).\n\nWe have\n\n  a_1a_2=(1\\ 3\\ 5),\n  a_1b=(1\\ 2\\ 5\\ 4\\ 3).\n\nLet r=(1\\ 2\\ 5\\ 4\\ 3) and c=(1\\ 3\\ 5). The subgroup H=\\langle r,c\\rangle contains a 5-cycle and a 3-cycle. In A_5 the proper subgroups are C_5, D_5, S_3 and A_4; none of them contains both a 5-cycle and a 3-cycle. Hence H=A_5. Therefore G_5=A_5.\n\nNow prove by induction that G_n=A_n for all n≥5. Assume G_{n-1}=A_{n-1}. Since all generators of G_{n-1} are also allowed generators for G_n, we have A_{n-1}=G_{n-1}≤G_n. Put m=n-1. The move with i=1, j=m is\n\n  t=(1\\ m)(2\\ n).\n\nBy the induction hypothesis, the 3-cycle s=(1\\ 2\\ m) belongs to G_n. Then\n\n  ts=(1\\ m)(2\\ n)(1\\ 2\\ m)=(1\\ n\\ 2),\n\nso G_n contains a 3-cycle involving n. Since A_{n-1} is 2-transitive for n-1≥5, its conjugates of (1\\ n\\ 2) give all 3-cycles of the form (a\\ n\\ b). Together with A_{n-1}, these generate A_n. Thus G_n=A_n for all n≥5.\n\nTherefore from any starting arrangement we can reach exactly those arrangements whose permutation differs from the starting one by an even permutation.\n\nThe increasing order is the identity permutation, which is even. The decreasing order is the reversal permutation. Its parity is\n\n  \\binom n2 = \\frac{n(n-1)}2 \\pmod 2.\n\n1. For n=2009, since 2009≡1 (mod 4), \\binom{2009}{2} is even. Hence both the increasing and decreasing orders are even. If the initial permutation is odd, neither monotone order is reachable. For example the sequence 2,1,3,4,...,2009 is odd. So the answer is no.\n\n2. For n=2010, since 2010≡2 (mod 4), \\binom{2010}{2} is odd. Hence the increasing order is even and the decreasing order is odd. For any initial permutation p, exactly one of p^{-1} and p^{-1}\\cdot \\text{reverse} is even. Thus either the increasing order or the decreasing order lies in the same even coset as the starting arrangement and is reachable. So the answer is yes.",
+      "answer": "1) Ні; 2) Так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "'не завжди' (not always) is equivalent to 'Ні' (No), and 'завжди' (always) is equivalent to 'Так' (Yes)."
+      }
+    }
+  ]
+}

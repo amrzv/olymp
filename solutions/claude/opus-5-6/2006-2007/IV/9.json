@@ -1,0 +1,65 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/9.md#1",
+      "solution": "Let $P(x)=ax^2+4(a+1)x+4a+1$ and $Q(x)=(4a+1)x^2+4(a+1)x+a$. Both expressions have the same discriminant $D$, with $\\frac{D}{4}=4(a+1)^2-a(4a+1)=7a+4$.\n\nCase 1: $a\\le-\\frac{4}{7}$. Here $D\\le 0$, and both leading coefficients are negative, since $a<0$ and $4a+1\\le-\\frac{9}{7}<0$. So $P(x)\\le 0$ and $Q(x)\\le 0$ for all real $x$, and therefore $P(x)Q(x)\\ge 0$ for all $x$. Every such $a$ works.\n\nCase 2: $a>-\\frac{4}{7}$. Here $D>0$.\n\n(i) $a=0$: the product is $(4x+1)(x^2+4x)$, which equals $-95<0$ at $x=-5$. This value does not work.\n\n(ii) $a=-\\frac{1}{4}$: the product is $\\left(-\\frac{1}{4}x^2+3x\\right)\\left(3x-\\frac{1}{4}\\right)$, which equals $-16\\cdot\\frac{191}{4}=-764<0$ at $x=16$. This value does not work.\n\n(iii) $a\\ne 0$ and $a\\ne-\\frac{1}{4}$: $P$ and $Q$ are quadratics, each with two distinct (simple) real roots. Suppose some root $x_0$ of $P$ were not a root of $Q$. Then $P$ changes sign at $x_0$, while $Q$ keeps a constant nonzero sign near $x_0$, so $PQ$ takes negative values, a contradiction. Hence both roots of $P$ are roots of $Q$, and $Q=kP$ for some constant $k$. Comparing the coefficients of $x$ gives $4(a+1)=4k(a+1)$, and since $a+1>0$, we get $k=1$. Comparing the leading coefficients gives $4a+1=a$, so $a=-\\frac{1}{3}$, which satisfies $a>-\\frac{4}{7}$.\n\nCheck: for $a=-\\frac{1}{3}$ we have $P(x)=Q(x)=-\\frac{1}{3}(x^2-8x+1)$, so the product is $\\frac{1}{9}(x^2-8x+1)^2\\ge 0$ for all $x$. This value works.\n\nTherefore the inequality holds for all real $x$ exactly when $a\\le-\\frac{4}{7}$ or $a=-\\frac{1}{3}$.",
+      "answer": "$a\\in\\left(-\\infty,-\\frac{4}{7}\\right]\\cup\\left\\{-\\frac{1}{3}\\right\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same set: the interval (-∞, -4/7] together with the single point -1/3; the only differences are LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#2",
+      "solution": "The starting cell counts as visited, since the rook stands on it. Every move uses up unvisited cells, so the game is finite. The winner's strategy is always to move as far as possible.\n\nPosition S(a,b). Player X is to move and Y is the opponent. The unvisited cells the rook can still reach form a rectangle R with $a$ cells along X's direction and $b$ cells along Y's direction. The rook stands just outside R, next to a corner cell of R, so that X's move goes along an edge line of R consisting of $a$ cells. All cells around R are visited or off the board, so the rook can never leave R after entering it. If $a=0$, X has no move.\n\nLemma. If $a<b$, then X loses in S(a,b).\n\nProof. Induction on $a$. If $a=0$, X cannot move. Let $1\\le a<b$, and suppose X moves to the $j$-th cell of the edge line, $1\\le j\\le a$. Y replies by crossing the whole rectangle, moving $b-1\\ge 1$ cells to the opposite side. The line along which Y moved is now fully visited, and it splits the unvisited part of R into two rectangles: (A) the one on the side X came from, of size $(j-1)\\times(b-1)$, because cells $1,\\dots,j$ of the edge line are visited; (B) the one on the other side, of size $(a-j)\\times b$. The rook stands next to a corner of each. If X can move at all, he enters one of them and the rook stays inside it from then on. So X is in effect playing from S(j-1,b-1) or S(a-j,b). Here $j-1<b-1$ and $a-j<b$, and both first parameters are less than $a$, so X loses by the induction hypothesis. The lemma is proved.\n\nPart 1 (board $2007\\times 2007$). The first player moves up 2006 cells to the top row. The whole left column is now visited, and the unvisited cells form a rectangle with 2006 cells horizontally and 2007 vertically, with the rook next to its upper left corner. The second player, moving horizontally, is in position S(2006,2007). Since $2006<2007$, he loses by the lemma. Hence the first player wins.\n\nPart 2 (2006 rows, 2007 columns). The first player must move up; let his move end in row $k$, $2\\le k\\le 2006$. The second player moves right 2006 cells to the last column, so row $k$ is fully visited. The first player now has at most two options. Moving down, he enters the rectangle of rows $1,\\dots,k-1$ and columns $2,\\dots,2007$ (the cells of column 1 in these rows are visited). This is position S(k-1,2006), and $k-1\\le 2005<2006$. Moving up, he enters the rectangle of rows $k+1,\\dots,2006$ and all 2007 columns. This is position S(2006-k,2007), and $2006-k<2007$. Both positions are losing for him by the lemma. Hence the second player wins.",
+      "answer": "1. The first player wins. 2. The second player wins.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states in Ukrainian that in part 1 the first player wins and in part 2 the second player wins; the student's answer states exactly the same in English."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#3",
+      "solution": "Since $(2^n+n)^2 = 4^n + n\\cdot 2^{n+1} + n^2$, the equation is equivalent to $$m^2 = (2^n+n)^2 + n^2 - 4.$$\n\n**Case $n=1$.** Here $m^2 = 9 + 1 - 4 = 6$, which is not a perfect square, so there is no solution.\n\n**Case $n=2$.** Here $m^2 = 6^2 + 0 = 36$, so $m = 6$. Check: $16 + 2\\cdot 8 + 8 = 40 = 36 + 4$.\n\n**Case $n\\ge 3$.** Since $n^2 - 4 > 0$, we have $m^2 > (2^n+n)^2$, so $m > 2^n + n$.\n\nNext, we show by induction that $2^{n+1} > n^2$ for all $n \\ge 3$. For $n=3$ we have $16 > 9$. If $2^{n+1} > n^2$ for some $n\\ge 3$, then $2^{n+2} > 2n^2 > (n+1)^2$, because $2n^2 - (n+1)^2 = (n-1)^2 - 2 > 0$.\n\nTherefore $$m^2 = (2^n+n)^2 + n^2 - 4 < (2^n+n)^2 + 2^{n+1} < (2^n+n)^2 + 2(2^n+n) + 1 = (2^n+n+1)^2,$$ so $m < 2^n+n+1$.\n\nThus $2^n + n < m < 2^n + n + 1$, which is impossible for an integer $m$. There are no solutions with $n \\ge 3$.\n\nHence the only pair is $(n,m) = (2,6)$.",
+      "answer": "$(n, m) = (2, 6)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same ordered pair (2, 6); the student merely labels the variables as (n, m), which does not conflict with the reference."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#4",
+      "solution": "Let $AO=x$ and $AC=b$. Since $\\angle C=90^\\circ$ and $\\angle A=60^\\circ$, we have $AB=2b$.\n\n1) Equal angles. In triangle $AOB$, $\\angle OAB+\\angle OBA=180^\\circ-120^\\circ=60^\\circ$. Since $O$ lies inside the triangle, $\\angle OAB+\\angle OAC=60^\\circ$. Hence $\\angle OAC=\\angle OBA=\\varphi$.\n\n2) Triangle $AOB$. The law of cosines for the side $AB$ gives\n$$4b^2=x^2+16-2\\cdot 4x\\cos120^\\circ=x^2+4x+16,\\qquad\\text{so}\\qquad b^2=\\frac{x^2}{4}+x+4.$$\nThe law of cosines for the side $AO$ gives $x^2=16+4b^2-16b\\cos\\varphi$, so\n$$16b\\cos\\varphi=16+4b^2-x^2=32+4x,\\qquad\\text{i.e.}\\qquad 2b\\cos\\varphi=4+\\frac{x}{2}.$$\n\n3) Triangle $AOC$. Since $OC=1$,\n$$1=x^2+b^2-2xb\\cos\\varphi=x^2+\\frac{x^2}{4}+x+4-x\\left(4+\\frac{x}{2}\\right)=\\frac34x^2-3x+4.$$\nTherefore $\\frac34(x-2)^2=0$, so $x=2$.\n\n4) Such a configuration exists. For $x=2$ we get $b^2=7$. Take $C=(0,0)$, $A=(0,\\sqrt7)$, $B=(\\sqrt{21},0)$, $O=\\left(\\frac{\\sqrt{21}}{7},\\frac{2\\sqrt7}{7}\\right)$. Then $OC^2=\\frac37+\\frac47=1$, $OA^2=\\frac37+\\frac{25}{7}=4$, $OB^2=\\frac{108}{7}+\\frac47=16$, and $\\cos\\angle AOB=\\frac{4+16-28}{2\\cdot2\\cdot4}=-\\frac12$, so $\\angle AOB=120^\\circ$. The point $O$ is inside the triangle because its coordinates are positive and $\\frac17+\\frac27<1$.\n\nHence $AO=2$.",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives AO = 2 and the student's answer is 2, which is the same numerical value for the requested quantity; omitting the label is only a formatting difference."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#7",
+      "solution": "**Interpretation.** \"Coloured in $k$ colours\" is taken to mean that each of the $k$ colours is actually used. Otherwise every $k\\ge 1$ would work trivially, by painting everything in one colour.\n\n**Construction for $1\\le k\\le 2006$.** Number the vertices $1,2,\\ldots,2007$ and give the segment joining $i$ and $j$ ($i<j$) the colour $\\min(i,k)$. Here $i$ takes all values $1,\\ldots,2006$, so all colours $1,\\ldots,k$ occur. In any triangle with vertices $a<b<c$, the sides $ab$ and $ac$ both have colour $\\min(a,k)$, so the condition holds.\n\n**Proof that $k\\le 2006$.** Suppose $k\\ge 2007$. Choose 2007 segments of pairwise different colours. They form a graph with 2007 vertices and 2007 edges. A graph with at least as many edges as vertices contains a cycle, so there is a cycle all of whose edges have different colours. Call such a cycle rainbow.\n\nLet $A_1A_2\\ldots A_m$ be a rainbow cycle of the smallest possible length. By the condition there are no rainbow triangles, so $m\\ge 4$. In triangle $A_1A_2A_3$ the sides $A_1A_2$ and $A_2A_3$ have different colours, so $A_1A_3$ has the same colour as one of them. That colour does not occur among the edges $A_3A_4,\\ldots,A_{m-1}A_m,A_mA_1$, because the original cycle is rainbow. Hence $A_1A_3A_4\\ldots A_m$ is a rainbow cycle of length $m-1\\ge 3$, which contradicts the minimality of $m$.\n\nTherefore $k\\le 2006$, and the possible values are exactly $k=1,2,\\ldots,2006$.",
+      "answer": "$k\\in\\{1,2,\\ldots,2006\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives the range 1 ≤ k ≤ 2006, where k is by context and naming convention an integer; the student's set {1,2,...,2006} is exactly the integers in that range, so the answers denote the same result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#8",
+      "solution": "Take indices modulo 2007, so the system reads $a x_{i+2}=|x_i-x_{i+1}|$ for all $i$. Since $a>0$ and the left-hand sides of the original equations are nonnegative, every $x_i\\ge 0$.\n\nLet $M=\\max_i x_i\\ge 0$ and choose $k$ with $x_{k+2}=M$. For nonnegative $u,v$ we have $|u-v|\\le \\max(u,v)$, hence $aM=|x_k-x_{k+1}|\\le \\max(x_k,x_{k+1})\\le M$. (*)\n\nCase 1: $a>1$. From (*), $(a-1)M\\le 0$, so $M=0$ and all $x_i=0$. The zero tuple clearly satisfies the system.\n\nCase 2: $a=1$. If $M=0$, all $x_i=0$ (this is $t=0$ in the answer). Let $M>0$. Then (*) gives $|x_k-x_{k+1}|=M$ with $x_k,x_{k+1}\\in[0,M]$, which is possible only if one of these numbers is $M$ and the other is $0$. Each subsequent term is determined by the two previous ones through $x_{i+2}=|x_i-x_{i+1}|$, so going around the cycle from $x_k$ we get either $M,0,M,M,0,M,M,0,M,\\dots$ or $0,M,M,0,M,M,0,M,M,\\dots$. In both cases the sequence has period 3, and each block of three consecutive terms contains one $0$ and two $M$'s. Since $2007=3\\cdot 669$, this pattern closes up consistently around the cycle, and the zeros occupy exactly one residue class of indices modulo 3. With $t=M$ this gives three families: zeros at indices divisible by 3, zeros at indices $\\equiv 2 \\pmod 3$, and zeros at indices $\\equiv 1 \\pmod 3$.\n\nCheck: in each of these tuples any three cyclically consecutive terms are $(t,t,0)$, $(t,0,t)$ or $(0,t,t)$, and $|t-t|=0$, $|t-0|=t$, $|0-t|=t$ for $t\\ge 0$. So every equation holds, and all these tuples are solutions for every $t\\ge 0$.",
+      "answer": "1) For $a>1$: $x_1=x_2=\\dots=x_{2007}=0$. 2) For $a=1$: $(x_1,x_2,\\dots,x_{2007})$ is one of $(t,t,0,\\,t,t,0,\\,\\dots,\\,t,t,0)$, $(t,0,t,\\,t,0,t,\\,\\dots,\\,t,0,t)$, $(0,t,t,\\,0,t,t,\\,\\dots,\\,0,t,t)$, where $t\\ge 0$ is an arbitrary real number.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give only the zero solution in case 1. In case 2 both give the same three period-3 families: (b,b,0,...), (b,0,b,b,0,b,...) and (0,b,b,...). The student's t ≥ 0 covers the zero solution (t=0) that the reference lists separately along with b > 0. The student's labels a>1 and a=1 are consistent with the reference's two numbered parts, which do not state conditions."
+      }
+    }
+  ]
+}

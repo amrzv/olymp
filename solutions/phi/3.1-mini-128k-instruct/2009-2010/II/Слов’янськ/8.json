@@ -1,0 +1,25 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#1",
+      "solution": "Пропустимо щодо певного погоду, у вигляді це задача.",
+      "answer": "-1",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer provides specific durations in years and months (3 years, 6 months), while the student's answer only gives a single number (-1). The two answers do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#4",
+      "solution": "На 2009 місці буде рахуватися циліка 9, оскільки циліка з'єднує всі 10 цифр.",
+      "answer": "9",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer represents a sequence of numbers starting from 123 and continuing with each subsequent digit incremented by 1 until it reaches the next hundred thousand mark. The student's answer '9' does not match this pattern as it is simply a single number without any context or connection to the described series."
+      }
+    }
+  ]
+}

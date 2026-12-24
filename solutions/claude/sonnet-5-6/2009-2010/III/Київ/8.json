@@ -1,0 +1,75 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.2",
+      "solution": "Результат двох кидків запишемо як упорядковану пару $(a,b)$, де $a$ — кількість очок, що випали в Олесі, а $b$ — в Андрія. Кожне з чисел $a$ і $b$ набуває значень від $1$ до $6$, тому всього є $6\\cdot 6=36$ результатів. Оскільки кубики стандартні (правильні), а кидки незалежні, всі ці результати рівноможливі.\n\nСприятливими є пари, для яких $a>b$. Якщо в Андрія випало $b=k$ очок, то в Олесі має випасти одне з чисел $k+1,\\dots,6$, тобто є $6-k$ варіантів. Додаючи для $k=1,2,\\dots,6$, отримуємо кількість сприятливих результатів: $5+4+3+2+1+0=15$.\n\nОтже, за класичним означенням імовірності $P(a>b)=\\dfrac{15}{36}=\\dfrac{5}{12}$.\n\nПеревірка за допомогою симетрії: рівність $a=b$ маємо у $6$ випадках. Решта $30$ випадків порівну поділяються між $a>b$ та $a<b$, бо заміна $(a,b)\\to(b,a)$ встановлює між ними взаємно однозначну відповідність. Тому випадків з $a>b$ справді $15$.",
+      "answer": "$\\dfrac{5}{12}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the fraction 5/12; \\dfrac and \\frac differ only in display formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.3",
+      "solution": "**Випадки $n=1$ та $n=2$.** При $n=1$ маємо лише число $1$, а при $n=2$ лише числа $2, 3, 4$. Чотирьох різних чисел серед них немає, тому ці значення не підходять.\n\n**Випадок $n\\ge 3$.** Візьмемо\n$$a=n,\\quad b=2n+2,\\quad c=n+1,\\quad d=2n.$$\nТоді\n$$ab=n(2n+2)=2n(n+1)=cd.$$\n\nЦі числа попарно різні, оскільки $n<n+1<2n<2n+2$.\n\nУсі вони належать набору $n, n+1, \\ldots, n^2$: найменше з них дорівнює $n$, а для найбільшого виконується $2n+2\\le n^2$, бо\n$$n^2-2n-2=(n-1)^2-3\\ge 4-3>0.$$\n\nНаприклад, при $n=3$ маємо $3\\cdot 8=4\\cdot 6$.\n\nОтже, потрібні чотири числа можна вибрати тоді й лише тоді, коли $n\\ge 3$.",
+      "answer": "Для всіх натуральних $n\\ge 3$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the property holds for all n ≥ 3. The student only adds that n is a natural number, which is the implied domain of n in the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.4",
+      "solution": "Трикутник гострокутний, тому точка $O$ лежить усередині нього, а отже, на відрізку $AD$. З умови $BD=\\frac13 BC$ маємо $DC=\\frac23 BC=2BD=2OD$.\n\nНехай $\\varphi=\\angle OBC$. Оскільки $OB=OC$, то $\\angle OCB=\\varphi$. Оскільки $OD=BD$, то $\\angle BOD=\\angle OBD=\\varphi$. За властивістю зовнішнього кута трикутника $OBD$ маємо $\\angle ODC=2\\varphi$. Тому в трикутнику $ODC$ кут $\\angle DOC=180^\\circ-3\\varphi$.\n\nЗа теоремою синусів для трикутника $ODC$:\n$$\\frac{DC}{\\sin\\angle DOC}=\\frac{OD}{\\sin\\angle OCD}.$$\nОскільки $DC=2OD$, то $\\sin 3\\varphi=2\\sin\\varphi$, тобто $3\\sin\\varphi-4\\sin^3\\varphi=2\\sin\\varphi$. Оскільки $\\sin\\varphi>0$, то $\\sin^2\\varphi=\\frac14$. Кут $\\varphi$ гострий, тому $\\varphi=30^\\circ$.\n\nОтже, $\\angle BOD=30^\\circ$ і $\\angle DOC=90^\\circ$. Тоді:\n\n$\\angle BOC=30^\\circ+90^\\circ=120^\\circ$,\n\n$\\angle AOC=180^\\circ-\\angle DOC=90^\\circ$,\n\n$\\angle AOB=180^\\circ-\\angle BOD=150^\\circ$.\n\nВписаний кут дорівнює половині відповідного центрального кута, тому $\\angle A=60^\\circ$, $\\angle B=45^\\circ$, $\\angle C=75^\\circ$.\n\nПеревірка: у трикутнику з такими кутами $\\angle OBC=\\angle BOD=30^\\circ$, тому $OD=BD$. Крім того, $\\angle DOC=90^\\circ$ і $\\angle OCD=30^\\circ$, тому $DC=2OD=2BD$, тобто $BD=\\frac13 BC$. Отже, всі умови виконуються.",
+      "answer": "$\\angle A=60^\\circ,\\ \\angle B=45^\\circ,\\ \\angle C=75^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives angle A (BAC) = 60°, angle B (ABC) = 45° and angle C (ACB) = 75°. The student's answer assigns the same values to the same vertices, differing only in notation."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.7",
+      "solution": "**Key observation.** If $ab=2010$, then $\\frac{2010}{a}=b$ and $\\frac{2010}{b}=a$. Therefore $2010\\left(\\frac1a+\\frac1b\\right)=a+b$. So any set made up of such pairs satisfies the required equality: we just add the equalities for the individual pairs.\n\nSince $2010=2\\cdot 3\\cdot 5\\cdot 67$, it has enough pairs of complementary divisors greater than 1.\n\n**1) $k=2$.** Take $a_1=2$ and $a_2=1005$. Then $a_1+a_2=1007$ and $2010\\left(\\frac12+\\frac1{1005}\\right)=1005+2=1007$.\n\n**2) $k=12$.** Take six pairs, each with product $2010$: $(2,1005),\\ (3,670),\\ (5,402),\\ (6,335),\\ (10,201),\\ (15,134)$.\n\nAll twelve numbers are pairwise distinct and greater than 1. Adding the equalities $a+b=2010\\left(\\frac1a+\\frac1b\\right)$ over the six pairs gives the required equality. Both sides equal $1007+673+407+341+211+149=2788$.\n\nHence such numbers exist in both cases.",
+      "answer": "1) Yes, they exist, for example $2,\\ 1005$. 2) Yes, they exist, for example $2,\\ 3,\\ 5,\\ 6,\\ 10,\\ 15,\\ 134,\\ 201,\\ 335,\\ 402,\\ 670,\\ 1005$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Part 1 matches: both say such numbers exist, with the example 2 and 1005. In part 2 the only difference is that the reference lists 339 where the student lists 335. This is clearly a typo in the reference. 339 = 3·113 does not divide 2010, while 335 = 5·67 does. With 335, the twelve numbers form six pairs that each multiply to 2010: 2·1005, 3·670, 5·402, 6·335, 10·201 and 15·134. The student's list is therefore the intended reference set."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.1",
+      "solution": "Нехай у районі $n$ шкіл. Тоді учасників усього $3n$.\n\n**Місце Андрія.** Перед Андрієм стільки ж учасників, скільки й після нього. Нехай їх по $k$. Тоді $3n=2k+1$, а номер Андрія дорівнює $k+1=\\dfrac{3n+1}{2}$. Отже, число $3n$ непарне, тому й $n$ непарне.\n\n**Оцінка зверху.** Богдан стоїть за Андрієм і має номер $19$, тому $\\dfrac{3n+1}{2}<19$. Звідси $3n<37$, тобто $n\\le 12$.\n\n**Оцінка знизу.** Олеся має номер $28$, тому учасників не менше ніж $28$: $3n\\ge 28$. Звідси $n\\ge 10$.\n\nОтже, $10\\le n\\le 12$. Єдине непарне число в цьому проміжку — $n=11$.\n\n**Перевірка.** Якщо шкіл $11$, то учасників $33$. Андрій має номер $17$ (перед ним і після нього по $16$ учасників). Богдан (№19) та Олеся (№28) стоять за ним, тож усі умови виконуються.\n\n**Відповідь:** у районі $11$ шкіл.",
+      "answer": "11 шкіл",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer \"11 шкіл\" means \"11 schools\". The numerical value 11 matches the reference, and the added word only names what is being counted."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.2",
+      "solution": "**1) Так.** Потрібна послідовність операцій:\n\n$256\\to\\sqrt{256}=16\\to 3\\cdot 16+13=61\\to 3\\cdot 61+13=196\\to\\sqrt{196}=14\\to 3\\cdot 14+13=55.$\n\n**2) Ні.** Покажемо, що з числа, яке не дає остачу 1 при діленні на 5, жодним із правил не можна одержати число з остачею 1.\n\n• Правило $n\\to 3n+13$. Якщо $3n+13\\equiv 1 \\pmod 5$, то $3n\\equiv -12\\equiv 3 \\pmod 5$, звідки $n\\equiv 1 \\pmod 5$. Отже, якщо $n\\not\\equiv 1 \\pmod 5$, то й $3n+13\\not\\equiv 1 \\pmod 5$.\n\n• Правило $m^2\\to m$. Якщо $m\\equiv 1 \\pmod 5$, то $m^2\\equiv 1 \\pmod 5$. Отже, якщо $m^2\\not\\equiv 1 \\pmod 5$, то й $m\\not\\equiv 1 \\pmod 5$.\n\nОскільки $55\\equiv 0 \\pmod 5$, то за індукцією жодне число, яке з'явиться на дошці, не даватиме остачу 1 при діленні на 5. Проте $256\\equiv 1 \\pmod 5$. Тому одержати 256, починаючи з 55, неможливо.",
+      "answer": "1) Так, число 55 одержати можна. 2) Ні, число 256 одержати не можна.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the first is possible and the second is not. The student's mention of the numbers 55 and 256 only adds context from the problem and does not change the conclusions."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.3",
+      "solution": "Let $\\angle A=\\alpha$ and $\\angle C=\\gamma$, so $\\alpha+\\gamma=150^\\circ$.\n\n1) Two cyclic quadrilaterals. Since $AH\\perp BC$ and $CH\\perp AB$, we have $\\angle BAH=\\angle BCH=90^\\circ-30^\\circ=60^\\circ$. Since $O_1$ is the incenter of triangle $ABH$,\n$$\\angle BO_1H=90^\\circ+\\tfrac12\\angle BAH=120^\\circ.$$\nHence $\\angle BO_1H+\\angle BCH=180^\\circ$. The points $O_1$ and $C$ lie on opposite sides of line $BH$, so $B, O_1, H, C$ are concyclic. In the same way, $B, O_2, H, A$ are concyclic.\n\n2) The angles at $A$ and $C$. In the circle $BO_1HC$, the inscribed angles subtending chord $O_1H$ are equal:\n$$\\angle O_1CH=\\angle O_1BH=\\tfrac12\\angle ABH=\\tfrac12(90^\\circ-\\alpha).$$\nThe point $O_1$ lies on the arc $BH$ that does not contain $C$, so the ray $CO_1$ lies inside angle $BCH$. Since $\\angle ACH=90^\\circ-\\alpha$,\n$$\\angle ACO_1=\\angle ACH+\\angle HCO_1=\\tfrac32(90^\\circ-\\alpha).$$\nSimilarly,\n$$\\angle CAO_2=\\tfrac32(90^\\circ-\\gamma).$$\n\n3) Conclusion. The points $O_1$ and $O_2$ lie inside triangle $ABC$, so the rays $CO_1$ and $AO_2$ go to the same side of $AC$. The angles found above are positive and their sum is less than $180^\\circ$, so these rays meet at some point $X$. In triangle $AXC$,\n$$\\angle XAC+\\angle XCA=\\tfrac32\\,(180^\\circ-\\alpha-\\gamma)=\\tfrac32\\cdot 30^\\circ=45^\\circ.$$\nThus $\\angle AXC=135^\\circ$, and the angle between the lines $AO_2$ and $CO_1$ is $45^\\circ$.",
+      "answer": "$45^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 45 degrees; they are identical apart from a trailing period."
+      }
+    }
+  ]
+}

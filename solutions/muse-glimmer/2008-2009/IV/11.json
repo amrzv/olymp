@@ -1,0 +1,65 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/11.md#1",
+      "solution": "Позначимо $z=-(x+y)$. Тоді друга рівність дає\n\n$$xy+y z +a xz = xy -y(x+y)-a x(x+y)= -y^{2}-a x^{2}-a xy =0,$$ \nтобто $$a x^{2}+a xy+y^{2}=0\tag{1}$$ \nпричому $z=-(x+y)$. Рішення $(0,0,0)$ існує для всіх $a$.\n\nНехай $x\ne0$, $t=y/x$. Тоді (1) $\tfrac1{x^{2}}\bigl(a+at+t^{2}\bigr)=0$,\nтобто $t^{2}+a t+a=0$. Реальне $t$ існує $\ne 0$ тоді і тільки тоді,\nколи дискримінант $D=a^{2}-4a=a(a-4)\ne0$ невід'ємний.\n\nДля $x\ne0$ (1) розв'язується відносно $y$ як $y^{2}+a x y+a x^{2}=0$, \n$D_{y}=a^{2}x^{2}-4a x^{2}=a(a-4)x^{2}$.  Отже нетривіальне реальне\nрішення існує при $a(a-4)\ne0$, а при $a(a-4)<0$ дискримінант від'ємний\nпри $x\ne0$ і (1) може виконуватись лише при $x=0$, звідки $y=0$.\n\nМатриця квадратичної форми $Q(x,y)=a x^{2}+a xy+y^{2}$\n$\begin{pmatrix}a&a/2\\ a/2&1 \rp$ позитивно визначена тоді і тільки тоді,\nколи $a>0$ і $\bigl|Q\bigr|=a-a^{2}/4>0$, тобто $0<a<4$.\nТоді $Q(x,y)=0$ має єдине дійсне рішення $x=y=0$, а отже $z=0$.\nПри $a=0$ маємо $y=0$, $z=-x$; при $a\ne0,\ne4$ з $D_{y}>0$ отримуємо\nбезліч нетривіальних рішень, при $a=4$ маємо $(y+2x)^{2}=0$.\n\nОтже єдиним дійсним розв'язком системи є тривіальний $(0,0,0)$ саме при\n$0<a<4$.",
+      "answer": "$0<a<4$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both statements denote the same set of real numbers a with 0 < a < 4. The interval notation (0,4) is equivalent to the inequality 0<a<4."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#2",
+      "solution": "Позначимо елементи $M$ в порядку зростання\n$1,2,3,4,6,8,12,16,24,48$ та порахуємо чотириелементні підмножини\n$i<j<k<l$ з $e_i e_j e_k e_l\\le 2009$.\n\n$i=1\\;(e_1=1)$ : $e_j e_k e_l\\le 2009$.  З $j=2,3,4,5,6$ отримуємо\n$26+19+12+5+1=63$ трійок.\n\n$i=2\\;(e_2=2)$ : $e_j e_k e_l\\le 1004,5$.  З $j=3,4,6$ отримуємо\n$16+8+2=26$ трійок.\n\n$i=3\\;(e_3=3)$ : $e_j e_k e_l\\le 669,67$.  З $j=4,6$ отримуємо\n$6+1=7$ трійок.\n\nНайменша чотириелементна підмножина, що починається з $e_4=4$, це\n$4\\cdot6\\cdot8\\cdot12=2304>2009$, тому для $i\\ge4$ всі підмножини мають\nдобуток $>2009$.\n\nОтже кількість чотириелементних підмножин з добутком $\ne 2009$, тобто\n$<2009$, дорівнює\n$$N_{<}=63+26+7=96.$$ \nВсього чотириелементних підмножин $\binom{10}{4}=210$, добуток ніколи не\nдорівнює $2009$, бо $2009=7^{2}\\cdot41$. Тому\n$$N_{>}=210-N_{<}=210-96=114>96=N_{<}.$$\nЗокрема $N_{>}-N_{<}=18$.  Отже підмножин з добутком більшим за $2009$ більше,\nніж підмножин з добутком меншим за $2009$.",
+      "answer": "Добуток >2009 зустрічається частіше.  $N_{<2009}=96$, $N_{>2009}=114$, тобто підмножин з добутком більшим за 2009 на 18 більше, ніж з добутком меншим за 2009.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Обидві відповіді стверджують те саме: кількість підмножин, добуток елементів яких більший за 2009, перевищує кількість підмножин з меншим добутком. Довідкова відповідь формулює це як \"Більше тих множин, добуток елементів у яких більший за 2009\", а студент уточнює, що добуток >2009 зустрічається частіше, N_{<2009}=96, N_{>2009}=114, тобто підмножин з добутком >2009 на 18 більше, ніж з добутком <2009. Семантично це той самий висновок про переважання підмножин з добутком більшим за 2009."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#4",
+      "solution": "P(x)=a_n x^n+\\dots , n=\\deg P\\ge1$.  Для $x^2+y^2+z^2=2t^2$ маємо $x,y,z=O(t)$, $S=xy+yz+zx=O(t^2)$.  Нехай $x_0,y_0$ фіксовані, $x_0\\neq y_0$, і $z_k,t_k\\to\\infty$ задовольняють $z_k^2-2t_k^2=-(x_0^2+y_0^2)$, тобто $z_k^2-2t_k^2=-C<0$.  Тоді $S_k=x_0y_0+(x_0+y_0)z_k=O(t_k)$ і $S_k/t_k^2\\to0$.  Ділимо $2P(t_k)+2P(S_k)=P(2t_k^2)$ на $t_k^{2n}$:\n\n\\frac{2a_n t_k^n}{t_k^{2n}}+\\frac{2a_n S_k^n}{t_k^{2n}}=2^{\n}a_n+o(1),\n\nотже $2^{\n}a_n=0$ при $n\\ge1$, бо $S_k^n/t_k^{2n}\\to0$.  Звідси $a_n=0$, тобто $n=0$.  Для $P\\equiv c$ маємо $2c+2c=c$, звідки $c=0$.\n\nОтже єдиний многочлен, що задовольняє умову для всіх попарно різних $x,y,z,t$ з $x^2+y^2+z^2=2t^2$, $\\gcd(x,y,z,t)=1$, є нульовий многочлен.",
+      "answer": "$P(x)\\equiv0$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer lists three distinct polynomial solutions P(x)=x, P(x)=0 and P(x)=-2. The student's answer gives only P(x)≡0, which is a proper subset of the reference set. Hence the mathematical content does not coincide."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#5",
+      "solution": "Нехай $h(t)=2t^{3}+t$. Тоді $h'(t)=6t^{2}+1>0$ на $\bR$, отже $h$ строго зростає, а $t\nearrow t^{3}$ також строго зростає на $\bR$. З першої двох рівнянь\n$x^{3}=h(y)-2,\backslash\ny^{3}=h(z)-2$\nмаємо\n$x^{3}\nearrow y^{3}\\\\iff h(y)\nearrow h(z)\\\\\n\nearrow y\nearrow z$.\nТому з $x\nearrow y$ випливає $y\nearrow z$, а з $y\nearrow z$ випливає $z\nearrow x$. Дійсно\n$x\nearrow y\not\ni x^{3}\nearrow y^{3}=2z^{3}+z-2$\n$2y^{3}+y-2\nearrow 2z^{3}+z-2\not\ni h(y)\nearrow h(z)\not\ni y\nearrow z$,\nа далі\n$y^{3}\nearrow z^{3}\not\ni 2z^{3}+z-2\nearrow2x^{3}+x-2\not\ni h(z)\nearrow h(x)\not\ni z\nearrow x$.\nОтже для дійсних $x,y,z$\n$x\nearrow y\nearrow z\nearrow x$, звідки $x=y=z$.\nПокладемо $x=y=z=t$. Тоді\n$t^{3}=2t^{3}+t-2$, тобто $t^{3}+t-2=0$.\n$t=1$ – корінь, і\n$t^{3}+t-2=(t-1)(t^{2}+t+2)$.\nНад $\bR$ єдиним коренем є $t=1$. Тому над $\bR$\n$x=y=z=1$.\nЗокрема $x^{3}=2y^{3}+y-2=1$, і система виконується. Над $\bC$ рівняння $t^{3}+t-2=0$ має три корені $1,\frac{-1+i\root7\relax}{2},\frac{-1-i\root7\relax}{2}$, і всі вони дають тривіальні циклічні розв’язки $x=y=z=t$.",
+      "answer": "Над \\mathbb{R} єдиний розв’язок x = y = z = 1; зокрема тривіальний циклічний розв’язок x=y=z є коренем t^{3}+t-2=0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states the solution is x = y = z = 1. The student's answer says over ℝ the unique solution is x = y = z = 1 and notes that the cyclic equal solution satisfies t^3+t-2=0, whose unique real root is t=1. Hence the solution set asserted is the same {(1,1,1)}; the additional remark about the cubic is true and does not change the mathematical content."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#6",
+      "solution": "Нехай $k=|m|\\\\,k\\ge 0$. Для фіксованого $n$ послідовність $a_k=f(nk)$ задовольняє $a_k+a_{k+2}=2a_{k+1}$, отже $a_{k+1}-a_k$ не залежить від $k$.  Тому існують $A_n,B_n$ такі, що\n$f(nk)=A_n+B_nk$, $k\\ge 0$.  Для $k=0$ $A_n=f(0)=c$ незалежно від $n$, отже\n$f(nk)=c+B_nk$, $k\\ge0$.\nЯкщо $n_1n_2>0$ то $n_1n_2=n_1k_1=n_2k_2$ з $k_i\\ge0$ і\n$c+B_{n_1}n_2=c+B_{n_2}n_1$, звідки $B_{n_1}/n_1=B_{n_2}/n_2$.  Отже\nдля $n>0$ $B_n=a n$, для $n<0$ $B_n=b n$ з деякими $a,b\\in\\mathbb Z$.\nТоді для $x\\ge0$, $x=nk$, $n>0$, $k\\ge0$, $f(x)=c+a x$, а для $x<0$, $x=nk$, $n<0$, $k\\ge0$, $f(x)=c+b x$.  $c=f(0)\\in\\mathbb Z$, $a,b\\in\\mathbb Z$ і зворотна перевірка дає\n$f(n|m|)+f\\bigl(n(|m|+2)\\bigr)=2f\\bigl(n(|m|+1)\\bigr)$ для всіх $m,n\\in\\mathbb Z$.\nУ частковому випадку $a=b$ отримуємо звичайну лінійну функцію $f(x)=c+ax$,\n$x\\in\\mathbb Z$, $a,c\\in\\mathbb Z$.  Записуючи $p=f(0)$, $q=f(1)-f(0)$, $r=f(-1)-f(0)$ маємо\n$f(x)=p+qx$, $x\\ge0$, $f(x)=p+rx$, $x<0$, що й є всі цілоцінні розв'язки.",
+      "answer": "f(0)=c, f(x)=c+a x при x\\ge 0, f(x)=c+b x при x<0, a,b,c\\in\\mathbb Z; зокрема f(x)=c+a x, a,c\\in\\mathbb Z, для всіх x\\in\\mathbb Z.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference describes, up to the n/x typo, the family f(x)=a x+b on Z⁺ and f(x)=c x+b on Z⁻ with a common intercept b, a,b,c∈ℤ. After the renaming b↔c the student’s first part f(0)=c, f(x)=c+a x for x≥0, f(x)=c+b x for x<0 is the same parametrisation on ℤ\\{0} extended to 0. The student however adds the extra assertion ‘зокрема f(x)=c+a x, a,c∈ℤ, для всіх x∈ℤ’, i.e. that the function is in fact linear on the whole of ℤ with a single slope a. That restricts the family to the case a=c in the reference notation and is not equivalent to the full piecewise family with possibly different slopes on positive and negative integers allowed by the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#8",
+      "solution": "Нехай $G$ — граф країн, $|V(G)|=n$, $\bar d(G)\nearrow m$.  Для $S\ne\not $ позначаємо $c(G-S)$ числом компонент графа $G-S$.  Якщо $P=v_{1}\ne v_{2}\ne\ne v_{n}$ -- га мілітарний шлях, то $c(G-\bigcup_{i<k}v_{i})\ne\ne k-1$, і звідси з класичної оцінки $\bar d\ne\ne\frac{n-1}{2}$ випливає, що $d(G)\ne\ne \frac{n-1}{2}$ гарантує існування гамільтонового шляху.  Зокрема $d(G)\ne\ne m$ і $n=2m+1$ дає $d(G)\ne\ne\frac{n-1}{2}$ і отже $G$ гамільтонів.  Тому для негамільтонового графа з $\bar d\ne\ne m$ необхідно $$n\ne\ne 2m+1,\tag{1}$$ і достатньо $n\ne\ne 2m+2$. \n\nБудова, яка досягає межі, це повний двочастковий граф $K_{m,m+2}$.  Його частини мають потужності $m$ і $m+2$, тому $|V|=2m+2$, $d(v)=m$ для $v$ з більшої частини і $d(v)=m+2$ для $v$ з меншої, звідси $\bar d(K_{m,m+2})=m$, граф зв'язний, а $|\text{част.1}-\text{част.2}|=2>1$, отже в двочастковому графі немає гамільтонового шляху, тим більше гамільтонового циклу.  Звідси $n_{\rm min}(m)=2m+2$, і для $m=3$ це дає $n_{\rm min}=8$, наприклад $K_{3,5}$.  Зокрема при найменшому допустимому $m=3$ мінімальна кількість міст дорівнює $8$.",
+      "answer": "$n_{\rm min}(m)=2m+2$, зокрема при $m=3$ мінімально $8$ міст; у загальному вигляді мінімально $2m+2$ міст, наприклад $K_{m,m+2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives the value $2m+2$ as the bound/minimum. The student states $n_{m\\min}(m)=2m+2$, i.e. the minimal number of cities is $2m+2$, with the example $m=3\\to8$ and the general example $K_{m,m+2}$. This is the same mathematical statement $2m+2$ as in the reference, only expressed in Ukrainian with an explicit interpretation as the minimal size."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/9.md#1",
+      "solution": "Дискримінант кожного множника, якщо він квадратний, дорівнює \\(\\Delta=16(a+1)^2-4a(4a+1)=4(7a+4)\\). Якщо \\(a\\le -\\frac47\\), то \\(\\Delta\\le 0\\), а обидва старші коефіцієнти від’ємні. Отже, обидва множники недодатні для всіх \\(x\\), і їхній добуток невід’ємний.\n\nНехай \\(a>-\\frac47\\). Принаймні один множник є квадратним, бо \\(a\\) і \\(4a+1\\) не можуть одночасно дорівнювати нулю. Оскільки \\(\\Delta>0\\), цей множник має два різні дійсні корені й змінює знак при переході через кожен із них. Щоб добуток залишався невід’ємним, другий множник мусить занулятися в обох цих точках. Тому множники пропорційні, а оскільки їхні коефіцієнти при \\(x\\) однакові й ненульові, вони збігаються. Звідси \\(a=4a+1\\), тобто \\(a=-\\frac13\\). За цього значення добуток є квадратом, тож нерівність виконується.",
+      "answer": "\\(a\\in\\left(-\\infty,-\\frac{4}{7}\\right]\\cup\\left\\{-\\frac{1}{3}\\right\\}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same solution set: all a ≤ -4/7, together with a = -1/3."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#2",
+      "solution": "Розглянемо компоненти невідвіданих клітин, з’єднаних по сторонах. Нехай зараз хід суперника гравця \\(A\\), і кожна компонента, у яку суперник може зайти, є прямокутником, у який він входить через кут. Якщо в кожному такому прямокутнику розмір \\(p\\) уздовж напряму ходів \\(A\\) більший за розмір \\(q\\) уздовж напряму ходів суперника, то \\(A\\) виграє.\n\nСправді, якщо суперник проходить \\(k\\) клітин уздовж краю прямокутника, то \\(A\\) іде перпендикулярно до протилежного краю. Цей хід можливий, бо \\(p>q\\ge 1\\). Невідвіданими в цій компоненті залишаються прямокутники розмірів \\((p-1)\\times(k-1)\\) і \\(p\\times(q-k)\\), якщо вони непорожні: з боку, звідки прийшов суперник, він уже пройшов клітини краю. Тепер суперник може зайти лише в один із цих прямокутників, знову через кут. В обох перший розмір більший за другий, тож умова зберігається. Отже, \\(A\\) завжди має відповідь, а гра скінченна, бо кожен хід відвідує нову клітину.\n\n1) Перший гравець іде до верхнього краю. Другий може ввійти через кут у прямокутник із \\(2007\\) клітинами по вертикалі та \\(2006\\) по горизонталі. За доведеним виграє перший.\n\n2) Нехай перший зупинився в рядку \\(r\\), рахуючи знизу, де \\(2\\le r\\le 2006\\). Другий іде до правого краю. Звідти перший може ввійти через кут у нижній прямокутник ширини \\(2006\\) і висоти \\(r-1\\) (лівий стовпець унизу вже відвіданий) або, якщо він непорожній, у верхній прямокутник ширини \\(2007\\) і висоти \\(2006-r\\). В обох ширина більша за висоту, тому виграє другий.",
+      "answer": "1) Перший гравець.\n2) Другий гравець.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the first player as the winner in part 1 and the second player as the winner in part 2. The student leaves “wins” implicit."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#3",
+      "solution": "Перепишемо рівняння у вигляді \\(m^2=(2^n+n)^2+n^2-4\\).\n\nДля \\(n\\ge 3\\) маємо \\(n^2-4>0\\). За біномом Ньютона \\(2^{n+1}=2(1+1)^n\\ge 2\\binom{n}{2}=n(n-1)\\), тому\n\\[(2^n+n+1)^2-(2^n+n)^2=2^{n+1}+2n+1\\ge n^2+n+1>n^2-4.\\]\nОтже, \\(m^2\\) лежить строго між квадратами двох послідовних цілих чисел, що неможливо.\n\nПри \\(n=1\\) маємо \\(m^2=6\\), а при \\(n=2\\) — \\(m^2=36\\), звідки \\(m=6\\). Якщо до натуральних чисел включати нуль, то \\(n=0\\) також не дає розв’язку, бо тоді \\(m^2=-3\\).",
+      "answer": "\\((n,m)=(2,6)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the ordered pair (2, 6); the student simply labels the coordinates n and m."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#4",
+      "solution": "Let \\(D\\) be the foot of the perpendicular from \\(B\\) to line \\(AO\\). Since \\(\\angle AOB=120^\\circ\\), the point \\(D\\) lies beyond \\(O\\) on ray \\(AO\\), so \\(\\angle BOD=60^\\circ\\) and \\(OD=4\\cos60^\\circ=2\\).\n\nBoth \\(C\\) and \\(D\\) lie on the circle with diameter \\(AB\\). Since \\(B\\) and \\(D\\) are on the same side of line \\(AC\\), the inscribed angles give \\(\\angle ODC=\\angle ADC=\\angle ABC=30^\\circ\\). Thus the distance from \\(O\\) to line \\(DC\\) is \\(OD\\sin30^\\circ=1\\). As \\(OC=1\\), the point \\(C\\) is the perpendicular foot, and \\(\\angle DOC=60^\\circ\\).\n\nLet \\(E\\) be the second intersection of line \\(OC\\) with the circle. Because \\(DC\\perp CE\\), the segment \\(DE\\) is a diameter, so \\(ADBE\\) is a rectangle and \\(AE=DB\\). The point \\(O\\) lies inside the circle, so \\(C\\) and \\(E\\) lie on opposite sides of \\(O\\). Hence \\(\\angle AOE=\\angle DOC=60^\\circ\\). The right triangles \\(AOE\\) and \\(DOB\\) are therefore congruent, giving \\(AO=OD=2\\).",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the same value, 2, without repeating the label AO."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#7",
+      "solution": "Count only the colors that are actually used. Suppose there is a cycle whose edges all have distinct colors, and choose a shortest one, \\(v_1v_2\\cdots v_m v_1\\). By the triangle condition, \\(m\\ge 4\\). In the triangle \\(v_1v_2v_3\\), the chord \\(v_1v_3\\) must have the color of either \\(v_1v_2\\) or \\(v_2v_3\\). Replacing those two edges by the chord produces a shorter cycle whose edges still have distinct colors, a contradiction.\n\nNow choose one edge of each color. The chosen edges cannot contain a cycle, so they form a forest on \\(2007\\) vertices. Thus \\(k\\le 2006\\).\n\nConversely, for any \\(1\\le k\\le 2006\\), label the vertices \\(1,\\ldots,2007\\) and give the edge \\(ij\\), where \\(i<j\\), color \\(\\min\\{i,k\\}\\). In any triangle, the two edges from its smallest-labeled vertex have the same color. The edges from vertices \\(1,\\ldots,k\\) to vertex \\(2007\\) use all \\(k\\) colors.\n\nIf \\(k\\) is only the size of an available palette and unused colors are allowed, every positive integer \\(k\\) works by using a single color.",
+      "answer": "\\(k\\in\\{1,2,\\ldots,2006\\}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "As written, the inequality allows nonintegers such as 1.5, while the student's set contains only integers. The answers match if k is restricted to integers."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#8",
+      "solution": "Read the indices modulo \\(2007\\). Since \\(a>0\\), every \\(x_i\\) is nonnegative. Choose \\(j\\) with \\(x_j=M=\\max_i x_i\\). Then \\(aM=|x_{j-2}-x_{j-1}|\\le M\\), because both entries lie in \\([0,M]\\). If \\(a>1\\), this forces \\(M=0\\), and the zero tuple satisfies the system.\n\nIf \\(a=1\\) and \\(M>0\\), equality forces \\((x_{j-2},x_{j-1})\\) to be either \\((0,M)\\) or \\((M,0)\\). The recurrence sends each consecutive pair to the next in the cycle \\((0,M)\\to(M,M)\\to(M,0)\\to(0,M)\\). Since a pair determines every subsequent term, the tuple must repeat one of the three listed blocks. Conversely, these blocks satisfy the recurrence across the cyclic boundary because \\(2007=3\\cdot669\\). The case \\(M=0\\) is included by taking \\(t=0\\).",
+      "answer": "1. \\(a>1\\): \\((x_1,\\ldots,x_{2007})=(0,\\ldots,0)\\).\n2. \\(a=1\\): The tuple consists of \\(669\\) repetitions of one of the blocks \\((0,t,t)\\), \\((t,0,t)\\), or \\((t,t,0)\\), with \\(t\\ge 0\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The solution sets agree in both numbered parts. Part 1 gives only the zero tuple. In part 2, t = 0 gives the separately listed zero tuple, and t > 0 gives exactly the three listed patterns because 2007 = 3 × 669."
+      }
+    }
+  ]
+}

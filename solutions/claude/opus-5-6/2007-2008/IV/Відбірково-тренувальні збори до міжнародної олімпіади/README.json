@@ -1,0 +1,35 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#2",
+      "solution": "Read from left to right, the digits form a non-decreasing sequence, and so do the letters. Equal symbols must be at distance at least 3. Therefore:\n- between two equal digits that are consecutive in the digit subsequence there are only letters, at least two of them;\n- between two equal letters that are consecutive in the letter subsequence there are only digits, at least two of them.\n\n**Upper bound.** Let $D$ and $L$ be the numbers of digits and letters in the row. Let $r_D$ and $r_L$ be the numbers of pairs of neighbouring equal terms in the digit and letter subsequences. Since these subsequences are monotone, $D\\le 10+r_D$ and $L\\le 33+r_L$.\n\n1) For each pair counted in $r_L$, at least two digits stand side by side between the two equal letters. Adjacent symbols are different, so these digits strictly increase. Different pairs correspond to disjoint gaps, so they give different strict increases in the digit subsequence. A non-decreasing sequence of digits from 0 to 9 has at most 9 strict increases. Hence $r_L\\le 9$ and $L\\le 42$.\n\n2) For each pair counted in $r_D$, there are at least two letters between the two equal digits, and the gaps for different pairs are disjoint. Hence $2r_D\\le L\\le 42$, so $r_D\\le 21$ and $D\\le 31$.\n\nThus $D+L\\le 31+42=73$.\n\n**Example with 73 symbols** (spaces are only for readability):\n\n0 АБ 01 БВ 12 ВГ 23 ГҐ 34 ҐД 45 ДЕ 56 ЕЄ 67 ЄЖ 78 ЖЗ 89 ЗИ 9 ІЇ 9 ЙК 9 ЛМ 9 НО 9 ПР 9 СТ 9 УФ 9 ХЦ 9 ЧШ 9 ЩЬ 9 ЮЯ 9\n\nThe digits are non-decreasing and the letters are in alphabetical order. Consecutive equal digits are separated by exactly two letters, and consecutive equal letters by exactly two digits, so all conditions hold. There are 21 pairs of letters, i.e. 42 letters, and $1+2\\cdot 9+12=31$ digits, for a total of $42+31=73$.\n\nTherefore the maximum number of symbols is 73.",
+      "answer": "73",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same integer, 73, so they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Check. If $f(x)=2x$, then $f(x+f(y))=2(x+2y)=2x+4y$ and $f(x+y)+f(y)=2(x+y)+2y=2x+4y$, so $f(x)=2x$ is a solution. We show it is the only one.\n\nStep 1: $f(y)>y$ for all $y>0$. Since $f(y)>0$, the equation gives $f(x+f(y))>f(x+y)$, so $f(y)\\neq y$. If $f(y)<y$ for some $y$, put $x=y-f(y)>0$. Then $f(y)=f(x+f(y))=f(x+y)+f(y)>f(y)$, a contradiction.\n\nStep 2: a new function. Let $g(x)=f(x)-x$; by Step 1, $g(x)>0$ for all $x>0$. Put $t=x+y$, so that $x+f(y)=t+g(y)$. The equation becomes $f(t+g(y))=f(t)+f(y)$, i.e. $g(t+g(y))+t+g(y)=g(t)+t+g(y)+y$. Hence\n$$g(t+g(y))=g(t)+y\\quad\\text{for all } t>y>0. \\qquad (1)$$\n\nStep 3: $g$ is injective. If $g(y_1)=g(y_2)$, take $t>\\max(y_1,y_2)$. By (1), $g(t)+y_1=g(t+g(y_1))=g(t+g(y_2))=g(t)+y_2$, so $y_1=y_2$.\n\nStep 4: $g$ is additive and strictly increasing. Let $u,v>0$ and $t>u+v$. Then $t+g(u)>v$, $t>u$ and $t>u+v$, so (1) can be applied three times:\n$$g(t+g(u)+g(v))=g(t+g(u))+v=g(t)+u+v=g(t+g(u+v)).$$\nBy injectivity, $g(u+v)=g(u)+g(v)$. Since $g(v)>0$, we get $g(u+v)>g(u)$, so $g$ is strictly increasing.\n\nStep 5: $g(x)=x$. For $t>y>0$, (1) and additivity give $g(t)+y=g(t+g(y))=g(t)+g(g(y))$, so $g(g(y))=y$ for all $y>0$. If $g(x)>x$ for some $x$, then monotonicity gives $x=g(g(x))>g(x)$, a contradiction. If $g(x)<x$, then $x=g(g(x))<g(x)$, again a contradiction. Hence $g(x)=x$ for all $x>0$, and therefore $f(x)=x+g(x)=2x$.\n\nThus the only solution is $f(x)=2x$.",
+      "answer": "$f(x)=2x$ for all $x\\in\\mathbb{R}^+$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same function f(x) = 2x. The student's answer only makes the domain (positive reals) explicit, which the reference leaves unstated, so there is no conflict between them."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#8",
+      "solution": "Here $\\mathbb N=\\{1,2,3,\\ldots\\}$. Call the given inequality (1).\n\nStep 1. Upper bound: $f(2008)\\le 2009$.\n\nFor $m>n$, (1) gives $f(m)=f(n+(m-n))\\ge f(n)+f(f(m-n))-1\\ge f(n)$, so $f$ is nondecreasing.\n\nIf $f(n)\\le n$ for all $n$, then $f(2008)\\le 2008$. Otherwise there is some $a$ with $f(a)>a\\ge 1$, so $f(a)\\ge 2$, and by monotonicity $f(b)\\ge 2$ for all $b\\ge a$.\n\nTake any $n$ with $f(n)>n$ and apply (1) to the pair $f(n)-n,\\ n$: $f(f(n))\\ge f(f(n)-n)+f(f(n))-1$. Hence $f(f(n)-n)\\le 1$, so $f(n)-n<a$. Thus $f(n)-n$ is bounded above and attains a maximum value $c\\ge 1$; let $f(k)=k+c$. Since $f(k)>k$, monotonicity gives $f(f(k))\\ge f(k)$. Putting $m=n=k$ in (1), we get\n$$2k+c\\ge f(2k)\\ge f(k)+f(f(k))-1\\ge 2f(k)-1=2k+2c-1,$$\nso $c\\le 1$. Hence $f(n)\\le n+1$ for all $n$, and in particular $f(2008)\\le 2009$.\n\nStep 2. All values $1,2,\\ldots,2009$ are attained.\n\n(a) Values $j=1,2,\\ldots,2008$. Let $f_j(n)=\\max\\{1,\\,n+j-2008\\}$. Then $f_j(2008)=j$. This function is nondecreasing and $f_j(n)\\le n$, so $f_j(f_j(n))\\le f_j(n)\\le n$.\nIf $f_j(m)=1$, then $f_j(m+n)\\ge f_j(n)\\ge f_j(f_j(n))=f_j(m)+f_j(f_j(n))-1$.\nIf $f_j(m)>1$, then $f_j(m)=m+j-2008$ and $f_j(m)+f_j(f_j(n))-1\\le (m+j-2008)+n-1<f_j(m+n)$.\nSo (1) holds.\n\n(b) Value $2009$. Let $g(n)=n$ if $2008\\nmid n$ and $g(n)=n+1$ if $2008\\mid n$. Then $g(2008)=2009$. The number $g(n)$ is never divisible by $2008$, so $g(g(n))=g(n)$, and (1) becomes $g(m+n)\\ge g(m)+g(n)-1$.\nIf $2008$ divides both $m$ and $n$, then it divides $m+n$, and both sides equal $m+n+1$.\nOtherwise $g(m)+g(n)\\le m+n+1$, so the right-hand side is at most $m+n\\le g(m+n)$.\nSo (1) holds.\n\nTherefore the possible values of $f(2008)$ are exactly $1,2,\\ldots,2009$.",
+      "answer": "$\\{1,2,3,\\ldots,2009\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote all integers from 1 to 2009; the only differences are set braces and an extra listed term, which are purely notational."
+      }
+    }
+  ]
+}

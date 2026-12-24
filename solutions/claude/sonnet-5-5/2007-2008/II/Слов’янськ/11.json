@@ -1,0 +1,45 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "Domain: 2 - x - x^2 \\ge 0, i.e. x^2 + x - 2 \\le 0, i.e. (x+2)(x-1) \\le 0, so x \\in [-2, 1].\n\nThe product is zero when either factor is zero (and the root is defined).\n\n1) \\sqrt{2-x-x^2}=0 gives x=-2 or x=1; both lie in the domain.\n\n2) \\cos x=0 gives x=\\frac{\\pi}{2}+\\pi k. We need -2\\le x\\le 1. Since \\pi/2\\approx1.571>1, it is excluded. -\\pi/2\\approx-1.571 lies in [-2,1], so it is included. 3\\pi/2 and -3\\pi/2\\approx-4.71 lie outside the domain.\n\nAnswer: x=-2, x=1, x=-\\pi/2.",
+      "answer": "x=-2,\\ x=1,\\ x=-\\frac{\\pi}{2}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives the solution set {-2, -π/2, 1}. The student lists x=-2, x=1, x=-π/2, which is the same three values in a different order, so the two answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "Both sides are nonnegative, so the inequality is equivalent to (x^2-3x-3)^2 > (x^2+7x-13)^2. Let A = x^2-3x-3 and B = x^2+7x-13. The condition becomes (A-B)(A+B) > 0.\n\nA-B = -10x+10 = -10(x-1).\nA+B = 2x^2+4x-16 = 2(x+4)(x-2).\n\nSo the condition is -20(x-1)(x+4)(x-2) > 0, i.e. (x-1)(x+4)(x-2) < 0.\n\nBy a sign analysis this holds for x < -4 or 1 < x < 2.\n\nThe interval (1,2) contains no integers, so the integer solutions are x ≤ -5. The largest is x = -5.\n\nCheck: at x = -5, |37| > |-23|, which is true. At x = -4, |25| = |-25|, so the inequality is not strict and x = -4 is excluded.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states x = -5, and the student's answer of -5 gives the same value. The only difference is that the student omits the variable name, which is a formatting difference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "The condition is equivalent to (x-5)^2+(y-1)^2=25, a circle with centre (5,1) and radius 5. The expression y/x is the slope k of the line y=kx through the origin and a point of the circle. The origin lies outside the circle, since 25+1=26>25, and the circle lies in x≥0. The line y=kx meets the circle exactly when the distance from (5,1) to the line is at most 5: |5k-1|/\\sqrt{k^2+1} ≤ 5. Squaring gives 25k^2-10k+1 ≤ 25k^2+25, so -10k ≤ 24, so k ≥ -12/5. At k=-12/5 the line is tangent to the circle, at the point (5/13,-12/13), where x>0, so the value is attained. Hence the minimum of y/x is -12/5.",
+      "answer": "-\\frac{12}{5}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "-12/5 equals -2.4, since 12/5 = 2.4. The two answers are the same number in different forms."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "Let the areas of triangles ADE and BCE be x and y. Triangles with a common vertex E on the diagonals have areas proportional to the segments of the diagonals, so [ABE]/[ADE] = BE/DE = [BCE]/[CDE]. Hence [ABE]·[CDE] = [ADE]·[BCE], i.e. 1·1 = xy, so y = 1/x. The area of ABCD is 2 + x + 1/x. Since x + 1/x ≥ 2, the area is at least 4. The area is at most 4, so x + 1/x = 2 and x = y = 1. Then [ABE] = [ADE] gives BE = DE, and [ABE] = [BCE] gives AE = CE. The diagonals bisect each other, so ABCD is a parallelogram. Therefore BC = AD = 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states BC = 3, and the student's answer is 3, which is the same value for the same quantity. Only the notation differs."
+      }
+    }
+  ]
+}

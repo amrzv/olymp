@@ -1,0 +1,66 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/10.md#1",
+      "solution": "Позначимо множники через $P(x)$ і $Q(x)$. Якщо вони є квадратними, то мають однаковий дискримінант $D=16(a+1)^2-4a(4a+1)=28a+16$. При $a\\le -\\frac47$ обидва старші коефіцієнти від’ємні й $D\\le0$, тому обидва множники недодатні для всіх $x$.\n\nНехай $a>-\\frac47$. Принаймні один із множників є квадратним, бо $a$ і $4a+1$ не можуть одночасно дорівнювати нулю. Оскільки $D>0$, цей множник змінює знак у кожному зі своїх двох різних дійсних коренів. Інший множник мусить дорівнювати нулю в обох цих точках: інакше він зберігав би знак поблизу відповідного кореня, а добуток змінював би знак. Отже, $P$ і $Q$ пропорційні, а оскільки їхні коефіцієнти при $x$ однакові й ненульові, то $P=Q$. Звідси $a=4a+1$, тобто $a=-\\frac13$. При цьому значенні добуток є квадратом, тож нерівність виконується.",
+      "answer": "$a\\in\\left(-\\infty,-\\frac47\\right]\\cup\\left\\{-\\frac13\\right\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers include all real numbers at or below -4/7, plus the single value -1/3."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#2",
+      "solution": "In the right triangles \\(APC\\) and \\(AQB\\), the legs \\(AP\\) and \\(AQ\\) project onto the hypotenuses as \\(AB_1\\) and \\(AC_1\\), respectively. Thus\n\\[AP^2=AC\\cdot AB_1=AC\\cdot AB\\cos\\angle BAC=AB\\cdot AC_1=AQ^2.\\]\nSo \\(AP=AQ\\). The inradius of a right triangle with legs \\(u,v\\) and hypotenuse \\(w\\) is \\((u+v-w)/2\\). Since the inradii are equal and one leg is shared in length, we get \\(AC-PC=AB-QB=d>0\\). By the Pythagorean theorem,\n\\[d(AC+PC)=AP^2=AQ^2=d(AB+QB).\\]\nCanceling \\(d\\) gives \\(AC+PC=AB+QB\\). Adding this to \\(AC-PC=AB-QB\\) yields \\(AC=AB\\).",
+      "answer": "Yes, \\(AB=AC\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference says triangle ABC is isosceles without specifying which sides are equal. AB = AC implies that ABC is isosceles, but ABC could also be isosceles with AB = BC instead."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#3",
+      "solution": "Нехай \\(O=(0,0)\\), \\(C=(n,n)\\), \\(D=(n-1,n-1)\\), \\(A=(1,0)\\), \\(B=(0,1)\\). Перший гравець малює многокутник, утворений трикутниками \\(ACD\\) і \\(BCD\\). Вони мають спільну сторону \\(CD\\) і дзеркально симетричні відносно діагоналі \\(OC\\). Довжина \\(CD\\) дорівнює \\(\\sqrt2\\), а висота кожного трикутника до цієї сторони — \\(1/\\sqrt2\\), тож сумарна площа дорівнює \\(1\\).\n\nЖоден наступний многокутник не може мати спільної точки з діагоналлю \\(OC\\). Справді, тоді він мусив би весь лежати в чотирикутнику \\(OACB\\): вийти з нього, не виходячи за межі дошки, можна лише через уже зайняті відрізки \\(AC\\) або \\(BC\\). У чотирикутнику \\(OACB\\) маємо \\(-1\\le x-y\\le 1\\), причому крайні значення досягаються лише в зайнятих точках \\(A\\) і \\(B\\). Тому всі його доступні вузли сітки лежать на діагоналі й не можуть бути вершинами многокутника додатної площі.\n\nОтже, після кожного ходу другого гравця перший віддзеркалює його многокутник відносно \\(OC\\). Відбиття лежить по інший бік діагоналі, а з раніше намальованими многокутниками не перетинається, бо перед ходом другого гравця вся конфігурація була симетричною. Таким чином, перший завжди має відповідь. Оскільки ходів не більше ніж \\(n^2\\), програє другий гравець.",
+      "answer": "Для кожного \\(n\\ge 1\\) виграє перший гравець.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Both name the first player as the winner, but the student makes a universal claim over n ≥ 1, a scope not specified in the reference."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#4",
+      "solution": "A constant solution \\(f\\equiv c\\) would give \\(2c=(c+1)^2\\), which is impossible over \\(mathbb R\\). Setting \\(y=0\\) gives \\(f(0)f(x)=f(-1)-f(0)-1\\). Since \\(f\\) is not constant, \\(f(0)=0\\) and \\(f(-1)=1\\).\n\nSetting \\(y=-1\\) gives \\(f(x-1)+f(-x-1)=2(f(x)+1)\\). The left side is unchanged when \\(x\\) is replaced by \\(-x\\), so \\(f\\) is even and \\(f(1)=1\\). Now \\(y=1\\) gives \\(f(x+1)+f(x-1)=2f(x)+2\\). Thus, for \\(g(x)=f(x)-x^2\\), the sequence \\((g(t+n))_{n\\in\\mathbb Z}\\) is arithmetic for each \\(t\\in X\\). Since \\(g(0)=g(1)=0\\), we get \\(f(n)=n^2\\) for every integer \\(n\\). The same arithmetic-sequence property gives \\(f(t+q)+f(t-q)=2f(t)+2q^2\\) for every integer \\(q\\).\n\nFor \\(X=\\mathbb Q\\), write \\(y=p/q\\) with integers \\(p,q\\) and \\(q>0\\). Adding the original equations for \\(x=q\\) and \\(x=-q\\) yields\n\\[2f(y)+2q^2+(p-1)^2+(p+1)^2=2(q^2+1)(f(y)+1).\\]\nSimplifying gives \\(q^2f(y)=p^2\\), so \\(f(y)=y^2\\).\n\nFinally, \\((x+y)^2+(xy-1)^2=(x^2+1)(y^2+1)\\), so the stated function satisfies the equation on both domains.",
+      "answer": "1. \\(f(x)=x^2\\) for all \\(x\\in\\mathbb Z\\).\n2. \\(f(x)=x^2\\) for all \\(x\\in\\mathbb Q\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The formulas agree, but the student asserts the equality only for rational inputs, which already include the integers. The reference states the equality without that restriction."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#5",
+      "solution": "Область визначення: \\(x\\ne0\\). Покладемо \\(t=\\frac{x}{x^2+1}\\). Оскільки \\(x^2+1\\ge 2|x|\\), маємо \\(0<|t|\\le\\frac12<\\frac{\\pi}{2}\\). Тому \\(\\cos t>0\\) і \\(t\\sin t\\ge0\\). Ліва частина дорівнює \\(\\frac{t\\sin t+\\cos t}{t}\\); її чисельник строго додатний, а знаменник має той самий знак, що й \\(x\\). Отже, нерівність виконується тоді й лише тоді, коли \\(x>0\\).",
+      "answer": "\\(x\\in(0,+\\infty)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe exactly the positive real numbers, with 0 excluded."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/10.md#6",
+      "solution": "З кожного міста мають виходити дороги щонайменше до трьох різних інших міст. Інакше можна вибрати для карнавалу два міста так, щоб серед них були всі міста, до яких із даного міста ведуть прямі дороги, а саме місто залишилося відкритим. Тоді з нього неможливо дістатися жодного іншого відкритого міста. Отже, підраховуючи дороги за містом відправлення, одержуємо щонайменше \\(3\\cdot669=2007\\) доріг.\n\nРозташуємо міста в циклічному порядку й прокладемо з кожного міста по одній односторонній дорозі до кожного з трьох наступних міст. Після закриття будь-яких двох міст наступне відкрите місто в циклічному порядку завжди є одним із трьох наступних, тому до нього веде пряма дорога. Ці дороги утворюють орієнтований цикл через усі 667 відкритих міст. Отже, побудованих 2007 доріг достатньо.",
+      "answer": "\\(2007\\) доріг",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“Доріг” means “roads” and simply names what is being counted. The count is 2007 in both answers."
+      }
+    }
+  ],
+  "model_date": "2026-11-17"
+}

@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.2",
+      "solution": "For a prime \\(p\\), let \\(x_n=v_p(a_n)\\). Since the lcm and gcd take the maximum and minimum of the two exponents, respectively, \\(x_{n+2}=|x_{n+1}-x_n|\\). Thus if \\(x_n=s\\) and \\(x_{n+1}=t\\), then \\(x_{n+3}=\\bigl|\\,|t-s|-t\\,\\bigr|\\). This equals \\(s\\) whenever \\(t\\ge s\\) or \\(t=0\\). In particular, an exponent equal to \\(0\\) or \\(1\\) recurs unchanged every three steps.\n\nNow \\(560=2^4\\cdot5\\cdot7\\) and \\(1601-560=3\\cdot347\\), so \\(v_p(a_{1601})=v_p(560)\\) for every \\(p\\ne2\\). For \\(p=2\\), we have \\(x_{560}=4\\) and \\(x_{1600}=6\\). If \\(560\\le n\\le1598\\) and \\(x_n=4\\), then \\(x_{n+1}>4\\): otherwise two consecutive exponents would be at most \\(4\\), bounding all subsequent absolute differences by \\(4\\). Hence \\(x_{n+3}=4\\), and induction in steps of three gives \\(x_{1601}=4\\). Therefore \\(a_{1601}=560\\).\n\nStarting from \\((a_{1600},a_{1601})=(1600,560)\\), the next five terms are \\(140,4,35,140,4\\). The pair \\((140,4)\\) repeats, so the sequence is periodic with period three from index \\(1602\\). Since \\(2007-1602=405\\), we obtain \\(a_{2007}=140\\).\n\nFor attainability, observe that \\(u^2v,u,uv,v,u\\) is a valid recurrence block for any positive integers \\(u,v\\). Thus the pair \\((1600,560)\\) at indices \\(1600,1601\\) can be extended backwards in such blocks, keeping \\(u=560\\) at every index \\(1601-3j\\), including index \\(560\\).",
+      "answer": "140",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 140 as the value of a_{2007}."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.3",
+      "solution": "Take \\(m=985\\) and \\(n=1393\\). The identity \\(2m^2-n^2=1\\) shows that \\(m,n\\) are coprime and \\(m\\sqrt2>n\\). For every \\(1\\le k\\le2009\\), rationalizing gives\n\\[0<k\\sqrt2-\\frac{kn}{m}=\\frac{k}{m(m\\sqrt2+n)}<\\frac1m,\\]\nsince \\(m\\sqrt2+n>2n=2786>2009\\). As \\(kn/m\\) is a multiple of \\(1/m\\), the next integer strictly above it is at least \\(1/m\\) away. Thus \\(k\\sqrt2\\) does not reach that integer, so the two floors agree.",
+      "answer": "Yes: \\((m,n)=(985,1393)\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm existence. The student additionally offers (985, 1393) as a witness."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.4",
+      "solution": "If \\(n\\ge4\\), take a \\(4\\times4\\) subtable. The sum of its nine \\(2\\times2\\) square sums equals the sum of its four \\(3\\times3\\) square sums. Indeed, for either square size, the numbers of row intervals containing rows 1 through 4 are \\((1,2,2,1)\\), and the same holds for columns. Each cell is therefore counted with the same multiplicity on both sides: the product of its row and column counts. Yet the first sum must be negative and the second positive, a contradiction.\n\nFor \\(n=3\\) and any \\(m\\ge3\\), fill every column from top to bottom with \\((2,-3,2)\\). Every \\(2\\times2\\) square then has sum \\(2(2-3)=-2\\), and every \\(3\\times3\\) square has sum \\(3(2-3+2)=3\\).",
+      "answer": "\\{(3,m)\\mid m\\in\\mathbb Z,\\ m\\ge 3\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference requires only m ≥ 3, while the student also requires m to be an integer. For example, (3, 3.5) satisfies the reference’s stated condition but is excluded by the student."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#3.2",
+      "solution": "Set \\(x=(a-1)/(a+1)\\), \\(y=(b-1)/(b+1)\\), and \\(z=(c-1)/(c+1)\\). Then \\(a=(1+x)/(1-x)\\) and \\((1+a^2)/(1+a)=(1+x^2)/(1-x)\\), with analogous identities for \\(b,c\\). Multiplying the desired inequality by the positive quantity \\((1-x)(1-y)(1-z)\\) reduces it to\n\\[(1+x^2)(1+y^2)(1+z^2)\\ge \\tfrac12\\big[(1-x)(1-y)(1-z)+(1+x)(1+y)(1+z)\\big]=1+xy+yz+zx.\\]\nThe product on the left is at least \\(1+x^2+y^2+z^2\\), and this is at least \\(1+xy+yz+zx\\), since \\(x^2+y^2+z^2-xy-yz-zx=\\tfrac12[(x-y)^2+(y-z)^2+(z-x)^2]\\).\n\nEquality in the first bound requires \\(xy=yz=zx=0\\), while equality in the second requires \\(x=y=z\\). Thus equality holds exactly when \\(x=y=z=0\\), or equivalently \\(a=b=c=1\\).",
+      "answer": "\\((a,b,c)=(1,1,1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same equality case: a = b = c = 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#4.1",
+      "solution": "Since \\(279=9\\cdot31\\) and \\(1324+5=1329\\equiv6\\pmod 9\\), the given expression is divisible by \\(3\\) but not by \\(9\\) for every \\(m\\). If it equaled \\(n^k\\) for some \\(k\\ge2\\), then \\(3\\mid n^k\\) would imply \\(3\\mid n\\), hence \\(9\\mid n^k\\), a contradiction.",
+      "answer": "No such \\(k\\) exists.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives k = 3, while the student states that no value of k exists."
+      }
+    }
+  ]
+}

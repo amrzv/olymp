@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/11.md#1",
+      "solution": "Підставивши \\(y=-x-z\\) у друге рівняння, дістаємо \\(x^2+(2-a)xz+z^2=0\\). При \\(z=0\\) маємо лише розв’язок \\((0,0,0)\\). Якщо \\(z\\ne0\\), то \\(t=x/z\\) задовольняє рівняння \\(t^2+(2-a)t+1=0\\). Навпаки, кожен його дійсний корінь \\(t\\) дає ненульовий розв’язок \\((t,-t-1,1)\\). Отже, розв’язок єдиний тоді й лише тоді, коли дискримінант цього квадратного рівняння від’ємний: \\(D=(2-a)^2-4=a(a-4)<0\\), тобто \\(0<a<4\\).",
+      "answer": "\\(a\\in(0,4)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that 0 < a < 4, excluding both endpoints."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#2",
+      "solution": "Множина \\(M\\) складається з усіх додатних дільників числа \\(48\\). Тому кожній чотириелементній підмножині \\(S\\) можна зіставити підмножину \\(S^*=\\{48/x:x\\in S\\}\\). Це відображення є ін’єктивним, бо \\((S^*)^*=S\\). Якщо \\(P(S)\\) — добуток елементів \\(S\\), то \\(P(S^*)=48^4/P(S)\\). Отже, якщо \\(P(S)<2009<48^2\\), то \\(P(S^*)>48^2=2304\\). Таким чином, кожній підмножині з добутком, меншим за \\(2009\\), відповідає своя підмножина з добутком, більшим за \\(2009\\). Проте підмножина \\(\\{1,2,24,48\\}\\) має добуток рівно \\(2304\\), тому вона не є образом жодної підмножини з добутком, меншим за \\(2009\\). Отже, підмножин із добутком, більшим за \\(2009\\), строго більше.",
+      "answer": "Більше підмножин із добутком, більшим за \\(2009\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both say that the more numerous group consists of subsets whose elements have a product strictly greater than 2009."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#4",
+      "solution": "For each integer \\(n\\ge 2\\), take \\((x,y,z,t)=(1,n^2,(n+1)^2,n^2+n+1)\\). These numbers are pairwise distinct since \\(1<n^2<t<(n+1)^2\\), and their gcd is \\(1\\). Moreover, \\(x+y+z=2t\\) and \\(xy+yz+zx=n^2+(n+1)^2+n^2(n+1)^2=t^2\\). Thus \\(x^2+y^2+z^2=(x+y+z)^2-2(xy+yz+zx)=2t^2\\).\n\nThe given condition therefore yields \\(P(2u^2)=2P(u^2)+2P(u)\\) for infinitely many values \\(u=n^2+n+1\\), so this is a polynomial identity. Setting \\(u=0\\) gives \\(P(0)=0\\). If \\(P\\) is nonzero of degree \\(d\\ge 1\\), comparing coefficients of \\(u^{2d}\\) gives \\(2^d=2\\), hence \\(d=1\\). But comparing coefficients of \\(u\\) then forces the linear coefficient of \\(P\\) to vanish, a contradiction. The zero polynomial satisfies the condition.",
+      "answer": "\\(P(x)\\equiv 0\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The zero polynomial is one of the three solutions. The student omits P(x) = x and P(x) = -2."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#5",
+      "solution": "Both \\(t\\mapsto t^3\\) and \\(f(t)=2t^3+t-2\\) are strictly increasing on \\(\\mathbb R\\). Subtracting consecutive equations gives \\(x^3-y^3=f(y)-f(z)\\) and \\(y^3-z^3=f(z)-f(x)\\). Thus \\(x-y\\), \\(y-z\\), and \\(z-x\\) all have the same sign. Their sum is zero, so all three vanish. Setting \\(x=y=z=t\\) reduces the system to \\(t^3+t=2\\). The left-hand side is strictly increasing and equals \\(2\\) at \\(t=1\\), so this is the unique solution.",
+      "answer": "\\((x,y,z)=(1,1,1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x, y, and z each equal 1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#6",
+      "solution": "Since \\(|m|\\) ranges over all nonnegative integers, the given equality says that for each fixed \\(n\\), the sequence \\((f(nk))_{k\\ge0}\\) has constant consecutive differences. Hence \\(f(nk)=f(0)+k(f(n)-f(0))\\) for every \\(k\\ge0\\). Taking \\(n=1\\) and \\(n=-1\\) gives the stated form with \\(c=f(0)\\), \\(a=f(1)-f(0)\\), and \\(b=f(0)-f(-1)\\).\n\nConversely, for any such function, \\(f(nk)=c+ank\\) if \\(n\\ge0\\) and \\(f(nk)=c+bnk\\) if \\(n<0\\), for all \\(k\\ge0\\). In either case the sequence is arithmetic, so the required equality holds.",
+      "answer": "\\(f(x)=\\begin{cases}c+ax,&x\\ge 0,\\\\ c+bx,&x<0,\\end{cases}\\qquad a,b,c\\in\\mathbb Z.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Swapping the parameter names b and c makes the formulas agree on nonzero integers. But the reference has no branch for zero, whereas the student defines f(0)=c and does not restrict x to integers."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#8",
+      "solution": "Use the usual simple-graph model, with at most one road between any two cities. Let \\(v_1,\\ldots,v_k\\) be a longest path. Every neighbor of either endpoint lies on the path, since otherwise it could be extended. Among the indices \\(1\\le i<k\\), at least \\(m\\) satisfy \\(v_1\\sim v_{i+1}\\), and at least \\(m\\) satisfy \\(v_i\\sim v_k\\). If \\(k\\le 2m\\), these two sets overlap. For a common index \\(i\\), follow the path from \\(v_1\\) to \\(v_i\\), take the edge to \\(v_k\\), then follow the path backwards to \\(v_{i+1}\\) and return to \\(v_1\\). This gives a cycle through all \\(k\\) vertices.\n\nSince the longest path does not visit every city, connectedness gives an edge from a city outside this cycle to a city on it. Taking that edge and following the cycle without closing it gives a path on \\(k+1\\) vertices, a contradiction. Thus \\(k\\ge 2m+1\\), so there are at least \\(2m+2\\) cities.\n\nEquality is attained by the complete bipartite graph \\(K_{m,m+2}\\). It is connected and has minimum degree \\(m\\), but every path alternates between its two parts, so it cannot cover parts whose sizes differ by two.\n\nIf parallel roads are allowed and counted separately, the minimum is instead \\(4\\): take a three-leaf star with \\(m\\) roads to each leaf. No path can visit all three leaves, whereas any connected network on at most three cities has a spanning path.",
+      "answer": "\\(2m+2\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same final result, 2m+2. The reference’s proof does not change that result."
+      }
+    }
+  ]
+}

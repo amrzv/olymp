@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "Compute the two quantities separately.\n\nFirst quantity: \\(15\\%\\) of \\(240\\) is\n\\[\n\\frac{15}{100}\\times 240=36.\n\\]\n\nSecond quantity: let \\(x\\) be the number such that \\(75\\%\\) of \\(x\\) equals \\(27\\). Then\n\\[\n\\frac{75}{100}x=27\\implies x=27\\times\\frac{100}{75}=36.\n\\]\n\nThe two quantities are therefore identical, so neither is larger.",
+      "answer": "they are equal",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian reference states that both numbers are equal; the student's English answer expresses the same mathematical conclusion."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "Нехай у книзі \\(x\\) сторінок. Після першого дня залишок дорівнює \\(0{,}8x-16\\). Після другого дня залишок дорівнює \\(0{,}7(0{,}8x-16)-20\\).\n\nНа третій день учень прочитав \\(0{,}75\\) цього залишку і ще \\(30\\) сторінок, чим закінчив книгу. Отже,\n\\[0{,}75R+30=R,\\]\nде \\(R\\) — залишок після другого дня. Звідси \\(0{,}25R=30\\), тобто \\(R=120\\).\n\nТоді\n\\[0{,}7(0{,}8x-16)-20=120,\\]\n\\[0{,}7(0{,}8x-16)=140,\\]\n\\[0{,}8x-16=200,\\]\n\\[0{,}8x=216,\\]\n\\[x=270.\\]\n\nПеревірка: перший день — \\(54+16=70\\) (залишок \\(200\\)); другий день — \\(60+20=80\\) (залишок \\(120\\)); третій день — \\(90+30=120\\).",
+      "answer": "270",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The core mathematical result is the number 270. The reference merely appends the Ukrainian unit word \"сторінок\" (pages), which is a language/formatting difference rather than a change in value, sign, or meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "Let the distance be \\(D=143\\,\\mathrm{m}=14300\\,\\mathrm{cm}\\). The boy's step is \\(a=65\\,\\mathrm{cm}\\), so he takes exactly \\(220\\) steps. Let the girl's step be \\(b\\,\\mathrm{cm}\\). Both children cover the distance with a whole number of steps, so \\(b\\) divides \\(14300\\).\n\nThe points at which their footprints coincide are the common multiples of \\(a\\) and \\(b\\), i.e., the multiples of \\(L=\\operatorname{lcm}(a,b)\\). Counting the coincidences that occur after the common starting point and including the common finishing point, there are exactly \\(D/L=20\\) such points. Hence \\(L=715\\,\\mathrm{cm}\\), which means\n\\[\n\\operatorname{lcm}(65,b)=715.\n\\]\nThe positive divisors of \\(715=5\\cdot11\\cdot13\\) that satisfy the LCM equation are precisely\n\\[\nb=11,\\ 55,\\ 143,\\ 715.\n\\]\nEach of these values also divides \\(14300\\), so each is admissible. Consequently the possible lengths of the girl's step are \\(11\\,\\mathrm{cm}\\), \\(55\\,\\mathrm{cm}\\), \\(143\\,\\mathrm{cm}\\) and \\(715\\,\\mathrm{cm}\\).",
+      "answer": "11, 55, 143, 715 cm",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference is the two lengths 11 or 55 cm; the student lists four lengths (11, 55, 143, 715 cm), which is a different set."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "Сторінки нумеруються стандартно, починаючи з 1.\n\nСторінки 1–9: 9 сторінок по 1 цифрі, разом 9 цифр.\nСторінки 10–99: 90 сторінок по 2 цифри, разом 180 цифр.\nСторінки 100–999: 900 сторінок по 3 цифри, разом 2700 цифр.\n\nРазом на сторінки 1–999 витрачено \\(9+180+2700=2889\\) цифр.\nЗалишок: \\(3389-2889=500\\) цифр.\nКожна подальша сторінка має 4 цифри, отже \\(500/4=125\\) сторінок (номери 1000–1124).\n\nЗагальна кількість сторінок: \\(999+125=1124\\).",
+      "answer": "1124",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same numerical result 1124. The reference merely appends the Ukrainian word for pages, which is a language/unit label rather than a different mathematical value."
+      }
+    }
+  ]
+}

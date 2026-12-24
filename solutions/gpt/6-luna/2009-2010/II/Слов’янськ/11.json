@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "Область визначення: \\(x\\ne0\\). Множник \\(\\left|\\frac{x-5}{x}\\right|\\) невід’ємний і дорівнює нулю при \\(x=5\\). Для \\(x\\ne0,5\\) нерівність рівносильна \\(x^2-x-12=(x-4)(x+3)\\le0\\), звідки \\(x\\in[-3,4]\\). Враховуючи виключення \\(x=0\\) та окремий розв’язок \\(x=5\\), маємо шукану множину.",
+      "answer": "\\([-3,0)\\cup(0,4]\\cup\\{5\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the set [-3,0) ∪ (0,4] ∪ {5}; the notation differs only in how the interval endpoints are separated."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Для дійсних \\(x,y\\) рівняння рівносильне\n\\[\n(x^2-1)^2+2x^2(1-\\sin y)=0.\n\\]\nОбидва доданки невід’ємні, тому кожен має дорівнювати нулю. Отже, \\(x^2=1\\) і \\(\\sin y=1\\), тобто \\(x=\\pm1\\), \\(y=\\frac{\\pi}{2}+2\\pi k\\), де \\(k\\in\\mathbb Z\\).",
+      "answer": "\\(x\\in\\{-1,1\\},\\quad y=\\frac{\\pi}{2}+2\\pi k,\\ k\\in\\mathbb Z\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give x=-1 or x=1, with y=π/2+2πk for any integer k."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Покладемо t=2x+1. Тоді x=(t−1)/2, а t пробігає всі дійсні числа. Отже, f(t)=4((t−1)/2)²+14((t−1)/2)=t²+5t−6=(t+6)(t−1). Корені — −6 і 1, тому їх сума дорівнює −5.",
+      "answer": "−5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the number −5."
+      }
+    }
+  ]
+}

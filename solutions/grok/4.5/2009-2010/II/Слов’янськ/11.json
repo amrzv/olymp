@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "The inequality is defined for all $x\\neq 0$. Note that $\\left|\\frac{x-5}{x}\\right|\\ge 0$ everywhere in the domain, and $\\left|\\frac{x-5}{x}\\right|=0$ if and only if $x=5$. Factor the quadratic as $x^2-x-12=(x-4)(x+3)$. The product of a nonnegative quantity and $(x-4)(x+3)$ is nonpositive precisely when $(x-4)(x+3)\\le 0$ or the absolute-value factor vanishes. The quadratic inequality holds on the closed interval $[-3,4]$. Removing the undefined point $x=0$ yields $[-3,0)\\cup(0,4]$. The additional root $x=5$ of the absolute-value factor must be adjoined, giving the solution set $[-3,0)\\cup(0,4]\\cup\\{5\\}$.",
+      "answer": "[-3,0)\\cup(0,4]\\cup\\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same set: [-3,0) U (0,4] U {5}. Semicolons vs commas and optional x\\in are purely notational."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Rewrite the left-hand side as\n\\[x^4+1=(x^2-1)^2+2x^2.\\]\nThus the equation becomes\n\\[(x^2-1)^2+2x^2=2x^2\\sin y.\\]\nSince \\(\\sin y\\le 1\\), the right-hand side satisfies\n\\[2x^2\\sin y\\le 2x^2,\\]\nwith equality if and only if \\(\\sin y=1\\). On the other hand,\n\\[(x^2-1)^2+2x^2\\ge 2x^2,\\]\nwith equality if and only if \\(x^2=1\\). Consequently\n\\[x^4+1\\ge 2x^2\\ge 2x^2\\sin y,\\]\nand equality holds throughout if and only if both\n\\[x^2=1\\qquad\\text{and}\\qquad\\sin y=1.\\]\nThe first condition gives \\(x=\\pm 1\\); the second gives\n\\[y=\\frac{\\pi}{2}+2\\pi k,\\quad k\\in\\mathbb{Z}.\\]\nHence the complete solution set is\n\\[x=\\pm 1,\\quad y=\\frac{\\pi}{2}+2\\pi k,\\quad k\\in\\mathbb{Z}.\\]",
+      "answer": "x=\\pm 1,\\ y=\\dfrac{\\pi}{2}+2\\pi k,\\ k\\in\\mathbb{Z}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same solution set: x equals 1 or -1, and for each such x, y equals π/2 + 2πk for integer k. The student's compact ± form is equivalent to the reference's two separate cases."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Нехай $t=2x+1$. Тоді $x=\\dfrac{t-1}{2}$. Оскільки рівність $f(2x+1)=4x^2+14x$ виконується для всіх дійсних $x$, то\n\\[\nf(t)=4\\left(\\dfrac{t-1}{2}\\right)^2+14\\left(\\dfrac{t-1}{2}\\right)=(t-1)^2+7(t-1)=t^2+5t-6.\n\\]\nОтже, $f(x)=x^2+5x-6$. Корені рівняння $f(x)=0$:\n\\[\nx^2+5x-6=0\\quad\\Leftrightarrow\\quad(x+6)(x-1)=0,\n\\]\nтобто $x=-6$ і $x=1$. Їхня сума дорівнює $-5$.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same integer value -5; the only difference is LaTeX dollar-sign formatting versus plain text."
+      }
+    }
+  ]
+}

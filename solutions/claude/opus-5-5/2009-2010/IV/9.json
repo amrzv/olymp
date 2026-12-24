@@ -1,0 +1,55 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/9.md#1",
+      "solution": "Let $a_n=\\sum_{k=1}^{n}\\frac{(-1)^{k+1}}{k}$. We order the $2010$ numbers by comparing even-indexed terms, odd-indexed terms, and then the two groups with each other.\n\n1) Even-indexed terms increase:\n$a_{2k+2}-a_{2k}=\\frac1{2k+1}-\\frac1{2k+2}>0$.\nHence $a_2<a_4<\\dots<a_{2010}$.\n\n2) Odd-indexed terms decrease:\n$a_{2k+1}-a_{2k-1}=-\\frac1{2k}+\\frac1{2k+1}<0$.\nHence $a_1>a_3>\\dots>a_{2009}$.\n\n3) Every even-indexed term is smaller than every odd-indexed term. Compare $a_{2m}$ and $a_{2j+1}$.\n- If $2m<2j+1$, then $j\\ge m$, so $a_{2j+1}=a_{2j}+\\frac1{2j+1}>a_{2j}\\ge a_{2m}$.\n- If $2m>2j+1$, then $2m-1\\ge 2j+1$, so $a_{2m}=a_{2m-1}-\\frac1{2m}<a_{2m-1}\\le a_{2j+1}$.\n\nTherefore the increasing order is\n$a_2<a_4<\\dots<a_{2010}<a_{2009}<a_{2007}<\\dots<a_3<a_1$.\n\nThere are $1005$ even-indexed terms, in places $1$ to $1005$; place $k$ holds $a_{2k}$. So place $1000$ holds $a_{2000}$.\n\nPlaces $1006$ to $2010$ hold the odd-indexed terms, and place $2010-m$ holds $a_{2m+1}$. Place $2000$ corresponds to $m=10$, so it holds $a_{21}$.",
+      "answer": "1) on the 1000th place: $a_{2000}=1-\\frac12+\\frac13-\\ldots-\\frac1{2000}$; 2) on the 2000th place: $a_{21}=1-\\frac12+\\frac13-\\ldots+\\frac1{21}$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student identifies a_{2000} for part 1 and a_{21} for part 2, which is exactly what the reference gives. The extra details about the places and the expanded series are consistent with that."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#2",
+      "solution": "The answer is no; a counterexample suffices.\n\nTake $P(x)=-3x$, $Q(x)=x^2$, $R(x)=9x^4$. Both $Q$ and $R$ take only nonnegative values on $\\mathbb R$, so they satisfy the conditions.\n\nFor every real $x$:\n- $\\sqrt{Q(x)}=\\sqrt{x^2}=|x|$;\n- $\\sqrt{R(x)}=3x^2$;\n- $\\sqrt{Q(x)+\\sqrt{R(x)}}=\\sqrt{x^2+3x^2}=\\sqrt{4x^2}=2|x|$.\n\nHence the left-hand side equals\n$$-3x+|x|+2|x|=3(|x|-x).$$\n\nThis is $0$ for every $x\\ge 0$, so the equation has infinitely many roots, namely the whole half-line $[0,\\infty)$.\n\nAt $x=-1$ the left-hand side is $3+1+2=6\\ne 0$. So $-1$ is not a root, and not every real number is a root.\n\nAn even simpler example is $P=-2x$, $Q=x^2$, $R\\equiv 0$, which gives $2(|x|-x)$.\n\nWhy the intuition fails: the expression is algebraic in $x$, but $\\sqrt{x^2}=|x|$ coincides with different polynomials ($x$ and $-x$) on different half-lines. Infinitely many zeros therefore force only one algebraic branch to vanish identically, not the given function on all of $\\mathbb R$.",
+      "answer": "Ні, не випливає.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says \"Не обов’язково\" (not necessarily). The student says \"Ні, не випливає\" (no, it does not follow). Both mean the implication does not necessarily hold, so the answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#5",
+      "solution": "Let the convex n-gon have interior angles $\\alpha_1,\\dots,\\alpha_n$, measured in degrees.\n\nUpper bound. The polygon is convex, so each angle satisfies $\\alpha_i<180^\\circ$. Each $\\alpha_i$ is an integer, so $\\alpha_i\\le 179^\\circ$. The angle sum of an n-gon is $180(n-2)$. Hence $180(n-2)=\\sum\\alpha_i\\le 179n$, which gives $n\\le 360$.\n\nEquivalently, each exterior angle $180-\\alpha_i$ is a positive integer, so it is at least $1^\\circ$. The exterior angles sum to $360^\\circ$, so $n\\le 360$.\n\nThe bound is attained. In a regular 360-gon every angle equals $\\frac{180\\cdot 358}{360}=179^\\circ$, which is an integer. Every exterior angle is then $1^\\circ$.\n\nTherefore the maximum number of vertices is 360.",
+      "answer": "360",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 360, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#6",
+      "solution": "Since $AD$ is the bisector of angle $A$, the angle bisector theorem gives $\\frac{AB}{AC}=\\frac{BL}{LC}=\\frac12$. Put $AB=c$ and $AC=b=2c$.\n\nBecause $AD$ bisects angle $A$, the point $D$ is the midpoint of arc $BC$ not containing $A$. Hence $DB=DC$.\n\nLet $P$ be the foot of the perpendicular from $D$ to line $AB$. The point $M$ is the foot of the perpendicular from $D$ to $AC$. Since $D$ lies on the bisector of angle $A$, we have $DP=DM$ and $AP=AM$.\n\nThe right triangles $DPB$ and $DMC$ have equal hypotenuses ($DB=DC$) and equal legs ($DP=DM$). So they are congruent, and $BP=CM$.\n\nNext we locate $P$ and $M$. Since $b>c$, we have $\\angle B>\\angle C$. In the cyclic quadrilateral $ABDC$:\n- $\\angle ABD=\\angle B+\\frac{\\angle A}{2}$, because $\\angle CBD=\\angle CAD=\\frac{\\angle A}{2}$;\n- $\\angle ACD=\\angle C+\\frac{\\angle A}{2}$, because $\\angle BCD=\\angle BAD=\\frac{\\angle A}{2}$;\n- these two angles sum to $180^\\circ$.\n\nTherefore $\\angle ABD>90^\\circ$ and $\\angle ACD<90^\\circ$. It follows that $P$ lies on ray $AB$ beyond $B$, while $M$ lies inside segment $AC$.\n\nThen $AM=AP=AB+BP=c+MC$, and also $AM=AC-MC=b-MC$. Solving these gives $MC=\\frac{b-c}{2}$ and $AM=\\frac{b+c}{2}$.\n\nWith $b=2c$:\n$$\\frac{AM}{MC}=\\frac{b+c}{b-c}=\\frac{3c}{c}=3.$$\n\nCheck: $AM=AD\\cos\\frac{A}{2}$ and $AD=\\frac{b+c}{2\\cos(A/2)}$, which again gives $AM=\\frac{b+c}{2}$.",
+      "answer": "$\\dfrac{AM}{MC}=3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that AM/MC = 3. The only difference is \\dfrac versus \\frac, which is purely formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#7",
+      "solution": "Place the centres of the unit cubes at the integer points $\\{1,\\dots,n\\}^3$.\n\n**Which lines are interesting.** Suppose a line contains at least two centres. Then its lattice points are $P+t\\,d$ for integers $t$, where $d=(a,b,c)$ is a primitive integer vector. Primitivity guarantees that consecutive lattice points on the line differ exactly by $d$.\n\nIf some component of $d$ has absolute value at least $2$, consecutive points differ by at least $2$ in that coordinate. That coordinate takes values in $\\{1,\\dots,n\\}$, so the line contains at most $\\lfloor (n-1)/2\\rfloor+1\\le \\frac{n+1}{2}<n$ centres when $n\\ge 2$.\n\nHence an interesting line has $d$ with all components in $\\{-1,0,1\\}$. Since it contains $n$ consecutive points, each varying coordinate runs through all of $1,\\dots,n$. Each constant coordinate can be any of $n$ values. The line is then determined by its direction (up to sign) and its constant coordinates.\n\n**Counting.**\n- Lines parallel to an edge: $3n^2$.\n- Diagonals of sections parallel to a face: $3$ orientations, $n$ planes each, $2$ diagonals per plane, giving $6n$.\n- Space diagonals: $4$.\n\nSo the number of interesting lines is $N=3n^2+6n+4=3(n+1)^2+1$. For example, $n=3$ gives $49$.\n\n**Parity argument.**\n- If $n$ is odd, then $n+1$ is even, so $N$ is odd and $N>1$. Thus $N$ is not a power of $2$.\n- If $n$ is even, then $n+1$ is odd, so $(n+1)^2\\equiv 1 \\pmod 8$ and $N\\equiv 3+1=4 \\pmod 8$. The only power of $2$ congruent to $4$ modulo $8$ is $4$ itself. But $N\\ge 3\\cdot 9+1=28$ for $n\\ge 2$.\n\nTherefore $N$ is never a power of $2$ for $n>1$, and no such $n$ exists.",
+      "answer": "No. No such $n>1$ exists, because the number of interesting lines is $3n^2+6n+4$, which is never a power of $2$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer says the required cube does not exist. The student answers \"No\": no such n>1 exists. Both state non-existence, so the final answers agree."
+      }
+    }
+  ]
+}

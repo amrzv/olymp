@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Assume \\(\\sqrt{11+6\\sqrt{2}}=\\sqrt{x}+\\sqrt{y}\\). Squaring yields \\(x+y=11\\) and \\(xy=18\\), so \\(x,y\\) are roots of \\(t^2-11t+18=0\\), hence \\(x=9\\), \\(y=2\\). Thus \\(\\sqrt{11+6\\sqrt{2}}=3+\\sqrt{2}\\). Similarly, \\(\\sqrt{11-6\\sqrt{2}}=3-\\sqrt{2}\\). Adding these identities gives the value \\(6\\).",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 6, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "Rewrite the equation as (a-1)[x(a-1)-(a+4)]=0. Thus either a=1 or x=(a+4)/(a-1). If a=1 the original equation holds for every x, so integer solutions exist. If a\\neq1 then x=1+5/(a-1), which is an integer if and only if a-1 divides 5. The integer divisors of 5 are \\pm1,\\pm5, so a-1\\in\\{-5,-1,1,5\\} and therefore a\\in\\{-4,0,2,6\\}. Combining both cases yields precisely the integers a\\in\\{-4,0,1,2,6\\}.",
+      "answer": "a\\in\\{-4,0,1,2,6\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same set of values \\{-4,0,1,2,6\\}; the semicolon-separated list and the set-membership statement are equivalent notations for that solution set."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "The polynomial \\(x^{5}+x+1\\) has no rational roots by the rational root theorem. Thus if it factors nontrivially over \\(\\mathbb{Z}\\), it must be a product of an irreducible quadratic and an irreducible cubic. Expanding \\((x^{2}+ax+b)(x^{3}+cx^{2}+dx+e)\\) and equating coefficients with \\(x^{5}+x+1\\) yields the system\n\\[a+c=0,\\quad d+ac+b=0,\\quad e+ad+bc=0,\\quad ae+bd=1,\\quad be=1.\\]\nThe integer solutions of \\(be=1\\) are \\((b,e)=(\\pm1,\\pm1)\\). The case \\(b=e=-1\\) produces a quadratic equation in \\(a\\) with negative discriminant, hence no real solutions. The case \\(b=e=1\\) produces the unique solution \\(a=1\\), \\(c=-1\\), \\(d=0\\). Direct multiplication confirms\n\\[(x^{2}+x+1)(x^{3}-x^{2}+1)=x^{5}+x+1.\\]\nBoth factors are irreducible over \\(\\mathbb{Q}\\) (the quadratic is the third cyclotomic polynomial; the cubic has no rational roots).",
+      "answer": "(x^{2}+x+1)(x^{3}-x^{2}+1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the identical polynomial factorization (x^2+x+1)(x^3-x^2+1); only LaTeX delimiters and exponent notation differ."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Let \\(\\angle ACB=\\gamma\\) and \\(AC=BC=l\\). The median from the apex in an isosceles triangle is also the altitude, so \\(CC_1=l\\cos(\\gamma/2)\\). Thus the given condition is equivalent to \\(AA_1=2l\\cos(\\gamma/2)\\).\n\nThe base angles are \\(\\alpha=\\angle BAC=90^\\circ-\\gamma/2\\). The length of the base is \\(AB=2l\\sin(\\gamma/2)\\). The angle-bisector length formula therefore yields\n\\[AA_1=\\frac{4l\\sin(\\gamma/2)}{1+2\\sin(\\gamma/2)}\\cos(\\alpha/2).\\]\nEquating the two expressions for \\(AA_1\\) and simplifying produces\n\\[2\\sin(\\gamma/2)\\cos(\\alpha/2)=\\cos(\\gamma/2)\\bigl(1+2\\sin(\\gamma/2)\\bigr).\\]\n\nSubstitute \\(t=\\gamma/4\\) (so \\(0^\\circ<t<45^\\circ\\)). The equation becomes\n\\[2\\sqrt{2}\\sin t\\cos t=(\\cos t-\\sin t)(1+4\\sin t\\cos t).\\]\nThe change of variable \\(z=\\sin t-\\cos t\\) (hence \\(|z|\\le\\sqrt{2}\\) and, in the admissible range, \\(-1<z<0\\)) reduces the equation to the cubic\n\\[2z^3+\\sqrt{2}\\,z^2-3z-\\sqrt{2}=0,\\]\nwhich factors as \\((z+\\sqrt{2})(2z^2-\\sqrt{2}\\,z-1)=0\\). The only root lying in \\((-1,0)\\) is\n\\[z=\\frac{\\sqrt{2}-\\sqrt{10}}{4}.\\]\nSince \\(z=\\sqrt{2}\\sin(t-45^\\circ)\\), it follows that\n\\[\\sin(t-45^\\circ)=-\\sin 18^\\circ.\\]\nThe unique solution in the admissible interval is \\(t-45^\\circ=-18^\\circ\\), so \\(t=27^\\circ\\) and \\(\\gamma=108^\\circ\\).\n\nAll steps are reversible for this value, and the other roots of the cubic lie outside the admissible range. Thus \\(\\angle ACB=108^\\circ\\) is the unique solution.",
+      "answer": "108^{\\circ}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same angle measure of 108 degrees; the explicit angle label in the reference does not change the mathematical result."
+      }
+    }
+  ]
+}

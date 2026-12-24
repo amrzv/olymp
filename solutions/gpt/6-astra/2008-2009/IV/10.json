@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/10.md#1",
+      "solution": "Піднесення до квадрата не змінює простих дільників, тому Альоша рахує всі прості числа, що ділять хоча б одне з чисел від \\(200\\) до \\(900\\).\n\nОскільки \\(n^2-1=(n-1)(n+1)\\), добуток Варі дорівнює\n\\[\n(199\\cdot200\\cdots899)(201\\cdot202\\cdots901).\n\\]\nОтже, він містить усі прості дільники числа Альоші, а додаткові прості дільники могли б походити лише від чисел \\(199\\) та \\(901\\).\n\nПроте \\(199\\mid398\\), а \\(901=17\\cdot53\\), причому \\(17\\mid204\\) і \\(53\\mid212\\). Числа \\(398,204,212\\) вже входять до добутку Альоші, тому всі ці прості дільники він також має. Таким чином, множини різних простих дільників обох чисел збігаються.",
+      "answer": "У Варі та Альоші однакова кількість різних простих дільників.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference says the numbers themselves will be equal. The student says only that their counts of distinct prime divisors are equal, which does not imply equality of the numbers: for example, 6 and 10 each have two distinct prime divisors."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#2",
+      "solution": "Нумеруємо стовпчики зліва направо, а рядки знизу вгору числами від \\(1\\) до \\(2009\\). Оскільки \\(2009=4\\cdot502+1\\), виконаємо 502 блоки по чотири ходи:\n\\[\n(a,a)\\to(a+1,a+2)\\to(a+3,a+1)\\to(a+2,a+3)\\to(a+4,a+4),\n\\]\nде послідовно \\(a=1,5,9,\\ldots,2005\\). Кінець кожного блоку є початком наступного.\n\nУсі переходи є ходами коня: зміни координат дорівнюють \\((1,2),(2,-1),(-1,2),(2,1)\\). У кожному блоці кінь використовує рівно по одному разу кожен із рядків і стовпчиків з номерами \\(a+1,a+2,a+3,a+4\\), яких раніше не використовував. Отже, кожне поле приземлення ще не червоне, тому всі ходи дозволені.\n\nПісля 502 блоків кінь опиниться на полі \\((2009,2009)\\), а всі 2009 рядків і стовпчиків будуть пофарбовані в червоний колір.",
+      "answer": "Так, можна.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm that it is possible; the student simply adds “Yes.”"
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#4",
+      "solution": "A constant solution \\(f\\equiv c\\) would satisfy \\(c=(c+\\tfrac12)^2\\), or \\(c^2+\\tfrac14=0\\), which is impossible. Thus \\(f\\) is nonconstant.\n\nSetting \\(y=-1\\) gives\n\\[\nf(f(-1))=(f(x)+\\tfrac12)(f(-1)+\\tfrac12).\n\\]\nNonconstancy forces \\(f(-1)=-\\tfrac12\\), and consequently \\(f(-\\tfrac12)=0\\).\n\nMoreover, if \\(f(a)=-\\tfrac12\\), the original equation yields\n\\[\nf((1+a)x-\\tfrac12)=0\\qquad\\text{for every }x.\n\\]\nIf \\(a\\ne-1\\), the argument ranges over all real numbers, making \\(f\\equiv0\\), a contradiction. Therefore\n\\[\nf(a)=-\\tfrac12\\iff a=-1.\n\\]\n\nNow setting \\(y=-\\tfrac12\\) gives\n\\[\nf(x/2)=\\tfrac12f(x)+\\tfrac14.\n\\]\nThus, if \\(f(t)=0\\), then \\(f(2t)=-\\tfrac12\\), so \\(2t=-1\\). Hence \\(-\\tfrac12\\) is the unique zero of \\(f\\).\n\nFinally, setting \\(x=-1\\) in the original equation gives\n\\[\nf(f(y)-y-1)=0.\n\\]\nBy uniqueness of the zero, \\(f(y)-y-1=-\\tfrac12\\), so \\(f(y)=y+\\tfrac12\\) for every real \\(y\\).\n\nFor this function, both sides of the required equation equal \\((x+1)(y+1)\\), completing the verification.",
+      "answer": "\\(f(x)=x+\\frac{1}{2}\\quad\\text{for all }x\\in\\mathbb{R}.\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both define the function that adds 1/2 to its input. Renaming the input variable from y to x does not change the function."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#5",
+      "solution": "Усі числа \\(a,b,c\\) ненульові. Віднімаючи попарно задані рівності, отримуємо\n\\[\na-b=\\frac{b-c}{bc},\\qquad b-c=\\frac{c-a}{ca},\\qquad c-a=\\frac{a-b}{ab}.\n\\]\nПеремножимо ці рівності. Оскільки числа попарно різні, добуток \\((a-b)(b-c)(c-a)\\) ненульовий, тож після скорочення\n\\[\n1=\\frac{1}{(abc)^2},\\qquad abc\\in\\{-1,1\\}.\n\\]\nОбидва значення досягаються: трійка \\((2,-1,\\tfrac12)\\) задовольняє умову зі спільним значенням виразів \\(1\\) та має добуток \\(-1\\). Трійка \\((-2,1,-\\tfrac12)\\) задовольняє умову зі спільним значенням \\(-1\\) та має добуток \\(1\\).\n\nЯкщо ж \\(a,b,c>0\\), то з отриманих рівностей випливає, що ненульові різниці \\(a-b\\), \\(b-c\\), \\(c-a\\) мають однаковий знак. Це суперечить рівності\n\\[\n(a-b)+(b-c)+(c-a)=0.\n\\]\nОтже, додатних попарно різних чисел із заданою властивістю не існує.",
+      "answer": "1. \\(abc\\in\\{-1,1\\}\\).\n2. Розв’язків немає.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the possible values -1 and 1 in part 1 and state that no such numbers or solutions exist in part 2."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#6",
+      "solution": "Перепишемо рівняння у вигляді\n\\[(m-3)(m+3)=p(2p+1).\\]\nОскільки \\(p\\) — просте число, то \\(p\\mid(m-3)\\) або \\(p\\mid(m+3)\\).\n\nПрипустімо, що \\(p\\ge7\\). Тоді\n\\[m^2-(p+3)^2=p(p-5)>0,\\qquad (2p-3)^2-m^2=p(2p-13)>0.\\]\nОтже, \\(p+3<m<2p-3\\), звідки\n\\[p<m-3<m+3<2p.\\]\nАле між \\(p\\) та \\(2p\\) немає жодного числа, кратного \\(p\\). Маємо суперечність.\n\nЗалишаються прості числа \\(p\\in\\{2,3,5\\}\\). Відповідні значення \\(2p^2+p+9\\) дорівнюють \\(19,30,64\\). Лише останнє є квадратом, тому \\(p=5\\), \\(m=8\\).",
+      "answer": "\\((p,m)=(5,8)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that p = 5 and m = 8."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#8",
+      "solution": "За теоремою Фалеса \\(DO\\perp AC\\), \\(CF\\perp AD\\) і \\(CE\\perp AB\\). Оскільки \\(AC>BD\\), кут \\(DAB\\) гострий, тому \\(0<\\angle CAD<45^\\circ\\). Водночас \\(\\angle ACD=45^\\circ\\), бо \\(CD\\parallel AB\\). Отже, \\(O\\) лежить між \\(A\\) і \\(C\\), а \\(F\\) — на продовженні \\(AD\\) за точкою \\(D\\).\n\nІз \\(CF\\perp AF\\) випливає, що \\(F\\in k_1\\). Трикутник \\(AEC\\) прямокутний рівнобедрений, тому за властивістю вписаних кутів кола \\(k_1\\)\n\\[\n\\angle AFE=\\angle ACE=45^\\circ,\\qquad\n\\angle EFC=\\angle EAC=45^\\circ.\n\\]\nТаким чином, \\(FE\\) — внутрішня бісектриса прямого кута \\(AFC\\).\n\nЗ іншого боку, \\(\\angle CDO=45^\\circ\\), тож за властивістю вписаних кутів кола \\(k_2\\)\n\\[\n\\angle CFO=\\angle CDO=45^\\circ.\n\\]\nОскільки \\(O\\in(A,C)\\), промінь \\(FO\\) є тією самою бісектрисою. Отже, \\(E,O,F\\) колінеарні. Точка \\(O\\) лежить усередині кола \\(k_1\\), тому вона розташована між \\(E\\) і \\(F\\).\n\nТепер \\(\\angle AOE=\\angle FOC\\) як вертикальні, а \\(\\angle OAE=\\angle OFC=45^\\circ\\). Отже, \\(\\triangle AOE\\sim\\triangle FOC\\), звідки\n\\[\n\\frac{S_{AOE}}{S_{COF}}\n=\\left(\\frac{AO}{FO}\\right)^2\n=\\frac{a^2}{b^2}.\n\\]",
+      "answer": "\\(\\displaystyle \\frac{S_{AOE}}{S_{COF}}=\\frac{a^2}{b^2}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's value a^2/b^2 equals (a/b)^2, with the same requirement b ≠ 0. The area-ratio notation simply labels the quantity being evaluated."
+      }
+    }
+  ]
+}

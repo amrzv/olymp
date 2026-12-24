@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/9.md#1",
+      "solution": "The numbers are the partial sums $a_n=\\sum_{k=1}^n(-1)^{k+1}/k$ for $n=1,\\dots,2010$. These satisfy\n$$a_2<a_4<\\dots<a_{2010}<\\ln2<a_{2009}<a_{2007}<\\dots<a_3<a_1.$$\n(The even-indexed terms form an increasing sequence bounded above by $\\ln2$, while the odd-indexed terms form a decreasing sequence bounded below by $\\ln2$.) Consequently the ordered list begins with the $1005$ even-indexed terms\n$$a_2,a_4,\\dots,a_{2010}$$\nfollowed by the $1005$ odd-indexed terms in reverse order\n$$a_{2009},a_{2007},\\dots,a_1.$$\nThe entry in position $k$ for $1\\le k\\le1005$ is therefore $a_{2k}$. In particular the $1000$-th entry is $a_{2000}$.\n\nThe entry in position $1005+m$ ($1\\le m\\le1005$) is $a_{2009-2(m-1)}$. For the $2000$-th place one has $m=995$, so the entry is\n$$a_{2009-2\\cdot994}=a_{21}.$$",
+      "answer": "1. $a_{2000}$; 2. $a_{21}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same two terms in the same order: a_2000 and a_21. Differences are only in punctuation and line breaks, which do not affect mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#2",
+      "solution": "Позначимо $f(x)=P(x)+\\sqrt{Q(x)}+\\sqrt{Q(x)+\\sqrt{R(x)}}$. За умовою $Q(x)\\ge 0$ і $R(x)\\ge 0$ для всіх дійсних $x$, тому обидва корені визначені на всій дійсній прямій і невід’ємні. Отже $f(x)\\ge P(x)$.\n\nРозглянемо конкретний приклад:\n$$P(x)=-2x,\\quad Q(x)=x^2,\\quad R(x)=0.$$\nОбидва многочлени $Q$ і $R$ набувають лише невід’ємних значень. Рівняння набуває вигляду\n$$-2x+|x|+|x|=-2x+2|x|=0,$$\nщо еквівалентно $|x|=x$, тобто виконується для всіх $x\\ge 0$. Множина коренів нескінченна, проте, наприклад, при $x=-1$ маємо $f(-1)=4\\ne 0$. Таким чином, не кожне дійсне число є коренем.\n\nОтже, з існування нескінченної множини коренів не випливає, що рівняння виконується тотожно на всій дійсній прямій.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference 'Не обов’язково' means 'not necessarily'; student 'ni' means 'no'. These are substantively different mathematical answers (sometimes vs never), not mere language variants."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#5",
+      "solution": "Для опуклого \\(n\\)-кутника сума внутрішніх кутів дорівнює \\((n-2)\\cdot 180^\\circ\\). Кожен внутрішній кут є цілим числом градусів і (через опуклість) задовольняє нерівності \\(1^\\circ\\le\\alpha_i\\le 179^\\circ\\).\n\nОтже, максимальна можлива сума кутів дорівнює \\(n\\cdot 179^\\circ\\). Необхідна умова існування такого многокутника:\n\\[\n(n-2)\\cdot 180\\le n\\cdot 179.\n\\]\nСпростивши, отримуємо \\(n\\le 360\\).\n\nПри \\(n=360\\) рівність досягається: сума кутів дорівнює \\(358\\cdot 180=360\\cdot 179\\). Це можливо, якщо всі внутрішні кути дорівнюють \\(179^\\circ\\). Відповідні зовнішні кути тоді всі дорівнюють \\(1^\\circ\\) і в сумі дають \\(360^\\circ\\). Такий многокутник існує (наприклад, правильний \\(360\\)-кутник).\n\nПри \\(n=361\\) потрібна сума вже перевищує максимально можливу \\(361\\cdot 179\\), тому більша кількість вершин неможлива.\n\nОтже, максимальна кількість вершин дорівнює \\(360\\).",
+      "answer": "360",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical numerical value 360."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#6",
+      "solution": "Place the triangle in the coordinate plane with $A$ at $(0,0)$ and side $AC$ along the positive $x$-axis. Given $\\frac{BL}{LC}=\\frac12$ and the angle-bisector theorem, it follows that $\\frac{AB}{AC}=\\frac12$. Set $AC=2$ and $AB=1$, so $C=(2,0)$. Let $\\angle BAC=\\alpha$. Then $B=(\\cos\\alpha,\\sin\\alpha)$.\n\nThe equation of the circumcircle of $\\triangle ABC$ is\n$$x^2+y^2-2x+ey=0,$$\nwhere $e=(2\\cos\\alpha-1)/\\sin\\alpha$.\n\nThe ray $AD$ is the angle bisector, hence makes angle $\\theta=\\alpha/2$ with $AC$. Parametrize points of $AD$ by\n$$(t\\cos\\theta,t\\sin\\theta),\\quad t>0.$$\nSubstituting into the circle equation and discarding the root $t=0$ (corresponding to $A$) yields\n$$t=\\frac{3}{2\\cos\\theta}.$$\nConsequently the coordinates of $D$ are\n$$D=\\Bigl(\\frac32,\\frac32\\tan\\theta\\Bigr).$$\n\nThe line through $D$ perpendicular to $AC$ (the $x$-axis) is the vertical line $x=3/2$. Its intersection with $AC$ is therefore the point $M=(3/2,0)$. Hence\n$$AM=\\frac32,\\qquad MC=\\frac12,$$\nand\n$$\\frac{AM}{MC}=3.$$\n\n(The same ratio is obtained for every admissible $\\alpha$, i.e., every $\\alpha\\in(60^\\circ,90^\\circ)$ that makes $\\triangle ABC$ acute-angled.)",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Student gives the value 3 of the ratio AM/MC stated in the reference; both denote the same result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/9.md#7",
+      "solution": "Центри одиничних кубиків утворюють ґратку $\\{0,1,\\dots,n-1\\}^3$. Пряма, що проходить рівно через $n$ точок цієї ґратки, має напрямний вектор $d=(a,b,c)$ з цілими координатами, $\\gcd(a,b,c)=1$ і $|a|,|b|,|c|\\le 1$ (інакше різниця параметрів $n-1$ не вміщується в куб). Таким чином можливі лише три типи напрямів.\n\n- Рівно одна ненульова координата (осі): $3n^2$ прямих.\n- Рівно дві ненульові координати (діагоналі граней, включно з внутрішніми шарами): $6n$ прямих.\n- Три ненульові координати (просторові діагоналі): $4$ прямі.\n\nОтже, загальна кількість цікавих прямих дорівнює\n$$L(n)=3n^2+6n+4=3(n+1)^2+1.$$\nПотрібно з’ясувати, чи існує ціле $n>1$, для якого $L(n)=2^k$ при деякому цілому $k\\ge 0$. Покладемо $m=n+1\\ge 3$. Рівняння набуває вигляду\n$$3m^2+1=2^k.$$\nОскільки $2\\equiv -1\\pmod{3}$, права частина мінус одиниця ділиться на $3$ лише при парному $k=2l$. Тоді\n$$(2^l)^2-3m^2=1,$$\nтобто $(x,y)=(2^l,m)$ є розв’язком рівняння Пелля $x^2-3y^2=1$. Усі додатні розв’язки цього рівняння породжуються фундаментальним розв’язком $(2,1)$:\n$$x_t+y_t\\sqrt{3}=(2+\\sqrt{3})^t,\\qquad t=1,2,3,\\dots$$\n($x_1=2$, $x_2=7$, $x_3=26$, $x_4=97$, …). Потрібно, щоб $x_t$ був степенем двійки. Послідовність $x_t$ задовольняє рекурентність $x_{t+2}=4x_{t+1}-x_t$ і за модулем $8$ має період $4$:\n$$1,2,7,2,1,2,7,2,\\dots$$\nЄдиний степінь двійки, порівнянний з $2$ за модулем $8$, — це саме $2$. Він з’являється лише при $t=1$ (відповідає $m=1$, тобто $n=0$, що суперечить умові $n>1$). Для всіх $t>1$ значення $x_t$ не є степенем двійки.\n\nОтже, рівняння $3m^2+1=2^k$ не має розв’язків при $m\\ge 3$, і такого $n>1$ не існує.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both convey non-existence of the sought cube: reference states it explicitly in Ukrainian; student answers \"ні\" (\"no\"), the natural short equivalent for an existence question."
+      }
+    }
+  ]
+}

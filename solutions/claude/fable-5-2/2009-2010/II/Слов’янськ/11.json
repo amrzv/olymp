@@ -1,0 +1,35 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "Область визначення: x \\neq 0.\n\nМножник \\left|\\frac{x-5}{x}\\right| невід'ємний і дорівнює нулю лише при x=5. Тому нерівність виконується у двох випадках.\n\n1) \\left|\\frac{x-5}{x}\\right|=0, тобто x=5. Тоді ліва частина дорівнює 0 \\le 0, отже x=5 є розв'язком.\n\n2) \\left|\\frac{x-5}{x}\\right|>0 (тобто x\\ne 5, x\\ne 0). Тоді нерівність рівносильна x^2-x-12\\le 0, тобто (x-4)(x+3)\\le 0, звідки x\\in[-3;4]. З урахуванням x\\ne 0 отримуємо x\\in[-3;0)\\cup(0;4].\n\nОб'єднуючи обидва випадки: x\\in[-3;0)\\cup(0;4]\\cup\\{5\\}.",
+      "answer": "x\\in[-3;0)\\cup(0;4]\\cup\\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the identical set [-3,0) ∪ (0,4] ∪ {5}."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Rewrite the equation by completing the square: $x^4+1-2x^2\\sin y=(x^2-\\sin y)^2+1-\\sin^2 y=(x^2-\\sin y)^2+\\cos^2 y=0$. A sum of two squares of real numbers is zero only if both are zero, so $\\cos y=0$ and $x^2=\\sin y$. From $\\cos y=0$ we get $\\sin y=\\pm 1$, and since $x^2\\ge 0$, we must have $\\sin y=1$ and $x^2=1$. Hence $x=\\pm 1$ and $y=\\frac{\\pi}{2}+2\\pi k$, $k\\in\\mathbb{Z}$. Check: $1+1=2\\cdot 1\\cdot 1$, which is true.",
+      "answer": "$x=\\pm 1,\\quad y=\\dfrac{\\pi}{2}+2\\pi k,\\ k\\in\\mathbb{Z}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give x = 1 or x = -1 with y = \\frac{\\pi}{2} + 2\\pi k, k \\in \\mathbb{Z}; the student's \\pm 1 notation is equivalent to listing the two cases separately."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Нехай t = 2x+1, тобто x = (t-1)/2. Оскільки x пробігає всі дійсні числа, t також пробігає всі дійсні числа, тому\n\nf(t) = 4\\cdot\\frac{(t-1)^2}{4} + 14\\cdot\\frac{t-1}{2} = (t-1)^2 + 7(t-1) = t^2 + 5t - 6 = (t-1)(t+6).\n\nОтже, рівняння f(x)=0 має дійсні корені x = 1 та x = -6, їхня сума дорівнює 1 + (-6) = -5.\n\nПеревірка: 4x^2+14x=0 при x=0 або x=-7/2, тоді 2x+1 дорівнює 1 або -6 — ті самі корені.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the value -5; the only difference is LaTeX formatting."
+      }
+    }
+  ]
+}

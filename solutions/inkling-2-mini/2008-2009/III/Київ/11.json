@@ -1,0 +1,35 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "Нехай x=\\sqrt{2008}, y=\\sqrt{2009}; тоді 0<x<y. Позначимо L=\\sqrt{x^2+y}+\\sqrt{y^2+x} та R=\\sqrt{x^2+x}+\\sqrt{y^2+y}. Обидва числа додатні, і L^2=x^2+y^2+x+y+2\\sqrt{(x^2+y)(y^2+x)}, R^2=x^2+y^2+x+y+2\\sqrt{(x^2+x)(y^2+y)}. Різниця підкореневих виразів: (x^2+y)(y^2+x)-(x^2+x)(y^2+y)=x^3+y^3-x^2y-xy^2=(x+y)(x-y)^2>0. Отже L^2>R^2, отже L>R.",
+      "answer": "\\sqrt{2008+\\sqrt{2009}}+\\sqrt{2009+\\sqrt{2008}} > \\sqrt{2008+\\sqrt{2008}}+\\sqrt{2009+\\sqrt{2009}}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the first number is larger; the student's inequality states that the left-hand sum exceeds the right-hand sum, which is the same comparison (and it is true)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "Let a=n and b=2009/n^2. Then\\nf(x)=1/2[sin((a+b)x)+sin((b-a)x)].\\nSince 3π is a period, shifting by T=3π must leave both sinusoidal terms unchanged (the frequencies a+b and b-a are distinct and nonzero). Hence there exist integers r,s such that\\n(a+b)T=2πr,\\n(b-a)T=2πs.\\nWith T=3π this gives\\n3n+6027/n^2=2r,\\n6027/n^2-3n=2s.\\nThus B:=6027/n^2 is an integer and B≡3n (mod 2). Since 6027=3·7^2·41, the condition n^2|6027 leaves only n=1 and n=7. For both, B is odd and 3n is odd, so the parity condition holds.\\nCheck: for n=1, f(x)=cos x sin(2009x); under x→x+3π both factors change sign. For n=7, f(x)=cos(7x)sin(41x); under x→x+3π the angles increase by 21π and 123π, respectively, so again both factors change sign. Therefore 3π is a period in both cases.",
+      "answer": "n=1,\\ n=7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the solution set {1,7}; n in {1;7} is equivalent to n=1 and n=7 as possible values of n."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "Let n=2009 and let the center cell be (c,c), where c=1005. For a cell (i,j), its king-distance from the center is max(|i-c|,|j-c|). Suppose all cells containing 1 are at distance at least t from the center. Then no cell with number 1 can lie in the central square of side 2t-1 (rows and columns within t-1 of c); otherwise its distance would be at most t-1. Hence each of the 2t-1 rows meeting this central square must have its unique 1 in a column outside it. There are only n-(2t-1)=2010-2t such outer columns, so 2t-1 <= 2010-2t, i.e. 4t <= 2011, and therefore t <= 502. It remains to show that t=502 is attainable. Put I={c-501,...,c+501}; it has 1003 elements. Let O be the set of indices x with |x-c|>=502; it has 2009-1003=1006 elements. Choose an injection f from I into O and extend it to a bijection pi on all indices by sending the remaining rows bijectively onto the remaining columns. Place number 1 in cell (i,pi(i)) for every i. If i is in I, then |pi(i)-c|>=502; if i is not in I, then |i-c|>=502. Thus every 1-cell is at king-distance at least 502 from the center. Finally, these chosen cells form a perfect matching between row-vertices and column-vertices of K_{2009,2009}. Delete this matching; the remaining bipartite graph is 2008-regular on both sides, so by König's edge-coloring theorem it can be colored with 2008 colors so that every vertex sees all colors exactly once. Assign these colors to numbers 2,...,2009 and keep number 1 on the deleted matching edges. Every row and column then contains each of 1,...,2009 exactly once. Hence the maximum possible distance is 502.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same integer 502, so they denote the identical mathematical result."
+      }
+    }
+  ]
+}

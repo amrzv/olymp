@@ -1,0 +1,15 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/11.md#1",
+      "solution": "Маємо $f(x)=\\frac{ax+b}{cx+d}$. З умови $f(0)=1$ отримуємо $\\frac{b}{d}=1$, тобто $b=d$ (і $d\\ne0$). З умови $f(1)=0$ маємо $a+b=0$, тобто $a=-b$. Підставляємо в $f(2)=3$: \n$\\frac{2a+b}{2c+d}=3$, звідки $2a+b=6c+3d$. Оскільки $a=-b$, маємо $-b=6c+3d$. Враховуючи $b=d$, отримуємо $-d=6c+3d$, тобто $6c=-4d$ і $c=-\\frac{2d}{3}$. Тепер обчислимо $f(3)$: \n$f(3)=\\frac{3a+b}{3c+d}=\\frac{3(-d)+d}{3(-\\frac{2d}{3})+d}=\\frac{-2d}{-2d+d}=\\frac{-2d}{-d}=2$. Отже, $f(3)=2$.",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers express the same numerical result, 2; the reference simply labels it as the value of f(3)."
+      }
+    }
+  ]
+}

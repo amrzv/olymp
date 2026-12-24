@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-sol",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/11.md#1",
+      "solution": "Ліва частина рівняння не змінюється при заміні $x$ на $\\frac12+\\sin\\alpha-x$. Тому, якщо розв’язок єдиний, він має бути серединою відрізка з кінцями $\\frac12$ і $\\sin\\alpha$. Але на всьому цьому відрізку ліва частина дорівнює $|\\frac12-\\sin\\alpha|$, тож для єдиності розв’язку кінці відрізка мають збігатися.\n\nОтже, $\\sin\\alpha=\\frac12$, звідки $\\alpha=\\frac{\\pi}{6}+2\\pi k$ або $\\alpha=\\frac{5\\pi}{6}+2\\pi k$, $k\\in\\mathbb Z$. В обох випадках $\\cos(3\\alpha)=0$, тому рівняння зводиться до $2|x-\\frac12|=0$ і має єдиний розв’язок $x=\\frac12$.",
+      "answer": "$\\alpha=\\frac{\\pi}{6}+2\\pi k$ або $\\alpha=\\frac{5\\pi}{6}+2\\pi k$, де $k\\in\\mathbb{Z}$; $x=\\frac12$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "In the reference, even n = 2k gives α = π/6 + 2πk, and odd n = 2k + 1 gives α = 5π/6 + 2πk. These are exactly the student's two families, and both answers give x = 1/2."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#2",
+      "solution": "For fixed \\(y\\), the choices \\(x=0\\) and \\(x=-2\\) give the same left-hand side: they merely swap the two summands. The right-hand sides are \\(yf(y)\\) and \\(-yf(y)\\), so \\(yf(y)=0\\) for every real \\(y\\). Thus \\(f(y)=0\\) whenever \\(y\\ne 0\\). Now setting \\(y=1\\) and \\(x=0\\) gives \\(f(2)+f(0)=0\\), hence \\(f(0)=0\\) as well. The zero function satisfies the equation since both sides vanish.",
+      "answer": "\\(f\\equiv 0\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the zero function: f(x) is 0 for every x in the domain of f."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#4",
+      "solution": "Нехай \\(x,y\\) — взаємно прості натуральні числа, \\(z=x+y\\), а \\((k,z)=1\\). Для \\(a=dkx,\\ b=dky,\\ c=dz\\) маємо \\((a,b)=dk\\) і \\((b,c)=(c,a)=d\\), тому відповідні НСК дорівнюють \\(dkxy,\\ dkyz,\\ dkzx\\).\n\nОскільки \\([m^2,n^2]=[m,n]^2\\) та \\((m^2,n^2)=(m,n)^2\\), після ділення на \\(d^2k^2\\) початкове рівняння набуває вигляду\n\\[(xy)^2+z^2(x^2+y^2)=d^4.\\]\nПри \\(z=x+y\\) ліва частина дорівнює \\((x^2+xy+y^2)^2\\). Беремо \\(x=3,\\ y=5,\\ d=7\\), бо \\(9+15+25=49=7^2\\). Отже, кожне непарне натуральне \\(k\\) дає окремий розв’язок \\((21k,35k,56)\\). Оскільки \\(\\mathbb N^3\\) зліченна, розв’язків зліченно нескінченно багато.",
+      "answer": "\\(\\aleph_0\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference says there are infinitely many solutions without specifying their cardinality. ℵ₀ specifies that there are countably infinitely many solutions, which is a stronger claim."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#5",
+      "solution": "The terms \\(1,2,3\\) form a consecutive run in an increasing arithmetic progression. Suppose four consecutive terms \\(a<b<c<d=f_m\\) of such a progression all belonged to the sequence. Since the sequence is strictly increasing, \\(b\\le f_{m-2}\\) and \\(c\\le f_{m-1}\\), so \\(b+c\\le f_{m-2}+f_{m-1}=d\\). But an arithmetic progression satisfies \\(b+c=a+d>d\\), a contradiction.\n\nHere the selected terms occupy consecutive positions. If gaps were allowed, the progression \\(1,2,3,\\ldots\\) would contain every \\(f_n\\), giving no finite bound.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the number 3."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#6",
+      "solution": "Подамо міста як вершини, а рейси — як ребра простого зв’язного графа. Нехай \\(d\\) — спільний степінь усіх вершин.\n\n1) Для \\(n=2008\\) візьмемо два цикли на \\(5\\) і \\(2003\\) вершинах. У кожному циклі довжини \\(2k+1\\) пронумеруємо вершини від \\(0\\) до \\(2k\\) у циклічному порядку й додамо ребра \\(\\{i,i+k\\}\\) для \\(i=1,\\ldots,k\\). Оскільки \\(k\\ge2\\), ці ребра не належать циклу, і кожна вершина, крім \\(0\\), отримує рівно одне нове ребро. З’єднаємо ребром дві вершини з номером \\(0\\). Тепер усі вершини мають степінь \\(3\\), а вилучення цього єдиного ребра між циклами роз’єднує граф. Оскільки початковий граф зв’язний, менше одного рейсу закрити не можна.\n\n2) Для \\(n=2007\\) сума степенів \\(2007d\\) парна, тому \\(d\\) парне. Для будь-якої непорожньої власної множини вершин \\(S\\) кількість ребер між \\(S\\) та рештою вершин дорівнює \\(d|S|-2e(S)\\), де \\(e(S)\\) — кількість ребер з обома кінцями в \\(S\\). Це число парне й додатне через зв’язність. Якщо після закриття рейсів \\(S\\) стане компонентою зв’язності, усі ці ребра мають бути вилучені, тож потрібно закрити щонайменше два рейси. У циклі на \\(2007\\) вершинах достатньо вилучити два ребра, що мають спільну вершину.",
+      "answer": "1) 1 рейс; 2) 2 рейси.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 1 for part 1 and 2 for part 2. The Ukrainian words for “trip” and “trips” simply label what is being counted."
+      }
+    }
+  ]
+}

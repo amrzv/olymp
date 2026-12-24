@@ -1,0 +1,45 @@
+{
+  "model": "gpt-6.1-sol",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Оскільки \\(11\\pm6\\sqrt2=(3\\pm\\sqrt2)^2\\) і \\(3-\\sqrt2>0\\), маємо\n\\[\\sqrt{11+6\\sqrt2}+\\sqrt{11-6\\sqrt2}=(3+\\sqrt2)+(3-\\sqrt2)=6.\\]",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "Якщо \\(a=1\\), рівняння перетворюється на \\(0=0\\), тому будь-яке ціле \\(x\\) є розв’язком.\nЯкщо \\(a\\ne1\\), ділимо на \\((a-1)^2\\):\n\\[x=\\frac{a+4}{a-1}=1+\\frac{5}{a-1}.\\]\nОтже, \\(x\\) ціле тоді й лише тоді, коли \\(a-1\\) є дільником числа \\(5\\), тобто \\(a-1\\in\\{-5,-1,1,5\\}\\). Звідси \\(a\\in\\{-4,0,2,6\\}\\). Додаючи випадок \\(a=1\\), отримуємо всі шукані значення.",
+      "answer": "\\(a\\in\\{-4,0,1,2,6\\}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the values -4, 0, 1, 2, and 6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "Додамо й віднімемо \\(x^2\\) та застосуємо формулу різниці кубів:\n\\[\n\\begin{aligned}\nx^5+x+1\n&=x^2(x^3-1)+(x^2+x+1)\\\\\n&=x^2(x-1)(x^2+x+1)+(x^2+x+1)\\\\\n&=(x^2+x+1)(x^3-x^2+1).\n\\end{aligned}\n\\]",
+      "answer": "\\((x^2+x+1)(x^3-x^2+1)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the identical expression (x²+x+1)(x³−x²+1)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Нехай \\(\\angle CAB=\\angle ABC=x\\), де \\(0<x<90^\\circ\\). Тоді \\(\\angle ACB=180^\\circ-2x\\). Медіана \\(CC_1\\) є також висотою, тому\n\\[\nCC_1=AC\\sin x.\n\\]\nОскільки \\(AA_1\\) — бісектриса, у трикутнику \\(ACA_1\\) маємо \\(\\angle CAA_1=x/2\\) та \\(\\angle AA_1C=3x/2\\). За теоремою синусів і умовою задачі,\n\\[\n\\frac{\\sin 2x}{\\sin(3x/2)}=\\frac{AA_1}{AC}=\\frac{2CC_1}{AC}=2\\sin x.\n\\]\nСкорочуючи на \\(2\\sin x>0\\), отримуємо\n\\[\n\\sin\\frac{3x}{2}=\\cos x=\\sin(90^\\circ-x).\n\\]\nОтже, \\(3x/2=90^\\circ-x\\) або \\(3x/2=90^\\circ+x\\). Другий випадок дає \\(x=180^\\circ\\), що неможливо; перший дає \\(x=36^\\circ\\). Таким чином,\n\\[\n\\angle ACB=180^\\circ-2\\cdot36^\\circ=108^\\circ.\n\\]",
+      "answer": "\\(108^\\circ\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the angle as 108°."
+      }
+    }
+  ]
+}

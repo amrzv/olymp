@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/11.md#1",
+      "solution": "The left-hand side of the equation is the sum of distances from the point \\(x\\) to the fixed points \\(\\frac12\\) and \\(\\sin\\alpha\\) on the real line. Consequently,\n\\[\n\\Bigl|x-\\tfrac12\\Bigr|+\\bigl|x-\\sin\\alpha\\bigr|\\ge\\bigl|\\sin\\alpha-\\tfrac12\\bigr|,\n\\]\nwith equality if and only if \\(x\\) lies in the closed interval with endpoints \\(\\frac12\\) and \\(\\sin\\alpha\\).\n\nDenote the right-hand side by \\(c=\\cos3\\alpha\\). Since the left-hand side is non-negative, the equation has no solutions whenever \\(c<0\\). When \\(c\\ge0\\) three mutually exclusive situations occur:\n- if \\(c<\\bigl|\\sin\\alpha-\\tfrac12\\bigr|\\), there are no solutions;\n- if \\(c=\\bigl|\\sin\\alpha-\\tfrac12\\bigr|>0\\), the solution set is a non-degenerate closed interval (infinitely many solutions);\n- if \\(c>\\bigl|\\sin\\alpha-\\tfrac12\\bigr|\\), there are exactly two solutions (one on each outer ray).\n\nThe only remaining case that can produce a unique solution is therefore\n\\[\n\\sin\\alpha=\\tfrac12\\qquad\\text{and}\\qquad c=0.\n\\]\nIn that case the equation reduces to \\(2\\bigl|x-\\tfrac12\\bigr|=0\\), whose unique root is \\(x=\\tfrac12\\).\n\nIt remains only to verify that the two conditions are compatible. The triple-angle formula yields\n\\[\n\\sin3\\alpha=3\\sin\\alpha-4\\sin^3\\alpha.\n\\]\nSubstituting \\(\\sin\\alpha=\\tfrac12\\) gives \\(\\sin3\\alpha=1\\), hence \\(\\cos3\\alpha=0\\). Thus the second condition holds automatically whenever the first does.\n\nConsequently the original equation possesses a unique solution if and only if \\(\\sin\\alpha=\\tfrac12\\), and that unique solution is always \\(x=\\tfrac12\\).",
+      "answer": "\\(\\sin\\alpha=\\dfrac{1}{2}\\ (\\alpha\\in\\mathbb{R}),\\quad x=\\dfrac{1}{2}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x=1/2 precisely when sin \\alpha=1/2. The reference writes the general solution set for that equation explicitly; the student leaves the same condition in the compact form sin \\alpha=1/2. The two descriptions denote identical pairs (x,\\alpha)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#2",
+      "solution": "The functional equation is\n\\[f(f(y)+2+x)+f(f(y)-x)=yf(y)(x+1)\\]\nfor all real \\(x\\) and \\(y\\).\n\nSubstitute \\(z=x+1\\) (so that \\(x=z-1\\)). The equation becomes\n\\[f\\bigl(f(y)+1+z\\bigr)+f\\bigl(f(y)+1-z\\bigr)=yf(y)\\,z\\]\nfor all real \\(z\\). Denote \\(m=f(y)+1\\) and \\(k=yf(y)\\). Then\n\\[f(m+z)+f(m-z)=kz\\qquad\\forall z\\in\\mathbb{R}.\\]\nThe left-hand side is an even function of \\(z\\), while the right-hand side is an odd function of \\(z\\). The only function that is both even and odd is the zero function, so necessarily\n\\[k=0\\qquad\\text{and}\\qquad f(m+z)+f(m-z)=0\\]\nfor every \\(y\\). In other words,\n\\[yf(y)=0\\qquad\\forall y\\in\\mathbb{R}.\\]\nConsequently \\(f(y)=0\\) for all \\(y\\neq0\\). It remains only to determine the value \\(f(0)\\).\n\nWrite \\(f(0)=b\\). The condition \\(yf(y)=0\\) already holds at \\(y=0\\). For every \\(y\\neq0\\) one has \\(m=1\\) and the even-sum relation specialises to\n\\[f(1+z)+f(1-z)=0\\qquad\\forall z\\in\\mathbb{R}.\\]\nEvaluating at \\(z=1\\) yields\n\\[f(2)+f(0)=0.\\]\nBut \\(f(2)=0\\) (since \\(2\\neq0\\)), so \\(b=0\\). Thus \\(f\\equiv0\\).\n\nDirect substitution confirms that the zero function satisfies the original equation. Therefore it is the unique solution.",
+      "answer": "f(x)=0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same function equation f(x)=0; differences are only LaTeX vs plain text formatting."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#4",
+      "solution": "Recall that $[m^2,n^2]=[m,n]^2$ and $(m^2,n^2)=(m,n)^2$. The equation is therefore equivalent to\n\\[\n[a,b]^2+[b,c]^2+[c,a]^2=\\bigl((a,b)(b,c)(c,a)\\bigr)^2.\n\\]\nEvery triple of natural numbers admits a unique decomposition\n\\[\na=g\\,p\\,r\\,u,\\qquad b=g\\,p\\,q\\,v,\\qquad c=g\\,q\\,r\\,w\n\\]\nin which $g=(a,b,c)$ and the six positive integers $p,q,r,u,v,w$ are pairwise coprime. Substituting the decomposition yields the simplified Diophantine condition\n\\[\n(uv)^2+(vw)^2+(wu)^2=g^4.\n\\]\n(The factors $p,q,r$ cancel and may therefore be chosen freely, subject only to the pairwise-coprimality requirement.)\n\nThe auxiliary equation $x^2+xy+y^2=k^2$ possesses infinitely many solutions in positive integers; one of them is $(x,y,k)=(3,5,7)$. Setting\n\\[\nu=3,\\quad v=5,\\quad w=u+v=8\n\\]\nthen gives\n\\[\n(uv)^2+(vw)^2+(wu)^2=15^2+40^2+24^2=2401=7^4,\n\\]\nso $g=7$ works. The six-tuple\n\\[\n(p,q,r,u,v,w)=(p,1,1,3,5,8)\n\\]\nremains pairwise coprime for every natural number $p$ coprime to $30$. The corresponding triples\n\\[\n(a,b,c)=(21p,35p,56)\n\\]\nare pairwise distinct for distinct admissible $p$ and all satisfy the original equation. Hence there are already infinitely many solutions.\n\n(The same conclusion follows from any other positive solution of $x^2+xy+y^2=k^2$, each of which likewise generates an infinite parametric family.)",
+      "answer": "\\infty",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference states there are infinitely many solutions (Ukrainian). Student answer ∞ denotes the same: infinitely many."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#5",
+      "solution": "The sequence is given by $f_1=1$, $f_2=2$ and $f_{n+2}=f_{n+1}+f_n$ for all $n\\ge 1$, so it is strictly increasing and begins $1,2,3,5,8,13,21,\\dots$. The goal is to determine the largest $k$ such that some $k$ terms of the sequence lie in arithmetic progression.\n\nFirst consider three-term progressions. Suppose $f_r$, $f_s$, $f_t$ ($r<s<t$) satisfy $2f_s=f_r+f_t$. Write $m=t-s\\ge 1$. The closed-form growth of the sequence immediately yields the bound $f_{s+3}>2f_s$ for every $s\\ge 2$. Consequently $m\\le 2$, for otherwise\n$$f_t=2f_s-f_r<2f_s\\le f_t,$$\na contradiction.\n\n- If $m=2$, then $f_{s+2}=2f_s+f_{s-1}$, so the progression equation becomes $f_r+f_{s-1}=0$, which is impossible for positive terms.\n- If $m=1$, the equation simplifies to $f_r=f_s-f_{s-1}$. For $s\\ge 3$ the recurrence gives $f_s-f_{s-1}=f_{s-2}$, hence $r=s-2$. The resulting triples are precisely\n  $$\\{f_n,f_{n+2},f_{n+3}\\}\\qquad(n\\ge 1).$$\n  Direct verification shows that each of them is an arithmetic progression with common difference $f_{n+1}$. The remaining boundary case $s=2$ produces the single extra progression $\\{1,2,3\\}$.\n\nThus every three-term arithmetic progression of terms of $\\{f_n\\}$ belongs to one of the two families just listed.\n\nNow suppose four terms $a<b<c<d$ of the sequence form an arithmetic progression. Then the first three already form a three-term progression, so they must be one of the triples found above.\n- The triple $\\{1,2,3\\}$ extends on the right to $4$, which does not belong to the sequence, and extends on the left to a non-positive number.\n- A triple $\\{f_n,f_{n+2},f_{n+3}\\}$ extends on the right by the same common difference $f_{n+1}$ to the number $f_{n+3}+f_{n+1}$. The inequalities\n  $$f_{n+3}<f_{n+3}+f_{n+1}<f_{n+3}+f_{n+2}=f_{n+4}$$\n  show that this number lies strictly between two consecutive terms of the sequence and therefore cannot itself be a term.\n\nIn every case the fourth term fails to lie in the sequence. Consequently no four-term arithmetic progression exists, while three-term progressions do exist. The maximal number is therefore $3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical and denote the same mathematical value 3."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#6",
+      "solution": "The problem concerns simple undirected graphs on $n$ vertices (cities are vertices; bidirectional routes are edges). The government requires a connected $d$-regular graph for some $d$. Among all such graphs the company wishes to minimize the edge-connectivity $\\lambda(G)$, i.e., the size of a smallest edge cut. The answer is precisely this minimum value of $\\lambda$.\n\nFor any graph one has $\\lambda\\le\\delta$. In a $d$-regular graph this yields $\\lambda\\le d$. Moreover, a standard hand-shaking argument shows that a bridge can exist only when $d$ is odd: if an edge cut of size 1 separates a component of order $k$, the degree sum inside that component equals $dk-1$, which is even if and only if both $d$ and $k$ are odd. Consequently:\n\n- when $n$ is odd every regular degree $d$ must be even (so that $dn$ is even), bridges are impossible and therefore $\\lambda\\ge 2$;\n- when $n$ is even odd degrees are admissible and bridges become possible, so the lower bound $\\lambda\\ge 1$ may be attained.\n\nBoth bounds are sharp for the given values of $n$.\n\nFor $n=2007$ (odd) the cycle $C_{2007}$ is $2$-regular and connected, hence $\\lambda=2$. No smaller value is possible, so the minimum is exactly 2.\n\nFor $n=2008$ (even) a $3$-regular graph with a bridge exists and can be built explicitly. For every even $m\\ge 4$ the circulant graph on vertex set $\\mathbb{Z}/m\\mathbb{Z}$ with edges $\\{i,i+1\\}$ and $\\{i,i+m/2\\}$ is $3$-regular and connected. Starting from such a cubic graph on $4$ vertices, delete one edge $xy$ and introduce a new vertex $z$ adjacent only to $x$ and $y$; the resulting graph on $5$ vertices has degree sequence $(3,3,3,3,2)$. The same construction performed on a cubic graph of order $2002$ produces a graph on $2003$ vertices with a single degree-$2$ vertex. Joining the two degree-$2$ vertices by an edge yields a $3$-regular connected graph on $2008$ vertices that contains a bridge, so $\\lambda=1$. No smaller positive integer exists, therefore the minimum is exactly 1.\n\nThus the answers are $1$ (for $n=2008$) and $2$ (for $n=2007$).",
+      "answer": "1; 2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two results in order: 1 then 2. Differences are only list formatting (numbered items vs. semicolon separation), which are ignored."
+      }
+    }
+  ]
+}

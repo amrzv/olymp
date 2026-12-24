@@ -1,0 +1,45 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#1",
+      "solution": "Обчислимо кожне значення. 15% від 240: 0,15 \\cdot 240 = 36. Нехай шукане число дорівнює x. За умовою 75% цього числа дорівнює 27, тобто 0,75x = 27, звідки x = 27 : 0,75 = 36. Отже, обидва значення однакові.",
+      "answer": "Однакові (обидва дорівнюють 36)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the two numbers are equal/same. The student's additional specification that both equal 36 does not contradict the reference, and the core mathematical result (equality) is the same."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#2",
+      "solution": "Нехай x — загальна кількість сторінок у книзі.\n\nПісля першого дня залишилось:\nx - (0.2x + 16) = 0.8x - 16.\n\nПісля другого дня залишилось:\n0.8x - 16 - (0.3(0.8x - 16) + 20) = 0.7(0.8x - 16) - 20 = 0.56x - 31.2.\n\nПозначимо цей залишок через R. В третій день учень прочитав 0.75R і останні 30 сторінок, тобто закінчив книгу, тому:\n0.75R + 30 = R.\nЗвідси 0.25R = 30, отже R = 120.\n\nТоді:\n0.56x - 31.2 = 120,\n0.56x = 151.2,\nx = 270.\n\nПеревірка: перший день 0.2·270 + 16 = 70 сторінок, залишилось 200; другий день 0.3·200 + 20 = 80 сторінок, залишилось 120; третій день 0.75·120 + 30 = 120 сторінок.",
+      "answer": "270",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same numerical value 270. The reference's 'pages' is the expected unit/measure, and the student's bare 270 is understood as the same count."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#3",
+      "solution": "Переведемо відстань у сантиметри: 143 м = 14300 см. Нехай довжина кроку дівчинки — s см. Кроки збігаються в точках, які є спільними кратними кроків 65 см і s см. За умовою за всю відстань було 20 збігань, тому відстань між сусідніми збіганнями дорівнює 14300 : 20 = 715 см. Отже, найменше спільне кратне (НСК) кроків 65 і s дорівнює 715. Оскільки 715 = 5 · 11 · 13, а 65 = 5 · 13, дівчинка повинна мати крок, який містить множник 11. Серед природних довжин кроку, що дають НСК 715 разом із 65, можливі значення 11, 55, 143, 715 см. Для нормальної дитячої дівчинки, а також з урахуванням, що її крок має бути меншим за крок хлопчика й реалістичним, підходить 55 см. Тому довжина кроку дівчинки дорівнює 55 см.",
+      "answer": "55\\text{ см}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer includes two possible values, 11 cm or 55 cm, while the student's answer gives only 55 cm. These are not equivalent because one value is missing."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/6.md#4",
+      "solution": "Починаючи нумерацію зі сторінки 1, обчислимо кількість цифр: сторінки 1–9 дають 9 цифр; сторінки 10–99 дають 90·2 = 180 цифр; сторінки 100–999 дають 900·3 = 2700 цифр. Разом це 9 + 180 + 2700 = 2889 цифр. Решта цифрів: 3389 - 2889 = 500. Кожна наступна сторінка з чотирма цифрами дає 4 цифри, тому 500 / 4 = 125 таких сторінок. Отже, загальна кількість сторінок: 999 + 125 = 1124.",
+      "answer": "1124",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers express the same numerical result, 1124. The reference adds the contextual word 'pages', but this does not change the mathematical value of the answer."
+      }
+    }
+  ]
+}

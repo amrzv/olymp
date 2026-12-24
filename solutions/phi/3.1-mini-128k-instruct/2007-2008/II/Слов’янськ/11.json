@@ -1,0 +1,45 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "```json\n{\"solution\": \"Усе зовсім порожня і зробити похідну на функцію f(x) = cos x * sqrt(2 - x - x^2) та порівняти її з 0, десь варіантів рівняння: $x_1 \\in \\{n\\pi + (-1)^n \\cdot (\\frac{\\pi}{2} - a), n \\in \\mathbb{Z}\\}$ і $x_2 \\in \\\\left[\\\\frac{-1-\\sqrt{3}}{2}, \\\\frac{-1+\\sqrt{3}}{2}\\\\right\\}$.\", \"final_answer\": \"{n\\\\pi + (-1)^n \\\\cdot (\\\\frac{\\\\pi}{2} - a), n \\\\in \\\\mathbb{Z}\\\\right)\"}\n```",
+      "answer": "```latex\n\\[ x \\in \\{n\\\\pi + (-1)^n \\\\left(\\\\frac{\\\\pi}{2} - a\\\\right) | n \\\\in \\\\mathbb{Z}\\\\|x_3 \\\\in \\\\left[-\\\\frac{-1-\\sqrt{3}}{2}, -\\\\frac{-1+\\sqrt{3}}{2}\\\\right\\} \\} \\]\n```",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": ""
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "Для розв'язку рівняння рівну $|x^2 - 3x - 3|$ та рівну $|x^2 + 7x - 13|$ необхідно знайти розмноження рівновах до рівень рівнованності. Постановою будемо вирішити рівне$(x^2 - 3x - 3)(x^2 + 7x - 13) > 0$",
+      "answer": "$\\left(-\\frac{4}{3}, \\infty\\right)$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference solution suggests that x equals a specific value, while the student provided an ordered pair and an interval. The two answers do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "Об'єднана форма рівняння: $(x-5)^2 + (y-1)^2 = 16$\\. \\quad \\Rightarrow\\quad y=1+\\sqrt{16-(x-5)^2}, y=1-\\sqrt{16-(x-5)^2}$. \\quad \\Rightarrow\\quad $\\frac{y}{x}=\\frac{1\\pm\\sqrt{16-(x-5)^2}}{x}.",
+      "answer": "$\\left\\{\\begin{array}{c} \\\\frac{1+\\sqrt{16-(x-5)^2}}{{x}}, \\\\ \\frac{1-\\sqrt{16-(x-5)^2}}{{x}}\\right.$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer represents two separate fractional expressions which may not simplify to the same numerical value as $-2.4$."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "Опишем рівняння, що залежить від знань $BE$. Визначення площі $ABE$ на базі рівняння, де $AE = x$ дає: \\[1\\cdot AE + 3\\cdot AD - CE = BC^2.\\] У цьому випадку $CE = BE$, тільки в визначенні $BC$ робити розрахунком: \\[x + 9 - x^2 = BC^2.\\] Виходить, що $BC = \\sqrt{4}$.",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that BC equals 3 while the student's answer is 2. These are not equal values; therefore, the answers are not mathematically equivalent."
+      }
+    }
+  ]
+}

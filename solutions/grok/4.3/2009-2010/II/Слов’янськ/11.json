@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "Defined for \\(x \\neq 0\\). Let \\(A = \\left|\\frac{x-5}{x}\\right| \\geq 0\\), with \\(A=0\\) at \\(x=5\\). Let \\(B = (x-4)(x+3)\\). Then \\(AB \\leq 0\\) iff \\(B \\leq 0\\) or \\(A=0\\), so \\(x \\in [-3,4] \\setminus \\{0\\}\\) or \\(x=5\\).",
+      "answer": "\\( [-3, 0) \\cup (0, 4] \\cup \\{ 5 \\} \\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the identical set [-3,0) ∪ (0,4] ∪ {5}; 'x ∈' is a contextual prefix indicating the solution set for x, not a substantive difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Rewrite as quadratic in z=x²≥0: z² - 2z sin y +1=0. Discriminant 4(sin²y-1)≤0, equality iff |sin y|=1. Then z=sin y. Require z≥0 so sin y=1, z=1 thus x=±1 and y=π/2 +2πk, k∈Z.",
+      "answer": "\\left( \\pm 1, \\ \\frac{\\pi}{2} + 2\\pi k \\right), \\ k \\in \\mathbb{Z}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Student's ±1 notation denotes the same two solution pairs as the reference's explicit x1=-1 and x2=1 cases (with identical y for both)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Let t = 2x + 1, so x = (t - 1)/2. Then f(t) = 4[(t-1)/2]^2 + 14[(t-1)/2] = (t-1)^2 + 7(t-1) = t^2 + 5t - 6. Since 2x+1 covers all reals, f(x) = x^2 + 5x - 6 for all real x. The equation f(x) = 0 is x^2 + 5x - 6 = 0. By Vieta's formulas, the sum of the roots is -5.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: -5."
+      }
+    }
+  ]
+}

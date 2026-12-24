@@ -1,0 +1,35 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#1",
+      "solution": "Let the first number be $x$ and the second number be $y$. \nAccording to the problem:\n1) 5% of $x$ is 15: \n$0.05 \times x = 15$\n$x = 15 / 0.05$\n$x = 1500 / 5$\n$x = 300$\n\n2) 8% of $y$ is 16: \n$0.08 \times y = 16$\n$y = 16 / 0.08$\n$y = 1600 / 8$\n$y = 200$\n\nComparing the two numbers: \n$300 > 200$\nThe first number is larger than the second number.\nThe difference is: \n$300 - 200 = 100$.\nThus, the first number is larger by 100.",
+      "answer": "перше число більше на 100",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer provides the specific values for both numbers (300 and 200), whereas the student's answer only provides the difference between the two numbers (100). Without the original problem statement, 'the first number is larger by 100' is not mathematically equivalent to 'the first number is 300 and the second is 200', as there are infinitely many pairs of numbers with a difference of 100."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#2",
+      "solution": "Let $v_P$ be the speed of the passenger train and $v_F$ be the speed of the fast train. We are given:\n- $v_P = 54$ km/h\n- $v_F = 72$ km/h\n- The passenger train leaves station $A$ at 9:00 AM.\n- The fast train leaves station $A$ at 11:00 AM.\n\nLet $t$ be the time in hours that the fast train travels until it overtakes the passenger train. Since the passenger train started 2 hours before the fast train, the time the passenger train has been traveling is $t + 2$ hours.\n\nThe distance $d$ traveled by both trains at the moment of overtaking is equal. We can express this distance in terms of each train's speed and travel time:\n- Distance of the passenger train: $d = v_P \times (t + 2)$\n- Distance of the fast train: $d = v_F \times t$\n\nSetting the two expressions for $d$ equal to each other, we get:\n$54 \times (t + 2) = 72 \times t$\n\nExpanding the left side of the equation:\n$54t + 108 = 72t$\n\nSubtracting $54t$ from both sides:\n$108 = 72t - 54t$\n$108 = 18t$\n\nSolving for $t$:\n$t = 108 / 18$\n$t = 6$ hours.\n\nNow, we can calculate the distance $d$ from station $A$:\n$d = v_F \times t$\n$d = 72 \times 6$\n$d = 432$ km.\n\nAlternatively, using the passenger train's travel time:\n$d = v_P \times (t + 2)$\n$d = 54 \times (6 + 2)$\n$d = 54 \times 8$\n$d = 432$ km.\n\nThus, the distance from station $A$ at which the passenger train is overtaken by the fast train is 432 km.",
+      "answer": "432",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer '432' is the numerical value specified in the reference answer, which describes the distance as 432 km. In mathematical competitions, the numerical value is usually sufficient for equivalence."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#4",
+      "solution": "To find the maximum number of identical gifts that can be made from 320 walnuts, 240 candies, and 200 cookies, we need to find the Greatest Common Divisor (GCD) of these three numbers.\n\nStep 1: Find the prime factorization of each quantity.\n- Walnuts: 320 = 32 × 10 = 2^5 × (2 × 5) = 2^6 × 5\n- Candies: 240 = 24 × 10 = (2^3 × 3) × (2 × 5) = 2^4 × 3 × 5\n- Cookies: 200 = 2 × 100 = 2 × 10^2 = 2 × (2 × 5)^2 = 2^3 × 5^2\n\nStep 2: Determine the GCD.\nThe GCD is found by taking the lowest power of each common prime factor.\n- Common prime factors: 2 and 5.\n- Power of 2: min(6, 4, 3) = 3\n- Power of 5: min(1, 1, 2) = 1\nGCD = 2^3 × 5^1 = 8 × 5 = 40.\n\nSo, the maximum number of identical gifts is 40.\n\nStep 3: Calculate the number of items in each gift.\n- Walnuts per gift: 320 / 40 = 8\n- Candies per gift: 240 / 40 = 6\n- Cookies per gift: 200 / 40 = 5\n\nConclusion:\nThe maximum number of gifts is 40. Each gift will contain 8 walnuts, 6 candies, and 5 cookies.",
+      "answer": "40 подарунків; у кожному подарунку буде 8 горіхів, 6 цукерок і 5 пряників",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer provides the same final numerical values (40 gifts, with 8 nuts, 6 candies, and 5 gingerbreads each) as the reference answer, despite slight differences in phrasing."
+      }
+    }
+  ]
+}

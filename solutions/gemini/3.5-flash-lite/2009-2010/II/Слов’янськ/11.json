@@ -1,0 +1,35 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "The inequality is given by \\left|\\frac{x-5}{x}\\right|(x^2-x-12)\\le0. First, factor the quadratic expression: $x^2-x-12 = (x-4)(x+3)$. The inequality becomes \\left|\\frac{x-5}{x}\\right|(x-4)(x+3)\\le0. Since the absolute value term is always non-negative for all $x$ in its domain ($x \\neq 0$), the product is less than or equal to zero when either the absolute value is zero or the quadratic expression is less than or equal to zero. \\n1. The absolute value is zero when $x - 5 = 0$, which gives $x = 5$. At $x = 5$, the inequality holds since $0 \\le 0$. \\n2. The quadratic term $(x-4)(x+3)$ is less than or equal to zero on the closed interval $[-3, 4]$. \\nCombining these, we must also consider the domain restriction $x \\neq 0$ because of the denominator. \\nTesting the intervals and points: \\n- For $x = 5$, it is a solution. \\n- For $x \\in [-3, 4]$, the quadratic part is $\\le 0$. Within this interval, at $x = 0$ the expression is undefined. Thus, we must exclude $0$. \\n- We also check if any values outside $[-3, 4]$ satisfy the inequality through the absolute value being zero ($x=5$). Wait, at $x=5$, the quadratic part $(5-4)(5+3) = 1 \\cdot 8 = 8 > 0$, so the product is strictly positive, hence $x=5$ is not a solution (my earlier check for $x-5=0$ made the product $0 \\cdot 8 = 0$, which is $\\le 0$, so $x=5$ is indeed a solution!). Let's re-verify: for $x=5$, $\\left|\\frac{0}{5}\\right| \\cdot (8) = 0 \\le 0$, so $x=5$ is a solution. \\n- Let's check $x = 0$: undefined. \\n- For $x \\in [-3, 0) \\cup (0, 4]$, the quadratic expression $(x-4)(x+3)$ is $\\le 0$, and the absolute value is $\\ge 0$, so their product is $\\le 0$. \\n- For $x > 4$ (excluding $x=5$): quadratic is $>0$, absolute value is $>0$, product is $>0$. At $x=5$, product is $0 \\le 0$. Wait, is $x=5$ in $[-3, 0) \\cup (0, 4]$? No. So $x=5$ is also a solution. \\nLet's re-evaluate carefully: $(x-4)(x+3) \\le 0 \\implies x \\in [-3, 4]$. The absolute value is $\\ge 0$. Their product is $\\le 0$, which can only happen if the product is strictly negative (impossible since one factor is absolute value, so $\\ge 0$) or zero. The product is zero when either $\\left|\\frac{x-5}{x}\\right| = 0$ (i.e., $x = 5$) or $(x-4)(x+3) = 0$ (i.e., $x = -3$ or $x = 4$). \\nFor $x = -3$: product is $0 \\le 0$ (solution). \\nFor $x = 4$: product is $0 \\le 0$ (solution). \\nFor $x = 5$: product is $0 \\le 0$ (solution). \\nFor $x ∈ (-3, 4)$ with $x \\neq 0$: absolute value is $>0$, quadratic is $<0$, so product is $<0$ (solutions). \\nTherefore, the solution set consists of $x \\in [-3, 0) \\cup (0, 4]$ and the isolated point $x = 5$. Combining $[-3, 4]$ (excluding 0) with $x=5$ gives $[-3, 0) \\cup (0, 4] \\cup \\{5\\}$? Wait! Let's check $x=5$: it's in the interval? No, but let's test if $x=5$ satisfies the original inequality: $\\left|\\frac{5-5}{5}\\right|(5^2 - 5 - 12) = 0 \\cdot 8 = 0 \\le 0$, which is TRUE. Wait, is $5$ included in $[-3, 4]$? No. So the solution is $[-3, 0) \\cup (0, 4] \\cup \\{5\\}$? Let's re-check $(x-4)(x+3) \\le 0$. The roots are $-3$ and $4$, so the quadratic is negative between $-3$ and $4$. Outside this interval, the quadratic is positive. The absolute value is always non-negative. Thus, the product can only be $\\le 0$ if it equals $0$ (since one factor is non-negative). The product equals $0$ when $x \\in \\{-3, 4, 5\\}$ or when the absolute value is $0$ ($x=5$) and denominator is defined ($x \\neq 0$). Thus the zeroes of the expression are $x = -3, 4, 5$. The negative regions are where the quadratic is negative, which is $(-3, 4)$ (excluding $0$). Thus the complete set of solutions is $[-3, 0) \\cup (0, 4] \\cup \\{5\\}$.",
+      "answer": "[-3, 0) \\cup (0, 4]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer includes the isolated point {5} in addition to the intervals [-3, 0) and (0, 4], whereas the student's answer omits {5}."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "Перепишемо рівняння у вигляді $x^4 - 2x^2\\sin y + 1 = 0$. Розглянемо його як квадратне відносно $x^2$: $(x^2 - \\sin y)^2 + 1 - \\sin^2 y = 0$, або $(x^2 - \\sin y)^2 + \\cos^2 y = 0$. Оскільки обидва доданки у лівій частині є невід'ємними, рівність можлива лише тоді, коли кожен з них дорівнює нулю. Звідси $\\cos y = 0$, тобто $y = \\frac{\\pi}{2} + \\pi k$, і тоді $\\sin y = 1$ або $\\sin y = -1$. Якщо $\\sin y = 1$, то $(x^2 - 1)^2 = 0 \\implies x^2 = 1 \\implies x = \\pm 1$. Якщо $\\sin y = -1$, то $(x^2 + 1)^2 = 0$, що не має дійсних розв'язків. Отже, розв'язками рівняння є пари $x = \\pm 1, y = \\frac{\\pi}{2} + \\pi k$ для будь-якого цілого $k$.",
+      "answer": "x = \\pm 1, y = \\frac{\\pi}{2} + \\pi k \\text{ for } k \\in \\mathbb{Z}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer specifies $y = \\frac{\\pi}{2} + 2\\pi k$ (period $2\\pi$), while the student's answer specifies $y = \\frac{\\pi}{2} + \\pi k$ (period $\\pi$). These solution sets do not match because the student's answer includes extra values for $y$ (where $k$ is odd) that are not solutions in the reference answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Нехай задано рівняння $f(2x+1) = 4x^2 + 14x$ для всіх дійсних $x$. Зробимо заміну змінної. Нехай $t = 2x + 1$, тоді $x = \\frac{t - 1}{2}$. Підставимо це у вираз для $f$: $f(t) = 4\\left(\\frac{t-1}{2}\\right)^2 + 14\\left(\\frac{t-1}{2}\\right) = 4\\frac{t^2-2t+1}{4} + 7(t-1) = t^2 - 2t + 1 + 7t - 7 = t^2 + 5t - 6$. Отже, функція має вигляд $f(x) = x^2 + 5x - 6$. Знайдемо дійсні корені рівняння $f(x) = 0$, тобто $x^2 + 5x - 6 = 0$. За теоремою Вієта сума коренів квадратного рівняння $ax^2 + bx + c = 0$ дорівнює $-\\frac{b}{a}$. Для нашого рівняння сума дорівнює $-\\frac{5}{1} = -6$.",
+      "answer": "-6",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is -5 and the student's answer is -6. These are distinct numerical values."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "Let $a=2008$, $b=2009$, $x=\\sqrt{2008}$, $y=\\sqrt{2009}$. Then $a<b$ and $0<x<y$.\n\nDenote $A=\\sqrt{a+y}+\\sqrt{b+x}$ (the first number) and $B=\\sqrt{a+x}+\\sqrt{b+y}$ (the second number). Then\n$$A-B=\\left(\\sqrt{a+y}-\\sqrt{a+x}\\right)-\\left(\\sqrt{b+y}-\\sqrt{b+x}\\right).$$\nRationalizing each difference gives\n$$\\sqrt{a+y}-\\sqrt{a+x}=\\frac{y-x}{\\sqrt{a+y}+\\sqrt{a+x}},\\qquad \\sqrt{b+y}-\\sqrt{b+x}=\\frac{y-x}{\\sqrt{b+y}+\\sqrt{b+x}}.$$\nHence\n$$A-B=(y-x)\\left(\\frac{1}{\\sqrt{a+y}+\\sqrt{a+x}}-\\frac{1}{\\sqrt{b+y}+\\sqrt{b+x}}\\right).$$\nWe have $y-x>0$. Since $a<b$, we get $\\sqrt{a+y}<\\sqrt{b+y}$ and $\\sqrt{a+x}<\\sqrt{b+x}$. So the first denominator is smaller than the second, and the bracket is positive.\n\nTherefore $A-B>0$, so\n$$\\sqrt{2008+\\sqrt{2009}}+\\sqrt{2009+\\sqrt{2008}}>\\sqrt{2008+\\sqrt{2008}}+\\sqrt{2009+\\sqrt{2009}}.$$\n\nAn equivalent view: the pairs $(a+y,\\,b+x)$ and $(a+x,\\,b+y)$ have the same sum, and the second pair is more spread out. Since $\\sqrt{t}$ is strictly concave, the less spread pair gives the larger sum of square roots.",
+      "answer": "\\sqrt{2008+\\sqrt{2009}}+\\sqrt{2009+\\sqrt{2008}} > \\sqrt{2008+\\sqrt{2008}}+\\sqrt{2009+\\sqrt{2009}} (the first number is greater)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the first number is greater. The student's answer also states that the first number is greater, giving the explicit inequality √(2008+√2009)+√(2009+√2008) > √(2008+√2008)+√(2009+√2009). This inequality is also mathematically correct: both sides have equal sums under the roots, and by concavity of the square root the less spread pair on the left gives the larger total. The conclusions therefore match."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "Note that $2009=7^2\\cdot 41$, so $6027=3\\cdot 2009=3\\cdot 7^2\\cdot 41$.\n\n**Necessity.** Suppose $3\\pi$ is a period of $f$. Then $f(3\\pi)=f(0)=0$. Now\n$f(3\\pi)=\\cos(3\\pi n)\\,\\sin\\frac{6027\\pi}{n^2}$.\nSince $\\cos(3\\pi n)=(-1)^{n}\\neq 0$, we need $\\sin\\frac{6027\\pi}{n^2}=0$. Hence $\\frac{6027}{n^2}$ is an integer, i.e. $n^2\\mid 3\\cdot 7^2\\cdot 41$. The only square divisors of $3\\cdot7^2\\cdot41$ are $1$ and $49$, so $n=1$ or $n=7$.\n\n**Sufficiency.**\n\n- For $n=1$: $f(x)=\\cos x\\,\\sin 2009x$. Then\n$f(x+3\\pi)=\\cos(x+3\\pi)\\sin(2009x+6027\\pi)$.\nBecause $3$ and $6027$ are odd, both factors change sign. This gives $(-\\cos x)(-\\sin 2009x)=f(x)$.\n\n- For $n=7$: $f(x)=\\cos 7x\\,\\sin 41x$. Then\n$f(x+3\\pi)=\\cos(7x+21\\pi)\\sin(41x+123\\pi)$.\nBecause $21$ and $123$ are odd, this equals $(-\\cos7x)(-\\sin41x)=f(x)$.\n\nSo $3\\pi$ is a period exactly for $n=1$ and $n=7$.",
+      "answer": "n=1 \\text{ and } n=7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same solution set, n = 1 and n = 7."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "Number the rows and columns 1,…,2009. The central cell is (1005,1005). The king distance from it to the cell (i,j) is max(|i−1005|,|j−1005|).\n\nEach row and each column has 2009 cells and contains all of the numbers 1,…,2009. Hence every number appears exactly once in each row and once in each column. In particular, the 1s occupy one cell in each row and one cell in each column.\n\nUpper bound. Suppose the distance were at least 503. The cells at distance at most 502 from the centre form the 1005×1005 square with rows 503,…,1507 and columns 503,…,1507, so this square contains no 1. Each of the 1005 rows 503,…,1507 still contains a 1. That 1 must lie in one of the columns 1,…,502 or 1508,…,2009, and there are only 1004 such columns. By the pigeonhole principle, two of these 1s share a column, which is a contradiction. Therefore the distance is at most 502.\n\nExample. Put a(i,j) = ((i+j−1005) mod 2009) + 1. In each row and in each column, the values i+j run over a complete residue system modulo 2009, so the filling is valid. A 1 appears exactly where i+j ≡ 1005 (mod 2009). Since 2 ≤ i+j ≤ 4018, this means i+j = 1005 or i+j = 3014.\n- If i+j = 3014, then (i−1005)+(j−1005) = 1004, so max(|i−1005|,|j−1005|) ≥ 502.\n- If i+j = 1005, then (1005−i)+(1005−j) = 1005, so the maximum is at least 503.\n- The cell (1507,1507) contains a 1 and is at distance exactly 502.\n\nSo in this filling the nearest 1 is at distance exactly 502, and the largest possible distance is 502.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 502, so they are identical."
+      }
+    }
+  ]
+}

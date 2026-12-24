@@ -1,0 +1,45 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/8.md#1",
+      "solution": "n^3 = k!+2.  Якщо k\\ge 7, то 7\\mid k! і з n^3-2=k! випливає n^3\\equiv 2\\pmod 7.  Куби за модулем 7 приймають лише значення 0,\\pm1\\equiv 0,1,6, а 2\\not\\equiv0,1,6\\pmod7, суперечність. Отже k\\le6. Для k\\ge6 маємо 9\\mid k!, бо 6!=720\\equiv0\\pmod9, і тоді n^3\\equiv2\\pmod9. Куби за модулем 9 це 0,\\pm1\\equiv0,1,8, а 2\\not\\in\\{0,1,8\\}, отже k\\le5. Перевірка решти: k=1\\;1!+2=3 не куб; k=2\\;2!+2=4 не куб; k=3\\;3!+2=8=2^3; k=4\\;4!+2=26 не куб; k=5\\;5!+2=122 не куб. Єдине натуральне розв‘язування отримане для k=3, n=2. Для k\\ge7 розв’язку немає, бо 7\\mid k!.",
+      "answer": "$(n,k)=(2,3)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same ordered pair of values: n equals 2 and k equals 3. The student's notation (n,k)=(2,3) is just a compact form of n=2, k=3, so the mathematical content is identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#2",
+      "solution": "Для циклу $C_{n}$ позначимо $S$ множину відмічених вершин.\n\n1) Умова «жодні дві відмічені не є сусідніми» означає, що $G[S]$ є незалежною. \nДля циклу $\nu(C_n)=\big\rfloor n/2\big\rfloor$. При непарному $n$ \n$\nu=\frac{n-1}{2}$. Для $n=2009$ \n$\nu=\frac{2009-1}{2}=1004$. Досягається чергуванням $1,0,1,0\backslashdots$\n\n2) Нехай $e$ - число ребер циклу з обома кінцями в $S$. Якщо $v$ має два сусіди в $S$, то $v-1,v,v+1\backslashin S$ і трійка $v-1,v,v+1$ порушує умову. Отже $\triangle G[S]\backslashle 1$, тобто жодна вершина не має двох сусідів у $S$. Це рівносильно відсутності трьох послідовних відмічених вершин на колі.\n\nНехай $k=|S|$, $m=n-k$ - кількість невідмічених. Будь-які два сусідні блоки одиниць розділені хоча б однією нулем, тому кількість блоків $b\backslashle m$ і $k\backslashle 2b$. Звідси $k\backslashle 2m=2(n-k)$, тобто $3k\backslashle 2n$,\n$k\backslashle\backslash\floor{2n/3}$. Мінімальна кількість нулів, що розбиває коло на блоки довжини $\backslashle2$, це $\backslashceil{n/3}$.\n\nДля $n=2009=3\backslashcdot669+2$ \n$k_{\rm max}=n-\backslashceil{n/3}=2009-670=1339=\backslash\floor{2\backslashcdot2009/3}$.\nДосягається патерном $110110\backslashdots$ з 669 блоків $11$ і одним блоком $1$, розділених одиничними пропусками. Тоді кожна трійка містить вершину ступеня $0$ в $G[S]$, і жодна вершина не має двох сусідів у $S$.\n",
+      "answer": "1) 1004, 2) 1339",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same two numerical results 1004 and 1339 for items 1 and 2. The differences are only in punctuation and numbering style (1. vs 1), which do not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#3",
+      "solution": "Нехай $b$ – кількість хлопчиків, $g$ – кількість дівчаток. Загальна кількість подарунків $2bg$.\nЗ’їдено $2b+3g$ цукерок і за умовою\n$$2b+3g=\frac14\\cdot 2bg\\iff bg=4b+6g.$$\n$$bg-4b-6g=0\\iff bg-4b-6g+24=24\\iff (b-6)(g-4)=24.$$ \nПозначимо $x=b-6$, $y=g-4$, $xy=24$. Тоді\n$$N=b+g=x+y+10.$$ \nПри $xy=24>0$ сума $x+y$ найбільша для крайніх дільників.  \n$x=24,\\,y=1$ дає $b=30,\\,g=5$; $x=1,\\,y=24$ дає $b=7,\\,g=28$.\nУ обох випадках $2b+3g=bg/2$, $b\ne 3$, $g\ne 2$.  \n$$x+y_{\rm max}=24+1=25\\qquad N_{\rm max}=25+10=35.$$ \nНайбільше число дітей досягається, наприклад, при $b=30$, $g=5$ – $30+5=35$ дітей; симетричний розв’язок $b=7$, $g=28$ дає той самий максимум.",
+      "answer": "35 дітей, наприклад 30 хлопчиків і 5 дівчаток (симетрично 7 хлопчиків і 28 дівчаток)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference answer is 35. Student's answer states 35 дітей, i.e. 35 children, and gives example compositions that sum to 35. The core numerical result is the same, 35, with the extra illustration not changing the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/8.md#7",
+      "solution": "Позначимо клітинку $(i,j)$, $1\\le i\\le2009$, $1\\le j\\le4018$, та відображення центральної симетрії відносно центра аркуша\n$\tau(i,j)=(2010-i,4019-j)$.  $\tau$ є інволюцією без нерухомих клітинок, бо $i=2010-i$ дає $i=1005$, а $j=4019-j$ дає $j=2009.5$, тому $\tau(A)\ne A$ для будь-якої клітинки $A$.\n\nЯкщо прямокутник $R$ має центр $(r_{0},c_{0})$, то $\tau(R)$ – прямокутник тих же розмірів $n\\times n$ або $n\\times(n+2)$, і $\tau$ зберігає тип рамки.  Якщо $R$ інваріантний відносно $\tau$, то його центр повинен збігатись з центром аркуша $(1005,2009.5)$.  Для прямокутника, що займає рядки $r_{1}\\dots r_{2}$ і стовпці $c_{1}\\dots c_{2}$ маємо\n\n$r_{1}+r_{2}=2010,\tag{1}$\n$c_{1}+c_{2}=4019,\tag{2}$\n\nтобто $r_{2}-r_{1}+1=2011-2r_{1}$ – непарне, а $c_{2}-c_{1}+1=4020-2c_{1}$ – парне.  Для квадрата $r_{2}-r_{1}+1=c_{2}-c_{1}+1$ одержуємо $c_{1}-r_{1}=504.5$, неможливо.  Для $n\\times(n+2)$ обидва сторони мають однакову парність, тому одна з них непарна, інша парна, що суперечить $r_{2}-r_{1}+1\\equiv1\\pmod2$, $c_{2}-c_{1}+1\\equiv0\\pmod2$.  Те саме справедливо для вироджених рамок $1\\times1$, $2\\times2$, $1\\times3$, $2\\times4$.  Отже жодна допустима рамка не є $\tau$-інваріантною, тобто на аркуші немає само-симетричного ходу.\n\nНехай Варя зробила хід $S$.  Таня грає $S'=\tau(S)$.  $S'$ є допустимою рамкою того ж типу, лежить всередині аркуша і $S\\cap S'=\\varnothing$, бо $\tau$ без нерухомих точок.  Якщо $S_{1},\\dots ,S_{k}$ – ходи Варі, а $S_{1}',\\dots ,S_{k}'$ – відповідні ходи Тані, то\n\n$\bigcup_{i\\le k}S_{i}\\cap\\bigcup_{i\\le k}S_{i}'=\\varnothing,\n\\qquad S_{i}'\\cap S_{j}'=\tau(S_{i})\\cap\\tau(S_{j})\\ne\\varnothing\not\\Rightarrow S_{i}\\cap S_{j}\\ne\\varnothing$,\n\nотже $S'$ не перетинає жодної вже зайнятої клітинки.  Отже Таня завжди може відповісти на хід Варі.  Ходи йдуть парами, і оскільки само-симетричного ходу немає, гра має парну довжину.  Перший хід робить Варя, останній робить Таня.\n\nТобто при оптимальній грі переможцем є другий гравець.",
+      "answer": "Таня, другий гравець, має виграшну стратегію відображення відносно центра аркуша",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference answer states the winner is Варя. Student's answer states that Таня, the second player, has a winning strategy (by reflection about the centre), i.e. the winner is Таня. The two claims name different winners, so the mathematical content is contradictory."
+      }
+    }
+  ]
+}

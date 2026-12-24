@@ -1,0 +1,25 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#1",
+      "solution": "Let b be the brother's current age and s the sister's. Then b-1=2(s-1) so b=2s-1. Also (b+5)/(s+5)=8/7. Substituting gives (2s+4)/(s+5)=8/7. Cross-multiplying: 7(2s+4)=8(s+5) yields 14s+28=8s+40, so 6s=12, s=2 and b=3.",
+      "answer": "брат 3 роки, сестра 2 роки",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the brother is 3 years old and the sister is 2 years old; minor differences in phrasing and grammar do not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/8.md#4",
+      "solution": "The concatenation is 12345678910111213…. Digits from 1-9: 9. From 10-99: 90×2=180. Total up to 99: 189. Remaining to 2009: 1820. 3-digit numbers contribute 3 digits each. 606 such numbers give 1818 digits (from 100 to 705). Total digits: 2007. Next number 706 starts at position 2008: digits 7 (2008), 0 (2009), 6 (2010). Thus, position 2009 is 0.",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference specifies the digit 0 (with sequence context), student's answer is 0; both denote the same mathematical result."
+      }
+    }
+  ]
+}

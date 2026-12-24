@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "The condition \\(|x+y|+|x-y|=1\\) is equivalent to \\(\\max(|x|,|y|)=1/2\\). Thus the feasible set is the boundary of the square \\([-1/2,1/2]\\times[-1/2,1/2]\\).\\n\\nThe objective function is\\n\\[g(x,y)=x^2-6x+y^2-6y.\\]\\nIts partial derivatives satisfy \\(\\partial g/\\partial x=2x-6<0\\) and \\(\\partial g/\\partial y=2y-6<0\\) throughout the square. Consequently, on each of the four sides the restriction of \\(g\\) is strictly monotonic, so the extrema on the boundary occur only at the corners:\\n\\[\\begin{align*}g(1/2,1/2)&=-11/2,\\\\g(1/2,-1/2)&=g(-1/2,1/2)=1/2,\\\\g(-1/2,-1/2)&=13/2.\\end{align*}\\]\\nThe smallest value is therefore \\(-11/2\\) and the largest value is \\(13/2\\).",
+      "answer": "-\\dfrac{11}{2},\\ \\dfrac{13}{2}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student lists the values -11/2 and 13/2 in that order, matching the reference minimum and maximum of the given expression."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "The condition that \\(\\triangle CDK\\) is isosceles is interpreted as having base \\(CK\\) (so \\(CD=DK\\)), as this is the unique choice among the possible pairs of equal sides rendering the circumradius of \\(\\triangle ALK\\) uniquely determined by the given data.\n\nLet \\(\\angle ADC=\\beta\\). The collinearity \\(B\\)-\n(C\\)-\n(K\\) forces \\(\\angle DCK=\\beta\\). The equality \\(CD=DK\\) then yields \\(\\angle CDK=180^\\circ-2\\beta\\), so the bisector of \\(\\angle CDK\\) is perpendicular to line \\(BC\\). Likewise, the equality \\(BL=BC\\) implies that the bisector of \\(\\angle LBC\\) is perpendicular to line \\(DC\\). Consequently the lines \\(BQ\\) and \\(DQ\\) are perpendicular to a pair of lines that intersect at angle \\(\\beta\\), and the configuration of the rays shows that \\(\\angle BQD=\\beta\\). The hypothesis \\(\\angle BQD=\\alpha\\) therefore forces \\(\\beta=\\alpha\\).\n\nPlace the figure in the coordinate plane with \\(D\\) at \\((0,0)\\), \\(C\\) at \\((c,0)\\) (\\(c>0\\)) and \\(A\\) at \\((b\\cos\\alpha,b\\sin\\alpha)\\) (\\(b>0\\)). The stated conditions on \\(K\\) and \\(L\\) produce the coordinates\n\\[K=(-c\\cos 2\\alpha,-c\\sin 2\\alpha),\\qquad L=(c+2b\\cos\\alpha,0).\\]\nThe vectors \\(\\overrightarrow{AK\\) and \\(\\overrightarrow{AL\\) are readily computed to have equal Euclidean lengths, while their dot product equals \\(-\\cos 2\\alpha\\cdot|\\overrightarrow{AL}|^2\\). The angle \\(\\theta\\) between them therefore satisfies \\(\\cos\\theta=-\\cos 2\\alpha\\). Since \\(\\theta\\in(0^\\circ,180^\\circ)\\) and cosine is injective on this interval, one concludes \\(\\theta=180^\\circ-2\\alpha\\).\n\nThe extended law of sines in \\(\\triangle ALK\\) now reads\n\\[\\frac{KL}{\\sin\\theta}=2R.\\]\nSubstituting the known values \\(KL=a\\) and \\(\\theta=180^\\circ-2\\alpha\\) (so \\(\\sin\\theta=\\sin 2\\alpha\\)) yields\n\\[R=\\frac{a}{2\\sin 2\\alpha}.\\]",
+      "answer": "\\dfrac{a}{2\\sin 2\\alpha}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both expressions denote the same quantity: a divided by twice the sine of 2 alpha. The only differences are LaTeX command choice (\\frac vs \\dfrac) and spacing, which do not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "The sequence of powers of 2 from 1=2^0 to 1024=2^10 is an increasing geometric progression with 11 terms in A, so M>=11.\n\nConversely, suppose an increasing geometric progression meets A in m points. These points may be written x_i=a*r^{k_i} for some a>0, r>1 and integers k_1<...<k_m. Let g be the gcd of all differences k_i-k_1 (i>=2). Set t_i=(k_i-k_1)/g and s=r^g>1. Then the t_i are integers with gcd(t_2,...,t_m)=1 and x_i=beta*s^{t_i} for beta=a*r^{k_1}.\n\nEach power s^{t_i-t_j} equals the rational number x_i/x_j. The differences t_i-t_j have gcd 1, so 1 is an integer linear combination of them. Hence s itself (a corresponding product of rational powers) is rational.\n\nWrite s=p/q in lowest terms with coprime positive integers p>q, so p>=2. Let D=t_m-t_1>=m-1. The relation x_m=x_1*(p/q)^D implies that p^D divides x_m, and therefore x_m>=p^D>=2^D>=2^{m-1}.\n\nSince x_m<=2008<2^{11}, it follows that m-1<=10, so m<=11.\n\nThus M=11.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 11, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "The number in question is congruent to $n^3+9n^2+27n$ modulo $1000$. Direct evaluation of this cubic modulo $10$ shows that it is congruent to $3$ if and only if $n\\equiv7\\pmod{10}$. Substituting $n=10k+7$ and expanding yields\n\\[n^3+9n^2+27n=1000(k^3+3k^2+3k)+973.\\]\nHence the original number is always congruent to $973$ modulo $1000$ whenever it ends in the digit $3$. Its hundreds digit is therefore $9$ and its tens digit is $7$.",
+      "answer": "9, 7",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the single integer 97, whereas the student's answer denotes the two separate values 9 and 7 (or possibly the decimal 9.7). These are not the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "Any empty axis-aligned rectangle of a rows by b columns satisfies a+b\\le10: the a colored cells in those rows must lie among the remaining 10-b columns. Hence the area ab is at most 25 (the maximum of ab subject to a+b\\le10, attained at a=b=5). The bound is realized by the coloring with colored cells (i,i+5) for i=1..5 and (i,i-5) for i=6..10, whose upper-left 5\\times5 block is empty. No coloring admits an empty rectangle of area larger than 25, so the largest attainable value of the maximal empty-rectangle area is exactly 25.",
+      "answer": "25",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 25 and denote the same mathematical result."
+      }
+    }
+  ]
+}

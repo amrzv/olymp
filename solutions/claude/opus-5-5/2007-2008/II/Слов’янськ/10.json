@@ -1,0 +1,35 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#1",
+      "solution": "Two cases arise, depending on whether the leading coefficient vanishes.\n\n1) Linear case, k = 1. The equation becomes 5x + 8 = 0. It has the single root x = -8/5, so k = 1 works.\n\n2) Quadratic case, k \\neq 1. A quadratic equation has exactly one root exactly when its discriminant is zero:\nD = (k+4)^2 - 4(k-1)(k+7) = k^2 + 8k + 16 - 4k^2 - 24k + 28 = -3k^2 - 16k + 44.\nSetting D = 0 gives 3k^2 + 16k - 44 = 0. Its discriminant is 256 + 528 = 784 = 28^2, so k = \\frac{-16 \\pm 28}{6}, i.e. k = 2 or k = -\\frac{22}{3}. Both differ from 1, so both are admissible.\n\nCheck:\n- For k = 2 the equation is x^2 + 6x + 9 = (x+3)^2 = 0, with the single root x = -3.\n- For k = -22/3 the equation is -\\frac{25}{3}x^2 - \\frac{10}{3}x - \\frac{1}{3} = 0. Multiplying by -3 gives (5x+1)^2 = 0, with the single root x = -1/5.\n\nAnswer: k = -\\frac{22}{3}, k = 1, k = 2.",
+      "answer": "k\\in\\left\\{-\\frac{22}{3},\\ 1,\\ 2\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference most likely lists the values k = 1, 2, -22/3, reading \"2m\" as a typo for \"2\". The student's set {-22/3, 1, 2} contains the same three values. This judgment is uncertain: if \"2m\" is a genuine parametric expression rather than a typo, the answers would not match."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#2",
+      "solution": "Domain: $x^2-x\\ge 0$, i.e. $x(x-1)\\ge 0$, which gives $x\\le 0$ or $x\\ge 1$.\n\nCase 1: $\\sqrt{x^2-x}=0$, i.e. $x=0$ or $x=1$. The left-hand side equals $0$, so the inequality holds. Both values are solutions.\n\nCase 2: $\\sqrt{x^2-x}>0$, i.e. $x<0$ or $x>1$. The square root is positive, so we need $x^2-x-2=(x-2)(x+1)\\ge 0$. This gives $x\\le -1$ or $x\\ge 2$. Intersecting with $x<0$ or $x>1$ leaves $x\\le -1$ or $x\\ge 2$.\n\nCheck: at $x=-\\tfrac12$ and $x=\\tfrac32$ we have $x^2-x=\\tfrac34>0$ and $x^2-x-2=-\\tfrac54<0$, so the product is negative. Thus the gaps $(-1,0)$ and $(1,2)$ are correctly excluded.\n\nCombining both cases: $x\\in(-\\infty,-1]\\cup\\{0,1\\}\\cup[2,+\\infty)$.",
+      "answer": "x \\in (-\\infty,-1] \\cup \\{0;\\,1\\} \\cup [2;+\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is (-∞,1]∪[2,∞). The student's set leaves out the intervals (-1,0) and (0,1), which the reference includes, so the two sets are different."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/10.md#3",
+      "solution": "We take the unknowns to be real numbers. The problem does not say this explicitly, but it is the standard reading of this olympiad problem. Over the complex numbers the system has infinitely many solutions, because squares of complex numbers need not be nonnegative.\n\nConsider the sum of squared deviations from 1 and use both equations:\n$$(x-1)^2+(y-1)^2+(z-1)^2=(x^2+y^2+z^2)-2(x+y+z)+3=3-2\\cdot 3+3=0.$$\n\nEach term on the left is a square of a real number, so each is nonnegative. Their sum is zero only if every term is zero. Hence $x-1=y-1=z-1=0$, that is, $x=y=z=1$.\n\nCheck: $1+1+1=3$ and $1^2+1^2+1^2=3$, so both equations hold.\n\nTherefore the system has exactly one real solution, $x=y=z=1$.",
+      "answer": "$(x,y,z)=(1,1,1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same solution: x=1, y=1, z=1."
+      }
+    }
+  ]
+}

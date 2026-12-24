@@ -1,0 +1,25 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Place \\(A\\) at the origin and side \\(AB\\) along the positive \\(x\\)-axis, so that \\(A=(0,0)\\) and \\(B=(2b,0)\\) with \\(b>0\\). Let \\(C=(p,q)\\) with \\(q>0\\) and write \\(r=AC=\\sqrt{p^2+q^2}\\). Then \\(\\angle BAC=\\alpha\\) satisfies \\(p=r\\cos\\alpha\\) and \\(q=r\\sin\\alpha\\).\n\nThe perpendicular bisector of \\(AB\\) is the line \\(x=b\\). The internal bisector of \\(\\angle BAC\\) is the ray at angle \\(\\alpha/2\\), whose equation is\n\\[y=x\\tan(\\alpha/2).\\]\nThese two lines meet at the point\n\\[P=\\bigl(b,\\,b\\tan(\\alpha/2)\\bigr).\\]\nThe altitude from \\(B\\) to line \\(AC\\) has slope \\(-p/q\\) and therefore equation\n\\[y=(-p/q)(x-2b).\\]\nImposing that \\(P\\) lies on this altitude yields the trigonometric condition\n\\[\\sin^2\\alpha=\\cos\\alpha(1+\\cos\\alpha),\\]\nwhich rearranges to the quadratic equation\n\\[2c^2+c-1=0,\\qquad c=\\cos\\alpha.\\]\nThe roots are \\(c=1/2\\) and \\(c=-1\\). The value \\(c=-1\\) is degenerate, so necessarily \\(\\cos\\alpha=1/2\\), i.e., \\(\\alpha=60^\\circ\\).\n\nConversely, when \\(\\alpha=60^\\circ\\) the same algebraic identity shows that the three lines are concurrent for every admissible position of \\(C\\). Thus the given concurrency holds if and only if \\(\\angle A=60^\\circ\\).",
+      "answer": "60^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same angle measure of 60 degrees. The reference merely labels it as angle A; the student gives the measure alone. This is an equivalent form of the same mathematical result, analogous to treating a labeled assignment as equal to the corresponding value."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "At 9:00 the hour hand is at \\(270^\\circ\\) from the 12 o'clock mark. Let \\(t\\) be the number of minutes after 9:00. In that time the minute hand moves \\(6t\\) degrees while the hour hand moves an additional \\(0.5t\\) degrees, so its position is \\(270+0.5t\\). Setting the positions equal gives the equation\n\\[6t=270+0.5t.\\]\nHence \\(5.5t=270\\), so\n\\[t=\\frac{270}{11/2}=\\frac{540}{11}.\\]\nThus the hands coincide \\(\\dfrac{540}{11}\\) minutes after 9:00.",
+      "answer": "\\dfrac{540}{11}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "540/11 = 49 + 1/11, which is the same quantity as the mixed number 49 1/11 minutes in the reference."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "Consider the cases determined by the point where the expression inside the absolute value changes sign.\n\nCase $x\\ge 1$: the equation simplifies to $x^2+3x-10=0$. The roots are $x=2$ and $x=-5$. Only $x=2$ satisfies $x\\ge 1$.\n\nCase $x<1$: the equation simplifies to $x^2-3x-4=0$. The roots are $x=4$ and $x=-1$. Only $x=-1$ satisfies $x<1$.\n\nThus the roots are $2$ and $-1$, and their sum is $1$. Direct substitution confirms both values satisfy the original equation.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 1, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "The expression is defined for all real \\(x\\neq 0\\). For such \\(x\\), the left-hand side simplifies as \\(\\frac{x^2+3x}{x}=x+3\\). Also, \\(\\sqrt{18}=3\\sqrt{2}\\), so the right-hand side is \\(\\sqrt{18}+\\sqrt{2}x=\\sqrt{2}(x+3)\\). The inequality therefore reduces to \\(x+3<\\sqrt{2}(x+3)\\) with \\(x\\neq 0\\). Setting \\(y=x+3\\) (so that the condition \\(x\\neq 0\\) becomes \\(y\\neq 3\\)) yields the equivalent inequality \\(y<\\sqrt{2}y\\). This holds if and only if \\(y>0\\). Excluding the point \\(y=3\\) where the original expression is undefined, one obtains precisely \\(x>-3\\) and \\(x\\neq 0\\), i.e., \\(x\\in(-3,0)\\cup(0,\\infty)\\).",
+      "answer": "(-3,0)\\cup(0,\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same set of real numbers: the open interval from -3 to 0 union the positive reals (equivalently, all reals greater than -3 except 0). The presence or absence of the membership symbol and the notation +\\infty versus \\infty do not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Let \\(AB=c\\), \\(AC=b=2c\\) and let \\(E\\) be the point where the angle bisector of \\(\\angle BAC\\) meets \\(BC\\). By the angle bisector theorem, \\(BE/EC=AB/AC=1/2\\). Set \\(EC=x\\), so \\(BE=x/2\\) and \\(BC=3x/2\\). The angle bisector length formula then yields\n\\[x^2=bc\\Bigl(1-\\Bigl(\\frac{BC}{b+c}\\Bigr)^2\\Bigr)=2c^2\\Bigl(1-\\Bigl(\\frac{x}{2c}\\Bigr)^2\\Bigr).\\]\nSolving gives \\(x=(2/\\sqrt{3})c\\), whence \\(BC=\\sqrt{3}\\,c\\). The side lengths are therefore in the ratio \\(AB:BC:AC=1:\\sqrt{3}:2\\). By the law of cosines,\n\\[\\cos\\angle BAC=\\frac12,\\qquad\\cos\\angle ABC=0,\\]\nso \\(\\angle BAC=60^\\circ\\), \\(\\angle ABC=90^\\circ\\) and \\(\\angle ACB=30^\\circ\\). (Direct verification confirms that these angles produce a bisector equal to the adjacent segment \\(EC\\).)",
+      "answer": "\\angle A=60^\\circ,\\ \\angle B=90^\\circ,\\ \\angle C=30^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assign the same degree measures to angles A, B, and C: 60°, 90°, and 30° respectively. Differences are only in LaTeX spacing and punctuation, not in mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Нехай у вершинах трикутника записані числа a, b, c. Їхня сума S = a + b + c спочатку дорівнює 6. Після одночасної заміни кожного числа сумою двох сусідніх нові числа дорівнюють b + c, a + c та a + b, а їхня сума дорівнює 2S. Отже, кожне виконання операції подвоює суму. Після n операцій сума дорівнює 6 · 2^n. Рівність 6 · 2^n = 3000000 рівносильна 2^n = 500000. Але 500000 = 2^5 · 5^6 не є степенем двійки, тому такого цілого n ≥ 0 не існує. Таким чином, сума ніколи не може дорівнювати 3000000.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the Ukrainian word for \"No\"; the only difference is capitalization, which does not affect meaning."
+      }
+    }
+  ]
+}

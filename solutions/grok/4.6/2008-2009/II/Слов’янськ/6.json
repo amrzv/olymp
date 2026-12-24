@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#1",
+      "solution": "Нехай перше число дорівнює $A$, друге — $B$.\n\nЗа умовою $5\\%$ від $A$ дорівнює $15$, тобто\n$$0{,}05A=15\\implies A=\\frac{15}{0{,}05}=300.$$\n\n$8\\%$ від $B$ дорівнює $16$, тобто\n$$0{,}08B=16\\implies B=\\frac{16}{0{,}08}=200.$$\n\nОтже, $A>B$ і $A-B=100$.",
+      "answer": "перше число більше на 100",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives the two values 300 and 200 and concludes the first is larger. The student only states that the first is larger by 100 and does not report those values. The mathematical content is therefore not the same."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#2",
+      "solution": "Пасажирський поїзд вирушає на 2 години раніше і за цей час проходить \\(54\\cdot 2=108\\) км. Відносна швидкість швидкого поїзда становить \\(72-54=18\\) км/год, тому час наздоганяння дорівнює \\(108/18=6\\) год. Відстань від станції \\(A\\) до місця зустрічі (де пасажирський поїзд пропускає швидкий) дорівнює \\(72\\cdot 6=432\\) км (еквівалентно \\(108+54\\cdot 6=432\\) км).",
+      "answer": "432 км",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same mathematical result of 432 km (the meeting/passing distance from station A). The student form is a concise equivalent of the reference statement; language and extra wording do not change the value."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#4",
+      "solution": "To form the largest possible number of identical gifts using all of the given items, the number of gifts must be a common divisor of 320, 240 and 200. The largest such number is therefore \\(\\gcd(320,240,200)\\).\n\nPrime factorizations:\n\\(320=2^6\\cdot5\\),\n\\(240=2^4\\cdot3\\cdot5\\),\n\\(200=2^3\\cdot5^2\\).\nHence \\(\\gcd=2^3\\cdot5=40\\).\n\nEach gift then contains\n\\(320/40=8\\) nuts,\n\\(240/40=6\\) candies,\n\\(200/40=5\\) gingerbread cookies.",
+      "answer": "40; 6 цукерок, 8 горіхів, 5 пряників",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give 40 identical gifts with 8 nuts, 6 candies, and 5 gingerbreads each; only wording, language, and item order differ."
+      }
+    }
+  ]
+}

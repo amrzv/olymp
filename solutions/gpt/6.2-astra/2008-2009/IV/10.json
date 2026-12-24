@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/10.md#1",
+      "solution": "Squaring does not change an integer’s prime divisors, so Alyosha counts exactly the primes dividing at least one integer from \\(200\\) to \\(900\\). For Varya, \\(n^2-1=(n-1)(n+1)\\), and the two factors range over \\(199,\\ldots,899\\) and \\(201,\\ldots,901\\), respectively. Together these ranges cover Alyosha’s entire interval, with only two extra integers: \\(199\\) and \\(901=17\\cdot53\\). Neither contributes a new prime divisor, since \\(2\\cdot199=398\\), \\(12\\cdot17=204\\), and \\(4\\cdot53=212\\) all lie in Alyosha’s interval.",
+      "answer": "Alyosha and Varya have the same number of distinct prime divisors.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says the resulting numbers are equal. The student specifies those numbers as Alyosha’s and Varya’s counts of distinct prime divisors and states the same equality."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#2",
+      "solution": "Number the columns and rows starting at \\((1,1)\\) in the lower left. From \\((t,t)\\), use the four knight moves\n\\[(t,t)\\to(t+1,t+2)\\to(t+3,t+1)\\to(t+2,t+3)\\to(t+4,t+4).\\]\nThe four landings use each index from \\(t+1\\) through \\(t+4\\) exactly once as a column and exactly once as a row. Repeat this block for \\(t=1,5,\\ldots,2005\\). Each block starts where the preceding one ends and uses only fresh rows and columns for its landings, so the knight never lands on red. Since \\(2009=1+4\\cdot502\\), the 502 blocks paint every row after the initially red first row, covering the entire board.",
+      "answer": "Yes.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“Можна” means “it is possible,” so “Yes” expresses the same affirmative answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#4",
+      "solution": "A constant function \\(f\\equiv c\\) would require \\(c=(c+\\tfrac12)^2\\), or \\(c^2=-\\tfrac14\\), so \\(f\\) is nonconstant. Setting \\(y=-1\\) makes the left-hand side independent of \\(x\\), forcing \\(f(-1)=-\\tfrac12\\). The equation then gives \\(f(-\\tfrac12)=0\\). Moreover, if \\(f(a)=-\\tfrac12\\) for some \\(a\\ne-1\\), then \\(f((1+a)x-\\tfrac12)=0\\) for every \\(x\\). Since the argument ranges over \\(\\mathbb R\\), this contradicts nonconstancy. Thus \\(-1\\) is the unique preimage of \\(-\\tfrac12\\).\n\nTaking \\(y=-\\tfrac12\\) gives \\(f(x/2)=\\tfrac12(f(x)+\\tfrac12)\\). This vanishes exactly when \\(x=-1\\), so \\(-\\tfrac12\\) is the unique zero of \\(f\\). Now setting \\(x=-1\\) gives \\(f(f(y)-y-1)=0\\), forcing \\(f(y)-y-1=-\\tfrac12\\). Hence \\(f(y)=y+\\tfrac12\\). Conversely, for this function both sides equal \\((x+1)(y+1)\\).",
+      "answer": "\\(f(x)=x+\\frac12\\quad(x\\in\\mathbb R)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both functions add 1/2 to the input. The student merely renames the input from y to x and makes the implicit real domain explicit."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#5",
+      "solution": "Subtracting consecutive expressions in the given equality yields\n\\[a-b=\\frac{b-c}{bc},\\qquad b-c=\\frac{c-a}{ca},\\qquad c-a=\\frac{a-b}{ab}.\\]\nMultiplying these identities and cancelling the nonzero product \\((a-b)(b-c)(c-a)\\) gives \\((abc)^2=1\\). Both signs occur: \\((2,-1,\\tfrac12)\\) has common value \\(1\\) and product \\(-1\\), while its negation has common value \\(-1\\) and product \\(1\\).\n\nIf \\(a,b,c>0\\), the same identities force \\(a-b\\), \\(b-c\\), and \\(c-a\\) to have the same sign. This is impossible because they are nonzero and sum to zero.",
+      "answer": "1. \\(\\{-1,1\\}\\); 2. No solutions.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "In part 1, ±1 denotes exactly the set {-1, 1}. In part 2, “таких чисел не існує” means “no such numbers exist,” which is equivalent to “No solutions.”"
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#6",
+      "solution": "Factoring gives \\((m-3)(m+3)=p(2p+1)\\). Since \\(p\\) is prime, it divides either \\(m-3\\) or \\(m+3\\). If \\(p\\ge 7\\), then \\(m^2-(p+3)^2=p(p-5)>0\\) and \\((2p-3)^2-m^2=p(2p-13)>0\\). Thus \\(p<m-3<m+3<2p\\), so neither factor is divisible by \\(p\\), a contradiction. For the remaining primes \\(p=2,3,5\\), the values of \\(2p^2+p+9\\) are respectively \\(19,30,64\\). Only \\(64=8^2\\) is a square.",
+      "answer": "\\((p,m)=(5,8)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ordered pair (p,m)=(5,8) means p=5 and m=8, exactly as in the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#8",
+      "solution": "Since \\(DC\\) is a diameter of \\(k_2\\), Thales’ theorem gives \\(DO\\perp AC\\) and \\(CF\\perp AD\\). Thus \\(\\angle AFC=90^\\circ\\), so \\(F\\) also lies on \\(k_1\\).\n\nUsing directed angles modulo \\(180^\\circ\\), we have \\(\\angle ODC=\\angle EAC\\): indeed, \\(DO\\perp AC\\), while \\(DC\\parallel AE\\) makes a \\(45^\\circ\\) angle with \\(AC\\). The inscribed-angle theorem on \\(k_2\\) and \\(k_1\\) now gives\n\\[\\angle OFC=\\angle ODC=\\angle EAC=\\angle EFC,\\]\nso \\(E,O,F\\) are collinear.\n\nThe power of \\(O\\) with respect to \\(k_1\\) yields \\(OA\\cdot OC=OE\\cdot OF\\). Using the angle between \\(AC\\) and \\(EF\\) in both triangle area formulas, we obtain\n\\[\\frac{[AOE]}{[COF]}=\\frac{OA\\cdot OE}{OC\\cdot OF}=\\frac{OA^2}{OF^2}=\\frac{a^2}{b^2}.\\]",
+      "answer": "\\frac{a^2}{b^2}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "For b ≠ 0, the quotient rule for powers gives (a/b)^2 = a^2/b^2. Both expressions are undefined when b = 0."
+      }
+    }
+  ]
+}

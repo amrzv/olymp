@@ -1,0 +1,35 @@
+{
+  "model": "gemini-4-carbon",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "First, determine the domain of the inequality: since $x$ appears in the denominator, the expression is defined if and only if $x \\neq 0$. Factoring the quadratic trinomial gives $x^2 - x - 12 = (x + 3)(x - 4)$, so for $x \\neq 0$ the inequality can be rewritten as $\\left|\\frac{x-5}{x}\\right|(x+3)(x-4) \\le 0$. Because $\\left|\\frac{x-5}{x}\\right| \\ge 0$ for all $x \\neq 0$, the product is non-positive on the domain if and only if either $\\left|\\frac{x-5}{x}\\right| = 0$ or $(x+3)(x-4) \\le 0$. From $\\left|\\frac{x-5}{x}\\right| = 0$ we obtain $x = 5$ (which satisfies $x \\neq 0$). From $(x+3)(x-4) \\le 0$ we obtain $x \\in [-3, 4]$; excluding $x = 0$ gives $x \\in [-3, 0) \\cup (0, 4]$. Combining all valid solutions yields $[-3, 0) \\cup (0, 4] \\cup \\{5\\}$.",
+      "answer": "[-3, 0) \\cup (0, 4] \\cup \\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the exact same set of numbers: the union of the half-open intervals [-3, 0) and (0, 4] along with the singleton {5}. Omitting 'x \\in' and using commas instead of semicolons as interval separators are purely notational differences."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "We seek all real solutions $(x, y) \\in \\mathbb{R}^2$ to the equation $x^4 + 1 = 2x^2\\sin y$. Rearranging terms gives $x^4 - 2x^2\\sin y + 1 = 0$. Using the trigonometric identity $1 = \\sin^2 y + \\cos^2 y$, we rewrite the equation as $x^4 - 2x^2\\sin y + \\sin^2 y + \\cos^2 y = 0$, which simplifies by completing the square to $(x^2 - \\sin y)^2 + \\cos^2 y = 0$. Since $(x^2 - \\sin y)^2 \\ge 0$ and $\\cos^2 y \\ge 0$ for all real $x$ and $y$, their sum equals $0$ if and only if both $x^2 - \\sin y = 0$ and $\\cos y = 0$ hold simultaneously. From $\\cos y = 0$, we obtain $\\sin y = \\pm 1$. Since $x$ is real, $\\sin y = x^2 \\ge 0$, which excludes $\\sin y = -1$ and leaves $\\sin y = 1$ (for which $\\cos y = 0$ holds automatically). Thus $x^2 = 1$, yielding $x = \\pm 1$, and $\\sin y = 1$, yielding $y = \\frac{\\pi}{2} + 2\\pi k$ for $k \\in \\mathbb{Z}$. Direct substitution confirms that $(\\pm 1)^4 + 1 = 2 = 2(\\pm 1)^2 \\sin\\left(\\frac{\\pi}{2} + 2\\pi k\\right)$ for every $k \\in \\mathbb{Z}$, so these pairs constitute all solutions.",
+      "answer": "$(x, y) = \\left(\\pm 1, \\frac{\\pi}{2} + 2\\pi k\\right), \\; k \\in \\mathbb{Z}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the exact same set of solutions for (x, y). The reference answer lists the two branches x = -1 and x = 1 separately as (x_1, y_1) and (x_2, y_2), each with y = \\frac{\\pi}{2} + 2\\pi k for k \\in \\mathbb{Z}, while the student compactly combines them using \\pm 1 in ordered-pair notation."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "Зробимо заміну $t = 2x + 1$, звідки $x = \\frac{t - 1}{2}$. Оскільки $x$ набуває всіх дійсних значень, змінна $t$ також пробігає всю множину дійсних чисел $\\mathbb{R}$. Підставивши вираз для $x$ у задану рівність, отримаємо: $f(t) = 4\\left(\\frac{t - 1}{2}\\right)^2 + 14\\left(\\frac{t - 1}{2}\\right) = (t - 1)^2 + 7(t - 1) = t^2 + 5t - 6$. Отже, для всіх $x \\in \\mathbb{R}$ виконується $f(x) = x^2 + 5x - 6$. Тоді рівняння $f(x) = 0$ набуває вигляду $x^2 + 5x - 6 = 0$. Його дискримінант $D = 5^2 - 4 \\cdot 1 \\cdot (-6) = 49 > 0$, тому воно має два різні дійсні корені ($x_1 = 1$ та $x_2 = -6$). За теоремою Вієта (або безпосереднім додаванням) сума всіх дійсних коренів дорівнює $-5$.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the exact same numerical value, -5, differing only in LaTeX formatting."
+      }
+    }
+  ]
+}

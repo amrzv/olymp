@@ -1,0 +1,35 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#1",
+      "solution": "\\{(-3, 3), [5\\}$",
+      "answer": "[{-3, 3}, {5}]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer provides a set of values for x, which are -3, 0, 4, and 5. However, the interval notation in the reference answer excludes 0 and includes all numbers between 3 and 0 (but not including 0), as well as all numbers between 4 and 5 (including 4 but excluding 5). The student's answer incorrectly includes 0 and misses the range between 0 and 3, as well as the number 4. Additionally, the student used set notation with braces which group individual values, leading to a different solution set."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#2",
+      "solution": "(−√2 ± √6)/2 * δ ∓ e^(i(π/2 + πk)/2), k ∈ ЗН",
+      "answer": "(−√2 ± √6)δ/2 − ((1 + √3)/2)c i ∪ ((1 − √3) c / 2) c i′",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer involves complex numbers and introduces parameters 'a' and 'c', which are not present in the reference answers. Additionally, the forms of the solutions (involving square roots and imaginary units) do not align with the simple real-numbered solutions provided by the reference answers. The presence of these extra elements indicates a different type of problem or solution set."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/11.md#3",
+      "solution": "-6",
+      "answer": "-6",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is -6, while the reference answer is -5. These values are not mathematically equivalent."
+      }
+    }
+  ]
+}

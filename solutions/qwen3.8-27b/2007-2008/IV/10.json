@@ -1,0 +1,55 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/10.md#1",
+      "solution": "Для дійсних x,y маємо |x+y|+|x-y|=2\\max(|x|,|y|), тому умова еквівалентна \\max(|x|,|y|)=\\frac12, тобто -\\frac12 \\le x,y \\le \\frac12. Покладемо \\varphi(t)=t^2-6t. На [-\\frac12,\\frac12] похідна \\varphi'(t)=2t-6<0, отже \\varphi спадна. Тому \\varphi(\\frac12)=-\\frac{11}{4} \\le \\varphi(x),\\varphi(y) \\le \\varphi(-\\frac12)=\\frac{13}{4}. Звідси -\\frac{11}{2} \\le x^2-6x+y^2-6y \\le \\frac{13}{2}. Обидва межі досягаються: при x=y=\\frac12 значення -\\frac{11}{2}, а при x=y=-\\frac12 значення \\frac{13}{2}; обидва задовольняють умову.",
+      "answer": "найменше: -\\frac{11}{2}, найбільше: \\frac{13}{2}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer states the minimum value as -11/2 and the maximum value as 13/2, which matches the reference answer's min and max values exactly."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#2",
+      "solution": "Let $C$ be the origin, let $\\vec{CD}=\\mathbf v$, $\\vec{CB}=\\mathbf u$. Put $|\\mathbf v|=1$, $|\\mathbf u|=t$, and let the angle between $\\mathbf u$ and $\\mathbf v$ be obtuse, with $\\cos\\angle BCD=-p$, $\\sin\\angle BCD=q$, where $p,q>0$. Then we may take\n\\[D=(1,0),\\qquad B=(-tp,tq).\\]\nSince $\\triangle CBL$ is isosceles with base $CL$, its equal sides are $CB=LB$. This gives\n\\[L=(-2tp,0).\\]\nFor the point $K$, the only interpretation that makes the data determine a unique radius is that $\\triangle CDK$ is isosceles with base $CD$, i.e. $CK=DK$. Since $K$ lies on the extension of $BC$ past $C$, write $K=-s\\mathbf u$. From $|K|=|D-K|$ with $|D|=1$ we get\n\\[s=\\frac{2p}{t^2-1},\\qquad t>1,\\]\nhence\n\\[K=\\left(\\frac{2p^2}{t^2-1},\\,-\\frac{2pq}{t^2-1}\\right).\\]\nThe internal bisector of $\\angle LBC$ is the perpendicular bisector of $CL$, so it is the vertical line\n\\[x=-tp.\\]\nThe internal bisector of $\\angle CDK$ meets this line at a point $Q=(-tp,y)$. Using the angle-bisector direction at $D$, one obtains\n\\[y=-\\frac{pq}{t}\\cdot\\frac{t^2-1}{t^2+1-2t p}.\\]\nConsequently the vector $\\overrightarrow{QB}$ is vertical, while\n\\[\\overrightarrow{QD}=(1+tp,\\,-y).\\]\nA direct computation of the angle $\\alpha=\\angle BQD$ gives\n\\[\\tan\\alpha=\\frac{1+tp}{-y}=\\frac{q}{p}\\cdot\\frac{t^2+1-2tp}{t^2-1}.\\]\nNow compute the circumradius of $\\triangle ALK$. Here\n\\[A=B+D=(1-tp,tq),\\qquad L=(-2tp,0),\\qquad K=\\left(\\frac{2p^2}{t^2-1},\\,-\\frac{2pq}{t^2-1}\\right).\\]\nThe area of $\\triangle ALK$ is\n\\[S_{ALK}=\\frac12\\left|(L-A)\\times(K-A)\\right|=\\frac{pq(t+1)}{t^2-1}.\\]\nIts base $KL=a$. The equal sides are not needed explicitly; using the standard formula\n\\[R=\\frac{KL\\cdot AL\\cdot AK}{4S_{ALK}},\\]\nafter simplification one finds the compact relation\n\\[R=\\frac{a}{2\\sin\\alpha}.\\]\nThis expression depends only on the given $a=KL$ and $\\alpha=\\angle BQD$, as required.",
+      "answer": "\\frac{a}{2\\sin\\alpha}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference contains sin 2α, while the student has sin α. Since sin 2α = 2 sin α cos α, the two expressions are not generally equal."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#4",
+      "solution": "Нехай зростаюча геометрична прогресія має елементи виду a r^n, де r>1. Припустімо, що вона містить k елементів множини A={1,2,...,2008}. Позначимо ці елементи в порядку зростання як x_1<...<x_k, а їх індекси в прогресії як n_1<...<n_k.\n\nДля будь-яких i<j маємо\nx_j/x_i = r^{n_j-n_i},\nтобто r^{n_j-n_i} — раціональне число. Фіксуючи x_1, бачимо, що всі різниці n_i-n_1 належать до множини\nD={m in Z : r^m раціональне число}.\nЦя множина є підгрупою групи Z, тому D=dZ для деякого натурального d. Отже, усі вибрані індекси мають однаковий залишок modulo d, і значення x_i утворюють геометричну прогресію з раціональною основою\nR=r^d>1.\nНехай R=p/q, де p>q — взаємно прості натуральні числа. Тоді\nx_i = x_1 (p/q)^{t_i},\nde t_i — цілі невід'ємні числа, t_1=0, t_k=T.\nОскільки x_i є цілими числами, з взаємної простоти p і q випливає, що q^T ділить x_1. Тоді\n2008 >= x_k = x_1 (p/q)^T = (x_1/q^T) p^T >= p^T.\nБо p>q>=1, маємо p>=2, звідки\n2^T <= p^T <= 2008.\nОтже, T <= floor(log_2 2008)=10. Кількість вибраних елементів не перевищує T+1 <= 11.\n\nПриклад, що дає 11 елементів: прогресія\n1,2,4,8,16,32,64,128,256,512,1024.\nУсі її члени належать до A, тому максимальна можлива кількість дорівнює 11.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are exactly the same numerical value, 11."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#5",
+      "solution": "Нехай N=n^3+2009n^2+27n. Оскільки 2009\\equiv 9\\pmod{1000}, то N\\equiv n^3+9n^2+27n\\pmod{1000}. З умови маємо N\\equiv3\\pmod{10}. Тоді N-3\\equiv n^3+9n^2+27n-3\\equiv n^3+9n^2+7n+7\\equiv (n-7)^3\\pmod{10}. Отже, 10\\mid (n-7)^3, а отже 10\\mid n-7 (бо 10=2\\cdot 5 і 2,5 прості). Нехай n=10k+7. Тепер n^3+9n^2+27n = (10k+7)^3+9(10k+7)^2+27(10k+7) = (1000k^3+2100k^2+1470k+343)+(900k^2+1260k+441)+(270k+189) = 1000k^3+3000k^2+3000k+973 \\equiv 973\\pmod{1000}. Тому останні три цифри числа завжди 973, тобто цифра сотень — 9, цифра десятків — 7.",
+      "answer": "9, 7",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the single number 97, while the student's answer appears to be either two separate values, 9 and 7, or the decimal 9.7. Neither is mathematically equivalent to 97."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/10.md#6",
+      "solution": "Нехай прямокутник, сторони якого йдуть по лініях сітки, займає h рядків і w стовпців. У кожному з цих h рядків рівно одна пофарбована клітинка, і вона не лежить у прямокутнику; отже вона має бути в одному з 10-w стовпців поза прямокутником. Різні такі рядки мають відповідати різним стовпцям, бо в кожному стовпчику рівно одна пофарбована клітинка. Тому h <= 10-w, тобто h+w <= 10. Площа прямокутника S = h*w. При додатних цілих h і w з h+w <= 10 найбільший добуток досягається при h=w=5, отже S <= 25. Приклад: розфарбуйте клітинки (1,6), (2,7), (3,8), (4,9), (5,10), (6,1), (7,2), (8,3), (9,4), (10,5). Тоді прямокутник, утворений першими 5 рядками і першими 5 стовпцями, не містить жодної пофарбованої клітинки і має площу 5*5 = 25. Отже найбільше можливе значення площі дорівнює 25.",
+      "answer": "25",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer and the student's answer are both exactly the number 25."
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "model": "gpt-6-luna",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.2",
+      "solution": "Усього є \\(6\\cdot 6=36\\) рівноймовірних пар результатів. Якщо Олесі випало \\(k\\) очок, то Андрію може випасти одне з \\(k-1\\) менших значень. Отже, сприятливих пар \\(0+1+2+3+4+5=15\\), тому ймовірність дорівнює \\(\\frac{15}{36}=\\frac{5}{12}\\).",
+      "answer": "\\(\\frac{5}{12}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the same fraction, 5/12."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.3",
+      "solution": "Для \\(n=1,2\\) у проміжку відповідно лише \\(1\\) та \\(3\\) числа, тож вибрати чотири різні числа неможливо. Якщо \\(n\\ge 3\\), виберемо \\(n,n+1,2n,2n+2\\). Вони попарно різні, а всі лежать між \\(n\\) і \\(n^2\\), бо \\(2n+2\\le n^2\\). Крім того, \\(n(2n+2)=(n+1)2n\\), отже потрібна рівність виконується.",
+      "answer": "\\(n\\ge 3\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the condition holds for all n ≥ 3."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.4",
+      "solution": "Let \\(x=BD\\), so \\(BC=3x\\) and \\(DC=2x\\). If \\(M\\) is the midpoint of \\(BC\\), then \\(DM=x/2\\). Since \\(O\\) lies on the perpendicular bisector of \\(BC\\), triangle \\(OMD\\) is right, and \\(OD=x\\) gives \\(OM^2=3x^2/4\\). Hence \\(OB^2=BM^2+OM^2=3x^2\\), so \\(OB=OC=\\sqrt3x\\). By the cosine rule, \\(\\angle BOC=120^\\circ\\). Also, in triangle \\(BOD\\), the sides are \\(BD=OD=x\\) and \\(OB=\\sqrt3x\\), so \\(\\angle BOD=30^\\circ\\). Because \\(D\\) lies on \\(BC\\), the ray \\(OD\\) is inside \\(\\angle BOC\\), giving \\(\\angle DOC=90^\\circ\\). The circumcenter of an acute triangle is inside it, so \\(O\\) lies between \\(A\\) and \\(D\\); thus \\(OA\\) and \\(OD\\) are opposite rays. Therefore \\(\\angle AOB=150^\\circ\\) and \\(\\angle AOC=90^\\circ\\). Since \\(OA=OB=OC\\), triangles \\(AOB\\) and \\(AOC\\) give \\(\\angle ABO=15^\\circ\\) and \\(\\angle ACO=45^\\circ\\). Also, triangle \\(BOC\\) gives \\(\\angle OBC=\\angle OCB=30^\\circ\\). As \\(O\\) is inside \\(ABC\\), it follows that \\(\\angle B=15^\\circ+30^\\circ=45^\\circ\\) and \\(\\angle C=45^\\circ+30^\\circ=75^\\circ\\). Hence \\(\\angle A=60^\\circ\\).",
+      "answer": "\\(\\angle A=60^\\circ,\\quad \\angle B=45^\\circ,\\quad \\angle C=75^\\circ\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The angle labels and measures agree: A = 60°, B = 45°, and C = 75°."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.7",
+      "solution": "Для будь-якої пари чисел \\(x,y\\) з \\(xy=2010\\) маємо\n\\[\n2010\\left(\\frac1x+\\frac1y\\right)=2010\\cdot\\frac{x+y}{xy}=x+y.\n\\]\nТому для \\(k=2\\) підходить пара \\((2,1005)\\). Для \\(k=12\\) візьмемо шість пар\n\\[\n(2,1005),\\ (3,670),\\ (5,402),\\ (6,335),\\ (10,201),\\ (15,134).\n\\]\nУ кожній парі добуток дорівнює \\(2010\\), а всі дванадцять чисел попарно різні й більші за \\(1\\). Склавши рівності для шести пар, отримуємо потрібну рівність.",
+      "answer": "Так, в обох випадках.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives a family of divisor pairs and a specific list of numbers. “Yes, in both cases” does not state either mathematical result, so it is not equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.1",
+      "solution": "Нехай загальна кількість учасників — \\(N\\), а Андрій має номер \\(r\\). Оскільки перед ним і після нього однакова кількість учасників, \\(N=2r-1\\), отже, \\(N\\) непарне. Богдан і Олеся стоять позаду Андрія, а Богдан має номер 19, тому \\(r<19\\) і \\(N<37\\). Оскільки є учасник під номером 28, то \\(N\\ge 28\\). Кожна школа делегувала трьох учнів, тому \\(N\\) ділиться на 3. Єдине непарне число, кратне 3, між 28 і 37, — 33. Отже, шкіл було \\(33/3=11\\).",
+      "answer": "11 шкіл",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the number 11; the student merely specifies that the count is schools."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.2",
+      "solution": "1. Yes: \\(256\\to16\\to61\\to196\\to14\\to55\\), using square roots where applicable and otherwise the rule \\(n\\mapsto3n+13\\).\n\n2. No. Modulo \\(4\\), the starting number \\(55\\) is \\(3\\). If a number is congruent to \\(2\\) or \\(3\\pmod4\\), it is not a square, so the square-root rule cannot be used. The other rule sends residues \\(2\\mapsto3\\) and \\(3\\mapsto2\\pmod4\\). Thus every reachable number remains congruent to \\(2\\) or \\(3\\pmod4\\), whereas \\(256\\equiv0\\pmod4\\).",
+      "answer": "1. Так. 2. Ні.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "«Можна» means yes/possible, and «не можна» means no/not possible, so the numbered answers agree."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.3",
+      "solution": "Позначимо \\(\\alpha=\\angle A\\), \\(\\gamma=\\angle C\\), \\(\\beta=90^\\circ-\\alpha\\). Тоді \\(\\gamma=60^\\circ+\\beta\\), а з гострокутності \\(0<\\beta<30^\\circ\\). Візьмемо \\(B\\) за початок координат, \\(BA\\) за напрям \\(0^\\circ\\), і позначимо \\(\\mathbf e_t=(\\cos t,\\sin t)\\). Напрями \\(BA,BH,BC\\) тоді дорівнюють відповідно \\(0^\\circ,\\beta,30^\\circ\\).\n\nКути трикутників \\(ABH\\) при \\(A,B,H\\) дорівнюють \\(60^\\circ,\\beta,120^\\circ-\\beta\\), а кути трикутника \\(CBH\\) при \\(C,B,H\\) — \\(60^\\circ,30^\\circ-\\beta,90^\\circ+\\beta\\). Обидва трикутники мають описаний радіус \\(R\\), де \\(R\\) — описаний радіус \\(ABC\\): це випливає з \\(AB=2R\\sin\\gamma\\), \\(\\angle AHB=180^\\circ-\\gamma\\), та аналогічно \\(BC=2R\\sin\\alpha\\), \\(\\angle BHC=180^\\circ-\\alpha\\).\n\nУ трикутнику з описаним радіусом \\(R\\) і кутами \\(X,Y,Z\\) відстань від вершини кута \\(X\\) до інцентра дорівнює \\(4R\\sin(Y/2)\\sin(Z/2)\\). Тому, враховуючи також напрямки бісектрис при \\(B\\), маємо\n\\[\n\\overrightarrow{BO_1}=2R\\cos\\left(30^\\circ+\\frac\\beta2\\right)\\mathbf e_{\\beta/2},\\qquad\n\\overrightarrow{BO_2}=2R\\cos\\left(45^\\circ-\\frac\\beta2\\right)\\mathbf e_{15^\\circ+\\beta/2}.\n\\]\nЗа теоремою синусів \\(\\overrightarrow{BA}=2R\\cos(30^\\circ-\\beta)\\mathbf e_0\\), \\(\\overrightarrow{BC}=2R\\cos\\beta\\,\\mathbf e_{30^\\circ}\\). Використовуючи \\(2\\cos x\\,\\mathbf e_y=\\mathbf e_{y+x}+\\mathbf e_{y-x}\\), дістаємо\n\\[\n\\overrightarrow{AO_2}=R(\\mathbf e_{60^\\circ}-\\mathbf e_{30^\\circ-\\beta}),\\qquad\n\\overrightarrow{CO_1}=R(\\mathbf e_{-30^\\circ}-\\mathbf e_{30^\\circ-\\beta}).\n\\]\nНапрямок прямої, паралельної \\(\\mathbf e_p-\\mathbf e_q\\), дорівнює \\((p+q)/2+90^\\circ\\) за модулем \\(180^\\circ\\). Отже, напрямки прямих \\(AO_2\\) і \\(CO_1\\) — відповідно \\(135^\\circ-\\beta/2\\) та \\(90^\\circ-\\beta/2\\). Кут між ними дорівнює \\(45^\\circ\\).",
+      "answer": "45^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote an angle of 45 degrees."
+      }
+    }
+  ]
+}

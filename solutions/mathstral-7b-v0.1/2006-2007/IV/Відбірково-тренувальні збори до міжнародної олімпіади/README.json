@@ -1,0 +1,35 @@
+{
+  "model": "mathstral-7b-v0.1",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "The solution to the problem is that there are no such functions $f : \\\\mathbb{Q} \\\\implies \\\\mathbb{Q}$ that satisfy the given functional equation for all rational numbers $x$, $y$.",
+      "answer": "No solution",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer 'No solution' indicates that there is no value of x for which the function f(x) can be defined. However, the reference answer $f(x) = x + 1$ defines a function for all real numbers x. Therefore, these two answers are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "The problem asks for the angle <math>\boxed{\frac{\beta + \beta'}{2}}</math>",
+      "answer": "\boxed{\frac{\beta + \beta'}{2}}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the same mathematical result, as $2\backslash gamma$ can be interpreted as $\backslash frac{2\backslash gamma}{1}$, which simplifies to $\backslash frac{\backslash beta + \backslash beta'}{2}$ given that $\backslash beta = 2\backslash gamma$. Therefore, they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "The 'cubic' prime numbers are all primes of the form $3k + 1$.",
+      "answer": "All primes of the form $3k + 1$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer refers to all prime numbers except for $p=7$, while the student's answer is about primes of the form $3k + 1$. These are two different sets. The reference answer doesn't explicitly mention the condition related to modulo 3."
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "model": "google/gemma-4-12b-qat",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#2",
+      "solution": "To solve the problem, we start with the given equation involving integers $a, b, c, d$: \n$$\frac{a-b}{c-d} = \frac{a+b}{c+d}$$\n\nFor the expressions to be well-defined, the denominators must be non-zero: $c-d \neq 0$ and $c+d \neq 0$, which implies $c \neq d$ and $c \neq -d$. Cross-multiplying the equation gives:\n$$(a-b)(c+d) = (a+b)(c-d)$$\nExpanding both sides of the equation:\n$$ac + ad - bc - bd = ac - ad + bc - bd$$\nSubtracting $ac$ and $-bd$ from both sides simplifies the equation to:\n$$ad - bc = -ad + bc$$\nAdding $ad$ and $bc$ to both sides yields:\n$$2ad = 2bc$$\nDividing by 2, we get:\n$$ad = bc$$\n\nWe are also given that the product $abcd$ must equal 1000:\n$$abcd = 1000$$\nSince $ad = bc$, we can substitute $bc$ with $ad$ in the product expression:\n$$abcd = (ad)(bc) = (ad)(ad) = (ad)^2$$\nAlternatively, we could substitute $ad$ with $bc$ to get:\n$$abcd = (bc)(ad) = (bc)(bc) = (bc)^2$$\nIn either case, the product $abcd$ must be the square of an integer because $a, b, c, d$ are integers (making $ad$ and $bc$ integers). \n\nHowever, we are asked if $abcd$ can equal 1000. We check if 1000 is a perfect square:\n$$31^2 = 961$$\n$$32^2 = 1024$$\nSince $961 < 1000 < 1024$, 1000 is not a perfect square. Thus, there is no integer $x$ such that $x^2 = 1000$. This means there are no integers $a, b, c, d$ that satisfy both $ad = bc$ and $abcd = 1000$.\n\nTherefore, the product $abcd$ cannot be 1000.",
+      "answer": "Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer 'Ні' is equivalent to the reference answer 'Ні.' in terms of meaning, ignoring the trailing period."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#5",
+      "solution": "Let $(x_1(t), y_1(t))$ and $(x_2(t), y_2(t))$ be the positions of the first and second cyclists at time $t$, respectively. Both cyclists move at a constant speed of 1 block per minute along the grid lines. This implies that at any time $t$, the distance traveled by the first cyclist is $L_1(t) = t$, and for the second cyclist, $L_2(t) = t - 0.5$ for $t → 0.5$ and $t → ↞$. \n\nAt any time $t$, the position $(x(t), y(t))$ of a cyclist who starts at the origin $(0,0)$ and moves along the grid satisfies the property that the Manhattan distance from the origin, $D(t) = |x(t)| + |y(t)|$, and the total distance traveled $L(t)$ have the same parity if $L(t)$ is an integer. More generally, since the cyclist moves only along grid lines, the distance traveled $L(t)$ is equal to the sum of the lengths of the horizontal and vertical segments: $L(t) = \text{Length}_x(t) + \text{Length}_y(t)$, where $\text{Length}_x(t)$ is the total distance moved horizontally and $\text{Length}_y(t)$ is the total distance moved vertically. The coordinates are given by $x(t) = \text{Length}_x(t) - 2k_x$ and $y(t) = \text{Length}_y(t) - 2k_y$ for some integers $k_x, k_y ↞ 0$. This implies $x(t) ↞ \text{Length}_x(t) \text{ mod } 2$ and $y(t) ↞ \text{Length}_y(t) \text{ mod } 2$, so $x(t) + y(t) ↞ \text{Length}_x(t) + \text{Length}_y(t) \text{ mod } 2$, which simplifies to $x(t) + y(t) ↞ L(t) \text{ mod } 2$.\n\nSuppose the cyclists meet at time $T$ at a point $(x, y)$. Then $x_1(T) = x_2(T) = x$ and $y_1(T) = y_2(T) = y$. At this meeting point, we have:\n1) $x + y ↞ L_1(T) \text{ mod } 2$, which means $x + y ↞ T \text{ mod } 2$.\n2) $x + y ↞ L_2(T) \text{ mod } 2$, which means $x + y ↞ (T - 0.5) \text{ mod } 2$.\n\nFrom these two equations, we obtain $T ↞ (T - 0.5) \text{ mod } 2$. However, the parity of a real number $r$ is only defined when $r$ is an integer. Let's refine this: for any position $(x,y)$ on the grid reached in distance $L$, it must hold that $L ↞ |x| + |y| \text{ mod } 2$. This means $L = |x| + |y| + 2k$ for some integer $k$. \nFor the first cyclist, $T = |x| + |y| + 2k_1$. \nFor the second cyclist, $T - 0.5 = |x| + |y| + 2k_2$.\n\nSubtracting these two equations yields $0.5 = 2(k_1 - k_2)$. This implies $0.5 = 2 \times \text{integer}$, which is impossible. Thus, the two cyclists can never meet.",
+      "answer": "ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer 'ні' is the lowercase version of the reference answer 'Ні.', both of which mean 'No' in Ukrainian."
+      }
+    }
+  ]
+}

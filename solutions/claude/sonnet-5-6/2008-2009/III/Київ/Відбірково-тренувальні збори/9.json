@@ -1,0 +1,75 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#1.4",
+      "solution": "**Upper bound.** Natural numbers are positive integers, so a sum of two different ones is at least $3$. Hence every even sum is composite, and a prime sum can only come from one odd and one even number.\n\nIf $k$ of the six numbers are odd, the number of such pairs is $k(6-k)\\le 9$. So there are at most $9$ prime sums, and «Дехто», who claims $10$, cannot be telling the truth.\n\n**9 primes is possible.** Take the odd numbers $1,7,13$ and the even numbers $4,30,60$. The nine mixed sums are $5,11,17,31,37,43,61,67,73$. All of them are prime (and all are different). The other six sums are even and greater than $2$, so they are composite. Hence there are exactly $9$ primes.\n\n**8 primes is possible.** Take $1,7,13$ and $4,30,90$. The nine mixed sums are $5,11,17,31,37,43,91,97,103$. Only $91=7\\cdot 13$ is composite. The other six sums are even and composite. Hence there are exactly $8$ primes.\n\nTherefore «Хтоде» and «Будьде» could have told the truth, while «Дехто» could not.",
+      "answer": "«Хтоде» (9 primes) and «Будьде» (8 primes) could have told the truth; «Дехто» (10 primes) could not.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both say that «Дехто» could not be telling the truth (is mistaken), while «Хтоде» and «Будьде» could be. The student's parenthetical prime counts appear to restate each character's claim and do not change the conclusion."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.1",
+      "solution": "Take $m=985$ and $n=1393$. Then $m\\le 2009$. A direct computation gives $1393^2=1940449$ and $2\\cdot 985^2=1940450$, so\n$$1393^2=2\\cdot 985^2-1.$$\nIt follows that $\\gcd(985,1393)=1$ (a common divisor must divide $1$) and that $\\frac{1393}{985}<\\sqrt2$.\n\nHence $\\left[\\frac{1393k}{985}\\right]\\le [k\\sqrt2]$ for every natural $k$. Suppose the inequality is strict for some $k\\le 2009$, and let $p=[k\\sqrt2]$. Then\n$$\\frac{1393k}{985}<p<k\\sqrt2$$\n(the right inequality is strict because $\\sqrt2$ is irrational).\n\nThe left inequality gives $985p\\ge 1393k+1$, and the right one gives $p^2<2k^2$. Therefore\n$$(1393k+1)^2\\le 985^2p^2<2\\cdot 985^2k^2=(1393^2+1)k^2.$$\nExpanding, we get $2786k+1<k^2$. This implies $k>2786$, which contradicts $k\\le 2009$.\n\nThus $\\left[\\frac{1393k}{985}\\right]=[k\\sqrt2]$ for all $k=1,2,\\dots,2009$.\n\nRemark: the fraction $\\frac{1393}{985}$ is a continued-fraction convergent of $\\sqrt2=[1;2,2,2,\\dots]$ lying below $\\sqrt2$, which is how the pair was found.",
+      "answer": "Yes, such a pair exists, for example $(m;n)=(985;1393)$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm that such a pair exists (\"Так, існує\" means \"Yes, it exists\"). The student also gives an example pair, which the reference does not list. It is extra detail that does not contradict the reference, although it cannot be checked without the problem statement."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.2",
+      "solution": "**1. При $n\\ge 4$ таблиці не існує.** Оскільки $m\\ge n\\ge 4$, у таблиці є квадрат $4\\times 4$. Розглянемо в ньому всі $9$ квадратів $2\\times 2$ і всі $4$ квадрати $3\\times 3$.\n\nУздовж сторони довжини $4$ як три відрізки довжини $2$, так і два відрізки довжини $3$ накривають позиції $1,2,3,4$ відповідно $1,2,2,1$ разів. Тому в обох наборах квадратів кожна клітинка врахована однакову кількість разів:\n$$\\begin{pmatrix}1&2&2&1\\\\2&4&4&2\\\\2&4&4&2\\\\1&2&2&1\\end{pmatrix}.$$\n\nОтже, загальна сума по всіх дев'яти квадратах $2\\times 2$ дорівнює загальній сумі по всіх чотирьох квадратах $3\\times 3$. Але перша з них від'ємна, а друга додатна. Суперечність.\n\n**2. При $n=3$ таблиця існує для кожного $m\\ge 3$.** У всі клітинки першого та третього рядків запишемо $2$, а в усі клітинки другого рядка запишемо $-3$ (рядків три, стовпців $m$):\n$$\\begin{matrix}2&2&2&\\dots&2\\\\-3&-3&-3&\\dots&-3\\\\2&2&2&\\dots&2\\end{matrix}$$\n\nКожен квадрат $2\\times 2$ містить дві клітинки середнього рядка та дві клітинки одного з крайніх, тому його сума дорівнює $2\\cdot 2+2\\cdot(-3)=-2<0$.\n\nКожен квадрат $3\\times 3$ займає всі три рядки, тому його сума дорівнює $3\\cdot(2-3+2)=3>0$.",
+      "answer": "$(n;m)=(3;m)$, де $m\\ge 3$ — довільне натуральне число.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both describe the same solution set: all pairs whose first component is 3 and whose second component is any natural number m ≥ 3. The student only labels the pair as (n;m) and states explicitly that m is natural, which is implied in the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.4",
+      "solution": "**Оцінка.** Нехай студент отримав трійку $(a,b,c)$. Позначимо $d=\\gcd(b,c)$, $b_1=b/d$, $c_1=c/d$; тут $\\gcd(b_1,c_1)=1$.\n\n1. Після першого кроку маємо $(a,b_1,c_1)$.\n2. На другому кроці ділимо перше й третє числа на $e=\\gcd(a,c_1)$ і отримуємо $(a/e,\\;b_1,\\;c_1/e)$.\n3. На третьому кроці ділимо перше й друге числа на $f=\\gcd(a/e,\\;b_1)$. Оскільки $e\\mid c_1$ і $\\gcd(b_1,c_1)=1$, то $\\gcd(e,b_1)=1$, а тому $f=\\gcd(a,b_1)$.\n\nОтже, остаточна трійка дорівнює $\\left(\\dfrac{a}{ef},\\dfrac{b_1}{f},\\dfrac{c_1}{e}\\right)$, а відповідь студента\n$$P=\\frac{a\\,b_1c_1}{\\gcd(a,b_1)^2\\,\\gcd(a,c_1)^2}.$$\n\nЯкщо поміняти місцями $b$ і $c$, то $b_1$ і $c_1$ теж поміняються місцями, а значення $P$ не зміниться. Тому відповідь залежить лише від того, яке з трьох чисел стоїть першим. Отже, різних відповідей не більше ніж три.\n\n**Приклад, де відповідей рівно три.** Візьмемо числа $6,12,18$:\n\n- $(6,12,18)\\to(6,2,3)\\to(2,2,1)\\to(1,1,1)$, відповідь $1$;\n- $(12,6,18)\\to(12,1,3)\\to(4,1,1)\\to(4,1,1)$, відповідь $4$;\n- $(18,6,12)\\to(18,1,2)\\to(9,1,1)\\to(9,1,1)$, відповідь $9$.\n\nОтже, студенти могли дати щонайбільше $3$ різні відповіді.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 3, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#3.3",
+      "solution": "**1. Finding the numbers.** Dividing the equality by $2^3$ gives\n$$\\sum_{i=3}^{2008}a_i2^{i-3}=251.$$\nPut $a_i=2c_i-1$, where $c_i\\in\\{0,1\\}$. Since $\\sum_{i=3}^{2008}2^{i-3}=2^{2006}-1$, the equality becomes $2\\sum_{i=3}^{2008}c_i2^{i-3}-(2^{2006}-1)=251$, that is,\n$$\\sum_{i=3}^{2008}c_i2^{i-3}=2^{2005}+125.$$\nThe binary expansion of the right side is\n$$2^{2005}+2^6+2^5+2^4+2^3+2^2+2^0.$$\nHence $c_i=1$ exactly when $i-3\\in\\{0,2,3,4,5,6,2005\\}$, i.e. when $i\\in\\{3,5,6,7,8,9,2008\\}$. So $a_i=1$ for these $i$, and $a_i=-1$ for all other $i$.\n\n**Check.** We have $2^{2008}-(2^{10}+2^{11}+\\ldots+2^{2007})=2^{10}=1024$ and $2^3-2^4+2^5+2^6+2^7+2^8+2^9=984$. The total is $1024+984=2008$.\n\n**2. Uniqueness.** Suppose two different sets $(a_i)$ and $(a'_i)$ of numbers $\\pm1$ both satisfy the equality. Let $k$ be the smallest index with $a_k\\ne a'_k$. Subtracting the two equalities gives\n$$(a_k-a'_k)2^k+\\sum_{i>k}^{2008}(a_i-a'_i)2^i=0.$$\nHere $a_k-a'_k=\\pm2$, so the first term equals $\\pm2^{k+1}$. Each difference $a_i-a'_i$ is $0$ or $\\pm2$, so every term with $i>k$ is divisible by $2^{k+2}$. Therefore the left side is congruent to $\\pm2^{k+1}\\not\\equiv 0 \\pmod{2^{k+2}}$, so it cannot equal $0$. This is a contradiction.\n\nHence the condition determines the numbers $a_3,a_4,\\ldots,a_{2008}$ uniquely. $\\blacksquare$",
+      "answer": "$a_3=a_5=a_6=a_7=a_8=a_9=a_{2008}=1$, $a_4=a_{10}=a_{11}=\\ldots=a_{2007}=-1$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer gives a_4 = a_10 = a_11 = ... = a_2007 = 1, while the student gives -1 for these terms, which is a difference in sign. The first group (a_3, a_5 through a_9, a_2008 equal to 1) agrees. The reference lists two separate groups that both equal 1, so it may have lost a minus sign and should be checked against the problem. As written, however, the two answers are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.1",
+      "solution": "Restrictions. If $n<0$, then $2^n+16$ is not an integer, so $n\\ge 0$. Then the right side is positive, so $m^2(m+1)>0$, that is, $m\\ge 1$.\n\nSmall $n$. For $n=0,1,2,3,4$ the right side equals $17,18,20,24,32$, while $m^2(m+1)$ takes the values $2,12,36,\\dots$. So there are no solutions.\n\nNow let $n\\ge 5$. Then $m^2(m+1)=16\\,(2^{n-4}+1)$, where $2^{n-4}+1$ is odd. The numbers $m$ and $m+1$ are coprime, so the whole factor $2^4$ comes from only one of them.\n\nCase 1: $m$ is even. Then $m=4k$ with $k$ odd, $k\\ge 1$, and $k^2(4k+1)=2^{n-4}+1$. Hence $$2^{n-4}=4k^3+(k^2-1).$$ Since $k$ is odd, $k^2-1\\equiv 0 \\pmod 8$ and $4k^3\\equiv 4\\pmod 8$. So $2^{n-4}\\equiv 4\\pmod 8$, which forces $2^{n-4}=4$, so $n=6$. Then $4k^3+k^2=5$, so $k=1$ and $m=4$.\n\nCase 2: $m$ is odd. Then $m+1=16k$ for a positive integer $k$, and $k\\,m^2=2^{n-4}+1$. Thus $m$ divides $2^{n-4}+1$. Also $m\\equiv -1\\pmod{16}$, so $m\\equiv 7\\pmod 8$.\n\n(a) Let $n$ be even. Then $2^{n-4}+1=x^2+1$ with $x=2^{(n-4)/2}$. Every prime divisor $p$ of this number is odd and satisfies $x^2\\equiv -1\\pmod p$, so $p\\equiv 1\\pmod 4$. Hence every positive divisor of $x^2+1$ is $\\equiv 1\\pmod 4$. But $m\\equiv 3\\pmod 4$, a contradiction.\n\n(b) Let $n$ be odd. Then $2^{n-4}+1=2y^2+1$ with $y=2^{(n-5)/2}$. For every prime divisor $p$ we have $(2y)^2\\equiv -2\\pmod p$. So $-2$ is a quadratic residue mod $p$, which means $p\\equiv 1$ or $3\\pmod 8$. Any product of such primes is again $\\equiv 1$ or $3\\pmod 8$. But $m\\equiv 7\\pmod 8$, a contradiction.\n\nSo Case 2 gives no solutions.\n\nCheck: $4^3+4^2=80=2^6+16$. Therefore the only solution is $(m,n)=(4,6)$.",
+      "answer": "$(m,n)=(4,6)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ordered pair (m,n) = (4,6) states exactly m = 4 and n = 6, which matches the reference answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.2",
+      "solution": "**Lower bound.** The sum of all ten numbers is $1+4+\\ldots+28=145$. Remove the number $1$ from the circle. The remaining nine numbers form an arc, which can be cut into three blocks of three adjacent numbers each. The three block sums add up to $145-1=144$, so at least one of them is at least $144:3=48$. Each block sum is the sum of some number (the middle one) and its two neighbours. Hence $S\\ge 48$ for every arrangement.\n\n**Example with $S=48$.** Place the numbers around the circle in this order:\n$$1,\\ 28,\\ 16,\\ 4,\\ 13,\\ 25,\\ 10,\\ 7,\\ 22,\\ 19.$$\nThe ten sums of three adjacent numbers, starting with $1+28+16$ and moving around the circle, are\n$$45,\\ 48,\\ 33,\\ 42,\\ 48,\\ 42,\\ 39,\\ 48,\\ 42,\\ 48.$$\nThe largest of them is $48$.\n\nTherefore the minimum possible value of $S$ is $48$.",
+      "answer": "$48$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 48; the only difference is LaTeX formatting."
+      }
+    }
+  ]
+}

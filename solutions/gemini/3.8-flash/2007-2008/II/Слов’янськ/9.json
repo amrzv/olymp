@@ -1,0 +1,45 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "Розглянемо два випадки залежно від знака підмодульного виразу $x-1$:\n\n1. Якщо $x \\ge 1$, то $|x-1| = x-1$. Тоді рівняння набуває вигляду:\n$$x^2 + 3(x-1) - 7 = 0 \\iff x^2 + 3x - 10 = 0.$$\nКоренями цього квадратного рівняння є $x = 2$ та $x = -5$. Умові $x \\ge 1$ задовольняє лише корінь $x = 2$.\n\n2. Якщо $x < 1$, то $|x-1| = -(x-1) = 1-x$. Тоді рівняння набуває вигляду:\n$$x^2 + 3(1-x) - 7 = 0 \\iff x^2 - 3x - 4 = 0.$$\nКоренями цього квадратного рівняння є $x = 4$ та $x = -1$. Умові $x < 1$ задовольняє лише корінь $x = -1$.\n\nОтже, рівняння має два дійсних корені: $x_1 = 2$ та $x_2 = -1$.\nЇхня сума дорівнює:\n$$x_1 + x_2 = 2 + (-1) = 1.$$",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "First, we find the domain of the inequality: the denominator cannot be zero, so $x \\neq 0$.\n\nFor $x \\neq 0$, we can simplify the left-hand side:\n\\[\n\\frac{x^2+3x}{x} = \\frac{x(x+3)}{x} = x + 3.\n\\]\nSince $\\sqrt{18} = 3\\sqrt{2}$, the inequality becomes:\n\\[\nx + 3 < 3\\sqrt{2} + \\sqrt{2}x.\n\\]\nRearranging the terms to isolate $x$:\n\\[\n3 - 3\\sqrt{2} < \\sqrt{2}x - x,\n\\]\n\\[\n-3(\\sqrt{2} - 1) < (\\sqrt{2} - 1)x.\n\\]\nSince $\\sqrt{2} - 1 > 0$, dividing both sides by $\\sqrt{2} - 1$ preserves the inequality sign:\n\\[\nx > -3.\n\\]\nTaking into account the domain condition $x \\neq 0$, we obtain the solution set:\n\\[\nx \\in (-3, 0) \\cup (0, +\\infty).\n\\]",
+      "answer": "(-3, 0) \\cup (0, +\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student provides the interval set of solutions, while the reference expresses it as $x$ belonging to that set; both specify the same set of values."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Оскільки відрізок $AE$ є бісектрисою кута $A$, маємо $\\angle BAE = \\angle EAC = \\frac{\\angle A}{2}$. \n\nВраховуючи, що $AE = EC$, трикутник $AEC$ є рівнобедреним з основою $AC$, звідки $\\angle EAC = \\angle ECA = \\angle C$. Отже, $\\frac{\\angle A}{2} = \\angle C$, тобто $\\angle A = 2\\angle C$.\n\nСума кутів трикутника $ABC$ дорівнює $180^\\circ$, тому $\\angle A + \\angle C = 3\\angle C < 180^\\circ$, звідки $0^\\circ < \\angle C < 60^\\circ$, а кут $B$ дорівнює:\n$$\\angle B = 180^\\circ - (\\angle A + \\angle C) = 180^\\circ - 3\\angle C.$$\n\nЗа теоремою синусів для трикутника $ABC$:\n$$\\frac{AC}{\\sin B} = \\frac{AB}{\\sin C} \\implies \\frac{\\sin B}{\\sin C} = \\frac{AC}{AB} = 2.$$\n\nОскільки $\\sin B = \\sin(180^\\circ - 3\\angle C) = \\sin(3\\angle C)$, маємо:\n$$\\sin(3\\angle C) = 2\\sin C.$$\n\nВикористовуючи формулу синуса потрійного кута $\\sin(3\\angle C) = 3\\sin C - 4\\sin^3 C$ та враховуючи, що $\\sin C \\neq 0$:\n$$3\\sin C - 4\\sin^3 C = 2\\sin C \\iff 1 - 4\\sin^2 C = 0 \\iff \\sin^2 C = \\frac{1}{4}.$$\n\nОскільки $0^\\circ < \\angle C < 60^\\circ$, маємо $\\sin C > 0$, отже:\n$$\\sin C = \\frac{1}{2} \\implies \\angle C = 30^\\circ.$$\n\nЗвідси знаходимо інші кути трикутника:\n$$\\angle A = 2\\angle C = 60^\\circ,$$\n$$\\angle B = 180^\\circ - 60^\\circ - 30^\\circ = 90^\\circ.$$",
+      "answer": "\\angle A = 60^\\circ, \\angle B = 90^\\circ, \\angle C = 30^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is identical to the reference answer, only differing by the absence of LaTeX dollar signs."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Нехай $a_n, b_n, c_n$ — числа у вершинах трикутника після $n$ операцій, а $S_n = a_n + b_n + c_n$ — їхня сума. \n\nНа початковому етапі ($n = 0$) маємо числа $1, 2, 3$, тому їхня сума дорівнює:\n$$S_0 = 1 + 2 + 3 = 6.$$\n\nНа кожному кроці кожне число замінюється на суму двох інших, тобто:\n$$a_{n+1} = b_n + c_n,$$\n$$b_{n+1} = c_n + a_n,$$\n$$c_{n+1} = a_n + b_n.$$\n\nДодавши ці три рівності, отримаємо суму чисел на наступному кроці:\n$$S_{n+1} = a_{n+1} + b_{n+1} + c_{n+1} = 2(a_n + b_n + c_n) = 2S_n.$$\n\nОтже, після $k$ кроків сума чисел дорівнює:\n$$S_k = S_0 \\cdot 2^k = 6 \\cdot 2^k = 3 \\cdot 2^{k+1}.$$\n\nПрирівняємо отриману суму до $3\\,000\\,000$:\n$$3 \\cdot 2^{k+1} = 3\\,000\\,000 \\implies 2^{k+1} = 1\\,000\\,000.$$\n\nОскільки $1\\,000\\,000 = 10^6 = 2^6 \\cdot 5^6$ ділиться на $5$, воно не є степенем двійки, тому це рівняння не має цілих розв'язків. Отже, сума чисел не може дорівнювати $3\\,000\\,000$.",
+      "answer": "Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical in meaning ('No' in Ukrainian), with only a trivial difference in punctuation."
+      }
+    }
+  ]
+}

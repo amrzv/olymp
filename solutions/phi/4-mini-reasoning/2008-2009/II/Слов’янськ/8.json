@@ -1,0 +1,35 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#1",
+      "solution": "-\frac{2}{3}}",
+      "answer": "The length of the whole path is \boxed{-\frac{2}{3}} km.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The students answer is incorrect. The total path length cannot be negative."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#2",
+      "solution": "[YOUR ANSWER HERE]",
+      "answer": "\\boxed{60^\\circ}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent an angle of 60 degrees, with the student's answer using degree symbol and the reference answer expressing it in degrees implicitly. The boxed notation is standard for final answers in mathematics competitions."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#3",
+      "solution": "[0, 2]rand(0, 2)",
+      "answer": "[0, 2]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer provides a range of values, while the reference answers are specific solutions."
+      }
+    }
+  ]
+}

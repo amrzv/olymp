@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "Read the left side as the sum of terms $(-1)^{k+1}2^k$ for $k=0,\\dots,n$, which matches the displayed signs $-2^0+2^1-2^2+\\dots$. Then $\\sum_{k=0}^{n}(-1)^{k+1}2^k=-\\sum_{k=0}^{n}(-2)^k=-\\dfrac{1-(-2)^{n+1}}{3}=\\dfrac{(-2)^{n+1}-1}{3}$. The right side is the geometric sum $\\sum_{k=0}^{2010}4^k=\\dfrac{4^{2011}-1}{3}$. Setting them equal gives $(-2)^{n+1}=4^{2011}=2^{4022}>0$, so $n+1$ must be even and $2^{n+1}=2^{4022}$, hence $n+1=4022$, i.e. $n=4021$ (which is a natural number). Check: for $n=4021$ the last term is $+2^{4021}$, consistent with the sign pattern. Caveat: if the sum were read literally as $\\sum_{k=0}^n(-2)^k$ with the displayed signs ignored, there would be no solution, since $2-4^{2011}$ is not a power of $-2$.",
+      "answer": "n = 4021",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same value n = 4021; the student's answer is merely written without the LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "Шар з номером $k$ ($k=0,1,\\dots,5$) — це оболонка великого куба, відступ якої від зовнішньої грані дорівнює $k$. Шар $k$ фарбується у жовтий для парних $k$ і в блакитний для непарних $k$. Кількість кубиків у шарі $k$ для $k\\le 4$ дорівнює $(11-2k)^3-(9-2k)^3$, а центральний шар $k=5$ містить $1$ кубик.\n\nОбчислення:\n- $k=0$: $1331-729=602$\n- $k=1$: $729-343=386$\n- $k=2$: $343-125=218$\n- $k=3$: $125-27=98$\n- $k=4$: $27-1=26$\n- $k=5$: $1$\n\nПеревірка: $602+386+218+98+26+1=1331=11^3$.\n\nЖовті шари: $k=0,2,4$, тому жовтих кубиків $602+218+26=846$.\nБлакитні шари: $k=1,3,5$, тому блакитних кубиків $386+98+1=485$.\n\nПеревірка: $846+485=1331$.",
+      "answer": "Жовтих кубиків: $846$; блакитних кубиків: $485$ (разом $1331$).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give blue cubes = 485 and yellow cubes = 846, the same values with the student additionally stating the total 1331 (485+846=1331), which is consistent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "First, x,y,z cannot be zero: if x=0 the first equation gives 1=0, if y=0 the second gives 1=0, and if z=0 the third gives 1=0. So x,y,z>0. Divide the first equation by x^2: y^2+1/x^2=1+y/x. Put a=y and b=1/x, so a^2-ab+b^2=1. Similarly, dividing the second equation by y^2 and the third by z^2 gives z^2-z/y+1/y^2=1 and x^2-x/z+1/z^2=1. Since t^2-ts+s^2=1 and t^2+s^2>=2ts, we get 1>=2ts-ts=ts, so each pair has product at most 1. Applying this to (y,1/x), (z,1/y), (x,1/z) gives y/x<=1, z/y<=1, x/z<=1, i.e. y<=x, z<=y, x<=z. Hence x=y=z=t>0. The first equation becomes t^4+1=2t^2, i.e. (t^2-1)^2=0, so t=1. Check: 1+1=1+1 holds in all three equations. Therefore the only nonnegative solution is (1,1,1).",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer x = y = z = 1 denotes the single triple (1,1,1), which is exactly the student's answer (x,y,z)=(1,1,1). Only notation differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "Encode each programmer by a binary vector of length k, where the i-th coordinate is 1 if the programmer is in team 1 in round i and 0 otherwise. Two programmers are separated in some round exactly when their vectors differ, so all 2010 vectors must be distinct. With k rounds there are only 2^k vectors, and 2^10 = 1024 < 2010, so k \\ge 11.\n\nFor k = 11, there are 2^{11} = 2048 vectors. Remove 19 complementary pairs (v, \\bar v), which is 38 vectors. Each complementary pair contributes exactly one 1 and one 0 to every coordinate, so the removed set has exactly 19 ones in each coordinate. The remaining 2010 distinct vectors therefore have 1024 - 19 = 1005 ones in each coordinate, so every round splits the programmers into two teams of 1005. Any two programmers have different vectors, so they are separated in at least one round.\n\nHence the minimum number of rounds is 11.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is '11 раундів' (11 rounds) and the student's answer is '11'. The numerical value is the same; the unit 'раундів' is just a descriptor of the quantity, so the two denote the same result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "Let k=(n^3-1)/(mn-1), a positive integer. Reducing n^3-1=k(mn-1) mod n gives -1\\equiv -k, so k=1+tn with t\\ge 0. Substituting and simplifying gives n^2=m(1+tn)-t, so m=(n^2+t)/(tn+1). Case t=0: m=n^2, which works since mn-1=n^3-1. Case t=n+1: m=1, which works for every n (if m=1 is allowed). Case t=n: m=(n^2+n)/(n^2+1) lies strictly between 1 and 2, so it is not an integer. Case t\\ge n+2 forces m<1. So for m\\ge 2 we have 1\\le t\\le n-1. Then tn+1 divides n^2+t, hence tn+1 divides t(n^2+t)-n(tn+1)=t^2-n. If t^2\\ne n, then |t^2-n|\\ge tn+1. If t^2-n>0 this needs t^2\\ge tn+n+1>tn, so t>n, a contradiction. If t^2-n<0 it needs n-t^2\\ge tn+1, i.e. n(1-t)\\ge t^2+1>0, impossible for t\\ge1. Hence n=t^2, and then m=(t^4+t)/(t^3+1)=t. Check: (m,n)=(t,t^2) gives mn-1=t^3-1 dividing t^6-1. Together with t=0, the solutions with m,n>1 are (m,n)=(n^2,n) for n\\ge 2 and (m,n)=(m,m^2) for m\\ge 2. If m=1 is also admitted, the extra solutions are (1,n) for all n\\ge 2.",
+      "answer": "(m,n)=(n^2,\\,n) with n\\ge 2, and (m,n)=(m,\\,m^2) with m\\ge 2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives pairs (k,k^2) and (k^2,k) for natural k>1. The student gives (m,n)=(n^2,n) with n≥2 and (m,n)=(m,m^2) with m≥2, which are the same two families: (n^2,n) is the pair (k^2,k) and (m,m^2) is the pair (k,k^2), with k≥2 in both cases. The answers denote the same set."
+      }
+    }
+  ]
+}

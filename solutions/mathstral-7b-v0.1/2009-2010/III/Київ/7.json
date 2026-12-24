@@ -1,0 +1,55 @@
+{
+  "model": "mathstral-7b-v0.1",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.2",
+      "solution": "Let's consider the given problem step by step. We are looking for a natural number $n$ greater than 100 such that among the numbers $n - 100, n - 99, ..., n + 100$, the sum of digits is maximum for $n$.\n\nLet's analyze the properties of the numbers in this range. The sum of digits of a number can be calculated as: Sum(digit) = digit1 + digit2 + ... + digitk, where digitk represents each individual digit.\n\nFor any number in this sequence, $n - k$ to $n + 100$, the maximum possible sum of digits will occur when all digits are 9 (the highest single digit).\n\nHowever, we need to find the smallest such $n$ greater than 100.\n\nLet's start by considering numbers close to 100. The number with the maximum sum of digits among them is 99, but it is less than 100. So, let's incrementally increase $n$ and check for each $n$.\n\nFor instance, when $n = 100$, the sequence becomes $0, 1, ..., 200$. Here, the number with the maximum sum of digits is not $n$ but $99$. So, we move to $n = 101$.\n\nFor $n = 101$, the sequence becomes $1, 2, ..., 201$. The number with the maximum sum of digits here is still not $n$ but $99$. We continue this process until we find a suitable $n$.\n\nAfter some trial and error, we find that for $n = 299$, the sequence becomes $199, 200, ..., 400$. Here, the number with the maximum sum of digits is $299$ itself, as it has the highest possible sum of digits (i.e., $2 + 9 + 9 = 20$) in this range.\n\nTherefore, the smallest natural number $n > 100$ such that among the numbers $n - 100$, $n - 99$, ..., $n + 100$, the sum of digits is maximum for $n$ is \boxed{299}.",
+      "answer": "299",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 999 and the student's answer is 299. These two values are not equal."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.3",
+      "solution": "No, they could not get four pairwise different triangles.",
+      "answer": "No, вони не могли отримати чотири попарно різні трикутники.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is a statement about the possibility of obtaining four pairwise different triangles, while the reference answer provides examples or figures related to this statement. The two answers are not mathematically equivalent as one is a factual claim and the other is an example or illustration."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.4",
+      "solution": "21",
+      "answer": "\boxed{21}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 12 figurek, while the student's answer is 21. These two values are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.1",
+      "solution": "The problem states that each school sent an equal number of students to the district olympiad, which is three students per school. Andriy, Bogdan, and Olesya are from the same school, and their numbers are 19 and 28 respectively. It's given that there are as many students before Andriy as after him. This implies that the total number of students in the line is odd because an even distribution wouldn't result in Andriy having an equal number of students on both sides. Therefore, if we denote the total number of schools (and hence the total number of students) as n, then 3n = the total number of students, and since each school sends three students, the number of students per school is also three. Given that Andriy's position implies an odd number of students before and after him, it suggests that the sequence starts with Olesya (28th), followed by Bogdan (19th), then Andriy. This means that the total number of students must be divisible by 3, plus one for Andriy's position in the middle. The smallest such number is 6*3 + 1 = 19 students, which fits with Olesya and Bogdan having the numbers 28th and 19th respectively. Therefore, the final answer is \boxed{6} schools",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is '11', while the student's answer is '6'. These are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.2",
+      "solution": "The problem can be solved by dividing the square into an even number of triangles, each having three neighboring triangles. One possible way to achieve this is by drawing lines from the center of the square to its vertices and then connecting the midpoints of opposite sides with additional lines.",
+      "answer": "The solution involves dividing the square into 16 equilateral triangles or any other even number of triangles, each having three neighboring triangles.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer describes a method for dividing the square, while the reference answer provides an illustration of one possible division. The two answers are not mathematically equivalent as they do not describe the same mathematical result."
+      }
+    }
+  ]
+}

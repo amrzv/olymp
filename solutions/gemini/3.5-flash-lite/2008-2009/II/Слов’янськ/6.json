@@ -1,0 +1,35 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#1",
+      "solution": "Нехай перше число дорівнює $x$, а друге — $y$. За умовою задачі 5% від першого числа дорівнюють 15, тобто $0{,}05x = 15$, звідки $x = \\frac{15}{0{,}05} = 300$. Аналогічно, 8% від другого числа дорівнюють 16, тобто $0{,}08y = 16$, звідки $y = \\frac{16}{0{,}08} = 200$. Порівнюємо числа: перше число 300, друге 200. Більшим є перше число, і воно більше за друге на $300 - 200 = 100$. Отже, перше число більше на 100.",
+      "answer": "Друге число більше на 100",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that the first number is 300, the second is 200, and the first is larger. The student's answer states that the second number is larger by 100, which contradicts the reference answer's assertion about which number is larger."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#2",
+      "solution": "Нехай пасажирський поїзд вирушив о 9:00 зі швидкістю $v_1 = 54$ км/год, а швидкий — об 11:00 зі швидкістю $v_2 = 72$ км/год. До моменту виїзду швидкого поїзда пасажирський пройшов відстань $S_0 = v_1 \\cdot t = 54 \\text{ км/год} \\cdot 2 \\text{ год} = 108$ км. Швидкий поїзд наздоганяє пасажирський із швидкістю зближення $v_2 - v_1 = 72 - 54 = 18$ км/год. Час, за який швидкий поїзд наздожене пасажирський, дорівнює $t_{\\text{назд}} = \\frac{108}{18} = 6$ годин після виїзду швидкого поїзда (або 8 годин після виїзду пасажирського). Відстань від станції $A$ до цього місця становить $S = v_2 \\cdot (t_{\\text{назд}}) = 72 \\text{ км/год} \\cdot 6 \\text{ год} = 432$ км (або $54 \\cdot 8 = 432$ км).",
+      "answer": "432 \\text{ км}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers represent the exact same distance of 432 kilometers, with the student's answer providing the numerical value and unit matching the reference answer's context."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/6.md#4",
+      "solution": "Щоб знайти найбільшу кількість однакових подарунків, яку можна скласти з 320 горіхів, 240 цукерок і 200 пряників, потрібно знайти найбільший спільний дільник (НСД) цих трьох чисел. Розкладемо числа на прості множники: 320 = 2^6 \\times 5, 240 = 2^4 \\times 3 \\times 5, 200 = 2^3 \\times 5^2. НСД(320, 240, 200) = 2^3 \\times 5 = 8 \\times 5 = 40. Отже, можна скласти найбільше 40 однакових подарунків. Кількість кожного елемента в одному подарунку дорівнює: горіхи: 320 / 40 = 8; цукерки: 240 / 40 = 6; пряники: 200 / 40 = 5.",
+      "answer": "40 подарунків; у кожному подарунку: 8 горіхів, 6 цукерок, 5 пряників",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the maximum number of identical gifts is 40, and that each gift contains 8 nuts, 6 candies, and 5 gingerbread cookies. The student's answer expresses the exact same mathematical result with slightly different phrasing."
+      }
+    }
+  ]
+}

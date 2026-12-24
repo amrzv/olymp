@@ -1,0 +1,35 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#1",
+      "solution": "Крок батька $a=70$ см, крок сина $b=56$ см. Сліди збігаються в точках, які є спільними кратними $a$ і $b$. Найменша відстань після старту, в якій обидва кроки знову збігаються, це НСК$(a,b)$.\n\n$$a=2\\cdot5\\cdot7,\\\nb=2^{3}\\cdot7\\quad\\Longrightarrow\\quad\\operatorname{NOC}(a,b)=2^{3}\\cdot5\\cdot7=280\\text{ см}.$$ \nОтже після старту кожні $280$ см обидва кроки потрапляють в одну й ту саму точку. Якщо не рахувати початковий збіг у $0$, то $k$-й збіг після старту знаходиться на відстані $k\\cdot280$ см.\n\nДля $k=10$\n\n$$D_{10}=10\\cdot\\operatorname{NOC}(70,56)=10\\cdot280=2800\\text{ см}=28\\text{ м}$$ \nвід початку руху. Це відстань між деревами, яку вони проходять, поки їхні сліди збігнуться десять разів після старту. \n\nЗауваження. Якщо рахувати початковий збіг у $0$ як перший, то $m+1=10$ збігів дають $m=9$ інтервалів $\\operatorname{NOC}$, тобто $D_{9}=9\\cdot280=2520\\text{ см}=25,2\\text{ м}$ від початкового дерева до останнього спільного сліду включно.",
+      "answer": "2800 см = 28 м після старту; з урахуванням початкового збігу в нулі це 9 інтервалів, тобто 9·280 см = 2520 см = 25,2 м",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference answer is 2520 см. The student’s final computation is 9·280 см = 2520 см = 25,2 м, which is numerically the same as 2520 cm. The intermediate mention of 2800 см = 28 м is just an explanatory step; the stated result matches the reference."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#2",
+      "solution": "Маса солі не змінюється при додаванні води.\n\nМаса солі в початковому розчині\n$m_{с}=0{,}40\\cdot 600\\text{ г}=240\\text{ г}$.\n\nНехай треба додати $x$ г води. Тоді маса кінцевого розчину $m_{к}=600+x$ г і\n$$\frac{m_{с}}{m_{к}}=0{,}12$$.\n\nОтже\n$$\frac{240}{600+x}=0{,}12\tag{*}$$ \n$$240=0{,}12(600+x)=72+0{,}12x$$ \n$$0{,}12x=240-72=168$$ \n$$x=\frac{168}{0{,}12}=1400\\text{ г}$.\n\nПеревірка: $m_{к}=600+1400=2000$ г, $240/2000=0{,}12$.\n\nОтже потрібно додати $1400\\text{ г}\\approx1{,}4\\text{ кг}$ води.",
+      "answer": "1400 г води, тобто близько 1,4 кг",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states 1400 grams of water and the student states 1400 g of water. 1400 g is exactly 1.4 kg, so the additional comment “тобто близько 1,4 кг” is just a unit conversion of the same quantity. The core numerical value and unit are identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/6.md#4",
+      "solution": "Позначимо $a_0=23$, $a_{n+1}=P(a_n)+12$, де $P$ - добуток цифр.  \n$a_0=23$: $P=6$, $a_1=6+12=18$.\n$a_1=18$: $P=8$, $a_2=8+12=20$.\n$a_2=20$: $P=0$, $a_3=0+12=12$.\n$a_3=12$: $P=2$, $a_4=2+12=14$.\n$a_4=14$: $P=4$, $a_5=4+12=16$.\n$a_5=16$: $P=6$, $a_6=6+12=18=a_1$.\n\nЗ $a_1$ починається цикл довжини $5$:\n$18\to20\to12\to14\to16\to18\require{...}$\nТобто для $n\ne0$ \n$a_{n}=18$ при $n\not\not0\ne1\rm mod5$, $a_{n}=20$ при $n\not\not2\rm mod5$,\n$a_{n}=12$ при $n\not\not3\rm mod5$, $a_{n}=14$ при $n\not\not4\rm mod5$, $a_{n}=16$ при $n\not\not0\rm mod5$.\n\n$60\not\not0\rm mod5$, тому $a_{60}=16$.\n",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 16, so they denote the same mathematical result."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#3",
+      "solution": "Розв’язуємо систему в дійсних числах. Віднімемо від другого рівняння подвоєне перше і додамо 3:\n$$(x-1)^2+(y-1)^2+(z-1)^2=(x^2+y^2+z^2)-2(x+y+z)+3=3-2\\cdot 3+3=0.$$\nКвадрати дійсних чисел невід’ємні, тому їхня сума дорівнює нулю лише тоді, коли кожен із них дорівнює нулю. Отже, $x-1=y-1=z-1=0$, тобто $x=y=z=1$.\n\nПеревірка: $1+1+1=3$ і $1^2+1^2+1^2=3$, тож обидва рівняння виконуються. Таким чином, $(1,1,1)$ — єдиний дійсний розв’язок системи.",
+      "answer": "$(x, y, z) = (1, 1, 1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same single solution x = 1, y = 1, z = 1; the student's version only uses ordered-triple notation."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#4",
+      "solution": "Виділимо повний квадрат: $P(x)=\\left(x+\\frac p2\\right)^2-\\frac D4$, де $D=p^2-4q>0$. Позначимо $d=\\sqrt D>0$ і $y=x+\\frac p2$. Тоді $$P(x)+P(x+d)=y^2-\\frac{d^2}{4}+(y+d)^2-\\frac{d^2}{4}=2y^2+2yd+\\frac{d^2}{2}=2\\left(y+\\frac d2\\right)^2.$$ Отже, рівняння рівносильне рівнянню $$2\\left(x+\\frac{p+\\sqrt D}{2}\\right)^2=0,$$ яке має рівно один корінь (кратності 2): $x_1=\\frac{-p-\\sqrt D}{2}$. Це менший корінь тричлена $P$. Перевірка: $x_1+\\sqrt D=\\frac{-p+\\sqrt D}{2}=x_2$ є другим коренем $P$, тому $P(x_1)+P(x_1+\\sqrt D)=P(x_1)+P(x_2)=0+0=0$. Міркування справедливе для всіх $p,q$ з $D>0$, тому рівняння завжди має рівно один корінь, а інша кількість коренів неможлива.",
+      "answer": "$1$",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states there is a unique root x = -(p+\\sqrt{p^2-4q})/2, an expression depending on p and q. The student's answer is just the number 1. Even if 1 is meant as the number of roots, it omits the required root expression, and as a value it does not equal the parametric expression in general, so the answers are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/10.md#5",
+      "solution": "Оцінка. Нехай $c_1<c_2<c_3<c_4<c_5$ — числа третього стовпчика, записані за зростанням. Зафіксуємо $k\\in\\{1,2,3,4,5\\}$ і розглянемо $k$ рядків, у яких на третьому місці стоять $c_1,\\ldots,c_k$. Оскільки числа в кожному рядку зростають, перші три числа кожного з цих рядків не перевищують третього числа цього рядка, а отже, не перевищують $c_k$. Таким чином, маємо $3k$ різних натуральних чисел, не більших за $c_k$, тому $c_k\\ge 3k$. Додавши ці нерівності для $k=1,\\ldots,5$, отримаємо $$c_1+c_2+c_3+c_4+c_5\\ge 3+6+9+12+15=45.$$\n\nПриклад. Розташуємо числа по рядках так:\n$(1,2,3,16,17)$,\n$(4,5,6,18,19)$,\n$(7,8,9,20,21)$,\n$(10,11,12,22,23)$,\n$(13,14,15,24,25)$.\nКожне з чисел $1,\\ldots,25$ використано рівно один раз, у кожному рядку числа зростають, а сума чисел третього стовпчика дорівнює $3+6+9+12+15=45$.\n\nОтже, найменше можливе значення суми дорівнює $45$.",
+      "answer": "45",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 45, so they are mathematically equivalent."
+      }
+    }
+  ]
+}

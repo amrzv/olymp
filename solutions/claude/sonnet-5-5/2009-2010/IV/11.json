@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/11.md#1",
+      "solution": "Let M = max(3a^2+2b, 3b^2+2a). Then M is at least the average of the two numbers:\n\nM ≥ (3a^2+2b+3b^2+2a)/2 = (3(a+1/3)^2 + 3(b+1/3)^2 - 2/3)/2 ≥ -1/3.\n\nEquality requires both numbers to be equal and a = b = -1/3. For a = b = -1/3, both numbers equal 3·(1/9) - 2/3 = -1/3, so equality is attained. This is the only equality case, since it forces a = b = -1/3. So the minimum of the larger number is -1/3, attained only at a = b = -1/3.",
+      "answer": "a=b=-\\frac{1}{3}, the minimum value of the larger number is -\\frac{1}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives a = b = -1/3, identical to the reference answer. The added remark about the minimum value of the larger number being -1/3 is consistent with a = b = -1/3, since the larger of two equal numbers is -1/3. It does not contradict the reference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#2",
+      "solution": "For k ≥ 3, both 2^{2k+1} and 9·2^k are divisible by 8, so the left side is congruent to 5 mod 8. A perfect square is never congruent to 5 mod 8, so there is no solution with k ≥ 3. Now check the remaining values directly. For k=0 the left side is 2+9+5=16=4^2, so n=4. For k=1 it is 8+18+5=31, which is not a square. For k=2 it is 32+36+5=73, which is not a square. Hence the only solution is k=0, n=4.",
+      "answer": "(k,n)=(0,4)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives k=0 and n=4, and the student's (k,n)=(0,4) states the same values for k and n, so they are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#4",
+      "solution": "Let s=x+y=α, p=xy, p_k=x^k+y^k. Then p_{k+1}=s p_k - p p_{k-1}. Put p_2=r and p_3=q, both rational.\n\n1) From p_2=s^2-2p=r we get p=(s^2-r)/2. Then p_3=s(s^2-3p)=s(3r-s^2)/2=q, so s^3-3rs+2q=0.\n\n2) Suppose p_4 is also rational. Then p_4=s p_3 - p p_2 = qs - r(s^2-r)/2, so qs - (r/2)s^2 must be rational.\n\n- If s has degree 3 over Q, then 1, s, s^2 are linearly independent. This forces q=0 and r=0, so s^3=0, a contradiction.\n- So s is a quadratic irrational with s^2=as+b for rational a, b. The cubic s^3-3rs+2q factors as (z^2-az-b)(z+a). Comparing coefficients gives r=(a^2+b)/3 and q=-ab/2.\n- The condition on p_4 gives q=ra/2, hence a(a^2+4b)=0. If a^2=-4b then (s-a/2)^2=0 and s is rational, which is impossible. So a=0, s^2=b=3r, and q=0.\n\n3) Hence for n≥4 we must have s^2=3r and p=(s^2-r)/2=r. Then p_3=0 and p_4=s·0 - r·r=-r^2, which is rational. But p_5=s p_4 - p p_3=-r^2 s. This is irrational, because r≠0 (r=0 would give s=0) and s is irrational. So n≥5 is impossible.\n\n4) n=4 is attained. Take x=(√3+i)/2 and y=(√3−i)/2, so α=√3 is irrational. Writing x=e^{iπ/6}, we get x^k+y^k=2cos(kπ/6). For k=2,3,4 this equals 1, 0, -1, all rational. For k=5 it is -√3, which is irrational.\n\nRemark: if x and y must be real, the bound is 3. The case s^2=3r forces r≤0 for real x, y, which is impossible. So real x, y cannot reach n=4, while n=3 is achievable (for example, a root of z^3-30z+2). The numbers are taken to be complex, so the answer is 4.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is n=3 and the student's answer is 4. These are different values, so they are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#5",
+      "solution": "The sign in front of 1 is fixed as plus. Let S = N(N+1)/2 and let T be the target. If the set of numbers taken with minus is A, the value is S − 2·ΣA. So we need S ≥ T, S ≡ T (mod 2), and (S−T)/2 must be a sum of distinct numbers from {2,…,N}.\n\n1) T = 2010. For N ≤ 62, S ≤ 1953 < 2010. For N = 63, S = 2016, which is even like 2010, and (S−T)/2 = 3. Taking A = {3} gives 1+2−3+4+5+…+63 = 2016 − 6 = 2010. So the smallest N is 63.\n\n2) T = 2011. For N ≤ 62, S < 2011. For N = 63, S = 2016 is even, and for N = 64, S = 2080 is even. Both have the wrong parity, since 2011 is odd. For N = 65, S = 2145 is odd and (S−T)/2 = 67. Taking A = {2, 65} gives 2+65 = 67, so the expression 1−2+3+…+64−65 equals 2145 − 134 = 2011. So the smallest N is 65.",
+      "answer": "1) N = 63; 2) N = 65",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answers N = 63 for part 1 and N = 65 for part 2 are identical to the reference values; only the formatting differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#7",
+      "solution": "Check: for f(x)=x+2 the left side is x+(x+2y+2)+2=2x+2y+4 and the right side is 2x+2+2y+2=2x+2y+4. Also f(0)=2. So f(x)=x+2 works. We now show it is the only solution.\n\n**Step 1: basic identities.** Put x=0: f(f(2y))=f(2y)+2. Put y=0: f(x+f(x))=f(2x)+2. From these, f(0)=2 gives f(2)=f(f(0))=4.\n\n**Step 2: even arguments.** Write e(k)=f(2k). Take x=2k and y=-k, so x+2y=0:\nf(2k+2)=f(4k)+f(-2k), i.e. e(k+1)=e(2k)+e(-k).\n\nNonnegative k. Since f(2)=4 and f(f(2k))=f(2k)+2, induction gives f(2k)=2k+2: if f(2k)=2k+2, then f(2k+2)=f(f(2k))=2k+4. So e(k)=2k+2 for k≥0.\n\nNegative indices, by strong induction on J≥1, claiming e(-J)=2-2J.\n- J=1: e(0)=e(-2)+e(1)... more directly, k=1 gives e(2)=e(2)+e(-1), so e(-1)=0=2-2·1.\n- J=2n even: put k=-n in the recurrence to get e(-2n)=e(1-n)-e(n). Here e(1-n) is already known (1-n>-J) and e(n)=2n+2, so e(-2n)=2-4n.\n- J odd, J≥3: J+1=2n is even with n<J, so e(-(J+1))=2-2(J+1)=-2J is known from the even case. Hence f(-2J-2)=-2J. Applying f(f(2y))=f(2y)+2 gives f(-2J)=-2J+2, i.e. e(-J)=2-2J.\n\nTherefore f(2k)=2k+2 for every integer k.\n\n**Step 3: odd arguments.** Let t be odd and x be odd, and set y=(t-x)/2 in the original equation. Then\nf(x+f(t))=f(2x)+f(t-x).\nBy Step 2, f(2x)=2x+2, and t-x is even so f(t-x)=t-x+2. Hence f(x+f(t))=x+t+4 for all odd x.\n\nLet c=f(t).\n- If c is odd, then x+c is even, so f(x+c)=x+c+2. Comparing with x+t+4 gives c=t+2.\n- If c is even, then for all odd s we have f(s)=s+d with d=t+4-c constant. Applying this to s=t gives c=t+d, and d=t+4-c=4-d, so d=2. But c=t+d is even while t is odd, so d is odd, a contradiction with d=2.\n\nHence f(t)=t+2 for every odd t. Combined with Step 2, f(x)=x+2 for all integers x.",
+      "answer": "f(x)=x+2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same function, f(input) = input + 2. Only the variable name differs (k vs. x), which does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#8",
+      "solution": "Операцію, що міняє місцями пари на позиціях (i,i+1) і (j,j+1), j≥i+2, позначимо T(i,j). Як перестановка позицій вона дорівнює (i j)(i+1 j+1), тобто є добутком двох транспозицій, а отже парною. Тому парність перестановки не змінюється при жодній операції.\n\nЗростаючий набір 1,2,…,n — тотожна перестановка, вона парна. Спадний набір має n(n−1)/2 інверсій.\n\n1) n=2009: n(n−1)/2=2009·1004 парне, тож обидва монотонні набори парні. Початкове розташування 2,1,3,4,…,2009 непарне, тому жоден монотонний набір з нього не одержати. Відповідь: ні.\n\n2) n=2010: n(n−1)/2=1005·2009 непарне, тож спадний набір непарний. Покажемо, що з будь-якого парного розташування можна дістати зростаючий набір. Якщо ж розташування непарне, замінимо кожне значення v на n+1−v. Це змінює парність, бо дає композицію з непарною перестановкою; нове розташування парне. Операції від такої заміни не залежать, а зростаючий набір для нового розташування відповідає спадному для початкового.\n\nДоведемо, що операції породжують усю знакозмінну групу A_n позицій. Операція є інволюцією, тому обернену операцію теж можна виконати; отже досяжні всі елементи породженої групи G.\n1. T(i,i+2)·T(i+1,i+3)=(i i+2)(i+1 i+3)(i+1 i+3)(i+2 i+4)=(i i+2)(i+2 i+4). Це 3-цикл на позиціях i,i+2,i+4.\n2. Спряжемо цей цикл операцією T(i,i+3)=(i i+3)(i+1 i+4). Цикл (i i+2 i+4) переходить у 3-цикл на позиціях i+3,i+2,i+1.\n3. Цикли на {i,i+2,i+4} та {i+1,i+2,i+3} мають рівно одну спільну точку, тож породжують A_5 на позиціях i,…,i+4. Отже G містить усі 3-цикли в кожному вікні з 5 сусідніх позицій, зокрема (i i+1 i+2) для всіх i.\n4. Такі цикли породжують A_n. Отже G=A_n, і будь-яку парну перестановку можна привести до тотожної.\n\nЗвідси для n=2010 завжди можна одержати монотонний набір.",
+      "answer": "1) Ні, не завжди (при n=2009). 2) Так, завжди (при n=2010).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answers match the reference: part 1 is \"not always\" (Ні, не завжди) and part 2 is \"always\" (Так, завжди). The added parenthetical values n=2009 and n=2010 are only context and do not contradict the reference."
+      }
+    }
+  ]
+}

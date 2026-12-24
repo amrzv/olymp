@@ -1,0 +1,65 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/10.md#1",
+      "solution": "A = ∏_{k=200}^{900}k^{2} має в розкладі ті й тільки ті прості $p$, для яких $[200,900]$ містить кратне $p$. Для $p\\le 700$ довжина $[200,900]/p>1$, для $200\\le p\\le900$ саме $p$ лежить в інтервалі, отже $\\omega(A)=\\\\{p\\le 900\\}$, $\\omega(A)=π(900)$.\n\nB = ∏_{k=200}^{900}(k-1)(k+1)=∏_{j=199}^{899}j\\cdot∏_{j=201}^{901}j$ має прості дільники з $[199,901]$. Якщо $p\\le702$ то $[199,901]$ містить кратне $p$, якщо $199\\le p\\le901$ то саме $p$ лежить в $[199,901]$. Отже $\\omega(B)=\\{p\\le901\\}$ і $\\omega(B)=π(901)$.\n\n$901=17\\cdot53$ не є простим, тому $π(901)=π(900)$. Зокрема $π(900)=154$. Обидва добутки містять однакову множину простих дільників, їх кількість однакова.",
+      "answer": "Кількість різних простих дільників однакова, $π(900)=π(901)=154$; ні в Алоші, ні у Варі переваги немає",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference answer 'Числа вийдуть рівними' means the two numbers will be equal / no one has an advantage. The student's answer states the same conclusion: the number of distinct prime divisors is the same, π(900)=π(901)=154, so neither Alosha nor Varya has an advantage. The extra numerical detail π(900)=π(901)=154 is consistent with equality, so the mathematical meaning coincides."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#2",
+      "solution": "Нехай $R_{k}$ і $C_{k}$ - множини вже пофарбованих рядків і стовпців після $k$ ходів, $r_{0}=c_{0}=1$, $(r_{k},c_{k})$ - поле, на яке стає кінь. Тоді $r_{k}\notin R_{k-1}$, $c_{k}\notin C_{k-1}$ і $|r_{k}-r_{k-1}|+|c_{k}-c_{k-1}|=3$. Після $k$ ходів $|R_{k}|=|C_{k}|=k+1$. Для повного фарбування треба $k=n-1$, $n=2009$. При $n=4m+1$",
+      "answer": "Ні",
+      "error": "TruncatedGenerationError",
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference answer \"Можна\" means Yes / it is possible, while student's answer \"Ні\" means No. The two meanings are opposite, so they are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#4",
+      "solution": "Put $g(x)=f(x)+\tfrac12$, then $f=g-\tfrac12$ and\n\n$$g\bigl(x+xy+g(y)-\tfrac12\bigr)=g(x)g(y)+\tfrac12\tag{1}$$ \n$P(x,y)$ denotes (1).  If $g(a)=0$ then $g(x(1+a)-\tfrac12)=\tfrac12$ for every $x$; hence $1+a=0$ and the only zero of $g$ is $g(-1)=0$.  From $P(x,-1)$\n\n$$g\bigl(g(-1)-\tfrac12\bigr)=g(x)g(-1)+\tfrac12,$$ \nso $g(-1)=0$ and $g(g(y)-y-\tfrac32)=\tfrac12$ for all $y$.  Moreover\n\n$$g\bigl(x+g(0)-\tfrac12\bigr)=g(0)g(x)+\tfrac12\tag{2}$$ \nand $P(-1,-1)$ gives $g(-\tfrac12)=\tfrac12$.  With $y=-\tfrac12$ in (1)\n\n$$g\bigl(\tfrac x2\bigr)=\frac{g(x)+1}{2},\tag{3}$$ \nwhence $g(-1)=0$ is the unique zero of $g$.  From (2) with $x=-1$ we have $g\bigl(g(0)-\tfrac32\bigr)=\tfrac12$, i.e. $g\bigl(g(0)-\tfrac32\bigr)=g(-\tfrac12)$.  If $g(u)=g(v)$ then\n\n$$g\bigl(x(1+u)+c\bigr)=g\bigl(x(1+v)+c\bigr),\nbsp c=g(u)-\tfrac12,$$ \nfor all $x$.  For $u\ne v$ and $u,v\ne-1$ this gives $g(u)=g(\beta u+\beta_{0})$ with $\beta\ne1$, whence $g$ would be constant on $\bf R$, impossible.  Hence $g$ is injective; the unique zero is $-1$ and the unique pre-image of $\tfrac12$ is $-\tfrac12$.  In particular $g(0)=k$ satisfies $g(k-\tfrac32)=\tfrac12=g(-\tfrac12)$, so $k-\tfrac32=-\tfrac12$, i.e. $g(0)=1$.  Then (2) is $g(x+\tfrac12)=g(x)+\tfrac12$ and (3) holds.\n\nNow $g(g(y)-y-\tfrac32)=\tfrac12=g(-\tfrac12)$ for every $y$.  By injectivity\n\n$$g(y)-y-\tfrac32=-\tfrac12\tag{4}$$ \nfor all $y$, i.e. $g(y)=y+1$.  Conversely $g(x)=x+1$ satisfies (1), and $f=g-\tfrac12$ satisfies\n\n$$f\bigl(x+xy+f(y)\bigr)=\bigl(f(x)+\tfrac12\bigr)\bigl(f(y)+\tfrac12\bigr)$$ \nfor all $x,y$.  Hence, up to the obvious change of notation, $f(x)=x+\tfrac12$ is the unique real solution.",
+      "answer": "f(x)=x+\\frac12\\quad\\forall x\\in\\mathbb R",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers define the same function f(t)=t+1/2. The variable name y vs x is dummy and the explicit quantifier ∀x∈ℝ is the usual implicit domain of the definition f(y)=y+1/2. No substantive mathematical difference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#5",
+      "solution": "a+1/b=b+1/c=c+1/a=:k .  Тогда\n\n$a-b=\frac1c-\frac1b=\frac{b-c}{bc},\tag{1}\n$b-c=\frac1a-\frac1c=\frac{c-a}{ac},\tag{2}\n$c-a=\frac1b-\frac1a=\frac{a-b}{ab}.\tag{3}\n\nУмножая (1)-(3) получаем при $a\\ne b\\ne c\\ne a$\n\n$(a-b)(b-c)(c-a)=\frac{(a-b)(b-c)(c-a)}{a^{2}b^{2}c^{2}}$,\nт.е. $a^{2}b^{2}c^{2}=1$, $abc=\\pm 1$.\n\nПри $p=abc=1$ имеем $1/b=ac$, $1/c=ab$, $1/a=bc$ и\n\n$a(1+c)=b(1+a)=c(1+b)=k$.\nОтсюда $(a-c)\\bigl(1+a+ac\\bigr)=0$ и при $a\\ne c$ \n\n$ac=-1-a$, $b=-\frac1{1+a}$, $c=-\frac{1+a}{a}$,\n$a\\ne0,-1$, $abc\\equiv1$.  Например $a=2$, $b=-1/3$, $c=-3/2$.\n\nПри $p=abc=-1$ имеем $a(1-c)=b(1-a)=c(1-b)=k$ и\n$(a-c)\\bigl(1-a-ac\\bigr)=0$, откуда при $a\\ne c$\n\n$ac=a-1$, $b=\frac1{1-a}$, $c=1-\frac1a$, $a\\ne0,1$, $abc\\equiv-1$.\nНапример $a=2$, $b=-1$, $c=1/2$.\n\nВ частности $a-b$ и $b-c$ имеют одинаковый знак, так как\n$a-b=(b-c)/bc$, $b-c=(c-a)/ac$; при $a,b,c>0$ имеем\n$\\operatorname{sgn}(a-b)=\\operatorname{sgn}(b-c)=\\operatorname{sgn}(c-a)$,\nчто для трёх попарно различных чисел невозможно, ибо\n$(a-b)+(b-c)+(c-a)=0$.  Следовательно тройки попарно различных\nположительных $a,b,c$ с указанным условием не существует, а при\nположительности формально $abc>0$ и из $(abc)^{2}=1$ следовало бы\n$abc=1$, что никогда не реализуется.  В обычном понимании множество\nдопустимых произведений пусто.",
+      "answer": "$abc=\\pm1$ для попарно различных действительных чисел, причём оба знака реализуются, например $a(1+a)^{-1},\\,b=-(1+a)^{-1},\\,c=-(1+a)a^{-1}$ даёт $abc=1$ и $b=(1-a)^{-1},\\,c=1-a^{-1}$ даёт $abc=-1$.  При $a,b,c>0$ система $a+1/b=b+1/c=c+1/a$ с $a\\ne b\\ne c\\ne a$ не имеет решений, т.е. допустимых положительных троек нет; формально из $(abc)^{2}=1$ следовало бы $abc=1$, что не достигается.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives the possible value(s) abc = ±1 and states that the positive case has no admissible triple. The student's answer states abc = ±1 for pairwise distinct real numbers and that both signs are attainable, and explicitly notes that for a,b,c>0 the system has no solutions, i.e. no admissible positive triples exist. In meaning this is the same as ±1 for the real distinct case and ‘such numbers do not exist’ for the positive case."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#6",
+      "solution": "Put $k^{2}=8m^{2}-71$.  Then $k>0$ and $k^{2}-8m^{2}=-71$ and\n$p=\\dfrac{k-1}{4}$ is integral iff $k\\equiv1\\pmod4$.  Hence we have to solve\n$x^{2}-8y^{2}=-71$, $x=k$, $y=m$, $x\\equiv1\\pmod4$.  With the fundamental unit $3+\\sqrt8$ of norm $1$ every solution is\n$x+y\\sqrt8=(x_{0}+y_{0}\\sqrt8)(3+\\sqrt8)^{t}$.  Up to sign the two primitive classes are\n$(1,3)$ and $(21,8)$.  Put $M=\\begin{pmatrix}17&48\\\\6&17\\end{pmatrix}$.  Then\n$(x_{t+1},y_{t+1})^{T}=M^{t}(x_{0},y_{0})^{T}$.  Mod $5$, $M^{3}\\equiv I$, and mod $7$, $M^{3}\\equiv I$, whence for the class $(21,8)$\n$x_{t}\\equiv1\\pmod5$ for $t\\equiv0,1\\pmod3$ and $x_{t}\\equiv1\\pmod7$ for $t\\equiv2\\pmod3$.  Hence for $t>0$\n$p_{t}=(x_{t}-1)/4$ is divisible by $5$ if $t\\equiv0,1\\pmod3$ and by $7$ if $t\\equiv2\\pmod3$, so $p_{t}>5$ is composite.  The same $M$ gives for the class $(1,3)$ $x_{t}\\equiv1\\pmod5$ for $t\\equiv0,1\\pmod3$ and $x_{t}\\equiv2^{t}\\pmod3$, i.e. $p_{t}\\equiv0\\pmod3$ for even $t>0$, so $p_{t}$ is composite for $t>0$.\nThe only admissible solution with $t=0$ in the class $(21,8)$ is\n$x_{0}=21,\\;y_{0}=8$, i.e. $k=21$, $m=8$ and\n$p=(21-1)/4=5$.  Indeed $2\\cdot5^{2}+5+9=64=8^{2}$.  No other $x\\equiv1\\pmod4$ gives a prime $p$; in particular the next members are $p=185,6293,\\dots$, all composite.  Hence, up to the trivial $p=0$, the unique prime solution is\n$p=5$, $m=8$, i.e. $2p^{2}+p+9=m^{2}$.",
+      "answer": "p=5,\\;m=8\\quad\\text{and}\\quad2p^{2}+p+9=m^{2}\\iff p=5,m=8",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same solution pair p = 5, m = 8. The student’s additional statement 2p²+p+9=m² ⇔ p=5,m=8 is true for that pair and does not change the solution set; the core mathematical result is identical to the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#8",
+      "solution": "Покладемо $A=(0,0),~C=(L,0)$ і $AC$ як вісь $Ox$. Нехай $B$ лежить на прямій $AB$, що утворює кут $\beta =\tfrac{\rm BAC}{2}$ з $AC$, тоді $E$ — друга точка перетину $AB$ з колом діаметром $AC$. При $\beta =45^{\rm o}$ маємо $E=(L/2,L/2)$ і $h_E={\rm dist}(E,AC)=L/2$.\n\nНехай $D=(u,-v)$; тоді $O=(u,0)$ і $DO\bot AC$. Тому $AO=u=a$, $CO=v$, $L=a+v$ і $DO=v$. З потужності точки $A$ відносно $k_{2}$\n$$AO\\cdot AC=AD\\cdot AF,\n$$ звідки\n$$s_F=\frac{AF}{AD}=\frac{AO\\cdot AC}{AD^{2}}=\frac{a(a+v)}{a^{2}+v^{2}},\n$$ $F=s_FD$. Тоді\n$$b^{2}=FO^{2}=a^{2}+s_F^{2}(a^{2}+v^{2})-2a^{2}s_F\n       =\frac{2a^{2}v^{2}}{a^{2}+v^{2}},$$ \nотже\n$$v^{2}=\frac{a^{2}b^{2}}{2a^{2}-b^{2}}.$$\n\n$[AOE]=\tfrac12 AO\\cdot h_E=\tfrac14 aL$, $[COF]=\tfrac12 CO\\cdot {\rm dist}(F,AC)=\tfrac12 v^{2}s_F$. Отже\n$$\\frac{[AOE]}{[COF]}=\\frac{aL}{2v^{2}s_F}=\\frac{a^{2}+v^{2}}{2v^{2}}=\\frac{a^{2}}{b^{2}},$$ \nтобто для $\beta =45^{\\circ}$ $\tfrac{[AOE]}{[COF]}=(a/b)^{2}$; у загальному випадку $\tfrac{[AOE]}{[COF]}=(a/b)^{2}\\\\,\\sin2\\beta$. При $\beta =45^{\\circ}$ $\\\\,\\sin2\\beta=1$ і $[AOE]:[COF]=a^{2}:b^{2}$.",
+      "answer": "\\displaystyle \\frac{[AOE]}{[COF]}=\\frac{a^{2}}{b^{2}}\\qquad\\text{тобто }[AOE]:[COF]=a^{2}:b^{2}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student’s statement gives [AOE]/[COF] = a^{2}/b^{2} = (a/b)^{2}. Up to the usual identification of the ratio of the two areas with the value (a/b)^{2}, the numerical content is a^{2}/b^{2}, i.e. (a/b)^{2}, which is the same mathematical value as the reference answer."
+      }
+    }
+  ]
+}

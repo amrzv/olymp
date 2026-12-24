@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#1",
+      "solution": "Нехай $S$ — сума товарів (у гривнях), $M$ — наявна сума грошей. Знижка залежить від $S$: якщо $S\\ge 600$, то покупець платить $0{,}9S$; якщо $300\\le S<600$, то платить $0{,}96S$; якщо $S<300$, то платить $S$. Потрібно максимізувати $S$ за умови, що оплата $\\le M$.\n\n1. $M=594$.\n- При знижці $10\\%$: $0{,}9S\\le 594\\implies S\\le 660$. Оскільки $660\\ge 600$, значення допустиме. Отже, $S=660$ (оплата рівно $594$).\n- При знижці $4\\%$: $0{,}96S\\le 594\\implies S\\le 618{,}75$, але для цієї знижки потрібно $S<600$, тому $S\\le 599{,}99<660$.\n- Без знижки: $S\\le 594<660$.\nМаксимум досягається при $S=660$.\n\n2. $M=534$.\n- При знижці $10\\%$: $0{,}9S\\le 534\\implies S\\le 593{,}\\overline{3}<600$, умова $S\\ge 600$ не виконується, тому $10\\%$-знижка недосяжна (мінімальна оплата при $S=600$ дорівнює $540>534$).\n- При знижці $4\\%$: $0{,}96S\\le 534\\implies S\\le 556{,}25$. Оскільки $300\\le 556{,}25<600$, значення допустиме. Отже, $S=556{,}25$ (оплата рівно $534$).\n- Без знижки: $S\\le 534<556{,}25$.\nМаксимум досягається при $S=556{,}25$.\n\nТаким чином, найбільші суми (з точністю до копійки) дорівнюють $660$ грн та $556{,}25$ грн відповідно.",
+      "answer": "1. 660\\\\n2. 556,25",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list 660 and 556.25 (student uses comma as decimal separator, which is equivalent). Formatting/newline differences are irrelevant."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#2",
+      "solution": "The $7\\times7$ grid graph is connected and bipartite with parts $B$ (black cells, $|B|=25$) and $W$ (white cells, $|W|=24$), the starting cell $s$ belonging to $B$. The initial checkerboard colouring has precisely the cells of $W$ differing from the target colouring (all black). Consequently it is necessary and sufficient to produce a walk starting at $s$ whose visit-multiplicity function $N$ satisfies\n\\[N(v)\\equiv\\begin{cases}0\\pmod{2}&\\text{if }v\\in B,\\\\1\\pmod{2}&\\text{if }v\\in W.\\end{cases}\n\\]\n(The same parity vector, up to the possible non-counting of the initial placement, arises if the starting cell is regarded as unflipped; both vectors obey the bipartition obstruction below and are therefore simultaneously realisable or unrealisable.)\n\nAny walk alternates between the two parts, so the parity vector $x$ of its visit multiplicities necessarily obeys\n\\[\\sum_{B}x\\equiv\\sum_{W}x\\pmod{2}\\qquad\\text{or}\\qquad\\sum_{B}x\\equiv\\sum_{W}x+1\\pmod{2},\n\\]\naccording to the part in which the walk ends. The target vector satisfies the first alternative, hence is compatible with the bipartition.\n\nBoth congruence classes are fully attainable. A Hamiltonian path realises the all-1 vector (odd weight). Extending it by a single edge produces a covering walk of even weight that still visits every vertex. At every visit of a vertex $u$ one may insert a there-and-back trip along any incident edge $uv$. Each such insertion adds the vector $e_u+e_v$ to the parity vector. The set of all sums of these generators is precisely the subspace of even-weight vectors. Consequently every even-weight parity vector—and in particular the target—is realised by a suitable finite collection of insertions performed on the even covering walk.\n\n(The same argument with the unextended Hamiltonian path yields every odd-weight vector.) Hence a walk with the required visit parities exists, and the board can be recoloured entirely black.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both are affirmative Ukrainian answers with the same meaning: \"Можна\" means \"it is possible/yes, one can\" and \"так\" means \"yes\", which are equivalent (as with Yes/Так)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#3",
+      "solution": "The equation is $mn^2=2009(n+1)$ with $m,n\\in\\mathbb{N}$. Rearrangement yields $n(mn-2009)=2009$, so $n\\mid 2009$. The prime factorization is $2009=7^2\\cdot 41$, hence the positive divisors of $2009$ are $1,7,49,41,287,2009$.\n\nSince $\\gcd(n,n+1)=1$, it follows that $\\gcd(n^2,n+1)=1$. Consequently $n^2\\mid 2009(n+1)$ forces $n^2\\mid 2009$. The only square positive divisors of $2009$ are $1$ and $49$, so the only admissible values are $n=1$ and $n=7$.\n\n- If $n=1$, then $m=2009\\cdot 2=4018$.\n- If $n=7$, then $m=2009\\cdot 8/49=328$.\n\nThus the only solutions are the pairs $(m,n)=(4018,1)$ and $(328,7)$.",
+      "answer": "(m,n)=(4018,1),\\ (328,7)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same ordered pairs (4018,1) and (328,7). Differences are only notational (semicolon vs comma, optional (m,n) labels, and Ukrainian 'та' meaning 'and'), which do not affect mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#4",
+      "solution": "Label the column widths \\(a,b,c,d\\) (left to right) and the row heights \\(p,q,r,s\\) (top to bottom). The given areas yield the system\n\\[\nap=2,\\quad bp=4,\\quad bq=8,\\quad cq=16,\\quad cr=20,\\quad dr=25.\n\\]\nFrom the first two equations, \\(b=2a\\). Substituting into the third equation gives \\(aq=4\\). The fourth equation then implies \\(c=4a\\). Substituting into the fifth equation gives \\(ar=5\\). The sixth equation then implies \\(d=5a\\).\n\nThe total width is therefore \\(W=12a\\). The total height is\n\\[\nH=\\frac{11}{a}+s,\n\\]\nand the given total area produces\n\\[\n12a\\Bigl(\\frac{11}{a}+s\\Bigr)=168\\implies 12as=36\\implies as=3.\n\\]\nHence the four bottom-row areas are\n\\[\nas=3,\\quad bs=6,\\quad cs=12,\\quad ds=15.\n\\]",
+      "answer": "3, 6, 12, 15",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the identical set of numbers 3, 6, 12, 15 with no differences in values, order, or meaning."
+      }
+    }
+  ]
+}

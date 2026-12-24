@@ -1,0 +1,55 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.2",
+      "solution": "For a prime $p$ let $x_n=v_p(a_n)$ be the exponent of $p$ in $a_n$. The exponent in the LCM is the maximum and in the GCD the minimum, so the recurrence becomes $x_n=|x_{n-1}-x_{n-2}|$ for $n\\ge 2$. Also $560=2^4\\cdot 5\\cdot 7$ and $1600=2^6\\cdot 5^2$.\n\nTwo observations.\n(A) $x_n\\le \\max(x_{n-1},x_{n-2})$, so if two consecutive terms are $\\le M$, then all later terms are $\\le M$.\n(B) Let $x_m=t$, $x_{m+1}=c$. If $c\\ge 2t$, the next terms are $c-t,\\ t,\\ c-2t$; in particular $x_{m+3}=t$. If $c<2t$, then all terms from $x_{m+2}$ on are $\\le t$: for $c\\le t$ this is (A), and for $t<c<2t$ we get $x_{m+2}=c-t<t$, $x_{m+3}=t$, and (A) applies.\n\nPrimes $p=2$ and $p=5$. Let $t=x_{560}$ and $s=x_{1600}$, so $(t,s)=(4,6)$ for $p=2$ and $(1,2)$ for $p=5$; in both cases $s>t$. We show by induction that $x_{560+3k}=t$ and $x_{561+3k}\\ge 2t$ for $k=0,1,\\dots,346$. Suppose $x_{560+3k}=t$ (true for $k=0$). If $x_{561+3k}<2t$, then by (B) all terms from index $562+3k\\le 1600$ on are $\\le t$, contradicting $x_{1600}=s>t$. So $x_{561+3k}\\ge 2t$, and by (B) $x_{560+3(k+1)}=t$. For $k=346$ this gives $x_{1598}=t$ and $x_{1600}=x_{1599}-t$, so $x_{1599}=s+t$ and $x_{1601}=t$.\nFor $p=2$ the terms from index 1600 are $6,4,2,2,0,2,2,0,\\dots$, so $x_{1602+3j}=2$ for all $j\\ge 0$. Since $2007=1602+3\\cdot 135$, $x_{2007}=2$.\nFor $p=5$ the terms from index 1600 are $2,1,1,0,1,1,0,\\dots$, so $x_{1602+3j}=1$ and $x_{2007}=1$.\n\nPrime $p=7$. Here $x_{560}=1$, $x_{1600}=0$. If $x_m=1$ and $x_{m+1}=c$, then $x_{m+2}=|c-1|$ and $x_{m+3}=\\bigl||c-1|-c\\bigr|=1$ (check $c=0$ and $c\\ge 1$ separately). Hence $x_{560+3k}=1$ for all $k\\ge 0$, in particular $x_{1601}=1$, because $1601=560+3\\cdot 347$. The terms from index 1600 are $0,1,1,0,1,1,\\dots$, so $x_{1602+3j}=1$ and $x_{2007}=1$.\n\nOther primes. Here $x_{560}=0$, so with $b=x_{561}$ the terms from index 560 are $0,b,b,0,b,b,\\dots$. Since $1600=562+3\\cdot 346$, we get $b=x_{1600}=0$, hence $x_{2007}=0$.\n\nTherefore $a_{2007}=2^2\\cdot 5\\cdot 7=140$.\n\nExistence. Take $a_{560}=560$ and $a_{561}=2^{2778}\\cdot 5^{695}\\cdot 7$, and define later terms by the recurrence. For $0\\le k\\le 346$ the exponents at indices $560+3k,\\ 561+3k,\\ 562+3k$ are: $4,\\ 2778-8k,\\ 2774-8k$ for $p=2$; $1,\\ 695-2k,\\ 694-2k$ for $p=5$; $1,1,0$ for $p=7$. For $k=346$ the exponents at index 1600 are $6,2,0$, so $a_{1600}=2^6\\cdot 5^2=1600$. Terms with smaller indices are defined backwards by $a_{n-2}=a_{n-1}a_n$, which satisfies the condition because $\\frac{[a_{n-1},\\,a_{n-1}a_n]}{(a_{n-1},\\,a_{n-1}a_n)}=\\frac{a_{n-1}a_n}{a_{n-1}}=a_n$. So such a sequence exists, and the only possible value of $a_{2007}$ is $140$.",
+      "answer": "140",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states a_{2007} = 140 and the student gives 140; these are the same value, with only the variable label omitted."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.3",
+      "solution": "Покажемо, що підходить пара $m=985$, $n=1393$ (це підхідний дріб $\\frac{1393}{985}$ до $\\sqrt2$, який наближає його знизу).\n\n1) Властивості пари. Маємо $1393^2=1940449$ і $2\\cdot 985^2=1940450$, тобто $2m^2-n^2=1$. Тому будь-який спільний дільник чисел $m$ і $n$ ділить $1$, отже, вони взаємно прості. Крім того, $m=985\\le 2009$, $\\frac nm<\\sqrt2$ і\n$$\\sqrt2-\\frac nm=\\frac{2m^2-n^2}{m(m\\sqrt2+n)}=\\frac{1}{m(m\\sqrt2+n)}.$$\n\n2) Перевірка рівності. Припустимо, що для деякого натурального $k\\le 2009$ маємо $\\left[\\frac{nk}{m}\\right]\\ne[k\\sqrt2]$. Оскільки $\\frac{nk}{m}<k\\sqrt2$, то $\\left[\\frac{nk}{m}\\right]<[k\\sqrt2]$. Позначимо $a=[k\\sqrt2]$. Тоді $\\frac{nk}{m}<a<k\\sqrt2$ (права нерівність строга, бо $\\sqrt2$ ірраціональне). Число $am-nk$ ціле й додатне, тому $am-nk\\ge 1$ і\n$$\\frac{1}{km}\\le\\frac{am-nk}{km}=\\frac ak-\\frac nm<\\sqrt2-\\frac nm=\\frac{1}{m(m\\sqrt2+n)}.$$\nЗвідси $k>m\\sqrt2+n>2n=2786>2009$, що суперечить умові $k\\le 2009$. Отже, $\\left[\\frac{1393k}{985}\\right]=[k\\sqrt2]$ для всіх $k=1,2,\\ldots,2009$, тобто шукана пара існує.\n\nЗауваження (єдиність). Нехай пара $(m';n')$ також задовольняє умову. При $k=985$ маємо $\\left[\\frac{985n'}{m'}\\right]=[985\\sqrt2]=[\\sqrt{1940450}]=1393$, звідки $\\frac{n'}{m'}\\ge\\frac{1393}{985}$. При $k=m'$ маємо $n'=[m'\\sqrt2]<m'\\sqrt2$. Якби $\\frac{n'}{m'}>\\frac{1393}{985}$, то міркування пункту 2 для $a=n'$, $k=m'$ дало б $m'>2786$, що суперечить умові $m'\\le 2009$. Отже, $\\frac{n'}{m'}=\\frac{1393}{985}$, і через взаємну простоту $(m';n')=(985;1393)$, тобто знайдена пара єдина.",
+      "answer": "Так, існує: $(m;n)=(985;1393)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that such an object exists ('Так, існує'). The student additionally gives a specific example, (985; 1393), which supports the existence claim and does not contradict the reference answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.4",
+      "solution": "**Case $n=3$, any $m\\ge 3$: a filling exists.** Write $2$ in every cell of the first and third rows and $-3$ in every cell of the middle row.\n\n- Any $2\\times 2$ square has two cells in the middle row and two cells in one outer row, so its sum is $2\\cdot 2+2\\cdot(-3)=-2<0$.\n- Any $3\\times 3$ square occupies all three rows, so its sum is $6\\cdot 2+3\\cdot(-3)=3>0$.\n\nHence every pair $(3;m)$ with $m\\ge 3$ works.\n\n**Case $n\\ge 4$: no filling exists.** Here $m\\ge n\\ge 4$, so the table contains a $4\\times 4$ square. Suppose a suitable filling exists, and look only at this $4\\times4$ square. Count how many times each of its cells is covered by the squares of each size lying inside it.\n\n- There are four $3\\times 3$ squares. Each occupies rows $1$–$3$ or $2$–$4$, so rows $1,2,3,4$ belong to $1,2,2,1$ of these row ranges respectively. The same holds for columns.\n- There are nine $2\\times 2$ squares. Each occupies rows $1$–$2$, $2$–$3$ or $3$–$4$, so rows $1,2,3,4$ again belong to $1,2,2,1$ of these row ranges. The same holds for columns.\n\nSo in both counts the cell $(i,j)$ is covered exactly $w_iw_j$ times, where $(w_1,w_2,w_3,w_4)=(1,2,2,1)$. That is, corner cells are covered once, the other border cells twice, and the central cells four times.\n\nTherefore the total of the sums over the four $3\\times 3$ squares equals the total of the sums over the nine $2\\times 2$ squares. The first total is positive, as a sum of positive numbers, and the second is negative, as a sum of negative numbers. This is a contradiction, so $n\\ge 4$ is impossible.\n\nThus the required pairs are exactly $(3;m)$ with $m\\ge 3$.",
+      "answer": "$(n; m) = (3; m)$, where $m \\ge 3$ is any natural number",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same set of pairs: first component 3 and second component m with m ≥ 3. The student's note that m is a natural number is implicit in the reference, and the labelling (n; m) matches the order of the pair (3, m)."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#3.2",
+      "solution": "**Крок 1.** Доведемо, що для будь-якого $x\\ge 0$ виконується $2(1+x^2)^3\\ge (1+x)^3(1+x^3)$.\n\nРозкриємо дужки:\n$2(1+x^2)^3=2+6x^2+6x^4+2x^6$,\n$(1+x)^3(1+x^3)=1+3x+3x^2+2x^3+3x^4+3x^5+x^6$.\n\nРізниця дорівнює\n$1-3x+3x^2-2x^3+3x^4-3x^5+x^6=(1-x)^4(1+x+x^2)\\ge 0$.\n\nОскільки $1+x+x^2>0$, рівність можлива лише при $x=1$.\n\n**Крок 2.** За нерівністю між середнім арифметичним і середнім геометричним\n$a^3+b^3+c^3\\ge 3abc$ та $a^3b^3+b^3c^3+c^3a^3\\ge 3a^2b^2c^2$. Тому\n$(1+a^3)(1+b^3)(1+c^3)=1+(a^3+b^3+c^3)+(a^3b^3+b^3c^3+c^3a^3)+a^3b^3c^3\\ge 1+3abc+3a^2b^2c^2+a^3b^3c^3=(1+abc)^3$.\n\n**Крок 3.** Перемножимо нерівності кроку 1 для $x=a$, $x=b$, $x=c$ (усі їхні частини додатні) і застосуємо крок 2:\n$8\\big[(1+a^2)(1+b^2)(1+c^2)\\big]^3\\ge \\big[(1+a)(1+b)(1+c)\\big]^3(1+a^3)(1+b^3)(1+c^3)\\ge \\big[(1+a)(1+b)(1+c)(1+abc)\\big]^3$.\n\nДобудемо кубічний корінь:\n$2(1+a^2)(1+b^2)(1+c^2)\\ge (1+a)(1+b)(1+c)(1+abc)$.\n\nПоділивши на $2(1+a)(1+b)(1+c)>0$, отримаємо\n$\\dfrac{(1+a^2)(1+b^2)(1+c^2)}{(1+a)(1+b)(1+c)}\\ge \\dfrac{1+abc}{2}$, що й треба було довести.\n\n**Рівність.** Якщо хоча б одне з чисел $a,b,c$ не дорівнює $1$, то відповідна нерівність кроку 1 строга. Усі множники додатні, тому й підсумкова нерівність строга. При $a=b=c=1$ обидві частини дорівнюють $1$. Отже, рівність досягається тоді й лише тоді, коли $a=b=c=1$.",
+      "answer": "$a=b=c=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says that equality is achieved at a=b=c=1, and the student's answer gives the same condition a=b=c=1, so they denote the same result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#4.1",
+      "solution": "Reading of the statement. The statement mentions $n$, but $n$ does not occur in the printed expression, so an exponent has evidently been lost. I solve the problem for $1324+279m+5^n$. (Taken literally, $1324+279m+5=3(443+93m)$ is divisible by $3$ but not by $9$, because $443\\equiv 2\\pmod 3$. It would then never be a $k$-th power with $k\\ge 2$, and no such $k$ would exist.)\n\nThe case $k=2$ is impossible. Suppose $1324+279m+5^n=a^2$. Note that $279=9\\cdot 31$, $1324\\equiv 1\\pmod 9$ and $1324\\equiv 22\\pmod{31}$.\n\nModulo $3$ we get $a^2\\equiv 1+(-1)^n$. If $n$ is even, then $a^2\\equiv 2\\pmod 3$, which is impossible. So $n$ is odd, hence $3\\mid a$ and $9\\mid a^2$. Therefore $5^n\\equiv -1\\equiv 8\\pmod 9$. The powers $5^1,5^2,\\dots$ modulo $9$ are $5,7,8,4,2,1$, repeating with period $6$, so $n\\equiv 3\\pmod 6$. In particular $3\\mid n$.\n\nModulo $31$ we have $5^3=125\\equiv 1$, so $5^n\\equiv 1$ and $a^2\\equiv 22+1=23\\equiv -8\\pmod{31}$. Raising to the 15th power and using $2^5=32\\equiv 1\\pmod{31}$, we get $a^{30}\\equiv(-8)^{15}=-(2^5)^9\\equiv -1\\pmod{31}$. But $31\\nmid a$, so $a^{30}\\equiv 1\\pmod{31}$ by Fermat's little theorem. This is a contradiction, so $k\\neq 2$.\n\nThe case $k=3$ is possible. For $m=5$, $n=2$: $1324+279\\cdot 5+5^2=1324+1395+25=2744=14^3$.\n\nHence the smallest $k$ is $3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is k = 3 and the student's answer is 3, which denotes the same value; omitting the variable name is only a formatting difference."
+      }
+    }
+  ]
+}

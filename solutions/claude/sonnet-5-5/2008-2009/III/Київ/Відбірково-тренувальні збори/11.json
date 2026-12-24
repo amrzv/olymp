@@ -1,0 +1,75 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#1.2",
+      "solution": "Покладемо g(n)=f(n)-2n. Тоді умова має вигляд f(g(n))=2f(n)+n, тобто 2g(n)+g(g(n))=2(2n+g(n))+n, тобто g(g(n))=5n. Отже, умова рівносильна рівності g(g(n))=5n для всіх n.\n\nПобудуємо таку g. Кожне ціле ненульове число єдиним чином записується як 5^k·r, де 5∤r. Нехай g(0)=0. Для m=5^k·r:\n- якщо r≡1 або 3 (mod 5), то g(m)=5^k(r+1);\n- якщо r≡2 або 4 (mod 5), то g(m)=5^{k+1}(r-1).\n\nПеревірка. Якщо r≡1 або 3, то r+1≡2 або 4 (mod 5), тому g(g(m))=g(5^k(r+1))=5^{k+1}r=5m. Якщо r≡2 або 4, то r-1≡1 або 3 (mod 5), тому g(g(m))=g(5^{k+1}(r-1))=5^{k+1}r=5m. Також g(g(0))=0=5·0.\n\nПокладемо f(n)=2n+g(n). Тоді f(f(n)-2n)=f(g(n))=2g(n)+g(g(n))=2g(n)+5n=2f(n)+n, тобто умова виконується для всіх n.",
+      "answer": "Так, така функція існує.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say \"Yes, such a function exists.\" The reference also gives an example, but the question asks whether such a function exists, and the final answer is \"Yes\". The student's answer has the same conclusion, though it lacks the example."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.2",
+      "solution": "Let $s=x+y+z$, $p=xy+yz+zx$, $q=x^2+y^2+z^2=s^2-2p$. Since $xyz\\ge1$, AM-GM gives $s\\ge3\\sqrt[3]{xyz}\\ge3$ and $p\\ge3\\sqrt[3]{(xyz)^2}\\ge3$.\n\nLeft inequality: by QM-AM (Cauchy), $\\sum(1+x+y)^2\\ge\\frac13\\big(\\sum(1+x+y)\\big)^2=\\frac13(3+2s)^2\\ge\\frac13\\cdot81=27$. Equality requires $s=3$ and the three numbers $1+x+y,\\,1+y+z,\\,1+z+x$ equal, which gives $x=y=z=1$.\n\nRight inequality: write $1+x+y=1+s-z$. Then $\\sum(1+s-z)^2=3(1+s)^2-2(1+s)s+q=3+4s+s^2+q$. Substituting $q=s^2-2p$ gives $\\sum=2s^2+4s+3-2p$.\n\nWe need $2s^2+4s+3-2p\\le3s^2$, i.e. $s^2-4s-3+2p\\ge0$. Since $p\\ge3$, $s^2-4s-3+2p\\ge s^2-4s+3=(s-1)(s-3)\\ge0$ because $s\\ge3$. Equality requires $s=3$ and $p=3$, i.e. $x=y=z=1$.\n\nAt $x=y=z=1$ the middle expression is $27$ and $3(x+y+z)^2=27$, so both inequalities become equalities there.",
+      "answer": "Equality (on both sides) holds only for $x=y=z=1$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say equality is attained at x = y = z = 1. The student's wording \"only for\" and \"on both sides\" adds emphasis but does not change the meaning. The reference implies this equality case as well, so the two agree."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.3",
+      "solution": "If 3 | n, the table splits into n²/9 disjoint 3×3 squares, each with negative sum, so the total is negative. This contradicts the condition, so n is not a multiple of 3.\n\nFor n = 1 and n = 2 there are no 3×3 squares, so the condition on them holds vacuously. Any table with positive total works, for example a single entry 1 for n = 1.\n\nNow let n = 3k+1 or n = 3k+2 with k ≥ 1. Put the number p = k² in every cell whose row and column numbers are both ≡ 1 (mod 3). Put the number −(p+1) in every cell whose row and column numbers are both ≡ 0 (mod 3). Fill all other cells with 0.\n\nAny three consecutive rows contain exactly one row ≡ 1 and exactly one row ≡ 0 (mod 3), and the same holds for columns. So every 3×3 square contains exactly one cell with p and exactly one cell with −(p+1). Its sum is p − (p+1) = −1 < 0.\n\nFor both n = 3k+1 and n = 3k+2, the rows ≡ 1 (mod 3) number k+1 and the rows ≡ 0 (mod 3) number k. So there are (k+1)² cells with p and k² cells with −(p+1). The total is\n(k+1)²p − k²(p+1) = p(2k+1) − k² = k²(2k+1) − k² = 2k³ > 0.\n\nHence every n not divisible by 3 is possible.",
+      "answer": "n — any positive integer not divisible by 3 (n ≢ 0 mod 3)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the solutions are exactly the n not divisible by 3. The student's added 'positive integer' is the natural domain for n and does not change the meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#2.4",
+      "solution": "For each prime p, let e_n be the exponent of p in a_n. Since lcm/gcd takes max minus min of exponents, e_n = |e_{n-1} - e_{n-2}|. The terms a_0, a_1 are free, and any exponent pair at positions 560, 561 can be extended backwards (e_{n-2} = e_{n-1} + e_n), so the primes can be treated independently. We only need to follow each exponent sequence forward from n = 560, writing y = e_561.\n\nPrime 2: e_560 = 4 and e_1600 = 6. Since 560 ≡ 2 and 1600 ≡ 1 (mod 3), and e_n ≡ e_{n-1} + e_{n-2} (mod 2) has period 3, the even terms occupy one residue class mod 3 unless all terms are even. Two different classes are even, so all e_n are even. Put f_n = e_n/2, so f_560 = 2, f_1600 = 3. Again by parity, f_n is even exactly for n ≡ 2 (mod 3), so y' = f_561 is odd. Forward from (2, y') the sequence is 2, y', y'-2, 2, y'-4, y'-6, 2, ... That is f_{560+3j} = 2, f_{561+3j} = y'-4j, f_{562+3j} = y'-4j-2. Since 1600 = 562 + 3·346, we get y' - 1386 = 3, so y' = 1389. The sequence then runs ..., 5, 3 (n = 1600), 2, 1, 1, 0, 1, 1, 0, ... After n = 1602 it is periodic: f_n = 1 for n ≡ 0, 1 and f_n = 0 for n ≡ 2 (mod 3). Since 2007 ≡ 0, f_2007 = 1, so e_2007 = 2.\n\nPrime 5: e_560 = 1 and e_1600 = 2. Forward the sequence is 1, y, y-1, 1, y-2, y-3, 1, ... with e_{561+3j} = y - 2j and e_{562+3j} = y - 2j - 1. Then 1600 = 562 + 3·346 gives y = 695. The sequence continues ..., 3, 2 (n = 1600), 1, 1, 0, 1, 1, 0, ... so 0 occurs at n ≡ 1 (mod 3) and 1 at n ≡ 0, 2. Since 2007 ≡ 0, e_2007 = 1.\n\nPrime 7: e_560 = 1 and e_1600 = 0. The same pattern applies. If y is even, zeros eventually fall in the class n ≡ 0 (mod 3), and the class-1 terms before that are positive, so e_1600 ≠ 0. Hence y is odd, and the sequence reaches the pattern 1, 1, 0 with zeros at n ≡ 1 (mod 3). So e_2007 = 1 (for example y = 1 works).\n\nOther primes: e_560 = 0 and e_1600 = 0. Then the sequence is 0, y, y, 0, y, y, ... and the term at n = 1600 ≡ 1 equals y, so y = 0 and all later terms are 0. Hence e_2007 = 0.\n\nTherefore a_2007 = 2^2 · 5 · 7 = 140. This is the only possible value, and it is attained by the backward extension described above.",
+      "answer": "140",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states a_{2007} = 140, and the student's answer is 140, which is the same value. The student simply omitted the label a_{2007}."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#3.2",
+      "solution": "Let f(x)=(1+x^2)/(1+x) for x≥0. The idea is to bound each factor by a cube-root expression and then apply Hölder.\n\nStep 1. For x≥0, f(x)^3 ≥ (1+x^3)/2.\nThis is equivalent to 2(1+x^2)^3 ≥ (1+x)^3(1+x^3). Since 1+x^3=(1+x)(1-x+x^2), it becomes 2(1+x^2)^3 ≥ (1+x)^4(1-x+x^2).\nExpanding, (1+x)^4(1-x+x^2)=1+3x+3x^2+2x^3+3x^4+3x^5+x^6, and 2(1+x^2)^3=2+6x^2+6x^4+2x^6.\nThe difference is 1-3x+3x^2-2x^3+3x^4-3x^5+x^6=(x-1)^4(x^2+x+1) ≥ 0.\nEquality holds only for x=1, because x^2+x+1>0.\n\nStep 2. Hölder's inequality gives (1+a^3)(1+b^3)(1+c^3) ≥ (1+abc)^3 for a,b,c≥0.\nIndeed, expanding the left side gives 1+Σa^3+Σa^3b^3+a^3b^3c^3. By AM-GM, Σa^3 ≥ 3abc and Σa^3b^3 ≥ 3(abc)^2. Hence the left side is at least 1+3abc+3(abc)^2+(abc)^3=(1+abc)^3.\n\nStep 3. Combining the two steps,\n(f(a)f(b)f(c))^3 ≥ (1+a^3)(1+b^3)(1+c^3)/8 ≥ (1+abc)^3/8.\nTaking cube roots, f(a)f(b)f(c) ≥ (1+abc)/2, which is the required inequality.\n\nEquality. Equality in the final inequality forces equality in Step 1 for each of a, b, c, so a=b=c=1. Conversely, at a=b=c=1 both sides equal 1. So equality holds only for a=b=c=1.",
+      "answer": "Inequality holds for all a,b,c ≥ 0; equality holds only for a=b=c=1.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that equality is attained at a=b=c=1. The student's extra remark that the inequality holds for all a,b,c ≥ 0 is context and does not conflict with the reference. The word 'only' in the student's answer is consistent with the reference, which names a=b=c=1 as the equality case."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.2",
+      "solution": "Let P(x,y) denote the equation and a=f(0).\n\nP(x,0) gives f(x)(f(f(x))-x)=0, so f(x)≠0 implies f(f(x))=x.\nP(0,y) gives f(y)(f(a-y)+y)=0. P(0,0) gives a f(a)=0.\n\nCase 1: a≠0. Then f(a)=0. If f(y)≠0, then f(a-y)=-y from P(0,y).\nSuppose y≠0 and f(y)≠0. Then z=a-y has f(z)=-y≠0. Applying the same fact to z gives f(a-z)=-z, i.e. f(y)=y-a.\nAlso f(f(y))=y, so f(y-a)=y. Here y-a≠0, because f(a)=0≠f(y). Since f(y-a)=y≠0, the previous conclusion applies to y-a and gives f(y-a)=(y-a)-a.\nThus y-2a=y, so a=0, a contradiction.\nHence f(y)=0 for all y≠0, and f(0)=a.\nCheck: x f(x)=0 for all x. The left side is nonzero only if x+y=0 and f(x)=y. Then y=-x, and f(x)=-x forces x=0 (if x≠0 then f(x)=0≠-x), so y=0 and a=f(0)=f(x)=y=0, a contradiction. So the left side is always 0 and the right side is always 0. This works for every a≠0.\n\nCase 2: a=0. Then f(y)(f(-y)+y)=0 for all y. If f(y)≠0, then y≠0 and f(-y)=-y≠0. Applying the same fact to -y gives f(y)=y. So for every x, f(x)∈{0,x}.\nIf f≡0, it works. Otherwise there is x≠0 with f(x)=x. Suppose some y≠0 has f(y)=0. P(x,y) gives f(x+y)f(x-y)=x²-y f(y)=x². Since f(t)∈{0,t}, both factors are nonzero, so f(x+y)=x+y and f(x-y)=x-y. Then (x+y)(x-y)=x², so y=0, a contradiction. Hence f(y)=y for all y≠0, i.e. f(x)=x. It satisfies (x+y)(x-y)=x²-y².\n\nSolutions: f(x)=x; and f(0)=c, f(x)=0 for x≠0, where c is any real (c=0 gives f≡0).",
+      "answer": "f(x)=x; and f(x)=0 for all x\\neq 0 with f(0)=c an arbitrary real constant (c=0 gives the zero function; c\\neq0 gives the other solutions).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same solution set: the identity function f(x)=x, and the family with f(x)=0 for x≠0 and f(0) equal to an arbitrary real constant (a in the reference, c in the student's answer). The student's remark that c=0 gives the zero function is consistent with this. The word 'and' in the student's answer is slightly ambiguous, but it reads as listing the two solution families."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/11.md#4.3",
+      "solution": "The statement appears garbled, so I read it as: find the smallest k ≥ 2 for which 1324 + 279^m + 5^n is a k-th power of a natural number for some natural m, n. This interpretation is an assumption.\n\nk = 2 is impossible.\n- Mod 4: 1324 ≡ 0, 279 ≡ 3 and 5^n ≡ 1, so the sum is ≡ 3^m + 1. For even m this is 2 (mod 4), which is not a square. So m must be odd.\n- Mod 5: for odd m, 279^m ≡ (-1)^m ≡ 4 and 1324 ≡ 4, while 5^n ≡ 0. The sum is ≡ 8 ≡ 3 (mod 5). Squares mod 5 are only 0, 1, 4, so this is not a square.\n\nTherefore k = 2 never works.\n\nk = 3 works. Take m = 1, n = 3: 1324 + 279 + 125 = 1728 = 12^3.\n\nHence the smallest k is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is k = 3 and the student's answer is 3. These are the same value, so they are equivalent."
+      }
+    }
+  ]
+}

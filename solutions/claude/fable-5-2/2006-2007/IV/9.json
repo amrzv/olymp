@@ -1,0 +1,65 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/9.md#1",
+      "solution": "Let $P(x)=ax^2+4(a+1)x+4a+1$ and $Q(x)=(4a+1)x^2+4(a+1)x+a$. Both have the same discriminant $D=16(a+1)^2-4a(4a+1)=4(7a+4)$.\n\n1) $a\\le -\\frac47$. Then $D\\le 0$, and the leading coefficients satisfy $a<0$, $4a+1<0$. Hence $P(x)\\le 0$ and $Q(x)\\le 0$ for all $x$, so $P(x)Q(x)\\ge 0$ for all $x$. All such $a$ work.\n\n2) $a>-\\frac47$, so $D>0$.\n\na) If $a=0$ or $a=-\\frac14$, one factor is linear and the other is quadratic, so $PQ$ is a polynomial of degree 3, which takes negative values. These $a$ do not work.\n\nb) Otherwise $P$ and $Q$ are quadratics, each with two distinct (simple) real roots. If a root $x_1$ of $P$ were not a root of $Q$, then near $x_1$ the factor $Q$ keeps a constant nonzero sign while $P$ changes sign, so $PQ$ would take negative values. Hence both roots of $P$ are roots of $Q$, i.e. $Q=cP$ for some constant $c$. Comparing coefficients of $x$: $4(a+1)=4c(a+1)$, and $a\\ne -1$ because $a>-\\frac47$, so $c=1$. Then $4a+1=a$, i.e. $a=-\\frac13$ (which indeed satisfies $a>-\\frac47$). For $a=-\\frac13$ we get $P=Q=-\\frac13(x^2-8x+1)$, and the product equals $P^2\\ge 0$. So $a=-\\frac13$ works.\n\nAnswer: $a\\in\\left(-\\infty;-\\frac47\\right]\\cup\\left\\{-\\frac13\\right\\}$.",
+      "answer": "$a\\in\\left(-\\infty;\\,-\\dfrac{4}{7}\\right]\\cup\\left\\{-\\dfrac{1}{3}\\right\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same set: the interval (-∞, -4/7] together with the single point -1/3. The only difference is notation (semicolon vs comma in the interval)."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#2",
+      "solution": "Number the rows 1..m from the bottom (m is the vertical size) and the columns 1..n from the left. Call a cell used if the rook has already crossed it, and free otherwise. A room is a rectangle of free cells such that every board cell adjacent to it from outside is used. The winning idea in both cases is to move as far as possible.\n\nLemma 1. Suppose it is the second player's turn, and in each of the two horizontal directions the cell next to the rook is either used (or absent), or is a corner cell of a room with a rows and b columns, where b<a. Then the first player wins.\n\nProof. Induction on the number of free cells. If the second player cannot move, he has lost. Otherwise he enters one of the rooms, K = rows [r1,r2] x columns [c1,c2] with a rows and b columns, 1<=b<a. He moves along an extreme row of K, say r1 (the case r2 is symmetric), and stops after j cells in column c of K, 1<=j<=b; he cannot pass beyond K. Since a>=2, the first player moves the rook along column c to the opposite extreme row r2 of K (these a-1 cells are free). Now column c is used in every row of K. On the side from which the second player came there remains the free rectangle K1: rows of K except r1, and the j-1 columns of K before c. On the other side there remains K2: all a rows of K and the b-j columns of K beyond c. Each is a room, since its outside neighbours are outside neighbours of K, cells of the row segment just used by the second player, or cells of column c. The rook stands in row r2, an extreme row of both, next to their corner cells (or next to a used/absent cell if K1 or K2 is empty). Also j-1<a-1 and b-j<a. So the hypothesis holds again with fewer free cells, and the first player wins by induction. ∎\n\nLemma 2 (Lemma 1 with rows and columns, and the two players, interchanged). Suppose it is the first player's turn, and in each of the two vertical directions the cell next to the rook is either used (or absent), or is a corner cell of a room in which the number of rows is less than the number of columns. Then the second player wins: he always moves the rook along the row to the opposite extreme column of the room. The proof is identical.\n\n1) Board $2007\\times 2007$. The first player moves the rook to the top-left corner (2007,1). To the left there is nothing. To the right, the cell (2007,2) is a corner of the room formed by columns 2..2007, which has a=2007 rows and b=2006 columns, so b<a. By Lemma 1 the first player wins.\n\n2) Board with 2006 rows and 2007 columns. Let the first player move to (r,1), 2<=r<=2006. The second player moves to (r,2007); now the whole row r and the cells (1,1),...,(r,1) are used. Above the rook is the room of rows r+1..2006 and columns 1..2007, with 2006-r<2007 rows (nothing if r=2006). Below the rook is the room of rows 1..r-1 and columns 2..2007, with r-1<=2005 rows and 2006 columns. The rook is next to corner cells of these rooms (in column 2007). By Lemma 2 the second player wins.\n\nAnswer: 1) the first player wins; 2) the second player wins.",
+      "answer": "1) On the $2007\\times 2007$ board the first player wins. 2) On the $2006\\times 2007$ board (2006 cells vertically) the second player wins.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that in case 1 the first player wins and in case 2 the second player wins; the student's answer merely adds the board dimensions and is in English."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#3",
+      "solution": "Since $4^n + n2^{n+1} + n^2 = (2^n+n)^2$, the equation is equivalent to\n$$m^2 = (2^n+n)^2 + n^2 - 4.$$\n\nCase $n=1$: $m^2 = 9 + 1 - 4 = 6$, which is not a perfect square.\n\nCase $n=2$: $m^2 = 6^2 + 0 = 36$, so $m=6$. Check: $16 + 16 + 8 = 40 = 36 + 4$.\n\nCase $n\\ge 3$: here $n^2-4>0$, so $m^2 > (2^n+n)^2$. On the other hand,\n$$(2^n+n+1)^2 - (2^n+n)^2 = 2^{n+1} + 2n + 1 > n^2 > n^2 - 4,$$\nbecause $2^{n+1} > n^2$ for all natural $n$. (Induction: true for $n=1,2,3$; if $2^{n+1}>n^2$ with $n\\ge 3$, then $2^{n+2} > 2n^2 \\ge (n+1)^2$, since $n^2-2n-1\\ge 0$ for $n\\ge 3$.)\n\nHence $(2^n+n)^2 < m^2 < (2^n+n+1)^2$, so $m^2$ lies strictly between two consecutive perfect squares, which is impossible.\n\nTherefore the only solution is $(n,m)=(2,6)$.",
+      "answer": "(n, m) = (2, 6)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same ordered pair (2, 6); the student's labelling as (n, m) is only a notational addition."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#4",
+      "solution": "Let AO = t. Since ∠C = 90° and ∠A = 60°, we have AC = AB/2.\n\nConsider the spiral similarity F with centre A, ratio 1/2 and rotation angle 60° in the direction that turns ray AB onto ray AC. Then F(B) = C. Let O' = F(O).\n\n1) Triangle AO'C is similar to triangle AOB with ratio 1/2, so O'C = OB/2 = 2 and ∠AO'C = ∠AOB = 120°.\n\n2) In triangle AOO': AO' = t/2, AO = t, ∠OAO' = 60°. Hence it is a 30°-60°-90° triangle with ∠AO'O = 90° and OO' = t√3/2.\n\n3) Position. Let θ = ∠BAO, 0 < θ < 60°. Measured from ray AB in the direction of rotation, the rays AO, AC, AO' make angles θ < 60° < 60° + θ. So ray AC lies inside angle OAO', and therefore O and C lie on the same side of line AO'. Consequently ∠OO'C = ∠AO'C − ∠AO'O = 120° − 90° = 30°.\n\n4) Law of cosines in triangle OO'C:\n1 = OC² = OO'² + O'C² − 2·OO'·O'C·cos 30° = 3t²/4 + 4 − 2·(t√3/2)·2·(√3/2) = 3t²/4 + 4 − 3t.\nThus (3/4)(t − 2)² = 0, so t = 2.\n\nCheck that the configuration exists: take C = (0,0), A = (√7, 0), B = (0, √21), O = (2/√7, √21/7). Then OC² = 4/7 + 3/7 = 1, OB² = 4/7 + 108/7 = 16, OA² = 25/7 + 3/7 = 4, and AB² = 28 = OA² + OB² + OA·OB, so ∠AOB = 120°. Also O is inside the triangle, since x, y > 0 and x/√7 + y/√21 = 3/7 < 1.\n\nHence AO = 2.",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer 2 is the same value as the reference AO = 2."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#7",
+      "solution": "Convention: each of the $k$ colours is actually used (otherwise painting everything in one colour works for every $k$ and the question is trivial). Let $n=2007$.\\n\\nUpper bound. Suppose a valid colouring uses $k\\ge n$ colours. Choose one segment of each colour. This gives a graph on $n$ vertices with at least $n$ edges, so it contains a cycle, and all edges of that cycle have different colours. So there exist cycles through vertices of the polygon whose edges have pairwise different colours (call them rainbow cycles). Take one with the smallest number $m\\ge 3$ of edges, $v_1v_2\\dots v_m$. If $m=3$, it is a triangle with three sides of different colours, a contradiction. If $m\\ge 4$, look at triangle $v_1v_2v_3$: the sides $v_1v_2$ and $v_2v_3$ have different colours, so by the condition $v_1v_3$ has the colour of one of them. That colour does not occur among $v_3v_4,\\dots,v_mv_1$, so $v_1v_3v_4\\dots v_m$ is a rainbow cycle with $m-1$ edges, contradicting minimality. Hence $k\\le n-1=2006$.\\n\\nConstruction for every $1\\le k\\le 2006$. Number the vertices $A_1,\\dots,A_{2007}$ and paint the segment $A_iA_j$ ($i<j$) with colour number $\\min(i,k)$. Since $i$ takes all values $1,\\dots,2006$ and $k\\le 2006$, all colours $1,\\dots,k$ are used. In any triangle $A_iA_jA_l$ with $i<j<l$, the sides $A_iA_j$ and $A_iA_l$ both have colour $\\min(i,k)$, so two sides have the same colour.\\n\\nTherefore such a colouring is possible exactly for $k=1,2,\\dots,2006$.",
+      "answer": "$k=1,2,\\ldots,2006$ (all natural $k\\le 2006$)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the integers k from 1 to 2006 inclusive; the student's listing k=1,2,...,2006 is the same set as 1 \\le k \\le 2006 for natural k."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#8",
+      "solution": "Indices are taken modulo 2007, so the system is $|x_i-x_{i+1}|=a\\,x_{i+2}$ for all $i$. Since $a>0$, every $x_{i+2}=\\frac{1}{a}|x_i-x_{i+1}|\\ge 0$, so all $x_i\\ge 0$.\n\nLet $M=x_k=\\max_i x_i\\ge 0$. Because $0\\le x_{k-2},x_{k-1}\\le M$, we get\n$$aM=|x_{k-2}-x_{k-1}|\\le \\max(x_{k-2},x_{k-1})\\le M.\\quad (*)$$\n\n1) $a>1$. From $(*)$, $(a-1)M\\le 0$, hence $M=0$ and all $x_i=0$. This is clearly a solution.\n\n2) $a=1$. Now $(*)$ gives $|x_{k-2}-x_{k-1}|=M$ with both numbers in $[0,M]$, which forces one of them to equal $M$ and the other $0$. So $(x_{k-2},x_{k-1})$ is $(M,0)$ or $(0,M)$. The relation $x_{i+2}=|x_i-x_{i+1}|$ then determines all subsequent terms around the cycle:\n- from $(M,0)$: $M,0,M,M,0,M,M,0,\\dots$;\n- from $(0,M)$: $0,M,M,0,M,M,0,\\dots$.\n\nIn both cases the whole cyclic sequence is the block $(M,M,0)$ repeated with period 3, up to a shift. Since $2007=3\\cdot 669$, this pattern closes up consistently around the cycle. It satisfies every equation, because for consecutive triples $(M,M,0)$, $(M,0,M)$, $(0,M,M)$ we have $|M-M|=0$, $|M-0|=M$, $|0-M|=M$.\n\nHence for $a=1$ the solutions are exactly the three shifts of this pattern, with $t=M\\ge 0$ arbitrary:\n$(t,t,0,t,t,0,\\dots,t,t,0)$, $(t,0,t,t,0,t,\\dots,t,0,t)$, $(0,t,t,0,t,t,\\dots,0,t,t)$.\n(For $t=0$ all three coincide with the zero solution.)",
+      "answer": "1) For $a>1$: $x_1=x_2=\\dots=x_{2007}=0$.\n2) For $a=1$: $(x_1,x_2,\\dots,x_{2007})$ is one of $(t,t,0,t,t,0,\\dots,t,t,0)$, $(t,0,t,t,0,t,\\dots,t,0,t)$, $(0,t,t,0,t,t,\\dots,0,t,t)$, where $t\\ge 0$ is arbitrary (the block of three numbers is repeated 669 times).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Part 1 is the same all-zero solution. In part 2 the student's three periodic patterns (t,t,0), (t,0,t), (0,t,t) repeated 669 times coincide with the reference's three patterns, and allowing t=0 covers the reference's separately listed zero solution, so the solution sets are identical."
+      }
+    }
+  ]
+}

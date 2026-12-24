@@ -1,0 +1,35 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#1",
+      "solution": "A prime digit product forces two digits to be 1 and the third to be one of 2, 3, 5, or 7. The only numbers of this form greater than 311 are 511 and 711. The reverse of 511 is 115, which is divisible by 5, while 711 is divisible by 3.\n\nThe digit product of 311 is 3, and its reverse is 113. Trial division by all primes up to the respective square roots gives no divisor: for 311 these primes are 2, 3, 5, 7, 11, 13, and 17; for 113 they are 2, 3, 5, and 7. Thus both numbers are prime, so 311 is the largest valid number.",
+      "answer": "311",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 311."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#3",
+      "solution": "Since \\(10\\equiv1\\pmod{3}\\), shifting a square by any number of decimal places does not change its residue modulo \\(3\\). Thus the concatenated number is congruent to the sum of the squares, regardless of their order. Among \\(1,\\ldots,2009\\), exactly \\(\\lfloor 2009/3\\rfloor=669\\) numbers are divisible by \\(3\\). Their squares contribute \\(0\\) modulo \\(3\\), and each remaining square contributes \\(1\\). Hence the concatenated number is congruent to \\(2009-669=1340\\equiv2\\pmod{3}\\), but an integer square can only be \\(0\\) or \\(1\\) modulo \\(3\\).",
+      "answer": "No.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“Не може” means “it cannot,” which gives the same negative answer as “No.”"
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/8.md#4",
+      "solution": "The second player maintains two conditions after each nonwinning turn: the coloring is symmetric under a half-turn about the board’s center, and every cell has at most two colored sides. Both hold initially, so the first player cannot complete a cell on the next move.\n\nIf the first player colors a third side of any cell, the second player wins by coloring its fourth side. Otherwise, the second player colors the half-turn image of the segment just played. This is a distinct segment and was uncolored by symmetry. The two segments can touch the same cell only if they are opposite sides of the central cell: the midpoint between their midpoints is the board’s center. Thus every noncentral cell gains at most one side and, by symmetry, still has at most two. If the central cell is touched, it previously had zero or two colored sides, since its colored sides came in opposite pairs. It must have had zero, as the first move did not create a third side. It now has two.\n\nThe reply therefore restores both conditions. Since the board has finitely many segments and a cell must eventually be completed, the second player wins.",
+      "answer": "The second player wins.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the player who moves second as the winner."
+      }
+    }
+  ]
+}

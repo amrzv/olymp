@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#1",
+      "solution": "Let S denote the original (pre-discount) cost of the goods, expressed in hryvnias and a multiple of 0.01. The amount actually paid is\n\\[ P(S)=\\begin{cases}S&\\text{if }S<300,\\\\0.96S&\\text{if }300\\le S<600,\\\\0.9S&\\text{if }S\\ge600.\\end{cases}\\]\nThe goal is to maximise S subject to P(S)\\le M.\n\n1. M=594.  For S\\ge600 one has 0.9S\\le594, hence S\\le660. The value S=660 satisfies the hypothesis S\\ge600 and gives P=594. Any admissible S<600 is strictly smaller, so the maximum is 660.\n\n2. M=534.  Already the cheapest purchase that qualifies for the 10% discount costs P(600)=540>534, so no S\\ge600 is feasible. In the 4% range one has 0.96S\\le534, hence S\\le534/0.96=556.25. This value lies in [300,600) and gives P=534. Any S<300 is strictly smaller, so the maximum is 556.25.",
+      "answer": "660; 556.25",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two numerical results, 660 and 556.25. Numbering and punctuation differences are only formatting."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#2",
+      "solution": "The board graph is the 7\\times7 grid graph, which is connected and bipartite with bipartition given by the chessboard colouring (25 black cells, 24 white cells). Label the cells so that the starting cell S (bottom-left corner) is black. A Hamiltonian path starting at S exists; one example is the serpentine path that traverses successive rows left-to-right and right-to-left. Along this path every cell is visited exactly once, so the visit-count vector N satisfies N(v)=1 for every cell v.\n\nThe cells that must be visited an odd number of times in order for the final colouring to be uniformly black (with the starting occupancy of S not counted as a flip) are precisely S together with all 24 white cells. Equivalently, the 24 black cells other than S must have their visit parities flipped relative to the Hamiltonian path. Let T be this 24-element set. Pair the vertices of T arbitrarily into 12 pairs. Connect each pair by a path (possible because the graph is connected). The symmetric difference of the edge-sets of these 12 paths is a subgraph in which the vertices of odd degree are exactly the members of T.\n\nInsert into the Hamiltonian path a there-and-back traversal of every edge of this subgraph (possible because the Hamiltonian path already visits every vertex). Each such insertion increases the visit counts of the two endpoints by 1, so the net change in the parity vector of N is exactly the characteristic vector of T. The resulting walk therefore has N odd on S and on every white cell, and even on every other black cell.\n\nThe chip flips a cell each time it arrives on that cell, i.e., the flip parity of v is N(v) for v\\neq S and N(S)-1 for the start cell. These parities are odd on every white cell and even on every black cell. Consequently every white cell becomes black and every black cell remains black.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both are affirmative replies to a yes/no (possibility) question. Ukrainian «Можна» means “it is possible / one can,” and «так» means “yes”; they denote the same result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#3",
+      "solution": "Since \\(m,n\\) are natural numbers, \\(n^2\\) divides \\(2009(n+1)\\). As \\(\\gcd(n,n+1)=1\\), it follows that \\(\\gcd(n^2,n+1)=1\\), and therefore \\(n^2\\) divides \\(2009\\).\n\nThe prime factorization is \\(2009=7^2\\cdot 41\\). The positive square divisors of \\(2009\\) are thus only \\(1\\) and \\(7^2=49\\), so the only possibilities are \\(n=1\\) and \\(n=7\\).\n\n- If \\(n=1\\), then \\(m=2009\\cdot 2=4018\\).\n- If \\(n=7\\), then \\(m=2009\\cdot 8/49=41\\cdot 8=328\\).\n\nBoth pairs consist of natural numbers. Hence these are all solutions.",
+      "answer": "(m,n)=(4018,1),(328,7)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two ordered pairs (4018,1) and (328,7). Semicolon vs comma inside pairs, listing style, and the student's (m,n) labels are purely notational."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#4",
+      "solution": "The large rectangle is partitioned by three through-going vertical lines and three through-going horizontal lines into a 4-by-4 grid of smaller rectangles. Denote the successive column widths by a,b,c,d and the successive row heights (top to bottom) by w,x,y,z. The six given areas then become\n\naw=2, bw=4, bx=8, cx=16, cy=20, dy=25.\n\nThese relations imply the proportions\na=b/2, x=2w, c=2b, y=(5/2)w, d=(5/2)b.\n\nThe total width is therefore 6b and the total height is (11/2)w+z. The area of the large rectangle is 168, so\n6b\\cdot((11/2)w+z)=168.\nSubstituting bw=4 yields 132+6bz=168, hence bz=6.\n\nThe four unknown areas of the bottom row are therefore\naz=(b/2)z=3, bz=6, cz=2bz=12, dz=(5/2)bz=15.\n(The remaining free parameter may be chosen arbitrarily positive; all four areas are independent of that choice.)",
+      "answer": "3, 6, 12, 15",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The two answers list the same four numbers in the same order and are therefore identical."
+      }
+    }
+  ]
+}

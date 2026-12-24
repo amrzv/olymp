@@ -1,0 +1,15 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/11.md#1",
+      "solution": "Оскільки $f(0)=\\frac{b}{d}=1$, то $d\\neq 0$ і $b=d$. З $f(1)=0$ маємо $a+b=0$, тобто $a=-b$.\n\nЗ умови $f(2)=3$: $\\frac{2a+b}{2c+d}=\\frac{-b}{2c+b}=3$, звідки $-b=6c+3b$, тобто $c=-\\frac{2}{3}b$.\n\nОскільки $b=d\\neq 0$, чисельник і знаменник можна скоротити на $b$:\n$$f(x)=\\frac{-bx+b}{-\\frac{2}{3}bx+b}=\\frac{3(1-x)}{3-2x}.$$\n\nПеревірка: $f(0)=\\frac{3}{3}=1$, $f(1)=0$, $f(2)=\\frac{-3}{-1}=3$, тож усі умови виконано.\n\nОтже, $f(3)=\\frac{3\\cdot(-2)}{3-6}=\\frac{-6}{-3}=2$.",
+      "answer": "$2$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states f(3) = 2, and the student's answer gives the value 2, which is the same requested value; omitting the label f(3) is only a formatting difference."
+      }
+    }
+  ]
+}

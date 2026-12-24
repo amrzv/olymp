@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/8.md#1",
+      "solution": "**Domain.** We need $x^2+y-1\\ge 0$. This also ensures $x^2+y\\ge 0$.\n\n**First equation.** On the domain $x^2+y\\ge 1$, so $\\sqrt{x^2+y}\\ge 1$. Also $|y+3|\\ge 0$. Therefore\n$$1=\\sqrt{x^2+y}+|y+3|\\ge 1+0=1.$$\nEquality must hold in both estimates:\n$$\\sqrt{x^2+y}=1,\\qquad |y+3|=0.$$\nHence $y=-3$ and $x^2=1-y=4$, so $x=\\pm 2$.\n\n**Second equation.** Here $x^2+y-1=0$, so the equation becomes $|x+3|=1$. This gives $x=-2$ or $x=-4$.\n\nCombined with $x=\\pm2$, only $x=-2$ remains.\n\n**Check** for $x=-2,\\ y=-3$:\n$$\\sqrt{4-3}+|-3+3|=1,\\qquad \\sqrt{4-3-1}+|-2+3|=1.$$\nBoth equations hold, so the system has exactly one solution.",
+      "answer": "$(x;\\,y)=(-2;\\,-3)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same ordered pair, x = -2 and y = -3. The semicolon separator and the explicit (x; y) labeling are only notational differences."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#2",
+      "solution": "Стовпці позначимо a–h, рядки 1–8; тура стартує на a1.\n\n**Стратегія першого гравця.** Спочатку він ходить a1→a8, а далі щоразу після ходу суперника пересуває туру по вертикалі якнайдалі (до кінця вільної частини стовпця). Доведемо, що такий хід завжди існує.\n\nНазвемо стовпець використаним, якщо перший гравець уже ходив по ньому.\n\n**Інваріант** після кожного ходу першого (тура стоїть у рядку r):\n1) у використаних стовпцях усі клітинки вже перетнуті;\n2) у кожному непорожньому максимальному блоці невикористаних сусідніх стовпців, що прилягає до стовпця тури (таких блоків не більше двох), усі стовпці мають однакові вільні клітинки. Це h послідовних рядків, рядок r є кінцем цього проміжку, і h ≥ w+1, де w — кількість стовпців у блоці.\n\n**База.** Після ходу a1→a8 є один блок b–h: w=7, h=8, r=8. Інваріант виконується.\n\n**Крок.** Використані стовпці другий гравець перетинати не може, тому він ходить по рядку r в межах одного з прилеглих блоків, у його d-й (рахуючи від тури) стовпець, де 1 ≤ d ≤ w. Оскільки h ≥ w+1 ≥ 2, у цьому стовпці залишаються вільними h−1 ≥ 1 клітинок, які утворюють суцільний відрізок поруч із турою. Перший пересуває туру в дальній кінець цього відрізка, тобто в рядок r′, що є другим кінцем старого проміжку. Тепер цей стовпець перетнуто повністю.\n\nБлок розпався на два:\n• між попереднім і новим стовпцями тури: ширина d−1, вільні рядки — старий проміжок без рядка r, тому їх h−1 ≥ w = (w−1)+1 ≥ (d−1)+1;\n• по інший бік нового стовпця: ширина w−d, вільних рядків h ≥ w+1 ≥ (w−d)+1.\n\nВ обох блоках r′ є кінцем вільного проміжку. Отже, інваріант зберігається.\n\n**Висновок.** На кожен хід другого гравця перший має відповідь. Кожен хід займає нові клітинки, тому гра скінченна, і зрештою не зможе походити саме другий гравець. Отже, перемагає перший.",
+      "answer": "Виграє перший гравець (той, хто ходить по вертикалі).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the first player wins. The student's parenthetical note, that this is the player who moves vertically, only describes the first player and does not change or contradict the conclusion."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#4",
+      "solution": "Let $a=\\tau(m)$, $b=\\tau(n+15)$, $c=\\tau(n^2+3n)$. Then $a^2+b^2+1=3c^2$.\n\n**1. Parity.** Every square is congruent to $0$ or $1 \\pmod 4$. If $c$ were even, then $3c^2\\equiv 0\\pmod 4$, while $a^2+b^2+1$ is congruent to $1, 2$ or $3 \\pmod 4$. This is impossible.\n\nSo $c$ is odd and $3c^2\\equiv 3\\pmod 4$. Hence $a^2+b^2\\equiv 2\\pmod 4$, so $a$ and $b$ are also odd.\n\n**2. Squares.** $\\tau(k)$ is odd exactly when $k$ is a perfect square: the divisors pair up as $d\\leftrightarrow k/d$, and a divisor is paired with itself only if $d=\\sqrt{k}$. Since $c=\\tau(n^2+3n)$ is odd, $n^2+3n$ is a perfect square.\n\n**3. Finding $n$.** For $n\\ge 1$,\n$$(n+1)^2=n^2+2n+1\\le n^2+3n<n^2+4n+4=(n+2)^2.$$\nThe only perfect square in $[(n+1)^2,(n+2)^2)$ is $(n+1)^2$. Therefore $n^2+3n=(n+1)^2$, which gives $n=1$.\n\n**4. Finding $m$.** For $n=1$ we have $\\tau(n+15)=\\tau(16)=5$ and $\\tau(n^2+3n)=\\tau(4)=3$. The equation becomes\n$$\\tau^2(m)+25+1=27,$$\nso $\\tau(m)=1$, and therefore $m=1$.\n\n**Check:** $1^2+5^2+1=27=3\\cdot 3^2$.",
+      "answer": "$(m,n)=(1,1)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer (m,n)=(1,1) gives the same ordered pair (1,1) as the reference; naming the variables is only a notational difference."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#5",
+      "solution": "Consider the equation modulo $7$. We have $7m^2\\equiv 0 \\pmod 7$ and $2007=7\\cdot 286+5$. So any integer solution would have to satisfy $n^3\\equiv 5 \\pmod 7$. Every integer $n$ is congruent modulo $7$ to one of $0,\\pm1,\\pm2,\\pm3$, and $0^3=0$, $(\\pm1)^3=\\pm1$, $(\\pm2)^3=\\pm8\\equiv\\pm1 \\pmod 7$, $(\\pm3)^3=\\pm27\\equiv\\mp1 \\pmod 7$. Hence a perfect cube can leave only the remainders $0$, $1$ or $6$ when divided by $7$. The remainder $5$ is impossible. Therefore no pair of integers $(m,n)$ satisfies $n^3+7m^2=2007$.",
+      "answer": "There are no such pairs: the equation has no integer solutions.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says \"the equation has no solutions\", and the student says there are no such pairs because the equation has no integer solutions. Both state that the solution set is empty. The mention of integer pairs most plausibly just restates the problem's domain, not an added restriction that changes the result."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/8.md#6",
+      "solution": "Припустимо, що для деякого дійсного $x$ обидва числа $a=x-\\sqrt3$ та $b=x^3+\\sqrt3$ раціональні.\n\nТоді $x=a+\\sqrt3$, тому\n$$b=(a+\\sqrt3)^3+\\sqrt3=a^3+3a^2\\sqrt3+9a+3\\sqrt3+\\sqrt3=(a^3+9a)+(3a^2+4)\\sqrt3.$$\n\nОскільки $3a^2+4\\ge 4>0$, на цей вираз можна поділити:\n$$\\sqrt3=\\frac{b-a^3-9a}{3a^2+4}.$$\n\nЧисла $a$ і $b$ раціональні, а знаменник відмінний від нуля, тому права частина є раціональним числом. Але $\\sqrt3$ ірраціональне. Отримали суперечність.\n\nОтже, числа $x-\\sqrt3$ та $x^3+\\sqrt3$ не можуть одночасно бути раціональними ні при якому дійсному $x$.",
+      "answer": "Ні, не можуть.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same negative conclusion: \"they cannot\". The student's added \"Ні\" (\"No\") only reinforces it."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/11.md#1",
+      "solution": "Assume real solutions. The pair $(0,0,0)$ always solves the system, so the solution is unique exactly when there is no nontrivial solution.\n\nFrom the first equation, $y=-(x+z)$. Then $xy+yz=y(x+z)=-(x+z)^2$, and the second equation becomes $-(x+z)^2+axz=0$, i.e. $x^2+(2-a)xz+z^2=0$.\n\nIf $z=0$, this gives $x=0$ and then $y=0$, which is the trivial solution. If $z\\neq 0$, set $t=x/z$. Then $t^2+(2-a)t+1=0$, and each real root $t$ gives a nontrivial solution $(tz,\\,-(t+1)z,\\,z)$.\n\nSo a nontrivial solution exists iff this quadratic has a real root, i.e. iff its discriminant $(2-a)^2-4=a(a-4)\\ge 0$.\n\nTherefore the solution is unique iff $a(a-4)<0$, i.e. $0<a<4$.",
+      "answer": "$a\\in(0,4)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the open interval (0,4) for a, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#2",
+      "solution": "Множина M складається з усіх дільників числа 48, тому відображення x → 48/x переводить M в себе і є інволюцією. Воно задає бієкцію на множині чотирьохелементних підмножин: S = {a,b,c,d} відображається в S' = {48/a, 48/b, 48/c, 48/d}. Для добутків маємо P(S)·P(S') = 48^4 = 5308416.\n\nНехай P(S) < 2009. Тоді P(S') > 5308416/2009 > 2600 > 2009. Отже, S' належить до підмножин із добутком більшим за 2009. Бієкція дає ін'єкцію з множини підмножин із добутком < 2009 у множину підмножин із добутком > 2009.\n\nЦя ін'єкція не сюр'єктивна. Підмножина {1,2,24,48} має добуток 2304 > 2009 і є образом самої себе. Якби вона була образом якоїсь підмножини S з P(S) < 2009, то S збігалася б з нею, що суперечить P(S) = 2304. Отже, цієї підмножини немає серед образів.\n\nЧисло 2009 = 7²·41 не є добутком елементів M (7 не ділить жодного елемента M), тому підмножин із добутком, рівним 2009, немає. Висновок: підмножин із добутком більшим за 2009 є строго більше.",
+      "answer": "Більше підмножин, у яких добуток елементів більший за 2009.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that there are more sets (subsets) whose product of elements exceeds 2009. The student's wording \"підмножин\" (subsets) instead of \"множин\" (sets) is the same notion in context, so the meaning is unchanged."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#4",
+      "solution": "Write q = xy+yz+zx. The condition is 2P(t)+2P(q)=P(2t^2) for every admissible quadruple.\n\nConstant P = c: 4c = c, so c = 0.\n\nNow let deg P = n ≥ 1 with leading coefficient a ≠ 0. I use the following density fact, which I state without a full proof. The quadric x^2+y^2+z^2=2t^2 has the rational point (1,1,1,1), so rational points are dense on it. Hence primitive integer solutions with pairwise distinct x, y, z, t and arbitrarily large t exist, and their directions (x:y:z:t) come arbitrarily close to any prescribed real point of the quadric. Primitive solutions are exactly those with gcd 1.\n\nAn example is (1,7,20,15): 1+49+400=450=2·15^2, and gcd = 1.\n\nFor a solution put r = q/t^2. This is a continuous function of the direction (x:y:z:t) on the real quadric, and it is not constant. For instance, x=y=z=t gives r = 3, while x=y=0, z=√2·t gives r = 0. So r takes a whole interval of values, and primitive solutions with t → ∞ can be found with r → r0 for any r0 in that interval.\n\nDivide the identity by a·t^{2n} and let t → ∞ along such a sequence. Then P(t)/t^{2n} → 0 (for n ≥ 1), P(q)/t^{2n} → a·r0^n/a = r0^n after dividing by a, and P(2t^2)/(a·t^{2n}) → 2^n. This gives 2 r0^n = 2^n, i.e. r0^n = 2^{n-1}.\n\nBut r0 can be chosen to take infinitely many different values in an interval, while r0^n = 2^{n-1} has at most two real solutions. This is a contradiction, so no polynomial of degree n ≥ 1 works.\n\nThe only solution is P ≡ 0, which clearly satisfies the condition.",
+      "answer": "P(x)\\equiv 0",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer lists three solutions: P(x) = x, P(x) = 0, and P(x) = -2. The student gave only P(x) ≡ 0, so the solution set is incomplete and the answers are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#5",
+      "solution": "Let f(t)=\\sqrt[3]{2t^3+t-2}. The function 2t^3+t-2 is strictly increasing, and so is the cube root, so f is strictly increasing. The system becomes x=f(y), y=f(z), z=f(x).\n\nSuppose x>y. Then f(x)>f(y), so z>x. Then f(z)>f(x), so y>z. This gives x>y>z>x, a contradiction. The case x<y is excluded in the same way, so x=y. Then y=f(z)=f(y)... more directly, x=y gives z=f(x)=f(y)=x, so x=y=z.\n\nSubstituting into the first equation: x^3=2x^3+x-2, so x^3+x-2=0. This factors as (x-1)(x^2+x+2)=0. Since x^2+x+2 has discriminant 1-8<0, the only real root is x=1.\n\nCheck: 1=2+1-2 holds in every equation. So the only solution is x=y=z=1.",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the single solution x = y = z = 1, i.e. (x,y,z) = (1,1,1). Only the notation differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#6",
+      "solution": "Let k=|m|, which can be any integer k\\ge 0. The condition becomes f(nk)+f(n(k+2))=2f(n(k+1)) for all integers n and all k\\ge 0.\n\nPut g(n)=f(n)-f(0). Constants satisfy the same equation, so g satisfies it too, and g(0)=0.\n\nTake n=1. Then g(k)+g(k+2)=2g(k+1) for all k\\ge0. So g is an arithmetic progression on the nonnegative integers. Since g(0)=0, we get g(k)=Bk for k\\ge0, where B=g(1).\n\nTake n=-1. Then g(-k)+g(-k-2)=2g(-k-1) for k\\ge0. Hence g(-k)=Ck for k\\ge0, where C=-g(-1) is an integer. This gives g(n)=Cn for n\\le 0.\n\nSo f(n)=A+Bn for n\\ge0 and f(n)=A+Cn for n\\le0, where A=f(0).\n\nCheck: if n\\ge0, all arguments nk, n(k+1), n(k+2) are \\ge0, and f is linear (A+Bx) there. Then the left side is 2A+Bn(2k+2), which equals the right side 2A+2Bn(k+1). If n<0, all arguments are \\le0, and f is linear (A+Cx) there. The same computation works with C in place of B. So all such functions satisfy the equation, for any integers A, B, C.",
+      "answer": "f(n)=A+Bn for n\\ge 0 and f(n)=A+Cn for n<0, where A, B, C are arbitrary integers (equivalently f(n)=A+Bn for n\\ge0, f(n)=A+Cn for n\\le0).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe a function that is linear with intercept constant b (or A) on the positive integers and on the negative integers, with possibly different integer slopes. At n=0 both give f(0)=b=A, because both formulas reduce to the constant term there. The reference does not state the case n=0, so this reading is implied rather than explicit. The student's parameters A, B, C match the reference's b, a, c, all arbitrary integers, so the two answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#8",
+      "solution": "Let n be the number of cities. The condition is a graph with minimum degree at least m, connected, with no Hamiltonian path.\n\nLower bound: by Ore's theorem for paths, if every two non-adjacent vertices have degree sum at least n-1, the graph has a Hamiltonian path. If n ≤ 2m+1, then any two vertices have degree sum at least 2m ≥ n-1, so a Hamiltonian path exists. Hence a counterexample needs n ≥ 2m+2.\n\nExample for n = 2m+2: take the complete bipartite graph K_{m,m+2}. Every vertex has degree at least m, and the graph is connected. Any path alternates between the two parts, so it visits at most m+(m+1) = 2m+1 vertices. A path through all 2m+2 vertices is therefore impossible.\n\nThe smallest number of cities is 2m+2.",
+      "answer": "2m+2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference final answer is 2m+2, and the student's answer is also 2m+2. The reference's solution text only supports this: a route exists for n ≤ 2m+1, so 2m+2 is the threshold."
+      }
+    }
+  ]
+}

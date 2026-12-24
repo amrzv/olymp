@@ -1,0 +1,35 @@
+{
+  "model": "utter-project_eurollm-22b-instruct-2512",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#1",
+      "solution": "```json\n{\n  \"solution\": \"Дано рівняння: $x - \\frac{2}{3}x = x - \\frac{2}{3}x + 1$.\\nРозв'язуємо відносно невідомої $x$: $\\\\frac{1}{3}\\\\cdot x = \\\\frac{4}{3}$.\\nЗвідси: $x = 4$. Отже, довжина всього шляху становить 4 км.\",\n  \"final_answer\": \"\\\\dfrac{4}{3}km\"\n}\n```",
+      "answer": "\\boxed{\\dfrac{4}{3}}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that the total distance is 9 kilometers, which is a numerical value in km. The student's answer presents a fraction (4/3) without specifying units or indicating it represents a distance measurement."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#2",
+      "solution": "{\n  \"solution\": \"Дано трикутник $ABC$, де $AD$ - бісектриса з вершини $A$, $BH$ - висота з вершини $B$ та $EF$ - серединний перпендикуляр до сторони $AB$. Всі ці лінії перетинаються в одній точці. Позначимо цю точку як $P$.\n1) Оскільки $AD$ є бісектрисою, то $D$ - середина гіпотенузи $BC$, і отже $\\angle BAC = 90^\\circ$. Це означає, що трикутник $ABC$ прямокутний з кутом при вершині $A$.\n2) Оскільки $EF$ є серединним перпендикуляром до сторони $AB$, то $F$ - середина відрізка $AB$. За умовою висота $BH$ також перетинається з $EF$ в точці $P$. Це означає, що трикутник $ABC$ є прямокутним і рівнобедрений.\n3) В такому випадку кут при вершині $A$ буде дорівнювати $\\angle BAC = \\arcsin\\left(\\frac{AB}{BC}\\right)$.\n4) Оскільки $AD$ є бісектрисою, то за теоремою косинусів можна знайти значення $\\cos A$:\n   $$\n   \\cos A = \\frac{b^2 + c^2 - a^2}{2bc}\n   $$\n   де $a$, $b$, $c$ - довжини сторін трикутника. Оскільки $ABC$ рівнобедрений, то $\\angle BAC = 90^\\circ$. Тоді:\n   $$\n   1 + \\cos A = b^2 + c^2 > a^2\n   $$\n5) Таким чином, кут при вершині $A$ дорівнює $\\arcsin\\left(\\frac{AB}{BC}\\right)$, тобто $90^\\circ$.\",\n  \"final_answer\": \"\\\\angle A = 90^\\circ\"\n}",
+      "answer": "The final answer is \\( \\boxed{90^\\circ} \\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer '\\boxed{90^\\circ}' represents an angle measurement in degrees equal to 90°, while the reference answer states that \\angle A is 60°. These are two distinct angles and therefore not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#3",
+      "solution": "Спочатку розглянемо дві можливі ситуації для абсолютного виразу в рівнiнні. Вiдiмiмо з обох сторiнок числа, щоб розбити рiвняння на двi окремi частини: \n\n$ |x-1| = \\frac{5+3}{2} $ та $ |x+1| = \\frac{-(5+3)}{2} $\n\nЗменшення першого значеня з обох сторiнок, отримаємо: $ x = \\pm 4 $. \nДля другої частини рiвняння, ми маємо $ x = -7 $, тому що абсолютне значення не може бути негативним. Таким чином, розв'язками цього рiвняння є $ x_1 = -7 $ i $ x_2 = 4 $.",
+      "answer": "$ \\left\\{-7,\\ 4\\right\\} $",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student provided a set containing two values (-7 and 4), while the reference answer provides specific x1 and x2 solutions. The sets are not the same mathematical result."
+      }
+    }
+  ]
+}

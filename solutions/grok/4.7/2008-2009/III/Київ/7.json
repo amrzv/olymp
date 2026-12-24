@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#1",
+      "solution": "Let S be the pre-discount price of the goods. The amount paid is then S when S < 300, 0.96 S when 300 ≤ S < 600, and 0.9 S when S ≥ 600. The largest admissible S (to the nearest kopeck) must be found for each given amount of money M.\n\nWhen M = 594 the value S = 594/0.9 = 660 lies in the 10 % bracket and produces a payment of exactly 594. No larger S is possible, and every S belonging to a weaker discount bracket is strictly smaller than 660. Thus the maximum is 660 грн.\n\nWhen M = 534 every S ≥ 600 requires a payment of at least 540, which exceeds 534. The value S = 534/0.96 = 556.25 lies in the 4 % bracket and produces a payment of exactly 534. No larger S is attainable. Thus the maximum is 556.25 грн.",
+      "answer": "1. 660 грн; 2. 556.25 грн",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The numerical values are identical (660 and 556.25). Adding the currency abbreviation \"грн\" is a notation/language difference that does not alter the mathematical result or introduce a conflicting unit."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#2",
+      "solution": "The chessboard colouring has 25 black cells and 24 white cells, and the token begins on a black cell. Consequently it is enough to exhibit a walk that enters every white cell an odd number of times and every black cell an even number of times: each white cell is then flipped to black and each black cell remains black.\n\nSuch a walk is obtained by concatenation of excursions. For every white cell $t$ choose any path from the starting cell $s$ to $t$ and traverse that path to $t$ and immediately back to $s$. The resulting excursion enters $s$ once, enters $t$ once and enters every other cell an even number of times. Performing one such excursion for each of the 24 white cells produces a closed walk whose total entry-parity vector is precisely the sum of the 24 vectors $e_s+e_t$. Because there are evenly many summands, the coefficient of $e_s$ vanishes and one is left with odd parity on every white cell and even parity on every black cell, as required.\n\nExecuting the walk therefore turns the whole board black.",
+      "answer": "Так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are affirmative responses in Ukrainian: \"Можна\" means \"it is possible/one can\" and \"Так\" means \"yes,\" which are interchangeable paraphrases for the same positive mathematical conclusion."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#3",
+      "solution": "Since \\(m n^2=2009(n+1)\\) and \\(\\gcd(n,n+1)=1\\), it follows that \\(n\\) divides \\(2009\\). Thus the positive divisors of \\(2009=7^2\\cdot41\\) are the only candidates for \\(n\\): \\(1,7,49,41,287,2009\\). Substituting \\(2009=nk\\) into the original equation yields the further necessary condition that \\(n^2\\) divides \\(2009\\). The only such divisors are \\(n=1\\) and \\(n=7\\). These give the respective values \\(m=4018\\) and \\(m=328\\), both natural numbers. Direct verification confirms that no other divisor of \\(2009\\) works.",
+      "answer": "(m,n)=(4018,1),(328,7)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same ordered pairs (4018,1) and (328,7). Differences in separators, the Ukrainian conjunction, and the explicit (m,n) label are purely notational."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#4",
+      "solution": "The figure shows a complete 4-by-4 grid of rectangles. Denote the column widths by a, b, c, d and the row heights by p, q, r, s. The given areas yield the relations ap=2, bp=4, bq=8, cq=16, cr=20 and dr=25. These imply the proportionalities b=2a, c=4a and d=5a together with p=2/a, q=4/a and r=5/a. The total area of the large rectangle is then 12a*(11/a+s)=168, which forces as=3. The four bottom-row areas are therefore as=3, bs=6, cs=12 and ds=15.",
+      "answer": "3, 6, 12, 15",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same numbers in the same order: 3, 6, 12, 15. They are identical and therefore mathematically equivalent."
+      }
+    }
+  ]
+}

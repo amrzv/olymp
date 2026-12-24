@@ -1,0 +1,55 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/9.md#1",
+      "solution": "Since \\((y-4)^2\\le 1\\), we have \\(3\\le y\\le 5\\). Thus \\(|x|+|y|=|x|+y\\ge 3\\), with equality at \\((0,3)\\). For the maximum, Cauchy–Schwarz gives \\(|x|+(y-4)\\le \\sqrt{2}\\sqrt{x^2+(y-4)^2}=\\sqrt{2}\\). Hence \\(|x|+y\\le 4+\\sqrt{2}\\), with equality at \\((x,y)=(\\pm 1/\\sqrt{2},\\,4+1/\\sqrt{2})\\).",
+      "answer": "\\(\\min=3,\\qquad \\max=4+\\sqrt{2}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give a minimum of 3 and a maximum of 4 + √2 for |x| + |y|."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#2",
+      "solution": "Let \\(x=a^2,\\ y=b^2,\\ z=c^2\\), and set \\(S=x+y+z\\). The new squares are \\(2S-3x,\\ 2S-3y,\\ 2S-3z\\), so their sum is \\(3S\\). Since the initial sum of squares is \\(9+19+22=50\\), after \\(n\\) steps it is \\(50\\cdot 3^n\\).\n\n1) The target sum of squares is \\(12\\cdot 3^{2007}\\), which is not divisible by \\(5\\), whereas \\(50\\cdot 3^n\\) is. Thus the first target is impossible.\n\n2) The target sum of squares is \\(50\\cdot 3^{2008}\\), forcing \\(n=2008\\). After two steps, the square corresponding to \\(x\\) is \\(2(3S)-3(2S-3x)=9x\\), and likewise for \\(y,z\\). Thus every two steps multiply the unordered triple of squares by \\(9\\). After \\(2008\\) steps it is therefore \\(3^{2008}\\{9,19,22\\}\\), not \\(3^{2008}\\{4,13,33\\}\\).",
+      "answer": "1) No. 2) No.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says it is not possible in either part, which matches the student’s “No” for each part."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#5",
+      "solution": "Let \\(P=n^3+2009n^2+27n\\). Completing the cube gives \\(P+27=(n+3)^3+2000n^2\\). Since \\(P\\) ends in 3, \\(P+27\\) is divisible by 10, so \\((n+3)^3\\) is also divisible by 10. Hence both 2 and 5 divide \\(n+3\\), and therefore \\(1000\\mid(n+3)^3\\). As \\(2000n^2\\) is also divisible by 1000, we obtain \\(P\\equiv-27\\equiv973\\pmod{1000}\\).",
+      "answer": "Hundreds: \\(9\\); tens: \\(7\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "97 has 9 tens and 7 ones. The student instead specifies 9 hundreds and 7 tens."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#6",
+      "solution": "For positive integers \\(a,b\\), we have \\(|a-b|<a+b\\), so \\(\\frac{a-b}{a+b}\\) lies strictly between \\(-1\\) and \\(1\\). Thus no positive integer can be appended, and the finite initial list cannot yield every natural number. Even if zero is counted as natural, every defined quotient has absolute value at most \\(1\\), so no number greater than \\(1\\) can be added.",
+      "answer": "No such \\(n\\) or initial list exists.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference gives two possibilities, {1,2} or {1,3}, whereas the student says no solution exists."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#8",
+      "solution": "The first rows must all be different, and there are only \\(2^4=16\\) possible first rows. Thus at most 16 squares can be colored.\n\nFor each possible first row, construct a square by shifting each row cyclically one position to the left to obtain the next row. Then, for every \\(k=1,2,3,4\\), both row \\(k\\) (read from left to right) and column \\(k\\) (read from top to bottom) are the first row shifted cyclically left by \\(k-1\\) positions. Since a fixed shift is bijective, different first rows give different corresponding rows and columns. Hence all 16 squares can be used.",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 16."
+      }
+    }
+  ]
+}

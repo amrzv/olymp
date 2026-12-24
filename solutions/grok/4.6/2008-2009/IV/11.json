@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/11.md#1",
+      "solution": "The zero triple \\((x,y,z)=(0,0,0)\\) satisfies the system for every real \\(a\\). Substituting \\(z=-x-y\\) into the second equation yields the homogeneous quadratic\n\\[ax^2+axy+y^2=0.\\]\nThe associated symmetric matrix is \\(\\begin{pmatrix}a&a/2\\\\a/2&1\\end{pmatrix}\\). Its trace is \\(a+1\\) and its determinant is \\(a(4-a)/4\\). Consequently the quadratic form is positive definite if and only if \\(0<a<4\\). In that case the only real solution is \\(x=y=0\\), hence \\(z=0\\).\n\nIf \\(a\\le0\\) or \\(a\\ge4\\) the form is indefinite or semi-definite, so it vanishes on a whole line through the origin. Scaling then produces infinitely many solutions of the original system.\nThus the system has a unique real solution precisely when \\(0<a<4\\).",
+      "answer": "0<a<4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same open interval: a is strictly between 0 and 4."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#2",
+      "solution": "Елементи множини $M$ мають вигляд $2^a3^b$, де $a\\in\\{0,1,2,3,4\\}$ і $b\\in\\{0,1\\}$. Добуток чотирьох елементів дорівнює $2^x3^k$, де $k$ — кількість обраних елементів із множником $3$, а $x$ — сума відповідних показників при $2$. Оскільки $2009=7^2\\cdot41$ не є числом вигляду $2^x3^k$, рівність добутку $2009$ неможлива.\n\nПорівняння $2^x3^k$ з $2009$ дає пороги:\n- $k=0$: $x\\ge11$;\n- $k=1$: $x\\ge10$;\n- $k=2$: $x\\ge8$;\n- $k=3$: $x\\ge7$;\n- $k=4$: $x\\ge5$.\n\nПідмножини множини показників $\\{0,1,2,3,4\\}$ фіксованого розміру перелічуються разом із їхніми сумами. Для кожної пари розмірів $(4-k,k)$ підраховується кількість пар підмножин, для яких сума показників $x$ не менша за відповідний поріг:\n- $k=0$: $0$ підмножин із добутком $>2009$ (усі $5$ менші);\n- $k=1$: $13$ більших і $37$ менших;\n- $k=2$: $58$ більших і $42$ менших;\n- $k=3$: $37$ більших і $13$ менших;\n- $k=4$: $5$ більших (усі $5$).\n\nЗагалом отримуємо $113$ підмножин із добутком $>2009$ і $97$ підмножин із добутком $<2009$. Отже, більше підмножин із добутком, більшим за $2009$.",
+      "answer": "більше підмножин з добутком $>2009$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers assert that there are more (sub)sets whose product of elements is greater than 2009. Wording differences (множин vs підмножин, full clause vs shorthand with >2009) are linguistic/notational, not a change in the mathematical claim."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#4",
+      "solution": "The zero polynomial satisfies the given condition identically. To show it is the only such polynomial, consider the parametric family of solutions\n\\[ x=6v^2-4v-1,\\quad y=4v,\\quad z=6v^2+4v-1,\\quad t=6v^2+1\\]\nfor each natural number \\(v\\). Direct verification shows that these are pairwise distinct natural numbers satisfying \\(x^2+y^2+z^2=2t^2\\) and \\(\\gcd(x,y,z,t)=1\\). For this family one has\n\\[ p:=xy+yz+zx=36v^4+48v^3-28v^2-8v+1.\\]\nThus any polynomial \\(P\\) satisfying the hypothesis must obey\n\\[ 2P(6v^2+1)+2P(36v^4+48v^3-28v^2-8v+1)=P\\bigl(2(6v^2+1)^2\\bigr)\\]\nfor every natural number \\(v\\). The two sides are polynomials in \\(v\\), so the equality is an identity of polynomials.\n\nLet \\(n=\\deg P\\) and let \\(a_n\\) be the leading coefficient of \\(P\\). The left-hand side has degree \\(4n\\) with leading term \\(2a_n 36^n v^{4n}\\), while the right-hand side has the same degree with leading term \\(a_n 72^n v^{4n}\\). Equating leading coefficients yields \\(2\\cdot 36^n=72^n\\). Since \\(72=2\\cdot 36\\), this simplifies to \\(2=2^n\\), hence \\(n=1\\) (the case \\(n=0\\) forces the constant value of \\(P\\) to be zero, already considered).\n\nNow suppose \\(P(x)=ax+b\\). Substituting the parametric expressions produces the identity\n\\[ 2a(48v^3-34v^2-8v+1)+3b\\equiv 0,\\]\nwhich forces \\(a=b=0\\). Consequently the only possibility is the zero polynomial.",
+      "answer": "P(x)=0",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference lists three polynomials, P(x)=x, P(x)=0, and P(x)=-2. The student reports only P(x)=0, which is a proper subset and therefore not the same result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#5",
+      "solution": "Rewrite the equations in the equivalent form\n\\[\nx^3-y=2(y^3-1),\\qquad y^3-z=2(z^3-1),\\qquad z^3-x=2(x^3-1).\n\\]\nThis yields the identities\n\\[\n(x-1)(x^2+x+1)=(y-1)(2y^2+2y+3)\n\\]\nand the two cyclic analogues. The quadratic factors are always positive, so the quantities \\(x-1\\), \\(y-1\\) and \\(z-1\\) have the same sign. Consequently either \\(x=y=z=1\\), or all three variables are strictly greater than \\(1\\), or all three are strictly less than \\(1\\).\n\nThe first case satisfies the original system. In the remaining two cases consider the auxiliary polynomial \\(u(t)=t^3+t-2\\). Note that \\(u\\) is strictly increasing and \\(u(1)=0\\).\n\nIf \\(x,y,z>1\\) then \\(u(y)>0\\), so \\(x^3>y^3\\) and therefore \\(x>y\\). The same argument gives \\(y>z\\) and \\(z>x\\), which is impossible.\n\nIf \\(x,y,z<1\\) then \\(u(y)<0\\), so \\(x^3<y^3\\) and therefore \\(x<y\\). The same argument gives \\(y<z\\) and \\(z<x\\), which is likewise impossible.\n\nHence the only real solution is \\(x=y=z=1\\).",
+      "answer": "(x,y,z)=(1,1,1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x, y, and z are all equal to 1; the chained equalities and the ordered triple are equivalent notations for the same unique solution."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#6",
+      "solution": "Let \\(c=f(0)\\). The given functional equation is equivalent to the statement that, for every fixed integer \\(n\\), the sequence \\(a_k=f(nk)\\) (\\(k=0,1,2,\\dots\\)) is arithmetic. Consequently\n\\[f(kn)=c+k(f(n)-c)\\qquad\\text{for all }n\\in\\mathbb{Z}\\text{ and all }k\\ge0.\\]\nTaking \\(n=1\\) shows that there exists an integer \\(A\\) such that\n\\[f(x)=c+Ax\\qquad\\text{for all }x\\ge0.\\]\nTaking \\(n=-1\\) shows that there exists an integer \\(B\\) such that\n\\[f(x)=c+Bx\\qquad\\text{for all }x\\le0.\\]\n(The two expressions agree at \\(x=0\\).) Any function of this form (with \\(A,B,c\\in\\mathbb{Z}\\)) satisfies the original equation, because for each fixed \\(n\\) the three arguments \\(n|m|\\), \\(n(|m|+1)\\) and \\(n(|m|+2)\\) all lie on the same side of zero (or are zero) and the restriction of \\(f\\) to each of the two half-lines is affine. Thus these are precisely the solutions.",
+      "answer": "f(x)=\\begin{cases}Ax+C&x\\ge0\\\\Bx+C&x\\le0\\end{cases}\\quad(A,B,C\\in\\mathbb{Z})",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The two piecewise formulas are not the same object: the reference is stated only on positive and negative integers (and does not define the function at 0), while the student formula is on x\\ge0 and x\\le0 (hence includes 0, and is not restricted to integers). Notation for coefficients is irrelevant, but the domains and the treatment of 0 differ substantively."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/11.md#8",
+      "solution": "The problem is equivalent to finding the minimal order of a connected graph \\(G\\) with minimum degree \\(\\delta(G)\\ge m\\ge 3\\) that admits no Hamiltonian path.\n\nA classical sufficient condition states that every graph on \\(n\\) vertices with \\(\\delta\\ge(n-1)/2\\) possesses a Hamiltonian path. (To see this, add a new universal vertex; the resulting graph on \\(n+1\\) vertices satisfies Dirac’s hypothesis and is therefore Hamiltonian, so deleting the extra vertex yields a Hamiltonian path in the original graph.) Consequently, if \\(n\\le 2m+1\\) then \\(m\\ge(n-1)/2\\), and every connected graph of order \\(n\\) with minimum degree at least \\(m\\) is traceable. Thus no example of the required kind can have fewer than \\(2m+2\\) vertices.\n\nThe bound is realized by the complete bipartite graph \\(K_{m,m+2}\\). This graph is connected, has minimum degree \\(m\\), and is non-traceable because the part sizes differ by 2 (any path alternates between the parts, so it can cover at most \\(m+(m+1)\\) vertices).\n\nHence the smallest possible number of cities is exactly \\(2m+2\\).",
+      "answer": "2m+2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same expression 2m+2; LaTeX delimiters and surrounding solution text do not change the mathematical result."
+      }
+    }
+  ]
+}

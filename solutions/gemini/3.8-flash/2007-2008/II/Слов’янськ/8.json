@@ -1,0 +1,25 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#2",
+      "solution": "Нехай $P$ — спільна точка перетину бісектриси кута $A$, висоти з вершини $B$ та серединного перпендикуляра до сторони $AB$.\n\n1. Оскільки точка $P$ лежить на серединному перпендикулярі до відрізка $AB$, маємо $PA = PB$, звідки трикутник $PAB$ — рівнобедрений, і $\\angle PBA = \\angle PAB$.\n2. Оскільки промінь $AP$ є бісектрисою кута $A$, то $\\angle PAB = \\frac{1}{2}\\angle A$. Отже, $\\angle PBA = \\frac{1}{2}\\angle A$.\n3. Точка $P$ належить висоті, проведеній з вершини $B$ до прямої $AC$. Позначимо основу цієї висоти через $H$ ($BH \\perp AC$). Оскільки промінь $AP$ лежить усередині кута $A$, точка $P$ лежить на відрізку $BH$, що можливо лише при $\\angle A < 90^\\circ$. \n4. У прямокутному трикутнику $ABH$ (де $\\angle AHB = 90^\\circ$) кут $\\angle ABH = 90^\\circ - \\angle A$.\n5. Оскільки промені $BP$ та $BH$ збігаються, маємо $\\angle PBA = \\angle ABH = 90^\\circ - \\angle A$.\n\nПрирівнюючи два вирази для $\\angle PBA$, отримуємо:\n$$\\frac{1}{2}\\angle A = 90^\\circ - \\angle A \\implies \\frac{3}{2}\\angle A = 90^\\circ \\implies \\angle A = 60^\\circ.$$\n\nВипадок $\\angle A \\ge 90^\\circ$ не дає розв'язків, оскільки при $\\angle A = 90^\\circ$ висота з $B$ паралельна серединному перпендикуляру до $AB$, а при $\\angle A > 90^\\circ$ основа висоти $H$ та точка $P$ лежать по різні боки від прямої $AB$.",
+      "answer": "60^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student provides the value 60^\\circ, which is mathematically equivalent to \\angle A = 60^\\circ, omitting only the variable label."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/8.md#3",
+      "solution": "О 9:00 годинна стрілка перебуває на поділці 9 (що відповідає 45 хвилинним поділкам або куту $270^\\circ$), а хвилинна стрілка — на поділці 12 (0 хвилинних поділок або кут $0^\\circ$).\n\nШвидкість руху хвилинної стрілки становить $1$ хвилинну поділку за хвилину (або $6^\\circ/\\text{хв}$), а годинної стрілки — $\\frac{1}{12}$ хвилинної поділки за хвилину (або $0{,}5^\\circ/\\text{хв}$).\n\nШвидкість зближення стрілок дорівнює:\n$$v_{\\text{збл}} = 1 - \\frac{1}{12} = \\frac{11}{12}\\text{ поділок/хв}.$$\n\nЩоб хвилинна стрілка наздогнала годинну, їй потрібно ліквідувати відставання у 45 поділок:\n$$t = \\frac{45}{\\frac{11}{12}} = \\frac{45 \\times 12}{11} = \\frac{540}{11} = 49\\frac{1}{11}\\text{ хв}.$$",
+      "answer": "49\\frac{1}{11}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student provides the exact numerical value of the reference answer ($49\\frac{1}{11}$), omitting only the surrounding natural language text and units ('In ... minutes'), which typically represents the requested quantity from the problem context."
+      }
+    }
+  ]
+}

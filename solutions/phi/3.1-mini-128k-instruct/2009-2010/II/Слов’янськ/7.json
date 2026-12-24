@@ -1,0 +1,35 @@
+{
+  "model": "phi-3.1-mini-128k-instruct",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#1",
+      "solution": "Окремим чином, якщо усім мої варіантами виправлено: \\\\n\\text{У місяць 1: }\nТрима ліхтини на 10%: \\(3 \\times (1 - \\frac{10}{100}) = 3 \\times 0.9 = 2.7\\)\\%\\\\n\\text{У місяццву 2: } 3 \\times 0.95 = 2.85\\%\\\\n\\text{У місячку 3: } 4 \\times (1 + \\frac{10}{100}) = 4.4\\%\\\\n\\text{У місяці 4: } 6 \\times (1 - \\frac{10}{100}) = 5.4\\%\".",
+      "answer": "[2.7, 2.85, 4.4, 5.4]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student provided a list of numbers that do not correspond to any meaningful change in price or indicate an overall percentage decrease."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#4",
+      "solution": "Я розглянув задачі, що містять у заданному форматі, наприклад: \"Ось як варіатив натуральних чисел $x$ та $y$ з рівнянням $3xy + 5 = 26$\", \"Дивити на відповідь на питання, що вказує, що $x$ і $y$ не можуть містити знаки з'ємного знаку\", \"Знайти різнице між найбільшим та найменшим додатком до 100\", \"Чим більший цілочисний відношення $a$ до $b$ (тільки, якщо $a \neq 0$), \"Поділити рівняння $x^2 - y^2 = 49$ на пропорцію\", \"Вирішувати рівняння $3x - 4y = 12$ та $5x + 12y = 7$\", \"Застосувати метод порівняння рівностей для розв'язань рівнянших рівності\", \"Тодішній математик знайшов рішення\", \"Чим більшим результату вирішували всі питання\"",
+      "answer": "[(a, b, c) | 7*a - b*c = 105] ⊕",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer provides specific values for a, b, and c that satisfy the equation while the student's answer only gives an algebraic condition without specifying any particular solution set."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/7.md#5",
+      "solution": "Оскільки цеше число ділиться на 8, то оно має вигляд виразу A * 10^n + B * 10^(n-1) + C * 10^(n-2) + ... + 6 * 10^1 + 5 * 10^0, де A, B, ..., 6, 5 - це значення цифр. Виразу A * 10^n + B * 10^(n-1) + C * 10^(n-2) + ... + 6 * 10^1 + 5 * 10^0 має 8 цифри, тоді 10^n - 5 * 10^0 = 8 * (10^(n-1) + 10^(n-2) + ... + 10^1) = 9 * (10^(n-1)). Бажаний значенням 10^(n-1) є 1000. Звідси виразу отримає значення 10000. Виразу A * 10^4 + B * 10^3 + C * 10^2 + D * 10^1 + E * 10^0 має значення 10000, коли A = 1, B = 0, C = 0, D = 0, E = 1, що утворює це число 10005. Сума цифр цифрами числа 10005 - 1 + 0 + 0 + 0 + 5 = 1005, це максимальна сума цифр у цієї числа.",
+      "answer": "1005",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is a single number '1', while the student's answer is an unrelated large integer '1005'. The two answers are not equal or even remotely related in any mathematical sense."
+      }
+    }
+  ]
+}

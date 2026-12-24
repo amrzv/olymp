@@ -1,0 +1,65 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/11.md#1",
+      "solution": "Let $X = 3a^2 + 2b$ and $Y = 3b^2 + 2a$. For any two real numbers $X$ and $Y$, the maximum is always at least their arithmetic mean:\n\\[\n\\max(X, Y) \\ge \\frac{X+Y}{2}.\n\\]\nWe compute the arithmetic mean of $X$ and $Y$:\n\\[\n\\frac{X+Y}{2} = \\frac{(3a^2 + 2a) + (3b^2 + 2b)}{2} = \\frac{3}{2}\\left(a + \\frac{1}{3}\\right)^2 + \\frac{3}{2}\\left(b + \\frac{1}{3}\\right)^2 - \\frac{1}{3}.\n\\]\nSince $\\left(a + \\frac{1}{3}\\right)^2 \\ge 0$ and $\\left(b + \\frac{1}{3}\\right)^2 \\ge 0$, it follows that:\n\\[\n\\max(X, Y) \\ge \\frac{X+Y}{2} \\ge -\\frac{1}{3}.\n\\]\nThe lower bound $-\\frac{1}{3}$ is attained if and only if $a + \\frac{1}{3} = 0$, $b + \\frac{1}{3} = 0$, and $X = Y$, which uniquely yields $a = -\\frac{1}{3}$ and $b = -\\frac{1}{3}$. At this point, $X = Y = 3\\left(-\\frac{1}{3}\\right)^2 + 2\\left(-\\frac{1}{3}\\right) = -\\frac{1}{3}$, so $\\max(X, Y) = -\\frac{1}{3}$.\n\nThus, the minimum is achieved if and only if $a = b = -\\frac{1}{3}$.",
+      "answer": "a = b = -\\frac{1}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a and b are both equal to -1/3, with only minor differences in formatting/LaTeX syntax."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#2",
+      "solution": "Розглянемо рівняння $2^{2k+1} + 9 \\cdot 2^k + 5 = n^2$ для цілих невід'ємних чисел $k, n$.\n\n1. Якщо $k = 0$, то:\n$$2^{2\\cdot 0 + 1} + 9 \\cdot 2^0 + 5 = 2 + 9 + 5 = 16 = 4^2.$$\nОскільки $n \\ge 0$, маємо $n = 4$. Отже, пара $(k, n) = (0, 4)$ є розв'язком.\n\n2. Якщо $k = 1$, то:\n$$2^3 + 9 \\cdot 2^1 + 5 = 8 + 18 + 5 = 31,$$\nщо не є точним квадратом ($5^2 = 25 < 31 < 36 = 6^2$).\n\n3. Якщо $k = 2$, то:\n$$2^5 + 9 \\cdot 2^2 + 5 = 32 + 36 + 5 = 73,$$\nщо також не є точним квадратом ($8^2 = 64 < 73 < 81 = 9^2$).\n\n4. Якщо $k \\ge 3$, то $2k + 1 \\ge 7 \\ge 3$, звідки обидва доданки $2^{2k+1}$ та $9 \\cdot 2^k$ діляться на $2^3 = 8$. Розглянемо ліву частину рівняння за модулем 8:\n$$n^2 = 2^{2k+1} + 9 \\cdot 2^k + 5 \\equiv 0 + 0 + 5 \\equiv 5 \\pmod 8.$$\nПроте квадрат будь-якого цілого числа при діленні на 8 може давати лише остачі 0, 1 або 4:\n- якщо $n = 2m$, то $n^2 = 4m^2 \\equiv 0$ або $4 \\pmod 8$;\n- якщо $n = 2m+1$, то $n^2 = 4m(m+1) + 1 \\equiv 1 \\pmod 8$.\n\nОскільки остача 5 неможлива, при $k \\ge 3$ рівняння розв'язків не має.\n\nТаким чином, єдиним розв'язком є $k = 0, n = 4$.",
+      "answer": "k = 0, n = 4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer specifies the exact same values for the variables k and n as the reference answer."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#4",
+      "solution": "Нехай $s_k = x^k + y^k$ для натуральних $k \\ge 1$, зокрема $s_1 = x+y = \\alpha \\notin \\mathbb{Q}$. Позначимо $p = xy$. \n\nДля будь-якого $k \\ge 2$ маємо рекурентне співвідношення:\n\\[\ns_k = \\alpha s_{k-1} - p s_{k-2}.\n\\]\nПрипустимо, що $n \\ge 5$, тобто $s_2, s_3, s_4, s_5 \\in \\mathbb{Q}$. Тоді:\n\\[\ns_4 = \\alpha s_3 - p s_2 \\implies p s_2 = \\alpha s_3 - s_4,\n\\]\n\\[\ns_5 = \\alpha s_4 - p s_3 \\implies s_2 s_5 = \\alpha s_2 s_4 - (p s_2) s_3 = \\alpha s_2 s_4 - (\\alpha s_3 - s_4) s_3 = \\alpha(s_2 s_4 - s_3^2) + s_3 s_4.\n\\]\nЗвідси отримуємо рівність:\n\\[\n\\alpha(s_2 s_4 - s_3^2) = s_2 s_5 - s_3 s_4.\n\\]\nОскільки $s_2, s_3, s_4, s_5 \\in \\mathbb{Q}$, а число $\\alpha$ є ірраціональним, ця рівність можлива лише за умови:\n\\[\ns_2 s_4 - s_3^2 = 0.\n\\]\nЗ іншого боку, з тотожності Коші–Буняковського:\n\\[\ns_2 s_4 - s_3^2 = (x^2+y^2)(x^4+y^4) - (x^3+y^3)^2 = x^2 y^2 (x-y)^2.\n\\]\nОтже, $x^2 y^2 (x-y)^2 = 0$, тобто або $xy = 0$, або $x = y$:\n1. Якщо $xy = 0$, то одне з чисел дорівнює нулю (нехай $y = 0$). Тоді $x = \\alpha$, звідки $s_2 = \\alpha^2 \\in \\mathbb{Q}$ та $s_3 = \\alpha^3 \\in \\mathbb{Q}$. Якщо $s_2 \\ne 0$, то $\\alpha = s_3 / s_2 \\in \\mathbb{Q}$; якщо ж $s_2 = 0$, то $\\alpha = 0 \\in \\mathbb{Q}$, що суперечить ірраціональності $\\alpha$.\n2. Якщо $x = y$, то $\\alpha = 2x$, звідки $s_2 = 2x^2 = \\frac{\\alpha^2}{2} \\in \\mathbb{Q}$ та $s_3 = 2x^3 = \\frac{\\alpha^3}{4} \\in \\mathbb{Q}$. Аналогічно маємо $\\alpha = \\frac{2s_3}{s_2} \\in \\mathbb{Q}$ (або $\\alpha = 0 \\in \\mathbb{Q}$), суперечність.\n\nТаким чином, $n \\ge 5$ неможливо.\n\nДля $n = 4$ це можливо. Розглянемо числа $x = e^{i\\pi/6} = \\frac{\\sqrt{3}+i}{2}$ та $y = e^{-i\\pi/6} = \\frac{\\sqrt{3}-i}{2}$. Тоді:\n- $x+y = 2\\cos\\frac{\\pi}{6} = \\sqrt{3} \\notin \\mathbb{Q}$;\n- $s_2 = x^2+y^2 = 2\\cos\\frac{2\\pi}{6} = 2\\cos\\frac{\\pi}{3} = 1 \\in \\mathbb{Q}$;\n- $s_3 = x^3+y^3 = 2\\cos\\frac{3\\pi}{6} = 2\\cos\\frac{\\pi}{2} = 0 \\in \\mathbb{Q}$;\n- $s_4 = x^4+y^4 = 2\\cos\\frac{4\\pi}{6} = 2\\cos\\frac{2\\pi}{3} = -1 \\in \\mathbb{Q}$.\n\nОтже, найбільше можливе значення $n$ дорівнює 4.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is 3 (or n=3), while the student's answer is 4, which are different values."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#5",
+      "solution": "Розглянемо вираз $S = 1 \\pm 2 \\pm 3 \\pm \\ldots \\pm N$. Його максимальне значення досягається, коли всі знаки є плюсами: $S_{\\max} = T_N = \\frac{N(N+1)}{2}$. Якщо змінити знак перед числом $k$ ($2 \\le k \\le N$) з «$+$» на «$-$», значення виразу зменшиться на $2k$, тобто парність виразу не змінюється. Отже, при будь-якій розстановці знаків значення виразу має ту саму парність, що й сума $T_N = 1 + 2 + \\ldots + N$.\n\n1) Для суми $2010$:\nНеобхідно, щоб $T_N \\ge 2010$. Оскільки $T_{62} = \\frac{62 \\cdot 63}{2} = 1953 < 2010$, а $T_{63} = \\frac{63 \\cdot 64}{2} = 2016 \\ge 2010$, найменшим можливим значенням є $N = 63$. Число $T_{63} = 2016$ є парним, як і $2010$. Різниця дорівнює $T_{63} - 2010 = 6$. Потрібно вибрати числа зі знаками «$-$» так, щоб їхня сума дорівнювала $\\frac{6}{2} = 3$. Можна взяти лише число $3$: $1 + 2 - 3 + 4 + \\ldots + 63 = 2016 - 2 \\cdot 3 = 2010$. Отже, найменше $N = 63$.\n\n2) Для суми $2011$:\nЧисло $2011$ є непарним, тому $T_N$ також має бути непарним, і при цьому $T_N \\ge 2011$.\nДля $N = 63$: $T_{63} = 2016$ — парне (не підходить).\nДля $N = 64$: $T_{64} = \\frac{64 \\cdot 65}{2} = 2080$ — парне (не підходить).\nДля $N = 65$: $T_{65} = \\frac{65 \\cdot 66}{2} = 2145$ — непарне і $2145 > 2011$.\nРізниця становить $T_{65} - 2011 = 134$. Потрібно знайти підмножину чисел із множини $\\{2, 3, \\ldots, 65\\}$, сума яких дорівнює $\\frac{134}{2} = 67$. Оскільки $2 + 65 = 67$, достатньо поставити знак «$-$» перед числами $2$ та $65$. Отже, значення $2011$ досягається при $N = 65$.",
+      "answer": "1) 63; 2) 65",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both parts match in value: part 1 is 63 and part 2 is 65. The omission of the variable name 'N=' in the student's answer does not change the mathematical equivalence."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#7",
+      "solution": "Let $P(x, y)$ denote the assertion $f(x + f(x + 2y)) = f(2x) + f(2y)$.\n\n1. **Evaluation at $x = 0$:**\n$P(0, 0)$ gives $f(f(0)) = 2f(0) = 4$, so $f(2) = 4$.\n$P(0, y)$ gives $f(f(2y)) = f(2y) + 2$ for all $y \\in \\mathbb{Z}$.\nIn particular, for any value $s \\in \\{f(2y) : y \\in \\mathbb{Z}\\}$, we have $f(s) = s + 2$. Since $f(0) = 2$, by induction on $k \\ge 0$, $f(2k) = 2k + 2$ and $2k + 2$ is in the image of even numbers. Thus, $f(2k) = 2k + 2$ for all integers $k \\ge 0$.\n\n2. **Even arguments on $\\mathbb{Z}$:**\n$P(-2y, y)$ gives $f(2 - 2y) = f(-4y) + f(2y)$.\nFor any integer $m \\ge 1$, choosing $y = -m$ gives:\n\\[\nf(2 + 2m) = f(4m) + f(-2m) \\implies f(-2m) = f(2m + 2) - f(4m).\n\\]\nSince $2m + 2 > 0$ and $4m > 0$, we have $f(2m + 2) = 2m + 4$ and $f(4m) = 4m + 2$, so:\n\\[\nf(-2m) = (2m + 4) - (4m + 2) = -2m + 2.\n\\]\nTherefore, $f(2k) = 2k + 2$ for all $k \\in \\mathbb{Z}$.\n\n3. **Odd arguments:**\nLet $x$ and $u$ be arbitrary odd integers. Setting $y = \\frac{u - x}{2} \\in \\mathbb{Z}$, the original equation gives:\n\\[\nf(x + f(u)) = f(2x) + f(2y) = (2x + 2) + (2y + 2) = 2x + 2y + 4 = x + u + 4.\n\\]\nIf there existed an odd integer $u_0$ such that $f(u_0)$ is even, then as $x$ ranges over all odd integers, $x' = x + f(u_0)$ also ranges over all odd integers. Then for all odd integers $x'$,\n\\[\nf(x') = x' - f(u_0) + u_0 + 4 = x' + C,\n\\]\nwhere $C = u_0 + 4 - f(u_0)$. Evaluating at $x' = u_0$ gives $f(u_0) = u_0 + C$, which combined with $f(u_0) = u_0 + 4 - C$ leads to $2C = 4 \\implies C = 2$. Thus $f(u_0) = u_0 + 2$, which is odd, contradicting that $f(u_0)$ is even.\n\nHence, $f(u)$ is odd for all odd integers $u$. Then, for any odd $x$ and odd $u$, the sum $x + f(u)$ is even, which implies:\n\\[\nf(x + f(u)) = x + f(u) + 2.\n\\]\nComparing this with $f(x + f(u)) = x + u + 4$ yields $f(u) = u + 2$ for all odd integers $u$.\n\nCombining both parity cases, $f(x) = x + 2$ for all $x \\in \\mathbb{Z}$. Checking this function in the given equation:\n\\[\nf(x + f(x + 2y)) = f(2x + 2y + 2) = 2x + 2y + 4 = f(2x) + f(2y),\n\\]\nand $f(0) = 2$, which confirms it is the unique solution.",
+      "answer": "f(x) = x + 2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers define the exact same function, with only a change of dummy variable from $k$ to $x$."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#8",
+      "solution": "Кожна дозволена операція полягає у перестановці двох неперетинних пар сусідніх елементів на позиціях $(i, i+1)$ та $(j, j+1)$. Ця дія еквівалентна перестановці позицій $(i, j)(i+1, j+1)$, яка є добутком двох незалежних транспозицій, отже, є парною перестановкою. Таким чином, парність поточної перестановки є інваріантом операції.\n\nЗростаючий набір чисел $(1, 2, \\ldots, n)$ має $0$ інверсій і завжди є парною перестановкою. Спадний набір чисел $(n, n-1, \\ldots, 1)$ має $\\binom{n}{2} = \\frac{n(n-1)}{2}$ інверсій.\n\n1. Для $n = 2009$ кількість інверсій спадного набору дорівнює $\\frac{2009 \\times 2008}{2} = 2009 \\times 1004$, що є парним числом. Отже, обидва монотонні набори відповідають парним перестановкам. Якщо початковий набір чисел утворює непарну перестановку (наприклад, $(2, 1, 3, 4, \\ldots, 2009)$), то за допомогою дозволених операцій можна одержати лише непарні перестановки, і отримати жоден із монотонних наборів неможливо. Відповідь: ні.\n\n2. Для $n = 2010$ кількість інверсій спадного набору дорівнює $\\frac{2010 \\times 2009}{2} = 1005 \\times 2009$, що є непарним числом. Таким чином, зростаючий набір є парною перестановкою, а спадний — непарною.\n\nПокажемо, що дозволені операції породжують усю знакозмінну групу $A_n$. Для довільних 5 послідовних позицій $\\{k, k+1, k+2, k+3, k+4\\}$ операції:\n$g_1 = (k, k+2)(k+1, k+3)$,\n$g_2 = (k, k+3)(k+1, k+4)$,\n$g_3 = (k+1, k+3)(k+2, k+4)$\nдіють лише на цих 5 елементах і породжують групу $A_5$ (зокрема, $g_1 g_3 = (k, k+2, k+4)$ є 3-циклом, а разом із $g_2$ вони породжують просту групу $A_5$). Оскільки блоки з 5 послідовних елементів перекриваються по 4 елементах, вони породжують усі 3-цикли в $S_n$, а отже, всю знакозмінну групу $A_n$. \n\nТим самим, орбітою будь-якої парної перестановки є вся множина $A_n$ (куди входить зростаючий набір), а орбітою будь-якої непарної перестановки — уся множина $S_n \\setminus A_n$ (куди входить спадний набір). Отже, монотонний набір можна одержати завжди. Відповідь: так.",
+      "answer": "1. Ні; 2. Так.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "In mathematical contests, questions phrased as 'Is it always...?' ('Чи завжди...?') have answers 'Not always' ('Не завжди') and 'Always' ('Завжди'), which correspond directly to 'No' ('Ні') and 'Yes' ('Так'). Both pairs express the exact same mathematical conclusion."
+      }
+    }
+  ]
+}

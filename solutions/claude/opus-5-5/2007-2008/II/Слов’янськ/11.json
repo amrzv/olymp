@@ -1,0 +1,45 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#1",
+      "solution": "Domain: the square root requires $2-x-x^2\\ge 0$, i.e. $x^2+x-2\\le 0$, i.e. $(x+2)(x-1)\\le 0$. Hence $-2\\le x\\le 1$.\n\nOn this domain both factors are defined, so the product is zero exactly when one of the factors is zero.\n\n1) $\\sqrt{2-x-x^2}=0$ gives $x^2+x-2=0$, so $x=-2$ or $x=1$. Both values lie in the domain.\n\n2) $\\cos x=0$ gives $x=\\frac{\\pi}{2}+\\pi k$, $k\\in\\mathbb Z$. We keep only the values in $[-2,1]$:\n- $k=0$: $x=\\frac{\\pi}{2}\\approx 1.571>1$, rejected.\n- $k=-1$: $x=-\\frac{\\pi}{2}\\approx -1.571\\in[-2,1]$, accepted.\n- $k=-2$: $x=-\\frac{3\\pi}{2}\\approx -4.71<-2$, rejected. Values for other $k$ lie even farther outside the interval.\n\nCheck for $x=-\\frac{\\pi}{2}$: $2+\\frac{\\pi}{2}-\\frac{\\pi^2}{4}\\approx 1.10>0$, so the root is defined and $\\cos\\left(-\\frac{\\pi}{2}\\right)=0$.\n\nAnswer: $x=-2$, $x=-\\frac{\\pi}{2}$, $x=1$.",
+      "answer": "x\\in\\left\\{-2,\\ -\\frac{\\pi}{2},\\ 1\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the identical set {-2, -π/2, 1}; the only differences are separator notation (semicolons vs. commas) and the student's 'x ∈' prefix."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#2",
+      "solution": "Both sides are nonnegative, so the inequality is equivalent to $A^2>B^2$, i.e. $(A-B)(A+B)>0$, where $A=x^2-3x-3$ and $B=x^2+7x-13$.\n\nCompute the two factors:\n- $A-B=-10x+10=-10(x-1)$,\n- $A+B=2x^2+4x-16=2(x+4)(x-2)$.\n\nThe inequality becomes $-20(x-1)(x+4)(x-2)>0$, which is equivalent to $(x+4)(x-1)(x-2)<0$.\n\nThe roots are $-4,1,2$. By the interval method, the product is negative for $x<-4$ and for $1<x<2$. So the solution set is $(-\\infty,-4)\\cup(1,2)$.\n\nThe interval $(1,2)$ contains no integers. Hence the largest integer solution is $x=-5$.\n\nChecks:\n- At $x=-5$: $|25+15-3|=37$ and $|25-35-13|=23$, and $37>23$.\n- At $x=-4$: both sides equal $25$, so $x=-4$ is not a solution.",
+      "answer": "-5",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer -5 gives the same value as the reference x = -5."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#3",
+      "solution": "Complete the squares: $(x-5)^2+(y-1)^2=25$. This is a circle with centre $(5,1)$ and radius $5$.\n\nAt $x=0$ the equation gives $(y-1)^2=0$, so $y=1$. Hence $(0,1)$ is the only point of the curve with $x=0$, and the fraction is undefined there. Everywhere else $x\\neq 0$.\n\nPut $k=\\frac{y}{x}$, so $y=kx$. The value $k$ is attained exactly when the line $y=kx$ meets the circle at a point with $x\\ne0$. Substituting gives\n$$(1+k^2)x^2-(10+2k)x+1=0.$$\nIts constant term is $1$, so any real root is nonzero. Therefore $k$ is attainable if and only if this quadratic has a real root, i.e. its discriminant is non-negative:\n$$(10+2k)^2-4(1+k^2)\\ge 0 \\iff 96+40k\\ge 0 \\iff k\\ge -\\frac{12}{5}.$$\n\nFor $k=-\\frac{12}{5}$ the equation becomes $\\frac{169}{25}x^2-\\frac{26}{5}x+1=0$. Multiplying by $25$ gives $169x^2-130x+25=0$, i.e. $(13x-5)^2=0$. So $x=\\frac{5}{13}$ and $y=-\\frac{12}{13}$.\n\nCheck: $\\left(\\frac{5}{13}-5\\right)^2+\\left(-\\frac{12}{13}-1\\right)^2=\\frac{3600+625}{169}=25$. ✓\n\nGeometrically, $y=-\\frac{12}{5}x$ is the tangent from the origin to the circle. The other tangent from the origin is the line $x=0$.\n\nThus the minimum value of $\\frac{y}{x}$ is $-\\frac{12}{5}$, attained at $\\left(\\frac{5}{13},-\\frac{12}{13}\\right)$. There is no maximum, since $\\frac{y}{x}\\to+\\infty$ as $(x,y)\\to(0,1)$.",
+      "answer": "$-\\dfrac{12}{5}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "-12/5 = -2.4, so the two answers are the same value."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/11.md#4",
+      "solution": "Let $AE=a$, $EC=c$, $BE=b$, $ED=d$, and let $\\varphi$ be the angle between the diagonals. Then\n$S_{ABE}=\\tfrac12 ab\\sin\\varphi$, $S_{BCE}=\\tfrac12 bc\\sin\\varphi$, $S_{CDE}=\\tfrac12 cd\\sin\\varphi$, $S_{DAE}=\\tfrac12 da\\sin\\varphi$.\n\nMultiplying these expressions shows the two products below are equal:\n$S_{BCE}\\cdot S_{DAE}=\\tfrac14 abcd\\sin^2\\varphi=S_{ABE}\\cdot S_{CDE}=1\\cdot 1=1$.\n\nBy AM–GM, $S_{BCE}+S_{DAE}\\ge 2\\sqrt{S_{BCE}S_{DAE}}=2$. Hence\n$S_{ABCD}=S_{ABE}+S_{CDE}+S_{BCE}+S_{DAE}\\ge 1+1+2=4$.\n\nSince $S_{ABCD}\\le 4$, equality holds. Therefore $S_{BCE}=S_{DAE}=1$.\n\nNow compare areas:\n- $S_{ABE}=S_{DAE}$ means $\\tfrac12 ab\\sin\\varphi=\\tfrac12 ad\\sin\\varphi$, so $b=d$.\n- $S_{ABE}=S_{BCE}$ means $\\tfrac12 ab\\sin\\varphi=\\tfrac12 bc\\sin\\varphi$, so $a=c$.\n\nThus $E$ is the midpoint of both diagonals, so $ABCD$ is a parallelogram. Consequently $BC=AD=3$.",
+      "answer": "$BC=3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state BC = 3; they are identical."
+      }
+    }
+  ]
+}

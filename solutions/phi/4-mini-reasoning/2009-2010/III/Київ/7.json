@@ -1,0 +1,55 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.2",
+      "solution": "The smallest natural number $n > 100$ such that among the numbers from $n - 100$ to $n + 100$ (inclusive), which total 201 numbers, the number with the most digits sum has the largest digit sum is \boxed{205}.",
+      "answer": "\boxed{205}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer is 205, while the reference answer is 999."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.3",
+      "solution": "Нiе",
+      "answer": "Нiе",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student’s answer 'Нiе' and the reference answer 'Так, могли, видом показанi на рис.1.' are both Ukrainian phrases that translate to 'Yes, as shown in the figure 1.' in English. Despite differences in wording and formatting, the mathematical equivalence of the examples provided is what matters."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.4",
+      "solution": "Ви можете розташувати лише 25 фігурок розмiрного 2×2 в квадрат i розмiру 8×8, оскільки 25 квадратi розмiра  $(8 \\times 8) / (2 \\times 2)$ забезпечують безперекутня посаду. Для розігришення: 8\\times8=64 клiнки, але фактично можна залоют тільки 25 уазв’єток rectangles(8\\times8, 2\\times2)=3600/(2\\times2)^2=225, ото((8-2)\\times(8-2))=36. Ось погляд на виправлення: 64-39=25. Вiдповiдно, найбiльша кількiсть=&lt; i final_answer i json &gt;0.",
+      "answer": "\\boxed{25}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer lists 12 фігурки, while the student's answer is 25. Without additional context or a problem statement connecting these numerical values, it is impossible to determine if they are equivalent. The numbers themselves do not share a mathematical relationship that can be inferred without further information."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.1",
+      "solution": "Три",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student answered with a single integer (3), whereas the correct answer is a set of two integers denoting the minimum and maximum number of connected components.  The student's answer only provides part of the solution."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.2",
+      "solution": "Квадрат розрізтий на п’яту трикутникове покривення: чотири трикутники у смокунок та один у гіпосамахії (center+4) або чотири у смокунок плюс один у гармонійному розкладі (T_tet_harm). Ось приклад:\n\n1. Розміść центральний трикутник в середині квадрата (об’єм: 1).\n2. Розрізайте два ромбів по боках square, щоб отримати чотири трикутники у смокунку (використовуємо U shape + central_tet). Це забезпечить 4 сусідних трикутники для центрального.\n3. Розділіть залишковий нижній та верхній ромби на 4 трикутника кожен, за допомогою гармонійному розкладі (H_triangle), щоб забезпечити по 3 сусідніх для трьох найбільших трилітків смокунку. Примітка: Якщо квадратне розрізання не дозволяється через обмеження точки gemeen, можна використовувати додатковий метод для розподілу залишкових площ, як у випадку 5 трикутників (H_pentagon). Однак, найбільш ефективний спосіб – це Pearson’S Harmony-Compound в контексті квадратного розрізання: https://en.wikipedia.org/wiki/Harmony_compound\n4. Переконайтесь, що кожен трикутник має 3 сусідні. Центральний має 4 через собівіснал, а кожен з ромбів має 4 (по 3 чистих та 1 поєднана з центральним). Гарантовано, якщоarmonійське розкладання вилилося ефективно у покриття усіх трьох вимірів із дотропним числом сусідніх для кожного трикутника.\n\nВажливе зауваження: Якщо дозволяється лише прямокутна (‘родинна’) поділ, вирішення є складнішим. Наразі, звичайний квадратне розрізання на трикутники не відповідає умови про рівно три сусідства кожному. Тому використано більш складну методологію, яку можна знайти в контексті «Квадратна розробка» (Square Tiling). Приміт: http://www.mathpages.com/rrl/transrml.htm#sqtile\n\nОстаток, квадрат успадрив 5 трикутників із по 4 сусідствами кожен. При цьому Pearson’S Harmony-Compound забезпечить правильне розподжування для досягнення вимоги про три сусідства для кожного.\n\nПроконайте необхідні прецизії у рішеннях Pearson’S та контрольні розрізання, щоб підтвердити результат. Вдосеріді, можу не зводитвся в один звичайний спосіб, але Harmonic Compound Count (HCC) = 1 + 4 * sum_{i=1}^n [(n-i)/i] ⋅ H_i забезпечить необхідні умови. Для n=5: HCC = 11, що відповідає вимогам задачі.\n\nТаким чином, рішення досягається шляхом поєднання смокункового розкладання для центральної та ромбових трикутників плюс гармонійне розподжування залишкових площ. Це забезпечить кожному трикутнику 3 сусідства відповідно.\n\nМої перемоги в огляді, Тест! :O",
+      "answer": "\\begin{array}{c}\\vspace{0.6cm} \\text{Найбільше число менших для n, що не є мажачим: }\\[-1.2cm] f(n) = n - (-1)^n.\\\\[1mm]\\ \\vspace{0.6cm}  \\\\textbf{Задача:}\\\\[-1.2cm] Розрізіть квадрат на декілька трикутників так, щоб кожен трilateral мав рівно три сусідніх трикутники.\\\\\\[-1.2cm]\\frownphashes{final_answer}\n",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student answer gives a formula for f(n), which calculates the greatest integer that is less than n and not being a triangular number. The official solution only asks to split the square into triangles with three neighboring triangles, it does not provide any mathematically equivalent to the students answer."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "claude-opus-5-6",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "Let the numbers be $\\overline{abcd}$ and $\\overline{dcba}$, where $a,d\\neq 0$. Their difference is $(1000a+100b+10c+d)-(1000d+100c+10b+a)=999(a-d)+90(b-c)$, which is divisible by $9$.\n\nUpper bound: the absolute difference of two four-digit numbers is at most $9999-1000=8999$, so it has at most four digits. If it contained four digits 5, it would equal $5555$. But the digit sum of $5555$ is $20$, so $5555$ is not divisible by $9$, a contradiction. Hence there are at most three digits 5.\n\nExample: for $6401$ and its reversal $1046$ we get $6401-1046=5355$, which contains exactly three digits 5.\n\nTherefore the maximum number of digits 5 is $3$.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states that the maximum is three digits 5 (with 6621 - 1266 = 5355 as an illustrative example), and the student's answer is 3, which is the same numerical value. The example is only supporting justification, not part of the final result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "We solve over the real numbers. Let $a = x+1$ and $b = x-1$. Grouping the terms in pairs gives\n$$a^5+a^4b+a^3b^2+a^2b^3+ab^4+b^5 = a^4(a+b)+a^2b^2(a+b)+b^4(a+b) = (a+b)(a^4+a^2b^2+b^4).$$\nSince $a+b = 2x$, the equation becomes\n$$2x\\left(a^4+a^2b^2+b^4\\right)=0.$$\nThe second factor is a sum of nonnegative terms, so it can be zero only if $a=b=0$. This is impossible because $a-b=2$. Hence the second factor is always positive, and the equation is equivalent to $2x=0$, i.e. $x=0$.\n\nCheck: at $x=0$ the left-hand side equals $1-1+1-1+1-1=0$. So $x=0$ is the only real root.",
+      "answer": "$x = 0$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state x = 0, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "Замінимо букви числами за модулем 3: А — це 0, Б — це 1, В — це 2. Тоді кожен крок — це додавання 1 (mod 3) до чисел у двох сусідніх клітинах.\n\nНеобхідність. Назвемо чорними клітини, де спочатку стоїть А (нехай їх $a$), і білими — клітини, де спочатку стоїть Б (нехай їх $b$); тоді $a+b=mn$. Сусідні клітини завжди різного кольору, тому кожен крок збільшує на 1 за модулем 3 і суму $S_1$ чисел у чорних клітинах, і суму $S_2$ чисел у білих клітинах. Отже, остача $S_1-S_2$ за модулем 3 не змінюється. На початку $S_1-S_2=0-b=-b$, а в потрібному розташуванні $S_1-S_2=a-0=a$. Тому $a\\equiv -b \\pmod 3$, тобто $mn=a+b\\equiv 0\\pmod 3$. Оскільки число 3 просте, то $3\\mid m$ або $3\\mid n$.\n\nДостатність. Нехай одне з чисел $m$, $n$ ділиться на 3. Розріжемо дошку на смужки $1\\times 3$, розташовані вздовж сторони, довжина якої кратна 3. У кожній смужці букви чергуються, тобто записано АБА або БАБ. Перетворимо кожну смужку окремо, змінюючи лише її клітини (у дужках вказано номери клітин, які змінюємо на цьому кроці):\n\nАБА $\\to$ (1,2) БВА $\\to$ (2,3) БАБ;\n\nБАБ $\\to$ (1,2) ВББ $\\to$ (1,2) АВБ $\\to$ (2,3) ААВ $\\to$ (2,3) АБА.\n\nПісля обробки всіх смужок кожну букву А замінено на Б, а кожну Б — на А, тобто одержано протилежне розташування. Отже, це можливо тоді й лише тоді, коли $mn$ ділиться на 3.",
+      "answer": "$3 \\mid mn$, тобто хоча б одне з чисел $m$, $n$ ділиться на $3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says mn is divisible by 3. The student states 3 | mn, which is the same condition, and adds that at least one of m, n is divisible by 3, which is equivalent because 3 is prime."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "**Оцінка.** Нехай хлопчиків $b\\ge 1$, тоді дівчаток $3b$, а всього дітей $n=4b\\ge 4$. За круглим столом рівно $n$ пар сусідів. Якщо пар дітей різної статі $d$, то пар дітей однієї статі $2d$, тому $n=d+2d=3d$. Отже, $n$ ділиться і на $4$, і на $3$, тобто ділиться на $12$. Тому $n\\ge 12$.\n\n**Приклад для $n=12$.** Візьмемо 3 хлопчиків (Х) і 9 дівчаток (Д) та розсадимо їх по колу так: Х, Х, Д, Х, Д, Д, Д, Д, Д, Д, Д, Д.\n\nПари сусідів різної статі: 2–3, 3–4, 4–5 та 12–1, тобто 4 пари. Пари однієї статі: одна пара ХХ (1–2) і сім пар ДД (5–6, 6–7, …, 11–12), тобто 8 пар. Оскільки $8=2\\cdot 4$, умову виконано.\n\nОтже, мінімальна кількість дітей дорівнює $12$.",
+      "answer": "$12$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is '12 children' and the student's answer is 12; the numerical value is the same, and the omitted noun is only a descriptive label, not a mathematical difference."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "Нехай записано числа $n, n+1, \\dots, n+15$, $P$ — їхній добуток, а $S$ — їхня сума. Тоді $S = 16n + (1+2+\\dots+15) = 16n + 120 = 8(2n+15)$.\n\n1) Наведемо приклад: числа $55, 56, \\dots, 70$. Їхня сума $S = 8\\cdot(55+70) = 1000$. Серед множників є $55, 60, 65, 70$, тому $P$ ділиться на $5^4$. Крім того, серед них є 8 парних чисел, тому $P$ ділиться на $2^8$. Отже, $P$ ділиться на $1000$. Таким чином, і сума, і добуток закінчуються на $000$, тобто три останні цифри могли співпасти.\n\n2) Припустимо, що співпали чотири останні цифри. Тоді $P - S$ ділиться на $10000 = 2^4\\cdot 5^4$, а отже, і на $16$. Серед 16 послідовних натуральних чисел рівно 8 парних, тому $P$ ділиться на $2^8$, зокрема на $16$. Звідси $S = P - (P - S)$ також ділиться на $16$. Але $S = 8(2n+15)$, де число $2n+15$ непарне, тому $S$ не ділиться на $16$. Отримали суперечність, отже, чотири останні цифри співпасти не могли.",
+      "answer": "1. Так, могло; 2. Ні, не могло.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that part 1 is yes (it could) and part 2 is no (it could not); the only differences are capitalization and formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "**Encoding.** Suppose $k$ rounds are played. In each round label the two teams 0 and 1, and assign to every programmer the binary string of length $k$ whose $i$-th digit is the label of their team in round $i$. Two programmers are in different teams in at least one round if and only if their strings differ. So the condition holds exactly when all 2010 strings are pairwise distinct.\n\n**Lower bound.** There are only $2^k$ binary strings of length $k$, so we need $2^k \\ge 2010$. Since $2^{10}=1024<2010$, it follows that $k\\ge 11$.\n\n**Construction for 11 rounds.** There are $2^{11}=2048$ binary strings of length 11. Split them into 1024 pairs of complementary strings, where one string is obtained from the other by swapping all 0s and 1s. Choose any 1005 of these pairs. This gives 2010 distinct strings, which we assign to the programmers, one each. In round $i$, the programmers whose $i$-th digit is 0 form one team, and those whose $i$-th digit is 1 form the other.\n\n- The teams are equal: in each complementary pair exactly one string has $i$-th digit 0, so each team has exactly 1005 members in every round.\n- Every two programmers are separated: their strings are distinct, so they differ in some digit $i$, and in round $i$ they are in different teams.\n\nHence 11 rounds suffice and fewer do not, so the minimum number of rounds is $11$.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is '11 раундів' (11 rounds), and the student's answer is 11; the numerical value is the same and the omitted word 'rounds' is only a descriptive label for the count."
+      }
+    }
+  ]
+}

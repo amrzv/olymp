@@ -1,0 +1,45 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "Розглянемо два випадки залежно від знака $x-1$.\n\n1) $x\\ge 1$: $|x-1|=x-1$, тоді $x^2+3x-3-7=0$, тобто $x^2+3x-10=0$, звідки $x=2$ або $x=-5$. Умову $x\\ge 1$ задовольняє лише $x=2$.\n\n2) $x<1$: $|x-1|=1-x$, тоді $x^2+3-3x-7=0$, тобто $x^2-3x-4=0$, звідки $x=4$ або $x=-1$. Умову $x<1$ задовольняє лише $x=-1$.\n\nПеревірка: при $x=2$: $4+3-7=0$; при $x=-1$: $1+6-7=0$.\n\nОтже, корені рівняння: $x=2$ і $x=-1$, їх сума дорівнює $2+(-1)=1$.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the value 1, so they are mathematically identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "Domain: x \\neq 0. For x \\neq 0, \\frac{x^2+3x}{x}=x+3. Since \\sqrt{18}=3\\sqrt{2}, the inequality becomes x+3 < 3\\sqrt{2}+\\sqrt{2}x, i.e. (1-\\sqrt{2})x < 3(\\sqrt{2}-1). Because 1-\\sqrt{2}<0, dividing reverses the inequality: x > \\frac{3(\\sqrt{2}-1)}{1-\\sqrt{2}} = -3. Combining with x \\neq 0 gives x \\in (-3,0)\\cup(0,+\\infty). Check: at x=-1, LHS=2 < 2\\sqrt{2}=RHS; at x=-4, LHS=-1 > -\\sqrt{2}=RHS, so it fails, consistent with the answer.",
+      "answer": "x \\in (-3,\\,0)\\cup(0,\\,+\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers describe the same set: the open interval (-3, 0) union the open interval (0, +infinity). The student's answer differs only in spacing and LaTeX formatting."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Let the angles be \\angle A=2\\alpha, \\angle B=\\beta, \\angle C=\\gamma, where AE is the bisector of angle A with E on BC. In triangle AEC we are given EA = EC, so the angles opposite these sides are equal: \\angle EAC = \\angle ACE. Since \\angle EAC = \\angle A/2 and \\angle ACE = \\angle C, we get \\angle A = 2\\gamma. Then \\angle B = 180^\\circ - 3\\gamma, which requires 0<\\gamma<60^\\circ. The condition AC = 2AB, together with the law of sines (AC/AB = \\sin B/\\sin C), gives \\sin B = 2\\sin C, so \\sin 3\\gamma = 2\\sin\\gamma. Using \\sin 3\\gamma = 3\\sin\\gamma - 4\\sin^3\\gamma and dividing by \\sin\\gamma \\neq 0 gives 3 - 4\\sin^2\\gamma = 2, so \\sin^2\\gamma = 1/4. With 0<\\gamma<60^\\circ, \\sin\\gamma = 1/2, hence \\gamma = 30^\\circ. Then \\angle A = 60^\\circ and \\angle B = 90^\\circ. Check: with \\angle B = 90^\\circ and \\angle A = 60^\\circ, AB = AC\\cos 60^\\circ = AC/2, so AC = 2AB. The bisector of the 60^\\circ angle makes \\angle EAC = 30^\\circ = \\angle ACB, so EA = EC. Both conditions hold.",
+      "answer": "\\angle A=60^\\circ,\\ \\angle B=90^\\circ,\\ \\angle C=30^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same angle values: angle A = 60°, angle B = 90°, angle C = 30°. The only difference is formatting (spacing and LaTeX escaping), which is ignored."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Пусть в вершинах написані числа a, b, c. Після однієї операції числа стають b+c, c+a, a+b, і їх сума дорівнює (b+c)+(c+a)+(a+b)=2(a+b+c). Отже, операція подвоює суму всіх трьох чисел. Початкова сума дорівнює 1+2+3=6, тому після k операцій сума дорівнює 6·2^k=3·2^(k+1). Щоб сума дорівнювала 3000000, потрібно 6·2^k=3000000, тобто 2^k=500000. Але 500000=2^5·15625=2^5·5^6 не є степенем двійки (має простий дільник 5), тож такого натурального k не існує. Отже, сума не може дорівнювати 3000000 (ні за якої кількості операцій, зокрема й при k=0 сума 6 не дорівнює 3000000).",
+      "answer": "Ні, не може.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer 'Ні' means 'No', and the student's answer 'Ні, не може' means 'No, it cannot'. Both give the same negative conclusion, so they are equivalent."
+      }
+    }
+  ]
+}

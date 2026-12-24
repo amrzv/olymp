@@ -1,0 +1,65 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/9.md#1",
+      "solution": "Let P(x)=ax^2+4(a+1)x+4a+1 and Q(x)=(4a+1)x^2+4(a+1)x+a. Both have quarter-discriminant 4(a+1)^2-a(4a+1)=7a+4.\n\n1) a<-4/7. Neither quadratic has real roots, so each keeps the sign of its leading coefficient. Here a<0 and 4a+1<0, so P<0 and Q<0 and the product is positive. This works.\n\n2) a=-4/7. P=-(1/7)(2x-3)^2 and Q=-(1/7)(3x-2)^2, so PQ=(1/49)(2x-3)^2(3x-2)^2≥0. This works.\n\n3) a>-4/7. Both quadratics have real roots, and for a≠0, a≠-1/4 they have two distinct simple roots. A product of quadratics with simple roots is nonnegative everywhere only if each root is shared with the other factor. Since Q-P=3a(x^2-1), a common root must be x=±1.\n- x=1 gives P(1)=9a+5=0, so a=-5/9. Then PQ=(1/81)(x-1)^2(5x-11)(11x-5), which changes sign at x=11/5 and x=5/11. This fails.\n- x=-1 gives P(-1)=a-3=0, so a=3. Then PQ=(x+1)^2(3x+13)(13x+3), which changes sign. This fails.\n\nFor all other a>-4/7 with a≠0, a≠-1/4, there is a simple root of PQ where the sign changes, so the inequality fails.\n\nDegenerate cases:\n- a=0: PQ=x(4x+1)(x+4), which changes sign. This fails.\n- a=-1/4: PQ=x(3-x/4)(3x-1/4), which changes sign. This fails.\n\nHence the inequality holds for all real x exactly when a≤-4/7.",
+      "answer": "a\\le -\\frac{4}{7}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is a ≤ -4/7 together with the isolated value a = -1/3. The student's answer gives only a ≤ -4/7 and omits a = -1/3. Since -1/3 > -4/7, it is not covered by the student's set, so the answers are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#2",
+      "solution": "Notation: the board has m rows and n columns, the first player (P1) moves vertically and the second (P2) horizontally. The starting cell counts as crossed.\n\n**1) 2007×2007: P1 wins.** Let n=2007. P1 plays as follows.\n- Move 1 goes from row 1 to row n.\n- Move 2 goes from row n to row 1.\n- Move 3 goes to row n−1, move 4 to row 2, move 5 to row n−2, and so on. In general move 2t goes to row t and move 2t+1 goes to row n−t, so P1 alternates between the two ends of the not-yet-used rows. Consecutive target rows differ for at least n moves.\n\nWhy this works:\n- A vertical segment in column c (move 2t, say) covers the rows from n−t+1 down to t. Later landing rows lie inside every earlier segment, so every earlier P1-column is already crossed in the row where P2 must move.\n- Therefore P2's k-th move must land in a column not used by P1's first k vertical segments. These are k distinct columns: column 1 and the k−1 landing columns of P2's earlier moves.\n- P1's own moves are always possible. A new vertical segment passes only through rows where no horizontal move has been made yet, and its column is not an earlier P1-column. So no earlier segment or horizontal pass blocks it.\n- After P1's n-th move all n columns have been used, so P2 has no move. P1 can make n moves because the rows n,1,n−1,2,… are distinct for n steps.\n\nHence P1 wins.\n\n**2) 2006×2007: P2 wins.** Here m=2006<n=2007.\n\nCall G(R,C) a fresh R×C rectangle that the rook enters vertically in a corner column, landing at depth i, where 1≤i≤R. Claim: if R<C, P2 wins G(R,C) with the strategy \"run along the row to the far wall\".\n\nProof by induction on R.\n- If P1 cannot enter (R=0), P1 loses.\n- Otherwise P1 lands at depth i. Since C>R≥1, we have C≥2, so P2 can run across the whole row to the opposite wall.\n- The row and the entry column are now crossed, so the rook is confined to one of two fresh rectangles, both entered in a corner column: the near part (i−1)×(C−1) and the far part (R−i)×C.\n- In both parts rows<columns, because i−1<C−1 and R−i<C. By induction P2 wins.\n\nStart of the game:\n- P1 goes up column 1 to row k.\n- P2 runs along row k to column n.\n- The rook is then confined to the regions (m−k)×n and (k−1)×(n−1), entered in a corner column.\n- In both regions rows<columns, since m<n. By the claim P2 wins.\n\nSo with 2006 rows and 2007 columns the second player wins.",
+      "answer": "1) the first player wins; 2) the second player wins.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says in part 1 the first player wins and in part 2 the second player wins. The student's answer says the same for both parts, so the two are equivalent, differing only in language."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#3",
+      "solution": "Since (2^n+n)^2 = 4^n + n\\cdot 2^{n+1} + n^2, the left side equals (2^n+n)^2 + n^2. The equation becomes m^2 = (2^n+n)^2 + n^2 - 4. Put a = 2^n + n.\n\nCase n ≥ 3. Then n^2 - 4 > 0, so m^2 > a^2. Also 2a + 1 = 2^{n+1} + 2n + 1 > n^2 > n^2 - 4, because 2^{n+1} > n^2 for n ≥ 3 (this can be shown by induction: 16 > 9, and doubling the left side grows faster than (n+1)^2/n^2 ≤ 16/9 < 2). Hence a^2 < m^2 < (a+1)^2, which is impossible for an integer m.\n\nCase n = 1. The left side is 4 + 4 + 2 = 10, so m^2 = 6, which has no solution.\n\nCase n = 2. The left side is 16 + 16 + 8 = 40, so m^2 = 36 and m = 6.\n\nTherefore the only pair is (2, 6).",
+      "answer": "(n,m)=(2,6)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's (n,m)=(2,6) gives the same ordered pair as (2, 6), assigning n=2 and m=6. The variable labels are consistent with the ordered pair, so the two answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#4",
+      "solution": "Since \\angle C=90^\\circ and \\angle A=60^\\circ, put C=(0,0), A=(t,0), B=(0,t\\sqrt3), so AB=2t. Let O=(x,y) and AO=d.\n\n1) Law of cosines in triangle AOB with \\angle AOB=120^\\circ: 4t^2=d^2+16+4d, so t^2=(d^2+4d+16)/4.\n\n2) From OC^2=x^2+y^2=1 and OB^2=x^2+(y-t\\sqrt3)^2=16, subtracting gives -2\\sqrt3\\,ty+3t^2=15, so y=(3t^2-15)/(2\\sqrt3\\,t).\n\n3) From AO^2=(x-t)^2+y^2=1-2tx+t^2=d^2, we get x=(1+t^2-d^2)/(2t).\n\n4) Substitute x and y into x^2+y^2=1 and multiply by 12t^2: 3(1+t^2-d^2)^2+(3t^2-15)^2=12t^2.\n\n5) Using step 1, 1+t^2-d^2=(20+4d-3d^2)/4 and 3t^2-15=3(d^2+4d-4)/4. The equation becomes (20+4d-3d^2)^2+3(d^2+4d-4)^2=16(d^2+4d+16).\n\n6) Expanding gives 12d^4+0\\cdot d^3-80d^2+64d+448=16d^2+64d+256, so 12d^4-96d^2+192=0, i.e. (d^2-4)^2=0, hence d=2.\n\n7) Check: t^2=7, x=2/\\sqrt7, y=3/\\sqrt{21}. Both are positive, x^2+y^2=4/7+3/7=1, and the point lies inside the triangle. So the configuration exists and AO=2.",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is AO = 2, and the student's answer is 2. The student gave only the value, but it is the same value as the reference, so they are equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#7",
+      "solution": "Interpret the problem as: all $k$ colors are used, and no triangle is rainbow (every triangle has two sides of the same color).\n\nUpper bound. Suppose $m$ colors are used. Choose one edge of each color; this gives a graph on the $n=2007$ vertices with $m$ edges, all of different colors. If $m\\ge n$, this graph contains a cycle, which is a rainbow cycle. Take a rainbow cycle of minimal length $L$. If $L=3$, that is a rainbow triangle, which is forbidden. If $L\\ge4$, take a chord of the cycle. Its color coincides with the color of at most one cycle edge. The chord splits the cycle into two shorter cycles, each of length at least 3. One of them avoids the cycle edge that has the chord's color (or either one, if there is no such edge). That cycle is rainbow and shorter than $L$, contradicting minimality. Hence $m\\le n-1=2006$.\n\nConstruction. Number the vertices $1,\\dots,2007$ and color the edge $(i,j)$ with $i<j$ by color $i$. This uses $2006$ colors. In any triangle $i<j<l$, the edges $(i,j)$ and $(i,l)$ both have color $i$, so the condition holds. For fewer colors $k$, merge colors: for example, recolor every edge of color $\\ge k$ with color $k$. Merging cannot create a rainbow triangle, and exactly $k$ colors remain. For $k=1$, use one color throughout.\n\nTherefore such a coloring exists exactly for $k=1,2,\\dots,2006$.",
+      "answer": "$1\\le k\\le 2006$ (every integer $k$ from 1 to 2006)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer gives the same range, 1 ≤ k ≤ 2006. The added note that k is an integer from 1 to 2006 does not change the meaning; the reference most likely intends integer k as well."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/9.md#8",
+      "solution": "Since a>0 and the left sides are nonnegative, all x_i ≥ 0. Let M = max x_i, attained at x_k. The equation whose right side is a x_k reads |x_{k-2}-x_{k-1}| = aM, with indices taken cyclically.\n\n1) a>1. Both x_{k-2} and x_{k-1} lie in [0,M], so |x_{k-2}-x_{k-1}| ≤ M. Hence aM ≤ M, which forces M=0. So all x_i=0, and this clearly satisfies the system.\n\n2) a=1. The system is x_{i+2}=|x_i-x_{i+1}|. Suppose M>0. Then |x_{k-2}-x_{k-1}|=M with both numbers in [0,M], so {x_{k-2},x_{k-1}}={0,M}. Thus x_{k-2}, x_{k-1}, x_k all lie in {0,M}. The forward recurrence x_{i+2}=|x_i-x_{i+1}| keeps values in {0,M}, and going around the cycle covers every index, so all x_i∈{0,M}. Dividing by M, we get a 0/1 sequence with x_{i+2}=x_i XOR x_{i+1}. Any nonzero starting pair gives the periodic pattern 1,1,0 (up to shift), with period 3. Since 2007=3·669, the pattern closes up consistently around the cycle. This gives exactly three nonzero solutions (the three cyclic shifts), each scaled by t=M>0. Direct check: |t-t|=0, |t-0|=t, |0-t|=t, which matches the pattern t,t,0,t,t,0,…. The zero solution (M=0) also works.",
+      "answer": "1) For a>1 the only solution is x_1=x_2=\\dots=x_{2007}=0.\\n2) For a=1 the solutions are the zero solution and, for any t>0, the three solutions in which x_i=0 for i\\equiv r \\pmod 3 and x_i=t otherwise, where r\\in\\{0,1,2\\}. In particular (t,t,0,t,t,0,\\dots,t,t,0), (0,t,t,0,t,t,\\dots,0,t,t) and (t,0,t,t,0,t,\\dots,t,0,t).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the zero solution only (part 1, a>1) and, for part 2 (a=1), the zero solution plus three periodic patterns with zeros at positions i≡0, 2 and 1 (mod 3) respectively and a common positive value elsewhere. The student's list of patterns matches the reference's three patterns."
+      }
+    }
+  ]
+}

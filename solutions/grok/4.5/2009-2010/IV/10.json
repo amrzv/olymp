@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/10.md#1",
+      "solution": "The parabola $y=ax^2+bx+c$ passes through the points $A(-2,1)$ and $B(2,9)$, which yields the system\n\\[\n4a-2b+c=1,\\qquad 4a+2b+c=9.\n\\]\nSubtracting these equations gives $b=2$. Adding them and simplifying produces $c=5-4a$. Thus\n\\[\ny=ax^2+2x+(5-4a),\\qquad a\\ne0.\n\\]\nThe condition that the parabola has no points in common with the $x$-axis means that the quadratic equation $ax^2+2x+(5-4a)=0$ has negative discriminant:\n\\[\nD=4-4a(5-4a)=16a^2-20a+4=4(4a^2-5a+1)<0.\n\\]\nThe quadratic $4a^2-5a+1=(4a-1)(a-1)$ is negative precisely when\n\\[\n\\frac14<a<1.\n\\]\nThe abscissa of the vertex is\n\\[\nx_v=-\\frac{b}{2a}=-\\frac1a.\n\\]\nThe continuous map $a\\mapsto-1/a$ sends the open interval $(1/4,1)$ onto the open interval $(-4,-1)$. Every value in $(-4,-1)$ is attained, and the endpoints are excluded because they correspond to $D=0$.\nHence the possible values of the abscissa of the vertex are exactly the numbers belonging to the interval $(-4,-1)$.",
+      "answer": "(-4,-1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the identical ordered pair (-4,-1); only formatting (LaTeX vs plain) differs."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#2",
+      "solution": "Нехай $s=x+y$, $p=xy$ і позначимо степеневі суми $p_k=x^k+y^k$. За умовою $a:=p_2$, $b:=p_3$, $c:=p_4$ раціональні. Відомо, що\n\\[\\np_k=s\\,p_{k-1}-p\\,p_{k-2}\\quad(k\\ge2),\n\\]\nде $p_0=2$, $p_1=s$. Зокрема,\n\\[\\na=s^2-2p,\\qquad b=s^3-3ps,\\qquad c=s b-p a.\n\\]\nЗ першої рівності $p=(s^2-a)/2$. З останньої (при $a\\ne0$) отримуємо друге вираження $p=(s b-c)/a$. Прирівнюючи їх, бачимо, що $s$ задовольняє квадратне рівняння\n\\[\\na z^2-2b z+(2c-a^2)=0\n\\]\nз раціональними коефіцієнтами.\n\nЗ іншого боку, з виразів для $a$ і $b$ випливає, що $s$ є коренем кубічного рівняння\n\\[\\nz^3-3a z+2b=0\n\\]\nз раціональними коефіцієнтами.\n\nЯкщо $a\\ne0$, то $s$ є спільним коренем ненульового квадратного і кубічного многочленів над $\\mathbb{Q}$. Отже, степінь $[\\mathbb{Q}(s):\\mathbb{Q}]$ ділить як $2$, так і $3$, тобто дорівнює $1$. Таким чином $s\\in\\mathbb{Q}$.\n\nЗалишається випадок $a=0$. Тоді $x^2+y^2=0$, звідки (оскільки $x,y\\in\\mathbb{R}$) маємо $x=y=0$, а отже $s=0\\in\\mathbb{Q}$ (і автоматично $b=c=0$).\n\nУ всіх випадках $x+y$ раціональне.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference affirms the number must be rational; student’s “tak” (yes) is the matching affirmative answer to that claim."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#3",
+      "solution": "Let $m=1005$. Andriy's numbers are the $m$ odd integers $1,3,\\dots,2m-1$ and Lesya's are the $m$ even integers $2,4,\\dots,2m$. Map each odd number $2a-1$ to the integer $a\\in\\{1,\\dots,m\\}$ and each even number $2b$ to the integer $b\\in\\{1,\\dots,m\\}$. Under this mapping the comparison $2a-1>2b$ holds if and only if $a>b$. Consequently it is enough to place a permutation $A_0,A_1,\\dots,A_{m-1}$ of $\\{1,\\dots,m\\}$ so that, for every cyclic shift of the sequence $B_i=i+1$ ($i=0,\\dots,m-1$), the number of indices $j$ satisfying $A_j>B_{(j+s)\\bmod m}$ is as large as possible in the worst case.\n\nFor an arbitrary placement the sum, over all $m$ possible shifts $s$, of the number of wins equals the total number of pairs $(a,b)$ with $a>b$, which is\n$$\\sum_{a=1}^m(a-1)=\\frac{m(m-1)}{2}.$$\nHence the average number of wins per shift is exactly $(m-1)/2=502$. In particular no placement can guarantee more than $502$ wins.\n\nIt remains to exhibit a placement that attains precisely $502$ wins against every shift. Define\n$$A_j=(2j\\bmod m)+1,\\qquad j=0,1,\\dots,m-1.$$\n(The map is a permutation of $\\{1,\\dots,m\\}$ because $m$ is odd, so multiplication by $2$ is bijective modulo $m$.) Fix an arbitrary shift $s\\in\\{0,\\dots,m-1\\}$. The inequality $A_j>B_{(j+s)\\bmod m}$ simplifies to\n$$(2j\\bmod m)>(j+s)\\bmod m.$$\nWrite $h=(m-1)/2$ and $q=(m+1)/2$. Split the range of $j$ according to the two points at which the representatives $2j\\bmod m$ and $(j+s)\\bmod m$ wrap around, and consider the two cases $s\\le h$ and $s>h$ separately.\n\n- If $0\\le s\\le h$ the critical points order the indices into the intervals $[0,q)$, $[q,m-s)$ and $[m-s,m)$. Direct evaluation of the simplified inequality on each interval yields respectively $h-s$, $0$ and $s$ solutions, for a total of $h=502$.\n- If $h<s\\le m-1$ the intervals are $[0,m-s)$, $[m-s,q)$ and $[q,m)$. The same evaluation now yields respectively $0$, $s-h$ and $m-s-1$ solutions, again for a total of $h=502$.\n\nThus every shift produces exactly $502$ wins. Andriy therefore secures $502$ points no matter which admissible arrangement Lesya chooses.",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both give the same numerical result 502; the reference merely adds the Ukrainian sentence framing that Andriy can score that many points, which does not change the mathematical content."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#5",
+      "solution": "The domain of the equation is determined by the conditions under the square roots: $x\\geq 0$ and $2-x\\geq 0$, so $x\\in[0,2]$.\n\nLet\n$$f(x)=\\sin\\frac{\\pi\\sqrt{x}}{4}+\\cos\\frac{\\pi\\sqrt{2-x}}{4}.$$\nNote first that\n$$f(1)=\\sin\\frac{\\pi}{4}+\\cos\\frac{\\pi}{4}=\\frac{\\sqrt{2}}{2}+\\frac{\\sqrt{2}}{2}=\\sqrt{2}.$$\nThus $x=1$ is a root.\n\nIt remains to prove uniqueness. Observe that the arguments\n$$a(x):=\\frac{\\pi\\sqrt{x}}{4},\\qquad b(x):=\\frac{\\pi\\sqrt{2-x}}{4}$$\nboth take values in the interval $[0,\\pi\\sqrt{2}/4]\\subset[0,\\pi/2)$. On this interval the sine function is strictly increasing and the cosine function is strictly decreasing. Moreover,\n$$a(x)\\geqslant\\frac{\\pi}{4}\\iff x\\geqslant 1\\iff b(x)\\leqslant\\frac{\\pi}{4},$$\nwith equality if and only if $x=1$.\n\nConsequently:\n- if $x>1$, then $a(x)>\\pi/4$ and $b(x)<\\pi/4$, so\n  $$\\sin a(x)>\\sin\\frac{\\pi}{4}\\qquad\\text{and}\\qquad\\cos b(x)>\\cos\\frac{\\pi}{4},$$\n  which yields $f(x)>\\sqrt{2}$;\n- if $x<1$, then $a(x)<\\pi/4$ and $b(x)>\\pi/4$, so\n  $$\\sin a(x)<\\sin\\frac{\\pi}{4}\\qquad\\text{and}\\qquad\\cos b(x)<\\cos\\frac{\\pi}{4},$$\n  which yields $f(x)<\\sqrt{2}$.\n\nTherefore the equation $f(x)=\\sqrt{2}$ holds if and only if $x=1$.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same result (the value 1); the reference simply labels it as x=1 while the student gives the bare value, which are equivalent forms for a solution."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#6",
+      "solution": "Let \\(n=2010\\) and let \\(S=\\{a_1,\\dots,a_n\\}\\) be a set of distinct positive integers. The required condition is equivalent to the following: for every prime \\(p\\) and every subset \\(T\\subset S\\) with \\(|T|=k\\),\n\\[\nv_p\\Bigl(\\prod_{a\\in T}a\\Bigr)\\ge v_p\\Bigl(\\prod_{a\\notin T}a\\Bigr).\n\\]\nWriting \\(e_i=v_p(a_i)\\) and \\(E=\\sum e_i\\), this means that the sum of any \\(k\\) of the exponents is at least \\(E/2\\). Equivalently (since all exponents are non-negative), the sum of the largest \\(n-k\\) exponents is at most \\(E/2\\).\n\nFirst suppose \\(k=n/2=1005\\). Then the sum of the largest \\(1005\\) exponents equals the sum of the smallest \\(1005\\) exponents if and only if all exponents are equal; otherwise the sum of the smallest \\(1005\\) exponents is strictly less than \\(E/2\\). Thus, for every prime \\(p\\), one must have \\(v_p(a_1)=\\dots=v_p(a_n)\\). This forces all the \\(a_i\\) to be identical, contradicting distinctness. Hence no such set exists for \\(k=1005\\).\n\nNow take \\(k=1006\\) (so \\(n-k=1004\\)). It is enough to exhibit a single prime \\(p\\) and distinct exponents satisfying the valuation condition above; all other primes may be given exponent zero. Choose a sufficiently large integer \\(m\\) and set\n\\[\na_i=p^{m+i-1}\\qquad(i=1,\\dots,2010).\n\\]\nThe exponents are the \\(2010\\) consecutive integers starting at \\(m\\). Their total sum is\n\\[\nE=2010m+\\frac{2009\\cdot2010}{2}.\n\\]\nA direct computation shows that the sum of the largest \\(1004\\) of them is at most \\(E/2\\) as soon as\n\\[\nm\\ge504008.\n\\]\nFor every such \\(m\\) the valuation condition holds for the unique prime \\(p\\), and therefore the product of any \\(1006\\) of the \\(a_i\\) is divisible by the product of the complementary \\(1004\\) numbers. The integers \\(a_i\\) are pairwise distinct, so \\(k=1006\\) is attainable.\n\nConsequently the minimal possible \\(k\\) is exactly \\(1006\\).",
+      "answer": "1006",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same value 1006 for k; the explicit 'k=' label is irrelevant formatting."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/10.md#8",
+      "solution": "The expression equals \\(S=\\sum_{i=1}^n(x_i-x_{i+1})^2\\) (with \\(x_{n+1}=x_1\\)). The values \\(x_1,\\dots,x_n\\) are pairwise distinct integers, so the diameter \\(M:=\\max x_i-\\min x_i\\) satisfies \\(M\\ge n-1\\). Any closed tour must travel a total length at least \\(2M\\), i.e.,\n\\[\n\\sum_{i=1}^n|x_i-x_{i+1}|\\ge2M.\n\\]\nCauchy--Schwarz therefore yields\n\\[\nS\\cdot n\\ge\\Bigl(\\sum|x_i-x_{i+1}|\\Bigr)^2\\ge4M^2\\ge4(n-1)^2,\n\\]\nhence\n\\[\nS\\ge\\frac{4(n-1)^2}{n}=4n-8+\\frac{4}{n}.\n\\]\nIn particular \\(S>4n-8\\). On the other hand the algebraic identity\n\\[\nS=2\\Bigl(\\sum x_i^2-\\sum x_ix_{i+1}\\Bigr)\n\\]\nshows that \\(S\\) is always an even integer. The smallest even integer strictly larger than \\(4n-8\\) is \\(4n-6\\), so\n\\[\nS\\ge4n-6.\n\\]\n(The same bound holds when \\(M\\ge n\\), for then already \\(S\\ge4n>4n-6\\).)\n\nThe bound is attained by any consecutive set, e.g. \\(\\{1,2,\\dots,n\\}\\), arranged in the bitonic order\n\\[\n1,3,5,\\dots,\\;n\\text{ or }n-1,\\;\\dots,4,2\n\\]\n(and then back to 1). In this cycle there are exactly \\(n-2\\) steps of absolute length 2 and two steps of absolute length 1, giving\n\\[\nS=(n-2)\\cdot4+2\\cdot1=4n-6.\n\\]\nThus the minimal value is precisely \\(4n-6\\).",
+      "answer": "4n-6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same algebraic expression 4n-6; the only difference is LaTeX vs plain-text formatting."
+      }
+    }
+  ]
+}

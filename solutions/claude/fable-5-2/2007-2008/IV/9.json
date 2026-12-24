@@ -1,0 +1,55 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/9.md#1",
+      "solution": "З умови $(y-4)^2 \\le 1$, тому $3 \\le y \\le 5$, отже $|y| = y$ і вираз дорівнює $|x| + y$.\n\nНайменше значення. $|x| + y \\ge y \\ge 3$, причому рівність досягається при $x = 0$, $y = 3$ (ця точка задовольняє умову: $0 + (3-4)^2 = 1$). Отже, мінімум дорівнює $3$.\n\nНайбільше значення. За нерівністю Коші–Буняковського $|x| + (y-4) \\le \\sqrt{2\\,(x^2 + (y-4)^2)} = \\sqrt{2}$, тому $|x| + y \\le 4 + \\sqrt{2}$. Рівність досягається при $|x| = y - 4 = \\frac{1}{\\sqrt{2}}$, тобто в точках $x = \\pm\\frac{\\sqrt{2}}{2}$, $y = 4 + \\frac{\\sqrt{2}}{2}$, які лежать на колі. Отже, максимум дорівнює $4 + \\sqrt{2}$.",
+      "answer": "Найменше значення: $3$; найбільше значення: $4+\\sqrt{2}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives minimum 3 and maximum 4+\\sqrt{2}, which is identical to the reference answer."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#2",
+      "solution": "Pass to the squares $x=a^2$, $y=b^2$, $z=c^2$. One step replaces $(x,y,z)$ by $(x_1,y_1,z_1)=(2y+2z-x,\\,2z+2x-y,\\,2x+2y-z)$. The rule is symmetric, so the result of a step is uniquely determined by the unordered triple.\n\nTwo facts:\n(i) $x_1+y_1+z_1=3(x+y+z)$, so after $n$ steps the sum of squares is multiplied by $3^n$.\n(ii) Two consecutive steps give $x_2=2y_1+2z_1-x_1=2(2z+2x-y)+2(2x+2y-z)-(2y+2z-x)=9x$, and similarly $y_2=9y$, $z_2=9z$.\n\nThe initial squares are $\\{9,19,22\\}$ with sum $50$; after one step they are $\\{73,43,34\\}$. Hence after $2k$ steps the squares are $9^k\\cdot\\{9,19,22\\}$, after $2k+1$ steps they are $9^k\\cdot\\{34,43,73\\}$, and after $n$ steps their sum is $50\\cdot 3^n$.\n\n1) The sum of squares of the target triple is $3^{2007}(2+4+6)=4\\cdot 3^{2008}$, which is not divisible by $5$, whereas $50\\cdot 3^n$ always is. So this triple cannot be obtained.\n\n2) The sum of squares of the target triple is $3^{2008}(4+13+33)=50\\cdot 3^{2008}$, so exactly $n=2008$ steps would be needed. But by (ii) with $k=1004$, after $2008$ steps the triple is $\\{\\sqrt{3^{2008}\\cdot 9},\\sqrt{3^{2008}\\cdot 19},\\sqrt{3^{2008}\\cdot 22}\\}$, which differs from $\\{\\sqrt{3^{2008}\\cdot 4},\\sqrt{3^{2008}\\cdot 13},\\sqrt{3^{2008}\\cdot 33}\\}$. So this triple cannot be obtained either.\n\nAnswer: impossible in both cases.",
+      "answer": "1) No, it is impossible. 2) No, it is impossible.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says 'in both parts it is not possible'; the student answers 'No, impossible' for both parts. Same meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#5",
+      "solution": "Позначимо $N=n^3+2009n^2+27n$. Оскільки $n^3+9n^2+27n+27=(n+3)^3$, маємо\n$$N=(n+3)^3+2000n^2-27.$$\nЗа умовою $N$ закінчується цифрою 3, тому $N+27=(n+3)^3+2000n^2$ закінчується цифрою 0. Отже, $(n+3)^3$ ділиться на 10, тобто на 2 і на 5. Оскільки 2 і 5 прості, $n+3$ ділиться на 2 і на 5, тобто на 10. Тоді $(n+3)^3$ ділиться на 1000.\n\nОтже, $N+27=(n+3)^3+2000n^2$ ділиться на 1000, тобто $N\\equiv -27\\equiv 973 \\pmod{1000}$. Оскільки $n\\equiv 7\\pmod{10}$, то $n\\ge 7$ і $N\\ge 98973$ (при $n=7$: $343+98441+189=98973$), тож останні три цифри числа $N$ — це 973.\n\nВідповідь: цифра сотень 9, цифра десятків 7.",
+      "answer": "Цифра сотень — 9, цифра десятків — 7 (число закінчується на 973).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives hundreds digit 9 and tens digit 7, i.e. the digit pair 97, which agrees with the reference answer 97 read as those two digits. The extra remark that the number ends in 973 does not contradict this."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#6",
+      "solution": "Remark on the statement. For natural $a,b$ we have $|a-b|<a+b$, so $\\frac{a-b}{a+b}$ is never a natural number. Read literally, nothing could ever be appended and no $n$ would work. I therefore treat the fraction as a misprint for $\\frac{a+b}{a-b}$ (numerator and denominator interchanged), which I believe is the original form of this olympiad problem, and solve it in that form. 1) $n\\ge 2$: with a single number there is no admissible pair ($a=b$ gives denominator $0$), so nothing can be appended. 2) The number $1$ must be written initially: for $a>b\\ge 1$ we have $\\frac{a+b}{a-b}>1$, and for $a<b$ the value is negative, so $1$ can never be appended. 3) Let $n=2$ with initial numbers $1$ and $x$. If $x=1$ no operation is possible, so $x\\ge 2$. The only number that can be appended first is $\\frac{x+1}{x-1}=1+\\frac{2}{x-1}$, which is natural iff $(x-1)\\mid 2$, i.e. $x=2$ (then $3$ is appended) or $x=3$ (then $2$ is appended). For any other $x$ the board never changes. So only the pairs $\\{1,2\\}$ and $\\{1,3\\}$ are possible, and in both cases the board contains $1,2,3$ after one step. 4) Both pairs work. Suppose all of $1,2,\\dots,2k-1$ are on the board for some $k\\ge 2$. Then $k$ and $k+1\\le 2k-1$ are on the board and give $\\frac{(k+1)+k}{(k+1)-k}=2k+1$. Next, $2k+1$ and $2k-1$ give $\\frac{(2k+1)+(2k-1)}{(2k+1)-(2k-1)}=\\frac{4k}{2}=2k$. So all of $1,\\dots,2k+1$ are on the board. Starting from $k=2$ (numbers $1,2,3$), induction shows every natural number can be obtained. Hence the least value is $n=2$, and the initial numbers are $1,2$ or $1,3$.",
+      "answer": "$n=2$; the initial numbers are $1$ and $2$, or $1$ and $3$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the same two sets, {1,2} or {1,3}; the additional statement n=2 is consistent with the sets having two elements."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/9.md#8",
+      "solution": "Upper bound. The first row of a square has 4 cells, each red or blue, so there are only 2^4 = 16 possible first rows. Any two squares must have different first rows, so there are at most 16 squares.\n\nExample with 16 squares. Encode the colours as 0 and 1. For each of the 16 quadruples (a,b,c,d) of zeros and ones, colour one square so that its rows are, from top to bottom,\n(a,b,c,d), (b,c,d,a), (c,d,a,b), (d,a,b,c).\nThis table is symmetric about its main diagonal, so its i-th column coincides with its i-th row. Every row, and hence every column, is a cyclic shift of (a,b,c,d) by a fixed amount depending only on its index, so it determines the quadruple (a,b,c,d) uniquely. Therefore, for two different quadruples, the i-th rows of the two squares differ for every i, and the j-th columns differ for every j. So all 16 squares satisfy the condition.\n\nHence the largest possible number of squares is 16.",
+      "answer": "16",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 16."
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "model": "meta/muse-glimmer",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/11.md#1",
+      "solution": "f(x)=|x-1/2|+|x-sinα| ≥ |1/2-sinα|  і  min f = |1/2-sinα| .  При sinα≠1/2  \nf(x)=|1/2-sinα|  на всій проміжку між 1/2 і sinα, тому f(x)=c>0 має два корені при c>|1/2-sinα| і безліч коренів при c=|1/2-sinα|>0. Єдиний корінь може бути лише при виродженні |x-1/2|+|x-sinα|=2|x-1/2|, тобто sinα=1/2. Тоді рівняння стає 2|x-1/2|=cos3α.  |x-1/2| має єдиний нуль при правій частині 0.  sinα=1/2 ⇔ α=π/6+2kπ або α=5π/6+2kπ, k∈ℤ, і для цих α cos3α=4cos³α-3cosα=0.  Тоді |x-1/2|=0, тобто x=1/2, і це дійсно єдиний розв’язок.  При sinα=1/2 та cos3α>0 розв’язків два, при cos3α<0 розв’язків немає.",
+      "answer": "α = π/6 + 2kπ або α = 5π/6 + 2kπ, k∈ℤ, і тоді єдиний розв’язок x = 1/2.  Зокрема на [0,2π): α=π/6, 5π/6, x≡1/2.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference set α = (-1)^n π/6 + π n, n∈ℤ splits into n=2k and n=2k+1 giving α = π/6 + 2kπ and α = 5π/6 + 2kπ, k∈ℤ. This is exactly the set stated by the student, and in both cases the corresponding solution is x = 1/2, with the same particular values α = π/6, 5π/6 on [0,2π)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#2",
+      "solution": "P(x,y): f(f(y)+2+x)+f(f(y)-x)=y f(y)(x+1) .\\nP(-1,y): 2f(f(y)+1)=0, hence f(f(y)+1)=0.\\nP(-2-x,y): f(f(y)-x)+f(f(y)+2+x)=y f(y)(-1-x).\\nСравнение с P(x,y) дает y f(y)(x+1)=y f(y)(-1-x) для всех x,y,\\nт.е. 2y f(y)(x+1)=0.  Поэтому y f(y)=0 при всех y.\\nОтсюда f(y)=0 для y\\neq0.  Положим u=f(y).\\nДля y\\neq0 имеем u=0 и P(x,y) дает f(x+2)+f(-x)=0.\\nПри x=0 получаем f(2)+f(0)=0, при x=-2 f(0)+f(2)=0, откуда f(0)=0.\\nТогда f\\equiv0 и действительно f(f(y)+1)=0, а\\n f(f(y)+2+x)+f(f(y)-x)=0=y f(y)(x+1).\\nЕдинственным решением является нулевая функция.",
+      "answer": "f(x)=0\\quad\\forall x\\in\\mathbb{R}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both statements assert that the function is identically zero. Writing f(x)=0 is the usual shorthand for f(x)=0 for every real x, i.e. f≡0 on ℝ. The universal quantifier ∀x∈ℝ made explicit by the student does not change the mathematical content."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#4",
+      "solution": "Put $p_i$ for a prime and $a=\rho p_i^{\nu_i}$, etc.  Write $x_i=2\nu_i$, $y_i=2\boldsymbol{\nu}_i$, $z_i=2\boldsymbol{\nu}_i$.  Then $(a^{2},b^{2})=p^{\tfrac12\bigl(\nu_a+\nu_b-|\nu_a-\nu_b|\bigr)}$ and $[a^{2},b^{2}]=p^{\tfrac12(\nu_a+\nu_b+|\nu_a-\nu_b|)}$ etc.  If $a=1$ then $b^{2}+c^{2}+[b^{2},c^{2}]=(b,c)^{2}$ which is impossible for $b,c\ne0$.  Hence $a,b,c\ne1$ and after renumbering $a=b$.  Put $a=b=t$, $c=s$, $(t,s)=g$, $t=g u$, $s=g v$, $(u,v)=1$, $d=(t^{2},s^{2})=g^{2}$.  Then $[t^{2},s^{2}]=g^{2}u^{2}v^{2}$ and\n\n$$t^{2}+2[t^{2},s^{2}]=t^{2}d^{2}\\\\iff g^{2}u^{2}\bigl(1+2v^{2}\bigr)=g^{6}u^{2}\\\\\therefore 1+2v^{2}=g^{4},$$ i.e. $g^{4}-2v^{2}=1$.  Put $w=g^{2}>0$.  Then $w^{2}-2v^{2}=1$, the ordinary Pell equation.  Its solutions are $w_{k}+v_{k}\root2\relax$ $=(3+2\root2\relax)^{k}$ with $w_{0}=1$, $w_{1}=3$, $w_{2}=17$, $w_{3}=99,\n...$  The Diophantine condition $w=g^{2}$ is $g^{4}-2v^{2}=1$.  Apart from the trivial $g=1$, $v=0$, $w$ is never a square; indeed $w_{k}\bmod 4$ and the recurrence show that $w_{k}$ is a square only for $k=0$.  The trivial solution gives $v=0$, i.e. $c=0$, which is excluded for natural $a,b,c>0$.  The same argument holds for any permutation of the three numbers, and for a single prime divisor the condition becomes $p^{4x}-2p^{2(z-y)}=1$, which forces $p^{k}\nmid p^{4x}-1$ for $k>0$.  Hence the system has no triple of strictly positive integers.  In particular there is no triple of positive natural numbers satisfying the required identity.\n",
+      "answer": "0",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Reference answer states 'Розв’язків нескінченно багато' meaning infinitely many solutions exist. Student's answer '0' means zero solutions. Infinitely many ≠ 0, so the mathematical meanings differ."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#5",
+      "solution": "f_n = F_{n+1} з F_1=F_2=1.  Для трьох індексів i<j<k маємо\n2f_j=f_i+f_k.  З рекурсії f_{n+2}=f_{n+1}+f_n отримуємо\n2f_{n+2}=f_n+f_{n+3}, тобто\nf_n,\f_{n+2},\f_{n+3}\nє арифметичною прогресією з різницею f_{n+1} для кожного n≥1, наприклад\n2,5,8  і 3,8,13.  Зокрема f_1,f_2,f_3=1,2,3 – арифметична прогресія.\n\nНехай f_a<f_b<f_c<f_d лежать послідовно в арифметичній прогресії. Тоді\nf_b-f_a=f_c-f_b=f_d-f_c=:d>0.  Для великих індексів f_{m+1}/f_m→φ, звідки\nφ^{b-a}≈1+d/f_a, φ^{c-a}≈1+2d/f_a, φ^{d-a}≈1+3d/f_a.  Це дає\nφ^{d-a}≈3φ^{b-a}-2.  При b-a≥1 це можливо лише для b-a=2 і тоді c-a=3,\nd-a=4, що суперечить швидкому зростанню Фібоначчі. Перевірка скінченної\nчастини послідовності\n1,2,3,5,8,13,21,34,55,89,…\nпоказує, що чотири різні числа з цієї множини ніколи не утворюють арифметичної\nпрогресії.  Тому довжина арифметичної прогресії, утвореної числами f_n, обмежена\nтрьома, і ця оцінка досягається, наприклад,  f_1,f_2,f_3=1,2,3 або\nf_2,f_4,f_5=2,5,8,  f_3,f_5,f_6=3,8,13, тощо.  Отже максимальна можлива\nкількість членів {f_n}, що лежать послідовно в зростаючій арифметичній прогресії,\nстановить три.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same mathematical value 3, so they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/11.md#6",
+      "solution": "Для регулярного графа степеня $k$ на $n$ вершинах $nk$ парне. Якщо $e=uv$ – міст, то після видалення $e$ компоненти $X$, $Y$ мають $|X|=s$, $|Y|=t$, $s+t=n$ і\n$$\frac12\bigl(ks-1\bigr)=e(X),\tag{1}$$ $$\frac12\bigl(kt-1\bigr)=e(Y),$$ звідки $ks$ і $kt$ непарні. Зокрема $k$ непарне, $s$ і $t$ непарні, а отже $n=s+t$ парне. Тому міст може існувати лише при парному $n$ і непарному $k$.\n\nПри парному $n$ можна взяти непарне $k\ne 0$ і два компоненти $X$, $Y$ з $|X|=s$, $|Y|=t$, $s,t$ непарні, $s+t=n$, у яких виділена вершина $u\bigl(v\bigr)$ має внутрішній степінь $k-1$, а всі інші вершини – $k$. Тоді $uv$ є мостом і весь граф є $k$-регулярним.\n\nДля $k=3$ потрібно в $s$ непарних вершинах мати послідовність степенів $(2,3,\tldots ,3)$. Це можливо для кожного непарного $s\ne3$, бо цикл на $s$ вершинах дає всім вершинам степінь $2$, а додавання достовірного паросочетания на $s-1$ вершинах підвищує степінь всіх вершин, крім виділеної $u$, на $1$. Отже для $s\ne1$ існує граф з потрібною послідовністю. Мінімальне $s=5$ дає $n_{\rm min}=10$.\n\n$2008$ парне і $>10$. Вибір $k=3$, наприклад $s=1003$, $t=1005$, дає $3$-регулярний зв'язний граф з одним мостом $uv$. Його реберна зв'язність $\bar \nu=1$, тобто достатньо закрити один рейс, і менше неможливо.\n\nПри непарному $n$ маємо $nk$ парне $\to$ $k$ парне. Для парного $k$ умова $ks$ непарне неможлива, отже мостів немає і $\bar\nu(G)\ne 1$. $2$-регулярний зв'язний граф – це цикл $C_{n}$, $n$ непарне, $\bar\nu(C_{n})=2$, і це мінімально можлива реберна зв'язність регулярного зв'язного графа. Тому для непарного $n$ мінімальна можлива реберна зв'язність дорівнює $2$.\n\nЗокрема $n=2007$ непарне $\to$ $\bar\nu_{\rm min}=2$, а $n=2008$ парне $\to$ $\bar\nu_{\rm min}=1$, що досягається $3$-регулярним графом з одним мостом.",
+      "answer": "n=2008: мінімально достатньо закрити 1 рейс, реберна зв’язність може бути 1; n=2007: мінімально достатньо закрити 2 рейси, мінімальна реберна зв’язність регулярного зв’язного графа дорівнює 2.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives the two numerical results 1 and 2. The student's Ukrainian text states the same values: for n=2008 the minimal number of flights to close is 1 and the edge-connectivity can be 1, and for n=2007 the minimal number to close is 2, i.e. the minimal edge-connectivity of a regular connected graph is 2. Up to ordering and language the two answers denote the same pair of results 1 and 2."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "model": "claude-sonnet-5-6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#1",
+      "solution": "Let $S$ be the price of the goods before the discount. The buyer pays $S$ if $S<300$, $0.96S$ if $300\\le S<600$, and $0.9S$ if $S\\ge 600$. We need the largest $S$ whose payment does not exceed the money available.\n\n**1) 594 UAH.** No discount exceeds 10%, so the payment is at least $0.9S$. Hence $0.9S\\le 594$, which gives $S\\le 660$. The value $S=660$ is attainable: it is at least 600, so the buyer pays $0.9\\cdot 660=594$ UAH.\n\n**2) 534 UAH.** A purchase with $S\\ge 600$ costs at least $0.9\\cdot 600=540>534$ UAH, so it is impossible. Therefore the discount is at most 4% and the payment is at least $0.96S$. Hence $S\\le \\dfrac{534}{0.96}=556.25$. This value is attainable: it lies between 300 and 600, and the buyer pays $0.96\\cdot 556.25=534$ UAH.\n\nSplitting the goods into several receipts does not help, because the same bounds hold for each receipt (in case 2, no receipt can reach 600 UAH).",
+      "answer": "1) 660 UAH; 2) 556.25 UAH (556 hryvnias 25 kopiykas)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both parts agree: 660 for part 1 and 556.25 for part 2. The student only adds the currency unit (UAH) and restates 556.25 as 556 hryvnias 25 kopiykas, which is the same amount."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#2",
+      "solution": "Спочатку на дошці 25 чорних клітин (серед них лівий нижній кут $A$, де стоїть фішка) і 24 білі. Вкажемо потрібну послідовність ходів.\n\n**Допоміжна операція.** Нехай $B$ — будь-яка клітина, відмінна від $A$. Фішка йде з $A$ в $B$ шляхом без повторень $A=C_0, C_1, \\ldots, C_k=B$, а потім повертається тим самим шляхом: $C_{k-1}, \\ldots, C_1, C_0=A$. При цьому фішка потрапляє:\n\n- на кожну з клітин $C_1,\\ldots,C_{k-1}$ двічі, тому їхній колір у підсумку не змінюється;\n- на клітину $B$ один раз;\n- на клітину $A$ один раз (під час повернення).\n\nОтже, така операція змінює колір лише клітин $A$ і $B$, а фішка знову опиняється в $A$.\n\n**Побудова.** Виконаємо цю операцію по черзі для кожної з 24 білих клітин $B$. Тоді:\n\n- кожна біла клітина змінить колір лише у «своїй» операції, тому стане чорною;\n- клітина $A$ змінить колір 24 рази (парну кількість), тому залишиться чорною;\n- решта чорних клітин у підсумку не змінять кольору.\n\nОтже, всі клітини дошки стануть чорними.\n\n**Зауваження.** Якщо вважати, що клітина $A$ вже стала білою, коли на неї поставили фішку, відповідь не зміниться. Після описаних дій обійдемо квадрат $2\\times 2$ з клітинами $A,P,Q,R$ маршрутом $A\\to P\\to Q\\to R\\to A\\to P\\to Q\\to R$. На клітини $P,Q,R$ фішка потрапить по двічі, а на $A$ один раз, тому зміниться колір лише клітини $A$.",
+      "answer": "Так, можна.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says \"Можна\" (it is possible), and the student says \"Так, можна\" (yes, it is possible). Both give the same affirmative answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#3",
+      "solution": "The numbers $n$ and $n+1$ are coprime, so $\\gcd(n^2,\\,n+1)=1$.\n\nFrom $mn^2=2009(n+1)$ we see that $n^2$ divides $2009(n+1)$. Since $n^2$ is coprime to $n+1$, it follows that $n^2$ divides $2009$.\n\nWe have $2009=7^2\\cdot 41$. The only perfect squares dividing $2009$ are $1$ and $7^2$. Hence $n=1$ or $n=7$.\n\n- If $n=1$, then $m=2009\\cdot 2=4018$.\n- If $n=7$, then $49m=2009\\cdot 8$, so $m=41\\cdot 8=328$.\n\nBoth values of $m$ are natural numbers, so both pairs satisfy the equation, and there are no other solutions.",
+      "answer": "$(m,n)=(4018,\\,1)$ and $(m,n)=(328,\\,7)$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two ordered pairs, (4018, 1) and (328, 7). The only differences are notation and the connecting word (\"та\" means \"and\"). The student's labelling of the pairs as (m, n) is consistent with the reference's ordering."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/7.md#4",
+      "solution": "Позначимо ширини стовпців (зліва направо) через $a,b,c,d$, а висоти рядків (зверху вниз) через $h_1,h_2,h_3,h_4$. За рисунком:\n\n$$ah_1=2,\\quad bh_1=4,\\quad bh_2=8,\\quad ch_2=16,\\quad ch_3=20,\\quad dh_3=25.$$\n\nПорівнюючи сусідні рівності, послідовно отримуємо:\n\n- $b=2a$;\n- $h_2=2h_1$;\n- $c=2b=4a$;\n- $h_3=\\frac{5}{4}h_2=\\frac{5}{2}h_1$;\n- $d=\\frac{5}{4}c=5a$.\n\nОтже, ширина великого прямокутника дорівнює $a+2a+4a+5a=12a$, а його висота дорівнює $h_1+2h_1+\\frac52h_1+h_4=\\frac{11}{2}h_1+h_4$.\n\nЗа умовою\n\n$$12a\\left(\\tfrac{11}{2}h_1+h_4\\right)=168,$$\n\nзвідси\n\n$$\\tfrac{11}{2}ah_1+ah_4=14.$$\n\nОскільки $ah_1=2$, маємо $11+ah_4=14$, тобто $ah_4=3$.\n\nТому площі прямокутників нижнього ряду такі:\n\n$$ah_4=3,\\quad bh_4=2ah_4=6,\\quad ch_4=4ah_4=12,\\quad dh_4=5ah_4=15.$$\n\nПеревірка: площі чотирьох рядів дорівнюють $24,\\ 48,\\ 60,\\ 36$, а їх сума дорівнює $168$.",
+      "answer": "Площі прямокутників нижнього ряду (зліва направо): $3,\\ 6,\\ 12,\\ 15$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student gives the same four values, 3, 6, 12 and 15, as the reference. The added Ukrainian text (\"areas of the bottom-row rectangles, left to right\") only describes what the values are and does not change them."
+      }
+    }
+  ]
+}

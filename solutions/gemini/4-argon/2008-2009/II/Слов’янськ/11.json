@@ -1,0 +1,15 @@
+{
+  "model": "gemini-4-argon",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/11.md#1",
+      "solution": "Підставимо відомі значення аргументу у вираз для функції $f(x) = \\frac{ax + b}{cx + d}$:\n\n1. З умови $f(0) = 1$ маємо $\\frac{b}{d} = 1$, звідки $b = d$ (оскільки функція визначена в точці $0$, то $d \\neq 0$).\n2. З умови $f(1) = 0$ отримуємо $\\frac{a + b}{c + d} = 0$, тобто $a + b = 0$, звідки $a = -b = -d$.\n3. З умови $f(2) = 3$ маємо $\\frac{2a + b}{2c + d} = 3$. Підставивши $a = -d$ та $b = d$, одержимо:\n$$\\frac{-2d + d}{2c + d} = 3 \\implies -d = 6c + 3d \\implies 6c = -4d \\implies c = -\\frac{2}{3}d.$$\n\nТепер підставимо знайдені коефіцієнти у формулу функції та скоротимо на $d \\neq 0$:\n$$f(x) = \\frac{-dx + d}{-\\frac{2}{3}dx + d} = \\frac{-x + 1}{-\\frac{2}{3}x + 1} = \\frac{3x - 3}{2x - 3}.$$\n\nЗнайдемо значення $f(3)$:\n$$f(3) = \\frac{3 \\cdot 3 - 3}{2 \\cdot 3 - 3} = \\frac{6}{3} = 2.$$",
+      "answer": "2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer provides the exact numerical value 2, which matches the value of f(3) given in the reference answer."
+      }
+    }
+  ]
+}

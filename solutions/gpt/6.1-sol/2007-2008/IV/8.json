@@ -1,0 +1,85 @@
+{
+  "model": "gpt-6.1-sol",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "Позначимо \\(a=x-y\\), \\(b=y-z\\), \\(c=z-x\\). Усі ці числа ненульові, і \\(a+b+c=0\\), тому\n\\[\n\\frac1{ab}+\\frac1{bc}+\\frac1{ca}=\\frac{a+b+c}{abc}=0.\n\\]\nОтже, шуканий вираз дорівнює\n\\[\n\\frac1{a^2}+\\frac1{b^2}+\\frac1{c^2}\n=\\left(\\frac1a+\\frac1b+\\frac1c\\right)^2-2\\left(\\frac1{ab}+\\frac1{bc}+\\frac1{ca}\\right)\n=\\left(\\frac32\\right)^2=\\frac94.\n\\]\nУмова здійсненна: наприклад, при \\(x=2\\), \\(y=1\\), \\(z=0\\) сума обернених різниць дорівнює \\(1+1-\\frac12=\\frac32\\). Отже, єдине можливе значення — \\(\\frac94\\).",
+      "answer": "\\(\\frac{9}{4}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are exactly 9/4."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "В обох випадках нуль не може входити до числа: через порядок цифр він мусив би стояти на початку, а тоді число не було б п’ятицифровим.\n\nЧисло першого виду однозначно визначається вибором п’яти різних цифр із \\(1,2,\\ldots,9\\): вибрані цифри треба записати у зростаючому порядку. Тому таких чисел\n\\[\nN_1=\\binom{9}{5}=126.\n\\]\n\nЧисло другого виду однозначно визначається кількостями входжень цифр \\(1,2,3,4,5\\). Ці кількості — невід’ємні цілі числа \\(x_1,\\ldots,x_5\\), для яких\n\\[\nx_1+x_2+x_3+x_4+x_5=5.\n\\]\nЗа методом перегородок кількість таких розв’язків дорівнює\n\\[\nN_2=\\binom{5+5-1}{5-1}=\\binom{9}{4}=126.\n\\]\nОтже, чисел обох видів порівну.",
+      "answer": "Порівну: по \\(126\\) чисел кожного виду.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "Both state that the quantities are equal, but the student additionally specifies exactly 126 of each kind. That numerical claim is not given in the reference, so the answers are not mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "Позначимо \\(\\theta=\\angle AMC\\). Оскільки \\(M\\) лежить між \\(B\\) і \\(C\\), маємо \\(\\angle BMA=180^\\circ-\\theta\\). Тому відстань від \\(B\\) до прямої \\(AM\\) дорівнює \\(BH=BM\\sin\\theta\\). За умовами задачі\n\\[\n\\frac{CM}{AC}=\\frac{BH}{BM}=\\sin\\theta.\n\\]\nВодночас за теоремою синусів у трикутнику \\(AMC\\)\n\\[\n\\frac{CM}{AC}=\\frac{\\sin\\angle MAC}{\\sin\\angle AMC}=\\frac{1}{2\\sin\\theta}.\n\\]\nОтже, \\(\\sin^2\\theta=\\tfrac12\\), звідки \\(\\theta=45^\\circ\\) або \\(135^\\circ\\). Таким чином,\n\\[\n\\angle ACB=\\angle ACM=180^\\circ-30^\\circ-\\theta\\in\\{105^\\circ,15^\\circ\\}.\n\\]\nОбидва значення можливі. Справді, побудуємо трикутник \\(AMC\\) з кутом \\(A=30^\\circ\\) і кутом \\(M=45^\\circ\\) або \\(135^\\circ\\), а на продовженні \\(CM\\) за точку \\(M\\) відкладемо \\(MB=AC\\). Тоді за наведеними формулами \\(CM=AC/\\sqrt2\\) та \\(BH=BM/\\sqrt2=CM\\), тобто всі умови виконуються.",
+      "answer": "\\(\\angle ACB\\in\\{15^\\circ,105^\\circ\\}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same possible angle values: 15° or 105°."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "Since \\(3^n\\) and \\(5^k\\) are odd, we must have \\(m\\ge1\\). Also, \\(k\\ge1\\).\n\nIf \\(n=0\\), reduction modulo \\(3\\) shows that \\(k\\) is odd. If \\(m\\ge2\\), reduction modulo \\(8\\) would give \\(1\\equiv5^k\\equiv5\\pmod8\\), a contradiction. Thus \\(m=1\\), giving \\(k=1\\).\n\nNow suppose \\(n>0\\). Reduction modulo \\(3\\) and modulo \\(4\\) shows that \\(k\\) and \\(n\\), respectively, are even. Write \\(n=2a\\), \\(k=2b\\), where \\(a,b\\ge1\\). Then\n\\[\n(5^b-3^a)(5^b+3^a)=2^{2m}.\n\\]\nThe two factors are positive and even, and their greatest common divisor is \\(2\\), since \\(\\gcd(5^b,3^a)=1\\). Consequently,\n\\[\n5^b-3^a=2,\\qquad 5^b+3^a=2^{2m-1},\n\\]\nso\n\\[\n3^a=2^{2m-2}-1=(2^{m-1}-1)(2^{m-1}+1).\n\\]\nPositivity forces \\(m\\ge2\\). The last two factors are coprime positive odd integers whose product is a power of \\(3\\). Therefore the smaller factor is \\(1\\), giving \\(2^{m-1}-1=1\\). Hence \\(m=2\\), \\(3^a=3\\), and \\(5^b=5\\), so \\(n=k=2\\).\n\nBoth resulting triples satisfy the equation.",
+      "answer": "\\((n,m,k)\\in\\{(0,1,1),(2,2,2)\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the same two ordered triples: (2,2,2) and (0,1,1)."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "Візьмемо \\(n=10k+2\\), де \\(k=0,1,\\ldots,9\\). Тоді\n\\[\nn+2008n^2\\equiv (10k+2)+8(40k+4)\\equiv30k+34\\pmod{100}.\n\\]\nОтже, остання цифра завжди дорівнює \\(4\\), а цифра десятків дорівнює остачі від ділення \\(3k+3\\) на \\(10\\). Оскільки \\(\\gcd(3,10)=1\\), при зазначених значеннях \\(k\\) отримуємо всі цифри від \\(0\\) до \\(9\\).\nТаким чином, за наведеною умовою цифра десятків не визначається однозначно.",
+      "answer": "Будь-яка цифра з \\(\\{0,1,2,3,4,5,6,7,8,9\\}\\).",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is only 8, while the student's answer allows any digit from 0 through 9."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "1) Доведемо, що кількість камінців у кожній купці завжди кратна \\(7\\). Спочатку це справді так. Додавання та віднімання зберігають цю властивість. Якщо ж усереднюють \\(k\\) купок, отримуючи по \\(n\\) камінців, то \\(7\\mid kn\\). Оскільки \\(1\\le k\\le5\\), маємо \\(\\gcd(k,7)=1\\), звідки \\(7\\mid n\\). Отже, властивість зберігається за всіх дозволених операцій. Оскільки \\(2008\\) не кратне \\(7\\), перша мета недосяжна.\n\n2) Використовуючи операцію додавання, збільшимо купку з \\(42\\) камінцями один раз на \\(105\\), сім разів на \\(462\\) та двічі на \\(2009\\), не змінюючи решти купок. За ці десять кроків отримаємо в ній\n\\[\n42+105+7\\cdot462+2\\cdot2009=7399\n\\]\nкамінців. Тепер загальна кількість камінців дорівнює\n\\[\n7399+70+105+462+2009=10045=5\\cdot2009.\n\\]\nТому дозволене усереднення всіх п’яти купок дає по \\(2009\\) камінців у кожній.",
+      "answer": "1) Ні.\n2) Так.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state no for part 1 and yes for part 2."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "У прямокутному трикутнику \\(ABD\\) маємо\n\\[\n\\angle ABD=30^\\circ,\\qquad \\frac{AD}{AB}=\\frac12.\n\\]\nКрім того,\n\\[\n\\angle BDC=135^\\circ-90^\\circ=45^\\circ,\n\\quad \\angle DBC=180^\\circ-60^\\circ-45^\\circ=75^\\circ,\n\\]\nтому \\(\\angle ABC=30^\\circ+75^\\circ=105^\\circ\\). За теоремою синусів у трикутнику \\(BCD\\),\n\\[\n\\frac{CD}{BC}=\\frac{\\sin75^\\circ}{\\sin45^\\circ}.\n\\]\nПозначимо площу трикутника \\(XYZ\\) через \\([XYZ]\\). Трикутники \\(ACD\\) і \\(ABC\\) мають спільну основу \\(AC\\), а їхні висоти відносяться як \\(DO:OB\\). Отже,\n\\[\n\\frac{DO}{OB}\n=\\frac{[ACD]}{[ABC]}\n=\\frac{AD\\cdot CD\\sin135^\\circ}{AB\\cdot BC\\sin105^\\circ}\n=\\frac12\\cdot\\frac{\\sin75^\\circ}{\\sin45^\\circ}\\cdot\\frac{\\sin135^\\circ}{\\sin105^\\circ}\n=\\frac12,\n\\]\nоскільки \\(\\sin135^\\circ=\\sin45^\\circ\\) і \\(\\sin105^\\circ=\\sin75^\\circ\\).",
+      "answer": "\\(DO:OB=1:2\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The ratio DO:OB = 1:2 means DO/OB = 1/2, matching the reference value."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "Позначимо червоний колір через \\(1\\), а синій — через \\(0\\). Існує лише \\(2^4=16\\) різних забарвлень рядка. Тому для \\(n\\) квадратиків маємо \\(4n\\le16\\), звідки \\(n\\le4\\).\n\nПобудуємо чотири потрібні забарвлення. Візьмемо матриці\n\\[\nA=\\begin{pmatrix}\n1&0&0&0\\\\\n0&1&0&0\\\\\n0&0&1&0\\\\\n0&0&0&1\n\\end{pmatrix},\\qquad\nB=\\begin{pmatrix}\n0&0&0&0\\\\\n0&0&1&1\\\\\n0&1&0&1\\\\\n0&1&1&0\n\\end{pmatrix}\n\\]\nі ще дві матриці, отримані з них заміною \\(0\\leftrightarrow1\\).\n\nРядки \\(A\\) та її доповнення — усі вісім двійкових слів з однією або трьома одиницями. Рядки \\(B\\) та її доповнення — слова \\(0000\\), \\(1111\\) і всі шість слів із двома одиницями. Отже всі 16 рядків попарно різні. Усі чотири матриці симетричні, тому їхні стовпчики збігаються з відповідними рядками й також попарно різні. Таким чином, верхня межа досягається.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 4."
+      }
+    }
+  ]
+}

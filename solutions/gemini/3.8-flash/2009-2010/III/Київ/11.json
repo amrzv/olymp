@@ -1,0 +1,55 @@
+{
+  "model": "gemini-3.8-flash",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.1",
+      "solution": "We consider the left-hand side (LHS) and the right-hand side (RHS) of the given equation.\n\nThe terms on the LHS alternate in sign: the $k$-th term (for $k = 0, 1, \\ldots, n$) is given by $-(-2)^k = (-1)^{k+1} 2^k$. Thus,\n$$\\text{LHS} = \\sum_{k=0}^n -(-2)^k = -\\sum_{k=0}^n (-2)^k.$$\nUsing the formula for the sum of a geometric progression with first term $1$ and common ratio $q = -2$:\n$$\\text{LHS} = -\\frac{1 - (-2)^{n+1}}{1 - (-2)} = -\\frac{1 - (-2)^{n+1}}{3} = \\frac{(-2)^{n+1} - 1}{3}.$$\n\nAlternatively, pairing adjacent terms for odd $n = 2m + 1$ gives:\n$$(-2^0 + 2^1) + (-2^2 + 2^3) + \\ldots + (-2^{2m} + 2^{2m+1}) = 4^0 + 4^1 + \\ldots + 4^m,$$\nsince $-2^{2k} + 2^{2k+1} = 2^{2k}(-1 + 2) = 2^{2k} = 4^k$.\n\nNow, for the RHS, we have a geometric progression with first term $1$, common ratio $4$, and $2011$ terms:\n$$\\text{RHS} = \\sum_{j=0}^{2010} 4^j = \\frac{4^{2011} - 1}{4 - 1} = \\frac{(2^2)^{2011} - 1}{3} = \\frac{2^{4022} - 1}{3}.$$\n\nEquating LHS and RHS:\n$$\\frac{(-2)^{n+1} - 1}{3} = \\frac{2^{4022} - 1}{3} \\iff (-2)^{n+1} = 2^{4022}.$$\n\nSince $2^{4022} > 0$, the base $(-2)$ must be raised to an even power, so $n+1$ must be even (meaning $n$ is odd). Therefore:\n$$2^{n+1} = 2^{4022} \\implies n + 1 = 4022 \\implies n = 4021.$$\n\nIf $n$ were even, say $n = 2m$ ($m \\ge 1$), the LHS would be:\n$$\\text{LHS} = \\frac{(-2)^{2m+1} - 1}{3} = -\\frac{2^{2m+1} + 1}{3} < 0,$$\nwhich cannot equal the strictly positive RHS. Thus, there are no even solutions.\n\nHence, the only natural value of $n$ is $4021$.",
+      "answer": "4021",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer specifies n = 4021, and the student's answer provides the value 4021. Omitting the variable name does not change the mathematical equivalence."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.2",
+      "solution": "Куб розміром $11 \\times 11 \\times 11$ складається з вкладених шарів кубиків, товщиною в 1 одиничний кубик, які відповідають зменшенню розміру куба з кроком 2:\n\n1. Перший (зовнішній) шар утворюють кубики між кубами $11 \\times 11 \\times 11$ та $9 \\times 9 \\times 9$. Він пофарбований у жовтий колір і містить:\n$$11^3 - 9^3 = 1331 - 729 = 602 \\text{ кубики}.$$\n\n2. Другий шар утворюють кубики між кубами $9 \\times 9 \\times 9$ та $7 \\times 7 \\times 7$. Він блакитний і містить:\n$$9^3 - 7^3 = 729 - 343 = 386 \\text{ кубиків}.$$\n\n3. Третій шар (жовтий) між кубами $7 \\times 7 \\times 7$ та $5 \\times 5 \\times 5$ містить:\n$$7^3 - 5^3 = 343 - 125 = 218 \\text{ кубиків}.$$\n\n4. Четвертий шар (блакитний) між кубами $5 \\times 5 \\times 5$ та $3 \\times 3 \\times 3$ містить:\n$$5^3 - 3^3 = 125 - 27 = 98 \\text{ кубиків}.$$\n\n5. П'ятий шар (жовтий) між кубами $3 \\times 3 \\times 3$ та $1 \\times 1 \\times 1$ містить:\n$$3^3 - 1^3 = 27 - 1 = 26 \\text{ кубиків}.$$\n\n6. Шостий шар (центральний одиничний кубик $1 \\times 1 \\times 1$) прилягає до п'ятого (жовтого) шару, отже, він фарбується у блакитний колір і містить $1^3 = 1$ кубик.\n\nЗагальна кількість жовтих кубиків:\n$$602 + 218 + 26 = 846.$$\n\nЗагальна кількість блакитних кубиків:\n$$386 + 98 + 1 = 485.$$",
+      "answer": "846 жовтих, 485 блакитних",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same final quantities for each color: 846 yellow cubes and 485 blue cubes."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#1.7",
+      "solution": "We are given the system of equations for non-negative real numbers $x, y, z \\ge 0$:\n\\[\n\\begin{cases}\nx^2y^2 + 1 = x^2 + xy, \\\\\ny^2z^2 + 1 = y^2 + yz, \\\\\nz^2x^2 + 1 = z^2 + zx.\n\\end{cases}\n\\]\n\nFirst, if any of the variables is $0$, say $x = 0$, the first equation gives $0^2 y^2 + 1 = 0^2 + 0 \\cdot y \\implies 1 = 0$, which is impossible. Hence, $x, y, z > 0$.\n\nThe first equation can be rearranged in two ways:\n\\[\nx^2(y^2 - 1) = xy - 1 \\quad \\text{and} \\quad xy(xy - 1) = x^2 - 1.\n\\]\n\nIf $x = 1$, the second relation gives $y(y - 1) = 0$, and since $y > 0$, we have $y = 1$. Propagating this to the subsequent equations yields $z = 1$. Thus, $(x, y, z) = (1, 1, 1)$ is a solution.\n\nNow, assume $x, y, z \\ne 1$. Then $x^2 - 1 \\ne 0$ and $xy - 1 \\ne 0$. Dividing the two expressions for the first equation:\n\\[\n\\frac{x^2(y^2 - 1)}{x^2 - 1} = \\frac{xy - 1}{xy(xy - 1)} = \\frac{1}{xy} \\implies \\frac{y^2 - 1}{x^2 - 1} = \\frac{1}{x^3 y}.\n\\]\nAnalogously, for the other two equations:\n\\[\n\\frac{z^2 - 1}{y^2 - 1} = \\frac{1}{y^3 z} \\quad \\text{and} \\quad \\frac{x^2 - 1}{z^2 - 1} = \\frac{1}{z^3 x}.\n\\]\nMultiplying these three equations together:\n\\[\n1 = \\frac{1}{x^4 y^4 z^4} \\implies (xyz)^4 = 1 \\implies xyz = 1,\n\\]\nsince $x, y, z > 0$.\n\nUsing $xy = \\frac{1}{z}$, the relation $xy(xy - 1) = x^2 - 1$ becomes:\n\\[\n\\frac{1}{z}\\left(\\frac{1}{z} - 1\\right) = x^2 - 1 \\implies \\frac{1 - z}{z^2} = x^2 - 1.\n\\]\nSimilarly, by cyclic permutation:\n\\[\n\\frac{1 - x}{x^2} = y^2 - 1 \\quad \\text{and} \\quad \\frac{1 - y}{y^2} = z^2 - 1.\n\\]\nFor any $t > 0$, the quantity $t^2 - 1$ has the same sign as $t - 1$, whereas $\\frac{1 - t}{t^2}$ has the opposite sign to $t - 1$. Therefore:\n\\[\n\\operatorname{sgn}(x - 1) = -\\operatorname{sgn}(z - 1) = \\operatorname{sgn}(y - 1) = -\\operatorname{sgn}(x - 1),\n\\]\nwhich implies $\\operatorname{sgn}(x - 1) = 0$, contradicting the assumption that $x \\ne 1$.\n\nThus, the only non-negative solution is $(x, y, z) = (1, 1, 1)$.",
+      "answer": "(1, 1, 1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer specifies that all three variables equal 1 ($x = y = z = 1$), which is equivalent to the ordered triple $(1, 1, 1)$ given by the student."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.2",
+      "solution": "Нехай $k$ — кількість раундів. У кожному раунді кожен програміст потрапляє до однієї з двох команд (позначимо їх як $0$ та $1$). Тоді кожному програмісту відповідає двійковий кортеж довжини $k$, де $i$-й елемент позначає команду програміста в $i$-му раунді.\n\nУмова про те, що будь-які два програмісти принаймні в одному раунді опиняться у різних командах, означає, що їхні вектори команд мають відрізнятися принаймні в одній позиції. Тобто всі $2010$ векторів повинні бути попарно різними.\n\nОскільки кількість різних двійкових векторів довжини $k$ дорівнює $2^k$, повинна виконуватися нерівність:\n$$2^k \\ge 2010.$$\nОскільки $2^{10} = 1024 < 2010$, то $k \\ge 11$.\n\nПокажемо, що $k = 11$ раундів достатньо. Загальна кількість двійкових векторів довжини $11$ дорівнює $2^{11} = 2048$. Їх можна розбити на $1024$ пари протилежних векторів виду $(v, \\bar{v})$. Вилучимо будь-які $19$ таких пар (тобто $38$ векторів). Залишиться $2048 - 38 = 2010$ векторів, які ми зіставимо програмістам. У кожній парі протилежних векторів для кожної координати рівно один вектор має значення $1$, а інший — $0$. Оскільки в усій множині з $2048$ векторів кожна координата містить рівно $1024$ одиниці, у вилучених $19$ парах кожна координата містить $19$ одиниць, а в множині з $2010$ векторів, що залишилися, кожна координата матиме рівно $1024 - 19 = 1005$ одиниць (і, відповідно, $1005$ нулів). Отже, у кожному раунді програмісти діляться на дві рівні команди по $1005$ осіб, і всі вектори залишаються різними.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer specifies 11 rounds ('11 раундів.') and the student gives the numerical value 11, which represents the same mathematical quantity."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/11.md#2.3",
+      "solution": "Оскільки $m, n > 1$, маємо $mn - 1 > 0$. Оскільки $\\gcd(m, mn - 1) = 1$, подільність $(mn - 1) \\mid (n^3 - 1)$ рівносильна подільності $(mn - 1) \\mid m(n^3 - 1) = n^2(mn - 1) + (n^2 - m)$, тобто\n$$(mn - 1) \\mid (n^2 - m).$$\nТакож $m^3(n^3 - 1) = (mn)^3 - 1 - (m^3 - 1)$, і оскільки $(mn - 1) \\mid ((mn)^3 - 1)$ та $\\gcd(m^3, mn - 1) = 1$, маємо $(mn - 1) \\mid (n^3 - 1) \\iff (mn - 1) \\mid (m^3 - 1)$. Аналогічно, це рівносильно\n$$(mn - 1) \\mid (m^2 - n).$$\n\nНехай $k = \\frac{n^2 - m}{mn - 1} \\in \\mathbb{Z}$ та $\\ell = \\frac{m^2 - n}{mn - 1} \\in \\mathbb{Z}$.\nЯкщо $k < 0$, то $k \\le -1$, звідки $n^2 - m \\le -(mn - 1) = 1 - mn$, що дає $n(m + n) \\le m + 1$. Але для $n \\ge 2, m \\ge 2$ маємо $n(m + n) \\ge 2(m + 2) = 2m + 4 > m + 1$, суперечність. Отже, $k \\ge 0$. Симетрично, $\\ell \\ge 0$.\n\nЯкщо $m = n$, то $n^2 - 1 \\mid n^2 - n = n(n - 1) \\implies n + 1 \\mid n$, що неможливо для $n > 1$. Тому $m \\neq n$.\n\nРозглянемо можливі випадки:\n1) $k = 0 \\implies n^2 - m = 0 \\implies m = n^2$. Позначивши $n = k$, отримуємо пари $(m, n) = (k^2, k)$ для будь-якого $k \\in \\mathbb{N}, k > 1$. Для них $mn - 1 = k^3 - 1$ ділить $n^3 - 1 = k^3 - 1$.\n2) $\\ell = 0 \\implies m^2 - n = 0 \\implies n = m^2$. Позначивши $m = k$, отримуємо пари $(m, n) = (k, k^2)$ для будь-якого $k \\in \\mathbb{N}, k > 1$. Для них $mn - 1 = k^3 - 1$ ділить $n^3 - 1 = k^6 - 1 = (k^3 - 1)(k^3 + 1)$.\n3) $k > 0$ та $\\ell > 0$. Тоді $k, \\ell \\ge 1$, отже,\n$$(n^2 - m)(m^2 - n) = k\\ell(mn - 1)^2 \\ge (mn - 1)^2.$$\nЗ іншого боку, розглянемо різницю:\n$$(mn - 1)^2 - (n^2 - m)(m^2 - n) = m^3 + n^3 + 1 - 3mn = \\frac{1}{2}(m + n + 1)\\big((m - n)^2 + (m - 1)^2 + (n - 1)^2\\big).$$\nОскільки $m \\neq n$ та $m, n > 1$, цей вираз строго додатний, тобто $(n^2 - m)(m^2 - n) < (mn - 1)^2$, що суперечить нерівності вище. Отже, в цьому випадку розв'язків немає.\n\n(Зауважимо, що якщо допустити $m = 1$, то $mn - 1 = n - 1 \\mid n^3 - 1$ виконується для будь-якого $n > 1$, що дає додаткову тривіальну сім'ю $(1, n)$.)\n\nТаким чином, для $m, n > 1$ шуканими є пари $(k, k^2)$ та $(k^2, k)$, де $k \\in \\mathbb{N}, k > 1$.",
+      "answer": "(k, k^2), (k^2, k), \\quad k \\in \\mathbb{N}, k > 1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the pairs $(k, k^2)$ and $(k^2, k)$ where $k$ is a natural number greater than 1."
+      }
+    }
+  ]
+}

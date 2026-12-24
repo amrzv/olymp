@@ -1,0 +1,55 @@
+{
+  "model": "claude-sonnet-5-5",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#1",
+      "solution": "Кожна зміна ціни множить її на відповідний коефіцієнт. Тому нова ціна дорівнює 1,5·1,05·1,06·0,89. Спочатку 1,05·1,06 = 1,113. Далі 1,113·0,89 = 0,99057. Отже, ціна становить 1,5·0,99057 = 1,485855 грн. Це менше за 1,5 грн, бо загальний коефіцієнт 0,99057 < 1, тобто ціна впала приблизно на 0,94%. З точністю до копійок нова ціна ≈ 1,49 грн, тож вона зменшилася на 1 копійку. Якщо округлювати після кожного кроку (1,58; 1,67; 1,49), результат такий самий.",
+      "answer": "Так, ціна змінилася: вона зменшилася приблизно до 1,49 грн (точно 1,485855 грн, тобто на ≈1,4 коп.).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say the price changed and that it decreased. The student also gives a specific value (about 1.49 UAH, a drop of about 1.4 kopecks), which the reference does not contradict. The core conclusion (changed, decreased) is the same."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#2",
+      "solution": "Numbers have the form n = 8k + 3. The condition 100 ≤ 8k + 3 ≤ 999 gives 97 ≤ 8k ≤ 996, so 13 ≤ k ≤ 124 (k = 13 gives 107, k = 12 gives 99, which is not three-digit; k = 124 gives 995, k = 125 gives 1003, which is too large). The number of values of k is 124 − 13 + 1 = 112.",
+      "answer": "112",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 112, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#3",
+      "solution": "Нехай E, G, F — множини учнів, які вивчають англійську, німецьку, французьку. Дано |E|=28, |G|=30, |F|=42, |E∩G|=8, |E∩F|=10, |G∩F|=5, |E∩G∩F|=3.\n\nУчні, що вивчають рівно дві мови: E і G лише: 8-3=5; E і F лише: 10-3=7; G і F лише: 5-3=2.\n\nЛише англійську: 28-5-7-3=13.\nЛише німецьку: 30-5-2-3=20.\nЛише французьку: 42-7-2-3=30.\n\nУсього вивчають хоча б одну мову: 13+20+30+5+7+2+3=80 (перевірка: 28+30+42-8-10-5+3=80).\nНе вивчають жодної: 100-80=20.",
+      "answer": "Лише англійську: 13; лише німецьку: 20; лише французьку: 30; жодної мови не вивчають: 20 учнів.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer gives the same four values as the reference: 13 study only English, 20 only German, 30 only French, and 20 study no language. Only the wording differs."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#4",
+      "solution": "Let a be the number of correctly solved problems and b the number of incorrectly solved ones. Then 8a - 5b = 13 and a + b ≤ 20. Reducing mod 5 gives 3a ≡ 3, so a ≡ 1 (mod 5). The case a = 1 gives b = -1, which is impossible. The case a = 6 gives b = 7, so a + b = 13 ≤ 20, which is valid. The case a = 11 gives b = 15, so a + b = 26 > 20, which is impossible. Larger a only make a + b larger. So the only solution is a = 6, b = 7, and the student attempted 6 + 7 = 13 problems.",
+      "answer": "13",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer says the student attempted 13 problems, of which 6 were solved correctly and 7 incorrectly. The student's answer gives only 13, which matches the total but omits the 6 correct and 7 incorrect. The two are therefore not equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/7.md#5",
+      "solution": "For a=1 the equation becomes 0=2, which has no roots. For a≠1, x(a-1)=a+1, so x=(a+1)/(a-1)=1+2/(a-1). For x to be an integer, (a-1) must divide 2. Since a is natural and a≠1, a-1∈{1,2}, so a=2 or a=3. For a=2, x=3, which is odd. For a=3, x=2, which is even. Hence the only value is a=3.",
+      "answer": "a=3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state a = 3; the only difference is spacing and LaTeX formatting."
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.2",
+      "solution": "Нехай $O$ — число очок у Олесі, $A$ — у Андрія. Усі $6\\cdot 6=36$ впорядкованих пар $(O,A)$ рівноймовірні, бо кубик стандартний, а кидки незалежні.\n\nПорахуємо сприятливі пари, тобто пари з $O>A$. Якщо $A=a$, то Олесі підходять значення $a+1,\\dots,6$, тобто $6-a$ варіантів. Отже, кількість сприятливих пар дорівнює\n$$\\sum_{a=1}^{6}(6-a)=5+4+3+2+1+0=15.$$\n\nПеревірка через симетрію: рівність $O=A$ дає 6 пар. Решта $30$ пар порівну діляться між подіями $O>A$ та $O<A$, бо заміна $(O,A)\\mapsto(A,O)$ є бієкцією між ними. Тому сприятливих пар $30/2=15$, що збігається з підрахунком.\n\nОтже, шукана ймовірність\n$$P(O>A)=\\frac{15}{36}=\\frac{5}{12}.$$",
+      "answer": "\\frac{5}{12}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same value, 5/12; the only difference is the LaTeX dollar delimiters."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.3",
+      "solution": "**Case $n=1$ or $n=2$.** For $n=1$ the list is just $\\{1\\}$. For $n=2$ it is $\\{2,3,4\\}$. In both cases there are fewer than four numbers, so four pairwise distinct numbers cannot be chosen.\n\n**Case $n\\ge 3$.** Take\n$$a=n,\\quad b=2n+2,\\quad c=2n,\\quad d=n+1.$$\n\n- **The equality holds:** $ab=n(2n+2)=2n(n+1)=cd$.\n- **The numbers are pairwise distinct:** since $n\\ge 2$, we have $n<n+1<2n<2n+2$.\n- **They all lie in the range:** the smallest is $n$. The largest is $2n+2$, and $2n+2\\le n^2$ is equivalent to $(n-1)^2\\ge 3$, which holds for $n\\ge 3$. So all four numbers are among $n,n+1,\\dots,n^2$.\n\nFor example, for $n=3$ this gives $3\\cdot 8=4\\cdot 6=24$, and all four numbers lie in $\\{3,\\dots,9\\}$.\n\nTherefore the required choice is possible exactly when $n\\ge 3$.",
+      "answer": "All natural numbers $n \\ge 3$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer \"При усіх n ≥ 3\" means \"for all n ≥ 3\", and n is implicitly a natural number. The student's \"all natural numbers n ≥ 3\" states the same set, so the two answers are equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.4",
+      "solution": "Let $M$ be the midpoint of $BC$. Then $OM\\perp BC$. Since the triangle is acute, $O$ lies inside it, so $O$ and $A$ are on the same side of $BC$.\n\n**Lengths.** Put $BC=6a$. Then $BD=OD=2a$ and $BM=MC=3a$. Since $BD<BM$, the point $D$ lies on segment $BM$, so $DM=a$ and $M$ lies between $D$ and $C$.\n\n**Triangle $OMD$.** It is right-angled at $M$, so $OM^2=OD^2-DM^2=4a^2-a^2=3a^2$, hence $OM=a\\sqrt3$. Because $DM=\\tfrac12 OD$, we get $\\angle DOM=30^\\circ$.\n\n**Triangle $OMC$.** It is right-angled at $M$, so $\\tan\\angle MOC=\\dfrac{MC}{OM}=\\dfrac{3a}{a\\sqrt3}=\\sqrt3$. Hence $\\angle MOC=60^\\circ$ and $\\angle BOC=2\\angle MOC=120^\\circ$. Since $A$ and $O$ are on the same side of $BC$, $\\angle BAC=\\tfrac12\\angle BOC=60^\\circ$.\n\n**Angle $B$.** Since $M$ is between $D$ and $C$, $\\angle DOC=\\angle DOM+\\angle MOC=30^\\circ+60^\\circ=90^\\circ$. The point $O$ is inside the triangle, so it lies between $A$ and $D$ on line $AD$. Therefore $\\angle AOC=180^\\circ-\\angle DOC=90^\\circ$. As a central angle, $\\angle AOC=2\\angle ABC$, so $\\angle ABC=45^\\circ$.\n\n**Angle $C$.** $\\angle ACB=180^\\circ-60^\\circ-45^\\circ=75^\\circ$.\n\n**Existence check.** Take $B(-\\tfrac32,0)$, $C(\\tfrac32,0)$, $O(0,\\tfrac{\\sqrt3}{2})$, so $R=\\sqrt3$, and $A(\\tfrac{\\sqrt3}{2},\\tfrac{3+\\sqrt3}{2})$. Line $AO$ meets $BC$ at $D(-\\tfrac12,0)$, giving $BD=OD=1=\\tfrac13BC$. The angles of this triangle are $60^\\circ,45^\\circ,75^\\circ$, all acute, so the configuration exists.",
+      "answer": "$\\angle A=60^\\circ,\\ \\angle B=45^\\circ,\\ \\angle C=75^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same angles: A = 60°, B = 45°, C = 75°."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#1.7",
+      "solution": "Key observation: if $xy=2010$, then $2010\\left(\\frac1x+\\frac1y\\right)=2010\\cdot\\frac{x+y}{xy}=x+y$. So any pair of complementary divisors of $2010$ satisfies the equality on its own. Adding such equalities for several disjoint pairs gives the required equality for all the numbers together.\n\nWe have $2010=2\\cdot3\\cdot5\\cdot67$. Its complementary divisor pairs with both numbers greater than $1$ are $(2,1005),(3,670),(5,402),(6,335),(10,201),(15,134),(30,67)$. All $14$ of these numbers are distinct.\n\n1) $k=2$: the equation $a+b=2010\\cdot\\frac{a+b}{ab}$ is equivalent to $ab=2010$. For example, $a_1=2$, $a_2=1005$ works: $2+1005=1007$ and $2010\\left(\\frac12+\\frac1{1005}\\right)=1005+2=1007$. So such numbers exist.\n\n2) $k=12$: take six of the seven pairs, namely $2,1005,3,670,5,402,6,335,10,201,15,134$. These are $12$ pairwise distinct natural numbers greater than $1$, and each pair has product $2010$. Summing the six pair identities gives $\\sum a_i=2010\\sum\\frac1{a_i}$; both sides equal $1007+673+407+341+211+149=2788$. So such numbers exist.",
+      "answer": "1) Yes, e.g. $a_1=2,\\ a_2=1005$. 2) Yes, e.g. $\\{2,1005,3,670,5,402,6,335,10,201,15,134\\}$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Part 1 matches the reference example exactly: a1=2, a2=1005. In part 2 the student's set is {2,3,5,6,10,15,134,201,335,402,670,1005}. This agrees with the reference except that the reference lists 339 instead of 335. 339 does not divide 2010, while 335 = 2010/6, so 339 is almost certainly a typo for 335. The answers are therefore equivalent."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.1",
+      "solution": "Нехай у районі $n$ шкіл, тоді учасників $3n$. Нехай Андрій має номер $m$.\n\n1. Перед Андрієм стоїть $m-1$ учасник, а після нього $3n-m$. За умовою ці кількості рівні: $m-1=3n-m$, тобто $3n=2m-1$. Отже, загальна кількість учасників $3n$ непарна.\n\n2. Богдан (№19) і Олеся (№28) стоять за Андрієм, тобто мають більші номери. Тому $m<19$, тобто $m\\le 18$, і $3n=2m-1\\le 35$.\n\n3. Учасник з номером 28 існує, тому $3n\\ge 28$.\n\n4. Кратні 3 числа з проміжку $[28;35]$ — це 30 і 33. Непарне серед них лише 33. Отже, $3n=33$, звідки $n=11$ і $m=17$.\n\nПеревірка: Андрій має номер 17, перед ним 16 учасників і після нього 16. Номери 19 і 28 більші за 17 і не перевищують 33, тож усі умови виконано.\n\nВідповідь: у районі 11 шкіл.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference and the student's answer are the number 11, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.2",
+      "solution": "1) Yes. One possible chain is: $256=16^2\\to 16\\to 3\\cdot16+13=61\\to 3\\cdot61+13=196=14^2\\to 14\\to 3\\cdot14+13=55$. So 55 can be obtained.\n\n2) No. We work modulo 5. Suppose a number $x\\equiv 1\\pmod 5$ is written, and look at the number $n$ it was produced from.\n- If $x=3n+13$, then $3n\\equiv 1-13=-12\\equiv 3\\pmod 5$, so $n\\equiv 1\\pmod 5$.\n- If $x=\\sqrt n$, then $n=x^2\\equiv 1\\pmod 5$.\nIn both cases $n\\equiv 1\\pmod 5$. Hence a number $\\equiv 1\\pmod 5$ can only come from another number $\\equiv 1\\pmod 5$. By induction, if the starting number is not $\\equiv 1\\pmod 5$, then no number on the board is ever $\\equiv 1\\pmod 5$.\n\nWe have $55\\equiv 0\\pmod 5$, while $256=255+1\\equiv 1\\pmod 5$. Therefore 256 can never appear.\n\nAs a check: modulo 5, the map $n\\mapsto 3n+13$ cycles $0\\to3\\to2\\to4\\to0$ and fixes $1$. Square roots of perfect squares $\\equiv 0$ are $\\equiv 0$, and square roots of perfect squares $\\equiv 4$ are $\\equiv \\pm 2$. So residue 1 is never reached from 55.",
+      "answer": "1) Yes, she can; 2) No, she cannot.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says 1) можна (possible) and 2) не можна (not possible). The student's 'Yes, she can' and 'No, she cannot' give the same answer to each part."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/8.md#2.3",
+      "solution": "Let $\\angle A=\\alpha$ and $\\angle C=\\gamma$. Then $\\alpha+\\gamma=150^\\circ$. Since the triangle is acute, $\\alpha,\\gamma\\in(60^\\circ,90^\\circ)$.\n\n**Angles at $H$.** In an acute triangle $H$ lies inside, and\n- $\\angle BAH=\\angle BCH=90^\\circ-\\angle B=60^\\circ$,\n- $\\angle BHC=180^\\circ-\\alpha$,\n- $\\angle AHB=180^\\circ-\\gamma$.\n\n**Step 1: $A,B,O_2,H$ are concyclic.** $O_2$ is the incenter of $\\triangle BHC$, so $\\angle BO_2H=90^\\circ+\\tfrac12\\angle BCH=90^\\circ+30^\\circ=120^\\circ$.\n\nThe line $BH$ (the altitude from $B$) separates $A$ from $C$. Since $O_2$ lies inside $\\triangle BHC$, the points $A$ and $O_2$ are on opposite sides of $BH$.\n\nAlso $\\angle BAH+\\angle BO_2H=60^\\circ+120^\\circ=180^\\circ$. Hence $ABO_2H$ is cyclic.\n\n**Step 2: the angle $\\angle O_2AC$.** In this circle, $A$ and $H$ lie on the same arc cut off by chord $BO_2$. Therefore\n$$\\angle BAO_2=\\angle BHO_2=\\tfrac12\\angle BHC=90^\\circ-\\tfrac{\\alpha}{2}.$$\nThe point $O_2$ lies inside $\\triangle ABC$, so the ray $AO_2$ lies inside angle $A$. Then\n$$\\angle O_2AC=\\alpha-\\left(90^\\circ-\\tfrac{\\alpha}{2}\\right)=\\tfrac{3\\alpha}{2}-90^\\circ>0.$$\n\n**Step 3: the symmetric statement.** In $\\triangle ABH$, $O_1$ is the incenter, so $\\angle BO_1H=90^\\circ+\\tfrac12\\angle BAH=120^\\circ$. With $\\angle BCH=60^\\circ$, the same argument shows that $C,B,O_1,H$ are concyclic. Hence\n$$\\angle BCO_1=\\angle BHO_1=\\tfrac12\\angle AHB=90^\\circ-\\tfrac{\\gamma}{2},\\qquad \\angle O_1CA=\\tfrac{3\\gamma}{2}-90^\\circ.$$\n\n**Step 4: the angle between the lines.** Let $P=AO_2\\cap CO_1$. In $\\triangle APC$,\n$$\\angle PAC+\\angle PCA=\\tfrac32(\\alpha+\\gamma)-180^\\circ=225^\\circ-180^\\circ=45^\\circ.$$\nThis sum is less than $180^\\circ$, so the two rays do meet on the side of $AC$ containing $B$, and $\\angle APC=135^\\circ$.\n\nThe lines therefore form angles of $135^\\circ$ and $45^\\circ$, so the angle between $AO_2$ and $CO_1$ is $45^\\circ$, independent of the shape of the triangle.\n\n**Numerical check.** For $\\alpha=\\gamma=75^\\circ$, Step 2 gives $\\angle O_2AC=\\tfrac32\\cdot75^\\circ-90^\\circ=22.5^\\circ$, and coordinates confirm $\\tan\\angle O_2AC=\\sqrt2-1$.",
+      "answer": "$45^\\circ$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are 45°; the only difference is the trailing period in the reference."
+      }
+    }
+  ]
+}

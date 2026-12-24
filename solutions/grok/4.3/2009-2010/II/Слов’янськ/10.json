@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "Undefined at x=0. |(x-5)/x| >=0 for x!=0, =0 at x=5. So inequality holds iff (x-4)(x+3)<=0 and x!=0, or x=5. Since (x-4)(x+3)<=0 iff -3<=x<=4, the solution is x in [-3,0) union (0,4] union {5}.",
+      "answer": "[-3,0)\\cup(0,4]\\cup\\{5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference states x is in the set using semicolon interval notation; student gives the identical set using comma notation. Both denote the same mathematical set of solutions (differences are purely notational)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "Let the roots be r and s. By Vieta's formulas, r + s = a and rs = a - 1. Then r² + s² = (r + s)² - 2rs = a² - 2(a - 1) = a² - 2a + 2. The quadratic f(a) = a² - 2a + 2 opens upwards and has its minimum at the vertex a = 1. The discriminant of the original equation is (a - 2)² ≥ 0 for all real a, so the roots are always real.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the value 1 assigned to a (or the solution value of a)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "The number n of books satisfies n mod 6 = 1, n mod 7 = 1, n mod 5 = 1, n mod 11 = 0, with n <= 5000. Thus n-1 is a multiple of lcm(5,6,7)=210, so n=210k+1. Then 210k+1 is divisible by 11. As 210 mod 11 is 1, we have k mod 11 =10, so k=11m+10 and n=2310m+2101. For m=0 and m=1, n=2101 and n=4411.",
+      "answer": "2101, 4411",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both specify the same two values: 2101 and 4411."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.1-terra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/IV/11.md#1",
+      "solution": "Маємо\n\\[\n\\max\\{3a^2+2b,\\,3b^2+2a\\}\\geq \\frac{3a^2+2b+3b^2+2a}{2}\n=-\\frac13+\\frac32\\left(\\left(a+\\frac13\\right)^2+\\left(b+\\frac13\\right)^2\\right)\\geq-\\frac13.\n\\]\nПри \\(a=b=-\\frac13\\) обидва числа дорівнюють \\(-\\frac13\\), тому ця нижня межа досягається. Остання рівність можлива лише за цих значень \\(a\\) і \\(b\\).",
+      "answer": "\\((a,b)=\\left(-\\frac{1}{3},-\\frac{1}{3}\\right)\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that a = b = -1/3."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#2",
+      "solution": "For \\(k\\ge 3\\), the right-hand side is congruent to \\(5\\pmod 8\\), whereas a square can only be congruent to \\(0\\), \\(1\\), or \\(4\\pmod 8\\). Thus \\(k<3\\). For \\(k=0,1,2\\), the right-hand side is respectively \\(16,31,73\\). Only \\(16\\) is a square, giving \\(n=4\\).",
+      "answer": "\\((k,n)=(0,4)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give k = 0 and n = 4."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#4",
+      "solution": "Позначимо \\(S_k=x^k+y^k\\), \\(a=S_2\\), \\(b=S_3\\), \\(c=S_4\\), \\(p=xy\\). Якщо \\(a,b,c\\) раціональні, то\n\\[\np^2=\\frac{a^2-c}{2},\\qquad p^3=\\frac{a^3-3ac+2b^2}{4}\n\\]\nраціональні, а отже, \\(p\\in\\mathbb Q\\). Оскільки \\(b=\\alpha(a-p)\\) і \\(\\alpha\\) ірраціональне, маємо \\(a=p\\) та \\(b=0\\).\n\nДля дійсних \\(x,y\\) рівність \\(a-p=x^2-xy+y^2=0\\) можлива лише при \\(x=y=0\\), що суперечить ірраціональності \\(\\alpha\\). Отже, \\(n\\le 3\\). Щоб досягти \\(n=3\\), покладемо \\(r=\\sqrt3-1\\), а за \\(x,y\\) візьмемо дійсні корені рівняння \\(t^2-rt-r=0\\). Тоді \\(x+y=r\\), \\(xy=-r\\), а з \\(r^2+2r=2\\) отримуємо \\(S_2=2\\) і \\(S_3=r(2+r)=2\\).\n\nЯкщо комплексні \\(x,y\\) дозволені, то \\(\\alpha^2=3p\\ne0\\), \\(S_3=0\\), \\(S_4=-p^2\\). Тому за рекуренцією \\(S_5=\\alpha S_4-pS_3=-p^2\\alpha\\notin\\mathbb Q\\), тобто \\(n\\le4\\). Межа досягається при \\(x=(\\sqrt3+i)/2\\), \\(y=(\\sqrt3-i)/2\\): їхня сума дорівнює \\(\\sqrt3\\), а \\((S_2,S_3,S_4)=(1,0,-1)\\).",
+      "answer": "\\(3\\) для дійсних \\(x,y\\); \\(4\\), якщо комплексні \\(x,y\\) допускаються.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student gives 3 only for real x and y, and gives 4 when complex values are allowed; the reference states n=3 without that qualification."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#5",
+      "solution": "Позначимо \\(S_N=1+2+\\cdots+N=\\frac{N(N+1)}2\\). Для будь-якого вибору знаків значення виразу не перевищує \\(S_N\\) і має ту саму парність, що й \\(S_N\\), оскільки кожна заміна плюса на мінус зменшує суму на парне число.\n\nМаємо \\(S_{62}=1953\\), тому в обох пунктах \\(N\\ge 63\\).\n\n1. При \\(N=63\\) маємо \\(S_{63}=2016\\), і\n\\[1+2-3+4+\\cdots+63=2016-2\\cdot3=2010.\\]\nОтже, найменше \\(N=63\\).\n\n2. Числа \\(S_{63}=2016\\) та \\(S_{64}=2080\\) парні, тому при \\(N=63\\) і \\(N=64\\) отримати непарне число \\(2011\\) неможливо. Натомість при \\(N=65\\), коли \\(S_{65}=2145\\), маємо\n\\[1-2+3+4+\\cdots+64-65=2145-2(2+65)=2011.\\]\nОтже, найменше \\(N=65\\).",
+      "answer": "1. \\(N=63\\); 2. \\(N=65\\).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give N=63 for part 1 and N=65 for part 2."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#7",
+      "solution": "Let \\(P(x,y)\\) denote the given equation. From \\(P(0,y)\\),\n\\[\nf(f(2y))=f(2y)+2.\n\\]\nStarting with \\(f(0)=2\\), induction gives \\(f(2n)=2n+2\\) for every \\(n\\geq 0\\). For such \\(n\\), \\(P(2n,-n)\\) gives\n\\[\n2n+4=f(2n+2)=f(4n)+f(-2n)=4n+2+f(-2n).\n\\]\nThus \\(f(2n)=2n+2\\) for every integer \\(n\\).\n\nConsequently, putting \\(t=x+2y\\) in the original equation yields\n\\[\nf(x+f(t))=x+t+4\\qquad(x\\equiv t\\pmod 2). \\tag{1}\n\\]\nFix an odd integer \\(t\\). If \\(f(t)\\) is odd, take \\(x=-f(t)\\) in (1); then \\(2=t-f(t)+4\\), so \\(f(t)=t+2\\). If \\(f(t)\\) is even, take \\(x=t-f(t)\\) in (1); this gives \\(f(t)=2t-f(t)+4\\), again yielding \\(f(t)=t+2\\). This latter case is in fact impossible by parity. Hence \\(f(n)=n+2\\) for all integers \\(n\\).\n\nFinally, this function satisfies \\(f(0)=2\\), and both sides of the given equation equal \\(2x+2y+4\\).",
+      "answer": "\\(f(n)=n+2\\quad(n\\in\\mathbb Z)\\)",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The formulas agree, but the student restricts the input to integers, while the reference does not specify that restriction."
+      }
+    },
+    {
+      "problem_id": "2009-2010/IV/11.md#8",
+      "solution": "Кожна операція є добутком двох неперетинних транспозицій, тому парність перестановки не змінюється. Спадний порядок отримуємо зі зростаючого за \\(\\lfloor n/2\\rfloor\\) транспозицій.\n\nДля \\(n=2009\\) це \\(1004\\) транспозиції, отже обидва монотонні порядки парні. Тому, наприклад, ряд \\(2,1,3,\\ldots,2009\\) не можна перетворити на жоден із них.\n\nДля \\(n=2010\\) це \\(1005\\) транспозицій, тому два монотонні порядки мають різну парність. Доведемо, що будь-які два порядки однакової парності взаємно досяжні.\n\nКожна стрілка нижче є дозволеною операцією:\n\\[(a,b,c,d,e)\\to(c,d,a,b,e)\\to(b,e,a,c,d)\\to(b,c,d,e,a)\\to(d,e,b,c,a)\\to(c,a,b,d,e).\\]\nОтже, можна циклічно переставити три сусідні елементи, не змінюючи решти, якщо справа від них є ще дві позиції. Дзеркальна послідовність дає те саме за наявності двох позицій зліва. Для кожної трійки при \\(n=2010\\) одна з цих умов виконується; обернений цикл отримуємо повторенням.\n\nТакими циклами послідовно ставимо на потрібні місця перші \\(n-2\\) елементи, пересуваючи кожний потрібний елемент ліворуч у невпорядкованому хвості. Останні два теж стоятимуть правильно: інакше отриманий і заданий порядки відрізнялися б однією транспозицією, всупереч однаковій парності. Тому можна досягти того з двох монотонних порядків, який має парність початкового ряду.",
+      "answer": "1. Ні; 2. Так.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's negative and affirmative answers correspond to “not always” and “always,” respectively."
+      }
+    }
+  ]
+}

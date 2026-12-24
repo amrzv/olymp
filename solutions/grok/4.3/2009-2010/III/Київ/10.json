@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "Let the four-digit number be \\(1000a + 100b + 10c + d\\) with reverse \\(1000d + 100c + 10b + a\\), \\(a,d=1..9\\), \\(b,c=0..9\\). The absolute difference \\(K = |999(a-d) + 90(b-c)| = 9|111X + 10Y|\\), where \\(X=a-d \\in [-8,8]\\), \\(Y=b-c \\in [-9,9]\\) (not both zero). Thus \\(K=9Z\\) with \\(Z=|111X+10Y|\\), and \\(1 \\leq K \\leq 8802\\). Hence at most 4 digits. The number 5555 has four 5's but 5555 not divisible by 9. Numbers with three 5's: for 4-digit, must be of form with digits three 5's and one 3 (to have digit sum multiple of 9), namely 3555,5355,5535,5553. For 5355, Z=595=111*5 +10*4, possible. Example: 6401-1046=5355 has three 5's. Thus the largest number is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference states maximum of three 5's (with example difference 5355); student's answer '3' matches this value exactly."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "Let \\(a = x + 1\\), \\(b = x - 1\\). The equation is \\(\\\\(sum_{k=0}^{5} a^{5-k} b^k = 0\\\\). This sum equals \\(\\\\frac{a^6 - b^6}{a - b}\\\\). As \\(a - b = 2 \neq 0\\), we have \\(a^6 = b^6\\), or \\((x+1)^6 - (x-1)^6 = 0\\). Expanding gives \\(12x^5 + 40x^3 + 12x = 0\\), or \\(4x(3x^4 + 10x^2 + 3) = 0\\). The equation \\(3z^2 + 10z + 3 = 0\\) for \\(z = x^2\\) has discriminant \\(100 - 36 = 64\\), roots \\(z = \\\\frac{-10 \\\\pm 8}{6}\\\\), both negative. Thus, the only real solution is \\(x = 0\\).",
+      "answer": "\\( x = 0 \\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical, stating x=0."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "Model letters as \\(\\mathbb{Z}/3\\mathbb{Z}\\): А=0, Б=1, В=2. Each move adds 1 (mod 3) to two adjacent cells. Assume initial chessboard: cell (i,j) has value (i+j) mod 2. Target requires +1 (mod 3) on even-parity cells E and +2 on odd-parity cells O. Let x_e \\in \\mathbb{F}_3\\) be operations per edge. Solve Mx=d over \\(\\mathbb{F}_3\\), M the unsigned incidence matrix. Left kernel consists of y with value c on E and -c on O (c=1,2 nonzero). Orthogonality requires mn ≡ 0 (mod 3) (and the dependent 2mn ≡ 0). Since 3 is prime, this holds iff 3|m or 3|n. When satisfied, d lies in the image of M, so solvable in \\(\\mathbb{F}_3\\), hence achievable in finitely many moves.",
+      "answer": "when \\(3 \\mid m\\) or \\(3 \\mid n\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference denotes 3|mn (mn:3 notation); student denotes equivalent condition 3|m or 3|n (true iff for prime 3)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "Let B be the number of boys and G the number of girls. Then B = G/3, so G = 3B and total N = 4B. There are N adjacent pairs in a circle. Let D be the number of different-sex pairs and S the number of same-sex pairs. Then S + D = N and S = 2D, so D = N/3 and S = 2N/3. Thus N must be divisible by 3, implying B is a multiple of 3: let B = 3k for integer k ≥ 1, so N = 12k. In a circular arrangement, D must be even and equals twice the number of gender clusters K, so D = 2K. Substituting gives K = 2k. The 3k boys can be partitioned into 2k nonempty clusters (e.g., sizes adding to 3k, each ≥ 1), and likewise the 9k girls into 2k clusters. For k = 1, N = 12 works (B = 3 into two clusters of 1 and 2; G = 9 into two clusters summing to 9). This yields D = 4 and S = 8, satisfying the conditions. No smaller positive multiple exists.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same mathematical result: the number 12 (reference includes Ukrainian for 'children' as descriptive context/unit, but this is a language/paraphrase difference with no substantive distinction in value or meaning)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "Let the numbers be n, n+1, ..., n+15 with n ∈ ℕ. Sum S = 16n + 120. Product P = n(n+1)⋯(n+15).\n\nIn any 16 consecutive integers: exactly 8 multiples of 2, 4 of 4, 2 of 8, 1 of 16, so v₂(P) ≥ 15 and thus P ≡ 0 (mod 16).\n\nS = 16n + 120 ≡ 120 ≡ 8 (mod 16), since 120 = 7×16 + 8. Hence P ≢ S (mod 16), so P ≢ S (mod 10000). Last four digits cannot match.\n\nFor mod 1000: v₅(P) ≥ 3 (at least 3 multiples of 5), and v₂(P) ≥ 15 > 3, so P ≡ 0 (mod 1000). Need S ≡ 0 (mod 1000).\n\n16n + 120 ≡ 0 (mod 1000) ⇒ 16n ≡ -120 (mod 1000). Divide by 8: 2n + 15 ≡ 0 (mod 125) ⇒ 2n ≡ 110 (mod 125).\n\nInverse of 2 mod 125 is 63, so n ≡ 110×63 = 6930 ≡ 55 (mod 125).\n\nFor n = 55 + 125k (k ≥ 0), e.g. n=55, S ≡ 0 (mod 1000) and thus P ≡ S (mod 1000). Last three digits can match.",
+      "answer": "1. так 2. ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers indicate affirmative for 1 and negative for 2, conveying identical meaning."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "The problem requires assigning each of the 2010 programmers a distinct vector in \\{0,1\\}^r such that for every coordinate the number of 0s equals the number of 1s (both 1005). This ensures the vectors are injective (so every pair differs in at least one coordinate, i.e., is separated in at least one round) and each round splits the programmers evenly. Since there are only 2^r distinct binary vectors of length r, we need 2^r \\ge 2010, so r \\ge \\lceil \\log_2 2010 \\rceil = 11. For r=10 we have 2^{10}=1024<2010, which is impossible. For r=11 we have 2^{11}=2048. The full hypercube has exactly 1024 zeros and 1024 ones in each coordinate. Removing 38 vectors while leaving exactly 1005 zeros and 1005 ones in each coordinate requires removing exactly 19 zeros and 19 ones per coordinate. Because r=11 is odd, the map v \\mapsto v + \\mathbf{1} (componentwise mod 2) is a fixed-point-free involution that partitions the hypercube into 1024 pairs \\{v, v+\\mathbf{1}\\}. Each such pair contributes one zero and one one to every coordinate. Selecting any 19 of these pairs and removing their 38 vectors yields a set of 2010 distinct vectors that is balanced in every coordinate. Thus r=11 is achievable and minimal.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same numerical result of 11 (rounds); the added unit in the reference is contextually implied and does not create a substantive mathematical distinction."
+      }
+    }
+  ]
+}

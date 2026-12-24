@@ -1,0 +1,45 @@
+{
+  "model": "gemini-4-argon",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Помітимо, що підкореневі вирази можна подати у вигляді повних квадратів: $11 + 6\\sqrt{2} = 9 + 2 \\cdot 3 \\cdot \\sqrt{2} + 2 = (3 + \\sqrt{2})^2$ та $11 - 6\\sqrt{2} = 9 - 2 \\cdot 3 \\cdot \\sqrt{2} + 2 = (3 - \\sqrt{2})^2$. Тоді початковий вираз набуває вигляду: $\\sqrt{(3 + \\sqrt{2})^2} + \\sqrt{(3 - \\sqrt{2})^2} = |3 + \\sqrt{2}| + |3 - \\sqrt{2}|$. Оскільки $3 = \\sqrt{9} > \\sqrt{2}$, обидва вирази під знаком модуля є додатними. Отже, маємо: $(3 + \\sqrt{2}) + (3 - \\sqrt{2}) = 6$.",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the exact same number, 6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "Розглянемо два випадки для значення виразу $a-1$.\n\n1) Якщо $a-1 = 0$, тобто $a = 1$, рівняння набуває вигляду $x \\cdot 0 = 0$. У цьому випадку розв'язком є будь-яке ціле число $x$, отже, значення $a = 1$ задовольняє умову задачі.\n\n2) Якщо $a-1 \\neq 0$, тобто $a \\neq 1$, ми можемо поділити обидві частини рівняння на $a-1$. Отримаємо:\n$$x(a-1) = a+4$$\nВиразимо $x$ через $a$:\n$$x = \\frac{a+4}{a-1} = \\frac{a-1+5}{a-1} = 1 + \\frac{5}{a-1}$$\nДля того щоб $x$ було цілим числом, дріб $\\frac{5}{a-1}$ має бути цілим числом. Це можливо тоді й лише тоді, коли $a-1$ є дільником числа $5$. Цілими дільниками числа $5$ є $-5, -1, 1, 5$. Звідси знаходимо можливі значення $a$:\n- $a-1 = -5 \\implies a = -4$ (тоді $x = 0$);\n- $a-1 = -1 \\implies a = 0$ (тоді $x = -4$);\n- $a-1 = 1 \\implies a = 2$ (тоді $x = 6$);\n- $a-1 = 5 \\implies a = 6$ (тоді $x = 2$).\n\nОб'єднуючи обидва випадки, отримуємо всі шукані цілі значення параметра $a$: $-4, 0, 1, 2, 6$.",
+      "answer": "-4, 0, 1, 2, 6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers provide the exact same list of numbers: -4, 0, 1, 2, and 6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "Додамо і віднімемо $x^2$ у виразі, а потім скористаємося формулою різниці кубів $x^3 - 1 = (x - 1)(x^2 + x + 1)$:\\n\\n$$x^5 + x + 1 = (x^5 - x^2) + (x^2 + x + 1) = x^2(x^3 - 1) + (x^2 + x + 1) =$$\\n$$= x^2(x - 1)(x^2 + x + 1) + (x^2 + x + 1) = (x^2 + x + 1)(x^2(x - 1) + 1) = (x^2 + x + 1)(x^3 - x^2 + 1).$$\\n\\nОбидва отримані множники є незвідними над полем раціональних чисел (квадратний тричлен не має дійсних коренів, оскільки його дискримінант $D = -3 < 0$, а кубічний многочлен не має раціональних коренів, бо ні $1$, ні $-1$ не є його коренями).",
+      "answer": "(x^2+x+1)(x^3-x^2+1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer is identical to the reference answer, differing only in the absence of LaTeX math mode delimiters and a trailing period."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Нехай $\\angle CAB = \\angle CBA = \\alpha$, де $0^\\circ < \\alpha < 90^\\circ$. Тоді шуканий кут при вершині дорівнює $\\angle ACB = 180^\\circ - 2\\alpha$.\n\nОскільки трикутник $ABC$ рівнобедрений ($AC=BC$), то медіана $CC_1$, проведена до основи, є також висотою. Позначимо $CC_1 = h$, тоді за умовою $AA_1 = 2h$.\n\nЗ прямокутного трикутника $AC_1C$ ($\\angle AC_1C = 90^\\circ$) маємо:\n$$AC_1 = h \\operatorname{ctg} \\alpha \\implies AB = 2AC_1 = 2h \\operatorname{ctg} \\alpha = \\frac{2h \\cos \\alpha}{\\sin \\alpha}.$$\n\nОскільки $AA_1$ — бісектриса кута $CAB$, то $\\angle BAA_1 = \\frac{\\alpha}{2}$. У трикутнику $AA_1B$ кут $\\angle AA_1B = 180^\\circ - \\left(\\alpha + \\frac{\\alpha}{2}\\right) = 180^\\circ - \\frac{3\\alpha}{2}$. За теоремою синусів для трикутника $AA_1B$ маємо:\n$$\\frac{AA_1}{\\sin \\alpha} = \\frac{AB}{\\sin\\left(180^\\circ - \\frac{3\\alpha}{2}\\right)}.$$\n\nПідставимо відомі вирази для $AA_1$ та $AB$ і врахуємо, що $\\sin\\left(180^\\circ - \\frac{3\\alpha}{2}\\right) = \\sin \\frac{3\\alpha}{2}$:\n$$\\frac{2h}{\\sin \\alpha} = \\frac{2h \\cos \\alpha}{\\sin \\alpha \\sin \\frac{3\\alpha}{2}}.$$\n\nОскільки $h > 0$ та $\\sin \\alpha \\neq 0$, скорочуємо на $\\frac{2h}{\\sin \\alpha}$ і отримуємо рівняння:\n$$\\sin \\frac{3\\alpha}{2} = \\cos \\alpha \\iff \\sin \\frac{3\\alpha}{2} = \\sin(90^\\circ - \\alpha).$$\n\nОскільки $0^\\circ < \\alpha < 90^\\circ$, то $0^\\circ < \\frac{3\\alpha}{2} < 135^\\circ$ і $0^\\circ < 90^\\circ - \\alpha < 90^\\circ$. Рівняння розпадається на два випадки:\n1) $\\frac{3\\alpha}{2} = 90^\\circ - \\alpha \\implies \\frac{5\\alpha}{2} = 90^\\circ \\implies \\alpha = 36^\\circ$.\n2) $\\frac{3\\alpha}{2} = 180^\\circ - (90^\\circ - \\alpha) \\implies \\frac{\\alpha}{2} = 90^\\circ \\implies \\alpha = 180^\\circ$ (не задовольняє умову $\\alpha < 90^\\circ$).\n\nОтже, $\\alpha = 36^\\circ$, звідки $\\angle ACB = 180^\\circ - 2 \\cdot 36^\\circ = 108^\\circ$.",
+      "answer": "108^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer gives the exact same angle measure (108 degrees) as the reference answer, merely omitting the label \\angle ACB."
+      }
+    }
+  ]
+}

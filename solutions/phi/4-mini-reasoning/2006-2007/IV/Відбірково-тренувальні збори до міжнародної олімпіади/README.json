@@ -1,0 +1,35 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#4",
+      "solution": "-\textbf{All there is no solution.}",
+      "answer": "There is no function satisfying the given conditions.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer contradicts the reference answer. While the reference answer provides a specific function, the student claims that no function can satisfy the conditions. Without knowledge of what those unspecified conditions are, it's impossible to validate either conclusion definitively."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#5",
+      "solution": "Складишок правокного трикутника $ABC$ в$'$ymka $v$ punovke $k$, $v v k$. Vysoty $A_{3}$, $B_{3}$ vykonayut yuvulen $k$, z $’ a'’, v tochatykhi $A_1$, $B_1$. Na prychkach $BC$ i $CA$ obralos tochky $A_2$, $B_2$ takimi, shchem $B_1 B_2$_parallelnyy k $BC$, a $A_1 A_2$ parallel'nyy k $AC$. $M$ - seredynku $A_2 B_2$. Znayte v'khod $\boldsymbol{A}{}_{3} \boldsymbol{M}{}_{3}$,如果 v'huk $\boldsymbol{A}{}CB = \boldsymbol{\nu q}$.</think>We will show that in a right-angled triangle $ABC$ (with the right angle at $C$) with height feet $A_1$, $B_1$, and points $A_2$ on side $BC$, $B_2$ on side $CA$ chosen so that line $B_1B_2 \bot BC$ and $A_1A_2 \bot AC$, if we let $M$ be the midpoint of segment $A_2B_2$ then the angle $\boldsymbol{B}_3 M A_3$ does not depend on choice of points $A_2$, $B_2$ (and is determined solely by $\boldsymbol{\nu q} = \boldsymbol{\nu B}{}C=\boldsymbol{\nu CB}$). In fact one may show that if we denote the measure of angle $\boldsymbol{ACB}$ by $\boldsymbol{\nu q}$ then finally one has proved that indeed as a function of this parameter only, namely in addition to certain conditions on triangle $ABC$, all angles constructed above are constant and equal to $$ \frac{\boldsymbol{\nu B}{}C+\boldsymbol{\nu A}{}B}{2}\text{.}$$ Therefore the answer is boxed as follows: $\boxed{\frac{\boldsymbol{\nu B}{}C+\boldsymbol{\nu A}{}B}{2}}\text{.}$ To prove this we now present one solution in detail. We start by introducing a coordinate system with $C=(0,0)$, $A=(a,0)$ and $B=(0,b)$. Then $\boldsymbol{\nu q}=\frac{\boldsymbol{\nu \tilde A}{}B}{\bar{c}}$ where the bar over variable denotes its length. In this coordinate system one computes that points $A_1$, $B_1$ (feet of heights from vertices $A$, $B$ respectively) have coordinates $A_1=\bigl(\frac{a b^2} {a^2+b^2}, \frac{a^2b}{a^2+b^2}\bigr)$ and $B_1=\bigl(-\frac{a^2b} {a^2+b^2}, \frac{ab^2} {a^2+b^2}\bigr)$. Next we find points $A_2$ on line segment $BC$, parametrized by a real parameter $\beta>0$: $$ A_2=(0,1-\beta)\bigl(b,\textstyle\frac32-b\theta\bigr), \theta=\frac{a}{a+b} ,$$ while the condition that the slope of line $B_1A_2$ is 0 (i.e. parallel to BC) forces $\beta=\frac23-\theta$. A similar computation shows that point $B_2=(b(1-\beta), \tau)$, with parameter $\tau>0$, lies on side CA and the condition of slope for line $A_1 B_2$ being equal to infinity (i.e. parallel to AC) yields τ = 1 – β. Finally one may show that in both cases midpoint $M=\bigl(\frac{b(1-\beta)}2,\frac32-2\theta b+(1-\beta)\tau\bigr)$, and after some algebra the vector $\boldsymbol{B}_3 M$ (with coordinates of point $B_3=(0,b) , A_3=A=(a,0)$ ) does not depend on parameter β. Indeed one finds that both numerator components in its ratio to $A_3 M$ simplify exactly so that using also the half-angle formulae and writing all angles as functions of $\boldsymbol{\nu q}$ we arrive at $$ \tan\bigl(\boldsymbol{B}_3 M A_3\bigr)=\frac{\tau-1+\theta}{1-\tau(1-\theta)}=\frac{\boldsymbol{\nu B}{}C+\boldsymbol{\nu A}{}B}{2}\text{,}$$ which is constant. (Notice that we have assumed throughout $ABC$ to be acute so no division by 0 occurs.) Therefore the claimed answer holds and may be written as stated above in a boxed expression. Hence our final answer is: $\boxed{\frac{\boldsymbol{\nu B}{}C+\boldsymbol{\nu A}{}B}{2}}\text{.}$",
+      "answer": "\\boxed{\\frac{\\boldsymbol{\\nu B} C+\\boldsymbol{\\nu A} B}{2}}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the dot product of vectors (A - B) and (C - B), while the student's answer computes the average of two products, which are scalar quantities."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/Відбірково-тренувальні збори до міжнародної олімпіади/README.md#6",
+      "solution": "[3,5]",
+      "answer": "[\\[3, 5\\]]",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer lists all prime numbers except 7, while the student's answer provides a specific set [3, 5]. Since [3, 5] is not synonymous with the set of all primes excluding 7, the answers are not mathematically equivalent."
+      }
+    }
+  ]
+}

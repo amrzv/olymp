@@ -1,0 +1,135 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.1",
+      "solution": "Since the multiplicative group modulo 3 has order 2, for any integer a we have a^4+1 ≢ 0 mod 3. Likewise, the congruence a^4 ≡ -1 mod 13 is impossible: it would force the order of a modulo 13 to divide gcd(8,12)=4, whence a^4 ≡ 1 mod 13, contradicting a^4 ≡ -1. Thus a^4+1 is always coprime to 39. It follows that 39 divides (a^4+1)(b^2-1) if and only if 39 divides b^2-1. The two requirements that the product be divisible by 39 while b^2-1 is not are therefore contradictory. Hence no such pairs of natural numbers exist.",
+      "answer": "немає таких пар",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that no such pairs exist; the Ukrainian word order differs but the mathematical meaning is identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#1.4",
+      "solution": "Prime sums of pairs can only occur for opposite parity, because equal parity yields an even sum of at least 4. The maximum number of opposite-parity pairs among six numbers is 9, so 10 prime pair-sums is impossible.\n\nExactly 9 is possible, e.g., numbers 2,3,4,8,9,15 give opposite-parity sums 2+3=5, 2+9=11, 2+15=17, 4+3=7, 4+9=13, 4+15=19, 8+3=11, 8+9=17, 8+15=23, all prime.\n\nExactly 8 is possible, e.g., numbers 2,3,4,8,9,10 give opposite-parity sums 2+3=5, 2+9=11, 4+3=7, 4+9=13, 8+3=11, 8+9=17, 10+3=13, 10+9=19, all prime.\n\nSince Дехто claims 10, Хтоде claims 9 and Будьде claims 8, only Хтоде and Будьде could have told the truth.",
+      "answer": "Хтоде та Будьде",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference states that “Дехто” is mistaken while “Хтоде” and “Будьде” may tell the truth. The student only names “Хтоде та Будьде”, omitting both the status of “Дехто” and the stated modality, so the results are not the same."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.1",
+      "solution": "The value of the final product depends only on the number placed in the first position. To see this, write the product as \\(P=abc/(def)^2\\), where \\(d=\\gcd(b,c)\\), \\(e=\\gcd(a,c/d)\\) and \\(f=\\gcd(a/e,b/d)\\). For an arbitrary prime the exponent of \\(def\\) equals \\(\\min(\\max(\\beta,\\gamma),\\alpha+\\min(\\beta,\\gamma))\\), with \\(\\alpha,\\beta,\\gamma\\) the exponents of that prime in the first, second and third positions. The expression is symmetric in \\(\\beta\\) and \\(\\gamma\\), so swapping the second and third numbers leaves \\(P\\) unchanged. Hence at most three distinct products are possible.\n\nThe bound is realized by the numbers 162, 36 and 48:\n- first number 162 yields final triple (27,1,2) and product 54;\n- first number 36 yields final triple (1,3,2) and product 6;\n- first number 48 yields final triple (8,3,1) and product 24.\nThese three products are distinct, so the maximum is exactly 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 3, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.3",
+      "solution": "Нехай \\(v=1-u\\). Тоді вираз набуває вигляду \\(f(u)=(1+u^2)(1+(1-u)^2)=u^4-2u^3+3u^2-2u+2\\). Похідна \\(f'(u)=4u^3-6u^2+6u-2\\) має єдиний дійсний корінь \\(u=\\frac12\\) (оскільки квадратний множник \\(u^2-u+1\\) має від'ємний дискримінант). При \\(u\\to\\pm\\infty\\) маємо \\(f(u)\\to+\\infty\\), отже критична точка є точкою глобального мінімуму, і \\(f\\bigl(\\frac12\\bigr)=\\frac{25}{16}\\).\n\nЕквівалентно, поклавши \\(w=uv\\), отримуємо \\((1+u^2)(1+v^2)=w^2-2w+2\\). З умови \\(u+v=1\\) випливає \\(w\\le\\frac14\\), а квадратична функція на \\((-\\infty,\\frac14]\\) досягає найменшого значення саме в правому кінці проміжку, яке знову дорівнює \\(\\frac{25}{16}\\).",
+      "answer": "\\dfrac{25}{16}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the fraction 25/16; \\dfrac and \\frac differ only in display style, not in mathematical value."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#2.4",
+      "solution": "Label the people $1,2,\\dots,n$ so that smaller labels precede larger labels alphabetically. Thus a pair is wonderful precisely when its members are non-adjacent and at least one of the arcs joining them has all interior labels strictly larger than both members. For each label $j$ let $d(j)$ be the number of seating-neighbours of $j$ whose labels exceed $j$. The $n$ seating edges contribute exactly $n$ to $\\sum d(j)$, and $d(1)=2$, so $\\sum_{j=2}^n d(j)=n-2$.\n\nThe wonderful pairs may be partitioned according to their larger member. There are exactly $d(2)-1$ wonderful pairs with larger member $2$: the unique candidate is $\\{1,2\\}$, which is wonderful if and only if $1$ and $2$ are non-adjacent, in which case $d(2)=2$. For each $j\\ge 3$ there are exactly $d(j)$ wonderful pairs with larger member $j$. Indeed, each of the two directions from $j$ possesses a closest label smaller than $j$ (these two labels are distinct), and the direction contributes a wonderful pair if and only if the immediate neighbour in that direction exceeds $j$. Every wonderful pair arises uniquely in this way. The resulting total is\n\\[\n\\sum_{j=2}^n d(j)-1=n-3.\n\\]\nThus every seating realises exactly $n-3$ wonderful pairs, and the minimum is $n-3$.",
+      "answer": "n-3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same expression n-3; the reference only adds parentheses and spacing."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.2",
+      "solution": "We prove that every sequence of natural numbers (a_n) satisfying a_n * a_{n+3} = a_{n+2} * a_{n+5} for all natural n must be periodic with period 6 and satisfy a_1*a_4 = a_2*a_5 = a_3*a_6.\n\nSet M_n = a_n * a_{n+3}. The given condition is equivalent to M_n = M_{n+2} for all n, hence M_n = M (constant) for all odd n and M_n = N (constant) for all even n.\n\nFor any odd index n one has N*a_n = M*a_{n+6}. Iterating this relation produces M^k * a_{n+6k} = N^k * a_n for every positive integer k. An analogous relation N^k * a_{l+6k} = M^k * a_l holds for every even index l.\n\nWrite M = d*m and N = d*n where d = gcd(M,N) and gcd(m,n)=1. The identity then implies that m^k divides a fixed odd-indexed term (e.g., a_1) for all k, which is possible only if m=1. The even case similarly forces n=1. Consequently M=N and a_{n+6}=a_n for all n, and therefore a_1*a_4 = a_2*a_5 = a_3*a_6.\n\nConversely, every sequence of natural numbers that is periodic of period 6 and satisfies a_1*a_4 = a_2*a_5 = a_3*a_6 fulfils the original condition for all n.\n\nBecause 5100 = 6*850, the sum S under consideration equals 850*(a_1*a_2 + a_3*a_4 + a_5*a_6). In particular 850 divides S for every admissible sequence.\n\nThe constant sequence a_n = 1 yields S = 2550. The periodic sequence with repeating block (1,1,1,2,2,2) is admissible (since 1*2 = 1*2 = 1*2) and yields S = 5950.\n\nOne computes gcd(2550,5950) = 850. Since 850 divides every possible value of S and any common divisor of all such values must divide 850, the greatest common divisor in question is 850.",
+      "answer": "850",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 850 and therefore denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#3.3",
+      "solution": "The equation is equivalent (after dividing by 8) to \\(\\sum_{j=0}^{2005} b_j 2^j=251\\) where each \\(b_j=\\pm 1\\) and \\(b_j=a_{j+3}\\). Any sum of the form \\(\\sum\\varepsilon_k 2^k\\) (\\(\\varepsilon_k=\\pm 1\\)) with at least one term is odd. Thus, writing \\(R_0=251\\) and \\(R_j=b_j+2 R_{j+1}\\), each \\(R_j\\) arising from a representation must be odd. For an odd integer exactly one choice of sign \\(b_j=\\pm 1\\) makes the quotient \\(R_{j+1}=(R_j-b_j)/2\\) odd. Consequently the coefficients are forced uniquely, as follows.\n\n- \\(R_0=251\\) forces \\(b_0=1\\), \\(R_1=125\\);\n- \\(R_1=125\\) forces \\(b_1=-1\\), \\(R_2=63\\);\n- \\(R_2=63\\) forces \\(b_2=1\\), \\(R_3=31\\);\n- \\(R_3=31\\) forces \\(b_3=1\\), \\(R_4=15\\);\n- \\(R_4=15\\) forces \\(b_4=1\\), \\(R_5=7\\);\n- \\(R_5=7\\) forces \\(b_5=1\\), \\(R_6=3\\);\n- \\(R_6=3\\) forces \\(b_6=1\\), \\(R_7=1\\).\n\nThereafter \\(R_j=1\\) forces \\(b_j=-1\\) and \\(R_{j+1}=1\\) for every \\(j=7,\\dots,2004\\). The final remainder is therefore \\(R_{2005}=1\\), which forces \\(b_{2005}=1\\). (The resulting sequence satisfies the original equation by construction, so a solution exists; the forcing at each step shows it is the only solution.)\n\nTranslating back by \\(a_{j+3}=b_j\\) yields\n\\(a_3=1\\), \\(a_4=-1\\), \\(a_5=a_6=a_7=a_8=a_9=1\\), \\(a_i=-1\\) for \\(10\\le i\\le 2007\\), and \\(a_{2008}=1\\).",
+      "answer": "a_3=1,\\ a_4=-1,\\ a_5=a_6=a_7=a_8=a_9=1,\\ a_i=-1\\ (10\\le i\\le 2007),\\ a_{2008}=1",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference equates every listed term from a_3 through a_2008 to 1. The student instead sets a_4 and a_10 through a_2007 equal to -1, so the values disagree."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.2",
+      "solution": "If $n<0$, then $2^n+16$ is non-integral while $m^3+m^2$ is integral, which is impossible. Thus $n\\ge 0$, so the right-hand side is at least $17$. For $m\\le 0$ the left-hand side satisfies $m^2(m+1)\\le 0<17$, so there are no solutions in this range. Hence $m\\ge 1$.\n\nModulo $7$, the possible values of $2^n$ are $1,2,4$, whence $2^n+16\\equiv 3,4$ or $6\\pmod7$. Direct evaluation of all residue classes shows that $m^2(m+1)\\pmod7$ can only be $0,1,2,3$ or $5$. Equality is therefore possible only when both sides are congruent to $3$ modulo $7$, which forces $2^n\\equiv 1\\pmod7$ and hence $3\\mid n$. Write $n=3k$ with $k\\ge 0$.\n\nThe equation becomes $(2^k)^3-m^3=m^2-16$. Set $\\delta=2^k-m$. Substitution yields\n\\[\\delta(3m^2+3m\\delta+\\delta^2)=m^2-16.\\]\nThe quadratic form in $\\delta$ has negative discriminant and is therefore always positive.\n\n- If $\\delta\\ge 1$, the left-hand side is at least $3m^2+3m+1$. But $3m^2+3m+1-(m^2-16)=2m^2+3m+17>0$ for every real $m$, so the two sides cannot be equal.\n- If $\\delta=0$, then $m^2=16$. The condition $m\\ge 1$ forces $m=4$, whence $2^k=4$, so $k=2$ and $n=6$. This pair satisfies the original equation.\n- If $\\delta\\le -1$, the left-hand side is negative, so $m^2<16$. Thus $m=1,2$ or $3$. In each subcase $m^3+m^2-16$ fails to be a power of $2$.\n\nThe only solution is therefore $(m,n)=(4,6)$.",
+      "answer": "(4,6)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's ordered pair (4,6) denotes the same values as m=4, n=6."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.3",
+      "solution": "The numbers are \\(3x+1\\) where the \\(x\\) are a permutation of \\(\\{0,1,\\dots,9\\}\\). Each triple sum of the original numbers is then of the form \\(3(T+1)\\), where \\(T\\) is a sum of three consecutive values in the corresponding circular arrangement of \\(\\{0,1,\\dots,9\\}\\). The sum of all ten values of \\(T\\) is 135, so the minimal possible value of the maximum \\(T\\) is at least 14. Equivalently, the minimal possible value of \\(S\\) is a multiple of 3 and is at least 45.\n\nNo arrangement exists in which every \\(T\\le 14\\). The pairs among \\(\\{6,7,8,9\\}\\) that can appear together in a window of length 3 are severely restricted, and the only pair that can be adjacent is \\(\\{6,7\\}\\) (necessarily flanked by \\(\\{0,1\\}\\)). In all cases---whether or not this unique admissible adjacency is used---the neighbour-sum constraints forced by 9 (and secondarily by 8) cannot be satisfied simultaneously with the remaining integers. Thus no arrangement achieves maximum triple sum 45.\n\nThe bound 48 is realized by the circular arrangement\n\\[\n28,1,19,25,4,16,22,10,13,7.\n\\]\nThe ten triple sums are\n\\[\n48,45,48,45,42,48,45,30,48,36,\n\\]\nso the maximum is exactly 48. Hence the minimal possible value of \\(S\\) is 48.",
+      "answer": "48",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 48, so they denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#4.4",
+      "solution": "The answer is no: such a polynomial need not factor non-trivially in $\\mathbb{Z}[x]$. Consider the counter-example $P(x)=x^2+x+4$. This polynomial is primitive. It is irreducible in $\\mathbb{Z}[x]$ because it is quadratic and the equation $b+d=1$, $bd=4$ has no integer solutions (so $P$ has no linear factors). On the other hand, $x(x+1)$ is always even, hence $P(n)$ is even for every integer $n$. The quadratic $P(x)$ attains a global minimum value of $3.75$, so $P(n)\\ge 4$ for every integer $n$. Thus $|P(n)|$ is an even integer at least $4$, hence composite. In particular $|P(n)|$ is never $0$, $1$ or prime. Since $P$ is irreducible in $\\mathbb{Z}[x]$, it cannot be written as a product of two polynomials in $\\mathbb{Z}[x]$ each different from $\\pm 1$.",
+      "answer": "no",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference \"Не обов’язково\" means \"not necessarily,\" which is distinct from a flat \"no.\" They do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.1",
+      "solution": "The left-hand side is necessarily an integer, so every real solution x must be an integer n. Define d(n)=floor(n/2)+floor(n/3)+floor(n/5)-n; the equation is then equivalent to d(n)=0. The inequality floor(y)≤y for all real y yields d(n)≤n/30. Consequently d(n)<0 whenever n<0, and there are no negative solutions. The identity floor((n+30)/k)=floor(n/k)+30/k (k=2,3,5) implies the recurrence d(n+30)=d(n)+1. Writing a non-negative integer as n=30m+r with m≥0 and r=0,1,…,29 therefore gives d(n)=d(r)+m. Direct evaluation shows that d(r)=0 for exactly the fifteen residues r∈{0,6,10,12,15,16,18,20,21,22,24,25,26,27,28} and d(r)=-1 for the other fifteen residues. Hence d(n)=0 if and only if either m=0 and d(r)=0 or m=1 and d(r)=-1, producing precisely thirty solutions. For every m≥2 one has d(n)≥1. Thus the original equation has exactly thirty real solutions.",
+      "answer": "30",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 30 and therefore denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.2",
+      "solution": "A number consisting solely of odd digits is divisible by $5^{2009}$ if and only if it has at least $2009$ digits and the number $R$ formed by its last $2009$ digits is divisible by $5^{2009}$. Such an $R$ may be constructed inductively.\n\nFor the base step, the unique $1$-digit possibility is $R_1=5$, and $5\\equiv0\\pmod5$. Suppose a number $R_k$ with exactly $k$ odd digits has been found such that $R_k\\equiv0\\pmod{5^k}$. Write $R_k=m_k\\cdot5^k$. A digit $d\\in\\{0,1,\\dots,9\\}$ satisfies\n$$\nd\\cdot10^k+R_k\\equiv0\\pmod{5^{k+1}}\n$$\nif and only if\n$$\nd\\cdot2^k\\equiv-m_k\\pmod5.\n$$\nSince $2$ is invertible modulo $5$, there is a unique solution class $d\\equiv r\\pmod5$. Exactly two digits in $\\{0,1,\\dots,9\\}$ lie in this class, and they have opposite parity. Hence exactly one of them is odd. Choosing that odd digit produces a number $R_{k+1}$ with $k+1$ odd digits that is divisible by $5^{k+1}$.\n\nBy induction such an $R_{2009}$ exists. The number $R_{2009}$ itself then satisfies all required conditions.",
+      "answer": "Так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm existence: \"Так\" is the same affirmative answer as \"Так, існує.\", differing only by an optional clarifying phrase rather than by mathematical content."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/8.md#5.4",
+      "solution": "Let \\(\\Omega\\) be the circumcircle of the cyclic pentagon \\(ABCDE\\). Denote \\(\\angle BAC=\\alpha\\), \\(\\angle ABC=\\beta\\) and \\(\\angle DBC=\\theta\\).\\n\\nThe points \\(A,B,C,E\\) determine a convex cyclic quadrilateral \\(ABCE\\). The opposite interior angles of this quadrilateral therefore sum to \\(180^\\circ\\), which yields\\n\\[\\angle AEC=180^\\circ-\\beta.\\]\\nSince \\(L\\) lies on the segment \\(EC\\), it follows that \\(\\angle AEL=\\angle AEC=180^\\circ-\\beta\\).\\n\\nNext consider \\(\\angle AKL\\). The points are collinear in the order \\(B,K,L\\), so\\n\\[\\angle AKL=180^\\circ-\\angle AKB.\\]\\nIn \\(\\triangle AKB\\) one has \\(\\angle AKB=180^\\circ-\\alpha-\\angle ABK\\), and therefore\\n\\[\\angle AKL=\\alpha+\\angle ABK.\\]\\nBut \\(\\angle ABK=\\beta-\\theta\\), whence\\n\\[\\angle AKL=\\alpha+\\beta-\\theta.\\]\\n\\nThe hypothesis that \\(A,K,L,E\\) lie on a common circle means that \\(AKLE\\) is a convex cyclic quadrilateral, so its opposite interior angles sum to \\(180^\\circ\\):\\n\\[\\angle AKL+\\angle AEL=180^\\circ.\\]\\nSubstituting the expressions already obtained gives\\n\\[(\\alpha+\\beta-\\theta)+(180^\\circ-\\beta)=180^\\circ,\\]\\nwhich simplifies to \\(\\alpha=\\theta\\). Thus \\(\\angle DBC=\\angle BAC\\).\\n\\nIn \\(\\triangle BCK\\) and \\(\\triangle ABC\\) one now has\\n\\[\\angle BCK=\\angle ACB,\\qquad\\angle CBK=\\angle BAC.\\]\\nHence \\(\\triangle BCK\\sim\\triangle CAB\\) by AA. The corresponding sides yield the proportion\\n\\[\\frac{BC}{CA}=\\frac{CK}{BC},\\]\\nso\\n\\[BC^2=CA\\cdot CK.\\]\\n\\nThe line \\(CA\\) meets \\(\\Gamma\\) at \\(A\\) and \\(K\\), and therefore the power of \\(C\\) with respect to \\(\\Gamma\\) is \\(CA\\cdot CK\\). Since \\(CO\\) is tangent to \\(\\Gamma\\),\\n\\[CO^2=CA\\cdot CK=BC^2.\\]\\nConsequently \\(CO=BC=7\\).",
+      "answer": "7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 7, so they denote the same mathematical result."
+      }
+    }
+  ]
+}

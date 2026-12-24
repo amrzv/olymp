@@ -1,0 +1,25 @@
+{
+  "model": "phi-4-mini-reasoning",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#2",
+      "solution": "(1) No (2) Yes",
+      "answer": "(1) \\boxed{No} (2) \\boxed{Yes}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The answers are numerated differently and use different languages and formatting, despite semantic equivalence."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/10.md#3",
+      "solution": "The first player wins.",
+      "answer": "\\boxed{FirstPlayer}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The student's answer uses an English phrase to denote the first player, while the reference answer is a Ukrainian phrase. Since these are language-specific expressions and do not hold mathematical meaning, they are not mathematically equivalent."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/10.md#1",
+      "solution": "The sets of distinct prime factors of both numbers coincide with the set of all primes \\le 900, so Alyosha and Varya obtain the same count. Alyosha's number A=\\prod_{k=200}^{900} k^2 is divisible by every prime p\\le900 (if p\\ge200 then p itself lies in the range; if p<200 then [200,900] contains a multiple of p) and by no larger prime. Varya's number V=\\prod_{k=200}^{900}(k^2-1) has every integer from 199 to 901 appearing among the factors k-1 and k+1. All prime factors of integers in this range are \\le900, since 901=17\\times53 is composite and no integer \\le901 can be divisible by a prime >900. Every prime \\le900 divides at least one integer in [199,901] and hence divides V. The sets of prime factors are therefore identical.",
+      "answer": "the quantities are equal",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian reference states that the numbers turn out equal. The English answer states that the quantities are equal. Both express the same mathematical conclusion of equality; the wording difference is not a substantive mismatch."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#2",
+      "solution": "The board is fully red if and only if every row and every column has been painted, since a square is red precisely when its row or its column is red. Initially one row and one column are painted. Each legal landing paints one previously unpainted row and one previously unpainted column. Consequently the numbers of painted rows and painted columns remain equal, and the board can become entirely red only after exactly 2008 landings that together use every remaining row and every remaining column exactly once.\n\nSuch a sequence of landings exists. Write n=2009=4*502+1 and, for each j=0,1,...,501, set s=1+4*j. The walk that begins at (1,1) and, inside every block [s,s+4], follows the four knight moves\n(s,s)->(s+1,s+2)->(s+3,s+1)->(s+2,s+3)->(s+4,s+4)\nvisits each integer from 1 to n exactly once as a row coordinate and exactly once as a column coordinate. Every step is a knight move lying entirely on the board, and each successive square occupies a still-unpainted row and a still-unpainted column. After the final landing every row and every column is red, so the whole board is red.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers affirm the same positive conclusion (possibility/yes) and are equivalent across wording."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#4",
+      "solution": "First, no constant function satisfies the equation: if $f\\equiv c$, then $c=(c+\\frac12)^2$, so $c^2+\\frac14=0$, which is impossible for $c\\in\\mathbb{R}$.\n\nSubstitute $y=-1$:\n\\[\nf(f(-1))=(f(x)+\\tfrac12)(f(-1)+\\tfrac12).\\]\nThe left side is independent of $x$. If $f(-1)+\\frac12\\ne0$, then $f$ is constant, a contradiction. Thus $f(-1)=-\\frac12$, and the equation forces $f(-\\frac12)=0$.\n\nNext, $f$ attains the value $-\\frac12$ only at $-1$. Indeed, if $f(w)=-\\frac12$ for some $w\\ne-1$, substitute $y=w$:\n\\[\nf\\bigl(x(1+w)-\\tfrac12\\bigr)=0\\qquad\\text{for all }x.\\]\nAs $x$ varies the argument covers $\\mathbb{R}$, so $f\\equiv0$. But the zero function fails to satisfy the original equation.\n\nNow fix arbitrary $y\\ne-1$ and define\n\\[\nx=\\frac{-\\frac12-f(y)}{1+y}.\\]\nThe argument of $f$ on the left side of the functional equation becomes $-\\frac12$, so the left side equals $f(-\\frac12)=0$. Hence the right side vanishes:\n\\[\n\\bigl(f(x)+\\tfrac12\\bigr)\\bigl(f(y)+\\tfrac12\\bigr)=0.\\]\nSince $y\\ne-1$ we have $f(y)\\ne-\\frac12$, so $f(x)=-\\frac12$. The preceding paragraph forces $x=-1$, which rearranges to $f(y)=y+\\frac12$.\n\nThe identity $f(-1)=-1+\\frac12$ shows that the same formula holds at $y=-1$ as well. Thus $f(x)=x+\\frac12$ for every real $x$.\n\nDirect substitution confirms that this function satisfies the original equation for all real $x,y$.\n\nConsequently it is the unique solution.",
+      "answer": "f(x)=x+\\dfrac{1}{2}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both define the same function that adds 1/2 to its argument. The choice of dummy variable (x versus y) does not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#5",
+      "solution": "The given condition implies\n\\[a-b=\\frac{b-c}{bc},\\quad b-c=\\frac{c-a}{ac},\\quad c-a=\\frac{a-b}{ab}.\\]\nMultiplying these identities produces\n\\[(a-b)(b-c)(c-a)=\\frac{(a-b)(b-c)(c-a)}{(abc)^2}.\\]\nPairwise distinctness forces \\((abc)^2=1\\), so \\(abc=\\pm1\\).\n\nBoth values are realized by explicit triples. For \\(abc=-1\\) the numbers \\(a=1/2\\), \\(b=2\\), \\(c=-1\\) work. For \\(abc=1\\) the numbers \\(a=-3/2\\), \\(b=2\\), \\(c=-1/3\\) work. Thus in the real case the product attains precisely the values \\(\\pm1\\).\n\nIf \\(a,b,c>0\\), the value \\(-1\\) is immediately impossible. The value \\(+1\\) is likewise impossible: the relation \\(a+1/b=b+ab\\) rearranges to\n\\[(1-b)\\Bigl(a+\\frac{b+1}{b}\\Bigr)=0.\\]\nThe case \\(b=1\\) yields only non-positive solutions, while \\(b\\ne1\\) forces \\(a=-1-1/b<0\\). Hence no positive triples exist, and the set of attainable products is empty.",
+      "answer": "1. \\(\\{-1,1\\}\\); 2. \\(\\emptyset\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Part 1: \\pm 1 denotes the same numbers as the set \\{-1,1\\}. Part 2: the Ukrainian phrase means no such numbers exist, which is the same as the empty set."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#6",
+      "solution": "The equation rearranges to \\((m-3)(m+3)=p(2p+1)\\). Since \\(m^2=2p^2+p+9>9\\), one has \\(m\\ge 4\\). Set \\(a=m-3\\ge 1\\), so that \\(a(a+6)=p(2p+1)\\) and \\(a+6-a=6\\). As \\(p\\) is prime it divides \\(a\\) or \\(a+6\\).\\n\\nIf \\(p\\mid a\\), write \\(a=pt\\) with an integer \\(t\\ge 1\\). Substitution produces \\(p=(1-6t)/(t^2-2)\\). The only \\(t\\ge 1\\) yielding a positive prime is \\(t=1\\), giving \\(p=5\\). Then \\(a=5\\), so \\(m=8\\), and direct substitution confirms \\(2\\cdot5^2+5+9=64=8^2\\).\\n\\nIf \\(p\\mid(a+6)\\), write \\(a+6=ps\\) with an integer \\(s\\ge 1\\). Substitution produces \\(p=(6s+1)/(s^2-2)\\). For \\(s=1\\) the value is negative. For \\(s\\ge 7\\) one has \\(s^2-2>6s+1>0\\), so \\(s^2-2\\) cannot divide \\(6s+1\\). For \\(2\\le s\\le 6\\) direct inspection shows that \\(s^2-2\\) does not divide \\(6s+1\\). Thus there are no solutions in this case.\\n\\nThe only solution is therefore \\(p=5\\), \\(m=8\\).",
+      "answer": "(p,m)=(5,8)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that p=5 and m=8; the ordered-pair notation is equivalent to the separate equations."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/10.md#8",
+      "solution": "Place the parallelogram in the coordinate plane with \\(A\\) at the origin \\((0,0)\\) and side \\(AB\\) along the positive \\(x\\)-axis. The condition \\(\\angle BAC=45^\\circ\\) forces diagonal \\(AC\\) to lie along the line \\(y=x\\). Write \\(B=(c,0)\\) and \\(C=(e,e)\\) with \\(e>0\\). Then \\(D=(e-c,e)\\). The hypothesis that \\(AC\\) is the longer diagonal is equivalent to the inequality \\(0<r<1\\), where \\(r=c/e\\).\n\nThe second intersection of the circle on diameter \\(AC\\) with the line \\(AB\\) is the point \\(E=(e,0)\\). The second intersection of the circle on diameter \\(DC\\) with the line \\(AC\\) is the point\n\\[\nO=\\bigl(e(1-r/2),e(1-r/2)\\bigr).\n\\]\nThe second intersection of the same circle with the line \\(AD\\) is a point \\(F\\) lying on the ray opposite to the segment \\(AD\\). Direct computation of the Euclidean distances yields the relations\n\\[\nAO=a=e\\sqrt{2}\\,(1-r/2),\\qquad FO=b=a\\cdot\\frac{r}{\\sqrt{r^2-2r+2}}.\n\\]\nConsequently\n\\[\n\\Bigl(\\frac{a}{b}\\Bigr)^2=\\frac{r^2-2r+2}{r^2}.\n\\]\n\nThe area of \\(\\triangle AOE\\) is \\(e^2(2-r)/4\\). The area of \\(\\triangle COF\\) is \\(e^2(2-r)r^2/(4(r^2-2r+2))\\). Their ratio therefore simplifies exactly to\n\\[\n\\frac{[AOE]}{[COF]}=\\frac{r^2-2r+2}{r^2}=\\frac{a^2}{b^2}.\n\\]",
+      "answer": "\\dfrac{a^{2}}{b^{2}}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The identity (a/b)^2 = a^2/b^2 holds for all a,b with b\\neq0, so the expressions denote the same quantity."
+      }
+    }
+  ]
+}

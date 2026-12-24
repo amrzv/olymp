@@ -1,0 +1,25 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#2",
+      "solution": "Since the fractions are defined, $c-d\\neq 0$ and $c+d\\neq 0$. Cross-multiplying gives $(a-b)(c+d)=(a+b)(c-d)$.\n\nExpanding both sides:\n$$ac+ad-bc-bd=ac-ad+bc-bd.$$\nThis simplifies to $2ad=2bc$, so $ad=bc$.\n\nTherefore\n$$abcd=(ad)(bc)=(ad)^2,$$\nwhich is the square of an integer.\n\nHowever, $1000=2^3\\cdot 5^3$ has odd exponents in its prime factorization, so it is not a perfect square (indeed $31^2=961<1000<1024=32^2$).\n\nHence $abcd$ cannot equal $1000$.",
+      "answer": "Ні, не може.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say \"No\": the reference is \"Ні\" and the student's \"Ні, не може\" means \"No, it cannot\". They carry the same negative answer."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/9.md#5",
+      "solution": "Interpretation: 'за ним поїхав' means the second cyclist starts from the same intersection, along the same street and in the same direction as the first.\n\nSetup: place the intersections at the integer points of the plane, with block side 1 and time in minutes. Cyclist A leaves O at t=0 and cyclist B leaves O at t=1/2. Both start along a horizontal street.\n\n1) A is at an intersection exactly at the integer moments t=k; call that point A_k. B is at an intersection exactly at the moments t=k+1/2; call that point B_k. Each block changes x+y by ±1, so x+y ≡ k (mod 2) at both A_k and B_k.\n\n2) Each cyclist turns at every intersection, so his blocks alternate between horizontal and vertical. Both start horizontally. Hence A's block ridden during [k,k+1] and B's block ridden during [k+1/2,k+3/2] are horizontal exactly when k is even.\n\nSuppose they meet at time t at a point M.\n- M is not an intersection, because A and B are at intersections at different moments. So M is an inner point of some block side PQ, and both are riding along PQ.\n- They cannot ride in the same direction. Then they would have left the same endpoint at the same moment, but A leaves intersections at integer moments and B at half-integer moments.\n- So they ride towards each other. Their distances from their starting endpoints add up to 1, and the times since leaving differ by 1/2. Therefore these times are 1/4 and 3/4, so t=n+1/4 or t=n+3/4 for some integer n.\n\nCase t=n+1/4: A is on his block of [n,n+1] (index n). B is on his block of [n-1/2,n+1/2] (index n-1). The indices n and n-1 have different parity, so one block is horizontal and the other vertical. They cannot be the same side PQ, a contradiction.\n\nCase t=n+3/4: A rides from A_n, and B rides from B_n (which he left at n+1/2). They ride towards each other along one side, so A_n = B_{n+1}. But x+y has parity n at A_n and parity n+1 at B_{n+1}, a contradiction.\n\nHence the cyclists can never meet.\n\nRemark: the same starting direction is essential. If B started perpendicular to A, a meeting would be possible. For example, A rides east, north, west and B rides north, east; they meet at (3/4,1) at t=9/4.",
+      "answer": "Ні, не можуть: вони ніколи не зустрінуться (за умови, що другий велосипедист рушає за першим, тобто з того самого перехрестя в тому самому напрямку).",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are \"No\". The student's extra explanation (they never meet) is consistent with that negative answer."
+      }
+    }
+  ]
+}

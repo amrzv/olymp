@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#1",
+      "solution": "Let \\(a = 2008\\) and \\(b = 2009\\). Denote\n\\[A = \\sqrt{a + \\sqrt{b}} + \\sqrt{b + \\sqrt{a}},\\qquad\nB = \\sqrt{a + \\sqrt{a}} + \\sqrt{b + \\sqrt{b}}.\\]\nThen\n\\[A^2 = a + b + \\sqrt{a} + \\sqrt{b} + 2\\sqrt{(a + \\sqrt{b})(b + \\sqrt{a})}\\]\nand\n\\[B^2 = a + b + \\sqrt{a} + \\sqrt{b} + 2\\sqrt{(a + \\sqrt{a})(b + \\sqrt{b})}.\\]\nHence the sign of \\(A^2 - B^2\\) coincides with the sign of\n\\[X - Y,\\qquad\nX = (a + \\sqrt{b})(b + \\sqrt{a}),\\quad\nY = (a + \\sqrt{a})(b + \\sqrt{b}).\\]\nExpanding yields\n\\[X - Y = (a - b)(\\sqrt{a} - \\sqrt{b}).\\]\nSince \\(a - b = -1 < 0\\) and \\(\\sqrt{a} - \\sqrt{b} < 0\\), it follows that \\(X - Y > 0\\). Therefore \\(X > Y\\), so \\(\\sqrt{X} > \\sqrt{Y}\\) and \\(A^2 > B^2\\). As both numbers are positive we conclude \\(A > B\\).",
+      "answer": "\\(\\sqrt{2008 + \\sqrt{2009}} + \\sqrt{2009 + \\sqrt{2008}} > \\sqrt{2008 + \\sqrt{2008}} + \\sqrt{2009 + \\sqrt{2009}}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Reference states in Ukrainian that the first number is greater. Student writes the explicit inequality showing the first expression exceeds the second, which is the same mathematical conclusion."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#2",
+      "solution": "The function can be rewritten using the product-to-sum identity:\n\\[\nf(x)=\\frac12\\Bigl[\\sin\\bigl(\\alpha x\\bigr)-\\sin\\bigl(\\beta x\\bigr)\\Bigr],\n\\]\nwhere\n\\[\n\\alpha=n+\\frac{2009}{n^2},\\qquad\\beta=n-\\frac{2009}{n^2}.\n\\]\n(The quantities \\(\\alpha\\) and \\(\\beta\\) are nonzero and satisfy \\(|\\alpha|\\ne|\\beta|\\).)\n\nConsequently \\(3\\pi\\) is a period of \\(f\\) if and only if\n\\[\n\\alpha\\cdot3\\pi=2\\pi k,\\qquad\\beta\\cdot3\\pi=2\\pi m\n\\]\nfor some integers \\(k,m\\), i.e.,\n\\[\n\\alpha=\\frac{2k}3,\\qquad\\beta=\\frac{2m}3.\n\\]\nAdding and subtracting these two equalities yields\n\\[\nk+m=3n,\\qquad k-m=\\frac{3\\cdot2009}{n^2}.\n\\]\nThe second relation forces the positive integer\n\\[\nd:=\\frac{3\\cdot2009}{n^2}\n\\]\nto be an integer, so that \\(n^2\\) divides \\(3\\cdot2009\\). Since\n\\[\n2009=7^2\\cdot41,\n\\]\nthe prime factorization of the dividend is\n\\[\n3\\cdot2009=3\\cdot7^2\\cdot41.\n\\]\nThe only square positive divisors of this number are \\(1\\) and \\(49\\). Hence the only possible values are\n\\[\nn=1\\quad\\text{and}\\quad n=7.\n\\]\nFor both candidates the integers\n\\[\nk=\\frac{3n+d}2,\\qquad m=\\frac{3n-d}2\n\\]\nare indeed integers (i.e., \\(3n\\) and \\(d\\) have the same parity). Direct verification confirms\n\\[\n\\alpha\\cdot3\\pi,\\ \\beta\\cdot3\\pi\\in2\\pi\\mathbb Z\n\\]\nin each case. Therefore \\(3\\pi\\) is a period precisely for the natural numbers \\(n=1\\) and \\(n=7\\).",
+      "answer": "1,7",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two values n=1 and n=7; set notation vs. comma list is only a formatting difference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/11.md#4",
+      "solution": "The filling is a Latin square of order \\(n=2009\\), so the positions of the symbol 1 form a permutation: exactly one occurrence in each row and each column. The grid size is odd, so it has a unique center cell. Index the rows and columns by coordinates ranging from \\(-m\\) to \\(m\\) where \\(m=1004\\) (thus the center is at the origin). The Chebyshev distance from the center to a cell \\((i,j)\\) is then \\(\\max(|i|,|j|)\\).\n\nThe goal is to maximize the minimal such distance over all cells containing a 1. Equivalently, find the largest integer \\(d\\) for which there exists a permutation whose support lies entirely outside the open central square of radius \\(d\\) (i.e., no 1 occupies a cell with \\(\\max(|i|,|j|)\\le d-1\\)).\n\nThe forbidden region consists of the central \\(2d-1\\) rows and the central \\(2d-1\\) columns. Consequently the \\(2d-1\\) central rows must be mapped into the complementary set of outer columns, of which there are\n\\[n-(2d-1)=2(m-d+1).\\]\nA necessary condition is therefore\n\\[2d-1\\le 2(m-d+1),\\]\nwhich rearranges to\n\\[4d\\le 2m+3=n+2\\qquad\\Rightarrow\\qquad d\\le\\frac{n+2}{4}=502.75.\\]\nHence \\(d\\le 502\\). For \\(d=502\\) one has \\(2d-1=1003\\) central rows and \\(1006\\) outer columns, so an injection exists. The remaining \\(1006\\) rows may be matched arbitrarily onto the remaining \\(1006\\) columns. The resulting permutation places every 1 at Chebyshev distance at least \\(502\\) from the center, and this value is optimal.\n\nThus the largest attainable distance is \\(502\\).",
+      "answer": "502",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical integer 502."
+      }
+    }
+  ]
+}

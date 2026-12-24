@@ -1,0 +1,45 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#1",
+      "solution": "Розглянемо два випадки. Якщо x >= 1, то |x-1| = x-1, тоді x^2 + 3(x-1) - 7 = 0, тобто x^2 + 3x - 10 = 0. Корені: 2 і -5; за умовою x >= 1 проходить лише 2. Якщо x < 1, то |x-1| = 1-x, тоді x^2 + 3(1-x) - 7 = 0, тобто x^2 - 3x - 4 = 0. Корені: 4 і -1; за умовою x < 1 проходить лише -1. Отже, всі корені рівняння: 2 і -1. Їх сума: 2 + (-1) = 1.",
+      "answer": "1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the identical numerical value 1."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#2",
+      "solution": "Оскільки у виразі \\(\\frac{x^2+3x}{x}\\) знаменник не дорівнює нулю, маємо область визначення \\(x\\ne 0\\). Для \\(x\\ne 0\\) спрощуємо ліву частину: \\(\\frac{x^2+3x}{x}=x+3\\). Тоді нерівність набуває вигляду \\(x+3<\\sqrt{18}+\\sqrt{2}x\\). Оскільки \\(\\sqrt{18}=3\\sqrt{2}\\), отримуємо \\(x+3<3\\sqrt{2}+\\sqrt{2}x\\). Переносимо доданки: \\(x-\\sqrt{2}x<3\\sqrt{2}-3\\), тобто \\((1-\\sqrt{2})x<3(\\sqrt{2}-1)\\). Зauважимо, що \\(1-\\sqrt{2}=-(\\sqrt{2}-1)\\) і \\(\\sqrt{2}-1>0\\). Тому \\(-(\\sqrt{2}-1)x<3(\\sqrt{2}-1)\\), а після ділення на додатний \\(\\sqrt{2}-1\\) маємо \\(-x<3\\), тобто \\(x>-3\\). Враховуючи обмеження \\(x\\ne 0\\), розв'язком є \\((-3,0)\\cup(0,+\\infty)\\).",
+      "answer": "\\(-3,0\\) \\cup (0,+\\infty)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer denotes the same set as the reference: (-3, 0) union (0, +∞). Omitting 'x ∈' does not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#4",
+      "solution": "Let A, B, C denote the measures of the angles of triangle ABC. Since AE is the internal angle bisector, angle EAC = A/2. In triangle AEC, AE = EC, so the angles opposite these equal sides are equal: angle EAC = angle ACE. Because E lies on BC, angle ACE = C. Hence C = A/2, i.e. A = 2C. By the sine rule in triangle ABC, AC/AB = sin B / sin C. The condition AC = 2AB gives sin B = 2 sin C. Since B = 180° - A - C = 180° - 3C, we have sin(180° - 3C) = 2 sin C, so sin 3C = 2 sin C. Since C > 0, divide by sin C: (sin 3C)/(sin C) = 3 - 4 sin^2 C = 2, hence sin^2 C = 1/4. From A = 2C and B = 180° - 3C > 0, we get 0 < C < 60°, so C = 30°. Therefore A = 60° and B = 90°. This satisfies the original condition: in triangle AEC the angles at A and C are both 30°, so AE = EC.",
+      "answer": "\\angle A=60^\\circ, \\angle B=90^\\circ, \\angle C=30^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers specify the same three angles: A=60°, B=90°, C=30°. The only difference is formatting and the absence of surrounding dollar signs, which does not affect mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2007-2008/II/Слов’янськ/9.md#5",
+      "solution": "Позначимо суму трьох чисел після k виконань операції через S_k. Початково S_0 = 1 + 2 + 3 = 6. Якщо в певному моменті в вершинах трикутника стоять числа x, y, z, то після одночасної заміни вони стануть y+z, z+x, x+y. Нова сума дорівнює (y+z) + (z+x) + (x+y) = 2(x+y+z), тобто кожна операція подвоює суму. Отже S_k = 6 \\cdot 2^k. Щоб ця сума була 3000000, потрібно 6 \\cdot 2^k = 3000000, тобто 2^k = 500000. Але 500000 = 2^5 \\cdot 5^6, а тому не є степенем двійки. Отже, така сума неможлива.",
+      "answer": "Ні",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the negative response 'No'."
+      }
+    }
+  ]
+}

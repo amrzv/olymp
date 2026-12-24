@@ -1,0 +1,75 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#1.4",
+      "solution": "Natural numbers here start from 1, as is usual in Ukrainian school mathematics.\n\n1) Upper bound. The six numbers are distinct naturals, so every pairwise sum is at least 1+2=3. Therefore any even sum is at least 4 and is not prime. A prime sum must be odd, which happens only for a pair made of one even and one odd number. If k of the six numbers are odd, there are k(6-k) such pairs. Since k(6-k) is at most 9 (with equality at k=3), at most 9 of the 15 sums can be prime. Hence the claim of 10 primes is impossible, and Дехто lied.\n\n2) Nine primes is attainable. Take the numbers 2, 8, 14, 3, 5, 9. The nine mixed sums are:\n- 2+3=5, 2+5=7, 2+9=11;\n- 8+3=11, 8+5=13, 8+9=17;\n- 14+3=17, 14+5=19, 14+9=23.\nAll of these are prime. The other six sums (10, 16, 22, 8, 12, 14) are even and not prime. So there are exactly 9 primes, and Хтоде could be telling the truth.\n\n3) Eight primes is attainable. Take the numbers 2, 8, 14, 3, 5, 11. The mixed sums are 5, 7, 13, 11, 13, 19, 17, 19, 25. Eight of these are prime, while 25=5^2 is not. The remaining six sums (10, 16, 22, 8, 14, 16) are even and not prime. So there are exactly 8 primes, and Будьде could be telling the truth.\n\nAll three counted the same 15 sums, so for given numbers only one of the claims can be true. Either Хтоде or Будьде told the truth, depending on the numbers, and Дехто certainly lied.",
+      "answer": "Правду міг сказати Хтоде (9 простих) або Будьде (8 простих), але не обидва одночасно. Дехто (10 простих) збрехав.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say Дехто is wrong and that Хтоде and Будьде can be telling the truth. The student's note that they cannot both be right at once does not contradict the reference. Their claims are different counts (9 vs 8 primes), so they are mutually exclusive anyway."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.1",
+      "solution": "Розглянемо $m=985$, $n=1393$. Маємо $\\gcd(985,1393)=1$ і $m\\le 2009$.\n\nКлючові тотожності:\n- $1393^2=1940449=2\\cdot 985^2-1$, тому $\\frac{1393}{985}<\\sqrt2$.\n- $1970^2=3880900=2\\cdot1393^2+2$, тому $\\sqrt2<\\frac{1970}{1393}$.\n- $985\\cdot1970-1393^2=1940450-1940449=1$.\n\nДоведемо рівність для довільного $k\\le 2009$. Оскільки $\\frac{1393k}{985}<k\\sqrt2$, маємо $\\left[\\frac{1393k}{985}\\right]\\le[k\\sqrt2]$. Припустимо, що нерівність строга. Тоді існує ціле $j$ таке, що $\\frac{1393k}{985}<j\\le k\\sqrt2$. Число $k\\sqrt2$ ірраціональне, тому $j<k\\sqrt2$. Отже, $\\frac{1393}{985}<\\frac jk<\\sqrt2<\\frac{1970}{1393}$.\n\nЗвідси цілі числа $a=985j-1393k$ і $b=1970k-1393j$ додатні, тобто $a,b\\ge1$. Але $985b+1393a=k(985\\cdot1970-1393^2)=k$, тому $k\\ge 985+1393=2378>2009$. Це суперечність. Отже, $\\left[\\frac{1393k}{985}\\right]=[k\\sqrt2]$ для всіх $k=1,\\dots,2009$.\n\nЄдиність:\n- Якщо $\\frac nm>\\sqrt2$, то при $k=m\\le2009$ отримуємо $\\left[\\frac{nm}{m}\\right]=n>m\\sqrt2>[m\\sqrt2]$, тобто рівність порушується.\n- Якщо $\\frac nm<\\frac{1393}{985}$, то при $k=985$ маємо $\\left[\\frac{985n}{m}\\right]\\le1392$, тоді як $[985\\sqrt2]=1393$ (бо $1393<985\\sqrt2<1394$).\n- Якщо $\\frac{1393}{985}<\\frac nm<\\sqrt2$, то за наведеним вище аргументом $m\\ge2378$, що суперечить умові $m\\le2009$.\n\nОтже, $\\frac nm=\\frac{1393}{985}$, а з взаємної простоти маємо $(m;n)=(985;1393)$.",
+      "answer": "Так, така пара існує: $(m;n)=(985;1393)$, і вона єдина.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is \"Yes, it exists.\" The student also answers \"Yes\" and gives a specific example, (985, 1393), which is consistent with an existence claim. The student adds that this pair is unique, which cannot be checked without the problem statement. That extra claim does not change the core yes/no answer, which agrees with the reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.2",
+      "solution": "**Construction for $n=3$.** Write $2$ in every cell of rows 1 and 3, and $-3$ in every cell of row 2.\n\n- Any $2\\times2$ square uses the middle row and one outer row. So it contains two $2$'s and two $(-3)$'s, and its sum is $4-6=-2<0$.\n- Any $3\\times3$ square consists of three full columns. Each column sums to $2-3+2=1$, so the square sums to $3>0$.\n\nHence every pair $(3;m)$ with $m\\ge 3$ works.\n\n**Impossibility for $n\\ge 4$.** Since $m\\ge n\\ge 4$, the table contains a $4\\times4$ subtable. The conditions must hold for all $2\\times2$ and $3\\times3$ squares inside it, so it suffices to show that a $4\\times 4$ filling is impossible.\n\nTake a $4\\times4$ table and add up the sums of all $3\\cdot3=9$ of its $2\\times2$ squares.\n\n- In a line of length 4, the windows of length 2 cover positions $1,2,3,4$ respectively $1,2,2,1$ times.\n- So cell $(i,j)$ is counted $c(i)c(j)$ times, where $c=(1,2,2,1)$.\n\nNow add up the sums of all $2\\cdot2=4$ of its $3\\times3$ squares.\n\n- The windows of length 3 in a line of length 4 are $\\{1,2,3\\}$ and $\\{2,3,4\\}$. They also cover positions $1,2,3,4$ respectively $1,2,2,1$ times.\n- So cell $(i,j)$ is again counted $c(i)c(j)$ times.\n\nTherefore both totals equal the same weighted sum $\\sum_{i,j} c(i)c(j)\\,a_{ij}$, with weight matrix\n$$\\begin{pmatrix}1&2&2&1\\\\2&4&4&2\\\\2&4&4&2\\\\1&2&2&1\\end{pmatrix}.$$\n\nThe first total is a sum of nine negative numbers, so it is negative. The second is a sum of four positive numbers, so it is positive. This is a contradiction, so no pair with $n\\ge4$ works.\n\n**Answer:** exactly the pairs $(3;m)$ with $m\\ge3$.",
+      "answer": "All pairs $(3;\\,m)$ with $m\\ge 3$, and no pairs with $n\\ge 4$.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give exactly the pairs (3, m) with m ≥ 3. The student's added remark that there are no pairs with n ≥ 4 only restates that this set is complete, so the meaning is the same."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#2.4",
+      "solution": "Work one prime at a time. Dividing two numbers by their gcd subtracts, for each prime p, the smaller of their p-exponents from both. So every step acts independently on the exponent vector of each prime.\n\nLet the triple be (x,y,z), and let the exponents of p be (\\alpha,\\beta,\\gamma). Put d=|\\beta-\\gamma|.\n\nStep 1 (second and third numbers) gives (\\alpha,d,0) if \\beta\\ge\\gamma, and (\\alpha,0,d) otherwise.\n\n- Case (\\alpha,d,0): step 2 (first and third) changes nothing, since \\min(\\alpha,0)=0. Step 3 (first and second) removes \\min(\\alpha,d) from both. The exponent sum becomes \\alpha+d-2\\min(\\alpha,d)=|\\alpha-d|.\n- Case (\\alpha,0,d): step 2 removes \\min(\\alpha,d) from the first and third numbers. Step 3 then changes nothing. The sum is again |\\alpha-d|.\n\nHence the student's answer is \\prod_p p^{|\\alpha_p-|\\beta_p-\\gamma_p||}. Equivalently, with D=\\mathrm{lcm}(y,z)/\\gcd(y,z), the answer is \\mathrm{lcm}(x,D)/\\gcd(x,D). This is symmetric in y and z, so the answer depends only on which of the three given numbers is written first. Therefore at most 3 different answers are possible.\n\nThree is attained with the numbers 12, 18, 6:\n- (12,18,6) \\to (12,3,1) \\to (12,3,1) \\to (4,1,1), product 4.\n- (18,12,6) \\to (18,2,1) \\to (18,2,1) \\to (9,1,1), product 9.\n- (6,12,18) \\to (6,2,3) \\to (2,2,1) \\to (1,1,1), product 1.\n\nThe other three orders repeat these values. For example, (12,6,18) \\to (12,1,3) \\to (4,1,1) \\to (4,1,1), product 4.\n\nSo the maximum number of different answers is 3.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the number 3, so they are identical."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#3.3",
+      "solution": "**Substitution.** Let $b_i=\\frac{a_i+1}{2}\\in\\{0,1\\}$, so $a_i=2b_i-1$. This is a bijection between $\\{-1,1\\}$ and $\\{0,1\\}$. Since $\\sum_{i=3}^{2008}2^i=2^{2009}-8$, the equation becomes $2\\sum_{i=3}^{2008} b_i2^i-(2^{2009}-8)=2008$. Equivalently, $\\sum_{i=3}^{2008} b_i2^i = 2^{2008}+1000$.\n\n**Existence.** We have $1000=2^9+2^8+2^7+2^6+2^5+2^3$. Hence $N=2^{2008}+1000$ has binary ones exactly at positions $3,5,6,7,8,9,2008$, all of which lie in $[3,2008]$. Take $b_i=1$ for these $i$ and $b_i=0$ otherwise. This gives $a_i=1$ for $i\\in\\{3,5,6,7,8,9,2008\\}$, and $a_i=-1$ for $i=4$ and for $10\\le i\\le 2007$.\n\n**Check.** First, $2^{2008}-(2^{10}+2^{11}+\\dots+2^{2007})=2^{2008}-(2^{2008}-2^{10})=1024$. Second, $2^3-2^4+2^5+2^6+2^7+2^8+2^9=8-16+32+64+128+256+512=984$. The total is $1024+984=2008$.\n\n**Uniqueness.** By the substitution, any solution $(a_i)$ gives a representation of $N$ in binary using only positions $3,\\dots,2008$. Binary representation is unique, so the $b_i$, and hence the $a_i$, are uniquely determined.\n\nA direct argument also works. Suppose $(a_i)$ and $(a'_i)$ both satisfy the equation, and put $c_i=\\frac{a_i-a'_i}{2}\\in\\{-1,0,1\\}$. Subtracting the two equations gives $\\sum_{i=3}^{2008} c_i2^i=0$. If some $c_i\\neq0$, let $k$ be the smallest such index. Then $0=2^k(c_k+2m)$ for some integer $m$. But $c_k=\\pm1$, so $c_k+2m$ is odd and nonzero, which is a contradiction. Hence all $c_i=0$, i.e. $a_i=a'_i$ for every $i$.",
+      "answer": "$a_3=1,\\ a_4=-1,\\ a_5=a_6=a_7=a_8=a_9=1,\\ a_{10}=a_{11}=\\dots=a_{2007}=-1,\\ a_{2008}=1$; this choice is the only one.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference splits the variables into the same two groups as the student: {a_3, a_5..a_9, a_2008} and {a_4, a_10..a_2007}. The reference sets the second group to 1, but listing it separately would be pointless if both groups were 1. That indicates the minus sign was dropped, so the intended value is -1. The student's answer (first group = 1, second group = -1) therefore matches the intended reference."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.1",
+      "solution": "First, $2^n = m^3+m^2-16$ is an integer, so $n \\ge 0$. Also $m^2(m+1) = 2^n+16 > 16$. For $m \\le 0$ the left side is $\\le 0$, so $m \\ge 1$.\n\n**Reduction mod 7.** For $m \\equiv 0,1,2,3,4,5,6 \\pmod 7$, the value $m^3+m^2$ is $\\equiv 0,2,5,1,3,3,0$. So the left side lies in $\\{0,1,2,3,5\\}$ mod 7. The right side is $2^n+16 \\equiv 2^n+2$. Since $2^n \\equiv 1,2,4 \\pmod 7$, the right side lies in $\\{3,4,6\\}$. The only common residue is $3$, which requires $2^n \\equiv 1 \\pmod 7$, i.e. $3 \\mid n$.\n\n**Bounding $m$.** Write $n = 3k$ and $x = 2^k \\ge 1$. Then $x^3 = m^3 + m^2 - 16$.\n\nSuppose $m \\ge 5$. Then $m^2 - 16 > 0$, so $x^3 > m^3$ and hence $x \\ge m+1$. This gives $x^3 \\ge m^3+3m^2+3m+1 > m^3+m^2-16$, a contradiction. Therefore $m \\le 4$.\n\n**Checking the remaining cases.** For $m = 1,2,3,4$ we get $m^3+m^2-16 = -14, -4, 20, 64$. Only $64 = 2^6$ is a power of two, giving $m = 4$, $n = 6$.\n\n**Verification.** $4^3+4^2 = 80 = 2^6+16$.\n\nThe only solution is $(m,n) = (4,6)$.",
+      "answer": "(m, n) = (4, 6)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The student's answer (m, n) = (4, 6) gives exactly the same values as the reference, m = 4 and n = 6; only the notation differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/9.md#4.2",
+      "solution": "**Lower bound.** The numbers are $1,4,7,\\dots,28$. Their sum is $\\frac{(1+28)\\cdot 10}{2}=145$.\n\nLook at where the number $1$ stands. Going around the circle from it, the other nine numbers form three non-overlapping blocks of three consecutive numbers. Each block is one of the ten sums under consideration. The three blocks together sum to $145-1=144$. So at least one block has sum $\\ge 144/3=48$. Hence $S\\ge 48$.\n\n**Construction.** Place the numbers in this order around the circle:\n$$1,\\ 28,\\ 7,\\ 13,\\ 22,\\ 10,\\ 16,\\ 4,\\ 25,\\ 19.$$\nThe ten sums of each number with its two neighbours are:\n- $1+28+7=36$\n- $28+7+13=48$\n- $7+13+22=42$\n- $13+22+10=45$\n- $22+10+16=48$\n- $10+16+4=30$\n- $16+4+25=45$\n- $4+25+19=48$\n- $25+19+1=45$\n- $19+1+28=48$\n\nThe largest of these is $48$, so $S=48$ is attained.\n\nTherefore the minimum possible value of $S$ is $48$.",
+      "answer": "48",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the same number, 48, so they are mathematically equivalent."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#1",
+      "solution": "Нехай довжина всього шляху дорівнює \\(x\\) км. Після того, як турист пройшов 1 км, залишилося \\(x-1\\) км. Далі він пройшов половину цього залишку, тобто \\(\\frac12(x-1)\\) км. Отже, загальна пройдена відстань становить \\(1+\\frac12(x-1)\\) км, а залишок шляху дорівнює\n\\[x-\\Bigl(1+\\frac12(x-1)\\Bigr).\\]\nЗа умовою цей залишок дорівнює \\(\\frac x3+1\\). Отримуємо рівняння\n\\[x-1-\\frac12(x-1)=\\frac x3+1.\\]\nСпрощуючи ліву частину, маємо\n\\[\\frac x2-\\frac12=\\frac x3+1.\\]\nПомноживши обидві частини на 6, дістаємо\n\\[3x-3=2x+6,\\]\nзвідки \\(x=9\\). Перевірка підтверджує, що отримане значення задовольняє умову задачі.",
+      "answer": "9 км",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that the total path length is 9 km; the extra wording in the reference does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#2",
+      "solution": "Let \\(\\angle BAC=\\alpha\\). Place \\(A\\) at \\((0,0)\\) and \\(B\\) at \\((2b,0)\\) with \\(b>0\\), and write \\(\\overrightarrow{AC}=(c\\cos\\alpha,c\\sin\\alpha)\\) for some \\(c>0\\). The perpendicular bisector of \\(AB\\) is the line \\(x=b\\). This intersects the angle bisector of \\(\\angle BAC\\) (the ray at angle \\(\\alpha/2\\)) at the point \\(P=(b,b\\tan(\\alpha/2))\\).\\n\\nThe condition that \\(P\\) also lies on the altitude from \\(B\\) to line \\(AC\\) is equivalent to \\(\\overrightarrow{BP}\\perp\\overrightarrow{AC}\\). With \\(\\beta=\\alpha/2\\), the resulting dot-product equation simplifies via double-angle formulae to\\n\\[3\\sin^2\\beta-\\cos^2\\beta=0.\\]\\nHence \\(\\tan\\beta=1/\\sqrt{3}\\). Since \\(0<\\beta<90^\\circ\\), it follows that \\(\\beta=30^\\circ\\), so \\(\\alpha=60^\\circ\\).\\n\\n(The boundary values \\(\\alpha\\to0^\\circ\\) or \\(\\alpha\\to180^\\circ\\) yield degenerate triangles and do not satisfy the equation.) Thus the three lines are concurrent if and only if \\(\\angle A=60^\\circ\\).",
+      "answer": "60^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference asserts specifically that angle A measures 60 degrees, while the student states only the bare quantity 60 degrees. These do not denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/II/Слов’янськ/8.md#3",
+      "solution": "Set y=|x-1|\\ge0. The equation becomes |2y-3|=5, so 2y-3=5 or 2y-3=-5. The first yields y=4; the second yields y=-1, which is impossible. Thus |x-1|=4, so x-1=4 or x-1=-4, hence x=5 or x=-3. Both values satisfy the original equation.",
+      "answer": "x\\in\\{-3,5\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same two solution values, -3 and 5. Listing them as x_1 and x_2 is equivalent to the solution set {-3,5}; order is immaterial."
+      }
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "model": "claude-fable-5-2",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#1",
+      "solution": "Область визначення: $x\\ne 0$. Множник $\\left|\\frac{x-5}{x}\\right|\\ge 0$ на всій області визначення, тому розглянемо два випадки.\n\n1) $\\left|\\frac{x-5}{x}\\right|=0$, тобто $x=5$. Тоді ліва частина дорівнює $0\\le 0$, отже $x=5$ є розв'язком.\n\n2) $\\left|\\frac{x-5}{x}\\right|>0$ (тобто $x\\ne 5$, $x\\ne 0$). Тоді нерівність рівносильна $x^2-x-12\\le 0$, тобто $(x-4)(x+3)\\le 0$, звідки $-3\\le x\\le 4$. З урахуванням $x\\ne 0$ маємо $x\\in[-3;0)\\cup(0;4]$.\n\nОб'єднуючи обидва випадки: $x\\in[-3;0)\\cup(0;4]\\cup\\{5\\}$.",
+      "answer": "$x\\in[-3;0)\\cup(0;4]\\cup\\{5\\}$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the identical set [-3;0)∪(0;4]∪{5}; the only difference is a trailing period."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#2",
+      "solution": "The discriminant is $D=a^2-4(a-1)=(a-2)^2\\ge 0$, so the equation has real roots for every $a$ (explicitly, $x_1=1$, $x_2=a-1$). By Vieta's formulas, $x_1+x_2=a$ and $x_1x_2=a-1$, hence $$x_1^2+x_2^2=(x_1+x_2)^2-2x_1x_2=a^2-2a+2=(a-1)^2+1\\ge 1,$$ with equality exactly when $a=1$. For $a=1$ the equation is $x^2-x=0$ with roots $0$ and $1$, and the sum of squares equals $1$, the minimum. Therefore the sum of the squares of the roots is smallest when $a=1$.",
+      "answer": "$a=1$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state a = 1; they are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/10.md#5",
+      "solution": "Let N be the number of books. The conditions say that N-1 is divisible by 5, 6 and 7. These numbers are pairwise coprime, so N-1 is divisible by 5\\cdot 6\\cdot 7 = 210, i.e. N = 210k+1 with integer k \\ge 0. Since N \\le 5000, we get 0 \\le k \\le 23.\n\nNow 210 = 11\\cdot 19 + 1, so N = 210k+1 \\equiv k+1 \\pmod{11}. Hence 11 \\mid N if and only if k \\equiv 10 \\pmod{11}. In the range 0 \\le k \\le 23 this gives k = 10 or k = 21.\n\nk = 10: N = 2101 = 11\\cdot 191.\nk = 21: N = 4411 = 11\\cdot 401.\n\nBoth numbers are at most 5000, leave remainder 1 when divided by 5, 6 and 7, and are divisible by 11. So the conditions do not determine a single value: the library has 2101 or 4411 books.",
+      "answer": "2101 або 4411 (обидва значення задовольняють умову)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give the same two possible values, 2101 or 4411; the student's omission of the word 'books' is not a substantive difference."
+      }
+    }
+  ]
+}

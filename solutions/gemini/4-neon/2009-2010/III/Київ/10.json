@@ -1,0 +1,65 @@
+{
+  "model": "gemini-4-neon",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "Let the two four-digit numbers be $A = \\overline{abcd}$ and $B = \\overline{dcba}$, where $a, d \\in \\{1, 2, \\dots, 9\\}$ and $b, c \\in \\{0, 1, \\dots, 9\\}$, and let $D = |A - B|$. Since both $A$ and $B$ are four-digit numbers, $1000 \\le A, B \\le 9999$, so $0 \\le D \\le 9999 - 1000 = 8999 < 10000$. Thus, the decimal representation of $D$ has at most 4 digits, and consequently at most 4 digits equal to 5. If $D$ contained four digits equal to 5, then we would necessarily have $D = 5555$. However, every integer is congruent to the sum of its decimal digits modulo 9; because $A$ and $B$ have the same digits, $A \\equiv a + b + c + d \\equiv B \\pmod{9}$, so $D = |A - B|$ must be divisible by 9. The sum of the digits of $5555$ is $5 + 5 + 5 + 5 = 20$, which is not divisible by 9, so $D = 5555$ is impossible. Hence $D$ can have at most 3 digits equal to 5. This bound is attained, for instance, by the four-digit numbers $A = 9824$ and $B = 4289$, for which $|9824 - 4289| = 5535$, containing three digits equal to 5.",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian reference answer states that the maximum number of digits 5 is three ('Максимум три цифри 5') and adds an illustrative example ('наприклад', 6621 - 1266 = 5355) showing that 3 is attainable. The student's answer '3' gives the exact same core numerical result, differing only by omitting the contextual wording and illustrative example."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "Let $a = x + 1$ and $b = x - 1$. The equation becomes $a^5 + a^4 b + a^3 b^2 + a^2 b^3 + a b^4 + b^5 = 0$. Since $a - b = (x + 1) - (x - 1) = 2 \\neq 0$, multiplying both sides by $a - b$ yields the equivalent equation $(a - b)(a^5 + a^4 b + a^3 b^2 + a^2 b^3 + a b^4 + b^5) = 0$. Expanding the left-hand side gives a telescoping sum equal to $a^6 - b^6$, so the equation is equivalent to $(x + 1)^6 - (x - 1)^6 = 0$, or $(x + 1)^6 = (x - 1)^6$. For real $x$, two sixth powers are equal if and only if $|x + 1| = |x - 1|$, which splits into two cases: $x + 1 = x - 1$ (impossible, as $1 \\neq -1$) or $x + 1 = -(x - 1)$, which gives $2x = 0$ and hence $x = 0$. Checking $x = 0$ in the original equation gives $1 - 1 + 1 - 1 + 1 - 1 = 0$. Therefore, the unique real solution is $x = 0$.",
+      "answer": "x = 0",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers express the exact same mathematical equation x = 0, differing only in the use of LaTeX math delimiters."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "Replace the letters А, Б, В with the residues $0, 1, 2 \\pmod{3}$, respectively. Each allowed move picks two cells sharing a side and adds $1 \\pmod{3}$ to the value in each of them. Let $A_0$ be the set of cells initially containing А ($0$) and $B_0$ be the set of cells initially containing Б ($1$). Because the initial arrangement is a chessboard pattern, $A_0$ and $B_0$ partition the board ($|A_0| + |B_0| = mn$) and every pair of adjacent cells contains one cell from $A_0$ and one cell from $B_0$. Necessity: Let $x(c) \\in \\{0, 1, 2\\}$ denote the current value in cell $c$, and consider $D = \\sum_{c \\in A_0} x(c) - \\sum_{c \\in B_0} x(c) \\pmod{3}$. Every move adds $1 \\pmod{3}$ to one cell in $A_0$ and one cell in $B_0$, leaving $D \\pmod{3}$ invariant. Initially, $D_{\\text{init}} \\equiv 0 \\cdot |A_0| - 1 \\cdot |B_0| = -|B_0| \\pmod{3}$. In the target configuration, every cell in $A_0$ has value $1$ and every cell in $B_0$ has value $0$, so $D_{\\text{target}} \\equiv 1 \\cdot |A_0| - 0 \\cdot |B_0| = |A_0| \\pmod{3}$. Thus reaching the target requires $-|B_0| \\equiv |A_0| \\pmod{3}$, which is equivalent to $|A_0| + |B_0| = mn \\equiv 0 \\pmod{3}$, i.e., $3 \\mid mn$. Sufficiency: Suppose $3 \\mid mn$. Since $3$ is prime, either $3 \\mid m$ or $3 \\mid n$. Without loss of generality (rotating the board by $90^\\circ$ if needed), assume $3 \\mid n$, and partition the board into $m \\cdot (n/3)$ disjoint horizontal $1 \\times 3$ strips. By the chessboard pattern, each strip initially reads either $(\\text{А}, \\text{Б}, \\text{А})$ or $(\\text{Б}, \\text{А}, \\text{Б})$, and we invert each strip independently: (1) For $(\\text{А}, \\text{Б}, \\text{А})$, apply the move once to cells $(1,2)$ and once to cells $(2,3)$: $(\\text{А}, \\text{Б}, \\text{А}) \\to (\\text{Б}, \\text{В}, \\text{А}) \\to (\\text{Б}, \\text{А}, \\text{Б})$. (2) For $(\\text{Б}, \\text{А}, \\text{Б})$, apply the move twice to cells $(1,2)$ and twice to cells $(2,3)$: $(\\text{Б}, \\text{А}, \\text{Б}) \\to (\\text{В}, \\text{Б}, \\text{Б}) \\to (\\text{А}, \\text{В}, \\text{Б}) \\to (\\text{А}, \\text{А}, \\text{В}) \\to (\\text{А}, \\text{Б}, \\text{А})$. Performing this on every $1 \\times 3$ strip transforms the entire board into the opposite chessboard pattern in finitely many steps. Hence this is possible if and only if $3 \\mid mn$ (equivalently, $3 \\mid m$ or $3 \\mid n$).",
+      "answer": "All $m, n \\in \\mathbb{N}$ such that $3 \\mid mn$ (equivalently, $3 \\mid m$ or $3 \\mid n$)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "In Eastern European mathematical notation, $mn \\vdots 3$ means that $mn$ is divisible by $3$, which is identical to $3 \\mid mn$. Since $3$ is prime, $3 \\mid mn$ is mathematically equivalent to $3 \\mid m$ or $3 \\mid n$. The reference answer states only the divisibility condition with the domain left implicit, while the student explicitly includes the standard natural-number domain $m, n \\in \\mathbb{N}$ along with the exact same condition."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "Let $B$ be the number of boys and $G$ be the number of girls at the table. Since there are three times fewer boys than girls and students are present at the table, $B \\ge 1$ and $G = 3B$, so the total number of children is $N = B + G = 4B$. In particular, $N \\ge 4$ and $N$ is divisible by $4$. Around a circular table with $N \\ge 3$ children, every child has two distinct neighbors, so there are exactly $N$ pairs of adjacent children. Let $D$ be the number of adjacent pairs of children of different genders and $S$ be the number of adjacent pairs of children of the same gender. Every adjacent pair belongs to one of these two disjoint types, so $S + D = N$. We are given that $S = 2D$, which yields $N = 2D + D = 3D$. Thus $N$ must also be divisible by $3$. Since $\\gcd(4, 3) = 1$, $N$ must be a positive multiple of $12$, so $N \\ge 12$. This minimum $N = 12$ is achievable with $B = 3$ boys and $G = 9$ girls seated in clockwise order as $B, B, G, B, G, G, G, G, G, G, G, G$. Counting the $12$ adjacent pairs around the circle gives $4$ pairs of different genders (between positions $(2,3)$, $(3,4)$, $(4,5)$, and $(12,1)$) and $8$ pairs of the same gender (one $B$-$B$ pair at $(1,2)$ and seven $G$-$G$ pairs from $(5,6)$ to $(11,12)$), which satisfies $8 = 2 \\times 4$. Therefore, the minimum number of children is $12$.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer '12 дiтей.' translates to '12 children', while the student provided the bare numerical value 12. Because 'children' is simply the counted object from the problem context rather than a dimensional unit with alternative scales, omitting the descriptive noun does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "Let the 16 consecutive natural numbers be $n, n+1, \\dots, n+15$ ($n \\ge 1$), let $P = \\prod_{k=0}^{15} (n+k)$ be their product, and let $S = \\sum_{k=0}^{15} (n+k)$ be their sum. Then $S = 16n + \\frac{15 \\cdot 16}{2} = 16n + 120 = 8(2n + 15)$. Part 1: Yes. Choose $n = 55$, so the numbers are $55, 56, \\dots, 70$. Their sum is $S = 16 \\cdot 55 + 120 = 1000$, which ends in $000$. Their product $P > 1000$ contains the factors $55, 56, 60, 65$; since $8 \\mid 56$ and $5$ divides each of $55, 60, 65$, we have $8 \\cdot 5^3 = 1000 \\mid P$, so $P$ also ends in $000$. Thus the last three digits of $P$ and $S$ coincide. (More generally, any 16 consecutive integers contain at least three multiples of $5$ and a multiple of $8$, so $1000 \\mid P$ always holds, and $1000 \\mid S$ occurs precisely when $125 \\mid (2n + 15)$, i.e., $n \\equiv 55 \\pmod{125}$.) Part 2: No. If the last four digits of $P$ and $S$ coincided, then both numbers would have at least four digits and satisfy $P \\equiv S \\pmod{10000}$. Since $10000 = 16 \\cdot 625$ is divisible by $16$, this would imply $P \\equiv S \\pmod{16}$. However, among any 16 consecutive integers there is one divisible by $16$, so $P \\equiv 0 \\pmod{16}$, whereas $S = 16n + 120 = 16(n + 7) + 8 \\equiv 8 \\pmod{16}$. Thus $P \\not\\equiv S \\pmod{16}$, so $P \\not\\equiv S \\pmod{10000}$, and the last four digits can never coincide.",
+      "answer": "1. Yes; 2. No",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian reference answer '1. так, могло; 2. ні, не могло.' translates to '1. yes, it could; 2. no, it could not.', which is mathematically equivalent in meaning to the student's answer '1. Yes; 2. No'."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "Let $k$ be the number of rounds. In each round $i \\in \\{1, 2, \\dots, k\\}$, arbitrarily label the two teams as $0$ and $1$. Then each programmer $p$ is associated with a binary vector $v(p) \\in \\{0, 1\\}^k$, whose $i$-th coordinate is the label of the team containing $p$ in round $i$. Two programmers $p$ and $q$ are in different teams in at least one round if and only if $v(p) \\neq v(q)$. Therefore, all $2010$ programmers must be assigned pairwise distinct vectors in $\\{0, 1\\}^k$. Since there are only $2^k$ distinct binary vectors of length $k$, by the Pigeonhole Principle we must have $2^k \\ge 2010$. Because $2^{10} = 1024 < 2010$, it follows that $k \\ge 11$. We now show that $k = 11$ rounds suffice. Consider the set $\\{0, 1\\}^{11}$ of all $2^{11} = 2048$ binary vectors of length $11$. For each vector $v \\in \\{0, 1\\}^{11}$, let $\\bar{v}$ denote its bitwise complement, obtained by replacing every $0$ with $1$ and every $1$ with $0$. Since $v \\neq \\bar{v}$ and the complement of $\\bar{v}$ is $v$, the set $\\{0, 1\\}^{11}$ partitions into $2048 / 2 = 1024$ disjoint complementary pairs $\\{v, \\bar{v}\\}$. Because $1005 \\le 1024$, we can select $1005$ of these pairs to obtain $2 \\times 1005 = 2010$ pairwise distinct vectors, and assign them bijectively to the $2010$ programmers. In round $i$ ($i = 1, 2, \\dots, 11$), place all programmers whose vector has $0$ in the $i$-th coordinate into one team, and all those whose vector has $1$ in the $i$-th coordinate into the other team. Each selected complementary pair $\\{v, \\bar{v}\\}$ contributes exactly one $0$ and one $1$ in every coordinate $i$, so in every round each of the two teams has exactly $1005$ participants. Furthermore, because the $2010$ assigned vectors are all distinct, any two programmers differ in at least one coordinate and are therefore in different teams in the corresponding round. Hence, the minimum number of rounds is $11$.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer '11 раундів.' translates from Ukrainian to '11 rounds.', which has the same numerical value as the student's answer '11'. Omitting the descriptive countable noun ('rounds') and punctuation is a formatting difference rather than a substantive mathematical difference."
+      }
+    }
+  ]
+}

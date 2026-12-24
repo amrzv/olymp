@@ -1,0 +1,85 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2007-2008/IV/8.md#1",
+      "solution": "Let \\( a = x - y \\), \\( b = y - z \\), \\( c = z - x \\). Then \\( a + b + c = 0 \\) with \\( a, b, c \\neq 0 \\), and \\( \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c} = \\frac{3}{2} \\). Set \\( S = \\frac{1}{a^2} + \\frac{1}{b^2} + \\frac{1}{c^2} \\). Then \\( \\left( \\frac{1}{a} + \\frac{1}{b} + \\frac{1}{c} \\right)^2 = S + 2\\left( \\frac{1}{ab} + \\frac{1}{bc} + \\frac{1}{ca} \\right) \\), and \\( \\frac{1}{ab} + \\frac{1}{bc} + \\frac{1}{ca} = \\frac{a + b + c}{abc} = 0 \\). Hence \\( S = \\frac{9}{4} \\). This value is attained, for example with \\( a = 1 \\), \\( b = 1 \\), \\( c = -2 \\), so the expression can take only the value \\( \\frac{9}{4} \\).",
+      "answer": "\\left\\{\\dfrac{9}{4}\\right\\}",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer denotes the number 9/4, while the student's answer denotes the singleton set containing 9/4. These are distinct mathematical objects, so the answers are not equivalent."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#2",
+      "solution": "A five-digit number with strictly increasing digits cannot contain the digit 0 (otherwise 0 would have to occupy the leading position). Thus every such number arises by choosing 5 distinct elements from \\{1,2,\\dots,9\\} and sorting them increasingly, so there are exactly \\binom{9}{5}=126 such numbers.\n\nA five-digit number whose digits are at most 5 and appear in non-decreasing order likewise cannot contain the digit 0 (any 0 would be forced into a leading position). The digits are therefore chosen from \\{1,2,3,4,5\\}. The number of non-decreasing sequences of length 5 on a totally ordered 5-element set equals the number of combinations with repetition, which is \\binom{5+5-1}{5}=\\binom{9}{5}=126.\n\n(The same count is recovered by the standard strictly-increasing transformation e_i=d_i+i-1, which yields a bijection with the 5-element subsets of \\{1,2,\\dots,9\\}.)\n\nThe two families therefore have identical cardinality.",
+      "answer": "equally many",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian reference means that the quantities (of the numbers in question) are equal, i.e. there are equally many; the English phrase denotes the same mathematical conclusion."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#3",
+      "solution": "Let \\(\\angle ACB=\\gamma\\). In \\(\\triangle AMC\\), \\(\\angle MAC=30^\\circ\\) and \\(\\angle ACM=\\gamma\\), so \\(\\angle AMC=150^\\circ-\\gamma\\). Since \\(B\\), \\(M\\), \\(C\\) are collinear with \\(M\\) between \\(B\\) and \\(C\\), it follows that \\(\\angle AMB=30^\\circ+\\gamma\\).\n\nLet \\(BM=AC\\). The condition that the perpendicular distance from \\(B\\) to line \\(AM\\) equals \\(CM\\) yields\n\\[\n\\sin(30^\\circ+\\gamma)=\\frac{1/2}{\\sin(150^\\circ-\\gamma)}.\n\\]\nBut \\(\\sin(150^\\circ-\\gamma)=\\sin(30^\\circ+\\gamma)\\), so\n\\[\n\\sin^2(30^\\circ+\\gamma)=\\frac12\\implies\\sin(30^\\circ+\\gamma)=\\frac{\\sqrt2}2.\n\\]\nGiven the admissible range \\(0^\\circ<\\gamma<150^\\circ\\), one obtains \\(30^\\circ+\\gamma=45^\\circ\\) or \\(30^\\circ+\\gamma=135^\\circ\\), hence \\(\\gamma=15^\\circ\\) or \\(\\gamma=105^\\circ\\).\n\nBoth values are realized by non-degenerate triangles satisfying all stated conditions (verified by direct coordinate constructions placing line \\(AM\\) on the \\(x\\)-axis with \\(\\angle MAC=30^\\circ\\)).",
+      "answer": "15^\\circ, 105^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same pair of angle solutions, 15° and 105°. The Ukrainian \"або\" means \"or\", which is equivalent to listing the two values."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#4",
+      "solution": "The equation is considered in non-negative integers. First, $m=0$ yields $3^n+1=5^k$. The left side is congruent to $0$ or $2$ modulo $4$, while the right side is congruent to $1$ modulo $4$, which is impossible. Thus $m\\ge 1$.\n\nIf $n=0$, then $5^k-1=4^m$. Modulo $3$ forces $k$ to be odd. For odd $k$, one has $v_2(5^k-1)=2$. Equating $2$-adic valuations with $4^m=2^{2m}$ forces $m=1$, whence $k=1$. This gives the solution $(n,m,k)=(0,1,1)$, and there are no others with $n=0$.\n\nNow suppose $n\\ge 1$. Modulo $4$ forces $n$ even, while modulo $3$ forces $k$ even. Write $n=2p$ and $k=2l$ with $p,l\\ge 1$. Then\n\\[\n4^m=(5^l-3^p)(5^l+3^p).\n\\]\nBoth factors on the right are powers of $2$, say $2^r$ and $2^s$ with $r\\ge 1$, $s>r$ and $r+s=2m$. Their difference produces\n\\[\n2^{r-1}(2^{s-r}-1)=3^p.\n\\]\nThe factor $2^{s-r}-1$ is odd, so $r=1$ and $2^a-3^p=1$ where $a=s-1\\ge 1$. For $a\\ge 3$ the last equation is impossible modulo $8$. The only remaining possibility is $a=2$, $p=1$, which yields $m=2$, $l=1$ and the solution $(n,m,k)=(2,2,2)$.\n\nThese are the only solutions.",
+      "answer": "(n,m,k)=(0,1,1),(2,2,2)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers list the same ordered triples (0,1,1) and (2,2,2); order of the solution set and explicit variable names do not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#5",
+      "solution": "Since 2008 = 20*100 + 8, m = n + 2008*n^2 is congruent to 8*n^2 + n modulo 100. The last digit of m is 4 if and only if the last digit of n is 2 or 6 (by checking the 10 possibilities). For n = 10*t + 2, n^2 is congruent to 40*t + 4 modulo 100, hence 8*n^2 = 8*(40*t + 4) = 320*t + 32 = 3*100*t + 20*t + 32, so 8*n^2 is congruent to 20*t + 32 modulo 100. Then m is congruent to 20*t + 32 + n = 20*t + 32 + 10*t + 2 = 30*t + 34 modulo 100. Evaluating for t = 0 to 9 yields the residues 34,64,94,24,54,84,14,44,74,4 modulo 100, whose tens digits are respectively 3,6,9,2,5,8,1,4,7,0. All digits therefore occur. For example, n=2 gives m=8034 with tens digit 3, and n=6 gives m=72294 with tens digit 9. The tens digit is not uniquely determined.",
+      "answer": "not uniquely determined",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer is the specific value 8, whereas the student asserts that the result is not uniquely determined. These are substantively different mathematical claims."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#6",
+      "solution": "All pile sizes remain divisible by 7 after every operation. This holds for the initial piles. Pairwise operations preserve divisibility by 7. For the averaging operation on k≤5 piles the sum is divisible by 7 while k is not, so the resulting equal size n is divisible by 7. Since 2008≢0 (mod 7) it is impossible to obtain five piles of 2008.\n\nIt is possible to obtain five piles of 2009, by the following explicit sequence. Repeated applications of the difference operation yield (7,0,0,0,0):\n- 42 and 70 are reduced to 14 and 0,\n- 14 and 105 are reduced to 7 and 0,\n- 7 is subtracted from 462 exactly 66 times to produce 7 and 0,\n- 7 is subtracted from 2009 exactly 287 times to produce 7 and 0.\nFrom (7,0,0,0,0) the addition operation is applied once to reach (7,7,0,0,0) and then 1433 further times (always adding the pile of size 7) to reach (7,10038,0,0,0). These five piles sum to 10045=2009·5, so the averaging operation with k=5 produces five piles of 2009.",
+      "answer": "1. ні; 2. так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "\"не можна\" (cannot / not possible) matches \"ні\" (no), and \"можна\" (can / possible) matches \"так\" (yes) as equivalent answers to the same yes/no possibility questions."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#7",
+      "solution": "Since \\( BD \\perp AD \\) and \\( \\angle ADC = 135^\\circ \\), we have \\( \\angle ADB = 90^\\circ \\) and \\( \\angle BDC = 45^\\circ \\). The angle sum in the quadrilateral is \\( 360^\\circ \\), so \\( \\angle ABC = 105^\\circ \\). In \\( \\triangle ABD \\), \\( \\angle ABD = 30^\\circ \\), hence \\( \\angle DBC = 75^\\circ \\). Therefore \\( \\triangle BCD \\) has angles \\( 45^\\circ \\), \\( 60^\\circ \\), \\( 75^\\circ \\). Set \\( AD = 1 \\), then \\( BD = \\sqrt{3} \\). By the law of sines, \\( \\dfrac{BD}{\\sin 60^\\circ} = 2 \\), so \\( CD = 2 \\sin 75^\\circ = \\dfrac{\\sqrt{6} + \\sqrt{2}}{2} \\). Place \\( D = (0,0) \\), \\( A = (1,0) \\), \\( B = (0, \\sqrt{3}) \\). Then \\( C = (-m, m) \\) where \\( m = \\dfrac{CD}{\\sqrt{2}} = \\dfrac{1 + \\sqrt{3}}{2} \\). The parametric form of line \\( AC \\) gives the y-coordinate of \\( O \\) as \\( \\dfrac{m}{m+1} = \\dfrac{1 + \\sqrt{3}}{3 + \\sqrt{3}} \\). Rationalizing yields \\( \\dfrac{(1 + \\sqrt{3})(3 - \\sqrt{3})}{6} = \\dfrac{2\\sqrt{3}}{6} = \\dfrac{\\sqrt{3}}{3} \\). Thus \\( DO = \\dfrac{\\sqrt{3}}{3} \\), \\( OB = \\dfrac{2\\sqrt{3}}{3} \\), and \\( DO : OB = 1 : 2 \\).",
+      "answer": "1:2",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The notation 1:2 denotes the result of dividing 1 by 2 (a common division symbol in some educational traditions, and also the value of the ratio 1 to 2), which is identical to the number \\frac{1}{2}."
+      }
+    },
+    {
+      "problem_id": "2007-2008/IV/8.md#8",
+      "solution": "There are only 16 possible distinct color patterns on 4 cells using 2 colors. Each square contributes 4 rows, all of whose patterns (across every square) must be distinct, so at most 4 squares are possible; the same bound holds for columns. The bound is realized by the four squares whose successive rows are colored (0/1) as (1,0,0,0), (0,1,0,0), (0,0,1,0), (0,0,0,1); (0,1,1,1), (1,0,1,1), (1,1,0,1), (1,1,1,0); (0,0,0,0), (0,1,1,0), (0,1,0,1), (0,0,1,1); and (1,1,1,1), (1,1,0,0), (1,0,1,0), (1,0,0,1). These 16 row patterns are pairwise distinct (they comprise every binary 4-tuple exactly once). Each of the four matrices is symmetric, so the pattern of column j of a square equals the pattern of row j of the same square. The column patterns are therefore also all 16 possible patterns, hence pairwise distinct. Thus 4 is achievable and optimal.",
+      "answer": "4",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 4, so they denote the same mathematical result."
+      }
+    }
+  ]
+}

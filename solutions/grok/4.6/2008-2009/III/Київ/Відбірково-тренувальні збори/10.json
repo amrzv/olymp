@@ -1,0 +1,55 @@
+{
+  "model": "grok-4.6",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.2",
+      "solution": "The relation \\(a_n=[a_{n-1},a_{n-2}]/(a_{n-1},a_{n-2})\\) implies that the sequences of \\(p\\)-adic valuations \\(v_p(a_n)\\) evolve independently and satisfy the recurrence \\(x_n=|x_{n-1}-x_{n-2}|\\). Consequently every term \\(a_n\\) is of the form \\(2^{\\alpha_n}5^{\\beta_n}7^{\\gamma_n}\\) (no other primes can appear, because a prime with vanishing valuations at both indices 560 and 1600 must vanish identically). The given data therefore translate into three independent problems for non-negative integer sequences:\n\n- \\(\\alpha_{560}=4\\), \\(\\alpha_{1600}=6\\),\n- \\(\\beta_{560}=1\\), \\(\\beta_{1600}=2\\),\n- \\(\\gamma_{560}=1\\), \\(\\gamma_{1600}=0\\).\n\nIn each case the first zero of the valuation sequence (the moment the sequence enters its eventual 3-periodic cycle of the form \\(0,d,d\\)) occurs after index 560. Direct iteration of the piecewise-linear map shows that the only initial values compatible with the data at 1600 are\n\\[\n\\alpha_{561}=2778,\\qquad\\beta_{561}=695\n\\]\n(and an arbitrary integer \\(\\gamma_{561}\\) such that the first zero after 560 occurs at a local index congruent to 2 modulo 3). The corresponding first-zero indices (measured from 560) are 1044, 1043 and an integer \\(\\equiv2\\pmod{3}\\) at most 1040, respectively. All three zeros therefore precede 2007, so the valuations at 2007 are already periodic. Comparing residues modulo 3 yields\n\\[\n\\alpha_{2007}=2,\\qquad\\beta_{2007}=1,\\qquad\\gamma_{2007}=1.\n\\]\nHence the only possible value is \\(a_{2007}=2^2\\cdot5\\cdot7=140\\).",
+      "answer": "140",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference states the value of a_{2007} is 140; the student reports that same number. They denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.3",
+      "solution": "Let \\(\\alpha=\\sqrt{2}\\) and \\(N=2009\\). The equalities \\([k\\beta]=[k\\alpha]\\) hold for all \\(k=1,\\dots,N\\) if and only if\n\\[\n\\beta\\in I:=\\Bigl[\\max_{1\\le k\\le N}\\frac{[k\\alpha]}{k},\\ \\min_{1\\le k\\le N}\\frac{[k\\alpha]+1}{k}\\Bigr).\n\\]\nThe interval \\(I\\) is nonempty (it contains \\(\\alpha\\)). Its left endpoint\n\\[\nL=\\max\\bigl\\{p/q:q\\le N,\\ p/q<\\alpha\\bigr\\}\n\\]\nis therefore attained as a fraction \\(n/m\\) with \\(1\\le m\\le N\\). Reducing this fraction if necessary yields a pair of coprime positive integers \\((m,n)\\) still satisfying \\(m\\le N\\) and \\(n/m=L\\). For this pair one has \\(n=[m\\alpha]\\) (otherwise a strictly larger lower bound than \\(L\\) would exist). Since \\(L\\le\\alpha<R\\) one has \\(n/m\\in I\\), so the required floor identities hold for every \\(k=1,\\dots,N\\).\n\nThus such a pair exists.",
+      "answer": "так",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are an affirmative yes to existence. Student's \"так\" is the same as \"Так\" (yes); the extra \", існує\" in the reference does not change the mathematical meaning."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#2.4",
+      "solution": "First consider the case \\(n=3\\) (with arbitrary \\(m\\ge 3\\)). Fill every column with the triple \\((2,-3,2)\\). Each \\(2\\times 2\\) subgrid occupies two consecutive rows and therefore has sum \\(-2<0\\). Each \\(3\\times 3\\) subgrid occupies three consecutive columns, each of which sums to \\(1\\), and therefore has sum \\(3>0\\). Thus every pair \\((3,m)\\) with \\(m\\ge 3\\) is admissible.\n\nNow suppose \\(n\\ge 4\\). Then necessarily \\(m\\ge n\\ge 4\\), so the grid contains a contiguous \\(4\\times 4\\) subgrid. It is enough to derive a contradiction already for a \\(4\\times 4\\) grid. In a \\(4\\times 4\\) array there are nine \\(2\\times 2\\) subgrids and four \\(3\\times 3\\) subgrids. The multiplicity with which any given cell is covered by the nine \\(2\\times 2\\) subgrids is identical to the multiplicity with which it is covered by the four \\(3\\times 3\\) subgrids (the common multiplicity vector is the outer product of \\((1,2,2,1)\\) with itself). Consequently the sum of all nine \\(2\\times 2\\) sums equals the sum of all four \\(3\\times 3\\) sums. The left-hand side is strictly negative while the right-hand side is strictly positive, which is impossible.\n\nTherefore no pair with \\(n\\ge 4\\) exists, and the complete list of solutions is the set of all pairs \\((3,m)\\) with \\(m\\ge 3\\).",
+      "answer": "\\{(3,m)\\mid m\\ge 3\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The Ukrainian reference denotes all pairs (3,m) with m≥3; the student's set notation describes exactly the same collection of pairs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#3.2",
+      "solution": "For every real number \\(x\\ge 0\\),\n\\[\n\\frac{1+x^2}{1+x}=\\frac{1+x}{2}+\\frac{(x-1)^2}{2(1+x)}.\n\\]\nWrite \\(p_x=(1+x)/2\\) and \\(q_x=(x-1)^2/(2(1+x))\\), so that \\(q_x\\ge 0\\) and the left-hand side of the desired inequality is \\(\\prod(p_x+q_x)\\). Expanding the product and discarding the nonnegative terms that contain at least two factors \\(q\\) yields\n\\[\n\\prod(p_x+q_x)\\ge\\prod p_x+\\sum q_a p_b p_c=\\Bigl(\\prod p_x\\Bigr)\\Bigl(1+\\sum\\Bigl(\\frac{x-1}{x+1}\\Bigr)^2\\Bigr).\n\\]\nThe right-hand side equals\n\\[\n\\frac{(1+a)(1+b)(1+c)}{8}\\Bigl(1+\\sum\\Bigl(\\frac{x-1}{x+1}\\Bigr)^2\\Bigr).\n\\]\nIt is therefore enough to prove the auxiliary inequality\n\\[\n(1+a)(1+b)(1+c)\\Bigl(1+\\sum\\Bigl(\\frac{x-1}{x+1}\\Bigr)^2\\Bigr)\\ge 4(1+abc).\n\\]\nThe change of variables \\(t=(a-1)/(a+1)\\), \\(s=(b-1)/(b+1)\\), \\(u=(c-1)/(c+1)\\) (each lying in \\([-1,1)\\)) transforms the auxiliary inequality into\n\\[\n\\prod(1-t_i)+\\prod(1+t_i)\\le 2+2(t^2+s^2+u^2).\n\\]\nThe left-hand side expands to \\(2+2(ts+su+ut)\\), so the claimed estimate reduces to\n\\[\nt^2+s^2+u^2-ts-su-ut=\\frac12\\bigl((t-s)^2+(s-u)^2+(u-t)^2\\bigr)\\ge 0,\n\\]\nwhich is obvious. Consequently\n\\[\n\\prod\\frac{1+x^2}{1+x}\\ge\\frac{1+abc}{2}.\n\\]\nEquality holds in the expansion of \\(\\prod(p+q)\\) if and only if at least two of the quantities \\(q_x\\) vanish (i.e., at least two of the variables equal 1) and holds in the auxiliary inequality if and only if \\(a=b=c\\). The two conditions are compatible only when \\(a=b=c=1\\).",
+      "answer": "a=b=c=1",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify the same condition a=b=c=1. The Ukrainian sentence in the reference only states that equality holds there; omitting that wording does not change the mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/III/Київ/Відбірково-тренувальні збори/10.md#4.1",
+      "solution": "The expression simplifies to \\(1329 + 279m\\). Reducing modulo 9 yields\n\\[1329 + 279m \\equiv 6 \\pmod{9}\\]\nfor every natural number \\(m\\), since \\(1329 \\equiv 6 \\pmod{9}\\) and \\(279 \\equiv 0 \\pmod{9}\\).\n\nNow consider an arbitrary integer power \\(n^k\\) with \\(k \\ge 2\\). If \\(3 \\mid n\\), then \\(9 \\mid n^k\\), so \\(n^k \\equiv 0 \\pmod{9}\\). If \\(3 \\nmid n\\), then \\(n^k\\) is coprime to 3, hence \\(n^k \\not\\equiv 0 \\pmod{3}\\) and in particular \\(n^k \\not\\equiv 6 \\pmod{9}\\).\n\nThus no integer power with exponent at least 2 can be congruent to 6 modulo 9. Consequently the equation\n\\[1329 + 279m = n^k\\]\nhas no solutions in natural numbers \\(m,n\\) for any integer \\(k \\ge 2\\).",
+      "answer": "no such \\(k\\) exists",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference asserts a specific value k=3, while the student asserts that no such k exists; these are contradictory mathematical claims."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "grok-4.7",
+  "solutions": [
+    {
+      "problem_id": "2008-2009/IV/9.md#1",
+      "solution": "The expressions under the square roots are defined precisely when \\(|x|\\le 1\\) and \\(|y|\\le 1\\). Set \\(v=1-x^2\\) and \\(w=1-y^2\\), so that \\(v,w\\in[0,1]\\) and the equation reads \\(\\sqrt{v}+\\sqrt{w}=v+w\\). For every \\(t\\in[0,1]\\) one has \\(\\sqrt{t}\\ge t\\), with equality if and only if \\(t\\in\\{0,1\\}\\). Consequently\n\\[\n\\sqrt{v}+\\sqrt{w}\\ge v+w,\n\\]\nwith equality if and only if both \\(v\\in\\{0,1\\}\\) and \\(w\\in\\{0,1\\}\\). These conditions are equivalent to \\(x\\in\\{-1,0,1\\}\\) and \\(y\\in\\{-1,0,1\\}\\). Direct substitution confirms that each of the nine points satisfies the original equation, and there are no other real solutions.",
+      "answer": "\\{(x,y)\\mid x,y\\in\\{-1,0,1\\}\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The set {(x,y) | x,y in {-1,0,1}} consists of exactly the nine listed points, so the answers denote the same result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#2",
+      "solution": "Нехай у класі b хлопчиків і g дівчаток, де b, g — натуральні числа. Усього було подаровано 2bg цукерок. Кожний хлопчик отримав g цукерок, отже g≥2, а кожна дівчинка отримала b цукерок, отже b≥3. З’їдено було 2b+3g цукерок, що становить чверть усіх подарованих, тобто\n2b+3g=bg/2.\nЗвідси bg-4b-6g=0, або (b-6)(g-4)=24.\nПокладемо d=b-6, e=g-4. Тоді de=24, причому d,e∈ℤ, b=d+6≥3 і g=e+4≥2, а кількість дітей дорівнює d+e+10. Усі пари цілих дільників (d,e) числа 24, що задовольняють указані нерівності, дають значення d+e≤25, причому рівність досягається для пар (d,e)=(24,1) і (1,24). Їм відповідають набори (b,g)=(30,5) і (7,28), обидва з яких задовольняють умови задачі й дають 35 дітей. Для всіх інших допустимих пар кількість дітей строго менша. Отже, найбільша можлива кількість дітей дорівнює 35.",
+      "answer": "35",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are the integer 35 and therefore denote the same mathematical result."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#4",
+      "solution": "We prove that \\(xt<\\frac13\\) whenever \\(x\\le y\\le z\\le t\\) are real numbers satisfying \\(xy+xz+xt+yz+yt+zt=1\\), and that \\(\\frac13\\) is the smallest constant with this property.\n\nFirst suppose \\(x\\ge0\\). Then all four numbers are nonnegative. The hypothesis rewrites as \\(xt+g(y,z)=1\\), where \\(g(y,z)=(x+t)(y+z)+yz\\). The difference satisfies\n\\[g(y,z)-(3x^2+2xt)=(y-x)(2x+t)+(z-x)(x+y+t)\\ge0,\\]\nsince each factor is nonnegative. Thus\n\\[1=xt+g(y,z)\\ge3(xt+x^2)\\ge3xt.\\]\nIf \\(xt\\ge\\frac13\\), then necessarily \\(x=0\\), \\(y=z=x\\) and \\(xt=\\frac13\\), whence the sum of pairwise products equals \\(0\\), a contradiction. Hence \\(xt<\\frac13\\).\n\nIf \\(t\\le0\\), the change of variables \\(x'=-t\\), \\(y'=-z\\), \\(z'=-y\\), \\(t'=-x\\) produces a quadruple of the preceding type with the same pairwise-product sum and the same extremal product, so again \\(xt<\\frac13\\).\n\nIf \\(x<0<t\\), then \\(xt<0<\\frac13\\).\n\nIn all cases, therefore, \\(xt<\\frac13\\).\n\nThe constant is optimal: for every \\(x\\in\\bigl(0,1/\\sqrt6\\bigr]\\) the choice \\(y=z=x\\), \\(t=1/(3x)-x\\) satisfies the hypotheses and yields \\(xt=\\frac13-x^2\\), which may be arbitrarily close to \\(\\frac13\\). Consequently no smaller constant works for every admissible quadruple, and the least such \\(C\\) is exactly \\(\\frac13\\).",
+      "answer": "\\dfrac{1}{3}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers denote the same mathematical result, the value \\frac{1}{3}. The reference's variable assignment and numbering are notational details that do not change the value."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#5",
+      "solution": "The numbers \\(a\\), \\(b\\), \\(c\\) are pairwise distinct and nonzero (as the given expressions are defined), so the differences \\(d=a-b\\), \\(e=b-c\\), \\(f=c-a\\) are nonzero. Equating the expressions pairwise yields \\(d=\\dfrac{e}{bc}\\), \\(e=\\dfrac{f}{ac}\\), \\(f=\\dfrac{d}{ab}\\). Multiplying these relations produces \\(def=\\dfrac{def}{(abc)^2}\\). Thus \\((abc)^2=1\\), so \\(abc=\\pm1\\).\n\nBoth values are attained. For \\(a=1\\), \\(b=-\\dfrac{1}{2}\\), \\(c=-2\\) one has \\(abc=1\\) and\n\\[1+\\dfrac{1}{-\\dfrac{1}{2}}=-1,\\quad-\\dfrac{1}{2}+\\dfrac{1}{-2}=-1,\\quad-2+\\dfrac{1}{1}=-1.\\]\nFor \\(a=2\\), \\(b=-1\\), \\(c=\\dfrac{1}{2}\\) one has \\(abc=-1\\) and\n\\[2+\\dfrac{1}{-1}=1,\\quad-1+\\dfrac{1}{\\dfrac{1}{2}}=1,\\quad\\dfrac{1}{2}+\\dfrac{1}{2}=1.\\]\nIn both cases the numbers are pairwise distinct. Therefore \\(abc\\) can equal \\(-1\\) or \\(1\\).",
+      "answer": "\\{-1,1\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same two values: positive and negative one. The set notation {-1,1} is identical to ±1."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#6",
+      "solution": "The equation rearranges to (m-3)(m+3)=p(2p+1). For any prime p\\ge2 the right-hand side is at least 10, so m\\ge5. Set d=m-3\\ge2; then d(d+6)=p(2p+1). Since p is prime it divides d or d+6.\n\nIf p divides d, write d=pr with integer r\\ge1. Substitution produces the relation p(r^{2}-2)=1-6r. The only possibility yielding a positive prime is r=1, which gives p=5 and hence m=8. Direct substitution confirms that these values satisfy the original equation.\n\nIf p divides d+6, write d+6=ps with integer s\\ge1. Substitution produces p=(6s+1)/(s^{2}-2). For s=1 the value is negative; for every s\\ge7 one has 0<p<1; and the six remaining values s=2,3,4,5,6 yield the non-integers 13/2, 19/7, 25/14, 31/23, 37/34 respectively. Thus there are no solutions in this case.\n\nThe two cases are exhaustive, so the only solution is p=5, m=8.",
+      "answer": "p=5, m=8",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state the same values p=5 and m=8; only formatting differs."
+      }
+    },
+    {
+      "problem_id": "2008-2009/IV/9.md#7",
+      "solution": "The board has dimensions \\(m\\times 2m\\) with \\(m=2009\\geq 2\\). The first player places the frame of the rectangle of size \\(m\\times(m+2)\\) occupying all rows and the first \\(m+2\\) columns. (This is a legal frame.) The cells removed are precisely the perimeter of this rectangle, which separates the board into two disjoint rectangular regions whose games are thereafter independent: an interior region of size \\((m-2)\\times m\\) and an exterior region of size \\(m\\times(m-2)\\).\n\nThese two regions are transposes of each other. The set of legal frames is closed under rotation, so the games on the two regions are isomorphic via a 90-degree rotation. The second player to move on their disjoint sum therefore loses: whenever a frame is placed in one region, the isomorphic frame may be placed in the other region. This response is always legal and restores the isomorphism between the remaining free cells.\n\nConsequently the position left after the opening move is a second-player win under optimal play. The first player follows the copying strategy just described and thereby makes the last move.",
+      "answer": "Варя",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers identify Varya as the winner; the reference states that she wins and the student names her, which conveys the same result."
+      }
+    }
+  ]
+}

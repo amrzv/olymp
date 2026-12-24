@@ -1,0 +1,45 @@
+{
+  "model": "grok-4.3",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#1",
+      "solution": "Let \\( x = \\sqrt{11 + 6\\sqrt{2}} + \\sqrt{11 - 6\\sqrt{2}} \\). Then \\( x^2 = 22 + 2\\sqrt{(11 + 6\\sqrt{2})(11 - 6\\sqrt{2})} = 22 + 2\\sqrt{121 - 72} = 22 + 2\\sqrt{49} = 22 + 14 = 36 \\). Thus \\( x = 6 \\) (since \\( x > 0 \\)).",
+      "answer": "6",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers are identical: 6."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#2",
+      "solution": "The equation is equivalent to (a-1)[x(a-1)-(a+4)]=0. Thus either a=1 (which holds for any integer x) or, letting d=a-1≠0, x=1+5/d with d|5. The integer divisors of 5 are ±1,±5, yielding a=2,0,6,-4. The complete set of integer a is therefore {-4,0,1,2,6}.",
+      "answer": "\\{-4,0,1,2,6\\}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both denote the same set of numbers {-4,0,1,2,6}, differing only in list notation (semicolons vs. commas with braces)."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#3",
+      "solution": "To factor x^5 + x + 1 over the rationals, assume a factorization (x^2 + a x + b)(x^3 + c x^2 + d x + e) with integer coefficients and equate coefficients to obtain the system: a + c = 0, b + a c + d = 0, a d + b c + e = 0, a e + b d = 1, b e = 1. The last equation implies b = e = ±1. For b = e = 1 we obtain c = -a and d = a^2 - 1. Substituting into the remaining equations yields the quadratic a^2 + a - 2 = 0 with solutions a = 1 and a = -2. Only a = 1 satisfies all equations, giving the factorization (x^2 + x + 1)(x^3 - x^2 + 1). Direct multiplication confirms the product is x^5 + x + 1. The case b = e = -1 leads to a quadratic with negative discriminant and no integer solutions. Both factors are irreducible over Q: x^2 + x + 1 has no rational roots and is quadratic; x^3 - x^2 + 1 has no rational roots and is cubic.",
+      "answer": "(x^{2}+x+1)(x^{3}-x^{2}+1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The expressions are identical, representing the same product of polynomials."
+      }
+    },
+    {
+      "problem_id": "2009-2010/II/Слов’янськ/9.md#4",
+      "solution": "Let \\(AC=BC=s\\), \\(AB=c\\), \\(r=c/s\\). Then \\(CC_1 = s\\sqrt{1-(r/2)^2}\\), \\(AA_1 = \\frac{r s}{1+r}\\sqrt{r+2}\\). Setting \\(AA_1=2CC_1\\) yields \\(r^4 + 3r^3 - r^2 -8r -4=0\\), factoring as \\((r+2)^2(r^2 - r -1)=0\\). Positive root \\(r=\\frac{1+\\sqrt{5}}{2}\\). By cosine rule, \\(\\cos\\gamma =1 - \\frac{r^2}{2}=\\frac{1-\\sqrt{5}}{4}\\), so \\(\\gamma=108^\\circ\\).",
+      "answer": "108^\\circ",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Student's answer gives the numerical measure 108°, matching the value assigned to ∠ACB in the reference; this denotes the identical mathematical result."
+      }
+    }
+  ]
+}

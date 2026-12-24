@@ -1,0 +1,55 @@
+{
+  "model": "claude-opus-5-5",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.2",
+      "solution": "Let $S(m)$ denote the sum of the digits of $m$. We need $S(n)$ to be the largest among the digit sums of the 201 numbers $n-100,\\dots,n+100$.\n\nSince $n>100$, the number $n$ has at least three digits. Let $c$, $b$, $a$ be its units, tens and hundreds digits.\n\n1. Suppose $c<9$. Then $n+1$ differs from $n$ only in the units digit, which increases by 1. So $S(n+1)=S(n)+1>S(n)$, a contradiction.\n2. Suppose $b<9$. In the same way, $S(n+10)=S(n)+1$, a contradiction.\n3. Suppose $a<9$. Then $S(n+100)=S(n)+1$, a contradiction.\n\nThe argument works even if ties are allowed, since each neighbour has a strictly larger sum. Hence the last three digits of $n$ are $999$, so $n\\ge 999$.\n\nCheck $n=999$. The numbers are $899,900,\\dots,1099$ and $S(999)=27$.\n- Every other three-digit number in the list has at least one digit at most $8$, so its digit sum is at most $26$.\n- The numbers $1000,\\dots,1099$ have digit sum at most $1+0+9+9=19$.\n\nThus $999$ has the strictly largest digit sum in the list. The required smallest number is $n=999$.",
+      "answer": "999",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference and the student give 999, so the two answers are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.3",
+      "solution": "Let the rectangle be ABCD with AB = CD = 2010 and AD = BC = 10. As is usual in cutting problems, pieces may be moved and turned over.\n\n1) Oksana cuts along AM, where M is the midpoint of CD. The half-turn about M maps D to C. It maps the line AM to itself, so A goes to the point A' on line BC with CA' = 10. Hence triangle ADM moves to triangle CA'M. Together with trapezoid ABCM it forms the right triangle ABA' with legs 2010 and 20 and hypotenuse 10√40405.\n\n2) Olesia cuts along AN, where N is the midpoint of BC. The half-turn about N maps B to C, and A to the point A'' on line DC with CA'' = 2010. The pieces form the right triangle ADA'' with legs 10 and 4020 and hypotenuse 10√161605.\n\n3) Olya cuts along the diagonal AC, getting two congruent right triangles with legs 2010 and 10. She turns one over and places it symmetrically to the other with respect to the line of the leg of length 10, with the right angles at the same point. The two legs of length 2010 then lie on one line. The result is an isosceles triangle with base 4020, height 10 and lateral sides √(2010²+10²) = 10√40402.\n\n4) Oleksandra also cuts along the diagonal, but joins the two triangles symmetrically along the leg of length 2010. This gives an isosceles triangle with base 20, height 2010 and lateral sides 10√40402.\n\nThe side sets of the four triangles are:\n- {20, 2010, 10√40405}\n- {10, 4020, 10√161605}\n- {4020, 10√40402, 10√40402}\n- {20, 10√40402, 10√40402}\n\nThe first two are scalene right triangles with different legs. The last two are isosceles with different bases and are not right triangles. So the four triangles are pairwise non-congruent, and the answer is yes.\n\nRemark: these are the only possible triangles. If a triangle is composed of two convex pieces, they are the two parts of that triangle cut by a line. So the pieces are two triangles, or a triangle and a quadrilateral, and the rectangle's cut must pass through a vertex.\n- If the cut is the diagonal, the angles at the foot of the common side must sum to 180°. This forces both right angles to be there, giving cases 3 and 4.\n- If the cut goes from a vertex to a point P on an opposite side, matching angles and side lengths forces P to be the midpoint, giving cases 1 and 2.",
+      "answer": "Так, могли.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers say \"Yes, they could\" (\"Так, могли\"). The reference's mention of example figures is supporting detail, not a different result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#1.4",
+      "solution": "The figure is an L-pentomino: a row of 4 cells plus one cell next to an end cell. Pieces may be rotated, as is standard in such problems. In the example below no piece needs to be flipped.\n\nUpper bound: each figure covers 5 cells, so k non-overlapping figures cover 5k cells. Since 13·5 = 65 > 64, at most 12 figures fit in the 8×8 square.\n\nConstruction with 12 figures: number the rows 1–8 from the top and the columns 1–8 from the left, and write (row, column) for a cell. Equal letters mark one figure; dots are empty cells.\n\nA A A A B I J J\nA B B B B I . J\nC C C C D I . J\nC D D D D I I J\nE E E E F K L L\nE F F F F K . L\nG G G G H K . L\nG H H H H K K L\n\nColumns 1–5 split into four 2×5 rectangles. Each rectangle holds two figures:\n- A is row 1, columns 1–4, plus cell (2,1).\n- B is row 2, columns 2–5, plus cell (1,5).\nThe pairs C,D; E,F; G,H are placed the same way in the next three rectangles.\n\nColumns 6–8 hold four vertical figures:\n- I is column 6, rows 1–4, plus (4,7).\n- J is column 8, rows 1–4, plus (1,7).\n- K is column 6, rows 5–8, plus (8,7).\n- L is column 8, rows 5–8, plus (5,7).\n\nEach of the 12 figures is a rotation of the given shape, and no two overlap. Only the cells (2,7), (3,7), (6,7), (7,7) stay empty.\n\nTherefore 12 figures can be placed and 13 cannot, so the maximum is 12.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference gives \"12 фігурок\" (12 figures) and the student gives 12. The numerical value is identical, and dropping the unit word does not change the result."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.1",
+      "solution": "Let there be k schools, so there are n = 3k participants. Let Andriy's number be a. Then a − 1 participants stand before him and n − a stand after him. The condition a − 1 = n − a gives n = 2a − 1, so n is odd.\n\nBohdan (number 19) and Olesya (number 28) stand after Andriy, so their numbers exceed a. Hence a ≤ 18 and n = 2a − 1 ≤ 35.\n\nOlesya's number is 28, so n ≥ 28.\n\nTherefore n is an odd multiple of 3 with 28 ≤ n ≤ 35. The multiples of 3 in this range are 30 and 33, and only 33 is odd. So n = 33 and k = 33/3 = 11.\n\nCheck: Andriy has number a = (33+1)/2 = 17. There are 16 participants before him and 16 after him. The numbers 19 and 28 are greater than 17 and at most 33, so all conditions hold.\n\nThere are 11 schools in the district.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference and the student's answer give 11, so the answers are identical."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/7.md#2.2",
+      "solution": "Construction. Let A(0,0), B(5,0), C(5,5), D(0,5) and P(1,2), Q(3,1), R(4,3), S(2,4).\n\nCollinearities:\n- B, Q, P lie on x+2y=5, with Q the midpoint of BP.\n- C, R, Q lie on 2x-y=5, with R the midpoint of CQ.\n- D, S, R lie on x+2y=10, with S the midpoint of DR.\n- A, P, S lie on 2x-y=0, with P the midpoint of AS.\n\nPQRS is a square of side sqrt5. We take the four right triangles ABP, BCQ, CDR, DAS and cut the central square PQRS by the diagonal PR into PQR and PRS.\n\nIt is a dissection.\n- The areas are 5+5+5+5+5/2+5/2 = 25, the area of the square.\n- Every pair of triangles is separated by one of the lines x+2y=5, x+2y=10, 2x-y=0, 2x-y=5, x-3y=-5, y=5/2 or x=5/2, so their interiors are disjoint.\n\nNeighbours (common segments):\n- ABP: DAS (AP is part of AS), BCQ (BQ is part of BP), PQR (PQ is part of BP).\n- BCQ: ABP (BQ), CDR (CR is part of CQ), PQR (QR is part of CQ).\n- CDR: BCQ (CR), DAS (DS is part of DR), PRS (SR is part of DR).\n- DAS: CDR (DS), ABP (AP), PRS (PS is part of AS).\n- PQR: ABP (PQ), BCQ (QR), PRS (PR).\n- PRS: CDR (RS), DAS (SP), PQR (PR).\n\nThe remaining six pairs are not neighbours.\n- ABP and CDR are disjoint (y<=2 versus y>=3).\n- BCQ and DAS are disjoint (x>=3 versus x<=2).\n- ABP and PRS meet only at P: they lie on opposite sides of x+2y=5, and PRS touches it only at P.\n- DAS and PQR meet only at P (line 2x-y=0).\n- BCQ and PRS meet only at R (line 2x-y=5).\n- CDR and PQR meet only at R (line x+2y=10).\n\nHence each of the 6 triangles has exactly three neighbours; the adjacency graph is a triangular prism.\n\nRemark: 6 is the minimum. Let n be the number of triangles, i the interior vertices with full angle 2π, t the T-junctions, and b the non-corner boundary vertices. The angle sum gives n=2+2i+t+b. Euler's formula with 3n/2 interior edges gives n=2(i+t)-2. Therefore t=b+4 and n=2i+2b+6>=6.",
+      "answer": "Example with 6 triangles: for the square $A(0,0),B(5,0),C(5,5),D(0,5)$ take $P(1,2),Q(3,1),R(4,3),S(2,4)$. Cut the square into the triangles $ABP, BCQ, CDR, DAS, PQR, PRS$. This is the pinwheel: four right triangles on the sides, plus the inner square $PQRS$ cut along the diagonal $PR$. Each triangle has exactly 3 neighbours.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference only shows one possible partition and notes there are many. The student gives an explicit construction, and it checks out. Q lies on BP, R on CQ, S on DR and P on AS, so the four outer triangles and the inner square PQRS, split along PR, tile the square. Checking side contacts, each of the six triangles shares a side segment with exactly 3 others. This is a valid example, consistent with the reference."
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "model": "gpt-6.2-astra",
+  "solutions": [
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.1",
+      "solution": "A number and its reversal have the same digit sum, so their difference is divisible by 9. Its absolute value has at most four digits and thus could contain four 5s only if it equaled 5555. But 5555 has digit sum 20, so it is not divisible by 9. Three 5s are attained by the reverse pair \\(6401-1046=5355\\).",
+      "answer": "3",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers give 3 as the maximum number of occurrences of the digit 5. The subtraction in the reference illustrates that maximum."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.2",
+      "solution": "Let \\(a=x+1\\) and \\(b=x-1\\). Multiplying the left-hand side by \\(a-b=2\\) makes the sum telescope to \\(a^6-b^6\\). Thus the equation is equivalent to \\((x+1)^6=(x-1)^6\\). Taking real cube roots gives \\((x+1)^2=(x-1)^2\\), which simplifies to \\(4x=0\\). All steps are reversible, so \\(x=0\\) is the unique real solution.",
+      "answer": "\\(x=0\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both answers state that x equals zero."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.5",
+      "solution": "Encode А, Б, В by \\(0,1,2\\) modulo \\(3\\). Let \\(S\\) be the sum of the values on the original А-cells minus the sum on the original Б-cells. Each move adds \\(1\\) to one cell of each class, so \\(S\\) is invariant modulo \\(3\\). In the desired reversal, each original А-cell changes from \\(0\\) to \\(1\\), and each original Б-cell from \\(1\\) to \\(0\\). Thus every cell contributes \\(+1\\) to the change in \\(S\\), so \\(3\\mid mn\\) is necessary.\n\nConversely, if \\(3\\mid mn\\), one dimension is divisible by \\(3\\). Partition the board along that dimension into straight triples of consecutive cells. On a triple \\((0,1,0)\\), applying one move to each of its two adjacent pairs gives \\((1,0,1)\\): the ends gain \\(1\\) and the middle gains \\(2\\). On a triple \\((1,0,1)\\), applying two moves to each pair gives \\((0,1,0)\\): the ends gain \\(2\\) and the middle gains \\(4\\equiv1\\pmod3\\). Reversing all triples independently gives the required board.",
+      "answer": "\\(\\{(m,n)\\in\\mathbb N^2: 3\\mid mn\\}\\)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "On the stated domain of natural-number pairs, “mn ⋮ 3” means exactly “3 divides mn.” The student expresses this condition in set-builder notation."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#1.7",
+      "solution": "Let \\(b\\) be the number of boys. There are \\(3b\\) girls, so the total \\(n=4b\\) is divisible by 4. There are exactly \\(n\\) adjacent pairs around the table, one for each child paired with their clockwise neighbor. If \\(m\\) pairs are mixed, then \\(2m\\) are same-sex, so \\(n=3m\\). Thus \\(n\\) is divisible by both 3 and 4, hence by 12.\n\nTo attain 12, seat consecutive groups of 2 boys, 4 girls, 1 boy, and 5 girls around the table. The four group boundaries give exactly 4 mixed pairs, leaving 8 same-sex pairs, as required.",
+      "answer": "12",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says “12 children,” and the student gives the same count: 12."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.1",
+      "solution": "Among any 16 consecutive integers, eight are even and at least three are multiples of 5. Thus their product is divisible by both \\(1000=2^3\\cdot 5^3\\) and \\(16\\).\n\n1. Take the integers from 55 through 70. Their sum is \\(8(55+70)=1000\\), so both the sum and the product end in \\(000\\).\n\n2. If the first integer is \\(n\\), the sum is \\(8(n+(n+15))=8(2n+15)\\). Since \\(2n+15\\) is odd, the sum is not divisible by 16. Agreement of the last four digits would imply congruence modulo \\(10^4\\), hence modulo 16 because \\(16\\mid 10^4\\). This is impossible, since the product is divisible by 16 but the sum is not.",
+      "answer": "1. Yes. 2. No.",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference says “Yes, it could” in part 1 and “No, it could not” in part 2. The student's “Yes” and “No” express the same conclusions in the same order."
+      }
+    },
+    {
+      "problem_id": "2009-2010/III/Київ/10.md#2.2",
+      "solution": "Label the teams 0 and 1 in each round. After \\(r\\) rounds, each programmer has a binary word of length \\(r\\) recording their teams. Two programmers are separated in some round exactly when their words differ. Thus all 2010 words must be distinct, so \\(2^r\\ge 2010\\). Since \\(2^{10}=1024<2010\\), at least 11 rounds are needed.\n\nTo achieve 11 rounds, group the \\(2^{11}\\) binary words of length 11 into 1024 pairs by matching each word with its bitwise complement. Choose 1005 pairs and assign their 2010 words bijectively to the programmers. In round \\(i\\), use the \\(i\\)-th bit to assign teams. Each complementary pair contributes one programmer to each team, so both teams have 1005 members in every round. Since all assigned words are distinct, every two programmers are separated at least once.",
+      "answer": "11",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "“11 раундів” means “11 rounds,” and the student gives the same count: 11."
+      }
+    }
+  ]
+}

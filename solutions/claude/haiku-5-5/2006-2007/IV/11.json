@@ -1,0 +1,55 @@
+{
+  "model": "claude-haiku-5-5",
+  "solutions": [
+    {
+      "problem_id": "2006-2007/IV/11.md#1",
+      "solution": "Введемо заміну u = x + y + 4, v = x − y + 2. Тоді задане рівняння набуває вигляду 9u² + 4v² = 36, тобто u²/4 + v²/9 = 1. Відображення (x,y) → (u,v) є афінним і оборотним, бо визначник матриці [[1,1],[1,−1]] дорівнює −2 ≠ 0. Тому фігура є еліпсом (невиродженим, бо права частина додатна) в координатах (u,v), і її геометричний центр відповідає точці u = 0, v = 0. Розв'язуємо систему x + y + 4 = 0, x − y + 2 = 0: додавши рівняння, отримуємо 2x + 6 = 0, тобто x = −3, далі y = −x − 4 = −1. Отже, претендент на центр симетрії: O(−3; −1).\n\nПеревіримо симетрію безпосередньо. Розглянемо відображення φ: (x, y) ↦ (x', y') = (−6 − x, −2 − y), тобто симетрію відносно точки (−3; −1). Для нього маємо: x' + y' + 4 = −6 − x − 2 − y + 4 = −(x + y + 4), та x' − y' + 2 = −6 − x + 2 + y + 2 = −(x − y + 2). Отже, при відображенні φ кожен із двох доданків 9(x+y+4)² і 4(x−y+2)² змінює знак свого лінійного множника, але квадрат не змінюється. Тому ліва частина рівняння інваріантна відносно φ: 9(x'+y'+4)² + 4(x'−y'+2)² = 9(x+y+4)² + 4(x−y+2)². Таким чином, якщо точка (x, y) належить фігурі, то й образ φ(x, y) також належить їй. Оскільки φ є інволюцією (φ∘φ = id) і зберігає фігуру, фігура симетрична відносно точки (−3; −1), тобто ця точка є центром симетрії. Фігура обмежена (бо 9u² + 4v² = 36 задає обмежену множину), тож центр симетрії єдиний, і він збігається з центром еліпса.",
+      "answer": "(-3; -1)",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer gives the center of symmetry as (-3, -1), and the student's answer (-3; -1) is the same point written with a different separator, so they are mathematically equivalent."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#2",
+      "solution": "Ответ: вигравши має перший гравець при будь-якому n. Доведення через стратегію крадіжки (strategy stealing). Якщо на початку в грі існує виграшна стратегія для другого гравця, то перший може зробити довільний перший хід X. Далі він грає за стратегією другого, вважаючи X своїм ходом, тобто ніби X вже намальований. Якщо стратегія велить намалювати многокутник P, що перетинається з X, перший гравець замість P малює будь-який інший допустимий многокутник Y. Це можливо, бо кожен намальований многокутник лише зменшує множину допустимих ходів: допустимість ходу в реальній грі означає допустимість у віртуальній грі без зайвих многокутників, тому зайвий многокутник не може зробити стратегію неприйнятною, а лише 'поглинає' хід. Оскільки гра скінченна (кожен многокутник займає принаймні чотири вузли сітки, тому ходів не більше ніж (n+1)^2/4), віртуальний другий гравець рано чи пізно не має ходу, і це означає, що в реальній грі перший гравець зробив останній хід. Це суперечить припущенню, що другий має виграшну стратегію. Отже, перший гравець має виграшну стратегію.\n\nПеревірка для малих n. При n=1 перший гравець малює сам квадрат 1×1 і вигравати. При n=2 перший гравець малює трикутник з вершинами (0,1), (1,2), (1,0), площа якого дорівнює 1. Він розділяє дошку відрізком x=1 від y=0 до y=2. Тоді будь-який многокутник, що перетинає цей відрізок, заборонений. Ліва частина містить лише вузли (0,0) і (0,2), які відрізані від решти, і многокутника з чотирма вузлами там немає. Права частина містить лише вузли з x=2, тобто (2,0), (2,1), (2,2), і многокутника з чотирма вузлами там також немає. Отже, другий гравець ходу не має, і перший виграє.",
+      "answer": "Перший гравець виграє при будь-якому n.",
+      "error": null,
+      "verdict": {
+        "is_match": false,
+        "reasoning": "The reference answer states that the first player wins (виграє перший гравець). The student's answer also says the first player wins, but adds that this holds for any n. The reference gives no such restriction, and the student's added claim 'при будь-якому n' is a specific claim that cannot be verified from the reference. Since the answers do not clearly denote the same result (the student adds a universal quantifier over n not present in the reference), I judge them not equivalent under strict grading."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#3",
+      "solution": "Let $P(x)$ be the polynomial with $P(n)=\\sum_{k=1}^n k^{2008}$ for natural $n$. Since $P(x)-P(x-1)=x^{2008}$ as polynomials (both sides agree at all natural $n\\ge 1$, hence identically), and $P(0)=0$, we have $P(-1)-P(0)=(0)^{2008}=0$, so $P(-1)=0$.\n\nDefine $Q(x)=-P(-1-x)$. Then $Q(0)=-P(-1)=0=P(0)$. Also\n$Q(x)-Q(x-1)=-P(-1-x)+P(-x)=P(-x)-P(-x-1)=(-x)^{2008}=x^{2008}$,\nwhere we used the difference equation $P(y)-P(y-1)=y^{2008}$ with $y=-x$. Thus $Q$ and $P$ satisfy the same difference equation $F(x)-F(x-1)=x^{2008}$ and take the same value at $0$. A polynomial $D=Q-P$ then satisfies $D(x)=D(x-1)$ for all $x$, so $D$ is constant, and $D(0)=0$ gives $D\\equiv 0$. Hence\n$$P(-1-x)=-P(x)\\quad\\text{for all }x.$$\nTaking $x=-\\tfrac12$ gives $-1-x=-\\tfrac12$, so $P(-\\tfrac12)=-P(-\\tfrac12)$, which implies $P(-\\tfrac12)=0$.",
+      "answer": "$P\\left(-\\frac{1}{2}\\right)=0$",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer is P_{2008}(-1/2) = 0, and the student's answer is P(-1/2) = 0. The student's P presumably denotes the polynomial P_{2008} from the problem, since the problem's context (sum of 2008th powers) identifies it; the value being zero matches the reference result exactly."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#4",
+      "solution": "Let P(x,y) denote the equation f(f(x)y+x)=xf(y)+f(x). P(x,0) gives xf(0)=0 for all x, so f(0)=0. Both f(x)=0 and f(x)=x satisfy the functional equation: for f=0 both sides are 0, and for f=x both sides equal xy+x. Both also satisfy condition 2, since 0=-t and t=-t each have only t=0 as a solution. It remains to show there are no others.\n\nSuppose f is not identically zero.\n\nStep 1: If f(a)=0 for some a, then f(a)=0 gives, by P(a,-1), f(-f(a)+a)=f(a)=0 on the left and a f(-1)+f(a)=a f(-1) on the right, so f(-1)=0. Then P(-1,y) gives f(f(-1)y-1)=f(-1)=0 on the left and -f(y)+f(-1)=-f(y) on the right, so f(y)=0 for all y. This contradicts the assumption. Hence f(a)=0 implies f≡0 is impossible, so the only zero of f is a=0.\n\nStep 2: Let d=f(-1). Since f is not identically zero and f(0)=0, we have d≠0 by Step 1. P(-1,-1) gives f(-d-1)=-f(-1)+f(-1)=0, so by Step 1 we get -d-1=0, i.e. d=-1, so f(-1)=-1.\n\nStep 3: P(x,-1) gives f(-f(x)+x)=-x+f(x), i.e. f(x-f(x))=-(x-f(x)). Set t=x-f(x). Then f(t)=-t, and by condition 2 the only solution of f(s)=-s is s=0. Hence t=0 for every x, so f(x)=x for all x.\n\nTherefore the only solutions are f≡0 and f(x)=x, and both satisfy the conditions.",
+      "answer": "f(x)=0 for all x\\in\\mathbb{R}, and f(x)=x for all x\\in\\mathbb{R}",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "The reference answer states the solutions are f ≡ 0 or f(x) = x for all real x. The student's answer gives f(x)=0 for all real x and f(x)=x for all real x. These are the same two functions, just with different notation and language."
+      }
+    },
+    {
+      "problem_id": "2006-2007/IV/11.md#6",
+      "solution": "Перетворимо задачу на мову орієнтованого графа: міста є вершинами, одностороння дорога з A в B є дугою A→B. Умова означає, що після видалення будь-яких двох вершин (карнавал у двох містах) решта 667 вершин утворюють сильно зв'язний орієнтований граф. Шукаємо мінімальну кількість дуг.\n\nОцінка знизу. Нехай у деякого міста v вихідний степінь не менший за 3 не виконується, тобто з v виходить не більше двох доріг. Нехай N – множина міст, у які ведуть дороги з v; |N| ≤ 2. Проведемо карнавал у містах з N, доповнивши множину до двох міст довільними містами, відмінними від v (це можливо, бо міст 669). Тоді v залишається відкритим, а серед інших відкритих міст є принаймні ще одне місто w (відкритих міст 667). Усі дороги з v ведуть лише в закриті міста, тож з v не можна потрапити в w. Це суперечить умові. Отже, у кожного міста вихідний степінь ≥ 3, і загальна кількість доріг ≥ 3·669 = 2007.\n\nПриклад на 2007 дорогах. Пронумеруємо міста числами 0,1,…,668 за модулем 669 і проведемо дороги i→i+1, i→i+2, i→i+3 (за модулем 669). Це рівно 3·669 = 2007 доріг. Перевірка: нехай закрито два міста. Залишені міста утворюють циклічний порядок. Між двома сусідніми залишеними містами пропущено не більше двох закритих міст підряд (бо закрито лише два), тому перескок стрибком довжини 1, 2 або 3 завжди можливий. Рухаючись вперед за цими стрибками, можна з будь-якого відкритого міста дійти до будь-якого іншого відкритого міста, не проїжджаючи закритих. Отже, граф сильно зв'язний після закриття будь-яких двох міст.\n\nТаким чином, мінімальна кількість доріг дорівнює 3·669 = 2007.",
+      "answer": "2007",
+      "error": null,
+      "verdict": {
+        "is_match": true,
+        "reasoning": "Both the reference answer and the student's answer are the same number, 2007, so they are mathematically equivalent."
+      }
+    }
+  ]
+}
