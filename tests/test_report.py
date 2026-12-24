@@ -132,9 +132,11 @@ class AggregateReportTests(unittest.TestCase):
         with patch.object(Figure, "savefig"):
             df = build_aggregate_report([self.first, self.second, third], self.solutions, self.out, self.charts, source_root=self.root)
         self.assertEqual(len(df["provider"].unique()), 4)
-        last = self.out.read_text(encoding="utf-8").split("## Most complicated problems\n")[1]
-        self.assertIn("Fewest correct verdicts: 3.", last)
-        self.assertEqual([line for line in last.splitlines() if line.startswith("* ")], [f"* [{p.id}]({p.relpath})" for p in (self.first, self.second)])
+        last = self.out.read_text(encoding="utf-8").split("## Most complicated problems\n", 1)[1]
+        self.assertEqual(
+            last.strip().splitlines(),
+            [f"* [{p.id}]({p.relpath})" for p in (self.first, self.second)],
+        )
 
     def test_missing_and_null_warn_and_zero_is_a_valid_minimum(self):
         relpath = "2006-2007/II/Some city/7.md"
@@ -150,17 +152,14 @@ class AggregateReportTests(unittest.TestCase):
         self.assertIn("2/3 solutions saved", logs.output[0])
         self.assertNotIn(missing.id, logs.output[0])
         self.assertNotIn(self.second.id, logs.output[0])
-        last = out.read_text(encoding="utf-8").split("## Most complicated problems\n")[1]
-        self.assertIn("Fewest correct verdicts: 0.", last)
-        self.assertIn(f"* [{self.first.id}](../../../{self.first.relpath})", last)
-        self.assertNotIn(self.second.id, last)
-        self.assertNotIn(missing.id, last)
+        last = out.read_text(encoding="utf-8").split("## Most complicated problems\n", 1)[1]
+        self.assertEqual(last.strip(), f"* [{self.first.id}](../../../{self.first.relpath})")
 
     def test_no_hardest_problem_until_at_least_one_judgment(self):
         self.save(self.first, "pending", "org/pending")
         self.build()
-        last = self.out.read_text(encoding="utf-8").split("## Most complicated problems\n")[1]
-        self.assertEqual(last.strip(), "No judged problems in scope.")
+        last = self.out.read_text(encoding="utf-8").split("## Most complicated problems\n", 1)[1]
+        self.assertEqual(last.strip(), "")
 
     def test_complete_run_warns_once_with_unjudged_count(self):
         third = replace(self.second, id=self.second.relpath + "#2", number="2")

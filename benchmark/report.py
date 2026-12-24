@@ -292,8 +292,7 @@ def _category_charts(rate: pd.DataFrame, counts: dict, title: str, bar_path: Pat
         line_ax.margins(x=0.075)  # Keep the last markers clear of the larger legend.
         for ax in (bar_ax, line_ax):
             ax.set_xticks(x, labels=cats)
-            ax.legend(title="model", loc="upper right", fontsize=_LEGEND_FONT_SIZE, title_fontsize=_LEGEND_FONT_SIZE,
-                      borderaxespad=0.2, borderpad=0.2, labelspacing=0.2)
+            ax.legend(title="model", loc="upper right", fontsize=_LEGEND_FONT_SIZE, title_fontsize=_LEGEND_FONT_SIZE, borderaxespad=0.2, borderpad=0.2, labelspacing=0.2)
 
 
 def _overall_order(df: pd.DataFrame, providers: list[str]) -> list[str]:
